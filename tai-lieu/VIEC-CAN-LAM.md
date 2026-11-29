@@ -6,6 +6,29 @@
 
 ---
 
+## ✅ XONG 2026-11-17 (tiếp 3) — Phẩm chất cho đan dược và phù lục
+
+Trước: đan Thượng phẩm hồi đúng bằng Hạ phẩm, nhãn phẩm chỉ để trang trí. Nay hiệu
+ứng nhân theo phẩm.
+
+| Phẩm | Tụ Khí Đan | Hồi Lực Đan | Bạo Viêm Phù |
+|---|---|---|---|
+| Hạ | +9 tu vi | +7 sinh lực | +8 sát thương |
+| Cực | +29 tu vi | +23 sinh lực | +27 sát thương |
+
+Hai lỗi tìm ra khi làm:
+
+1. **Phù lục trước đây không kiếm được ở đâu cả** — có trong bảng, có chỗ chọn trước
+   trận, nhưng chợ không bán, quái không rơi, luyện đan không ra. Nay chợ bán đủ ba
+   loại, bốn phẩm.
+2. **Python và JS làm tròn lệch nhau** — Python làm tròn chẵn (28.5→28), JS lên
+   (28.5→29), bốn món lệch một điểm giữa hai bản. Đã thống nhất theo JS.
+
+Cách dùng: uống đan mà không chọn phẩm thì dùng **hạ phẩm trước** (giữ đồ quý); ném
+phù trong trận thì tự lấy tấm **mạnh nhất** (ném là cố ý).
+
+**Test:** Python **406 đạt** (thêm 18) · JS **312 đạt** (thêm 17).
+
 ## ✅ XONG 2026-11-17 (tiếp 2) — Phẩm chất, nhãn "đang mặc", bấm xem chi tiết
 
 | Việc bạn hỏi | Trước | Sau |

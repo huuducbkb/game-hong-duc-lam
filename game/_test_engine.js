@@ -1118,6 +1118,62 @@ const doan_truoc = o.doan_hien_tai;
       Engine.tl_vat_chi_tiet(st5, "Nanh sói").cong_dung.includes("Nguyên liệu"), true);
   }
 
+  // --- Phẩm chất cho ĐAN DƯỢC và PHÙ LỤC (hiệu ứng, không chỉ giá) ---
+  {
+    const d1 = mk("D1");
+    Engine.vao_dong(d1);
+    Engine._ap_hieu_ung(d1, { them_vat: [
+      { ten: "Tụ Khí Đan", so: 1, pham_chat: "ha" },
+      { ten: "Tụ Khí Đan", so: 1, pham_chat: "cuc" }] });
+    const ds = {};
+    for (const x of Engine.tl_dan_uong_duoc(d1)) ds[x.pham_chat] = x;
+    check("JS đan: hai phẩm là hai dòng uống riêng", Object.keys(ds).sort(), ["cuc", "ha"]);
+    check("JS đan: hạ 9, cực 29", [ds.ha.tu_vi, ds.cuc.tu_vi], [9, 29]);
+    d1.tu_vi.hien = 0;
+    Engine.tl_uong(d1, "Tụ Khí Đan");
+    check("JS uống mặc định dùng phẩm THẤP trước", d1.tu_vi.hien, 9);
+    check("JS uống xong còn cực phẩm",
+      d1.tui_do.filter((v) => v.ten === "Tụ Khí Đan").map((v) => v.pham_chat), ["cuc"]);
+    d1.tu_vi.hien = 0;
+    Engine.tl_uong(d1, "Tụ Khí Đan", "cuc");
+    check("JS uống cực phẩm hồi 29", d1.tu_vi.hien, 29);
+
+    const p1 = mk("P1");
+    p1.chuong = 2; Engine.vao_dong(p1);
+    Engine._ap_hieu_ung(p1, { them_vat: [
+      { ten: "Bạo Viêm Phù", so: 1, pham_chat: "ha" },
+      { ten: "Bạo Viêm Phù", so: 1, pham_chat: "cuc" }] });
+    check("JS chi tiết phù cực: +27",
+      Engine.tl_vat_chi_tiet(p1, "Bạo Viêm Phù", "cuc").chi_so.sat_thuong, 27);
+    check("JS chi tiết phù hạ: +8",
+      Engine.tl_vat_chi_tiet(p1, "Bạo Viêm Phù", "ha").chi_so.sat_thuong, 8);
+    const r = Engine.tl_danh(p1, undefined, undefined, "bao_viem_phu");
+    check("JS trận ném phù CỰC phẩm (+27)", r.dong.join(" ").includes("+27 sát thương"), true);
+    check("JS dùng xong còn tấm hạ",
+      p1.tui_do.filter((v) => v.ten.includes("Phù")).map((v) => v.pham_chat), ["ha"]);
+
+    const c1 = mk("C1");
+    Engine.vao_dong(c1); c1.bac = 999;
+    const cho = Engine.tl_cho(c1);
+    const dan = {};
+    for (const h of cho) if (h.loai_hang === "dan" && h.ten === "Tụ Khí Đan") dan[h.pham_chat] = h;
+    check("JS chợ bày đan đủ 4 phẩm", Object.keys(dan).sort(),
+      ["cuc", "ha", "thuong", "trung"]);
+    check("JS giá đan tăng theo phẩm",
+      ["ha", "trung", "thuong", "cuc"].map((p) => dan[p].gia), [7, 12, 17, 23]);
+    check("JS chợ bày 12 dòng phù lục",
+      cho.filter((h) => h.loai_hang === "phu_luc").length, 12);
+    check("JS mua được phù cực phẩm", !!Engine.tl_mua(c1, "bao_viem_phu|cuc").ok, true);
+    check("JS mua về đúng phẩm",
+      c1.tui_do.filter((v) => v.ten.includes("Phù")).map((v) => v.pham_chat), ["cuc"]);
+    check("JS mua được đan thượng phẩm", !!Engine.tl_mua(c1, "tu_khi_dan|thuong").ok, true);
+    // Làm tròn .5 phải LÊN, khớp Python `_lam_tron`.
+    check("JS Độc Long Châu cực phẩm bạo kích 67",
+      Engine._chi_so_vat("Độc Long Châu", "cuc").bao_kich, 67);
+    check("JS Tụ Khí Đan cực phẩm tu vi 29",
+      Engine._dan_theo_ten_va_pham("Tụ Khí Đan", "cuc").tu_vi, 29);
+  }
+
   console.log(`\n${"=".repeat(46)}\nKẾT QUẢ: ${ok} đạt, ${fail} hỏng`);
   process.exit(fail ? 1 : 0);
 })();

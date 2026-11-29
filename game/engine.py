@@ -145,6 +145,9 @@ TL_NGUONG = {"thuong": 0, "tinh_anh": 0, "yeu_vuong": 0}
 HE_NGUYEN_TO = ["kim", "moc", "thuy", "hoa", "tho", "loi", "phong", "bang", "doc"]
 KHAC_CHE = {"kim": "moc", "moc": "tho", "tho": "thuy", "thuy": "hoa", "hoa": "kim"}
 HE_PHU = ("loi", "phong", "bang", "doc")
+# Mã hệ trong dữ liệu là tiếng Việt không dấu; hiện ra phải có dấu mới đọc được.
+TL_NHAN_HE = {"kim": "kim", "moc": "mộc", "thuy": "thủy", "hoa": "hỏa", "tho": "thổ",
+              "loi": "lôi", "phong": "phong", "bang": "băng", "doc": "độc"}
 
 # Sát thương nhân hệ số này để con số đủ lớn mà đánh nhau (tan_cong 3-13).
 # Đổi số này là đổi nhịp trận: to hơn thì trận ngắn hơn.
@@ -375,11 +378,7 @@ def _chi_so_vat(ten: str, pham_chat: str | None) -> dict | None:
     pb = next((x for x in TL_PHAP_BAO if x["ten"] == ten), None)
     if pb is None:
         return None
-    hs = _pc(pham_chat)["he_so"]
-    ra = dict(pb)
-    for k in ("tan_cong", "phong_thu", "bao_kich", "chi_mang", "xuyen_giap", "toc_do"):
-        if pb.get(k):
-            ra[k] = max(1, int(round(pb[k] * hs)))
+    ra = _nhan_chi_so(pb, pham_chat, _CS_PHAP_BAO)
     ra["pham_chat"] = _pc(pham_chat)["ma"]
     ra["pham_chat_ten"] = _pc_ten(pham_chat)
     return ra
@@ -397,7 +396,58 @@ def _pc_theo_hat(hat: int) -> str:
 
 
 def _gia_theo_pham(gia_goc: int, pham_chat: str | None) -> int:
-    return max(1, int(round(gia_goc * _pc(pham_chat)["he_so"])))
+    return max(1, _lam_tron(gia_goc * _pc(pham_chat)["he_so"]))
+
+
+# Chỉ số nào được nhân theo phẩm chất, tuỳ loại vật phẩm. Pháp bảo dùng chỉ số
+# chiến đấu; đan và phù lục dùng hiệu ứng tiêu hao.
+_CS_PHAP_BAO = ("tan_cong", "phong_thu", "bao_kich", "chi_mang", "xuyen_giap", "toc_do")
+_CS_TIEU_HAO = ("tu_vi", "sinh_luc", "sat_thuong")
+
+
+def _lam_tron(x: float) -> int:
+    """Làm tròn .5 LÊN, khớp `Math.round` của JS.
+
+    `round()` của Python làm tròn chẵn (28.5 → 28) còn JS lên (28.5 → 29), nên
+    cùng một món lại ra hai chỉ số khác nhau ở hai bản engine.
+    """
+    return int(x + 0.5)
+
+
+def _ten_he(ma: str | None) -> str:
+    return TL_NHAN_HE.get(ma or "", ma or "")
+
+
+def _nhan_chi_so(goc: dict, pham_chat: str | None, ds_khoa: tuple) -> dict:
+    """Nhân chỉ số gốc theo hệ số phẩm. Dùng chung cho pháp bảo, đan và phù lục."""
+    hs = _pc(pham_chat)["he_so"]
+    ra = dict(goc)
+    for k in ds_khoa:
+        if goc.get(k):
+            ra[k] = max(1, _lam_tron(goc[k] * hs))
+    return ra
+
+
+def _dan_theo_ten_va_pham(ten: str, pham_chat: str | None) -> dict | None:
+    """Công thức đan kèm hiệu ứng đã nhân theo phẩm chất."""
+    ct = next((c for c in TL_CONG_THUC if c["ten"] == ten), None)
+    if ct is None:
+        return None
+    ra = _nhan_chi_so(ct, pham_chat, _CS_TIEU_HAO)
+    ra["pham_chat"] = _pc(pham_chat)["ma"]
+    ra["pham_chat_ten"] = _pc_ten(pham_chat)
+    return ra
+
+
+def _phu_theo_ten_va_pham(ten: str, pham_chat: str | None) -> dict | None:
+    """Phù lục kèm sát thương đã nhân theo phẩm chất."""
+    phu = next((x for x in TL_PHU_LUC if x["ten"] == ten), None)
+    if phu is None:
+        return None
+    ra = _nhan_chi_so(phu, pham_chat, _CS_TIEU_HAO)
+    ra["pham_chat"] = _pc(pham_chat)["ma"]
+    ra["pham_chat_ten"] = _pc_ten(pham_chat)
+    return ra
 
 
 # Cấp bậc vũ khí theo chương. Chương 1 người chơi còn là PHÀM NHÂN — chỉ có đồ
@@ -441,11 +491,11 @@ TL_PHAP_BAO = [
 # Phù lục dùng được trong một trận, tiêu hao. `sat_thuong` cộng thẳng vào đòn
 # đánh, `he` là hệ để tính khắc chế.
 TL_PHU_LUC = [
-    {"ma": "bao_viem_phu", "ten": "Bạo Viêm Phù", "he": "hoa", "sat_thuong": 14,
+    {"ma": "bao_viem_phu", "ten": "Bạo Viêm Phù", "he": "hoa", "sat_thuong": 14, "gia": 12,
      "mo_ta": "Ném ra một luồng lửa: +14 sát thương hệ hỏa trong trận."},
-    {"ma": "loi_hoa_phu", "ten": "Lôi Hỏa Phù", "he": "loi", "sat_thuong": 18,
+    {"ma": "loi_hoa_phu", "ten": "Lôi Hỏa Phù", "he": "loi", "sat_thuong": 18, "gia": 16,
      "mo_ta": "Sấm lửa: +18 sát thương, xuyên kháng."},
-    {"ma": "kim_quang_phu", "ten": "Kim Quang Phù", "he": "kim", "sat_thuong": 12,
+    {"ma": "kim_quang_phu", "ten": "Kim Quang Phù", "he": "kim", "sat_thuong": 12, "gia": 10,
      "mo_ta": "Ánh kim: +12 sát thương hệ kim."},
 ]
 
@@ -453,12 +503,12 @@ TL_PHU_LUC = [
 TL_CONG_THUC = [
     {
         "ma": "tu_khi_dan", "ten": "Tụ Khí Đan", "ngay": 1, "bac": 2, "ti_le": 70,
-        "can": {"Nanh sói": 1, "Linh thảo": 2}, "tu_vi": 15,
+        "can": {"Nanh sói": 1, "Linh thảo": 2}, "tu_vi": 15, "gia": 12,
         "mo_ta": "Đan dược cơ bản, tụ khí vào đan điền.",
     },
     {
         "ma": "hoi_luc_dan", "ten": "Hồi Lực Đan", "ngay": 1, "bac": 3, "ti_le": 65,
-        "can": {"Mật xà": 1, "Linh thảo": 1}, "sinh_luc": 12,
+        "can": {"Mật xà": 1, "Linh thảo": 1}, "sinh_luc": 12, "gia": 16,
         "mo_ta": "Hồi sinh lực, dùng được sau khi bị thương.",
     },
 ]
@@ -492,6 +542,10 @@ TL_BAN_GIA = {
 # nên yêu vương rơi đồ mà người chơi không xoay được thành bạc — đồ nằm chết.
 for _pb in TL_PHAP_BAO:
     TL_BAN_GIA.setdefault(_pb["ten"], max(1, _pb["gia"] // 2))
+# Phù lục cũng bán lại được. Trước đây chúng nằm trong bảng nhưng KHÔNG có cách
+# nào kiếm ra: chợ không bán, quái không rơi, luyện đan không ra.
+for _ph in TL_PHU_LUC:
+    TL_BAN_GIA.setdefault(_ph["ten"], max(1, _ph["gia"] // 2))
 
 
 def _hat_giong(ten: str, ngay: int) -> int:
@@ -781,12 +835,18 @@ def tl_danh(state: dict, so_hiep: int = 3, dung_buff: str | None = None,
 
     # Phù lục: cộng sát thương cho trận này.
     phu = None
+    phu_pc = None
     if dung_phu:
         phu = next((x for x in TL_PHU_LUC if x["ma"] == dung_phu), None)
         if phu is None:
             return {"loi": "Phù lục không có"}
         if _tl_co(state, phu["ten"]) < 1:
             return {"loi": f"Không có {phu['ten']} trong túi"}
+        # Dùng tấm phẩm CAO NHẤT đang có: ném phù là cố ý, phải mạnh nhất.
+        co_phu = [v for v in state["tui_do"] if v.get("ten") == phu["ten"]
+                  and (v.get("so") or 0) > 0]
+        phu_pc = max(co_phu, key=lambda v: _pc(v.get("pham_chat"))["he_so"]).get("pham_chat")
+        phu = _phu_theo_ten_va_pham(phu["ten"], phu_pc)
 
     _tl_ghi(state, f"đánh {thu['ten']}", TL_VIEC["san"]["ngay"])
     dong = []
@@ -796,8 +856,9 @@ def tl_danh(state: dict, so_hiep: int = 3, dung_buff: str | None = None,
         cs_minh = dict(cs_minh)
         cs_minh["tan_cong"] = cs_minh.get("tan_cong", 0) + phu["sat_thuong"]
         cs_minh["he"] = phu["he"]
-        _tl_bot(state, phu["ten"], 1)
-        dong.append(f"Ngươi ném {phu['ten']} — +{phu['sat_thuong']} sát thương hệ {phu['he']}")
+        _tl_bot(state, phu["ten"], 1, phu_pc)
+        dong.append(f"Ngươi ném {phu['ten']} {phu['pham_chat_ten']} — "
+                    f"+{phu['sat_thuong']} sát thương hệ {_ten_he(phu['he'])}")
 
     # Tuyết Cơ / Kiếm Linh ra tay: giết chắc, trừ một lượt.
     buff_da_dung = None
@@ -885,11 +946,14 @@ def danh_nhan_vat(state: dict, doi_thu: dict) -> dict:
     phu_da_dung = None
     for phu in TL_PHU_LUC:
         if _tl_co(state, phu["ten"]) >= 1:
-            phu_da_dung = phu
-            _tl_bot(state, phu["ten"], 1)
+            co_phu = [v for v in state["tui_do"] if v.get("ten") == phu["ten"]
+                      and (v.get("so") or 0) > 0]
+            pc = max(co_phu, key=lambda v: _pc(v.get("pham_chat"))["he_so"]).get("pham_chat")
+            phu_da_dung = _phu_theo_ten_va_pham(phu["ten"], pc)
+            _tl_bot(state, phu["ten"], 1, pc)
             cs_minh = dict(cs_minh)
-            cs_minh["tan_cong"] = cs_minh.get("tan_cong", 0) + phu["sat_thuong"]
-            cs_minh["he"] = phu["he"]
+            cs_minh["tan_cong"] = cs_minh.get("tan_cong", 0) + phu_da_dung["sat_thuong"]
+            cs_minh["he"] = phu_da_dung["he"]
             break
     hat = _hat_giong("nhv|" + doi_thu["ma"] + "|" + state.get("canh_gioi", ""), 0)
     tran = _mo_phong_tran(cs_minh, cs_dich, _ngau_mo_phong(hat))
@@ -957,21 +1021,31 @@ def _tl_dan_theo_ten(ten: str) -> dict | None:
     return next((c for c in TL_CONG_THUC if c["ten"] == ten), None)
 
 
-def tl_uong(state: dict, ten: str) -> dict:
-    """Uống một đan trong túi. Đan mất, hiệu ứng áp ngay."""
+def tl_uong(state: dict, ten: str, pham_chat: str | None = None) -> dict:
+    """Uống một đan trong túi. Đan mất, hiệu ứng áp ngay.
+
+    Không chỉ định phẩm thì uống món phẩm THẤP NHẤT — giữ lại đồ quý cho lúc
+    cần, thay vì tự tiêu mất món cực phẩm khi người chơi bấm vội.
+    """
     ct = _tl_dan_theo_ten(ten)
     if ct is None:
         return {"loi": f"{ten} không phải đan uống được"}
-    if _tl_co(state, ten) < 1:
+    co = [v for v in state["tui_do"] if v.get("ten") == ten and (v.get("so") or 0) > 0]
+    if not co:
         return {"loi": f"Không có {ten} trong túi"}
-    _tl_bot(state, ten, 1)
+    if pham_chat is None:
+        pham_chat = min(co, key=lambda v: _pc(v.get("pham_chat"))["he_so"]).get("pham_chat")
+    if _tl_co(state, ten, pham_chat) < 1:
+        return {"loi": f"Không có {ten} {_pc_ten(pham_chat)} trong túi"}
+    ct = _dan_theo_ten_va_pham(ten, pham_chat)
+    _tl_bot(state, ten, 1, pham_chat)
     hieu = {}
     if "tu_vi" in ct:
         hieu["tu_vi"] = ct["tu_vi"]
     if "sinh_luc" in ct:
         hieu["sinh_luc"] = ct["sinh_luc"]
-    tb = [f"Uống {ten}."] + _ap_hieu_ung(state, hieu or None)
-    _ghi_nhat_ky(state, f"uống {ten}")
+    tb = [f"Uống {ten} ({ct['pham_chat_ten']})."] + _ap_hieu_ung(state, hieu or None)
+    _ghi_nhat_ky(state, f"uống {ten} {ct['pham_chat_ten']}")
     return {"ok": True, "thong_bao": tb, "chi_so": _tl_chi_so(state)}
 
 
@@ -979,10 +1053,14 @@ def tl_dan_uong_duoc(state: dict) -> list[dict]:
     """Đan trong túi uống được, kèm tác dụng để hiện nút."""
     ra = []
     for ct in TL_CONG_THUC:
-        so = _tl_co(state, ct["ten"])
-        if so > 0:
-            ra.append({"ten": ct["ten"], "so": so, "ma": ct["ma"],
-                       "tu_vi": ct.get("tu_vi", 0), "sinh_luc": ct.get("sinh_luc", 0),
+        for v in state["tui_do"]:
+            if v.get("ten") != ct["ten"] or (v.get("so") or 0) <= 0:
+                continue
+            pc = v.get("pham_chat") or TL_PHAM_CHAT_MAC
+            that = _dan_theo_ten_va_pham(ct["ten"], pc)
+            ra.append({"ten": ct["ten"], "so": v.get("so"), "ma": ct["ma"],
+                       "pham_chat": pc, "pham_chat_ten": _pc_ten(pc),
+                       "tu_vi": that.get("tu_vi", 0), "sinh_luc": that.get("sinh_luc", 0),
                        "mo_ta": ct.get("mo_ta", "")})
     return ra
 
@@ -1076,6 +1154,20 @@ def tl_phap_bao_dang_mac(state: dict) -> dict | None:
 def tl_cho(state: dict) -> list[dict]:
     """Hàng chợ: nguyên liệu, đồ ăn, và pháp bảo bán sẵn."""
     ra = [dict(h) for h in TL_CHO_HANG]
+    # Đan và phù lục: bày đủ bốn phẩm như pháp bảo, để phẩm chất có ý nghĩa thật.
+    for _ds, _loai in ((TL_CONG_THUC, "dan"), (TL_PHU_LUC, "phu_luc")):
+        for _m in _ds:
+            for _pcx in TL_PHAM_CHAT:
+                _that = _nhan_chi_so(_m, _pcx["ma"], _CS_TIEU_HAO)
+                _hieu = {k: _that.get(k) for k in ("tu_vi", "sinh_luc", "sat_thuong")
+                         if _that.get(k)}
+                ra.append({"ma": _m["ma"] + "|" + _pcx["ma"], "ma_goc": _m["ma"],
+                           "ten": _m["ten"],
+                           "gia": _gia_theo_pham(_m.get("gia") or 0, _pcx["ma"]) or 1,
+                           "so": 1, "mo_ta": _m.get("mo_ta", ""),
+                           "la_phap_bao": False, "loai_hang": _loai,
+                           "pham_chat": _pcx["ma"], "pham_chat_ten": _pcx["ten"],
+                           "chi_so": _hieu})
     for pb in TL_PHAP_BAO:
         # Chợ vùng nào bán đồ vùng đó: chương 1 chỉ phàm khí, chương 2 mới có linh khí.
         if not _vu_khi_hop(state, pb):
@@ -1099,19 +1191,33 @@ def tl_mua(state: dict, ma: str) -> dict:
     ma_goc, _, pc = str(ma).partition("|")
     pc = pc or None
     hang = next((h for h in TL_CHO_HANG if h["ma"] == ma_goc), None)
+    if hang is not None:
+        hang = dict(hang)
     if hang is None:
         # Chợ BÀY BÁN pháp bảo (tl_cho gắn chúng vào), nhưng trước đây tl_mua chỉ
         # tra TL_CHO_HANG nên bấm mua là báo "Món này không bán" — bày mà không bán được.
         pb = next((x for x in TL_PHAP_BAO if x["ma"] == ma_goc), None)
-        if pb is None:
-            return {"loi": "Món này không bán"}
-        if not _vu_khi_hop(state, pb):
-            return {"loi": f"Chợ vùng này không bán {pb['ten']} — "
-                           f"đó là {TL_BAC_VU_KHI.get(pb['cap'], 'đồ cao cấp')}, "
-                           f"phải sang chương sau"}
-        pc = _pc(pc)["ma"]
-        hang = {"ma": pb["ma"], "ten": pb["ten"], "gia": _gia_theo_pham(pb["gia"], pc),
-                "so": 1, "pham_chat": pc}
+        if pb is not None:
+            if not _vu_khi_hop(state, pb):
+                return {"loi": f"Chợ vùng này không bán {pb['ten']} — "
+                               f"đó là {TL_BAC_VU_KHI.get(pb['cap'], 'đồ cao cấp')}, "
+                               f"phải sang chương sau"}
+            pc = _pc(pc)["ma"]
+            hang = {"ma": pb["ma"], "ten": pb["ten"], "gia": _gia_theo_pham(pb["gia"], pc),
+                    "so": 1, "pham_chat": pc}
+    if hang is None:
+        # Đan và phù lục cũng bày bán theo phẩm — trước đây phù lục không có cách
+        # nào kiếm ra nên người chơi chỉ thấy chúng trong bảng dữ liệu.
+        for _ds in (TL_CONG_THUC, TL_PHU_LUC):
+            m = next((x for x in _ds if x["ma"] == ma_goc), None)
+            if m is not None:
+                pc = _pc(pc)["ma"]
+                hang = {"ma": m["ma"], "ten": m["ten"],
+                        "gia": _gia_theo_pham(m.get("gia") or 1, pc), "so": 1,
+                        "pham_chat": pc}
+                break
+    if hang is None:
+        return {"loi": "Món này không bán"}
     if not _tl_con_ngay(state, TL_VIEC["cho"]["ngay"]):
         return {"loi": "Không đủ ngày"}
     if state["bac"] < hang["gia"]:
@@ -1205,22 +1311,35 @@ def tl_vat_chi_tiet(state: dict, ten: str, pham_chat: str | None = None) -> dict
 
     ct = _tl_dan_theo_ten(ten)
     if ct:
+        pc = v.get("pham_chat") or TL_PHAM_CHAT_MAC
+        that = _dan_theo_ten_va_pham(ten, pc)
+        goc = {k: ct[k] for k in ("tu_vi", "sinh_luc") if ct.get(k)}
         ra.update({
             "loai": "dan", "mo_ta": ct.get("mo_ta", ""),
-            "cong_dung": "Uống để nhận hiệu ứng ngay, không tốn ngày.",
-            "chi_so": {k: ct[k] for k in ("tu_vi", "sinh_luc") if ct.get(k)},
-            "gia_ban": TL_BAN_GIA.get(ten), "dung_duoc": ["uống"],
+            "cong_dung": f"Uống để nhận hiệu ứng ngay, không tốn ngày. "
+                          f"{_pc_ten(pc)} cho hiệu ứng mạnh hơn.",
+            "chi_so": {k: that[k] for k in ("tu_vi", "sinh_luc") if that.get(k)},
+            "gia_ban": _gia_theo_pham(TL_BAN_GIA.get(ten) or 1, pc),
+            "dung_duoc": ["uống"],
         })
+        if goc != ra["chi_so"]:
+            ra["chi_so_goc"] = goc
         return ra
 
     phu = next((x for x in TL_PHU_LUC if x["ten"] == ten), None)
     if phu:
+        pc = v.get("pham_chat") or TL_PHAM_CHAT_MAC
+        that = _phu_theo_ten_va_pham(ten, pc)
         ra.update({
             "loai": "phu_luc", "he": phu.get("he"), "mo_ta": phu.get("mo_ta", ""),
-            "cong_dung": "Chọn trước khi đánh: cộng sát thương hiệp đầu, dùng là mất.",
-            "chi_so": {"sat_thuong": phu.get("sat_thuong")},
+            "cong_dung": "Chọn trước khi đánh: cộng sát thương hiệp đầu, dùng là mất. "
+                         "Đánh tự động sẽ ném tấm phẩm cao nhất đang có.",
+            "chi_so": {"sat_thuong": that.get("sat_thuong")},
+            "gia_ban": _gia_theo_pham(TL_BAN_GIA.get(ten) or 1, pc),
             "dung_duoc": ["chọn cho trận tới"],
         })
+        if that.get("sat_thuong") != phu.get("sat_thuong"):
+            ra["chi_so_goc"] = {"sat_thuong": phu.get("sat_thuong")}
         return ra
 
     ra.update({"cong_dung": "Nguyên liệu — bán lấy bạc hoặc dùng để luyện đan.",

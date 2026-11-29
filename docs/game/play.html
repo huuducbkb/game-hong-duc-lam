@@ -2882,6 +2882,7 @@ const TL_NHAN_CS = {tan_cong: "tấn công", phong_thu: "phòng thủ", bao_kich
 // Mã hệ là tiếng Việt không dấu trong dữ liệu; hiện ra phải có dấu mới đọc được.
 const TL_NHAN_HE = {kim: "kim", moc: "mộc", thuy: "thủy", hoa: "hỏa", tho: "thổ",
   loi: "lôi", phong: "phong", bang: "băng", doc: "độc"};
+const tenHe = ma => TL_NHAN_HE[ma] || ma;
 let tlPhuChon = null;  // mã phù lục đang chọn cho trận tới (chỉ 1, dùng là mất)
 let tlBuffChon = null; // "kiem_linh" | "tuyet_co" — người bạn ra tay
 
@@ -3045,14 +3046,26 @@ function tlKhoiTrangBi() {
   }
 
   // Phù lục: chọn một tấm cho trận tới. Dùng là mất.
-  const dsPhu = Engine.TL_PHU_LUC.filter(x => Engine._tl_co(st, x.ten) > 0);
+  // Mỗi phẩm là một chip riêng: người chơi thấy rõ tấm nào mạnh hơn trước khi ném.
+  const dsPhu = [];
+  for (const ph of Engine.TL_PHU_LUC) {
+    for (const v of (st.tui_do || [])) {
+      if (v.ten !== ph.ten || (v.so || 0) <= 0) continue;
+      const that = Engine._phu_theo_ten_va_pham(ph.ten, v.pham_chat);
+      dsPhu.push({ ma: ph.ma, ten: ph.ten, so: v.so,
+        pham_chat: v.pham_chat, pham_chat_ten: that.pham_chat_ten,
+        sat_thuong: that.sat_thuong });
+    }
+  }
   if (dsPhu.length) {
     h += '<div class="tl-o"><div class="top"><span class="k">Phù lục</span>' +
       '<span class="v">' + (tlPhuChon ? "đã chọn 1" : "không dùng") + "</span></div>" +
       '<div class="tl-dong">';
     for (const ph of dsPhu) {
       h += '<button class="tl-chip' + (tlPhuChon === ph.ma ? " on" : "") +
-        '" data-phu="' + ph.ma + '">' + esc(ph.ten) +
+        '" data-phu="' + esc(ph.ma) + '">' + esc(ph.ten) +
+        '<span class="pc-tag pc-' + esc(ph.pham_chat) + '">' +
+        esc(ph.pham_chat_ten) + "</span>" +
         ' <span class="he">+' + ph.sat_thuong + "</span></button>";
     }
     if (tlPhuChon) h += '<button class="tl-chip" data-phu="">Bỏ chọn</button>';
@@ -3169,8 +3182,13 @@ function tlManUong() {
     const tac = [];
     if (d.tu_vi) tac.push("+" + d.tu_vi + " tu vi");
     if (d.sinh_luc) tac.push("+" + d.sinh_luc + " sinh lực");
-    h += '<button class="tl-viec" data-uong="' + esc(d.ten) + '">' +
-      '<span class="trai"><span class="ten">' + esc(d.ten) + " ×" + d.so + "</span>" +
+    // Cùng một tên đan nhưng khác phẩm là hai dòng riêng, uống cái nào cũng rõ.
+    const pcNhan = d.pham_chat_ten
+      ? '<span class="tl-bac pc-tag pc-' + esc(d.pham_chat) + '">' +
+        esc(d.pham_chat_ten) + "</span>" : "";
+    h += '<button class="tl-viec" data-uong="' + esc(d.ten) +
+      '" data-pc="' + esc(d.pham_chat || "") + '">' +
+      '<span class="trai"><span class="ten">' + esc(d.ten) + pcNhan + " ×" + d.so + "</span>" +
       '<span class="ghi">' + esc(tac.join(" · ")) + "</span></span>" +
       '<span class="gia">uống</span></button>';
   }
@@ -3183,7 +3201,7 @@ function tlGanUong() {
   gan("#tlQuay", "onclick", () => { tlManCon = null; tlKqHtml = ""; tlNap(); });
   document.querySelectorAll("#tlThan [data-uong]").forEach(b => {
     b.onclick = () => {
-      const r = Engine.tl_uong(st, b.dataset.uong);
+      const r = Engine.tl_uong(st, b.dataset.uong, b.dataset.pc || null);
       if (r.loi) { $("#tlUongKq").innerHTML = '<div class="tl-loi">' + esc(r.loi) + "</div>"; return; }
       tlKqHtml = '<div class="tl-kq">' + tlThongBao(r.thong_bao) + "</div>";
       tlCapNhat(); tlNap();

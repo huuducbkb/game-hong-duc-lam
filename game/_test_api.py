@@ -1569,6 +1569,68 @@ check("chi tiết nguyên liệu nói rõ bán được",
       "Nguyên liệu" in _E.tl_vat_chi_tiet(_pc5, "Nanh sói")["cong_dung"], True)
 check("chi tiết ghi giá bán", _E.tl_vat_chi_tiet(_pc5, "Nanh sói")["gia_ban"] is not None, True)
 
+# --- Phẩm chất cho ĐAN DƯỢC và PHÙ LỤC (hiệu ứng, không chỉ giá) ---
+_d1 = _E.trang_thai_moi("D1", "tán tu", "tan_tu")
+_E.vao_dong(_d1)
+_E._nhan_vat(_d1, {"ten": "Tụ Khí Đan", "so": 1, "pham_chat": "ha"})
+_E._nhan_vat(_d1, {"ten": "Tụ Khí Đan", "so": 1, "pham_chat": "cuc"})
+_ds = {x["pham_chat"]: x for x in _E.tl_dan_uong_duoc(_d1)}
+check("đan: hai phẩm là hai dòng uống riêng", sorted(_ds), ["cuc", "ha"])
+check("đan: hạ phẩm hồi ít hơn cực phẩm",
+      (_ds["ha"]["tu_vi"], _ds["cuc"]["tu_vi"]), (9, 29))
+_d1["tu_vi"]["hien"] = 0
+_E.tl_uong(_d1, "Tụ Khí Đan")
+check("uống mặc định dùng phẩm THẤP trước (giữ đồ quý)", _d1["tu_vi"]["hien"], 9)
+check("uống xong còn lại cực phẩm",
+      [(v["pham_chat"], v["so"]) for v in _d1["tui_do"] if v["ten"] == "Tụ Khí Đan"],
+      [("cuc", 1)])
+_d1["tu_vi"]["hien"] = 0
+_E.tl_uong(_d1, "Tụ Khí Đan", "cuc")
+check("uống chỉ định cực phẩm hồi đúng 29", _d1["tu_vi"]["hien"], 29)
+
+# Phù lục: sát thương theo phẩm, tự chọn tấm mạnh nhất
+_p1 = _E.trang_thai_moi("P1", "tán tu", "tan_tu")
+_p1["chuong"] = 2
+_E.vao_dong(_p1)
+_E._nhan_vat(_p1, {"ten": "Bạo Viêm Phù", "so": 1, "pham_chat": "ha"})
+_E._nhan_vat(_p1, {"ten": "Bạo Viêm Phù", "so": 1, "pham_chat": "cuc"})
+check("chi tiết phù lục cực phẩm: +27",
+      _E.tl_vat_chi_tiet(_p1, "Bạo Viêm Phù", "cuc")["chi_so"]["sat_thuong"], 27)
+check("chi tiết phù lục hạ phẩm: +8",
+      _E.tl_vat_chi_tiet(_p1, "Bạo Viêm Phù", "ha")["chi_so"]["sat_thuong"], 8)
+_r = _E.tl_danh(_p1, dung_phu="bao_viem_phu")
+_dong = " ".join(_r["dong"])
+check("trận dùng phù CỰC phẩm (+27)", "+27 sát thương" in _dong, True)
+check("dùng xong còn tấm hạ phẩm",
+      [(v["pham_chat"], v["so"]) for v in _p1["tui_do"] if "Phù" in v["ten"]],
+      [("ha", 1)])
+
+# Chợ: đan và phù lục bày đủ bốn phẩm, giá tăng theo phẩm
+_c1 = _E.trang_thai_moi("C1", "tán tu", "tan_tu")
+_E.vao_dong(_c1)
+_c1["bac"] = 999
+_cho = _E.tl_cho(_c1)
+_dan = {h["pham_chat"]: h for h in _cho if h.get("loai_hang") == "dan"
+        and h["ten"] == "Tụ Khí Đan"}
+check("chợ bày đan đủ 4 phẩm", sorted(_dan), ["cuc", "ha", "thuong", "trung"])
+check("giá đan tăng theo phẩm",
+      [_dan[p]["gia"] for p in ("ha", "trung", "thuong", "cuc")], [7, 12, 17, 23])
+check("chợ bày phù lục đủ 4 phẩm",
+      len([h for h in _cho if h.get("loai_hang") == "phu_luc"]), 12)
+check("mua được phù lục cực phẩm",
+      _E.tl_mua(_c1, "bao_viem_phu|cuc").get("ok"), True)
+check("phù lục mua về đúng phẩm",
+      [(v["pham_chat"], v["so"]) for v in _c1["tui_do"] if "Phù" in v["ten"]],
+      [("cuc", 1)])
+check("mua được đan thượng phẩm",
+      _E.tl_mua(_c1, "tu_khi_dan|thuong").get("ok"), True)
+
+# Làm tròn .5 phải LÊN như JS (Math.round), không làm tròn chẵn
+check("làm tròn 28.5 lên 29 (khớp JS)", _E._lam_tron(28.5), 29)
+check("làm tròn 66.5 lên 67 (khớp JS)", _E._lam_tron(66.5), 67)
+check("Độc Long Châu cực phẩm bạo kích 67",
+      _E._chi_so_vat("Độc Long Châu", "cuc")["bao_kich"], 67)
+
 # --- Lớp 3: phù lục ---
 _cd6 = _E.trang_thai_moi("CD6", "tán tu", "tan_tu")
 _cd6["chuong"] = 2

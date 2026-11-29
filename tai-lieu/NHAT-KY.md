@@ -1788,3 +1788,62 @@ khỏi phải tự so bốn dòng.
 **Test:** Python **388 đạt / 1 hỏng** (chỉ còn chốt bàn giao — phiên này giải), JS
 **295 đạt / 0 hỏng**. Thêm 24 phép kiểm Python + 18 phép kiểm JS cho phẩm chất, đánh
 dấu đang mặc, bán đồ đang mặc và bảng chi tiết.
+
+---
+
+## 2026-11-17 (tiếp 3) — Phẩm chất áp cho đan dược và phù lục
+
+Trước đó phẩm chất mới chỉ đổi **chỉ số pháp bảo** và **giá**. Đan dược và phù lục
+tuy có nhãn phẩm, nhưng uống Thượng phẩm Tụ Khí Đan vẫn hồi đúng 15 tu vi như Hạ
+phẩm — nhãn phẩm chỉ để trang trí. Nay hiệu ứng cũng nhân theo phẩm.
+
+### Cùng một công thức, bốn mức hiệu ứng
+
+| Phẩm | Tụ Khí Đan | Hồi Lực Đan | Bạo Viêm Phù |
+|---|---|---|---|
+| Hạ | +9 tu vi | +7 sinh lực | +8 sát thương |
+| Trung | +15 | +12 | +14 |
+| Thượng | +21 | +17 | +20 |
+| Cực | +29 | +23 | +27 |
+
+### Hai lỗi thật tìm ra trong lúc làm
+
+**1. Phù lục không có cách nào kiếm được.** Chúng nằm trong `TL_PHU_LUC` từ lâu,
+có mô tả, có sát thương, có chỗ chọn trước trận — nhưng chợ không bán, yêu thú
+không rơi, luyện đan không ra. Người chơi chỉ thấy chúng trong bảng dữ liệu. Nay
+chợ bán cả ba loại phù lục đủ bốn phẩm, và phù lục bán lại được.
+
+**2. Python và JS làm tròn khác nhau.** `round()` của Python làm tròn **chẵn**
+(28.5 → 28), `Math.round` của JS làm tròn **lên** (28.5 → 29). Bốn món bị lệch
+một điểm giữa hai bản engine:
+
+| Món | Chỉ số | Python cũ | JS |
+|---|---|---|---|
+| Tụ Khí Đan cực phẩm | tu vi | 28 | 29 |
+| Huyền Thiết Đao cực phẩm | xuyên giáp | 28 | 29 |
+| Độc Long Châu cực phẩm | bạo kích | 66 | 67 |
+
+Thêm `_lam_tron(x) = int(x + 0.5)` ở Python để hai bản khớp nhau. Bản JS mới là
+bản người chơi thật chạy, nên Python theo JS.
+
+### Uống đan: mặc định dùng phẩm THẤP trước
+
+Bấm "uống" mà không chọn phẩm thì game uống món **hạ phẩm** trước, giữ cực phẩm
+lại cho lúc cần. Ngược với pháp bảo (mặc là lấy món **tốt nhất**), vì mặc thì
+không mất đồ còn uống thì mất.
+
+Phù lục trong trận thì ngược lại: ném là **cố ý**, nên tự chọn tấm **cao nhất**
+đang có.
+
+### Giao diện
+
+- Màn uống đan: mỗi phẩm một dòng riêng, ghi rõ "+29 tu vi" của đúng phẩm đó.
+- Màn săn: mỗi tấm phù một chip riêng kèm nhãn phẩm và sát thương thật (+8 / +27),
+  thấy trước khi ném.
+- Chợ: 12 dòng đan + 12 dòng phù lục, đủ bốn phẩm, giá tăng dần.
+- Bảng chi tiết: hiện chỉ số **thật theo phẩm**, kèm `chi_so_goc` để đối chiếu.
+- "hệ hoa" → "hệ hỏa": mã hệ trong dữ liệu không dấu, thêm `TL_NHAN_HE` / `_ten_he`.
+
+**Test:** Python **406 đạt / 1 hỏng** (chỉ còn chốt bàn giao — phiên này giải), JS
+**312 đạt / 0 hỏng**. Thêm 18 phép kiểm Python + 17 phép kiểm JS cho đan, phù lục,
+giá chợ và làm tròn.

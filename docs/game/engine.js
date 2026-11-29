@@ -101,6 +101,10 @@
   // 4 hệ phụ không khắc ai nhưng xuyên kháng (kháng địch chỉ còn nửa).
   const KHAC_CHE = { kim: "moc", moc: "tho", tho: "thuy", thuy: "hoa", hoa: "kim" };
   const HE_PHU = ["loi", "phong", "bang", "doc"];
+  // Mã hệ trong dữ liệu là tiếng Việt không dấu; hiện ra phải có dấu mới đọc được.
+  const TL_NHAN_HE = { kim: "kim", moc: "mộc", thuy: "thủy", hoa: "hỏa", tho: "thổ",
+    loi: "lôi", phong: "phong", bang: "băng", doc: "độc" };
+  function _ten_he(ma) { return TL_NHAN_HE[ma] || ma; }
 
   const TL_SAT_THUONG_K = 4;
   // Máu chiến đấu TÁCH KHỎI sinh lực. Gộp hai thứ làm một thì trận nào cũng chỉ
@@ -128,15 +132,43 @@
   }
   function _pc_ten(ma) { return _pc(ma).ten; }
 
+  // Chỉ số nào nhân theo phẩm, tuỳ loại vật phẩm: pháp bảo dùng chỉ số chiến
+  // đấu, đan và phù lục dùng hiệu ứng tiêu hao.
+  const _CS_PHAP_BAO = ["tan_cong", "phong_thu", "bao_kich", "chi_mang", "xuyen_giap", "toc_do"];
+  const _CS_TIEU_HAO = ["tu_vi", "sinh_luc", "sat_thuong"];
+
+  function _nhan_chi_so(goc, pham_chat, ds_khoa) {
+    const hs = _pc(pham_chat).he_so;
+    const ra = Object.assign({}, goc);
+    for (const k of ds_khoa) {
+      if (goc[k]) ra[k] = Math.max(1, Math.round(goc[k] * hs));
+    }
+    return ra;
+  }
+
+  function _dan_theo_ten_va_pham(ten, pham_chat) {
+    const ct = TL_CONG_THUC.find((c) => c.ten === ten);
+    if (!ct) return null;
+    const ra = _nhan_chi_so(ct, pham_chat, _CS_TIEU_HAO);
+    ra.pham_chat = _pc(pham_chat).ma;
+    ra.pham_chat_ten = _pc_ten(pham_chat);
+    return ra;
+  }
+
+  function _phu_theo_ten_va_pham(ten, pham_chat) {
+    const phu = TL_PHU_LUC.find((x) => x.ten === ten);
+    if (!phu) return null;
+    const ra = _nhan_chi_so(phu, pham_chat, _CS_TIEU_HAO);
+    ra.pham_chat = _pc(pham_chat).ma;
+    ra.pham_chat_ten = _pc_ten(pham_chat);
+    return ra;
+  }
+
   // Chỉ số THẬT theo phẩm chất: bảng gốc × hệ số.
   function _chi_so_vat(ten, pham_chat) {
     const pb = TL_PHAP_BAO.find((x) => x.ten === ten);
     if (!pb) return null;
-    const hs = _pc(pham_chat).he_so;
-    const ra = Object.assign({}, pb);
-    for (const k of ["tan_cong", "phong_thu", "bao_kich", "chi_mang", "xuyen_giap", "toc_do"]) {
-      if (pb[k]) ra[k] = Math.max(1, Math.round(pb[k] * hs));
-    }
+    const ra = _nhan_chi_so(pb, pham_chat, _CS_PHAP_BAO);
     ra.pham_chat = _pc(pham_chat).ma;
     ra.pham_chat_ten = _pc_ten(pham_chat);
     return ra;
@@ -188,11 +220,11 @@
 
   // Phù lục dùng được một trận, tiêu hao.
   const TL_PHU_LUC = [
-    { ma: "bao_viem_phu", ten: "Bạo Viêm Phù", he: "hoa", sat_thuong: 14,
+    { ma: "bao_viem_phu", ten: "Bạo Viêm Phù", he: "hoa", sat_thuong: 14, gia: 12,
       mo_ta: "Ném ra một luồng lửa: +14 sát thương hệ hỏa trong trận." },
-    { ma: "loi_hoa_phu", ten: "Lôi Hỏa Phù", he: "loi", sat_thuong: 18,
+    { ma: "loi_hoa_phu", ten: "Lôi Hỏa Phù", he: "loi", sat_thuong: 18, gia: 16,
       mo_ta: "Sấm lửa: +18 sát thương, xuyên kháng." },
-    { ma: "kim_quang_phu", ten: "Kim Quang Phù", he: "kim", sat_thuong: 12,
+    { ma: "kim_quang_phu", ten: "Kim Quang Phù", he: "kim", sat_thuong: 12, gia: 10,
       mo_ta: "Ánh kim: +12 sát thương hệ kim." },
   ];
 
@@ -336,26 +368,40 @@
     return null;
   }
 
-  function tl_uong(state, ten) {
-    const ct = TL_CONG_THUC.find((c) => c.ten === ten);
-    if (!ct) return { loi: `${ten} không phải đan uống được` };
-    if (_tl_co(state, ten) < 1) return { loi: `Không có ${ten} trong túi` };
-    _tl_bot(state, ten, 1);
+  // Không chỉ định phẩm thì uống món phẩm THẤP NHẤT — giữ đồ quý cho lúc cần.
+  function tl_uong(state, ten, pham_chat) {
+    const ct0 = TL_CONG_THUC.find((c) => c.ten === ten);
+    if (!ct0) return { loi: `${ten} không phải đan uống được` };
+    const co = state.tui_do.filter((v) => v.ten === ten && (v.so || 0) > 0);
+    if (!co.length) return { loi: `Không có ${ten} trong túi` };
+    if (pham_chat === undefined || pham_chat === null) {
+      pham_chat = co.slice().sort((a, b) =>
+        _pc(a.pham_chat).he_so - _pc(b.pham_chat).he_so)[0].pham_chat;
+    }
+    if (_tl_co(state, ten, pham_chat) < 1) {
+      return { loi: `Không có ${ten} ${_pc_ten(pham_chat)} trong túi` };
+    }
+    const ct = _dan_theo_ten_va_pham(ten, pham_chat);
+    _tl_bot(state, ten, 1, pham_chat);
     const hieu = {};
     if (ct.tu_vi) hieu.tu_vi = ct.tu_vi;
     if (ct.sinh_luc) hieu.sinh_luc = ct.sinh_luc;
-    const tb = [`Uống ${ten}.`].concat(_ap_hieu_ung(state, hieu));
-    _ghi_nhat_ky(state, `uống ${ten}`);
+    const tb = [`Uống ${ten} (${ct.pham_chat_ten}).`].concat(_ap_hieu_ung(state, hieu));
+    _ghi_nhat_ky(state, `uống ${ten} ${ct.pham_chat_ten}`);
     return { ok: true, thong_bao: tb, chi_so: _tl_chi_so(state) };
   }
 
   function tl_dan_uong_duoc(state) {
     const ra = [];
     for (const ct of TL_CONG_THUC) {
-      const so = _tl_co(state, ct.ten);
-      if (so > 0) {
-        ra.push({ ten: ct.ten, so, ma: ct.ma, tu_vi: ct.tu_vi || 0,
-          sinh_luc: ct.sinh_luc || 0, mo_ta: ct.mo_ta || "" });
+      for (const v of state.tui_do) {
+        if (v.ten !== ct.ten || (v.so || 0) <= 0) continue;
+        const pc = v.pham_chat || TL_PHAM_CHAT_MAC;
+        const that = _dan_theo_ten_va_pham(ct.ten, pc);
+        ra.push({ ten: ct.ten, so: v.so, ma: ct.ma,
+          pham_chat: pc, pham_chat_ten: _pc_ten(pc),
+          tu_vi: that.tu_vi || 0, sinh_luc: that.sinh_luc || 0,
+          mo_ta: ct.mo_ta || "" });
       }
     }
     return ra;
@@ -446,11 +492,14 @@
     let phu_da_dung = null;
     for (const phu of TL_PHU_LUC) {
       if (_tl_co(state, phu.ten) >= 1) {
-        phu_da_dung = phu;
-        _tl_bot(state, phu.ten, 1);
+        const co_phu = state.tui_do.filter((v) => v.ten === phu.ten && (v.so || 0) > 0);
+        const pc = co_phu.slice().sort((a, b) =>
+          _pc(b.pham_chat).he_so - _pc(a.pham_chat).he_so)[0].pham_chat;
+        phu_da_dung = _phu_theo_ten_va_pham(phu.ten, pc);
+        _tl_bot(state, phu.ten, 1, pc);
         cs_minh = Object.assign({}, cs_minh);
-        cs_minh.tan_cong = (cs_minh.tan_cong || 0) + phu.sat_thuong;
-        cs_minh.he = phu.he;
+        cs_minh.tan_cong = (cs_minh.tan_cong || 0) + phu_da_dung.sat_thuong;
+        cs_minh.he = phu_da_dung.he;
         break;
       }
     }
@@ -476,12 +525,12 @@
   const TL_CONG_THUC = [
     {
       ma: "tu_khi_dan", ten: "Tụ Khí Đan", ngay: 1, bac: 2, ti_le: 70,
-      can: { "Nanh sói": 1, "Linh thảo": 2 }, tu_vi: 15,
+      can: { "Nanh sói": 1, "Linh thảo": 2 }, tu_vi: 15, gia: 12,
       mo_ta: "Đan dược cơ bản, tụ khí vào đan điền.",
     },
     {
       ma: "hoi_luc_dan", ten: "Hồi Lực Đan", ngay: 1, bac: 3, ti_le: 65,
-      can: { "Mật xà": 1, "Linh thảo": 1 }, sinh_luc: 12,
+      can: { "Mật xà": 1, "Linh thảo": 1 }, sinh_luc: 12, gia: 16,
       mo_ta: "Hồi sinh lực, dùng được sau khi bị thương.",
     },
   ];
@@ -511,6 +560,11 @@
   // từ yêu vương nằm chết trong túi.
   for (const pb of TL_PHAP_BAO) {
     if (TL_BAN_GIA[pb.ten] === undefined) TL_BAN_GIA[pb.ten] = Math.max(1, Math.floor(pb.gia / 2));
+  // Phù lục cũng bán lại được. Trước đây chúng nằm trong bảng nhưng KHÔNG có cách
+  // nào kiếm ra: chợ không bán, quái không rơi, luyện đan không ra.
+  for (const ph of TL_PHU_LUC) {
+    if (TL_BAN_GIA[ph.ten] === undefined) TL_BAN_GIA[ph.ten] = Math.max(1, Math.floor(ph.gia / 2));
+  }
   }
 
   function _hat_giong(ten, ngay) {
@@ -743,10 +797,16 @@
     if (!thu || _tl_con_thua(state).indexOf(tl.muc_tieu) >= 0) thu = _tl_chon_thu(state);
 
     let phu = null;
+    let phu_pc = null;
     if (dung_phu) {
       phu = TL_PHU_LUC.find((x) => x.ma === dung_phu);
       if (!phu) return { loi: "Phù lục không có" };
       if (_tl_co(state, phu.ten) < 1) return { loi: `Không có ${phu.ten} trong túi` };
+      // Dùng tấm phẩm CAO NHẤT đang có: ném phù là cố ý, phải mạnh nhất.
+      const co_phu = state.tui_do.filter((v) => v.ten === phu.ten && (v.so || 0) > 0);
+      phu_pc = co_phu.slice().sort((a, b) =>
+        _pc(b.pham_chat).he_so - _pc(a.pham_chat).he_so)[0].pham_chat;
+      phu = _phu_theo_ten_va_pham(phu.ten, phu_pc);
     }
 
     _tl_ghi(state, `đánh ${thu.ten}`, TL_VIEC.san.ngay);
@@ -757,8 +817,9 @@
       cs_minh = Object.assign({}, cs_minh);
       cs_minh.tan_cong = (cs_minh.tan_cong || 0) + phu.sat_thuong;
       cs_minh.he = phu.he;
-      _tl_bot(state, phu.ten, 1);
-      dong.push(`Ngươi ném ${phu.ten} — +${phu.sat_thuong} sát thương hệ ${phu.he}`);
+      _tl_bot(state, phu.ten, 1, phu_pc);
+      dong.push(`Ngươi ném ${phu.ten} ${phu.pham_chat_ten} — ` +
+        `+${phu.sat_thuong} sát thương hệ ${_ten_he(phu.he)}`);
     }
 
     let tran;
@@ -873,6 +934,20 @@
 
   function tl_cho(state) {
     const ra = TL_CHO_HANG.map((h) => Object.assign({}, h));
+    // Đan và phù lục: bày đủ bốn phẩm như pháp bảo, để phẩm chất có ý nghĩa thật.
+    for (const [ds, loai] of [[TL_CONG_THUC, "dan"], [TL_PHU_LUC, "phu_luc"]]) {
+      for (const m of ds) {
+        for (const pcx of TL_PHAM_CHAT) {
+          const that = _nhan_chi_so(m, pcx.ma, _CS_TIEU_HAO);
+          const hieu = {};
+          for (const k of _CS_TIEU_HAO) if (that[k]) hieu[k] = that[k];
+          ra.push({ ma: m.ma + "|" + pcx.ma, ma_goc: m.ma, ten: m.ten,
+            gia: _gia_theo_pham(m.gia || 0, pcx.ma) || 1, so: 1,
+            mo_ta: m.mo_ta || "", la_phap_bao: false, loai_hang: loai,
+            pham_chat: pcx.ma, pham_chat_ten: pcx.ten, chi_so: hieu });
+        }
+      }
+    }
     for (const pb of TL_PHAP_BAO) {
       // Chợ vùng nào bán đồ vùng đó: chương 1 phàm khí, chương 2 mới có linh khí.
       if (state && !_vu_khi_hop(state, pb)) continue;
@@ -897,14 +972,29 @@
     if (!hang) {
       // Chợ bày bán pháp bảo nhưng tl_mua chỉ tra TL_CHO_HANG → bày mà không mua được.
       const pb = TL_PHAP_BAO.find((x) => x.ma === ma_goc);
-      if (!pb) return { loi: "Món này không bán" };
-      if (!_vu_khi_hop(state, pb)) {
-        return { loi: `Chợ vùng này không bán ${pb.ten} — đó là ` +
-          `${TL_BAC_VU_KHI[pb.cap] || "đồ cao cấp"}, phải sang chương sau` };
+      if (pb) {
+        if (!_vu_khi_hop(state, pb)) {
+          return { loi: `Chợ vùng này không bán ${pb.ten} — đó là ` +
+            `${TL_BAC_VU_KHI[pb.cap] || "đồ cao cấp"}, phải sang chương sau` };
+        }
+        pc = _pc(pc).ma;
+        hang = { ma: pb.ma, ten: pb.ten, gia: _gia_theo_pham(pb.gia, pc), so: 1,
+          pham_chat: pc };
       }
-      pc = _pc(pc).ma;
-      hang = { ma: pb.ma, ten: pb.ten, gia: _gia_theo_pham(pb.gia, pc), so: 1,
-        pham_chat: pc };
+      if (!hang) {
+        // Đan và phù lục cũng bày bán theo phẩm — trước đây phù lục không có cách
+        // nào kiếm ra nên người chơi chỉ thấy chúng trong bảng dữ liệu.
+        for (const ds of [TL_CONG_THUC, TL_PHU_LUC]) {
+          const m = ds.find((x) => x.ma === ma_goc);
+          if (m) {
+            pc = _pc(pc).ma;
+            hang = { ma: m.ma, ten: m.ten, gia: _gia_theo_pham(m.gia || 1, pc), so: 1,
+              pham_chat: pc };
+            break;
+          }
+        }
+      }
+      if (!hang) return { loi: "Món này không bán" };
     }
     if (!_tl_con_ngay(state, TL_VIEC.cho.ngay)) return { loi: "Không đủ ngày" };
     if (state.bac < hang.gia) {
@@ -981,22 +1071,33 @@
     }
     const ct = TL_CONG_THUC.find((c) => c.ten === ten);
     if (ct) {
+      const pc = v.pham_chat || TL_PHAM_CHAT_MAC;
+      const that = _dan_theo_ten_va_pham(ten, pc);
+      const goc = ["tu_vi", "sinh_luc"].reduce((o, k) => { if (ct[k]) o[k] = ct[k]; return o; }, {});
       Object.assign(ra, {
         loai: "dan", mo_ta: ct.mo_ta || "",
-        cong_dung: "Uống để nhận hiệu ứng ngay, không tốn ngày.",
-        chi_so: ["tu_vi", "sinh_luc"].reduce((o, k) => { if (ct[k]) o[k] = ct[k]; return o; }, {}),
-        gia_ban: TL_BAN_GIA[ten] === undefined ? null : TL_BAN_GIA[ten],
+        cong_dung: "Uống để nhận hiệu ứng ngay, không tốn ngày. " +
+          `${_pc_ten(pc)} cho hiệu ứng mạnh hơn.`,
+        chi_so: ["tu_vi", "sinh_luc"].reduce((o, k) => { if (that[k]) o[k] = that[k]; return o; }, {}),
+        gia_ban: _gia_theo_pham(TL_BAN_GIA[ten] || 1, pc),
         dung_duoc: ["uống"],
       });
+      if (JSON.stringify(goc) !== JSON.stringify(ra.chi_so)) ra.chi_so_goc = goc;
       return ra;
     }
     const phu = TL_PHU_LUC.find((x) => x.ten === ten);
     if (phu) {
+      const pc = v.pham_chat || TL_PHAM_CHAT_MAC;
+      const that = _phu_theo_ten_va_pham(ten, pc);
       Object.assign(ra, {
         loai: "phu_luc", he: phu.he, mo_ta: phu.mo_ta || "",
-        cong_dung: "Chọn trước khi đánh: cộng sát thương hiệp đầu, dùng là mất.",
-        chi_so: { sat_thuong: phu.sat_thuong }, dung_duoc: ["chọn cho trận tới"],
+        cong_dung: "Chọn trước khi đánh: cộng sát thương hiệp đầu, dùng là mất. " +
+          "Đánh tự động sẽ ném tấm phẩm cao nhất đang có.",
+        chi_so: { sat_thuong: that.sat_thuong },
+        gia_ban: _gia_theo_pham(TL_BAN_GIA[ten] || 1, pc),
+        dung_duoc: ["chọn cho trận tới"],
       });
+      if (that.sat_thuong !== phu.sat_thuong) ra.chi_so_goc = { sat_thuong: phu.sat_thuong };
       return ra;
     }
     Object.assign(ra, {
@@ -1888,6 +1989,8 @@
     TL_BAC_VU_KHI, TL_TRAN_VU_KHI, _tran_vu_khi, _vu_khi_hop, _mo_ta_chi_so,
     TL_PHAM_CHAT, TL_PHAM_CHAT_MAC, _pc, _pc_ten, _chi_so_vat, _gia_theo_pham,
     _pc_theo_hat, tl_vat_chi_tiet,
+    _nhan_chi_so, _dan_theo_ten_va_pham, _phu_theo_ten_va_pham,
+    _CS_PHAP_BAO, _CS_TIEU_HAO,
     co_chuong, kiem_chuong,
     luu, nap, ds_luu, xoa_luu, tom_tat,
     _khong_dau, _trang_thai_gon, _boi_canh, _thang_cap, _dieu_kien_hop,
