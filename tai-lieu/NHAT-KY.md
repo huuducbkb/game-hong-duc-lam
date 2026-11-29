@@ -1715,3 +1715,76 @@ cảnh. Đã thêm `_cd5["chuong"] = 2`.
 **Test:** thêm **14 phép kiểm** cho ba lỗi và phân bậc, gồm cả nhánh chặn (chương 1
 không mua/mặc được linh khí). Python **362 đạt / 1 hỏng** (chỉ còn chốt bàn giao — phiên
 này giải), JS **277 đạt / 0 hỏng**.
+
+---
+
+## 2026-11-17 (tiếp) — Phẩm chất vật phẩm, đánh dấu đồ đang mặc, bấm xem chi tiết
+
+**Người chơi hỏi:** "lượm 2 cái Thạch Giáp Thuẫn thì game tự đeo cả 2 cái luôn sao?"
+Câu trả lời là **không** — chỉ có một ô pháp bảo, cái thứ hai là hàng dự phòng. Nhưng
+lúc kiểm để trả lời, tôi vấp một lỗi thật khác.
+
+### Lỗi tìm ra trong lúc kiểm: bán đồ đang mặc vẫn giữ chỉ số
+
+```
+Đang mặc Thạch Giáp Thuẫn  → phòng thủ 8
+Bán ở chợ (+5 bạc)         → túi còn 0 cái
+trang_bi vẫn ghi "thach_giap_thuong"
+Phòng thủ VẪN 8            ← +6 từ cái khiên đã bán
+```
+
+`tl_ban` trừ đồ trong túi nhưng không đụng `trang_bi`. Bán rồi mua lại là ăn gian vô
+hạn. Người chơi chọn cách **(C): vẫn cho bán, nhưng chỉ số mất ngay** — nên `tl_ban`
+giờ tháo ra nếu bán đúng món đang mặc và không còn cái dự phòng nào, kèm câu báo
+*"(đã tháo Thạch Giáp Thuẫn đang mặc)"*. Màn chợ cũng cảnh báo trước khi bấm:
+*"ĐANG MẶC, bán là mất chỉ số"*.
+
+### Phẩm chất: bốn đẳng cấp cho mỗi món
+
+Trước đây mỗi món chỉ có một bộ chỉ số cố định. Nay thêm `TL_PHAM_CHAT`:
+
+| Phẩm | Hệ số | Thạch Giáp Thuẫn | Giá |
+|---|---|---|---|
+| Hạ phẩm | ×0.6 | +4 phòng thủ | 6 bạc |
+| Trung phẩm | ×1.0 | +6 phòng thủ | 10 bạc |
+| Thượng phẩm | ×1.4 | +8 phòng thủ | 14 bạc |
+| Cực phẩm | ×1.9 | +11 phòng thủ | 19 bạc |
+
+Hệ số nhân vào chỉ số gốc trong bảng, nên **thêm món mới không phải khai bốn lần** —
+chỉ khai một bộ gốc. Áp cho pháp bảo, đan dược và phù lục. Chợ bày đủ bốn phẩm để
+người chơi thấy rõ đồng tiền đổi được gì; yêu vương cao bậc dễ rơi phẩm tốt hơn.
+
+**Cái bẫy quan trọng:** `_nhan_vat` gộp theo `(tên, trạng thái)`, nên hai Thạch Giáp
+Thuẫn hạ phẩm và cực phẩm **cộng dồn thành một dòng ×2** — người chơi mất một món quý
+mà không biết. Nay gộp theo `(tên, trạng thái, phẩm chất)`, và `tl_phap_bao_co` trả
+mỗi phẩm một dòng riêng.
+
+### Đánh dấu và tra cứu
+
+- Chip pháp bảo và dòng trong túi có nhãn **"đang mặc"** màu xanh.
+- Màu viền theo phẩm (xám → lam → hổ phách → tím) để liếc là biết món nào xịn.
+- **Bấm một món trong túi mở bảng chi tiết**: nó là gì, công dụng, chỉ số thật theo
+  phẩm, giá bán. Bốn loại có bốn kiểu mô tả: pháp bảo ("mặc để cộng chỉ số, chỉ mặc
+  được MỘT món"), đan ("uống để nhận hiệu ứng ngay"), phù lục ("chọn trước khi đánh,
+  dùng là mất"), nguyên liệu ("bán lấy bạc hoặc luyện đan").
+
+Hàm mới: `tl_vat_chi_tiet(state, ten, pham_chat)`, `_chi_so_vat`, `_gia_theo_pham`,
+`_pc_theo_hat`, `_pc`, `_pc_ten`. `tl_mac`, `tl_ban`, `_tl_co`, `_tl_bot` đều nhận
+thêm tham số phẩm chất.
+
+Mặc không chỉ định phẩm thì **tự lấy món tốt nhất** đang có — người chơi bấm một lần,
+khỏi phải tự so bốn dòng.
+
+### Ghi chú kỹ thuật
+
+- Mã hàng chợ có dạng `ma|pham_chat` (ví dụ `loi_dinh_chuy|cuc`); `tl_mua` tách ra.
+- `tl_ban` nhận thêm `pham_chat`, giá bán lại = nửa giá chợ × hệ số phẩm.
+- Sửa một chỗ khó thấy: `engine.js` có **hai** khối xử lý `them_vat` (một ở
+  `_ap_hieu_ung`, một ở `_ap_hieu_ung_vao`). Sửa một khối thì túi vẫn gộp sai — phải
+  sửa cả hai.
+- Mã hệ trong dữ liệu là tiếng Việt không dấu (`tho`, `thuy`), hiện thẳng ra thì thành
+  "hệ tho". Thêm `TL_NHAN_HE` để dịch khi hiển thị.
+
+**Test:** Python **388 đạt / 1 hỏng** (chỉ còn chốt bàn giao — phiên này giải), JS
+**295 đạt / 0 hỏng**. Thêm 24 phép kiểm Python + 18 phép kiểm JS cho phẩm chất, đánh
+dấu đang mặc, bán đồ đang mặc và bảng chi tiết.

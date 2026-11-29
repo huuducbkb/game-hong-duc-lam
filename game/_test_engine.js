@@ -1048,6 +1048,76 @@ const doan_truoc = o.doan_hien_tai;
           s.tu_luyen.ngay_da_dung, 27);
   }
 
+  // --- Phẩm chất: cùng một món, bốn đẳng cấp khác chỉ số ---
+  {
+    const st = mk("PC1");
+    st.chuong = 2; Engine.vao_dong(st); st.bac = 999;
+    const h = {};
+    for (const x of Engine.tl_cho(st)) {
+      if (x.la_phap_bao && x.ten === "Thạch Giáp Thuẫn") h[x.pham_chat] = x;
+    }
+    check("JS chợ bày đủ 4 phẩm chất", Object.keys(h).sort(),
+      ["cuc", "ha", "thuong", "trung"]);
+    check("JS phẩm cao hơn thì phòng thủ cao hơn",
+      ["ha", "trung", "thuong", "cuc"].map((p) => h[p].chi_so.phong_thu), [4, 6, 8, 11]);
+    check("JS phẩm cao hơn thì giá cao hơn",
+      ["ha", "trung", "thuong", "cuc"].map((p) => h[p].gia), [6, 10, 14, 19]);
+
+    const st2 = mk("PC2");
+    st2.chuong = 2; Engine.vao_dong(st2);
+    Engine._ap_hieu_ung(st2, { them_vat: [
+      { ten: "Thạch Giáp Thuẫn", so: 2, pham_chat: "ha" },
+      { ten: "Thạch Giáp Thuẫn", so: 1, pham_chat: "cuc" }] });
+    const ds = Engine.tl_phap_bao_co(st2);
+    check("JS hạ phẩm và cực phẩm là hai dòng riêng", ds.length, 2);
+    check("JS mỗi dòng có chỉ số riêng",
+      ds.slice().sort((a, b) => a.pham_chat.localeCompare(b.pham_chat))
+        .map((x) => x.pham_chat + ":" + x.chi_so.phong_thu),
+      ["cuc:11", "ha:4"]);
+
+    Engine.tl_mac(st2, "thach_giap_thuong");
+    check("JS mặc mặc định lấy phẩm cao nhất", st2.trang_bi.pham_chat, "cuc");
+    check("JS chỉ số theo phẩm đang mặc", Engine._cs_hieu_dung(st2).phong_thu, 13);
+    check("JS dòng đang mặc được đánh dấu",
+      Engine.tl_phap_bao_co(st2).filter((x) => x.dang_mac).map((x) => x.pham_chat), ["cuc"]);
+
+    const st3 = mk("PC3");
+    st3.chuong = 2; Engine.vao_dong(st3);
+    Engine._ap_hieu_ung(st3, { them_vat: [{ ten: "Thạch Giáp Thuẫn", so: 1, pham_chat: "trung" }] });
+    Engine.tl_mac(st3, "thach_giap_thuong", "trung");
+    check("JS mặc xong có cộng phòng thủ", Engine._cs_hieu_dung(st3).phong_thu, 8);
+    const r = Engine.tl_ban(st3, "Thạch Giáp Thuẫn", 1, "trung");
+    check("JS bán được đồ đang mặc", !!r.ok, true);
+    check("JS bán đồ đang mặc thì tháo ra", st3.trang_bi.phap_bao, null);
+    check("JS bán đồ đang mặc thì MẤT chỉ số", Engine._cs_hieu_dung(st3).phong_thu, 2);
+
+    const st4 = mk("PC4");
+    st4.chuong = 2; Engine.vao_dong(st4);
+    Engine._ap_hieu_ung(st4, { them_vat: [{ ten: "Thạch Giáp Thuẫn", so: 2, pham_chat: "trung" }] });
+    Engine.tl_mac(st4, "thach_giap_thuong", "trung");
+    Engine.tl_ban(st4, "Thạch Giáp Thuẫn", 1, "trung");
+    check("JS còn dự phòng thì vẫn giữ chỉ số",
+      Engine._cs_hieu_dung(st4).phong_thu, 8);
+
+    const st5 = mk("PC5");
+    st5.chuong = 2; Engine.vao_dong(st5);
+    Engine._ap_hieu_ung(st5, { them_vat: [
+      { ten: "Thạch Giáp Thuẫn", so: 1, pham_chat: "thuong" },
+      { ten: "Tụ Khí Đan", so: 1 },
+      { ten: "Bạo Viêm Phù", so: 1 },
+      { ten: "Nanh sói", so: 3 }] });
+    check("JS chi tiết pháp bảo nói rõ công dụng",
+      Engine.tl_vat_chi_tiet(st5, "Thạch Giáp Thuẫn").cong_dung.includes("Mặc để cộng chỉ số"), true);
+    check("JS chi tiết pháp bảo có chỉ số theo phẩm",
+      Engine.tl_vat_chi_tiet(st5, "Thạch Giáp Thuẫn").chi_so.phong_thu, 8);
+    check("JS chi tiết đan nói rõ uống được",
+      Engine.tl_vat_chi_tiet(st5, "Tụ Khí Đan").cong_dung.includes("Uống"), true);
+    check("JS chi tiết phù lục nói rõ dùng trước trận",
+      Engine.tl_vat_chi_tiet(st5, "Bạo Viêm Phù").cong_dung.includes("trước khi đánh"), true);
+    check("JS chi tiết nguyên liệu nói rõ bán được",
+      Engine.tl_vat_chi_tiet(st5, "Nanh sói").cong_dung.includes("Nguyên liệu"), true);
+  }
+
   console.log(`\n${"=".repeat(46)}\nKẾT QUẢ: ${ok} đạt, ${fail} hỏng`);
   process.exit(fail ? 1 : 0);
 })();

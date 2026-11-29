@@ -307,6 +307,40 @@ body{
 .tl-chip .he{font-size:10px;opacity:.75}
 .tl-tran-cap{font-size:10.5px;color:var(--ink-faint);letter-spacing:.02em;
   margin:-2px 0 6px}
+/* Bảng chi tiết vật phẩm: hàng chỉ số hai cột, đọc được trên điện thoại. */
+.vp-nhan{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:2px 0 10px}
+.vp-chip{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10px;
+  background:rgba(0,0,0,.06);color:var(--ink-faint)}
+.vp-dong{display:flex;justify-content:space-between;gap:12px;padding:6px 0;
+  border-bottom:1px dashed rgba(0,0,0,.1);font-size:13px}
+.vp-dong:last-child{border-bottom:0}
+.vp-dong b{color:#2f6b3a;font-variant-numeric:tabular-nums}
+.pc-tag{display:inline-block;margin-left:5px;padding:1px 6px;border-radius:999px;
+  font-size:9.5px;font-weight:600;letter-spacing:.02em;border:1px solid transparent;
+  background:rgba(0,0,0,.05)}
+.pc-tag.pc-ha{color:#5f5f5f;border-color:#b9b9b9}
+.pc-tag.pc-trung{color:#2f6b80;border-color:#9dc3d1}
+.pc-tag.pc-thuong{color:#8a5f14;border-color:#d6b478}
+.pc-tag.pc-cuc{color:#7c2f96;border-color:#cba3da;background:rgba(142,63,168,.08)}
+.sys-row.xem-duoc{cursor:pointer}
+.sys-row.xem-duoc:active{background:rgba(0,0,0,.05)}
+.tl-viec.nguy-hiem{border-color:#b0453a}
+.tl-viec.nguy-hiem .ghi{color:#a03a30}
+.tl-chip-pc{display:inline-flex;flex-direction:column;align-items:flex-start;
+  gap:1px;line-height:1.25;text-align:left}
+.tl-chip-pc .ten{font-weight:600;font-size:12px}
+.tl-chip-pc .pc{font-size:10px;opacity:.75;letter-spacing:.02em}
+.tl-chip-pc .he{font-size:10px;opacity:.6}
+.tl-chip-pc .dang-mac{display:inline-block;margin-left:5px;padding:0 5px;
+  border-radius:999px;background:#2f6b3a;color:#fff;font-size:9px;font-weight:700;
+  letter-spacing:.04em;text-transform:uppercase;vertical-align:1px}
+/* Màu theo phẩm: nhìn một cái biết món nào xịn hơn. */
+.pc-ha{border-color:#8a8a8a}
+.pc-trung{border-color:#3f7f9a}
+.pc-thuong{border-color:#9a6b1f}
+.pc-cuc{border-color:#8e3fa8;box-shadow:0 0 0 1px rgba(142,63,168,.25) inset}
+.pc-ha .pc{color:#6b6b6b}.pc-trung .pc{color:#2f6b80}
+.pc-thuong .pc{color:#8a5f14}.pc-cuc .pc{color:#7c2f96;font-weight:600}
 .tl-bac{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;
   font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;
   background:rgba(0,0,0,.06);color:var(--ink-faint);vertical-align:1px}
@@ -953,6 +987,20 @@ body{
     <img class="cd-anh" id="cdAnh" alt="">
     <div class="muc">Mô tả</div>
     <div class="nd" id="cdMoTa">—</div>
+  </div>
+</div>
+
+<!-- CHI TIẾT VẬT PHẨM: bấm một món trong túi để biết nó là gì, dùng làm gì -->
+<div class="coduyen" id="vatPham">
+  <div class="card">
+    <button class="x" id="closeVatPham" title="Đóng" aria-label="Đóng">✕</button>
+    <div class="nhan">Vật phẩm</div>
+    <h2 id="vpTen">—</h2>
+    <div class="vp-nhan" id="vpNhan"></div>
+    <div class="muc">Công dụng</div>
+    <div class="nd" id="vpCongDung">—</div>
+    <div id="vpChiSo"></div>
+    <div class="nd" id="vpGia"></div>
   </div>
 </div>
 
@@ -2369,16 +2417,37 @@ function capNhatTrangThai(tt) {
   const tuiDo = tt.tui_do || [];
   const coDuyen = tuiDo.filter(v => v.co_duyen);
   const thuong = tuiDo.filter(v => !v.co_duyen);
+  // Đồ đang mặc phải nhìn ra ngay, và mỗi dòng bấm được để xem công dụng.
+  const dangMacTen = (() => {
+    const ma = (st.trang_bi || {}).phap_bao;
+    if (!ma) return null;
+    const pb = (Engine.TL_PHAP_BAO || []).find(x => x.ma === ma);
+    return pb ? { ten: pb.ten, pc: (st.trang_bi || {}).pham_chat } : null;
+  })();
   $("#dTuiDo").innerHTML = [...coDuyen, ...thuong].map(v => {
+    const laMac = dangMacTen && dangMacTen.ten === v.ten &&
+      (!v.pham_chat || !dangMacTen.pc || dangMacTen.pc === v.pham_chat);
+    const nhanMac = laMac ? '<b class="dang-mac">đang mặc</b>' : "";
+    const nhanPc = v.pham_chat
+      ? '<span class="pc-tag pc-' + esc(v.pham_chat) + '">' +
+        esc(Engine._pc_ten(v.pham_chat)) + "</span>" : "";
+    const tt = v.trang_thai ? '<span class="tt">' + esc(v.trang_thai) + "</span>" : "";
+    const mo = ' data-xem="' + esc(v.ten) + '" data-pc="' + esc(v.pham_chat || "") + '"';
     if (v.co_duyen) {
-      return '<div class="sys-row co-duyen" data-cd="' + esc(v.ten) + '">' +
-        '<span class="k">✦ ' + esc(v.ten) + (v.trang_thai ? '<span class="tt">' + esc(v.trang_thai) + "</span>" : "") + "</span>" +
+      return '<div class="sys-row co-duyen" data-cd="' + esc(v.ten) + '"' + mo + '>' +
+        '<span class="k">✦ ' + esc(v.ten) + nhanPc + tt + nhanMac + "</span>" +
         '<span class="v">×' + v.so + "</span></div>";
     }
-    return '<div class="sys-row"><span class="k">' + esc(v.ten) + '</span><span class="v">×' + v.so + "</span></div>";
+    return '<div class="sys-row xem-duoc"' + mo + '><span class="k">' + esc(v.ten) +
+      nhanPc + nhanMac + '</span><span class="v">×' + v.so + "</span></div>";
   }).join("") || "—";
   gan("#dTuiDo", "onclick", e => {
     const hang = e.target.closest(".co-duyen");
+    const xem = e.target.closest("[data-xem]");
+    if (xem && !(hang && e.target.closest(".tt"))) {
+      moVatPham(xem.dataset.xem, xem.dataset.pc || null);
+      return;
+    }
     if (hang) moCoDuyen(tuiDo.find(v => v.ten === hang.dataset.cd));
   });
   const npc = Object.entries(tt.npc || {});
@@ -2639,6 +2708,36 @@ function moCaiDat() {
 function dongCaiDat() { $("#caiDat").style.display = "none"; }
 
 // ---------------------------------------------------------- bảng thông tin cơ duyên
+// Bảng chi tiết: bấm một món là biết ngay nó để làm gì.
+function moVatPham(ten, phamChat) {
+  const d = Engine.tl_vat_chi_tiet(st, ten, phamChat || null);
+  if (d.loi) return;
+  $("#vpTen").textContent = d.ten;
+  const nhan = [];
+  if (d.pham_chat_ten) {
+    nhan.push('<span class="pc-tag pc-' + esc(d.pham_chat) + '">' +
+      esc(d.pham_chat_ten) + "</span>");
+  }
+  if (d.cap_ten) nhan.push('<span class="vp-chip">' + esc(d.cap_ten) + "</span>");
+  if (d.he) nhan.push('<span class="vp-chip">hệ ' + esc(TL_NHAN_HE[d.he] || d.he) + "</span>");
+  if (d.dang_mac) nhan.push('<b class="dang-mac">đang mặc</b>');
+  if (d.trang_thai) nhan.push('<span class="vp-chip">' + esc(d.trang_thai) + "</span>");
+  nhan.push('<span class="vp-chip">có ' + d.so + "</span>");
+  $("#vpNhan").innerHTML = nhan.join(" ");
+
+  $("#vpCongDung").textContent = d.cong_dung || "—";
+
+  const dong = Object.entries(d.chi_so || {})
+    .map(([k, v]) => '<div class="vp-dong"><span>' + esc(TL_NHAN_CS[k] || k) +
+      "</span><b>+" + v + "</b></div>").join("");
+  const khoa = d.khoa ? '<div class="tl-loi">Chưa dùng được: ' + esc(d.khoa) + "</div>" : "";
+  $("#vpChiSo").innerHTML = (dong || khoa)
+    ? '<div class="muc">Chỉ số</div>' + dong + khoa : "";
+
+  $("#vpGia").textContent = d.gia_ban ? "Bán được " + d.gia_ban + " bạc." : "";
+  $("#vatPham").classList.add("mo");
+}
+
 function moCoDuyen(v) {
   if (!v) return;
   $("#cdTen").textContent = v.ten;
@@ -2776,6 +2875,13 @@ function gan(sel, ev, fn) {
 let tlDangMo = false;
 let tlManCon = null;   // null = màn Động phủ; "san" | "dan" | "cho" | "do_la" = màn phụ
 let tlKqHtml = "";     // kết quả của lần bấm trước — giữ lại qua mỗi lần vẽ lại
+// Tên chỉ số hiện cho người chơi đọc, không phải tên biến.
+const TL_NHAN_CS = {tan_cong: "tấn công", phong_thu: "phòng thủ", bao_kich: "bạo kích",
+  chi_mang: "chí mạng", xuyen_giap: "xuyên giáp", toc_do: "tốc độ",
+  tu_vi: "tu vi", sinh_luc: "sinh lực", sat_thuong: "sát thương"};
+// Mã hệ là tiếng Việt không dấu trong dữ liệu; hiện ra phải có dấu mới đọc được.
+const TL_NHAN_HE = {kim: "kim", moc: "mộc", thuy: "thủy", hoa: "hỏa", tho: "thổ",
+  loi: "lôi", phong: "phong", bang: "băng", doc: "độc"};
 let tlPhuChon = null;  // mã phù lục đang chọn cho trận tới (chỉ 1, dùng là mất)
 let tlBuffChon = null; // "kiem_linh" | "tuyet_co" — người bạn ra tay
 
@@ -2922,11 +3028,17 @@ function tlKhoiTrangBi() {
       esc(bacTran) + "</div>" +
       '<div class="tl-dong">';
     for (const pb of dsPb) {
-      const on = dangMac && dangMac.ma === pb.ma;
-      // Hiện cả cấp bậc để người chơi biết món này thuộc tầng nào trong truyện.
-      h += '<button class="tl-chip' + (on ? " on" : "") + '" data-pb="' + pb.ma + '">' +
-        esc(pb.ten) + '<span class="he">' + esc(pb.he.toUpperCase()) +
-        " · " + esc((pb.cap_ten || "")) + "</span></button>";
+      const on = !!pb.dang_mac;
+      // Mỗi phẩm chất là một chip riêng: hạ phẩm và cực phẩm KHÔNG gộp làm một.
+      const cs = Object.entries(pb.chi_so || {})
+        .map(([k, v]) => "+" + v + " " + (TL_NHAN_CS[k] || k)).join(", ");
+      const heNhan = pb.he ? "hệ " + (TL_NHAN_HE[pb.he] || pb.he) : "";
+      h += '<button class="tl-chip tl-chip-pc pc-' + esc(pb.pham_chat) + (on ? " on" : "") +
+        '" data-pb="' + esc(pb.ma) + '" data-pc="' + esc(pb.pham_chat) + '">' +
+        '<span class="ten">' + esc(pb.ten) + (on ? '<b class="dang-mac">đang mặc</b>' : "") +
+        "</span>" +
+        '<span class="pc">' + esc(pb.pham_chat_ten) + " · ×" + pb.so + "</span>" +
+        '<span class="he">' + esc(cs || heNhan) + "</span></button>";
     }
     if (dangMac) h += '<button class="tl-chip" data-pb="">Tháo</button>';
     h += "</div></div>";
@@ -2965,7 +3077,7 @@ function tlKhoiTrangBi() {
 function tlGanTrangBi() {
   document.querySelectorAll("#tlThan [data-pb]").forEach(b => {
     b.onclick = () => {
-      const r = Engine.tl_mac(st, b.dataset.pb || null);
+      const r = Engine.tl_mac(st, b.dataset.pb || null, b.dataset.pc || null);
       if (r.loi) { tlKqHtml = '<div class="tl-loi">' + esc(r.loi) + "</div>"; }
       else tlKqHtml = '<div class="tl-kq">' + tlThongBao(r.thong_bao) + "</div>";
       tlCapNhat(); tlNap();
@@ -3084,19 +3196,35 @@ function tlManCho() {
   let h = '<div class="tl-nhan">CHỢ BÁN</div>';
   for (const hh of ds) {
     const nhan = hh.bac_ten ? '<span class="tl-bac">' + esc(hh.bac_ten) + "</span>" : "";
-    h += '<button class="tl-viec" data-mua="' + hh.ma + '">' +
-      '<span class="trai"><span class="ten">' + esc(hh.ten) + nhan + "</span>" +
-      '<span class="ghi">' + esc(hh.mo_ta) + "</span></span>" +
+    const pcNhan = hh.pham_chat_ten
+      ? '<span class="tl-bac pc-tag pc-' + esc(hh.pham_chat) + '">' +
+        esc(hh.pham_chat_ten) + "</span>" : "";
+    // Hiện chỉ số ngay trên hàng: người chơi thấy rõ trả thêm bạc được gì.
+    const cs = hh.chi_so ? Object.entries(hh.chi_so)
+      .map(([k, v]) => "+" + v + " " + (TL_NHAN_CS[k] || k)).join(", ") : "";
+    h += '<button class="tl-viec" data-mua="' + esc(hh.ma) + '">' +
+      '<span class="trai"><span class="ten">' + esc(hh.ten) + nhan + pcNhan + "</span>" +
+      '<span class="ghi">' + esc(cs || hh.mo_ta) + "</span></span>" +
       '<span class="gia">1 ngày · ' + hh.gia + " bạc</span></button>";
   }
   // Bán lại: chỉ hiện thứ đang có trong túi, kèm giá bán để biết trước khi bấm.
   const ban = Engine.tl_ban_duoc(st);
   if (ban.length) {
     h += '<div class="tl-nhan">BÁN LẠI — thứ ngươi có trong túi</div>';
+    const dangMacMa = (st.trang_bi || {}).phap_bao;
+    const dangMacPc = (st.trang_bi || {}).pham_chat;
     for (const v of ban) {
-      h += '<button class="tl-viec ban" data-ban="' + esc(v.ten) + '">' +
-        '<span class="trai"><span class="ten">' + esc(v.ten) + " ×" + v.so + "</span>" +
-        '<span class="ghi">Bán 1 cái</span></span>' +
+      const pb = Engine.TL_PHAP_BAO.find(x => x.ten === v.ten);
+      const laDangMac = pb && dangMacMa === pb.ma && (!v.pham_chat || dangMacPc === v.pham_chat);
+      const pcNhan = v.pham_chat_ten
+        ? '<span class="tl-bac pc-tag pc-' + esc(v.pham_chat) + '">' +
+          esc(v.pham_chat_ten) + "</span>" : "";
+      // Bán món đang mặc là mất chỉ số ngay — phải nói trước khi bấm.
+      const canh = laDangMac ? " · ĐANG MẶC, bán là mất chỉ số" : "";
+      h += '<button class="tl-viec ban' + (laDangMac ? " nguy-hiem" : "") +
+        '" data-ban="' + esc(v.ten) + '" data-pc="' + esc(v.pham_chat || "") + '">' +
+        '<span class="trai"><span class="ten">' + esc(v.ten) + pcNhan + " ×" + v.so + "</span>" +
+        '<span class="ghi">Bán 1 cái' + esc(canh) + "</span></span>" +
         '<span class="gia">1 ngày · +' + v.gia + " bạc</span></button>";
     }
   } else {
@@ -3119,7 +3247,7 @@ function tlGanCho() {
   });
   document.querySelectorAll("#tlThan [data-ban]").forEach(b => {
     b.onclick = () => {
-      const r = Engine.tl_ban(st, b.dataset.ban, 1);
+      const r = Engine.tl_ban(st, b.dataset.ban, 1, b.dataset.pc || null);
       if (r.loi) { $("#tlChoKq").innerHTML = '<div class="tl-loi">' + esc(r.loi) + "</div>"; return; }
       tlKqHtml = '<div class="tl-kq">' + tlThongBao(r.thong_bao) + "</div>";
       tlCapNhat(); tlNap();
@@ -3294,6 +3422,10 @@ gan("#nutKeAI", "onclick", () => { keTieng("bam"); doiKeAI(); });
 gan("#openCaiDat", "onclick", moCaiDat);
 gan("#closeCaiDat", "onclick", dongCaiDat);
 gan("#closeCoDuyen", "onclick", dongCoDuyen);
+gan("#closeVatPham", "onclick", () => $("#vatPham").classList.remove("mo"));
+gan("#vatPham", "onclick", e => {
+  if (e.target.id === "vatPham") $("#vatPham").classList.remove("mo");
+});
 gan("#closeSceneLb", "onclick", dongAnhLon);
 gan("#luuKey", "onclick", luuKey);
 gan("#xoaKey", "onclick", () => { $("#oKey").value = ""; luuKey(); });

@@ -1469,7 +1469,9 @@ _ch1["chuong"] = 1
 _ch1["bac"] = 999
 _vk1 = [h for h in _E.tl_cho(_ch1) if h.get("la_phap_bao")]
 check("chương 1 chỉ bán phàm khí", all(h["cap"] == 1 for h in _vk1), True)
-check("chương 1 có đúng 3 món phàm khí", len(_vk1), 3)
+check("chương 1 có 3 món phàm khí, mỗi món 4 phẩm", len(_vk1), 12)
+check("chương 1 có đủ 3 tên món", len({h["ten"] for h in _vk1}), 3)
+check("chương 1 bày đủ 4 phẩm chất", len({h["pham_chat"] for h in _vk1}), 4)
 _ch2 = _E.trang_thai_moi("B2", "tán tu", "tan_tu")
 _ch2["chuong"] = 2
 _ch2["bac"] = 999
@@ -1483,6 +1485,89 @@ _check_mac = _E._nhan_vat(_ch1, {"ten": "Lôi Đình Chùy", "so": 1})
 check("chương 1 không mặc được linh khí",
       _E.tl_mac(_ch1, "loi_dinh_chuy").get("loi") is not None, True)
 check("tên bậc đọc được", _E.TL_BAC_VU_KHI[2], "Linh khí")
+
+# --- Phẩm chất: cùng một món, bốn đẳng cấp khác chỉ số ---
+_pc1 = _E.trang_thai_moi("PC1", "tán tu", "tan_tu")
+_pc1["chuong"] = 2
+_E.vao_dong(_pc1)
+_pc1["bac"] = 999
+_h = {h["pham_chat"]: h for h in _E.tl_cho(_pc1)
+      if h.get("la_phap_bao") and h["ten"] == "Thạch Giáp Thuẫn"}
+check("chợ bày đủ 4 phẩm chất", sorted(_h), ["cuc", "ha", "thuong", "trung"])
+check("phẩm cao hơn thì phòng thủ cao hơn",
+      [_h[p]["chi_so"]["phong_thu"] for p in ("ha", "trung", "thuong", "cuc")],
+      [4, 6, 8, 11])
+check("phẩm cao hơn thì giá cao hơn",
+      [_h[p]["gia"] for p in ("ha", "trung", "thuong", "cuc")], [6, 10, 14, 19])
+
+# Hai món cùng tên khác phẩm là HAI dòng trong túi, không gộp
+_pc2 = _E.trang_thai_moi("PC2", "tán tu", "tan_tu")
+_pc2["chuong"] = 2
+_E.vao_dong(_pc2)
+_E._nhan_vat(_pc2, {"ten": "Thạch Giáp Thuẫn", "so": 2, "pham_chat": "ha"})
+_E._nhan_vat(_pc2, {"ten": "Thạch Giáp Thuẫn", "so": 1, "pham_chat": "cuc"})
+_ds = _E.tl_phap_bao_co(_pc2)
+check("hạ phẩm và cực phẩm là hai dòng riêng", len(_ds), 2)
+check("mỗi dòng ghi đúng phẩm", {x["pham_chat"] for x in _ds}, {"ha", "cuc"})
+check("mỗi dòng ghi đúng số lượng",
+      {x["pham_chat"]: x["so"] for x in _ds}, {"ha": 2, "cuc": 1})
+check("mỗi dòng có chỉ số riêng",
+      {x["pham_chat"]: x["chi_so"]["phong_thu"] for x in _ds}, {"ha": 4, "cuc": 11})
+
+# Mặc không chỉ định phẩm thì lấy món tốt nhất
+_E.tl_mac(_pc2, "thach_giap_thuong")
+check("mặc mặc định lấy phẩm cao nhất", _pc2["trang_bi"]["pham_chat"], "cuc")
+check("chỉ số theo phẩm đang mặc", _E._cs_hieu_dung(_pc2)["phong_thu"], 13)
+check("dòng đang mặc được đánh dấu",
+      [x["pham_chat"] for x in _E.tl_phap_bao_co(_pc2) if x["dang_mac"]], ["cuc"])
+_E.tl_mac(_pc2, "thach_giap_thuong", "ha")
+check("mặc chỉ định phẩm hạ", _E._cs_hieu_dung(_pc2)["phong_thu"], 6)
+
+# Bán đồ đang mặc: mất chỉ số ngay, không giữ được mã cũ
+_pc3 = _E.trang_thai_moi("PC3", "tán tu", "tan_tu")
+_pc3["chuong"] = 2
+_E.vao_dong(_pc3)
+_E._nhan_vat(_pc3, {"ten": "Thạch Giáp Thuẫn", "so": 1, "pham_chat": "trung"})
+_E.tl_mac(_pc3, "thach_giap_thuong", "trung")
+check("mặc xong có cộng phòng thủ", _E._cs_hieu_dung(_pc3)["phong_thu"], 8)
+_r = _E.tl_ban(_pc3, "Thạch Giáp Thuẫn", 1, "trung")
+check("bán được đồ đang mặc", _r.get("ok"), True)
+check("bán đồ đang mặc thì tháo ra", _pc3["trang_bi"]["phap_bao"], None)
+check("bán đồ đang mặc thì MẤT chỉ số", _E._cs_hieu_dung(_pc3)["phong_thu"], 2)
+check("câu báo nói rõ đã tháo",
+      any("đã tháo" in d for d in _r["thong_bao"]), True)
+
+# Bán còn 1 cái dự phòng thì KHÔNG tháo
+_pc4 = _E.trang_thai_moi("PC4", "tán tu", "tan_tu")
+_pc4["chuong"] = 2
+_E.vao_dong(_pc4)
+_E._nhan_vat(_pc4, {"ten": "Thạch Giáp Thuẫn", "so": 2, "pham_chat": "trung"})
+_E.tl_mac(_pc4, "thach_giap_thuong", "trung")
+_E.tl_ban(_pc4, "Thạch Giáp Thuẫn", 1, "trung")
+check("còn cái dự phòng thì vẫn đang mặc", _pc4["trang_bi"]["phap_bao"],
+      "thach_giap_thuong")
+check("còn dự phòng thì vẫn giữ chỉ số", _E._cs_hieu_dung(_pc4)["phong_thu"], 8)
+
+# Bảng chi tiết: mỗi loại vật phẩm phải nói được công dụng
+_pc5 = _E.trang_thai_moi("PC5", "tán tu", "tan_tu")
+_pc5["chuong"] = 2
+_E.vao_dong(_pc5)
+for _v in ({"ten": "Thạch Giáp Thuẫn", "so": 1, "pham_chat": "thuong"},
+           {"ten": "Tụ Khí Đan", "so": 1},
+           {"ten": "Bạo Viêm Phù", "so": 1},
+           {"ten": "Nanh sói", "so": 3}):
+    _E._nhan_vat(_pc5, _v)
+check("chi tiết pháp bảo nói rõ công dụng",
+      "Mặc để cộng chỉ số" in _E.tl_vat_chi_tiet(_pc5, "Thạch Giáp Thuẫn")["cong_dung"], True)
+check("chi tiết pháp bảo có chỉ số theo phẩm",
+      _E.tl_vat_chi_tiet(_pc5, "Thạch Giáp Thuẫn")["chi_so"]["phong_thu"], 8)
+check("chi tiết đan nói rõ uống được",
+      "Uống" in _E.tl_vat_chi_tiet(_pc5, "Tụ Khí Đan")["cong_dung"], True)
+check("chi tiết phù lục nói rõ dùng trước trận",
+      "trước khi đánh" in _E.tl_vat_chi_tiet(_pc5, "Bạo Viêm Phù")["cong_dung"], True)
+check("chi tiết nguyên liệu nói rõ bán được",
+      "Nguyên liệu" in _E.tl_vat_chi_tiet(_pc5, "Nanh sói")["cong_dung"], True)
+check("chi tiết ghi giá bán", _E.tl_vat_chi_tiet(_pc5, "Nanh sói")["gia_ban"] is not None, True)
 
 # --- Lớp 3: phù lục ---
 _cd6 = _E.trang_thai_moi("CD6", "tán tu", "tan_tu")

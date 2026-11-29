@@ -6,6 +6,24 @@
 
 ---
 
+## ✅ XONG 2026-11-17 (tiếp 2) — Phẩm chất, nhãn "đang mặc", bấm xem chi tiết
+
+| Việc bạn hỏi | Trước | Sau |
+|---|---|---|
+| Lượm 2 Thạch Giáp Thuẫn có đeo cả 2? | **Không** — 1 ô, cái kia dự phòng. Nhưng túi gộp thành "×2", mất dấu món quý | hai phẩm khác nhau là **hai dòng riêng**, ghi rõ phẩm |
+| Phân biệt món đang mặc | không có dấu gì | nhãn **"đang mặc"** xanh, cả trong túi và trên chip |
+| Bấm vào vật phẩm xem công dụng | chỉ có cái tên | **bảng chi tiết**: là gì, công dụng, chỉ số, giá bán |
+| Đẳng cấp trong cùng một món | một bộ chỉ số cố định | **hạ / trung / thượng / cực phẩm** — chỉ số và giá tăng theo |
+
+Ví dụ Thạch Giáp Thuẫn: hạ +4 phòng thủ (6 bạc) → trung +6 (10) → thượng +8 (14) →
+cực +11 (19). Áp cho cả pháp bảo, đan dược, phù lục.
+
+**Lỗi tìm ra khi kiểm:** bán cái khiên **đang mặc** thì chỉ số +6 vẫn còn — bán lấy bạc
+mà vẫn giữ chỉ số. Đã sửa theo lựa chọn của bạn: bán vẫn được, nhưng **mất chỉ số
+ngay** và có câu báo rõ.
+
+**Test:** Python **388 đạt** (thêm 24 phép kiểm) · JS **295 đạt** (thêm 18).
+
 ## ✅ XONG 2026-11-17 (tiếp) — Vũ khí: bán được, mua được, tự mặc, phân bậc
 
 | Việc bạn báo | Trước | Sau |
