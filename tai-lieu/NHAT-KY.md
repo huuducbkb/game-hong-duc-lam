@@ -8,6 +8,95 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Chợ theo cảnh giới THẬT + vật phẩm truyện tặng dùng được + NPC chết
+
+Ba lỗi người chơi nêu, gộp một lượt vì cùng gốc: **dữ liệu và giao diện nói một
+đằng, luật chơi làm một nẻo**.
+
+### 1. Trần chợ phải là min(trần chương, cảnh giới thật)
+
+Chốt phương án (1a) với người dùng. Trước đây chợ chỉ so với **trần chương**, nên
+nhân vật Luyện Khí vào chương 3 vẫn thấy đồ Trúc Cơ — trái hẳn luật "cảnh giới,
+không phải tầng" đã chốt ở mục trước. Nay:
+
+- `_tran_canh_gioi_chuong(chuong)` chỉ trả **trần của riêng chương**, `None` khi
+  chương chưa khai. Bỏ fallback đoán "Kết Đan" — chính cái đoán đó làm chương 3
+  mở toang đồ Kết Đan.
+- `_tran_canh_gioi_hieu_dung(state)` = thấp hơn giữa trần chương và cảnh giới
+  người chơi. `_hop_canh_gioi(mon, state)` so món với trần hiệu dụng.
+
+Số đo (bạc 99999, cùng một bảng chạy cả Python và JS, **0 lệch**):
+
+| Chương | Cảnh giới người chơi | Trần hiệu dụng | Số món | Có Tử Điện Đao? |
+|---|---|---|---|---|
+| 2 | Luyện Khí tầng 3 | Luyện Khí | 36 | không |
+| 3 | Luyện Khí tầng 3 | Luyện Khí | 36 | không |
+| 3 | Trúc Cơ tầng 1 | Trúc Cơ | 40 | **có** |
+| 4 | Kết Đan tầng 1 | Kết Đan | 41 | có |
+| 5 | Luyện Khí tầng 3 | Luyện Khí | 36 | không |
+
+Mua Tử Điện Đao khi còn Luyện Khí ở chương 3 bị chặn kèm lý do đọc được:
+*"Tử Điện Đao là Linh khí của Trúc Cơ kỳ — cảnh giới hiện tại chưa dùng được"*.
+
+### 2. Sáu vật phẩm truyện tặng nằm chết trong túi
+
+Chợ không bán chúng, chúng không nằm trong `TL_CONG_THUC` hay `TL_CHO_HANG`, nên
+`tl_vat_chi_tiet` rơi vào nhánh cuối và gán mô tả **"Nguyên liệu — bán lấy bạc"**
+trong khi giá là `null`. Người chơi bấm vào thấy một câu sai, và không dùng được gì.
+
+Thêm hai bảng khai báo, cả Python và JS:
+
+- `TL_VAT_DUNG` — vật tiêu hao: `Gói thuốc phòng thân` (uống, hồi 18 sinh lực),
+  `Phù lục chưa dùng` và `Tráo phù chưa dùng` (chọn ở ô Phù lục, +14 sát thương hệ
+  hỏa một trận). Phù nhặt trong truyện không ghi hệ nên khai hệ hỏa cho khớp câu
+  chuyện "một luồng nóng quất ngang vai".
+- `TL_VAT_COT_TRUYEN` — vật cốt truyện, **không** bán, **không** tiêu hao:
+  `Hồng Trần Kiếm Hạp`, `Ngọc cốt bí ẩn`, `Thăng Tiên Lệnh`. Mỗi món có mô tả thật
+  lấy từ chính đoạn truyện đã tặng nó.
+
+Nối vào ba chỗ: `tl_uong` (uống được), `tl_dan_uong_duoc` (hiện nút uống),
+`tl_danh` (ném phù truyện như phù chợ). `tl_vat_chi_tiet` trả `loai` là `vat_dung`
+hoặc `cot_truyen` thay vì `khác`.
+
+Số đo hai bên khớp: uống Gói thuốc phòng thân `sinh_lực 20 → 26`, món mất, uống
+lại báo *"Không có Gói thuốc phòng thân trong túi"*; ném phù ra dòng
+*"Ngươi ném Phù lục chưa dùng — +14 sát thương hệ hỏa"*. Chi tiết vật phẩm:
+`vat_dung | {sinh_luc:18} | ["uống"]`, `cot_truyen | {} | []`.
+
+Câu "Ngươi ném …" trước in ra hai dấu cách khi món không có phẩm chất — sửa luôn.
+
+### 3. NPC đã chết vẫn hiện như còn sống
+
+Mạc Đại Phu chết ở cổng đông từ chương 1, nhưng sổ NPC vẫn vẽ thẻ bình thường với
+thanh hảo cảm, và `_gap_npc`/`_doi_hao_cam` vẫn cho hảo cảm tăng.
+
+Thêm cờ `da_chet` + hàm `_npc_chet`, và khoá hiệu ứng `npc_chet` (danh sách tên)
+đọc trong `_ap_hieu_ung`. Giữ NPC trong sổ để người chơi còn nhớ đã gặp ai, nhưng:
+
+- `_gap_npc` không tính lại `thai_do` khi đã chết; `_doi_hao_cam` trả
+  *"… đã chết — hảo cảm không đổi"* và không đụng số.
+- UI: thẻ mờ, khung đứt nét, tên gạch ngang, ẩn thanh hảo cảm và ẩn điểm số.
+
+Khai `npc_chet: ["Mạc Đại Phu"]` ở **hai** đoạn mở chương 2 — `c2_d01` (nhánh tán
+tư) và `c2_p01` (nhánh môn phái) — vì mỗi nhánh vào chương bằng một đoạn khác nhau.
+
+Lưu ý: bản lưu cũ đã đi qua `c2_p01` rồi thì cờ này **không áp lại**. Người dùng
+đã chốt là chơi lại từ đầu, nên không viết bước vá save.
+
+### 4. Test
+
+`game/_test_api.py`: **473 đạt, 1 hỏng**. `game/_test_engine.js`: **365 đạt, 0 hỏng**.
+Cái hỏng duy nhất là test bàn giao tài liệu — chính mục này là thứ nó đòi.
+
+Hai test cũ khẳng định luật cũ "chương 3 bày được đồ Trúc Cơ" với nhân vật còn
+Luyện Khí. Đã tách thành hai vế đúng luật mới: Luyện Khí ở chương 3 thì **không**
+thấy Tử Điện Đao, Trúc Cơ tầng 1 ở chương 3 thì **có** — sửa ở cả hai bộ test.
+
+File đã đổi: `game/engine.py`, `docs/game/engine.js`, `docs/game/play.html`,
+`game/chapters/chuong2.json`, `docs/game/du-lieu/chuong2.json`,
+`game/_test_api.py`, `game/_test_engine.js`.
+
+
 ## 2026-11-17 · Chợ chia nhóm thu gọn được + đồ chia theo cảnh giới (không theo tầng)
 
 Người chơi chương 2 than chợ dài, phải cuộn mãi mới thấy đồ mới; và chương 1 vẫn

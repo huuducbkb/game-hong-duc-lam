@@ -42,7 +42,10 @@
           "Hồng Trần": {
             "hao_cam": 100
           }
-        }
+        },
+        "npc_chet": [
+          "Mạc Đại Phu"
+        ]
       }
     },
     {
@@ -1809,7 +1812,10 @@
           "Tuyết Cơ": {
             "hao_cam": 100
           }
-        }
+        },
+        "npc_chet": [
+          "Mạc Đại Phu"
+        ]
       }
     },
     {

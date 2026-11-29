@@ -1589,12 +1589,19 @@ for _ch in (1, 2):
           _E.tl_mua(_s, "tu_dien_dao|ha").get("loi") is not None, True)
     check(f"chương {_ch} không mua được Trúc Cơ Đan",
           _E.tl_mua(_s, "truc_co_dan|ha").get("loi") is not None, True)
-# Chương 3 (trần Trúc Cơ) mới bày đồ Trúc Cơ, nhưng vẫn không có đồ Kết Đan.
+# Chương 3 (trần Trúc Cơ) mới bày đồ Trúc Cơ, nhưng chỉ khi người chơi ĐÃ ở
+# Trúc Cơ — trần chợ là min(trần chương, cảnh giới thật), không phải chỉ trần chương.
 _s3 = _E.trang_thai_moi("CG3", "tán tu", "tan_tu")
 _s3["chuong"] = 3
 _s3["bac"] = 99999
 _ten3 = {h["ten"] for h in _E.tl_cho(_s3)}
-check("chương 3 bày được đồ Trúc Cơ", "Tử Điện Đao" in _ten3, True)
+check("chương 3 với Luyện Khí KHÔNG bày đồ Trúc Cơ", "Tử Điện Đao" in _ten3, False)
+_s3b = _E.trang_thai_moi("CG3b", "tán tu", "tan_tu")
+_s3b["chuong"] = 3
+_s3b["bac"] = 99999
+_s3b["canh_gioi"] = "Trúc Cơ tầng 1"
+_ten3b = {h["ten"] for h in _E.tl_cho(_s3b)}
+check("chương 3 với Trúc Cơ bày được đồ Trúc Cơ", "Tử Điện Đao" in _ten3b, True)
 check("chương 3 vẫn KHÔNG bày đồ Kết Đan", "Kim Đan Chung" in _ten3, False)
 check("mọi món trong chợ đều khai cảnh giới",
       all(h.get("canh_gioi_can") for h in _E.tl_cho(_s3)), True)

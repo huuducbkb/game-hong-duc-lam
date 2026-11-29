@@ -55,15 +55,29 @@
     return i < 0 ? 0 : i;
   }
 
+  // Trả null khi chương chưa khai. Trước đây đoán "Kết Đan", nên chương 3
+  // (chưa viết) mở toang đồ Kết Đan và Luyện Khí mua được Tử Điện Đao của Trúc Cơ.
   function _tran_canh_gioi_chuong(chuong) {
     const tran = TRAN_CANH_GIOI[parseInt(chuong || 1, 10)];
-    return tran ? _canh_gioi_goc(tran) : CANH_GIOI_GOC[3];
+    return tran ? _canh_gioi_goc(tran) : null;
   }
 
-  // Món có cảnh giới tối thiểu vượt trần cảnh giới của chương thì KHÔNG bày bán.
-  function _hop_canh_gioi(mon, chuong) {
+  // Trần hiệu dụng = thấp hơn giữa trần chương (nếu khai) và cảnh giới người chơi.
+  // Trần chương chỉ là thứ thay thế cho "vùng này bán tới đâu"; luật thật là cảnh
+  // giới người chơi. Lấy cả hai nên chương 2 vẫn không bày đồ Trúc Cơ, và Luyện
+  // Khí ở chương 3+ cũng không thấy đồ Trúc Cơ. Chương chưa khai trần thì chỉ còn
+  // cảnh giới người chơi — không đoán.
+  function _tran_canh_gioi_hieu_dung(state) {
+    const ungVien = [_thu_hang_canh_gioi(state && state.canh_gioi)];
+    const tranChuong = _tran_canh_gioi_chuong(state && state.chuong);
+    if (tranChuong !== null) ungVien.push(_thu_hang_canh_gioi(tranChuong));
+    return CANH_GIOI_GOC[Math.min(...ungVien)];
+  }
+
+  // Món có cảnh giới tối thiểu vượt trần hiệu dụng thì KHÔNG bày bán.
+  function _hop_canh_gioi(mon, state) {
     return _thu_hang_canh_gioi(mon && mon.canh_gioi_can) <=
-      CANH_GIOI_GOC.indexOf(_tran_canh_gioi_chuong(chuong));
+      CANH_GIOI_GOC.indexOf(_tran_canh_gioi_hieu_dung(state));
   }
 
   const TL_VIEC = {
@@ -313,6 +327,34 @@
       mo_ta: "Ánh kim: +12 sát thương hệ kim." },
   ];
 
+  // Vật phẩm TRUYỆN tặng: chợ không bán, không nằm trong TL_CONG_THUC / TL_CHO_HANG,
+  // nên trước đây rơi vào túi là nằm chết — mô tả ghi "dùng được" mà bấm không được.
+  const TL_VAT_DUNG = [
+    { ten: "Gói thuốc phòng thân", sinh_luc: 18,
+      mo_ta: "Gói thuốc bắc Mạc Đại Phu đưa. Hồi 18 sinh lực." },
+    // Phù nhặt trong truyện không ghi hệ — khai hệ hỏa cho khớp chuyện
+    // "một luồng nóng quất ngang vai".
+    { ten: "Phù lục chưa dùng", he: "hoa", sat_thuong: 14,
+      mo_ta: "Tấm phù đoạt được từ kẻ định giết mình. +14 sát thương một trận." },
+    { ten: "Tráo phù chưa dùng", he: "hoa", sat_thuong: 14,
+      mo_ta: "Tấm phù đoạt được trong lúc hỗn chiến. +14 sát thương một trận." },
+  ];
+
+  // Vật phẩm CỐT TRUYỆN: không bán, không tiêu hao, không phải nguyên liệu. Mô tả
+  // trong truyện đã nói rõ công dụng dài hạn; hiện "nguyên liệu — bán lấy bạc" là
+  // sai, và giá còn là null nên bán cũng không được. Chỉ khai để hiện đúng nghĩa.
+  const TL_VAT_COT_TRUYEN = [
+    { ten: "Hồng Trần Kiếm Hạp",
+      cong_dung: "Cặp kiếm dài–ngắn trong hộp gỗ đen, chứa kiếm linh ngàn năm. " +
+        "Kiếm linh theo ngươi từ chương 1; hộp chỉ để chứa, không dùng một lần." },
+    { ten: "Ngọc cốt bí ẩn",
+      cong_dung: "Khối ngọc lạnh buốt, phong ấn một phân thân nữ tu Hợp Hoan Tông. " +
+        "Là chỗ Tuyết Cơ trú trong những đêm đầu — không bán, không tiêu được." },
+    { ten: "Thăng Tiên Lệnh",
+      cong_dung: "Lệnh bài cho phép bái nhập thẳng một trong Thất Đại Môn Phái, " +
+        "không khảo hạch, không xét linh căn. Cả Thái Nam Cốc chỉ có ba tấm." },
+  ];
+
   function _he_he_so(he_tc, he_pt) {
     if (!he_tc || !he_pt) return 1;
     if (KHAC_CHE[he_tc] === he_pt) return 1.5;
@@ -457,6 +499,17 @@
   function tl_uong(state, ten, pham_chat) {
     const ct0 = TL_CONG_THUC.find((c) => c.ten === ten);
     if (!ct0) {
+      // Vật phẩm TRUYỆN tặng: không phải đan, không bán ở chợ, nhưng mô tả đã hứa
+      // "dùng để hồi phục sinh lực" thì phải dùng được thật.
+      const vat = TL_VAT_DUNG.find((x) => ten === x.ten);
+      if (vat) {
+        if (_tl_co(state, vat.ten) < 1) return { loi: `Không có ${vat.ten} trong túi` };
+        if (!vat.sinh_luc) return { loi: `${vat.ten} dùng trong trận, không uống được` };
+        _tl_bot(state, vat.ten, 1);
+        const tb = [`Dùng ${vat.ten}.`].concat(_ap_hieu_ung(state, { sinh_luc: vat.sinh_luc }));
+        _ghi_nhat_ky(state, `dùng ${vat.ten}`);
+        return { ok: true, thong_bao: tb, chi_so: _tl_chi_so(state) };
+      }
       // Đồ ăn chợ phàm nhân cũng dùng được — mua về rồi không ăn được thì vô nghĩa.
       const doAn = TL_CHO_HANG.find((h) => h.dung && (ten === h.ten || ten === h.ma));
       if (!doAn) return { loi: `${ten} không phải đan uống được` };
@@ -507,6 +560,15 @@
       ra.push({ ten: h.ten, so, ma: h.ma, pham_chat: null, pham_chat_ten: null,
         tu_vi: h.dung.tu_vi || 0, sinh_luc: h.dung.sinh_luc || 0,
         than_niem: h.dung.than_niem || 0, mo_ta: h.mo_ta || "" });
+    }
+    // Vật phẩm truyện tặng hồi sinh lực (Gói thuốc phòng thân). Phù nhặt trong
+    // truyện thì vào danh sách phù của trận, không phải danh sách uống.
+    for (const vat of TL_VAT_DUNG) {
+      if (!vat.sinh_luc) continue;
+      const so = _tl_co(state, vat.ten);
+      if (so < 1) continue;
+      ra.push({ ten: vat.ten, so, ma: vat.ten, pham_chat: null, pham_chat_ten: null,
+        tu_vi: 0, sinh_luc: vat.sinh_luc, than_niem: 0, mo_ta: vat.mo_ta || "" });
     }
     return ra;
   }
@@ -1034,13 +1096,21 @@
     let phu_pc = null;
     if (dung_phu) {
       phu = TL_PHU_LUC.find((x) => x.ma === dung_phu);
-      if (!phu) return { loi: "Phù lục không có" };
-      if (_tl_co(state, phu.ten) < 1) return { loi: `Không có ${phu.ten} trong túi` };
-      // Dùng tấm phẩm CAO NHẤT đang có: ném phù là cố ý, phải mạnh nhất.
-      const co_phu = state.tui_do.filter((v) => v.ten === phu.ten && (v.so || 0) > 0);
-      phu_pc = co_phu.slice().sort((a, b) =>
-        _pc(b.pham_chat).he_so - _pc(a.pham_chat).he_so)[0].pham_chat;
-      phu = _phu_theo_ten_va_pham(phu.ten, phu_pc);
+      if (!phu) {
+        // Phù nhặt trong truyện: khai trong TL_VAT_DUNG, không có phẩm chất.
+        const vat = TL_VAT_DUNG.find((x) => x.sat_thuong && dung_phu === x.ten);
+        if (!vat) return { loi: "Phù lục không có" };
+        if (_tl_co(state, vat.ten) < 1) return { loi: `Không có ${vat.ten} trong túi` };
+        phu = { ten: vat.ten, he: vat.he || "hoa", sat_thuong: vat.sat_thuong,
+          pham_chat_ten: "" };
+      } else {
+        if (_tl_co(state, phu.ten) < 1) return { loi: `Không có ${phu.ten} trong túi` };
+        // Dùng tấm phẩm CAO NHẤT đang có: ném phù là cố ý, phải mạnh nhất.
+        const co_phu = state.tui_do.filter((v) => v.ten === phu.ten && (v.so || 0) > 0);
+        phu_pc = co_phu.slice().sort((a, b) =>
+          _pc(b.pham_chat).he_so - _pc(a.pham_chat).he_so)[0].pham_chat;
+        phu = _phu_theo_ten_va_pham(phu.ten, phu_pc);
+      }
     }
 
     _tl_ghi(state, `đánh ${thu.ten}`, TL_VIEC.san.ngay);
@@ -1052,7 +1122,7 @@
       cs_minh.tan_cong = (cs_minh.tan_cong || 0) + phu.sat_thuong;
       cs_minh.he = phu.he;
       _tl_bot(state, phu.ten, 1, phu_pc);
-      dong.push(`Ngươi ném ${phu.ten} ${phu.pham_chat_ten} — ` +
+      dong.push(`Ngươi ném ${phu.ten}${phu.pham_chat_ten ? " " + phu.pham_chat_ten : ""} — ` +
         `+${phu.sat_thuong} sát thương hệ ${_ten_he(phu.he)}`);
     }
 
@@ -1177,13 +1247,13 @@
   }
 
   function tl_cho(state) {
-    const ch = state && state.chuong;
-    // Luật cảnh giới: chợ chương này không bày món vượt trần cảnh giới của chương.
-    const ra = TL_CHO_HANG.filter((h) => _hop_canh_gioi(h, ch))
+    // Luật cảnh giới: chợ không bày món vượt trần hiệu dụng (trần chương và
+    // cảnh giới người chơi — xem `_tran_canh_gioi_hieu_dung`).
+    const ra = TL_CHO_HANG.filter((h) => _hop_canh_gioi(h, state))
       .map((h) => Object.assign({}, h));
     // Đan và phù lục: bày đủ bốn phẩm như pháp bảo, để phẩm chất có ý nghĩa thật.
     for (const [ds, loai] of [[TL_CONG_THUC, "dan"], [TL_PHU_LUC, "phu_luc"]]) {
-      for (const m of ds.filter((x) => _hop_canh_gioi(x, ch))) {
+      for (const m of ds.filter((x) => _hop_canh_gioi(x, state))) {
         for (const pcx of TL_PHAM_CHAT.filter(
           (x) => _pham_tieu_hao(state).includes(x.ma))) {
           const that = _nhan_chi_so(m, pcx.ma, _CS_TIEU_HAO);
@@ -1199,7 +1269,7 @@
     }
     for (const pb of TL_PHAP_BAO) {
       if (state && !_vu_khi_hop(state, pb)) continue;
-      if (!_hop_canh_gioi(pb, ch)) continue;
+      if (!_hop_canh_gioi(pb, state)) continue;
       // Đồ phàm nhân bày đủ bốn phẩm; đồ tu tiên chỉ phẩm thấp, phẩm cao phải săn.
       for (const pc of TL_PHAM_CHAT.filter((x) => _pham_cho_duoc(state.chuong).includes(x.ma))) {
         const chi = _chi_so_vat(pb.ten, pc.ma);
@@ -1220,7 +1290,7 @@
     const [ma_goc, pc_raw] = String(ma).split("|");
     let pc = pc_raw || null;
     let hang = TL_CHO_HANG.find((h) => h.ma === ma_goc);
-    if (hang && !_hop_canh_gioi(hang, state.chuong)) {
+    if (hang && !_hop_canh_gioi(hang, state)) {
       return { loi: `${hang.ten} là đồ ${_canh_gioi_goc(hang.canh_gioi_can)} — ` +
         "chương này chưa với tới" };
     }
@@ -1230,7 +1300,7 @@
       if (pb) {
         // Luật cảnh giới đứng TRƯỚC luật bậc: Luyện Khí không mua được linh khí
         // của Trúc Cơ, dù sang chương nào đi nữa.
-        if (!_hop_canh_gioi(pb, state.chuong)) {
+        if (!_hop_canh_gioi(pb, state)) {
           return { loi: `${pb.ten} là ${TL_BAC_VU_KHI[pb.cap] || "đồ cao cấp"} của ` +
             `${_canh_gioi_goc(pb.canh_gioi_can)} kỳ — cảnh giới hiện tại chưa dùng được` };
         }
@@ -1251,7 +1321,7 @@
         // nào kiếm ra nên người chơi chỉ thấy chúng trong bảng dữ liệu.
         for (const ds of [TL_CONG_THUC, TL_PHU_LUC]) {
           const m = ds.find((x) => x.ma === ma_goc);
-          if (m && !_hop_canh_gioi(m, state.chuong)) {
+          if (m && !_hop_canh_gioi(m, state)) {
             return { loi: `${m.ten} là đồ ${_canh_gioi_goc(m.canh_gioi_can)} — ` +
               "chương này chưa với tới" };
           }
@@ -1376,6 +1446,27 @@
         dung_duoc: ["chọn cho trận tới"],
       });
       if (that.sat_thuong !== phu.sat_thuong) ra.chi_so_goc = { sat_thuong: phu.sat_thuong };
+      return ra;
+    }
+    const vat = TL_VAT_DUNG.find((x) => x.ten === ten);
+    if (vat && vat.sinh_luc) {
+      Object.assign(ra, { loai: "vat_dung", mo_ta: vat.mo_ta || "",
+        cong_dung: vat.mo_ta, chi_so: { sinh_luc: vat.sinh_luc },
+        gia_ban: null, dung_duoc: ["uống"] });
+      return ra;
+    }
+    if (vat) {
+      Object.assign(ra, { loai: "vat_dung", mo_ta: vat.mo_ta || "", he: vat.he,
+        cong_dung: "Chọn ở ô Phù lục trước khi đánh — cộng sát thương một trận, " +
+          "dùng là mất.",
+        chi_so: { sat_thuong: vat.sat_thuong }, gia_ban: null,
+        dung_duoc: ["chọn cho trận tới"] });
+      return ra;
+    }
+    const cot = TL_VAT_COT_TRUYEN.find((x) => x.ten === ten);
+    if (cot) {
+      Object.assign(ra, { cong_dung: cot.cong_dung, loai: "cot_truyen",
+        gia_ban: null, dung_duoc: [] });
       return ra;
     }
     Object.assign(ra, {
@@ -1737,11 +1828,22 @@
         }
       }
     }
-    state.npc[ten].thai_do = muc_hao_cam(state.npc[ten].hao_cam);
+    // Người chết không đổi ý: giữ nhãn "đã chết" thay vì tính lại theo hảo cảm.
+    if (!state.npc[ten].da_chet) {
+      state.npc[ten].thai_do = muc_hao_cam(state.npc[ten].hao_cam);
+    }
+  }
+
+  // Đánh dấu NPC đã chết. Giữ lại trong sổ để người chơi còn nhớ đã gặp ai.
+  function _npc_chet(state, ten) {
+    _gap_npc(state, ten);
+    state.npc[ten].da_chet = true;
+    state.npc[ten].thai_do = "đã chết";
   }
 
   function _doi_hao_cam(state, ten, delta) {
     if (!(ten in state.npc)) state.npc[ten] = { hao_cam: 0, thai_do: "người dưng" };
+    if (state.npc[ten].da_chet) return `${ten} đã chết — hảo cảm không đổi`;
     const cu = state.npc[ten].hao_cam;
     const moi = Math.max(-100, Math.min(100, cu + delta));
     state.npc[ten].hao_cam = moi;
@@ -1782,6 +1884,12 @@
       for (const [ten, info] of Object.entries(hu.gap_npc)) {
         _gap_npc(state, ten, info);
         tb.push(`Gặp: ${ten}`);
+      }
+    }
+    if ("npc_chet" in hu) {
+      for (const ten of hu.npc_chet) {
+        _npc_chet(state, ten);
+        tb.push(`${ten} đã chết`);
       }
     }
     if ("hao_cam" in hu) {
@@ -2269,8 +2377,9 @@
     _pc_theo_hat, tl_vat_chi_tiet,
     _nhan_chi_so, _dan_theo_ten_va_pham, _phu_theo_ten_va_pham,
     _CS_PHAP_BAO, _CS_TIEU_HAO,
+    TL_VAT_DUNG, TL_VAT_COT_TRUYEN, _npc_chet,
     CANH_GIOI_GOC, _canh_gioi_goc, _thu_hang_canh_gioi, _tran_canh_gioi_chuong,
-    _hop_canh_gioi,
+    _tran_canh_gioi_hieu_dung, _hop_canh_gioi,
     TL_TI_LE_ROI, TL_TI_LE_PHAM_ROI, TL_PHAM_CHO, _pham_cho_duoc, _pham_tieu_hao,
     _chon_theo_ti_le, _chon_do_roi, _tl_hat, _tl_ngau,
     co_chuong, kiem_chuong,

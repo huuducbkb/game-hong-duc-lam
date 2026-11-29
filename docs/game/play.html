@@ -211,6 +211,8 @@ body{
 .npc-card{margin-bottom:14px;padding:11px 12px;background:rgba(255,253,246,.5);border:1px solid var(--edge);border-radius:9px}
 .npc-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
 .npc-ten{font-weight:600;font-size:14px}
+.npc-card.npc-chet{opacity:.55;border-style:dashed}
+.npc-card.npc-chet .npc-ten{text-decoration:line-through;text-decoration-thickness:1px}
 .npc-muc{font-size:11.5px;color:var(--ink-faint);letter-spacing:.3px}
 .hcam{height:6px;border-radius:4px;background:rgba(40,34,26,.12);overflow:hidden;margin-bottom:8px}
 .hcam-bar{height:100%;border-radius:4px;transition:width .4s}
@@ -2470,16 +2472,20 @@ function capNhatTrangThai(tt) {
     const pct = Math.max(0, Math.min(100, (diem + 100) / 2));
     const lop = diem >= 50 ? "hcam-cao" : (diem <= -20 ? "hcam-thap" : "hcam-tb");
     const tt2 = v.thai_do || "người dưng";
+    // Người chết vẫn nằm trong sổ (để người chơi nhớ đã gặp ai) nhưng phải
+    // nhìn ra ngay là đã chết, và thanh hảo cảm không còn nghĩa gì.
+    const chet = !!v.da_chet;
     const NHAN = {hien_than: "Thân phận", chuc_danh: "Chức danh", ghi_chu: "Ghi chú",
                   quen_o: "Quen ở", biet_gi: "Điều biết"};
     const phu = Object.entries(v)
       .filter(([kk]) => kk !== "hao_cam" && kk !== "thai_do")
       .map(([kk, vv]) => '<div class="sys-row"><span class="k">' + esc(NHAN[kk] || kk) +
                           '</span><span class="v">' + esc(vv) + "</span></div>").join("");
-    return '<div class="npc-card">' +
+    return '<div class="npc-card' + (chet ? " npc-chet" : "") + '">' +
       '<div class="npc-head"><span class="npc-ten">' + esc(k) + '</span>' +
-      '<span class="npc-muc">' + esc(tt2) + ' · ' + diem + '</span></div>' +
-      '<div class="hcam"><div class="hcam-bar ' + lop + '" style="width:' + pct + '%"></div></div>' +
+      '<span class="npc-muc">' + esc(tt2) + (chet ? "" : " · " + diem) + '</span></div>' +
+      (chet ? "" :
+        '<div class="hcam"><div class="hcam-bar ' + lop + '" style="width:' + pct + '%"></div></div>') +
       phu + "</div>";
   }).join("") : "—";
 }

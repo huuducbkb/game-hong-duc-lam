@@ -1342,7 +1342,13 @@ const doan_truoc = o.doan_hien_tai;
     const s3 = Engine.trang_thai_moi("CGR3", "tán tu", "tan_tu");
     s3.chuong = 3; s3.bac = 99999;
     const ten3 = new Set(Engine.tl_cho(s3).map((h) => h.ten));
-    check("JS chương 3 bày được đồ Trúc Cơ", ten3.has("Tử Điện Đao"), true);
+    // Trần chợ là min(trần chương, cảnh giới thật) — Luyện Khí vào chương 3 vẫn
+    // chỉ thấy đồ Luyện Khí.
+    check("JS chương 3 với Luyện Khí không bày đồ Trúc Cơ", ten3.has("Tử Điện Đao"), false);
+    const s3b = Engine.trang_thai_moi("CGR3b", "tán tu", "tan_tu");
+    s3b.chuong = 3; s3b.bac = 99999; s3b.canh_gioi = "Trúc Cơ tầng 1";
+    const ten3b = new Set(Engine.tl_cho(s3b).map((h) => h.ten));
+    check("JS chương 3 với Trúc Cơ bày được đồ Trúc Cơ", ten3b.has("Tử Điện Đao"), true);
     check("JS chương 3 vẫn không bày đồ Kết Đan", ten3.has("Kim Đan Chung"), false);
     check("JS mọi món trong chợ đều khai cảnh giới",
       Engine.tl_cho(s3).every((h) => h.canh_gioi_can), true);

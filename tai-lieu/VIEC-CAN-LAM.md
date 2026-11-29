@@ -6,6 +6,57 @@
 
 ---
 
+## ✅ XONG 2026-11-17 (tiếp 7) — Ba lỗi người chơi nêu: trần chợ, vật phẩm truyện, NPC chết
+
+### Luật trần chợ = min(trần chương, cảnh giới thật) — phương án (1a)
+
+- [x] `_tran_canh_gioi_chuong(chuong)` chỉ trả trần của chương, `None` khi chưa
+      khai. Bỏ fallback đoán "Kết Đan" (chính nó làm chương 3 mở toang đồ Kết Đan).
+- [x] `_tran_canh_gioi_hieu_dung(state)` = thấp hơn giữa trần chương và cảnh giới
+      người chơi; `_hop_canh_gioi(mon, state)` so với trần hiệu dụng.
+- [x] Đo cả Python lẫn JS, 0 lệch: ch2 Luyện Khí → 36 món (không Tử Điện Đao);
+      ch3 Luyện Khí → 36 món (không); ch3 Trúc Cơ → 40 món (**có**); ch4 Kết Đan →
+      41 món; ch5 Luyện Khí → 36 món.
+- [x] Mua Tử Điện Đao khi còn Luyện Khí bị chặn kèm lý do đọc được.
+
+### Vật phẩm truyện tặng dùng được — phương án (2a1), (2b1), (2c1)
+
+- [x] `TL_VAT_DUNG`: `Gói thuốc phòng thân` (uống, +18 sinh lực),
+      `Phù lục chưa dùng` + `Tráo phù chưa dùng` (ném, +14 sát thương hệ hỏa).
+- [x] Nối vào `tl_uong`, `tl_dan_uong_duoc`, `tl_danh` — cả Python và JS.
+- [x] `TL_VAT_COT_TRUYEN`: `Hồng Trần Kiếm Hạp`, `Ngọc cốt bí ẩn`, `Thăng Tiên Lệnh`
+      có mô tả thật thay cho câu sai "Nguyên liệu — bán lấy bạc" (giá vốn `null`).
+- [x] `tl_vat_chi_tiet` trả `loai` = `vat_dung` / `cot_truyen` thay vì `khác`.
+- [x] Sửa câu "Ngươi ném …" in hai dấu cách khi món không có phẩm chất.
+- [x] Đo khớp hai bên: uống 20 → 26 sinh lực, món mất, uống lại báo lỗi; ném phù
+      ra đúng dòng "+14 sát thương hệ hỏa".
+
+### NPC đã chết — phương án (3a1)
+
+- [x] Cờ `da_chet` + `_npc_chet` + khoá hiệu ứng `npc_chet` trong `_ap_hieu_ung`.
+- [x] `_gap_npc` không tính lại `thai_do`; `_doi_hao_cam` trả "… đã chết — hảo cảm
+      không đổi" và không đụng số.
+- [x] UI `docs/game/play.html`: thẻ mờ, khung đứt nét, tên gạch ngang, ẩn thanh và
+      điểm hảo cảm.
+- [x] Khai `npc_chet: ["Mạc Đại Phu"]` ở **hai** đoạn mở chương 2: `c2_d01` (tán tu)
+      và `c2_p01` (môn phái) — hai nhánh vào chương bằng đoạn khác nhau.
+- [x] Chép cùng nội dung sang `game/chapters/chuong2.json` (luật hai nguồn).
+
+### Test
+
+- [x] `game/_test_api.py`: 473 đạt / 1 hỏng (test bàn giao — chính mục này).
+- [x] `game/_test_engine.js`: 365 đạt / 0 hỏng.
+- [x] Sửa test cũ "chương 3 bày được đồ Trúc Cơ" (khẳng định luật cũ) thành hai vế
+      đúng luật mới, ở cả hai bộ test.
+
+### Còn lại
+
+- [ ] Người dùng chơi lại từ đầu để thấy cờ Mạc Đại Phu chết hoạt động (bản lưu cũ
+      đã qua `c2_p01` nên cờ không áp lại — đã chốt không viết bước vá save).
+- [ ] Kiểm trên Pages live sau khi push.
+
+---
+
 ## ✅ XONG 2026-11-17 (tiếp 6) — Chợ thu gọn theo nhóm + đồ chia theo cảnh giới
 
 ### Luật cảnh giới (cảnh giới, không phải tầng)
