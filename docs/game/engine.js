@@ -34,7 +34,7 @@
   // số với bản Python, không thì test đối chiếu ở khối TL sẽ bắt được.
 
   const NGAY_MOI_CHUONG = 30;
-  const TRAN_CANH_GIOI = { 2: "Luyện Khí tầng 6" };
+  const TRAN_CANH_GIOI = { 1: "Luyện Khí tầng 3", 2: "Luyện Khí tầng 6" };
 
   const TL_VIEC = {
     da_toa: { ten: "Đả tọa", ngay: 3 },
@@ -94,6 +94,7 @@
   const TL_GAP = { thuong: 62, tinh_anh: 30, yeu_vuong: 8 };
   // Người dùng chốt: bỏ ngưỡng — tầng nào cũng có cơ hội gặp tinh anh/yêu vương.
   const TL_NGUONG = { thuong: 0, tinh_anh: 0, yeu_vuong: 0 };
+  // (trần cảnh giới theo chương nằm ở TRAN_CANH_GIOI phía trên)
 
   // ---------------------------------------------------------------- chiến đấu
   //
@@ -174,14 +175,38 @@
     return ra;
   }
 
-  function _pc_theo_hat(hat) {
-    const r = _ngau_nhien(hat, 4242) * 100;
+  // Tỉ lệ RƠI ĐỒ khi thắng, theo hạng thú. Trước đây yêu vương luôn rơi đúng một
+  // món, nên farm 2 con ra 2 cái y hệt — người chơi báo đúng.
+  const TL_TI_LE_ROI = {
+    thuong: { do: 18, chi_so: 0 },
+    tinh_anh: { do: 35, chi_so: 22 },
+    yeu_vuong: { do: 65, chi_so: 45 },
+  };
+  // Phẩm chất đồ rơi khác hẳn hàng chợ: rơi là may mắn nên phẩm tốt phải hiếm.
+  const TL_TI_LE_PHAM_ROI = [
+    { ma: "ha", ti_le: 52 },
+    { ma: "trung", ti_le: 30 },
+    { ma: "thuong", ti_le: 14 },
+    { ma: "cuc", ti_le: 4 },
+  ];
+
+  function _chon_theo_ti_le(ds, r) {
     let cong = 0;
-    for (const x of TL_PHAM_CHAT) {
+    for (const x of ds) {
+      cong += x.ti_le;
+      if (r < cong) return x;
+    }
+    return ds[ds.length - 1];
+  }
+
+  function _pc_theo_hat(hat, cong_bac) {
+    const r = _ngau_nhien(hat, 4242) * 100 + (cong_bac || 0) * 2;
+    let cong = 0;
+    for (const x of TL_TI_LE_PHAM_ROI) {
       cong += x.ti_le;
       if (r < cong) return x.ma;
     }
-    return TL_PHAM_CHAT[TL_PHAM_CHAT.length - 1].ma;
+    return TL_TI_LE_PHAM_ROI[TL_TI_LE_PHAM_ROI.length - 1].ma;
   }
 
   function _gia_theo_pham(gia_goc, pham_chat) {
@@ -371,7 +396,17 @@
   // Không chỉ định phẩm thì uống món phẩm THẤP NHẤT — giữ đồ quý cho lúc cần.
   function tl_uong(state, ten, pham_chat) {
     const ct0 = TL_CONG_THUC.find((c) => c.ten === ten);
-    if (!ct0) return { loi: `${ten} không phải đan uống được` };
+    if (!ct0) {
+      // Đồ ăn chợ phàm nhân cũng dùng được — mua về rồi không ăn được thì vô nghĩa.
+      const doAn = TL_CHO_HANG.find((h) => h.dung && (ten === h.ten || ten === h.ma));
+      if (!doAn) return { loi: `${ten} không phải đan uống được` };
+      ten = doAn.ten;
+      if (_tl_co(state, ten) < 1) return { loi: `Không có ${ten} trong túi` };
+      _tl_bot(state, ten, 1);
+      const tb = [`Dùng ${ten}.`].concat(_ap_hieu_ung(state, Object.assign({}, doAn.dung)));
+      _ghi_nhat_ky(state, `dùng ${ten}`);
+      return { ok: true, thong_bao: tb, chi_so: _tl_chi_so(state) };
+    }
     const co = state.tui_do.filter((v) => v.ten === ten && (v.so || 0) > 0);
     if (!co.length) return { loi: `Không có ${ten} trong túi` };
     if (pham_chat === undefined || pham_chat === null) {
@@ -404,7 +439,27 @@
           mo_ta: ct.mo_ta || "" });
       }
     }
+    // Đồ ăn phàm nhân mua ở chợ cũng ăn được — nếu không thì mua về nằm chết.
+    for (const h of TL_CHO_HANG) {
+      if (!h.dung) continue;
+      const so = _tl_co(state, h.ten);
+      if (so < 1) continue;
+      ra.push({ ten: h.ten, so, ma: h.ma, pham_chat: null, pham_chat_ten: null,
+        tu_vi: h.dung.tu_vi || 0, sinh_luc: h.dung.sinh_luc || 0,
+        than_niem: h.dung.than_niem || 0, mo_ta: h.mo_ta || "" });
+    }
     return ra;
+  }
+
+  // Chợ chỉ bán phẩm thấp của đồ tu tiên; thượng/cực phẩm phải săn mới có.
+  const TL_PHAM_CHO = { 1: ["ha", "trung", "thuong", "cuc"], 2: ["ha", "trung"] };
+  function _pham_cho_duoc(cap) {
+    return TL_PHAM_CHO[parseInt(cap || 1, 10)] || TL_PHAM_CHO[2];
+  }
+  // Đan và phù lục cũng là đồ tu tiên: chương đầu chỉ bày phẩm thấp như pháp bảo.
+  function _pham_tieu_hao(state) {
+    if (parseInt((state && state.chuong) || 1, 10) <= 2) return ["ha", "trung"];
+    return TL_PHAM_CHAT.map((x) => x.ma);
   }
 
   function _tran_vu_khi(state) {
@@ -544,9 +599,59 @@
       ke: "Chợ đen dưới chân núi có bán lệnh bài cũ, kẻ gác cổng thấy là cho qua." },
   ];
 
+  // Hàng PHÀM NHÂN — chợ chương 1-2 là chợ của Thất Huyền trấn, phần lớn phải là
+  // thứ người thường mua: lương thực, thuốc men, đồ rèn, vải vóc. Trước đây chợ
+  // chỉ có đúng hai món phàm nhân chen giữa bốn chục món tu tiên.
   const TL_CHO_HANG = [
-    { ma: "linh_thao", ten: "Linh thảo", gia: 2, so: 1, mo_ta: "Nguyên liệu luyện đan." },
-    { ma: "banh_nuong", ten: "Bánh nướng", gia: 1, so: 1, mo_ta: "Ăn hồi 3 sinh lực." },
+    { ma: "linh_thao", ten: "Linh thảo", gia: 2, so: 1, loai_hang: "pham_nhan",
+      mo_ta: "Nguyên liệu luyện đan." },
+    { ma: "banh_nuong", ten: "Bánh nướng", gia: 1, so: 1, loai_hang: "pham_nhan",
+      dung: { sinh_luc: 3 },
+      mo_ta: "Bánh nướng của bà bán ven đường. Ăn hồi 3 sinh lực." },
+    { ma: "com_nam", ten: "Cơm nắm", gia: 2, so: 1, loai_hang: "pham_nhan",
+      dung: { sinh_luc: 5 },
+      mo_ta: "Cơm nắm muối vừng, lương khô của phu núi. Ăn hồi 5 sinh lực." },
+    { ma: "thuoc_hoang", ten: "Thuốc hoang", gia: 4, so: 1, loai_hang: "pham_nhan",
+      dung: { sinh_luc: 9 },
+      mo_ta: "Rễ cây giã nhuyễn của lão thầy lang trong trấn. Uống hồi 9 sinh lực." },
+    { ma: "ruou_gao", ten: "Rượu gạo", gia: 3, so: 1, loai_hang: "pham_nhan",
+      dung: { sinh_luc: 4, than_niem: 1 },
+      mo_ta: "Rượu nếp cái, uống cho ấm người. Hồi 4 sinh lực, +1 thần niệm." },
+    { ma: "ao_vai", ten: "Áo vải gai", gia: 5, so: 1, loai_hang: "pham_nhan",
+      mo_ta: "Áo của người làm đồng — rẻ, bền, chẳng có gì lạ." },
+    { ma: "gang_tay", ten: "Găng tay da", gia: 4, so: 1, loai_hang: "pham_nhan",
+      mo_ta: "Găng da trâu của thợ rèn, đeo cho khỏi phỏng tay." },
+    { ma: "dao_thai", ten: "Dao thái thuốc", gia: 6, so: 1, loai_hang: "pham_nhan",
+      mo_ta: "Dao sắt nhỏ, người trấn dùng để thái thuốc và gọt cành." },
+    { ma: "den_dau", ten: "Đèn dầu", gia: 3, so: 1, loai_hang: "pham_nhan",
+      mo_ta: "Đèn dầu leo lét — đêm đi đường núi mà không có thì lạc." },
+    { ma: "muoi_trang", ten: "Muối trắng", gia: 1, so: 2, loai_hang: "pham_nhan",
+      mo_ta: "Muối hạt phơi nắng, thứ đáng giá của người nghèo." },
+    { ma: "gao_te", ten: "Gạo tẻ", gia: 2, so: 2, loai_hang: "pham_nhan",
+      mo_ta: "Đấu gạo của bà Hai ngoài chợ. Ai cũng phải ăn." },
+    { ma: "ca_kho", ten: "Cá khô", gia: 2, so: 1, loai_hang: "pham_nhan",
+      dung: { sinh_luc: 4 },
+      mo_ta: "Cá suối phơi khô, mặn mòi. Ăn hồi 4 sinh lực." },
+    { ma: "mam_tep", ten: "Mắm tép", gia: 1, so: 1, loai_hang: "pham_nhan",
+      mo_ta: "Hũ mắm tép bé tí, mùi nồng cả chợ." },
+    { ma: "cui_kho", ten: "Bó củi khô", gia: 2, so: 1, loai_hang: "pham_nhan",
+      mo_ta: "Củi khô bó gọn — đêm núi lạnh, không có lửa thì co ro." },
+    { ma: "noi_dat", ten: "Nồi đất", gia: 3, so: 1, loai_hang: "pham_nhan",
+      mo_ta: "Nồi đất nung của lò gốm ven sông. Nứt là bỏ." },
+    { ma: "thung_gai", ten: "Thúng gai", gia: 2, so: 1, loai_hang: "pham_nhan",
+      mo_ta: "Thúng đan bằng sợi gai, người đi chợ nào cũng khoác." },
+    { ma: "non_la", ten: "Nón lá", gia: 2, so: 1, loai_hang: "pham_nhan",
+      mo_ta: "Nón lá rách vành, che nắng che mưa đủ dùng." },
+    { ma: "ao_toi", ten: "Áo tơi", gia: 3, so: 1, loai_hang: "pham_nhan",
+      mo_ta: "Áo tơi lá cọ — mưa núi mà không có thì ướt đến xương." },
+    { ma: "guoc_moc", ten: "Guốc mộc", gia: 2, so: 1, loai_hang: "pham_nhan",
+      mo_ta: "Guốc gỗ, đi đá núi kêu cộp cộp." },
+    { ma: "kim_chi", ten: "Kim chỉ", gia: 1, so: 3, loai_hang: "pham_nhan",
+      mo_ta: "Kim sắt với cuộn chỉ gai — vá được cả áo lẫn túi." },
+    { ma: "giay_go", ten: "Giấy gió", gia: 1, so: 2, loai_hang: "pham_nhan",
+      mo_ta: "Giấy gió thô, thứ rẻ nhất để gói đồ." },
+    { ma: "huong_tram", ten: "Hương trầm", gia: 2, so: 1, loai_hang: "pham_nhan",
+      mo_ta: "Nén hương thơm, người trấn thắp cho người đã khuất." },
   ];
 
   // Giá BÁN lại. Mua vào rẻ hơn giá bán ra nên không lấy chợ làm máy in bạc. Đây
@@ -560,11 +665,15 @@
   // từ yêu vương nằm chết trong túi.
   for (const pb of TL_PHAP_BAO) {
     if (TL_BAN_GIA[pb.ten] === undefined) TL_BAN_GIA[pb.ten] = Math.max(1, Math.floor(pb.gia / 2));
-  // Phù lục cũng bán lại được. Trước đây chúng nằm trong bảng nhưng KHÔNG có cách
-  // nào kiếm ra: chợ không bán, quái không rơi, luyện đan không ra.
-  for (const ph of TL_PHU_LUC) {
-    if (TL_BAN_GIA[ph.ten] === undefined) TL_BAN_GIA[ph.ten] = Math.max(1, Math.floor(ph.gia / 2));
   }
+  // Phù lục và hàng phàm nhân cũng bán lại được — mua nhầm mà chợ không thu thì
+  // coi như mất trắng.
+  for (const ds of [TL_PHU_LUC, TL_CHO_HANG]) {
+    for (const m of ds) {
+      if (TL_BAN_GIA[m.ten] === undefined) {
+        TL_BAN_GIA[m.ten] = Math.max(1, Math.floor(m.gia / 2));
+      }
+    }
   }
 
   function _hat_giong(ten, ngay) {
@@ -578,9 +687,16 @@
     return h >>> 0;
   }
 
-  function _ngau_nhien(hat, buoc) {
-    let x = (hat + Math.imul(buoc, 2654435761)) >>> 0;
-    x = (Math.imul(x, 1664525) + 1013904223) >>> 0;
+    function _ngau_nhien(hat, buoc) {
+    // Bản cũ là LCG thuần, hai bước liền nhau cho ra hai số gần như bằng nhau
+    // (số sau luôn cùng nửa khoảng với số trước) — nên phẩm bám theo món và cả
+    // bảng 17 món chỉ rơi ra 6 món. Nay trộn kiểu murmur3, vẫn tất định.
+    let x = (hat ^ Math.imul(buoc + 1, 0x9E3779B1)) >>> 0;
+    x = (x ^ (x >>> 16)) >>> 0;
+    x = Math.imul(x, 0x85EBCA6B) >>> 0;
+    x = (x ^ (x >>> 13)) >>> 0;
+    x = Math.imul(x, 0xC2B2AE35) >>> 0;
+    x = (x ^ (x >>> 16)) >>> 0;
     return x / 4294967296;
   }
 
@@ -608,6 +724,27 @@
     const luot = tl.luot_ngau || 0;
     tl.luot_ngau = luot + 1;
     return _ngau_nhien(_hat_giong(state.ten_nhan_vat || "", tl.ngay_da_dung), luot);
+  }
+
+  function _tl_hat(state) {
+    return Math.floor(_tl_ngau(state) * 0xFFFFFFFF) >>> 0;
+  }
+
+  function _chon_do_roi(state, r_loai, r_mon) {
+    const tran = _tran_vu_khi(state);
+    const loai = _chon_theo_ti_le(
+      [{ ma: "phap_bao", ti_le: 40 }, { ma: "dan", ti_le: 35 },
+        { ma: "phu_luc", ti_le: 25 }], r_loai * 100).ma;
+    let ds;
+    if (loai === "phap_bao") {
+      ds = TL_PHAP_BAO.filter((x) => parseInt(x.cap || 1, 10) <= tran);
+    } else if (loai === "dan") {
+      ds = TL_CONG_THUC.slice();
+    } else {
+      ds = TL_PHU_LUC.slice();
+    }
+    if (!ds.length) return null;
+    return { loai: loai, ten: ds[Math.min(ds.length - 1, Math.floor(r_mon * ds.length))].ten };
   }
 
   function _tl_ghi(state, viec, ngay) {
@@ -850,22 +987,32 @@
       tb = tb.concat(_ap_hieu_ung(state, { them_vat: [{ ten: thu.vat, so: thu.so_vat }] }));
       tb = tb.concat(_ap_hieu_ung(state, { tu_vi: thu.tu_vi }));
       dong.push(`— THẮNG: ${thu.ten} gục sau ${tran.hiep} hiệp, ${thu.vat} +${thu.so_vat}, tu vi +${thu.tu_vi}`);
-      if (thu.hang === "yeu_vuong") {
-        // Chỉ rơi món chương hiện tại cho phép — trước đây Hắc Xà Yêu Vương (bậc 6)
-        // rơi Lôi Đình Chùy (linh khí) ngay giữa chương 2 lúc còn phàm nhân.
-        const _ds = TL_PHAP_BAO.filter((x) => _vu_khi_hop(state, x));
-        const pb = _ds[Math.min(_ds.length - 1, Math.max(0, thu.bac - 3))];
-        // Yêu vương càng cao bậc càng dễ rơi phẩm tốt.
-        const hat = _hat_giong(state.ten_nhan_vat || "", 900 + thu.bac);
-        const pc = _pc_theo_hat((hat + thu.bac * 7919) >>> 0);
-        const chi = _chi_so_vat(pb.ten, pc);
-        tb = tb.concat(_ap_hieu_ung(state, { them_vat: [{ ten: pb.ten, so: 1, pham_chat: pc }] }));
-        const dangMac = (state.trang_bi || {}).phap_bao;
-        if (!dangMac) {
-          tl_mac(state, pb.ma, pc);
-          dong.push(`Đoạt được pháp bảo: ${pb.ten} ${_pc_ten(pc)} — đã tự trang bị (${_mo_ta_chi_so(chi)})`);
-        } else {
-          dong.push(`Đoạt được pháp bảo: ${pb.ten} ${_pc_ten(pc)} — đang trong túi, vào Săn yêu thú để đổi vũ khí`);
+      // Đồ rơi: GIEO XÚC XẮC mỗi trận, không phải "yêu vương thì chắc chắn có".
+      // Trước đây tỉ lệ rơi 100% và hạt giống chỉ phụ thuộc (tên, bậc thú) nên farm
+      // cùng con ra đúng một món y hệt — 2 con yêu vương ra 2 cái giáp thuẫn.
+      const tlLe = TL_TI_LE_ROI[thu.hang] || TL_TI_LE_ROI.thuong;
+      if (_tl_ngau(state) * 100 < tlLe.do) {
+        const chiSoQuy = _tl_ngau(state) * 100 < tlLe.chi_so;
+        const mon = _chon_do_roi(state, _tl_ngau(state), _tl_ngau(state));
+        if (mon) {
+          const pc = _pc_theo_hat(_tl_hat(state), chiSoQuy ? 3 : 0);
+          tb = tb.concat(_ap_hieu_ung(state,
+            { them_vat: [{ ten: mon.ten, so: 1, pham_chat: pc }] }));
+          if (mon.loai === "phap_bao") {
+            const pb = TL_PHAP_BAO.find((x) => x.ten === mon.ten);
+            const chi = _chi_so_vat(pb.ten, pc);
+            const dangMac = (state.trang_bi || {}).phap_bao;
+            if (!dangMac && _vu_khi_hop(state, pb)) {
+              tl_mac(state, pb.ma, pc);
+              dong.push(`Đoạt được pháp bảo: ${pb.ten} ${_pc_ten(pc)} — ` +
+                `đã tự trang bị (${_mo_ta_chi_so(chi)})`);
+            } else {
+              dong.push(`Đoạt được pháp bảo: ${pb.ten} ${_pc_ten(pc)} — ` +
+                `trong túi, vào Săn yêu thú để đổi vũ khí`);
+            }
+          } else {
+            dong.push(`Nhặt được: ${mon.ten} ${_pc_ten(pc)}`);
+          }
         }
       }
       if ((tl.da_thua || []).indexOf(thu.ma) >= 0) {
@@ -937,7 +1084,8 @@
     // Đan và phù lục: bày đủ bốn phẩm như pháp bảo, để phẩm chất có ý nghĩa thật.
     for (const [ds, loai] of [[TL_CONG_THUC, "dan"], [TL_PHU_LUC, "phu_luc"]]) {
       for (const m of ds) {
-        for (const pcx of TL_PHAM_CHAT) {
+        for (const pcx of TL_PHAM_CHAT.filter(
+          (x) => _pham_tieu_hao(state).includes(x.ma))) {
           const that = _nhan_chi_so(m, pcx.ma, _CS_TIEU_HAO);
           const hieu = {};
           for (const k of _CS_TIEU_HAO) if (that[k]) hieu[k] = that[k];
@@ -951,12 +1099,13 @@
     for (const pb of TL_PHAP_BAO) {
       // Chợ vùng nào bán đồ vùng đó: chương 1 phàm khí, chương 2 mới có linh khí.
       if (state && !_vu_khi_hop(state, pb)) continue;
-      // Bày đủ bốn phẩm chất để người chơi thấy rõ đồng tiền đổi được gì.
-      for (const pc of TL_PHAM_CHAT) {
+      // Đồ phàm nhân bày đủ bốn phẩm; đồ tu tiên chỉ phẩm thấp, phẩm cao phải săn.
+      for (const pc of TL_PHAM_CHAT.filter((x) => _pham_cho_duoc(pb.cap).includes(x.ma))) {
         const chi = _chi_so_vat(pb.ten, pc.ma);
         ra.push({ ma: pb.ma + "|" + pc.ma, ma_goc: pb.ma, ten: pb.ten,
           gia: _gia_theo_pham(pb.gia, pc.ma), so: 1, mo_ta: pb.mo_ta,
           la_phap_bao: true, cap: pb.cap, bac_ten: TL_BAC_VU_KHI[pb.cap] || "?",
+          loai_hang: "phap_bao",
           pham_chat: pc.ma, pham_chat_ten: pc.ten,
           chi_so: ["tan_cong", "phong_thu", "bao_kich", "chi_mang", "xuyen_giap", "toc_do"]
             .reduce((o, k) => { if (chi[k]) o[k] = chi[k]; return o; }, {}) });
@@ -978,6 +1127,10 @@
             `${TL_BAC_VU_KHI[pb.cap] || "đồ cao cấp"}, phải sang chương sau` };
         }
         pc = _pc(pc).ma;
+        if (!_pham_cho_duoc(pb.cap).includes(pc)) {
+          return { loi: `Chợ chỉ bán ${pb.ten} phẩm thấp — ` +
+            `muốn ${_pc_ten(pc)} thì phải săn yêu vương mà đoạt` };
+        }
         hang = { ma: pb.ma, ten: pb.ten, gia: _gia_theo_pham(pb.gia, pc), so: 1,
           pham_chat: pc };
       }
@@ -988,6 +1141,10 @@
           const m = ds.find((x) => x.ma === ma_goc);
           if (m) {
             pc = _pc(pc).ma;
+            if (!_pham_tieu_hao(state).includes(pc)) {
+              return { loi: `Chợ vùng này chỉ bán ${m.ten} phẩm thấp — ` +
+                `muốn ${_pc_ten(pc)} thì phải luyện hoặc săn mà kiếm` };
+            }
             hang = { ma: m.ma, ten: m.ten, gia: _gia_theo_pham(m.gia || 1, pc), so: 1,
               pham_chat: pc };
             break;
@@ -1991,6 +2148,8 @@
     _pc_theo_hat, tl_vat_chi_tiet,
     _nhan_chi_so, _dan_theo_ten_va_pham, _phu_theo_ten_va_pham,
     _CS_PHAP_BAO, _CS_TIEU_HAO,
+    TL_TI_LE_ROI, TL_TI_LE_PHAM_ROI, TL_PHAM_CHO, _pham_cho_duoc, _pham_tieu_hao,
+    _chon_theo_ti_le, _chon_do_roi, _tl_hat, _tl_ngau,
     co_chuong, kiem_chuong,
     luu, nap, ds_luu, xoa_luu, tom_tat,
     _khong_dau, _trang_thai_gon, _boi_canh, _thang_cap, _dieu_kien_hop,

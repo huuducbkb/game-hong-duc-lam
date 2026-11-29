@@ -6,6 +6,32 @@
 
 ---
 
+## ✅ XONG 2026-11-17 (tiếp 4) — Chợ phàm nhân + rơi đồ ngẫu nhiên thật
+
+### Chợ
+
+- [x] Hàng phàm nhân 2 → **22 món** (lương thực, thuốc, đồ dùng, vải vóc)
+- [x] Đồ ăn phàm nhân **dùng được** (`tl_uong` nhận cả đồ chợ, không chỉ đan)
+- [x] Đan/phù lục chương 1–2 chỉ bày Hạ/Trung phẩm — như luật của pháp bảo
+- [x] Giao diện chợ chia **nhóm hàng** thay vì một dãy dài
+- [x] Chương 1: phàm nhân **50%** số món, là nhóm lớn nhất
+
+### Rơi đồ
+
+- [x] Viết lại `_ngau_nhien` ở **cả Python và JS** (LCG cũ làm hai số liền nhau dính nhau)
+- [x] Bảng tỉ lệ rơi theo hạng thú + tỉ lệ phẩm chất
+- [x] 400 trận → **14/17 loại món** rơi ra (trước: 6/17)
+- [x] Test chống tương quan cho **cả hai bản**
+
+### Còn mở
+
+- [ ] Chương 3 chưa có trong truyện: chợ đã sẵn nhánh mở đủ 4 phẩm khi `chuong >= 3`,
+      nhưng chưa ai chơi tới để kiểm thật.
+- [ ] Đồ phàm nhân hiện chỉ để ăn và bán; chưa có công dụng riêng (đèn dầu soi đường
+      đêm, áo tơi chống mưa) — cần cơ chế thời tiết/ánh sáng trước.
+
+---
+
 ## ✅ XONG 2026-11-17 (tiếp 3) — Phẩm chất cho đan dược và phù lục
 
 Trước: đan Thượng phẩm hồi đúng bằng Hạ phẩm, nhãn phẩm chỉ để trang trí. Nay hiệu

@@ -66,9 +66,11 @@ def _zero_he():
 
 NGAY_MOI_CHUONG = 30
 
-# Trần cảnh giới theo chương: cày bao nhiêu cũng không vượt. Chương 2 viết cho
-# Luyện Khí, nên chặn ở tầng 6 — cũng là lý do phải tìm đường khác qua cổng boss.
-TRAN_CANH_GIOI = {2: "Luyện Khí tầng 6"}
+# Trần cảnh giới theo chương: cày bao nhiêu cũng không vượt. Chương 1 khép lại ở
+# tầng 2 (chương 2 viết cho tầng 1-6), chương 2 chặn ở tầng 6 — cũng là lý do phải
+# tìm đường khác qua cổng boss. Chương 1 trước đây KHÔNG có trần: săn may mắn vài
+# trận là vượt tầng 2, sang chương 2 với cảnh giới lệch hẳn kịch bản.
+TRAN_CANH_GIOI = {1: "Luyện Khí tầng 3", 2: "Luyện Khí tầng 6"}
 
 TL_VIEC = {
     "da_toa": {"ten": "Đả tọa", "ngay": 3},
@@ -384,15 +386,47 @@ def _chi_so_vat(ten: str, pham_chat: str | None) -> dict | None:
     return ra
 
 
-def _pc_theo_hat(hat: int) -> str:
+# Tỉ lệ RƠI ĐỒ khi thắng, theo hạng thú. Trước đây yêu vương luôn rơi đúng một
+# món, nên farm 2 con ra 2 cái y hệt — người chơi báo đúng. Nay đồ rơi là chuyện
+# may rủi: giết 10 con yêu vương mới chắc được vài món.
+#   `chi_so` là món có chỉ số tốt hơn hàng chợ cùng phẩm (rơi được cả bậc cao hơn
+#   trần chợ một bậc, nhờ may mắn chứ không phải cày bạc).
+TL_TI_LE_ROI = {
+    "thuong": {"do": 18, "chi_so": 0},          # nguyên liệu là chính
+    "tinh_anh": {"do": 35, "chi_so": 22},        # thỉnh thoảng có đồ
+    "yeu_vuong": {"do": 65, "chi_so": 45},       # boss: thường có, đôi khi đồ quý
+}
+
+# Phẩm chất đồ rơi — KHÁC hẳn tỉ lệ hàng chợ. Chợ là tiền đổi lấy đồ chắc chắn,
+# còn rơi là may mắn, nên phẩm tốt phải hiếm hơn nhiều. Bậc thú càng cao càng
+# đẩy về phía phẩm tốt (xem `_pc_theo_hat` với `cong_bac`).
+TL_TI_LE_PHAM_ROI = [
+    {"ma": "ha", "ti_le": 52},
+    {"ma": "trung", "ti_le": 30},
+    {"ma": "thuong", "ti_le": 14},
+    {"ma": "cuc", "ti_le": 4},
+]
+
+
+def _pc_theo_hat(hat: int, cong_bac: int = 0) -> str:
     """Chọn phẩm chất theo hạt giống — tất định, bản JS phải ra cùng kết quả."""
-    r = _ngau_nhien(hat, 4242) * 100
+    r = _ngau_nhien(hat, 4242) * 100 + cong_bac * 2
     cong = 0
-    for x in TL_PHAM_CHAT:
+    for x in TL_TI_LE_PHAM_ROI:
         cong += x["ti_le"]
         if r < cong:
             return x["ma"]
-    return TL_PHAM_CHAT[-1]["ma"]
+    return TL_TI_LE_PHAM_ROI[-1]["ma"]
+
+
+def _chon_theo_ti_le(ds: list[dict], r: float) -> dict:
+    """Chọn một phần tử theo trọng số `ti_le` (phần trăm). `r` trong [0, 100)."""
+    cong = 0
+    for x in ds:
+        cong += x["ti_le"]
+        if r < cong:
+            return x
+    return ds[-1]
 
 
 def _gia_theo_pham(gia_goc: int, pham_chat: str | None) -> int:
@@ -523,9 +557,61 @@ TL_TIN = [
      "ke": "Chợ đen dưới chân núi có bán lệnh bài cũ, kẻ gác cổng thấy là cho qua."},
 ]
 
+# Hàng PHÀM NHÂN — chợ chương 1-2 là chợ của Thất Huyền trấn, phần lớn phải là thứ
+# người thường mua: lương thực, thuốc men, đồ rèn, vải vóc. Trước đây chợ chỉ có
+# đúng hai món phàm nhân chen giữa bốn chục món tu tiên, nên người chơi mở chợ ra
+# thấy toàn đan dược với linh khí.
+#   `dung` là hiệu ứng khi ăn/uống.
 TL_CHO_HANG = [
-    {"ma": "linh_thao", "ten": "Linh thảo", "gia": 2, "so": 1, "mo_ta": "Nguyên liệu luyện đan."},
-    {"ma": "banh_nuong", "ten": "Bánh nướng", "gia": 1, "so": 1, "mo_ta": "Ăn hồi 3 sinh lực."},
+    {"ma": "linh_thao", "ten": "Linh thảo", "gia": 2, "so": 1, "loai_hang": "pham_nhan",
+     "mo_ta": "Nguyên liệu luyện đan."},
+    {"ma": "banh_nuong", "ten": "Bánh nướng", "gia": 1, "so": 1, "loai_hang": "pham_nhan",
+     "dung": {"sinh_luc": 3},
+     "mo_ta": "Bánh nướng của bà bán ven đường. Ăn hồi 3 sinh lực."},
+    {"ma": "com_nam", "ten": "Cơm nắm", "gia": 2, "so": 1, "loai_hang": "pham_nhan",
+     "dung": {"sinh_luc": 5},
+     "mo_ta": "Cơm nắm muối vừng, lương khô của phu núi. Ăn hồi 5 sinh lực."},
+    {"ma": "thuoc_hoang", "ten": "Thuốc hoang", "gia": 4, "so": 1, "loai_hang": "pham_nhan",
+     "dung": {"sinh_luc": 9},
+     "mo_ta": "Rễ cây giã nhuyễn của lão thầy lang trong trấn. Uống hồi 9 sinh lực."},
+    {"ma": "ruou_gao", "ten": "Rượu gạo", "gia": 3, "so": 1, "loai_hang": "pham_nhan",
+     "dung": {"sinh_luc": 4, "than_niem": 1},
+     "mo_ta": "Rượu nếp cái, uống cho ấm người. Hồi 4 sinh lực, +1 thần niệm."},
+    {"ma": "ao_vai", "ten": "Áo vải gai", "gia": 5, "so": 1, "loai_hang": "pham_nhan",
+     "mo_ta": "Áo của người làm đồng — rẻ, bền, chẳng có gì lạ."},
+    {"ma": "gang_tay", "ten": "Găng tay da", "gia": 4, "so": 1, "loai_hang": "pham_nhan",
+     "mo_ta": "Găng da trâu của thợ rèn, đeo cho khỏi phỏng tay."},
+    {"ma": "dao_thai", "ten": "Dao thái thuốc", "gia": 6, "so": 1, "loai_hang": "pham_nhan",
+     "mo_ta": "Dao sắt nhỏ, người trấn dùng để thái thuốc và gọt cành."},
+    {"ma": "den_dau", "ten": "Đèn dầu", "gia": 3, "so": 1, "loai_hang": "pham_nhan",
+     "mo_ta": "Đèn dầu leo lét — đêm đi đường núi mà không có thì lạc."},
+    {"ma": "muoi_trang", "ten": "Muối trắng", "gia": 1, "so": 2, "loai_hang": "pham_nhan",
+     "mo_ta": "Muối hạt phơi nắng, thứ đáng giá của người nghèo."},
+    {"ma": "gao_te", "ten": "Gạo tẻ", "gia": 2, "so": 2, "loai_hang": "pham_nhan",
+     "mo_ta": "Đấu gạo của bà Hai ngoài chợ. Ai cũng phải ăn."},
+    {"ma": "ca_kho", "ten": "Cá khô", "gia": 2, "so": 1, "loai_hang": "pham_nhan",
+     "dung": {"sinh_luc": 4},
+     "mo_ta": "Cá suối phơi khô, mặn mòi. Ăn hồi 4 sinh lực."},
+    {"ma": "mam_tep", "ten": "Mắm tép", "gia": 1, "so": 1, "loai_hang": "pham_nhan",
+     "mo_ta": "Hũ mắm tép bé tí, mùi nồng cả chợ."},
+    {"ma": "cui_kho", "ten": "Bó củi khô", "gia": 2, "so": 1, "loai_hang": "pham_nhan",
+     "mo_ta": "Củi khô bó gọn — đêm núi lạnh, không có lửa thì co ro."},
+    {"ma": "noi_dat", "ten": "Nồi đất", "gia": 3, "so": 1, "loai_hang": "pham_nhan",
+     "mo_ta": "Nồi đất nung của lò gốm ven sông. Nứt là bỏ."},
+    {"ma": "thung_gai", "ten": "Thúng gai", "gia": 2, "so": 1, "loai_hang": "pham_nhan",
+     "mo_ta": "Thúng đan bằng sợi gai, người đi chợ nào cũng khoác."},
+    {"ma": "non_la", "ten": "Nón lá", "gia": 2, "so": 1, "loai_hang": "pham_nhan",
+     "mo_ta": "Nón lá rách vành, che nắng che mưa đủ dùng."},
+    {"ma": "ao_toi", "ten": "Áo tơi", "gia": 3, "so": 1, "loai_hang": "pham_nhan",
+     "mo_ta": "Áo tơi lá cọ — mưa núi mà không có thì ướt đến xương."},
+    {"ma": "guoc_moc", "ten": "Guốc mộc", "gia": 2, "so": 1, "loai_hang": "pham_nhan",
+     "mo_ta": "Guốc gỗ, đi đá núi kêu cộp cộp."},
+    {"ma": "kim_chi", "ten": "Kim chỉ", "gia": 1, "so": 3, "loai_hang": "pham_nhan",
+     "mo_ta": "Kim sắt với cuộn chỉ gai — vá được cả áo lẫn túi."},
+    {"ma": "giay_go", "ten": "Giấy gió", "gia": 1, "so": 2, "loai_hang": "pham_nhan",
+     "mo_ta": "Giấy gió thô, thứ rẻ nhất để gói đồ."},
+    {"ma": "huong_tram", "ten": "Hương trầm", "gia": 2, "so": 1, "loai_hang": "pham_nhan",
+     "mo_ta": "Nén hương thơm, người trấn thắp cho người đã khuất."},
 ]
 
 # Giá BÁN lại. Chợ mua của ngươi rẻ hơn giá bán ra, nên không lấy chợ làm máy in bạc.
@@ -546,6 +632,10 @@ for _pb in TL_PHAP_BAO:
 # nào kiếm ra: chợ không bán, quái không rơi, luyện đan không ra.
 for _ph in TL_PHU_LUC:
     TL_BAN_GIA.setdefault(_ph["ten"], max(1, _ph["gia"] // 2))
+# Hàng phàm nhân mua ở chợ cũng phải bán lại được, nếu không thì mua nhầm là mất
+# trắng — túi đầy gạo mà chợ không thu.
+for _h in TL_CHO_HANG:
+    TL_BAN_GIA.setdefault(_h["ten"], max(1, _h["gia"] // 2))
 
 
 def _hat_giong(ten: str, ngay: int) -> int:
@@ -558,9 +648,22 @@ def _hat_giong(ten: str, ngay: int) -> int:
 
 
 def _ngau_nhien(hat: int, buoc: int) -> float:
-    """LCG 32 bit → số thực [0, 1). Bản JS dùng Math.imul, phải khớp tuyệt đối."""
-    x = (hat + buoc * 2654435761) & 0xFFFFFFFF
-    x = (x * 1664525 + 1013904223) & 0xFFFFFFFF
+    """Số thực [0, 1) từ (hạt, bước). Bản JS dùng Math.imul, phải khớp tuyệt đối.
+
+    Bản cũ là LCG thuần: `x = hat + buoc*2654435761` rồi nhân 1664525. Hai bước
+    LIÊN TIẾP cho ra hai số gần như bằng nhau (đo được: số sau luôn nằm cùng nửa
+    khoảng với số trước). Hậu quả: chọn món rơi rồi chọn phẩm thì phẩm bám theo
+    món, và cả bảng 17 món chỉ rơi ra 6 món.
+
+    Nay băm trộn kiểu murmur3 (`^= x >> 16`, nhân hằng số lẻ) để hai số liền nhau
+    không còn dính nhau. Vẫn tất định theo (hạt, bước) nên test kiểm được.
+    """
+    x = (hat ^ (((buoc + 1) * 0x9E3779B1) & 0xFFFFFFFF)) & 0xFFFFFFFF
+    x ^= x >> 16
+    x = (x * 0x85EBCA6B) & 0xFFFFFFFF
+    x ^= x >> 13
+    x = (x * 0xC2B2AE35) & 0xFFFFFFFF
+    x ^= x >> 16
     return x / 4294967296.0
 
 
@@ -596,6 +699,11 @@ def _tl_ngau(state: dict) -> float:
         _hat_giong(state.get("ten_nhan_vat", ""), tl["ngay_da_dung"]),
         luot,
     )
+
+
+def _tl_hat(state: dict) -> int:
+    """Hạt giống nguyên cho các hàm băm (như `_pc_theo_hat`). Vẫn tiêu một lượt ngẫu nhiên."""
+    return int(_tl_ngau(state) * 0xFFFFFFFF)
 
 
 def _tl_ghi(state: dict, viec: str, ngay: int) -> None:
@@ -815,6 +923,23 @@ def tl_dau(state: dict) -> dict:
     }
 
 
+def _chon_do_roi(state: dict, r_loai: float, r_mon: float) -> dict | None:
+    """Chọn MÓN rơi (chưa chọn phẩm). Chỉ trong bậc chương hiện tại cho phép."""
+    tran = _tran_vu_khi(state)
+    loai = _chon_theo_ti_le(
+        [{"ma": "phap_bao", "ti_le": 40}, {"ma": "dan", "ti_le": 35},
+         {"ma": "phu_luc", "ti_le": 25}], r_loai * 100)["ma"]
+    if loai == "phap_bao":
+        ds = [x for x in TL_PHAP_BAO if int(x.get("cap") or 1) <= tran]
+    elif loai == "dan":
+        ds = list(TL_CONG_THUC)
+    else:
+        ds = list(TL_PHU_LUC)
+    if not ds:
+        return None
+    return {"loai": loai, "ten": ds[min(len(ds) - 1, int(r_mon * len(ds)))]["ten"]}
+
+
 def tl_danh(state: dict, so_hiep: int = 3, dung_buff: str | None = None,
             dung_phu: str | None = None) -> dict:
     """Đánh con đang nhắm bằng mô phỏng trận thật.
@@ -891,28 +1016,31 @@ def tl_danh(state: dict, so_hiep: int = 3, dung_buff: str | None = None,
         tb += _ap_hieu_ung(state, {"tu_vi": thu["tu_vi"]})
         dong.append(f"— THẮNG: {thu['ten']} gục sau {tran['hiep']} hiệp, "
                     f"{thu['vat']} +{thu['so_vat']}, tu vi +{thu['tu_vi']}")
-        # Yêu vương rơi pháp bảo. Đồ rơi ra mà nằm im trong túi thì người chơi
-        # tưởng nó vô dụng — nên TỰ MẶC khi tay đang trống, và nói rõ chỉ số.
-        if thu["hang"] == "yeu_vuong":
-            # Trước đây lấy TL_PHAP_BAO[bac-1], nên Hắc Xà Yêu Vương (bậc 6) rơi
-            # Lôi Đình Chùy — một món LINH KHÍ — ngay giữa chương 2 lúc còn phàm
-            # nhân. Nay chỉ rơi món chương hiện tại cho phép.
-            _ds = [x for x in TL_PHAP_BAO if _vu_khi_hop(state, x)]
-            pb = _ds[min(len(_ds) - 1, max(0, thu["bac"] - 3))]
-            # Yêu vương càng cao bậc càng dễ rơi phẩm tốt: hạt giống cộng thêm bậc.
-            hat = _hat_giong(state.get("ten_nhan_vat") or "", 900 + thu["bac"])
-            pc = _pc_theo_hat(hat + thu["bac"] * 7919)
-            chi = _chi_so_vat(pb["ten"], pc)
-            tb += _ap_hieu_ung(state, {"them_vat": [{"ten": pb["ten"], "so": 1,
-                                                     "pham_chat": pc}]})
-            dang_mac = (state.get("trang_bi") or {}).get("phap_bao")
-            if not dang_mac:
-                tl_mac(state, pb["ma"], pc)
-                dong.append(f"Đoạt được pháp bảo: {pb['ten']} {_pc_ten(pc)} — đã tự trang bị "
-                            f"({_mo_ta_chi_so(chi)})")
-            else:
-                dong.append(f"Đoạt được pháp bảo: {pb['ten']} {_pc_ten(pc)} — đang trong túi, "
-                            f"vào Săn yêu thú để đổi vũ khí")
+        # Đồ rơi: GIEO XÚC XẮC mỗi trận, không phải "yêu vương thì chắc chắn có".
+        # Trước đây tỉ lệ rơi là 100% và hạt giống chỉ phụ thuộc (tên, bậc thú) nên
+        # farm cùng con ra đúng một món y hệt — 2 con yêu vương ra 2 cái giáp thuẫn.
+        tl_le = TL_TI_LE_ROI.get(thu["hang"], TL_TI_LE_ROI["thuong"])
+        if _tl_ngau(state) * 100 < tl_le["do"]:
+            # Con càng cao bậc càng dễ cho đồ chỉ số; vàng mã may mắn mới ra đồ quý.
+            chi_so_quy = _tl_ngau(state) * 100 < tl_le["chi_so"]
+            mon = _chon_do_roi(state, _tl_ngau(state), _tl_ngau(state))
+            if mon:
+                pc = _pc_theo_hat(_tl_hat(state), 3 if chi_so_quy else 0)
+                tb += _ap_hieu_ung(state, {"them_vat": [{"ten": mon["ten"], "so": 1,
+                                                         "pham_chat": pc}]})
+                if mon["loai"] == "phap_bao":
+                    pb = next(x for x in TL_PHAP_BAO if x["ten"] == mon["ten"])
+                    chi = _chi_so_vat(pb["ten"], pc)
+                    dang_mac = (state.get("trang_bi") or {}).get("phap_bao")
+                    if not dang_mac and _vu_khi_hop(state, pb):
+                        tl_mac(state, pb["ma"], pc)
+                        dong.append(f"Đoạt được pháp bảo: {pb['ten']} {_pc_ten(pc)} — "
+                                    f"đã tự trang bị ({_mo_ta_chi_so(chi)})")
+                    else:
+                        dong.append(f"Đoạt được pháp bảo: {pb['ten']} {_pc_ten(pc)} — "
+                                    f"trong túi, vào Săn yêu thú để đổi vũ khí")
+                else:
+                    dong.append(f"Nhặt được: {mon['ten']} {_pc_ten(pc)}")
         if thu["ma"] in tl.get("da_thua", []):
             tl["da_thua"].remove(thu["ma"])
         tl["muc_tieu"] = None
@@ -1022,14 +1150,25 @@ def _tl_dan_theo_ten(ten: str) -> dict | None:
 
 
 def tl_uong(state: dict, ten: str, pham_chat: str | None = None) -> dict:
-    """Uống một đan trong túi. Đan mất, hiệu ứng áp ngay.
+    """Uống đan hoặc ăn đồ phàm nhân trong túi. Món mất, hiệu ứng áp ngay.
 
     Không chỉ định phẩm thì uống món phẩm THẤP NHẤT — giữ lại đồ quý cho lúc
     cần, thay vì tự tiêu mất món cực phẩm khi người chơi bấm vội.
     """
     ct = _tl_dan_theo_ten(ten)
     if ct is None:
-        return {"loi": f"{ten} không phải đan uống được"}
+        # Đồ ăn chợ phàm nhân cũng dùng được — mua về rồi không ăn được thì vô nghĩa.
+        do_an = next((h for h in TL_CHO_HANG
+                      if h.get("dung") and ten in (h["ten"], h["ma"])), None)
+        if do_an is None:
+            return {"loi": f"{ten} không phải đan uống được"}
+        ten = do_an["ten"]      # cho phép gọi bằng mã hàng, nhưng túi ghi theo tên
+        if _tl_co(state, ten) < 1:
+            return {"loi": f"Không có {ten} trong túi"}
+        _tl_bot(state, ten, 1)
+        tb = [f"Dùng {ten}."] + _ap_hieu_ung(state, dict(do_an["dung"]))
+        _ghi_nhat_ky(state, f"dùng {ten}")
+        return {"ok": True, "thong_bao": tb, "chi_so": _tl_chi_so(state)}
     co = [v for v in state["tui_do"] if v.get("ten") == ten and (v.get("so") or 0) > 0]
     if not co:
         return {"loi": f"Không có {ten} trong túi"}
@@ -1062,7 +1201,43 @@ def tl_dan_uong_duoc(state: dict) -> list[dict]:
                        "pham_chat": pc, "pham_chat_ten": _pc_ten(pc),
                        "tu_vi": that.get("tu_vi", 0), "sinh_luc": that.get("sinh_luc", 0),
                        "mo_ta": ct.get("mo_ta", "")})
+    # Đồ ăn phàm nhân mua ở chợ cũng uống/ăn được — nếu không thì mua về nằm chết.
+    for h in TL_CHO_HANG:
+        if not h.get("dung"):
+            continue
+        so = _tl_co(state, h["ten"])
+        if so < 1:
+            continue
+        d = h["dung"]
+        ra.append({"ten": h["ten"], "so": so, "ma": h["ma"], "pham_chat": None,
+                   "pham_chat_ten": None, "tu_vi": d.get("tu_vi", 0),
+                   "sinh_luc": d.get("sinh_luc", 0),
+                   "than_niem": d.get("than_niem", 0), "mo_ta": h.get("mo_ta", "")})
     return ra
+
+
+# Chợ chỉ bán phẩm thấp của đồ TU TIÊN (linh khí trở lên). Thượng phẩm và cực
+# phẩm phải SĂN mới có — nếu chợ bán hết thì "đoạt bảo" chẳng còn nghĩa gì, và
+# người chơi báo đúng: chợ chương 1-2 toàn đồ phàm nhân, thiếu đồ tu tiên.
+# Phàm khí (bậc 1) là đồ phàm nhân, bán đủ bốn phẩm cho ai có tiền.
+TL_PHAM_CHO = {
+    1: ("ha", "trung", "thuong", "cuc"),
+    2: ("ha", "trung"),
+}
+
+
+def _pham_cho_duoc(cap: int) -> tuple:
+    return TL_PHAM_CHO.get(int(cap or 1), TL_PHAM_CHO[2])
+
+
+def _pham_tieu_hao(state: dict) -> tuple:
+    """Phẩm đan/phù lục bày bán. Chương đầu chỉ phẩm thấp như pháp bảo.
+
+    Đan và phù lục cũng là đồ tu tiên: bày cả bốn phẩm ngay chương 1 thì chợ của
+    một thị trấn phàm nhân đầy đồ tu tiên, lấn hết hàng thường.
+    """
+    return ("ha", "trung") if int(state.get("chuong") or 1) <= 2 else \
+        tuple(x["ma"] for x in TL_PHAM_CHAT)
 
 
 def _tran_vu_khi(state: dict) -> int:
@@ -1157,7 +1332,7 @@ def tl_cho(state: dict) -> list[dict]:
     # Đan và phù lục: bày đủ bốn phẩm như pháp bảo, để phẩm chất có ý nghĩa thật.
     for _ds, _loai in ((TL_CONG_THUC, "dan"), (TL_PHU_LUC, "phu_luc")):
         for _m in _ds:
-            for _pcx in TL_PHAM_CHAT:
+            for _pcx in [x for x in TL_PHAM_CHAT if x["ma"] in _pham_tieu_hao(state)]:
                 _that = _nhan_chi_so(_m, _pcx["ma"], _CS_TIEU_HAO)
                 _hieu = {k: _that.get(k) for k in ("tu_vi", "sinh_luc", "sat_thuong")
                          if _that.get(k)}
@@ -1172,12 +1347,13 @@ def tl_cho(state: dict) -> list[dict]:
         # Chợ vùng nào bán đồ vùng đó: chương 1 chỉ phàm khí, chương 2 mới có linh khí.
         if not _vu_khi_hop(state, pb):
             continue
-        # Bày đủ bốn phẩm chất để người chơi thấy rõ đồng tiền đổi được gì.
-        for pc in TL_PHAM_CHAT:
+        # Đồ phàm nhân bày đủ bốn phẩm; đồ tu tiên chỉ phẩm thấp, phẩm cao phải săn.
+        for pc in [x for x in TL_PHAM_CHAT if x["ma"] in _pham_cho_duoc(pb["cap"])]:
             chi = _chi_so_vat(pb["ten"], pc["ma"])
             ra.append({"ma": pb["ma"] + "|" + pc["ma"], "ma_goc": pb["ma"],
                        "ten": pb["ten"], "gia": _gia_theo_pham(pb["gia"], pc["ma"]), "so": 1,
                        "mo_ta": pb["mo_ta"], "la_phap_bao": True, "cap": pb["cap"],
+                       "loai_hang": "phap_bao",
                        "bac_ten": TL_BAC_VU_KHI.get(pb["cap"], "?"),
                        "pham_chat": pc["ma"], "pham_chat_ten": pc["ten"],
                        "chi_so": {k: chi.get(k) for k in
@@ -1203,6 +1379,11 @@ def tl_mua(state: dict, ma: str) -> dict:
                                f"đó là {TL_BAC_VU_KHI.get(pb['cap'], 'đồ cao cấp')}, "
                                f"phải sang chương sau"}
             pc = _pc(pc)["ma"]
+            # Chợ bậc này không bày phẩm đó (thượng/cực phẩm của linh khí) — phải
+            # săn boss mới có. Chặn ở đây chứ không chỉ ẩn khỏi danh sách.
+            if pc not in _pham_cho_duoc(pb["cap"]):
+                return {"loi": f"Chợ chỉ bán {pb['ten']} phẩm thấp — "
+                               f"muốn {_pc_ten(pc)} thì phải săn yêu vương mà đoạt"}
             hang = {"ma": pb["ma"], "ten": pb["ten"], "gia": _gia_theo_pham(pb["gia"], pc),
                     "so": 1, "pham_chat": pc}
     if hang is None:
@@ -1212,6 +1393,9 @@ def tl_mua(state: dict, ma: str) -> dict:
             m = next((x for x in _ds if x["ma"] == ma_goc), None)
             if m is not None:
                 pc = _pc(pc)["ma"]
+                if pc not in _pham_tieu_hao(state):
+                    return {"loi": f"Chợ vùng này chỉ bán {m['ten']} phẩm thấp — "
+                                   f"muốn {_pc_ten(pc)} thì phải luyện hoặc săn mà kiếm"}
                 hang = {"ma": m["ma"], "ten": m["ten"],
                         "gia": _gia_theo_pham(m.get("gia") or 1, pc), "so": 1,
                         "pham_chat": pc}

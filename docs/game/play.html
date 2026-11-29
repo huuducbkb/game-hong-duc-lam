@@ -3211,19 +3211,32 @@ function tlGanUong() {
 
 function tlManCho() {
   const ds = Engine.tl_cho(st);
-  let h = '<div class="tl-nhan">CHỢ BÁN</div>';
-  for (const hh of ds) {
-    const nhan = hh.bac_ten ? '<span class="tl-bac">' + esc(hh.bac_ten) + "</span>" : "";
-    const pcNhan = hh.pham_chat_ten
-      ? '<span class="tl-bac pc-tag pc-' + esc(hh.pham_chat) + '">' +
-        esc(hh.pham_chat_ten) + "</span>" : "";
-    // Hiện chỉ số ngay trên hàng: người chơi thấy rõ trả thêm bạc được gì.
-    const cs = hh.chi_so ? Object.entries(hh.chi_so)
-      .map(([k, v]) => "+" + v + " " + (TL_NHAN_CS[k] || k)).join(", ") : "";
-    h += '<button class="tl-viec" data-mua="' + esc(hh.ma) + '">' +
-      '<span class="trai"><span class="ten">' + esc(hh.ten) + nhan + pcNhan + "</span>" +
-      '<span class="ghi">' + esc(cs || hh.mo_ta) + "</span></span>" +
-      '<span class="gia">1 ngày · ' + hh.gia + " bạc</span></button>";
+  // Nhóm theo loại hàng: chợ có hơn bốn chục món, trải phẳng thì người chơi chỉ
+  // thấy một dãy dài toàn đan dược. Tên nhóm nói rõ đây là chợ của thị trấn.
+  const NHOM = [
+    ["pham_nhan", "ĐỒ PHÀM NHÂN — lương thực, thuốc men, đồ dùng"],
+    ["phap_bao", "VŨ KHÍ BÀY BÁN"],
+    ["dan", "ĐAN DƯỢC"],
+    ["phu_luc", "PHÙ LỤC"],
+  ];
+  let h = "";
+  for (const [loai, tenNhom] of NHOM) {
+    const nhom = ds.filter((x) => (x.loai_hang || "pham_nhan") === loai);
+    if (!nhom.length) continue;
+    h += '<div class="tl-nhan">' + esc(tenNhom) + "</div>";
+    for (const hh of nhom) {
+      const nhan = hh.bac_ten ? '<span class="tl-bac">' + esc(hh.bac_ten) + "</span>" : "";
+      const pcNhan = hh.pham_chat_ten
+        ? '<span class="tl-bac pc-tag pc-' + esc(hh.pham_chat) + '">' +
+          esc(hh.pham_chat_ten) + "</span>" : "";
+      // Hiện chỉ số ngay trên hàng: người chơi thấy rõ trả thêm bạc được gì.
+      const cs = hh.chi_so ? Object.entries(hh.chi_so)
+        .map(([k, v]) => "+" + v + " " + (TL_NHAN_CS[k] || k)).join(", ") : "";
+      h += '<button class="tl-viec" data-mua="' + esc(hh.ma) + '">' +
+        '<span class="trai"><span class="ten">' + esc(hh.ten) + nhan + pcNhan + "</span>" +
+        '<span class="ghi">' + esc(cs || hh.mo_ta) + "</span></span>" +
+        '<span class="gia">1 ngày · ' + hh.gia + " bạc</span></button>";
+    }
   }
   // Bán lại: chỉ hiện thứ đang có trong túi, kèm giá bán để biết trước khi bấm.
   const ban = Engine.tl_ban_duoc(st);

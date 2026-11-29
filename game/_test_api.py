@@ -1260,9 +1260,9 @@ print("\n=== TL1e. Săn yêu thú cũng phải lên được tầng ===")
 # Trước đây 30 ngày săn thuần chỉ được ~19/100 tu vi, người chơi kẹt tầng 1 mãi.
 # Nay thua vẫn được tu vi và mỗi trận tốn ít sinh lực hơn.
 
-def _san_thuan(_ten):
+def _san_thuan(_ten, _chuong=1):
     _s = _E.trang_thai_moi(_ten, "tán tu", "tan_tu")
-    _s["chuong"] = 2
+    _s["chuong"] = _chuong
     _E.vao_dong(_s)
     while _s["tu_luyen"]["ngay_con"] > 0:
         _sl = _s["chi_so"]["sinh_luc"]
@@ -1278,11 +1278,20 @@ def _san_thuan(_ten):
         break
     return _s
 
-_vans = [_san_thuan(f"SanThuan{i}") for i in range(40)]
+# Chương 1: 30 ngày săn thuần phải lên được tầng, nhưng KHÔNG vượt trần chương.
+# Trần chương 1 là tầng 3 — đúng nguyên văn c1_d17 ("ngươi đã lên Luyện Khí tầng ba").
+_vans = [_san_thuan(f"SanThuan{i}", 1) for i in range(40)]
 _len = sum(1 for _v in _vans if _v["canh_gioi"] != "Luyện Khí tầng 1")
 check("30 ngày săn thuần lên tầng ở ÍT NHẤT 30/40 ván", _len >= 30, True)
-check("không ván nào vượt quá tầng 2 trong chương 1", 
-      all(_v["canh_gioi"] in ("Luyện Khí tầng 1", "Luyện Khí tầng 2") for _v in _vans), True)
+check("chương 1 không ván nào vượt quá tầng 3",
+      all(_v["canh_gioi"] in ("Luyện Khí tầng 1", "Luyện Khí tầng 2",
+                              "Luyện Khí tầng 3") for _v in _vans), True)
+check("chương 1 có trần cảnh giới tầng 3", _E.TRAN_CANH_GIOI.get(1), "Luyện Khí tầng 3")
+# Chương 2 rộng hơn (viết cho tầng 1-6) nhưng vẫn phải chặn ở tầng 6.
+_vans2 = [_san_thuan(f"SanThuanC2_{i}", 2) for i in range(40)]
+check("chương 2 không ván nào vượt quá tầng 6",
+      all(_E.CANH_GIOI.index(_v["canh_gioi"]) <= _E.CANH_GIOI.index("Luyện Khí tầng 6")
+          for _v in _vans2), True)
 
 # Thua phải cho tu vi, nếu không thì lý do trên không còn đúng.
 _t = _E.trang_thai_moi("ThuaTuVi", "tán tu", "tan_tu")
@@ -1309,7 +1318,17 @@ try:
     from game import engine as _E
     _goc = _E._hat_giong("Hàn Lập", 0)
     check("hạt giống 'Hàn Lập' ngày 0 (bản Python)", _goc, 254229688)
-    check("ngẫu nhiên khớp bản JS", round(_E._ngau_nhien(_goc, 0), 12), 0.568700356176)
+    check("ngẫu nhiên khớp bản JS", round(_E._ngau_nhien(_goc, 0), 12), 0.919778830837)
+    check("ngẫu nhiên bước 1 khớp bản JS", round(_E._ngau_nhien(_goc, 1), 12), 0.936283055926)
+    check("ngẫu nhiên bước 2 khớp bản JS", round(_E._ngau_nhien(_goc, 2), 12), 0.360883126734)
+    # Hai số LIÊN TIẾP không được dính nhau. Bản LCG cũ cho ra số sau luôn cùng
+    # nửa khoảng với số trước — hậu quả là phẩm bám theo món, cả bảng 17 món chỉ
+    # rơi ra 6 món, người chơi farm thấy lặp y hệt.
+    _lech = sum(1 for _i in range(400)
+                if (_E._ngau_nhien(_goc, _i * 2) < 0.5)
+                != (_E._ngau_nhien(_goc, _i * 2 + 1) < 0.5))
+    check("hai số liền nhau KHÔNG cùng nửa khoảng (khoảng 50%)",
+          140 < _lech < 260, True)
 finally:
     pass
 
@@ -1450,18 +1469,33 @@ check("chợ thu lại pháp bảo (bán được)",
 check("giá bán lại bằng nửa giá chợ",
       _E.TL_BAN_GIA["Lôi Đình Chùy"], 15)
 
-# Yêu vương rơi đồ: tay trống thì TỰ MẶC, không nằm im trong túi
+# Yêu vương rơi đồ: tay trống thì TỰ MẶC, không nằm im trong túi.
+# Rơi đồ nay NGẪU NHIÊN (trước đây yêu vương luôn rơi) nên phải đánh nhiều trận.
+# Tầng 6 mới đủ sức đánh yêu vương tay không; diệt xong một con thì lượt sau gặp
+# con khác nên mỗi lượt phải tự đặt mục tiêu.
 _cd8 = _E.trang_thai_moi("CD8", "tán tu", "tan_tu")
 _cd8["chuong"] = 2
 _E.vao_dong(_cd8)
-_cd8["canh_gioi"] = "Luyện Khí tầng 5"
-_cd8["tu_luyen"]["muc_tieu"] = "hac_xa_vuong"
-_r = _E.tl_danh(_cd8, dung_buff="kiem_linh")
-check("yêu vương rơi pháp bảo", _r.get("thang"), True)
-check("rơi đồ khi tay trống thì tự mặc",
-      _cd8["trang_bi"]["phap_bao"] is not None, True)
-check("câu báo nói rõ đã trang bị",
-      any("đã tự trang bị" in d for d in _r["dong"]), True)
+_cd8["canh_gioi"] = "Luyện Khí tầng 6"
+_tu_mac = _co_roi = False
+for _i in range(80):
+    _cd8["tu_luyen"]["ngay_con"] = 99
+    _cd8["tu_luyen"]["ngay_da_dung"] = _i
+    _cd8["tu_luyen"]["da_thua"] = []
+    _cd8["trang_bi"] = {}
+    _cd8["chi_so"]["sinh_luc"] = {"hien": 9999, "max": 9999}
+    _vv = [x for x in _E.TL_YEU_THU if x["hang"] == "yeu_vuong"]
+    _cd8["tu_luyen"]["muc_tieu"] = _vv[_i % len(_vv)]["ma"]
+    _r = _E.tl_danh(_cd8)
+    if not _r.get("thang"):
+        continue
+    for _d in _r["dong"]:
+        if "Đoạt được pháp bảo" in _d:
+            _co_roi = True
+        if "đã tự trang bị" in _d:
+            _tu_mac = True
+check("yêu vương có lúc rơi pháp bảo", _co_roi, True)
+check("rơi đồ khi tay trống thì tự mặc kèm câu báo", _tu_mac, True)
 
 # --- Cấp bậc vũ khí theo chương: ch1 phàm nhân, ch2 chuyển tiếp ---
 _ch1 = _E.trang_thai_moi("B1", "tán tu", "tan_tu")
@@ -1612,24 +1646,145 @@ _c1["bac"] = 999
 _cho = _E.tl_cho(_c1)
 _dan = {h["pham_chat"]: h for h in _cho if h.get("loai_hang") == "dan"
         and h["ten"] == "Tụ Khí Đan"}
-check("chợ bày đan đủ 4 phẩm", sorted(_dan), ["cuc", "ha", "thuong", "trung"])
+# Chương 1 là chợ thị trấn phàm nhân: đan và phù lục cũng chỉ bày phẩm thấp, y như
+# pháp bảo. Phẩm cao phải luyện hoặc săn — trước đây chợ bày cả bốn phẩm ngay từ
+# chương 1, nên mở chợ ra toàn đồ tu tiên, lấn hết hàng phàm nhân.
+check("chương 1 chỉ bày đan phẩm thấp", sorted(_dan), ["ha", "trung"])
 check("giá đan tăng theo phẩm",
-      [_dan[p]["gia"] for p in ("ha", "trung", "thuong", "cuc")], [7, 12, 17, 23])
-check("chợ bày phù lục đủ 4 phẩm",
-      len([h for h in _cho if h.get("loai_hang") == "phu_luc"]), 12)
-check("mua được phù lục cực phẩm",
-      _E.tl_mua(_c1, "bao_viem_phu|cuc").get("ok"), True)
+      [_dan[p]["gia"] for p in ("ha", "trung")], [7, 12])
+check("chương 1 chỉ bày phù lục phẩm thấp",
+      len([h for h in _cho if h.get("loai_hang") == "phu_luc"]), 6)
+check("chương 1 không mua được phù lục cực phẩm",
+      _E.tl_mua(_c1, "bao_viem_phu|cuc").get("loi") is not None, True)
+check("mua được phù lục trung phẩm",
+      _E.tl_mua(_c1, "bao_viem_phu|trung").get("ok"), True)
 check("phù lục mua về đúng phẩm",
       [(v["pham_chat"], v["so"]) for v in _c1["tui_do"] if "Phù" in v["ten"]],
-      [("cuc", 1)])
-check("mua được đan thượng phẩm",
-      _E.tl_mua(_c1, "tu_khi_dan|thuong").get("ok"), True)
+      [("trung", 1)])
+check("chương 1 mua được đan trung phẩm",
+      _E.tl_mua(_c1, "tu_khi_dan|trung").get("ok"), True)
+# Sang chương 3 (chưa có trong truyện) thì chợ mới mở lại đủ bốn phẩm.
+_c3 = _E.trang_thai_moi("C3", "tán tu", "tan_tu")
+_c3["chuong"] = 3
+_c3["bac"] = 999
+_dan3 = sorted(h["pham_chat"] for h in _E.tl_cho(_c3)
+               if h.get("loai_hang") == "dan" and h["ten"] == "Tụ Khí Đan")
+check("chương 3 bày lại đủ 4 phẩm", _dan3, ["cuc", "ha", "thuong", "trung"])
+
+# --- Chợ phải là chợ của thị trấn phàm nhân, không phải quầy đồ tu tiên ---
+# Người chơi phàn nàn: mở chợ ra toàn đan dược với linh khí, chẳng thấy đồ phàm nhân.
+_cpn = _E.trang_thai_moi("PN", "tán tu", "tan_tu")
+_cpn["chuong"] = 1
+_cpn["bac"] = 999
+_hang = _E.tl_cho(_cpn)
+_pn = [h for h in _hang if h.get("loai_hang") == "pham_nhan"]
+check("chợ chương 1 có ít nhất 20 món phàm nhân", len(_pn) >= 20, True)
+check("phàm nhân là nhóm hàng LỚN NHẤT ở chợ chương 1",
+      len(_pn) > max(len([h for h in _hang if h.get("loai_hang") == k])
+                     for k in ("dan", "phu_luc", "phap_bao")), True)
+check("món phàm nhân đều có giá và mô tả",
+      all(h["gia"] >= 1 and (h.get("mo_ta") or "").strip() for h in _pn), True)
+_cpn["bac"] = 99
+check("mua được gạo tẻ (hàng phàm nhân)",
+      _E.tl_mua(_cpn, "gao_te").get("ok"), True)
+check("gạo mua về đúng số lượng",
+      [(v["ten"], v["so"]) for v in _cpn["tui_do"] if v["ten"] == "Gạo tẻ"], [("Gạo tẻ", 2)])
+
+# Đồ ăn phàm nhân phải DÙNG ĐƯỢC, không nằm chết trong túi.
+_cpn["bac"] = 999
+_E.tl_mua(_cpn, "ruou_gao")
+_cpn["chi_so"]["sinh_luc"]["hien"] = 4
+_duoc = {d["ten"]: d for d in _E.tl_dan_uong_duoc(_cpn)}
+check("đồ ăn phàm nhân hiện trong danh sách dùng được", "Rượu gạo" in _duoc, True)
+_rg = _E.tl_uong(_cpn, "Rượu gạo")
+check("uống rượu gạo hồi 4 sinh lực", _cpn["chi_so"]["sinh_luc"]["hien"], 8)
+_tn_truoc = _cpn["chi_so"]["than_niem"]
+_E.tl_mua(_cpn, "ruou_gao")
+_E.tl_uong(_cpn, "Rượu gạo")
+check("uống rượu gạo +1 thần niệm",
+      _cpn["chi_so"]["than_niem"], _tn_truoc + 1)
+check("uống bằng mã hàng cũng được", _E.tl_uong(_cpn, "banh_nuong").get("loi"), "Không có Bánh nướng trong túi")
+check("rượu uống xong thì mất khỏi túi",
+      _E._tl_co(_cpn, "Rượu gạo"), 0)
+check("món không ăn được vẫn báo đúng",
+      _E.tl_uong(_cpn, "Áo vải gai").get("loi"), "Áo vải gai không phải đan uống được")
+# Mua nhầm mà chợ không thu thì coi như mất trắng — hàng phàm nhân phải bán lại được.
+_cpn["bac"] = 999
+_E.tl_mua(_cpn, "non_la")
+_ban_pn = {v["ten"]: v for v in _E.tl_ban_duoc(_cpn)}
+check("hàng phàm nhân bán lại được", "Nón lá" in _ban_pn, True)
+check("giá bán lại bằng nửa giá chợ", _ban_pn["Nón lá"]["gia"], 1)
+check("bán nón lá lấy lại được bạc",
+      _E.tl_ban(_cpn, "Nón lá").get("ok"), True)
+check("bán xong thì hết trong túi", _E._tl_co(_cpn, "Nón lá"), 0)
 
 # Làm tròn .5 phải LÊN như JS (Math.round), không làm tròn chẵn
 check("làm tròn 28.5 lên 29 (khớp JS)", _E._lam_tron(28.5), 29)
 check("làm tròn 66.5 lên 67 (khớp JS)", _E._lam_tron(66.5), 67)
 check("Độc Long Châu cực phẩm bạo kích 67",
       _E._chi_so_vat("Độc Long Châu", "cuc")["bao_kich"], 67)
+
+# --- Rơi đồ phải NGẪU NHIÊN, không phải "farm cùng con ra cùng món" ---
+def _farm(_ten, _so=200, _chuong=2):
+    _s = _E.trang_thai_moi(_ten, "tán tu", "tan_tu")
+    _s["chuong"] = _chuong
+    _E.vao_dong(_s)
+    _s["canh_gioi"] = "Luyện Khí tầng 6"
+    _s["chi_so"]["sinh_luc"] = {"hien": 9999, "max": 9999}
+    _ket, _lan = [], 0
+    for _i in range(_so):
+        _s["tu_luyen"]["ngay_con"] = 99
+        _s["tu_luyen"]["ngay_da_dung"] = _i
+        _s["tu_luyen"]["muc_tieu"] = "bach_lang_vuong"
+        _s["tu_luyen"]["da_thua"] = []
+        _s["trang_bi"] = {"phap_bao": "doc_long_chu", "pham_chat": "cuc"}
+        _r = _E.tl_danh(_s)
+        if not _r.get("thang"):
+            continue
+        _lan += 1
+        for _d in _r["dong"]:
+            if "Đoạt được" in _d or "Nhặt được" in _d:
+                _ket.append(_d.split(":")[1].split("—")[0].strip())
+    return _ket, _lan
+
+_roi, _lan = _farm("FarmRoi")
+check("yêu vương KHÔNG phải trận nào cũng rơi đồ", len(_roi) < _lan, True)
+check("yêu vương vẫn rơi đồ thường xuyên (trên 40%)",
+      len(_roi) * 100 / max(1, _lan) > 40, True)
+check("rơi ra NHIỀU món khác nhau (không lặp một món)",
+      len(set(_roi)) >= 8, True)
+check("phẩm chất đồ rơi cũng khác nhau",
+      len({x.split(" ")[-2] + " " + x.split(" ")[-1] for x in _roi}) >= 3, True)
+
+# Bảng tỉ lệ có đủ hạng, và hạng cao rơi nhiều hơn
+check("bảng tỉ lệ rơi có đủ 3 hạng",
+      sorted(_E.TL_TI_LE_ROI), ["thuong", "tinh_anh", "yeu_vuong"])
+check("yêu vương rơi nhiều hơn thú thường",
+      _E.TL_TI_LE_ROI["yeu_vuong"]["do"] > _E.TL_TI_LE_ROI["thuong"]["do"], True)
+check("đồ rơi phẩm tốt hiếm hơn phẩm thấp",
+      _E.TL_TI_LE_PHAM_ROI[0]["ma"], "ha")
+check("cực phẩm rơi hiếm (dưới 10%)",
+      next(x for x in _E.TL_TI_LE_PHAM_ROI if x["ma"] == "cuc")["ti_le"] < 10, True)
+
+# --- Chợ theo chương: đồ phàm nhân đủ phẩm, đồ tu tiên chỉ phẩm thấp ---
+_cp1 = _E.trang_thai_moi("CT1", "tán tu", "tan_tu")
+_cp1["chuong"] = 1
+_cp1["bac"] = 9999
+_vk_pham = [h for h in _E.tl_cho(_cp1) if h.get("la_phap_bao")]
+check("chương 1: phàm khí bán đủ 4 phẩm", len({h["pham_chat"] for h in _vk_pham}), 4)
+
+_cp2 = _E.trang_thai_moi("CT2", "tán tu", "tan_tu")
+_cp2["chuong"] = 2
+_cp2["bac"] = 9999
+_linh = [h for h in _E.tl_cho(_cp2) if h.get("la_phap_bao") and h["cap"] == 2]
+check("chương 2: linh khí chỉ bán hạ + trung phẩm",
+      sorted({h["pham_chat"] for h in _linh}), ["ha", "trung"])
+check("chương 2: linh khí KHÔNG bán thượng phẩm",
+      any(h["pham_chat"] == "thuong" for h in _linh), False)
+check("mua linh khí thượng phẩm bị chặn kèm lý do",
+      "săn yêu vương" in (_E.tl_mua(_cp2, "loi_dinh_chuy|thuong").get("loi") or ""), True)
+check("mua linh khí hạ phẩm thì được",
+      _E.tl_mua(_cp2, "loi_dinh_chuy|ha").get("ok"), True)
 
 # --- Lớp 3: phù lục ---
 _cd6 = _E.trang_thai_moi("CD6", "tán tu", "tan_tu")

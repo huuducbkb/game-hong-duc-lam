@@ -822,9 +822,9 @@ const doan_truoc = o.doan_hien_tai;
   // Săn phải tự lên được tầng. Trước đây 30 ngày săn thuần chỉ được ~19/100 tu vi
   // nên người chơi kẹt tầng 1 mãi — đúng lỗi người dùng báo.
   {
-    const sanThuan = (ten) => {
+    const sanThuan = (ten, chuong) => {
       const s = Engine.trang_thai_moi(ten, "", "tan_tu");
-      s.chuong = 2;
+      s.chuong = chuong;
       Engine.vao_dong(s);
       while (s.tu_luyen.ngay_con > 0) {
         const sl = s.chi_so.sinh_luc;
@@ -836,11 +836,18 @@ const doan_truoc = o.doan_hien_tai;
       return s;
     };
     const vans = [];
-    for (let i = 0; i < 40; i++) vans.push(sanThuan("SanThuan" + i));
+    for (let i = 0; i < 40; i++) vans.push(sanThuan("SanThuan" + i, 1));
     const lenTang = vans.filter(v => v.canh_gioi !== "Luyện Khí tầng 1").length;
     check("30 ngày săn thuần lên tầng ở ÍT NHẤT 30/40 ván", lenTang >= 30, true);
-    check("chương 1 không vượt quá tầng 2", vans.every(v =>
-      ["Luyện Khí tầng 1", "Luyện Khí tầng 2"].includes(v.canh_gioi)), true);
+    // Trần chương 1 là tầng 3 — đúng nguyên văn c1_d17 ("lên Luyện Khí tầng ba").
+    check("chương 1 không vượt quá tầng 3", vans.every(v =>
+      ["Luyện Khí tầng 1", "Luyện Khí tầng 2", "Luyện Khí tầng 3"].includes(v.canh_gioi)), true);
+    check("chương 1 có trần cảnh giới tầng 3",
+      Engine.TRAN_CANH_GIOI[1], "Luyện Khí tầng 3");
+    const vans2 = [];
+    for (let i = 0; i < 40; i++) vans2.push(sanThuan("SanThuanC2_" + i, 2));
+    check("chương 2 không vượt quá tầng 6", vans2.every(v =>
+      Engine.CANH_GIOI.indexOf(v.canh_gioi) <= Engine.CANH_GIOI.indexOf("Luyện Khí tầng 6")), true);
   }
 
   // Thua phải cho tu vi — nếu không thì lý do trên không còn đúng.
@@ -890,7 +897,19 @@ const doan_truoc = o.doan_hien_tai;
 
   // Hạt giống: hai bản phải ra cùng một dãy. Số kỳ vọng lấy từ bản Python.
   check("hạt giống 'Hàn Lập' ngày 0", Engine._hat_giong("Hàn Lập", 0), 254229688);
-  check("ngẫu nhiên kế tiếp khớp Python", Engine._ngau_nhien(254229688, 0), 0.568700356176123);
+  check("ngẫu nhiên kế tiếp khớp Python", Engine._ngau_nhien(254229688, 0), 0.9197788308374584);
+  check("ngẫu nhiên bước 1 khớp Python", Engine._ngau_nhien(254229688, 1), 0.9362830559257418);
+  check("ngẫu nhiên bước 2 khớp Python", Engine._ngau_nhien(254229688, 2), 0.3608831267338246);
+  // Hai số LIÊN TIẾP không được dính nhau: bản LCG cũ làm số sau luôn cùng nửa
+  // khoảng với số trước, khiến phẩm bám theo món và cả bảng 17 món chỉ rơi 6 món.
+  {
+    const dc = [];
+    for (let i = 0; i < 400; i++) dc.push([Engine._ngau_nhien(254229688, i * 2),
+      Engine._ngau_nhien(254229688, i * 2 + 1)]);
+    const lech = dc.filter(([a, b]) => (a < 0.5) !== (b < 0.5)).length;
+    check("hai số liền nhau KHÔNG cùng nửa khoảng (khoảng 50%)",
+      lech > 140 && lech < 260, true);
+  }
   check("cùng đầu vào → cùng kết quả (chơi lại được)",
         Engine._ngau_nhien(Engine._hat_giong("Hồng Đức", 7), 2),
         Engine._ngau_nhien(Engine._hat_giong("Hồng Đức", 7), 2));
@@ -1157,21 +1176,116 @@ const doan_truoc = o.doan_hien_tai;
     const cho = Engine.tl_cho(c1);
     const dan = {};
     for (const h of cho) if (h.loai_hang === "dan" && h.ten === "Tụ Khí Đan") dan[h.pham_chat] = h;
-    check("JS chợ bày đan đủ 4 phẩm", Object.keys(dan).sort(),
-      ["cuc", "ha", "thuong", "trung"]);
+    // Chương 1 là chợ thị trấn phàm nhân: đan/phù lục cũng chỉ bày phẩm thấp.
+    check("JS chương 1 chỉ bày đan phẩm thấp", Object.keys(dan).sort(), ["ha", "trung"]);
     check("JS giá đan tăng theo phẩm",
-      ["ha", "trung", "thuong", "cuc"].map((p) => dan[p].gia), [7, 12, 17, 23]);
-    check("JS chợ bày 12 dòng phù lục",
-      cho.filter((h) => h.loai_hang === "phu_luc").length, 12);
-    check("JS mua được phù cực phẩm", !!Engine.tl_mua(c1, "bao_viem_phu|cuc").ok, true);
+      ["ha", "trung"].map((p) => dan[p].gia), [7, 12]);
+    check("JS chương 1 chỉ bày 6 dòng phù lục",
+      cho.filter((h) => h.loai_hang === "phu_luc").length, 6);
+    check("JS chương 1 không mua được phù cực phẩm",
+      !!Engine.tl_mua(c1, "bao_viem_phu|cuc").loi, true);
+    check("JS mua được phù trung phẩm", !!Engine.tl_mua(c1, "bao_viem_phu|trung").ok, true);
     check("JS mua về đúng phẩm",
-      c1.tui_do.filter((v) => v.ten.includes("Phù")).map((v) => v.pham_chat), ["cuc"]);
-    check("JS mua được đan thượng phẩm", !!Engine.tl_mua(c1, "tu_khi_dan|thuong").ok, true);
+      c1.tui_do.filter((v) => v.ten.includes("Phù")).map((v) => v.pham_chat), ["trung"]);
+    check("JS mua được đan trung phẩm", !!Engine.tl_mua(c1, "tu_khi_dan|trung").ok, true);
+    const c3 = Engine.trang_thai_moi("C3", "tán tu", "tan_tu");
+    c3.chuong = 3; c3.bac = 999;
+    const dan3 = Engine.tl_cho(c3).filter((h) => h.loai_hang === "dan"
+      && h.ten === "Tụ Khí Đan").map((h) => h.pham_chat).sort();
+    check("JS chương 3 bày lại đủ 4 phẩm", dan3, ["cuc", "ha", "thuong", "trung"]);
+
+    // --- Chợ phải là chợ thị trấn phàm nhân, không phải quầy đồ tu tiên ---
+    const pn = cho.filter((h) => h.loai_hang === "pham_nhan");
+    check("JS chợ chương 1 có ít nhất 20 món phàm nhân", pn.length >= 20, true);
+    check("JS phàm nhân là nhóm LỚN NHẤT ở chợ chương 1",
+      pn.length > Math.max(...["dan", "phu_luc", "phap_bao"]
+        .map((k) => cho.filter((h) => h.loai_hang === k).length)), true);
+    c1.bac = 99;
+    check("JS mua được gạo tẻ", !!Engine.tl_mua(c1, "gao_te").ok, true);
+    Engine.tl_mua(c1, "ruou_gao");
+    c1.chi_so.sinh_luc.hien = 4;
+    const tnTruoc = c1.chi_so.than_niem;
+    check("JS đồ ăn phàm nhân hiện trong danh sách dùng được",
+      Engine.tl_dan_uong_duoc(c1).some((d) => d.ten === "Rượu gạo"), true);
+    Engine.tl_uong(c1, "Rượu gạo");
+    check("JS uống rượu gạo hồi 4 sinh lực", c1.chi_so.sinh_luc.hien, 8);
+    check("JS uống rượu gạo +1 thần niệm", c1.chi_so.than_niem, tnTruoc + 1);
+    check("JS uống bằng mã hàng cũng được",
+      Engine.tl_uong(c1, "banh_nuong").loi, "Không có Bánh nướng trong túi");
+    check("JS món không ăn được vẫn báo đúng",
+      Engine.tl_uong(c1, "Áo vải gai").loi, "Áo vải gai không phải đan uống được");
+    c1.bac = 999;
+    Engine.tl_mua(c1, "non_la");
+    const banPn = {};
+    for (const v of Engine.tl_ban_duoc(c1)) banPn[v.ten] = v;
+    check("JS hàng phàm nhân bán lại được", !!banPn["Nón lá"], true);
+    check("JS giá bán lại bằng nửa giá chợ", banPn["Nón lá"].gia, 1);
+    check("JS bán nón lá lấy lại được bạc", !!Engine.tl_ban(c1, "Nón lá").ok, true);
     // Làm tròn .5 phải LÊN, khớp Python `_lam_tron`.
     check("JS Độc Long Châu cực phẩm bạo kích 67",
       Engine._chi_so_vat("Độc Long Châu", "cuc").bao_kich, 67);
     check("JS Tụ Khí Đan cực phẩm tu vi 29",
       Engine._dan_theo_ten_va_pham("Tụ Khí Đan", "cuc").tu_vi, 29);
+  }
+
+  // --- Rơi đồ phải NGẪU NHIÊN, không phải "farm cùng con ra cùng món" ---
+  {
+    const farm = (ten, so, chuong) => {
+      const s = Engine.trang_thai_moi(ten, "tán tu", "tan_tu");
+      s.chuong = chuong || 2;
+      Engine.vao_dong(s);
+      s.canh_gioi = "Luyện Khí tầng 6";
+      s.chi_so.sinh_luc = { hien: 9999, max: 9999 };
+      const ket = []; let lan = 0;
+      for (let i = 0; i < (so || 200); i++) {
+        s.tu_luyen.ngay_con = 99;
+        s.tu_luyen.ngay_da_dung = i;
+        s.tu_luyen.muc_tieu = "bach_lang_vuong";
+        s.tu_luyen.da_thua = [];
+        s.trang_bi = { phap_bao: "doc_long_chu", pham_chat: "cuc" };
+        const r = Engine.tl_danh(s);
+        if (!r.thang) continue;
+        lan++;
+        for (const d of r.dong) {
+          if (d.includes("Đoạt được") || d.includes("Nhặt được")) {
+            ket.push(d.split(":")[1].split("—")[0].trim());
+          }
+        }
+      }
+      return { ket, lan };
+    };
+    const { ket, lan } = farm("FarmRoi", 200, 2);
+    check("JS yêu vương KHÔNG phải trận nào cũng rơi đồ", ket.length < lan, true);
+    check("JS yêu vương vẫn rơi đồ thường xuyên (trên 40%)",
+      ket.length * 100 / Math.max(1, lan) > 40, true);
+    check("JS rơi ra NHIỀU món khác nhau", new Set(ket).size >= 8, true);
+    check("JS phẩm chất đồ rơi cũng khác nhau",
+      new Set(ket.map((x) => {
+        const p = x.split(" ");
+        return p[p.length - 2] + " " + p[p.length - 1];
+      })).size >= 3, true);
+    check("JS bảng tỉ lệ rơi có đủ 3 hạng",
+      Object.keys(Engine.TL_TI_LE_ROI).sort(), ["thuong", "tinh_anh", "yeu_vuong"]);
+    check("JS yêu vương rơi nhiều hơn thú thường",
+      Engine.TL_TI_LE_ROI.yeu_vuong.do > Engine.TL_TI_LE_ROI.thuong.do, true);
+    check("JS cực phẩm rơi hiếm (dưới 10%)",
+      Engine.TL_TI_LE_PHAM_ROI.find((x) => x.ma === "cuc").ti_le < 10, true);
+
+    // Chợ theo chương: phàm khí đủ phẩm, linh khí chỉ phẩm thấp.
+    const c1 = Engine.trang_thai_moi("CT1", "tán tu", "tan_tu");
+    c1.chuong = 1; c1.bac = 9999;
+    const vk1 = Engine.tl_cho(c1).filter((h) => h.la_phap_bao);
+    check("JS chương 1: phàm khí bán đủ 4 phẩm",
+      new Set(vk1.map((h) => h.pham_chat)).size, 4);
+    const c2 = Engine.trang_thai_moi("CT2", "tán tu", "tan_tu");
+    c2.chuong = 2; c2.bac = 9999;
+    const linh = Engine.tl_cho(c2).filter((h) => h.la_phap_bao && h.cap === 2);
+    check("JS chương 2: linh khí chỉ bán hạ + trung phẩm",
+      [...new Set(linh.map((h) => h.pham_chat))].sort(), ["ha", "trung"]);
+    check("JS mua linh khí thượng phẩm bị chặn kèm lý do",
+      (Engine.tl_mua(c2, "loi_dinh_chuy|thuong").loi || "").includes("săn yêu vương"), true);
+    check("JS mua linh khí hạ phẩm thì được",
+      !!Engine.tl_mua(c2, "loi_dinh_chuy|ha").ok, true);
   }
 
   console.log(`\n${"=".repeat(46)}\nKẾT QUẢ: ${ok} đạt, ${fail} hỏng`);

@@ -8,6 +8,49 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Chợ thành chợ thị trấn, và rơi đồ thành ngẫu nhiên thật
+
+Hai lời phàn nàn, cùng một gốc: **bảng dữ liệu đúng nhưng đường chơi bị chặn**.
+
+### 1. Chợ toàn đồ tu tiên
+
+Đo trước khi sửa: chợ chương 1 có **34 món, chỉ 2 món phàm nhân** (Linh thảo, Bánh
+nướng) — 6%. Một thị trấn phàm nhân mà quầy hàng toàn đan dược với linh khí.
+
+Đã sửa:
+
+- **Hàng phàm nhân từ 2 lên 22 món**: gạo, cá khô, mắm tép, củi, nồi đất, thúng,
+  nón lá, áo tơi, guốc, kim chỉ, giấy gió, hương trầm, thuốc hoang, rượu gạo…
+  Mỗi món có giá và mô tả riêng, không phải hàng trang trí.
+- **Đồ ăn dùng được thật**: `tl_uong`/`tl_dan_uong_duoc` nhận cả đồ phàm nhân.
+  Bánh nướng +3 sinh lực, cơm nắm +5, thuốc hoang +9, rượu gạo +4 sinh lực +1 thần
+  niệm. Trước đây Bánh nướng ghi "ăn hồi 3 sinh lực" mà **không có hàm nào ăn được**.
+- **Đan và phù lục cũng theo luật của pháp bảo** (`_pham_tieu_hao`): chương 1–2 chỉ
+  bày Hạ/Trung phẩm. Phẩm cao phải luyện hoặc săn.
+- Chợ có **nhóm hàng** trong giao diện: Đồ phàm nhân → Vũ khí → Đan dược → Phù lục.
+- **Hàng phàm nhân bán lại được** (nửa giá chợ). Trước khi sửa: mua Nón lá xong chợ
+  không thu — mua nhầm là mất trắng.
+
+Đo sau khi sửa (chương 1): **44 món, 22 món phàm nhân = 50%**, là nhóm lớn nhất.
+Chương 2: 56 món, 22 phàm nhân = 39%.
+
+### 2. Farm hai con ra y hệt nhau
+
+Đo trước khi sửa: cày 400 trận chỉ rơi **6/17 loại món**, phẩm gần như dính chặt
+vào tên món. Nguyên nhân không phải bảng tỉ lệ mà là **hàm ngẫu nhiên**: LCG cũ
+cho hai số liền nhau luôn cùng nửa khoảng, nên "tung xúc xắc chọn món" rồi "chọn
+phẩm" thực chất dùng gần như cùng một số.
+
+Đã sửa: viết lại `_ngau_nhien` ở **cả hai bản**, thêm `_tl_hat`, `_chon_theo_ti_le`,
+`_chon_do_roi`; bảng `TL_TI_LE_ROI` (theo hạng thú) và `TL_TI_LE_PHAM_ROI` (theo
+phẩm). Đo sau: 400 trận → **14/17 loại món**, ~8.5% cực phẩm, hai bản Python/JS
+phát ra **cùng một dãy số**.
+
+### Test
+
+Python **441 đạt** (thêm 35) · JS **341 đạt** (thêm 29). Thêm kiểm chống tương
+quan: hai số liền nhau phải khác nửa khoảng ~50% số lần.
+
 ## 2026-11-30 · Săn yêu thú cũng lên được tầng
 
 Bạn nói: "tôi muốn săn yêu thú cũng lên tầng". Trước đây không được — tôi đo trước
