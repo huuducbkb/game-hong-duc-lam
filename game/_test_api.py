@@ -964,6 +964,7 @@ print("\n=== R. Bạn đồng hành phải có mặt ngay khi mở đoạn đầ
 for _nhom_r, _doan_r, _ten_r in (("tan_tu", "c2_d01", "Hồng Trần"),
                                   ("mon_phai", "c2_p01", "Tuyết Cơ")):
     _st5 = _E2.trang_thai_moi("T", "", _nhom_r)
+    _st5["ket_thuc"] = True  # dựng thẳng cảnh chương 2, không chơi chương 1
     _E2.sang_chuong(_st5, 2)
     _kq5 = _E2.bat_dau(_st5)
     check(f"{_nhom_r}: mở đoạn {_doan_r}", _kq5["doan_id"], _doan_r)
@@ -1253,8 +1254,30 @@ while _h["tu_luyen"]["ngay_con"] >= 3:
     _E.tl_da_toa(_h)
 check("dùng hết ngày thì còn 0", _h["tu_luyen"]["ngay_con"], 0)
 check("hết ngày thì đả tọa bị chặn", bool(_E.tl_da_toa(_h).get("loi")), True)
+# Hết ngày KHÔNG đủ để sang chương — phải hết cốt truyện (xem mục TL9).
+check("hết ngày giữa truyện thì KHÔNG sang được chương",
+      _E.sang_chuong(_h).get("loi"),
+      "Chưa hết chương hiện tại — đi hết cốt truyện rồi mới sang được")
+check("bị chặn thì vẫn ở chương 1", _h["chuong"], 1)
+_h["ket_thuc"] = True
 _E.sang_chuong(_h)
 check("sang chương cấp lại 30 ngày", _h["tu_luyen"]["ngay_con"], 30)
+
+# Giao diện khoá nút "Sang chương" kèm lý do, nên trạng thái tu luyện phải nói
+# được chương đã khép lại chưa và chương kế là số mấy.
+_h2 = _E.trang_thai_moi("NutSang", "tán tu", "tan_tu")
+_h2["chuong"] = 1
+_cs2 = _E.tl_trang_thai(_h2)["chi_so"]
+check("giữa truyện: chi_so báo chưa khép chương", _cs2["ket_thuc"], False)
+check("giữa truyện: chi_so biết chương kế là 2", _cs2["chuong_sau"], 2)
+check("giữa truyện: chương 2 đã có dữ liệu", _cs2["chuong_sau_mo"], True)
+_h2["ket_thuc"] = True
+check("hết chương: chi_so báo đã khép chương",
+      _E.tl_trang_thai(_h2)["chi_so"]["ket_thuc"], True)
+_h3 = _E.trang_thai_moi("SaveHong", "tán tu", "tan_tu")
+_h3["chuong"] = 9
+check("save trỏ chương không có file: đoán chương kế, không ném lỗi",
+      _E.tl_trang_thai(_h3)["chi_so"]["chuong_sau"], 10)
 
 print("\n=== TL1e. Săn yêu thú cũng phải lên được tầng ===")
 # Trước đây 30 ngày săn thuần chỉ được ~19/100 tu vi, người chơi kẹt tầng 1 mãi.
@@ -1916,6 +1939,7 @@ check("hết lượt buff: báo lỗi, không đánh", _r3.get("loi") is not Non
 # Sang chương thì buff hồi lại
 _E._tl_buff(_cd9)["kiem_linh"] = 0
 _cd9["chuong"] = 1
+_cd9["ket_thuc"] = True
 _E.sang_chuong(_cd9, 2)
 check("sang chương: buff hồi lại 2 lượt", _E._tl_buff(_cd9)["kiem_linh"], 2)
 

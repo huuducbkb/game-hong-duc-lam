@@ -6,6 +6,33 @@
 
 ---
 
+## ✅ XONG 2026-11-17 (tiếp 8) — Nút "Sang chương" không nhảy chương giữa truyện
+
+Phương án **A** người dùng chốt: nút hiện luôn nhưng mờ kèm lý do.
+
+- [x] `sang_chuong` chặn ở **cả hai engine** khi chưa `ket_thuc`:
+      *"Chưa hết chương hiện tại — đi hết cốt truyện rồi mới sang được"*.
+- [x] `_tl_chi_so` trả thêm `chuong`, `ket_thuc`, `chuong_sau`, `chuong_sau_mo`.
+- [x] `_chuong_sau_cua(chuong)` — cả hai engine; file chương thiếu thì đoán
+      `chuong + 1`, không ném lỗi.
+- [x] `docs/game/play.html`: nút `disabled` + `opacity .45` khi chưa hết chương,
+      nhãn *"Sang chương 2 — chưa hết chương (đi hết cốt truyện trước)"*, kèm dòng
+      lý do. Bấm khi bị chặn → hiện lỗi trong khung kết quả.
+- [x] Đánh dấu `ket_thuc = true` ở hai đường **dựng thẳng** cảnh chương N:
+      `?chuong=N` trong `play.html` và `tools/tao_bao_cao_ban_dong_hanh.py`.
+- [x] Test mới: chặn khi giữa truyện, 4 trường mới của `chi_so`, save trỏ chương
+      không có file.
+- [x] Đo: Python **480/1** (còn khối BG), JS **372/0**. UI thật: nút mờ, bấm không
+      đổi `chuong` trong save (vẫn 1).
+
+### Còn lại
+- [ ] Chương 2 trở đi: rà xem còn đường nào khác dựng thẳng cảnh chương mà chưa
+      đánh dấu `ket_thuc` (đã rà `sang_chuong`: chỉ còn 2 chỗ kể trên).
+- [ ] `docs/nhap/ban-dong-hanh.html` đã cũ: báo 78 đoạn/137 lựa chọn trong khi
+      `chuong2.json` nay có 166 đoạn/243 lựa chọn. Chạy lại
+      `tools/tao_bao_cao_ban_dong_hanh.py` rồi commit riêng, không gộp vào việc
+      sửa lỗi.
+
 ## ✅ XONG 2026-11-17 (tiếp 7) — Ba lỗi người chơi nêu: trần chợ, vật phẩm truyện, NPC chết
 
 ### Luật trần chợ = min(trần chương, cảnh giới thật) — phương án (1a)

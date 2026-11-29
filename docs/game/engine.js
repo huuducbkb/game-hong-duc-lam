@@ -941,6 +941,14 @@
     }
   }
 
+  // Save hỏng có thể trỏ tới chương không còn file — đoán `chuong + 1` thay vì ném
+  // lỗi, vì hàm này chạy mỗi lần vẽ bảng tu luyện.
+  function _chuong_sau_cua(chuong) {
+    if (!chuong) return 1;
+    if (!co_chuong(chuong)) return chuong + 1;
+    return (load_chuong(chuong).ket || {}).chuong_sau || chuong + 1;
+  }
+
   function _tl_con_suc(state) {
     const sl = state.chi_so.sinh_luc;
     return sl.hien > sl.max * 0.3;
@@ -955,6 +963,10 @@
       trong_dong: !!state.trong_dong,
       canh_gioi: state.canh_gioi,
       tran: TRAN_CANH_GIOI[state.chuong] || null,
+      chuong: state.chuong,
+      ket_thuc: !!state.ket_thuc,
+      chuong_sau: _chuong_sau_cua(state.chuong),
+      chuong_sau_mo: co_chuong(_chuong_sau_cua(state.chuong)),
       tu_vi: Object.assign({}, state.tu_vi),
       sinh_luc: Object.assign({}, cs.sinh_luc),
       linh_luc: Object.assign({}, cs.linh_luc),
@@ -2032,6 +2044,13 @@
   function sang_chuong(state, so) {
     // Mang nguyên nhân vật sang chương sau: chỉ đổi `chuong` + `doan_hien_tai`.
     // Cảnh giới, bạc, túi đồ, hảo cảm, cờ sự kiện giữ nguyên.
+    // Chuyển chương là chuyện của CỐT TRUYỆN, không phải của ngày tu luyện. Trước
+    // đây không kiểm `ket_thuc` nên nút "Sang chương" trong động phủ đưa người chơi
+    // đang ở giữa truyện sang chương sau, bỏ lại phần lớn cốt truyện và không có
+    // đường quay lại. Chốt ở đây để mọi đường gọi đều bị chặn như nhau.
+    if (!state.ket_thuc) {
+      return { loi: "Chưa hết chương hiện tại — đi hết cốt truyện rồi mới sang được" };
+    }
     if (so === undefined || so === null) {
       so = (load_chuong(state.chuong).ket || {}).chuong_sau || state.chuong + 1;
     }

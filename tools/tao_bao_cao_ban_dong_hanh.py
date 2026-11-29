@@ -42,6 +42,9 @@ def chay(nhom, ke_hoach):
     chuong = E.load_chuong(2)
     theo_id = chuong["_theo_id"]
     st = E.trang_thai_moi("Người Thử", "", nhom)
+    # Công cụ này dựng thẳng cảnh chương 2 để làm báo cáo, không chơi chương 1.
+    # `sang_chuong` đòi chương hiện tại đã khép lại, nên đánh dấu cho đúng.
+    st["ket_thuc"] = True
     E.sang_chuong(st, 2)
     E.bat_dau(st)
 

@@ -2848,6 +2848,9 @@ ganNutCanh();
       if (_cu) { try { localStorage.setItem("hdttl_phien_cu", JSON.stringify(_cu)); } catch (e) {} }
       const _nhom = _q.get("nhom") === "mon_phai" ? "mon_phai" : "tan_tu";
       st = Engine.trang_thai_moi(_q.get("ten") || "Vô Danh", "kẻ vô danh", _nhom);
+      // Đây là đường thử chương: dựng thẳng cảnh chương N, không chơi chương trước.
+      // `sang_chuong` đòi chương hiện tại đã khép lại nên phải đánh dấu.
+      st.ket_thuc = true;
       Engine.sang_chuong(st, _soVao);
       luuPhien();
     } else {
@@ -2959,10 +2962,26 @@ function tlVe(v) {
     // Nút sang chương trước đây chỉ nằm ở màn truyện. Người chơi ở trong động phủ
     // thấy "hết ngày" mà không có nút nào bấm — tưởng kẹt vĩnh viễn, dù ngày chỉ
     // hồi khi sang chương. Nên đặt nút ngay đây.
-    h += '<div class="tl-het">Hết ngày của chương này. Ngày mới chỉ cấp khi sang ' +
-      "chương sau — bấm nút dưới để sang.</div>";
-    h += '<button class="tl-nut chinh" id="tlSangChuong">Sang chương ' +
-      ((st.chuong || 1) + 1) + " — nhận 30 ngày mới</button>";
+    //
+    // Nhưng sang chương là chuyện của CỐT TRUYỆN, không phải của ngày: hết ngày
+    // giữa truyện mà bấm được thì mất phần còn lại của chương, không có đường về.
+    // Nên nút hiện luôn nhưng mờ khi chưa hết chương, kèm lý do — cùng kiểu với
+    // nút "Chương N — chưa mở" ở màn kết.
+    const xongChuong = !!c.ket_thuc;
+    const soSau = c.chuong_sau || ((st.chuong || 1) + 1);
+    h += xongChuong
+      ? '<div class="tl-het">Hết ngày của chương này. Ngày mới chỉ cấp khi sang ' +
+        "chương sau — bấm nút dưới để sang.</div>"
+      : '<div class="tl-het">Hết ngày của chương này. Ngày mới chỉ cấp khi sang ' +
+        "chương sau, mà chương này chưa khép lại — cứ đi tiếp cốt truyện, " +
+        "hết chương rồi nút dưới mới bấm được.</div>";
+    h += '<button class="tl-nut chinh" id="tlSangChuong"' +
+      (xongChuong ? "" : " disabled") + ">" +
+      (xongChuong
+        ? "Sang chương " + soSau + " — nhận " + Engine.NGAY_MOI_CHUONG + " ngày mới"
+        : "Sang chương " + soSau + " — chưa hết chương" +
+          '<small style="color:var(--ink-faint)"> (đi hết cốt truyện trước)</small>') +
+      "</button>";
   }
 
   for (const vc of v.viec) {
@@ -3384,7 +3403,7 @@ function tlGanSangChuong() {
     dangCho = true;
     try {
       const r = await Engine.sang_chuong(st);
-      if (r.loi) { b.textContent = r.loi; return; }
+      if (r.loi) { tlKqHtml = '<div class="tl-loi">' + esc(r.loi) + "</div>"; tlNap(); return; }
       tlKqHtml = "";
       luuPhien();
       tlNap();

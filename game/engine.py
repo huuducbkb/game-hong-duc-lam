@@ -902,6 +902,10 @@ def _tl_chi_so(state: dict) -> dict:
         "trong_dong": state.get("trong_dong", False),
         "canh_gioi": state["canh_gioi"],
         "tran": TRAN_CANH_GIOI.get(state.get("chuong")),
+        "chuong": state.get("chuong"),
+        "ket_thuc": bool(state.get("ket_thuc")),
+        "chuong_sau": _chuong_sau_cua(state.get("chuong")),
+        "chuong_sau_mo": co_chuong(_chuong_sau_cua(state.get("chuong"))),
         "tu_vi": dict(state["tu_vi"]),
         "sinh_luc": dict(cs["sinh_luc"]),
         "linh_luc": dict(cs["linh_luc"]),
@@ -914,6 +918,19 @@ def _tl_chi_so(state: dict) -> dict:
         ],
         "con_suc": _tl_con_suc(state),
     }
+
+
+def _chuong_sau_cua(chuong: int | None) -> int:
+    """Số chương kế tiếp theo khai báo `ket` của chương hiện tại.
+
+    Save hỏng có thể trỏ tới chương không còn file — đoán `chuong + 1` thay vì ném
+    lỗi, vì hàm này chạy mỗi lần vẽ bảng tu luyện.
+    """
+    if not chuong:
+        return 1
+    if not co_chuong(chuong):
+        return chuong + 1
+    return (load_chuong(chuong).get("ket") or {}).get("chuong_sau") or chuong + 1
 
 
 def _tl_con_suc(state: dict) -> bool:
@@ -2342,6 +2359,12 @@ def sang_chuong(state: dict, so: int | None = None) -> dict:
     Chỉ đổi `chuong` + `doan_hien_tai`; cảnh giới, bạc, túi đồ, hảo cảm, cờ sự kiện
     giữ nguyên. `da_qua` cũng giữ nguyên vì mã đoạn có tiền tố chương nên không đụng nhau.
     """
+    # Chuyển chương là chuyện của CỐT TRUYỆN, không phải của ngày tu luyện. Trước
+    # đây không kiểm `ket_thuc` nên nút "Sang chương" trong động phủ đưa người chơi
+    # đang ở giữa truyện sang chương sau, bỏ lại phần lớn cốt truyện và không có
+    # đường quay lại. Chốt ở đây để mọi đường gọi đều bị chặn như nhau.
+    if not state.get("ket_thuc"):
+        return {"loi": "Chưa hết chương hiện tại — đi hết cốt truyện rồi mới sang được"}
     so = so if so is not None else (load_chuong(state["chuong"]).get("ket") or {}).get(
         "chuong_sau", state["chuong"] + 1)
     if not co_chuong(so):

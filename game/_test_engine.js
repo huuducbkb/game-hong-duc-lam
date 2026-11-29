@@ -815,8 +815,29 @@ const doan_truoc = o.doan_hien_tai;
     check("hết ngày thì đả tọa bị chặn", !!Engine.tl_da_toa(s).loi, true);
     const _c2 = JSON.parse(fs.readFileSync(path.join(GOC, "chuong2.json"), "utf8"));
     Engine.napChuong(2, _c2);
+    // Hết ngày KHÔNG đủ để sang chương — phải hết cốt truyện.
+    check("hết ngày giữa truyện thì KHÔNG sang được chương",
+      Engine.sang_chuong(s).loi,
+      "Chưa hết chương hiện tại — đi hết cốt truyện rồi mới sang được");
+    check("bị chặn thì vẫn ở chương 1", s.chuong, 1);
+    s.ket_thuc = true;
     Engine.sang_chuong(s);
     check("sang chương cấp lại 30 ngày", s.tu_luyen.ngay_con, 30);
+
+    // Giao diện khoá nút "Sang chương" kèm lý do.
+    const s2 = stTL();
+    s2.chuong = 1;
+    const c2 = Engine.tl_trang_thai(s2).chi_so;
+    check("giữa truyện: chi_so báo chưa khép chương", c2.ket_thuc, false);
+    check("giữa truyện: chi_so biết chương kế là 2", c2.chuong_sau, 2);
+    check("giữa truyện: chương 2 đã có dữ liệu", c2.chuong_sau_mo, true);
+    s2.ket_thuc = true;
+    check("hết chương: chi_so báo đã khép chương",
+      Engine.tl_trang_thai(s2).chi_so.ket_thuc, true);
+    const s3 = stTL();
+    s3.chuong = 9;
+    check("save trỏ chương không có file: đoán chương kế, không ném lỗi",
+      Engine.tl_trang_thai(s3).chi_so.chuong_sau, 10);
   }
 
   // Săn phải tự lên được tầng. Trước đây 30 ngày săn thuần chỉ được ~19/100 tu vi

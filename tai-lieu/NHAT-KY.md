@@ -8,6 +8,64 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Nút "Sang chương" trong động phủ không được nhảy chương giữa truyện
+
+Người chơi báo: đang ở chương 1, cốt truyện chưa xong, hết 30 ngày tu luyện thì
+nút **"Sang chương 2 — nhận 30 ngày mới"** hiện ra; bấm là nhảy sang chương 2.
+Người dùng chốt **phương án A**: giữ nút hiện luôn nhưng ở trạng thái mờ kèm lý do,
+cùng kiểu với nút "Chương N — chưa mở" ở màn kết.
+
+### Nguyên nhân
+
+Hai chốt chặn đã có sẵn nhưng đều bị đi vòng:
+
+- `capNhatNutSangChuong()` chỉ vẽ nút ở màn kết (đúng), và `game_server.py:222`
+  từ chối khi `not st.get("ket_thuc")` (đúng).
+- Nhưng bản Pages chạy **hoàn toàn trên trình duyệt**, không gọi máy chủ. Nút trong
+  ngăn tu luyện gọi thẳng `Engine.sang_chuong(st)` không kiểm điều kiện gì, và bản
+  JS của `sang_chuong` cũng chỉ kiểm chương đích có tồn tại.
+
+Đo được trước khi sửa (chơi 5 lượt truyện rồi nghỉ hết 30 ngày):
+
+```
+đang ở giữa truyện chương 1: doan c1_d04d | ngày 30 | ket_thuc false
+hết 30 ngày trong động phủ        | ket_thuc false | doan vẫn là c1_d04d
+BẤM NÚT -> chuong 2 | doan c2_d01 | da_qua [c1_d01..c1_d04c]
+```
+
+Chương 1 có 76 đoạn; mất 71 đoạn và **không có hàm nào quay lại**
+(`quay_lai_chuong` / `lui_chuong` / `ve_chuong` đều không tồn tại).
+
+### Đã sửa
+
+- `sang_chuong` ở **cả hai engine** chặn khi chưa hết chương:
+  `"Chưa hết chương hiện tại — đi hết cốt truyện rồi mới sang được"`.
+- `_tl_chi_so` / `tl_trang_thai` trả thêm `chuong`, `ket_thuc`, `chuong_sau`,
+  `chuong_sau_mo` để giao diện biết khoá nút và hiện đúng số chương.
+- `_chuong_sau_cua(chuong)` (mới, cả hai engine): đọc `ket.chuong_sau`, đoán
+  `chuong + 1` khi file chương thiếu — save hỏng không làm sập bảng tu luyện.
+- `docs/game/play.html`: nút hiện **luôn**, `disabled` + `opacity .45` khi chưa hết
+  chương, nhãn *"Sang chương 2 — chưa hết chương (đi hết cốt truyện trước)"*; dòng
+  lý do phía trên nói rõ vì sao chưa bấm được. Bấm khi bị chặn thì hiện lỗi trong
+  khung kết quả thay vì im lặng đổi chữ trên nút.
+- Hai đường gọi thẳng khác cũng phải đánh dấu `ket_thuc = true` vì chúng **dựng
+  thẳng** cảnh chương N: link thử chương `?chuong=N` trong `play.html`, và
+  `tools/tao_bao_cao_ban_dong_hanh.py`.
+
+### Kiểm chứng
+
+| Việc | Số đo |
+|---|---|
+| Test Python | **480 đạt / 1 hỏng** (chỉ còn khối BG bàn giao, chờ chính commit này) |
+| Test JS | **372 đạt / 0 hỏng** |
+| UI thật, giữa truyện + hết ngày | nút `disabled: true`, `opacity: 0.45`, nhãn "chưa hết chương"; bấm thử → `chuong` trong save vẫn **1** |
+| UI thật, đã hết chương | nhánh bấm được (xem ghi chú dưới) |
+| Lỗi trang khi chạy | không có |
+
+Ghi chú: `vao_dong` đã chặn `ket_thuc` từ trước, nên trạng thái "đã hết chương mà
+vẫn ở trong động phủ" chỉ tới được qua save cũ hoặc gọi API trực tiếp. Nút vẫn xử
+lý đúng cả hai nhánh, nhưng đường chơi bình thường chỉ gặp nhánh mờ.
+
 ## 2026-11-17 · Chợ theo cảnh giới THẬT + vật phẩm truyện tặng dùng được + NPC chết
 
 Ba lỗi người chơi nêu, gộp một lượt vì cùng gốc: **dữ liệu và giao diện nói một
