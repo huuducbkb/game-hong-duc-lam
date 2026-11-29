@@ -1455,12 +1455,50 @@ _co_chuy = _E.tl_ta_tu_ti_le(_cd5)
 check("pháp bảo tốt làm tăng tỉ lệ thắng tà tu", _co_chuy > _tay_khong, True)
 check("tà tu tầng 5: tay không chưa chắc thắng (dưới 70%)", _tay_khong < 70, True)
 
+# --- Hồi quy: tinh anh Luyện Khí tầng 4 không được "dễ như thú thường" ---
+# Người chơi báo: "tinh anh luyện khí tầng 4 mà hiện 100% thắng" khi đang tầng 1.
+# Gốc: bảng TL_YEU_THU khai Hắc Lang tinh anh 18 máu, Thiết Giáp Thử 16, Xích Viên
+# 32 — đều ÍT hơn Dã Lang thường (42). Thú hạng cao mà chết nhanh hơn thú hạng
+# thấp thì mọi bảng tỉ lệ đều sai, kể cả khi công thức đúng.
+_mau_thuong = [t["sinh_luc"] for t in _E.TL_YEU_THU if t["hang"] == "thuong"]
+_mau_tinh_anh = [t["sinh_luc"] for t in _E.TL_YEU_THU if t["hang"] == "tinh_anh"]
+_mau_vuong = [t["sinh_luc"] for t in _E.TL_YEU_THU if t["hang"] == "yeu_vuong"]
+check("tinh anh trâu hơn thú thường", min(_mau_tinh_anh) > max(_mau_thuong), True)
+check("yêu vương trâu hơn tinh anh", min(_mau_vuong) > max(_mau_tinh_anh), True)
+# Trong cùng một bậc máu được phép khác nhau (Thanh Xà 32 > Bạch Thố 30) — chỉ
+# yêu cầu TRUNG BÌNH theo bậc không giảm, tức thú bậc cao hơn không yếu đi.
+_theo_bac = {}
+for _t in _E.TL_YEU_THU:
+    _theo_bac.setdefault(_t["bac"], []).append(_t["sinh_luc"])
+_tb_bac = [sum(_v) / len(_v) for _b, _v in sorted(_theo_bac.items())]
+check("máu trung bình không giảm khi bậc tăng",
+      _tb_bac == sorted(_tb_bac), True)
+
+_sm1 = _E.trang_thai_moi("M1", "tán tu", "tan_tu")
+_sm1["chuong"] = 1
+for _ma in ("hac_lang", "thiet_giap", "xich_vien", "bach_lang_vuong", "hac_xa_vuong"):
+    _thu = next(t for t in _E.TL_YEU_THU if t["ma"] == _ma)
+    check(f"tầng 1 tay không: {_thu['ten']} KHÔNG thể thắng 100%",
+          _E._ti_le_thang(_sm1, _thu) < 100, True)
+# Và tỉ lệ hiển thị phải khớp thực chiến: mô phỏng lại đúng hàm mà UI dùng.
+_thu_h_l = next(t for t in _E.TL_YEU_THU if t["ma"] == "hac_lang")
+_cs_m = _E._cs_hieu_dung(_sm1)
+_cs_d = _E._cs_cua_thu(_thu_h_l)
+_thang_that = 0
+for _i in range(200):
+    _ng = _E._ngau_mo_phong(_E._hat_giong("tile|hac_lang|" + _sm1["canh_gioi"], _i))
+    if _E._mo_phong_tran(_cs_m, _cs_d, _ng)["thang"]:
+        _thang_that += 1
+check("tỉ lệ hiển thị khớp thực chiến (sai lệch < 10%)",
+      abs(_E._ti_le_thang(_sm1, _thu_h_l) - _thang_that) < 10, True)
+
 # --- Ba lỗi người chơi báo: đồ rơi nằm chết, không bán được, mua không được ---
 _cd7 = _E.trang_thai_moi("CD7", "tán tu", "tan_tu")
 _cd7["chuong"] = 2
 _E.vao_dong(_cd7)
 _E.tl_danh(_cd7)  # mua gì cũng phải qua ngày, chỉ cần state hợp lệ
 _cd7["bac"] = 999
+# Không ghi phẩm = mua phẩm chợ đang bày (chương 2 chỉ hạ phẩm).
 _r = _E.tl_mua(_cd7, "loi_dinh_chuy")
 check("chợ mua được pháp bảo đang bày bán", _r.get("ok"), True)
 check("mua xong pháp bảo nằm trong túi", _E._tl_co(_cd7, "Lôi Đình Chùy"), 1)
@@ -1468,6 +1506,9 @@ check("chợ thu lại pháp bảo (bán được)",
       any(x["ten"] == "Lôi Đình Chùy" for x in _E.tl_ban_duoc(_cd7)), True)
 check("giá bán lại bằng nửa giá chợ",
       _E.TL_BAN_GIA["Lôi Đình Chùy"], 15)
+# Chợ phàm nhân / tiểu hội không bày thượng-cực phẩm: phải SĂN mới có.
+check("chương 2 không mua được lôi đình chùy thượng phẩm",
+      _E.tl_mua(_cd7, "loi_dinh_chuy|thuong").get("loi") is not None, True)
 
 # Yêu vương rơi đồ: tay trống thì TỰ MẶC, không nằm im trong túi.
 # Rơi đồ nay NGẪU NHIÊN (trước đây yêu vương luôn rơi) nên phải đánh nhiều trận.
@@ -1503,9 +1544,13 @@ _ch1["chuong"] = 1
 _ch1["bac"] = 999
 _vk1 = [h for h in _E.tl_cho(_ch1) if h.get("la_phap_bao")]
 check("chương 1 chỉ bán phàm khí", all(h["cap"] == 1 for h in _vk1), True)
-check("chương 1 có 3 món phàm khí, mỗi món 4 phẩm", len(_vk1), 12)
+# Chợ thị trấn phàm nhân chỉ bày đồ rèn thường: 3 món × 2 phẩm thấp.
+check("chương 1 có 3 món phàm khí, mỗi món 2 phẩm", len(_vk1), 6)
 check("chương 1 có đủ 3 tên món", len({h["ten"] for h in _vk1}), 3)
-check("chương 1 bày đủ 4 phẩm chất", len({h["pham_chat"] for h in _vk1}), 4)
+check("chương 1 chỉ bày 2 phẩm chất thấp",
+      sorted({h["pham_chat"] for h in _vk1}), ["ha", "trung"])
+check("chương 1 không bày thượng/cực phẩm",
+      any(h["pham_chat"] in ("thuong", "cuc") for h in _vk1), False)
 _ch2 = _E.trang_thai_moi("B2", "tán tu", "tan_tu")
 _ch2["chuong"] = 2
 _ch2["bac"] = 999
@@ -1527,12 +1572,16 @@ _E.vao_dong(_pc1)
 _pc1["bac"] = 999
 _h = {h["pham_chat"]: h for h in _E.tl_cho(_pc1)
       if h.get("la_phap_bao") and h["ten"] == "Thạch Giáp Thuẫn"}
-check("chợ bày đủ 4 phẩm chất", sorted(_h), ["cuc", "ha", "thuong", "trung"])
-check("phẩm cao hơn thì phòng thủ cao hơn",
-      [_h[p]["chi_so"]["phong_thu"] for p in ("ha", "trung", "thuong", "cuc")],
-      [4, 6, 8, 11])
+# Chương 2 (Thái Nam Tiểu Hội) chỉ bày hạ phẩm của linh khí.
+check("chương 2 thuẫn chỉ bày hạ phẩm", sorted(_h), ["ha"])
+check("thuẫn hạ phẩm phòng thủ 4", _h["ha"]["chi_so"]["phong_thu"], 4)
+# Bốn phẩm vẫn tồn tại như bảng dữ liệu — kiểm bằng hàm chỉ số, không qua chợ.
+check("cùng một món, bốn phẩm khác chỉ số",
+      [_E._chi_so_vat("Thạch Giáp Thuẫn", p)["phong_thu"]
+       for p in ("ha", "trung", "thuong", "cuc")], [4, 6, 8, 11])
 check("phẩm cao hơn thì giá cao hơn",
-      [_h[p]["gia"] for p in ("ha", "trung", "thuong", "cuc")], [6, 10, 14, 19])
+      [_E._gia_theo_pham(_E.TL_PHAP_BAO[2]["gia"], p)
+       for p in ("ha", "trung", "thuong", "cuc")], [6, 10, 14, 19])
 
 # Hai món cùng tên khác phẩm là HAI dòng trong túi, không gộp
 _pc2 = _E.trang_thai_moi("PC2", "tán tu", "tan_tu")
@@ -1639,30 +1688,37 @@ check("dùng xong còn tấm hạ phẩm",
       [(v["pham_chat"], v["so"]) for v in _p1["tui_do"] if "Phù" in v["ten"]],
       [("ha", 1)])
 
-# Chợ: đan và phù lục bày đủ bốn phẩm, giá tăng theo phẩm
+# Chợ chương 1 = chợ thị trấn phàm nhân: KHÔNG bán đan dược, phù lục.
+# Đan dược, phù lục là đồ tu tiên. Người chơi báo đúng: "chương 1, 2 vẫn còn ở
+# phàm nhân" mà chợ toàn đồ tu tiên. Muốn đan thì phải LUYỆN (nguyên liệu săn được).
 _c1 = _E.trang_thai_moi("C1", "tán tu", "tan_tu")
 _E.vao_dong(_c1)
 _c1["bac"] = 999
 _cho = _E.tl_cho(_c1)
-_dan = {h["pham_chat"]: h for h in _cho if h.get("loai_hang") == "dan"
-        and h["ten"] == "Tụ Khí Đan"}
-# Chương 1 là chợ thị trấn phàm nhân: đan và phù lục cũng chỉ bày phẩm thấp, y như
-# pháp bảo. Phẩm cao phải luyện hoặc săn — trước đây chợ bày cả bốn phẩm ngay từ
-# chương 1, nên mở chợ ra toàn đồ tu tiên, lấn hết hàng phàm nhân.
-check("chương 1 chỉ bày đan phẩm thấp", sorted(_dan), ["ha", "trung"])
-check("giá đan tăng theo phẩm",
-      [_dan[p]["gia"] for p in ("ha", "trung")], [7, 12])
-check("chương 1 chỉ bày phù lục phẩm thấp",
-      len([h for h in _cho if h.get("loai_hang") == "phu_luc"]), 6)
-check("chương 1 không mua được phù lục cực phẩm",
-      _E.tl_mua(_c1, "bao_viem_phu|cuc").get("loi") is not None, True)
-check("mua được phù lục trung phẩm",
-      _E.tl_mua(_c1, "bao_viem_phu|trung").get("ok"), True)
-check("phù lục mua về đúng phẩm",
-      [(v["pham_chat"], v["so"]) for v in _c1["tui_do"] if "Phù" in v["ten"]],
-      [("trung", 1)])
-check("chương 1 mua được đan trung phẩm",
-      _E.tl_mua(_c1, "tu_khi_dan|trung").get("ok"), True)
+check("chương 1 không bày đan dược",
+      [h for h in _cho if h.get("loai_hang") == "dan"], [])
+check("chương 1 không bày phù lục",
+      [h for h in _cho if h.get("loai_hang") == "phu_luc"], [])
+check("chương 1 mua đan bị từ chối kèm lý do",
+      "đan dược, phù lục là đồ tu tiên"
+      in (_E.tl_mua(_c1, "tu_khi_dan").get("loi") or ""), True)
+check("chương 1 mua phù lục bị từ chối kèm lý do",
+      "đồ tu tiên" in (_E.tl_mua(_c1, "bao_viem_phu").get("loi") or ""), True)
+# Chương 2 = Thái Nam Tiểu Hội, lần đầu chạm giới tu tiên: mở hạ phẩm.
+_c2 = _E.trang_thai_moi("C2", "tán tu", "tan_tu")
+_c2["chuong"] = 2
+_c2["bac"] = 999
+_cho2 = _E.tl_cho(_c2)
+_dan2 = {h["pham_chat"]: h for h in _cho2 if h.get("loai_hang") == "dan"
+         and h["ten"] == "Tụ Khí Đan"}
+check("chương 2 chỉ bày đan hạ phẩm", sorted(_dan2), ["ha"])
+check("chương 2 không bày thượng/cực phẩm",
+      any(h["pham_chat"] in ("thuong", "cuc") for h in _cho2
+          if h.get("loai_hang") in ("dan", "phu_luc")), False)
+check("chương 2 mua được đan hạ phẩm",
+      _E.tl_mua(_c2, "tu_khi_dan").get("ok"), True)
+check("chương 2 không mua được đan cực phẩm",
+      _E.tl_mua(_c2, "tu_khi_dan|cuc").get("loi") is not None, True)
 # Sang chương 3 (chưa có trong truyện) thì chợ mới mở lại đủ bốn phẩm.
 _c3 = _E.trang_thai_moi("C3", "tán tu", "tan_tu")
 _c3["chuong"] = 3
@@ -1771,14 +1827,14 @@ _cp1 = _E.trang_thai_moi("CT1", "tán tu", "tan_tu")
 _cp1["chuong"] = 1
 _cp1["bac"] = 9999
 _vk_pham = [h for h in _E.tl_cho(_cp1) if h.get("la_phap_bao")]
-check("chương 1: phàm khí bán đủ 4 phẩm", len({h["pham_chat"] for h in _vk_pham}), 4)
+check("chương 1: phàm khí chỉ bán 2 phẩm thấp", len({h["pham_chat"] for h in _vk_pham}), 2)
 
 _cp2 = _E.trang_thai_moi("CT2", "tán tu", "tan_tu")
 _cp2["chuong"] = 2
 _cp2["bac"] = 9999
 _linh = [h for h in _E.tl_cho(_cp2) if h.get("la_phap_bao") and h["cap"] == 2]
-check("chương 2: linh khí chỉ bán hạ + trung phẩm",
-      sorted({h["pham_chat"] for h in _linh}), ["ha", "trung"])
+check("chương 2: linh khí chỉ bán hạ phẩm",
+      sorted({h["pham_chat"] for h in _linh}), ["ha"])
 check("chương 2: linh khí KHÔNG bán thượng phẩm",
       any(h["pham_chat"] == "thuong" for h in _linh), False)
 check("mua linh khí thượng phẩm bị chặn kèm lý do",

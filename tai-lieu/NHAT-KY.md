@@ -8,6 +8,79 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Tinh anh tầng 4 hiện 100% thắng, và chợ chương 1 vẫn bán đan dược
+
+Hai lỗi người chơi báo, hai gốc khác nhau. Cả hai đều **không phải lỗi công thức**.
+
+### 1. "Tinh anh Luyện Khí tầng 4 mà hiện 100% thắng"
+
+Đo trước khi sửa (người chơi Luyện Khí tầng 1, tay không, `_ti_le_thang`):
+
+| Thú | Bậc | Máu khai trong bảng | Tỉ lệ hiện |
+|---|---|---|---|
+| Dã Lang (thường) | tầng 3 | 42 | 0% |
+| Hắc Lang Tinh Anh | tầng 4 | **18** | 0% |
+| Hắc Lang Tinh Anh + Huyền Thiết Đao | tầng 4 | **18** | **99%** |
+| Hỏa Vân Chủy + Hắc Lang Tinh Anh | tầng 4 | **18** | **100%** |
+
+Gốc: **bảng dữ liệu thú khai ngược**. Tinh anh và yêu vương có máu ÍT hơn thú
+thường cùng bảng — Hắc Lang tinh anh 18, Thiết Giáp Thử 16, Xích Viên 32, trong
+khi Dã Lang thường 42. Thú hạng cao chết trước thú hạng thấp, nên hễ người chơi
+cầm món có tấn công cao là "tinh anh bậc 4" chết trong 3–4 hiệp. Công thức
+`_ti_le_thang` vẫn đúng: nó mô phỏng thật, và mô phỏng thật cũng ra thắng.
+
+Đã sửa — chỉ đổi **dữ liệu**, không đổi luật chơi:
+
+- Hắc Lang Tinh Anh 18 → **56**, Thiết Giáp Thử 16 → **64**, Xích Viên 32 → **78**,
+  Bạch Lang Yêu Vương 52 → **92**, Hắc Xà Yêu Vương 50 → **100**.
+- Giữ nguyên `TL_NGUONG = {thuong: 0, tinh_anh: 0, yeu_vuong: 0}` — bạn đã chốt
+  2026-11-28 là **bỏ ngưỡng cảnh giới**, tầng nào cũng có cơ duyên gặp yêu vương.
+  Tôi đã thử dựng lại ngưỡng (tinh anh tầng 3, yêu vương tầng 5) rồi tự lùi: làm
+  vậy là sửa triệu chứng và phá quyết định thiết kế của bạn.
+
+Đo sau khi sửa (tay không):
+
+| Cảnh giới | Hắc Lang tinh anh | Xích Viên tinh anh | Yêu vương |
+|---|---|---|---|
+| Luyện Khí tầng 1 | 0% | 0% | 0% |
+| Luyện Khí tầng 3 (+Huyền Thiết Đao) | 86% | 0% | 0% |
+| Luyện Khí tầng 5 (tay không) | 100% | 60% | 0% |
+| Luyện Khí tầng 7 (tay không) | 100% | 100% | 94% |
+
+Tinh anh bậc 4 giờ là **mốc phải lên tầng mới đánh được**, đúng ý nghĩa của nó.
+
+### 2. "Chương 1, 2 vẫn ở phàm nhân mà chợ toàn đồ tu tiên"
+
+Đo trước khi sửa, chợ chương 1: **28 món — 22 phàm nhân (78%), nhưng vẫn có 4 dòng
+đan dược và 6 dòng phù lục**. Chương 2: thêm 10 dòng linh khí nữa.
+
+Gốc: `_pham_tieu_hao` chỉ hạ phẩm chất xuống Hạ/Trung, **không bỏ hẳn nhóm hàng**.
+Chợ thị trấn phàm nhân vẫn bày Tụ Khí Đan với Bạo Viêm Phù, chỉ là phẩm thấp.
+
+Đã sửa:
+
+- `_pham_tieu_hao` trả **tuple rỗng** ở chương 1 → chợ không bày đan, không bày
+  phù lục. Mua cũng bị chặn kèm lý do: *"đan dược, phù lục là đồ tu tiên, phải tự
+  luyện hoặc săn mà kiếm"*.
+- Chương 2 (Thái Nam Tiểu Hội — lần đầu chạm giới tu tiên) mở **hạ phẩm**.
+  Chương 3+ mở đủ bốn phẩm.
+- `TL_PHAM_CHO` khoá theo **chương** thay vì theo **bậc vũ khí**. Trước đây phàm
+  khí bán ở chương 2 vẫn hưởng luật "bậc 1 = 4 phẩm" của chương 1 — sai.
+   Chương 1: phàm khí 2 phẩm thấp; chương 2: 3 phàm khí + 6 linh khí, mỗi món hạ phẩm.
+- `_pc_mua`: mua không ghi phẩm thì lấy **phẩm rẻ nhất chợ đang bày**, không mặc
+  định "trung". Trước đây ở chương 2 bấm mua món đang thấy trên kệ lại bị báo
+  "chợ không bán phẩm đó" — bày mà không mua được.
+
+Đo sau khi sửa:
+
+| Chương | Tổng món | Phàm nhân | Đan | Phù lục | Pháp bảo |
+|---|---|---|---|---|---|
+| 1 | 28 | **22 (78%)** | **0** | **0** | 6 |
+| 2 | 39 | 22 (56%) | 2 | 3 | 12 |
+| 3 | 48 | 22 (46%) | 8 | 12 | 6 |
+
+Cả hai bản Python và JS đều sửa y nhau. Test: **Python 453 đạt, JS 346 đạt**.
+
 ## 2026-11-17 · Chợ thành chợ thị trấn, và rơi đồ thành ngẫu nhiên thật
 
 Hai lời phàn nàn, cùng một gốc: **bảng dữ liệu đúng nhưng đường chơi bị chặn**.
@@ -458,7 +531,6 @@ là số đo lại, không phải số chép tay.
 
 ---
 
-
 ## 2026-11-28 · Chương 2 nhánh tán tu: đủ 58 cảnh + sửa 2 lỗi ảnh không vào game
 
 Người dùng: *"xây dựng game: bạn vào github tôi tiếp tục công việc"* → tiếp mục còn treo
@@ -824,7 +896,6 @@ thì `completed success`, sau đó cả hai URL trả 200.
 
 ---
 
-
 ## 2026-11-25 · CHỐT CHƯƠNG 1 — bàn giao sang chương 2
 
 Người dùng: "chương 1 đã xong, ghi nhớ những gì đã làm để sang chương 2." Đây là mục
@@ -957,7 +1028,6 @@ người chơi chen vào thí luyện tranh cơ duyên.
 không đụng ảnh, không đụng `chuong1.json`.
 
 ---
-
 
 ## 2026-11-21 (tiếp) · Hướng 3 — tiếng theo cảnh
 

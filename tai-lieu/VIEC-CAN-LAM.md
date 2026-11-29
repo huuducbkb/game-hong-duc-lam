@@ -6,6 +6,38 @@
 
 ---
 
+## ✅ XONG 2026-11-17 (tiếp 5) — Tinh anh hết "100% thắng", chợ chương 1 hết đồ tu tiên
+
+### Tinh anh / yêu vương quá yếu
+
+- [x] Tìm ra gốc: bảng `TL_YEU_THU` khai máu **ngược bậc** — Hắc Lang tinh anh 18
+      máu, Thiết Giáp Thử 16, Xích Viên 32, đều ít hơn Dã Lang thường (42).
+- [x] Nâng máu: Hắc Lang 18→56, Thiết Giáp 16→64, Xích Viên 32→78,
+      Bạch Lang Yêu Vương 52→92, Hắc Xà Yêu Vương 50→100. Cả Python và JS.
+- [x] Giữ `TL_NGUONG` = 0 theo quyết định 2026-11-28 (bỏ ngưỡng cảnh giới).
+      Đã thử dựng lại ngưỡng rồi tự lùi — không phá quyết định thiết kế.
+- [x] Đo lại: tầng 1 tay không thắng tinh anh **0%**; tầng 3 + Huyền Thiết Đao 86%;
+      tầng 5 tay không thắng Xích Viên 60%; yêu vương cần tầng 7.
+- [x] Test hồi quy: máu theo hạng phải tăng, không con nào >100% ở tầng 1,
+      tỉ lệ hiển thị khớp mô phỏng thực chiến (sai lệch < 10%).
+
+### Chợ chương 1–2 không bán đan dược / phù lục
+
+- [x] `_pham_tieu_hao` trả rỗng ở chương 1, hạ phẩm ở chương 2, đủ phẩm từ chương 3.
+- [x] `TL_PHAM_CHO` khoá theo **chương** thay vì theo **bậc vũ khí**.
+- [x] `_pc_mua`: mua không ghi phẩm thì lấy phẩm rẻ nhất chợ đang bày.
+- [x] Chợ chương 1: 28 món, **22 phàm nhân (78%), 0 đan, 0 phù lục**.
+- [x] Thông báo từ chối mua nêu lý do: "đan dược, phù lục là đồ tu tiên…".
+- [x] Cả Python và JS; test: **Python 453 đạt, JS 346 đạt**.
+
+### Còn mở
+
+- [ ] Chương 3 chưa có trong truyện, nên nhánh "chợ mở đủ 4 phẩm" mới chỉ kiểm
+      bằng state giả, chưa ai chơi tới.
+- [ ] `game/play.html` (115 KB) và `docs/game/play.html` (162 KB) vẫn là hai bản
+      khác nhau. Bản Pages dùng `docs/game/play.html`; bản server Python phục vụ
+      `game/play.html`. Cần đồng bộ để giao diện chợ mới hiện ở cả hai.
+
 ## ✅ XONG 2026-11-17 (tiếp 4) — Chợ phàm nhân + rơi đồ ngẫu nhiên thật
 
 ### Chợ

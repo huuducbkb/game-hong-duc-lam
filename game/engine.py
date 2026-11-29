@@ -102,17 +102,17 @@ TL_YEU_THU = [
      "tu_vi": 12, "nguy_hiem": 20, "he": "doc", "sinh_luc": 22, "tan_cong": 4, "phong_thu": 1, "toc_do": 15},
     # --- Tinh anh: gặp được từ tầng 1, nhưng chỉ nên đánh khi đã khá. ---
     {"ma": "hac_lang", "ten": "Hắc Lang Tinh Anh", "hang": "tinh_anh", "bac": 3, "vat": "Nanh sói", "so_vat": 3,
-     "tu_vi": 26, "nguy_hiem": 40, "he": "phong", "sinh_luc": 18, "tan_cong": 8, "phong_thu": 3, "toc_do": 14},
+     "tu_vi": 26, "nguy_hiem": 40, "he": "phong", "sinh_luc": 56, "tan_cong": 8, "phong_thu": 3, "toc_do": 14},
     {"ma": "thiet_giap", "ten": "Thiết Giáp Thử", "hang": "tinh_anh", "bac": 3, "vat": "Mật xà", "so_vat": 2,
-     "tu_vi": 26, "nguy_hiem": 40, "he": "kim", "sinh_luc": 16, "tan_cong": 9, "phong_thu": 7, "toc_do": 9},
+     "tu_vi": 26, "nguy_hiem": 40, "he": "kim", "sinh_luc": 64, "tan_cong": 9, "phong_thu": 7, "toc_do": 9},
     {"ma": "xich_vien", "ten": "Xích Viên Tinh Anh", "hang": "tinh_anh", "bac": 4, "vat": "Linh thảo", "so_vat": 4,
-     "tu_vi": 30, "nguy_hiem": 45, "he": "hoa", "sinh_luc": 32, "tan_cong": 8, "phong_thu": 4, "toc_do": 13},
+     "tu_vi": 30, "nguy_hiem": 45, "he": "hoa", "sinh_luc": 78, "tan_cong": 8, "phong_thu": 4, "toc_do": 13},
     # --- Yêu vương: thưởng lớn, đánh rất khó. Chỉ thắng được khi đã tầng 5-6
     #     hoặc có pháp bảo tốt / dùng Tuyết Cơ - Kiếm Linh. ---
     {"ma": "bach_lang_vuong", "ten": "Bạch Lang Yêu Vương", "hang": "yeu_vuong", "bac": 5, "vat": "Nanh sói", "so_vat": 6,
-     "tu_vi": 95, "nguy_hiem": 55, "he": "phong", "sinh_luc": 52, "tan_cong": 10, "phong_thu": 6, "toc_do": 16, "bao_kich": 80},
+     "tu_vi": 95, "nguy_hiem": 55, "he": "phong", "sinh_luc": 92, "tan_cong": 10, "phong_thu": 6, "toc_do": 16, "bao_kich": 80},
     {"ma": "hac_xa_vuong", "ten": "Hắc Xà Yêu Vương", "hang": "yeu_vuong", "bac": 6, "vat": "Mật xà", "so_vat": 5,
-     "tu_vi": 105, "nguy_hiem": 60, "he": "doc", "sinh_luc": 50, "tan_cong": 10, "phong_thu": 7, "toc_do": 15, "bao_kich": 90},
+     "tu_vi": 105, "nguy_hiem": 60, "he": "doc", "sinh_luc": 100, "tan_cong": 10, "phong_thu": 7, "toc_do": 15, "bao_kich": 90},
 ]
 
 # Tà tu phong toả Thái Nam Cốc (chương 2, ngày cuối). Không nằm trong vòng săn
@@ -137,6 +137,9 @@ TL_GAP = {"thuong": 62, "tinh_anh": 30, "yeu_vuong": 8}
 
 # Hạ ngưỡng gặp: tầng nào cũng có cơ hội gặp tinh anh/yêu vương. Vẫn rất khó
 # thắng nếu yếu — nhưng gặp được, để buff Tuyết Cơ/Kiếm Linh có chỗ dùng.
+# Ngưỡng cảnh giới để GẶP mỗi hạng thú — CỐ Ý để 0 (người dùng chốt 2026-11-28):
+# tầng nào cũng có cơ duyên gặp yêu vương, nhưng tỉ lệ thắng phải rất thấp. Đừng
+# dựng lại ngưỡng ở đây để "chữa" chuyện thắng dễ — gốc nằm ở bảng máu bên dưới.
 TL_NGUONG = {"thuong": 0, "tinh_anh": 0, "yeu_vuong": 0}
 
 # ---------------------------------------------------------------- 9 hệ nguyên tố
@@ -373,6 +376,17 @@ def _pc(ma: str | None) -> dict:
 
 def _pc_ten(ma: str | None) -> str:
     return _pc(ma)["ten"]
+
+
+def _pc_mua(ma: str | None, cho_phep: tuple) -> str:
+    """Phẩm để mua: phẩm người chơi ghi, hoặc phẩm RẺ NHẤT chợ đang bày.
+
+    Không ghi phẩm mà mặc định "trung" thì ở chương 2 (chỉ bán hạ phẩm) người
+    chơi bấm mua món đang thấy trên kệ lại bị báo "chợ không bán phẩm đó".
+    """
+    if ma:
+        return _pc(ma)["ma"]
+    return cho_phep[0] if cho_phep else TL_PHAM_CHAT_MAC
 
 
 def _chi_so_vat(ten: str, pham_chat: str | None) -> dict | None:
@@ -1220,24 +1234,36 @@ def tl_dan_uong_duoc(state: dict) -> list[dict]:
 # phẩm phải SĂN mới có — nếu chợ bán hết thì "đoạt bảo" chẳng còn nghĩa gì, và
 # người chơi báo đúng: chợ chương 1-2 toàn đồ phàm nhân, thiếu đồ tu tiên.
 # Phàm khí (bậc 1) là đồ phàm nhân, bán đủ bốn phẩm cho ai có tiền.
+# Phẩm pháp bảo chợ bày, khoá theo CHƯƠNG (không theo bậc vũ khí — phàm khí bán
+# ở chương 2 vẫn phải theo luật của chương 2). Thượng/cực phẩm phải SĂN hoặc
+# LUYỆN mới có; bày sẵn cả bốn phẩm thì "đoạt bảo" chẳng còn nghĩa gì.
 TL_PHAM_CHO = {
-    1: ("ha", "trung", "thuong", "cuc"),
-    2: ("ha", "trung"),
+    1: ("ha", "trung"),
+    2: ("ha",),
 }
 
 
-def _pham_cho_duoc(cap: int) -> tuple:
-    return TL_PHAM_CHO.get(int(cap or 1), TL_PHAM_CHO[2])
+def _pham_cho_duoc(chuong: int) -> tuple:
+    ch = int(chuong or 1)
+    return TL_PHAM_CHO.get(ch, tuple(x["ma"] for x in TL_PHAM_CHAT))
 
 
 def _pham_tieu_hao(state: dict) -> tuple:
-    """Phẩm đan/phù lục bày bán. Chương đầu chỉ phẩm thấp như pháp bảo.
+    """Phẩm đan/phù lục bày bán. Rỗng nghĩa là chợ KHÔNG bán loại đó.
 
-    Đan và phù lục cũng là đồ tu tiên: bày cả bốn phẩm ngay chương 1 thì chợ của
-    một thị trấn phàm nhân đầy đồ tu tiên, lấn hết hàng thường.
+    Đan dược và phù lục là đồ tu tiên, không phải thứ bán ở chợ thị trấn phàm
+    nhân: chương 1 người chơi vẫn là phàm nhân, chợ chỉ có lương thực, thuốc
+    hoang, đồ rèn. Muốn đan thì phải LUYỆN (có nguyên liệu săn được) — đó là
+    đường chơi, không phải thiếu sót.
+
+    Chương 2 là Thái Nam Tiểu Hội, lần đầu chạm giới tu tiên: bày hạ phẩm.
     """
-    return ("ha", "trung") if int(state.get("chuong") or 1) <= 2 else \
-        tuple(x["ma"] for x in TL_PHAM_CHAT)
+    ch = int(state.get("chuong") or 1)
+    if ch <= 1:
+        return ()
+    if ch == 2:
+        return ("ha",)
+    return tuple(x["ma"] for x in TL_PHAM_CHAT)
 
 
 def _tran_vu_khi(state: dict) -> int:
@@ -1329,7 +1355,7 @@ def tl_phap_bao_dang_mac(state: dict) -> dict | None:
 def tl_cho(state: dict) -> list[dict]:
     """Hàng chợ: nguyên liệu, đồ ăn, và pháp bảo bán sẵn."""
     ra = [dict(h) for h in TL_CHO_HANG]
-    # Đan và phù lục: bày đủ bốn phẩm như pháp bảo, để phẩm chất có ý nghĩa thật.
+    # Đan và phù lục: chỉ bày khi chợ vùng này có bán (xem `_pham_tieu_hao`).
     for _ds, _loai in ((TL_CONG_THUC, "dan"), (TL_PHU_LUC, "phu_luc")):
         for _m in _ds:
             for _pcx in [x for x in TL_PHAM_CHAT if x["ma"] in _pham_tieu_hao(state)]:
@@ -1348,7 +1374,7 @@ def tl_cho(state: dict) -> list[dict]:
         if not _vu_khi_hop(state, pb):
             continue
         # Đồ phàm nhân bày đủ bốn phẩm; đồ tu tiên chỉ phẩm thấp, phẩm cao phải săn.
-        for pc in [x for x in TL_PHAM_CHAT if x["ma"] in _pham_cho_duoc(pb["cap"])]:
+        for pc in [x for x in TL_PHAM_CHAT if x["ma"] in _pham_cho_duoc(state.get("chuong"))]:
             chi = _chi_so_vat(pb["ten"], pc["ma"])
             ra.append({"ma": pb["ma"] + "|" + pc["ma"], "ma_goc": pb["ma"],
                        "ten": pb["ten"], "gia": _gia_theo_pham(pb["gia"], pc["ma"]), "so": 1,
@@ -1378,10 +1404,10 @@ def tl_mua(state: dict, ma: str) -> dict:
                 return {"loi": f"Chợ vùng này không bán {pb['ten']} — "
                                f"đó là {TL_BAC_VU_KHI.get(pb['cap'], 'đồ cao cấp')}, "
                                f"phải sang chương sau"}
-            pc = _pc(pc)["ma"]
+            pc = _pc_mua(pc, _pham_cho_duoc(state.get("chuong")))
             # Chợ bậc này không bày phẩm đó (thượng/cực phẩm của linh khí) — phải
             # săn boss mới có. Chặn ở đây chứ không chỉ ẩn khỏi danh sách.
-            if pc not in _pham_cho_duoc(pb["cap"]):
+            if pc not in _pham_cho_duoc(state.get("chuong")):
                 return {"loi": f"Chợ chỉ bán {pb['ten']} phẩm thấp — "
                                f"muốn {_pc_ten(pc)} thì phải săn yêu vương mà đoạt"}
             hang = {"ma": pb["ma"], "ten": pb["ten"], "gia": _gia_theo_pham(pb["gia"], pc),
@@ -1392,8 +1418,13 @@ def tl_mua(state: dict, ma: str) -> dict:
         for _ds in (TL_CONG_THUC, TL_PHU_LUC):
             m = next((x for x in _ds if x["ma"] == ma_goc), None)
             if m is not None:
-                pc = _pc(pc)["ma"]
-                if pc not in _pham_tieu_hao(state):
+                cho_phep = _pham_tieu_hao(state)
+                pc = _pc_mua(pc, cho_phep)
+                if not cho_phep:
+                    return {"loi": f"Chợ thị trấn này không bán {m['ten']} — "
+                                   f"đan dược, phù lục là đồ tu tiên, phải tự luyện "
+                                   f"hoặc săn mà kiếm"}
+                if pc not in cho_phep:
                     return {"loi": f"Chợ vùng này chỉ bán {m['ten']} phẩm thấp — "
                                    f"muốn {_pc_ten(pc)} thì phải luyện hoặc săn mà kiếm"}
                 hang = {"ma": m["ma"], "ten": m["ten"],

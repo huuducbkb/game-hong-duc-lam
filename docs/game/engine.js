@@ -62,19 +62,19 @@
       tu_vi: 12, nguy_hiem: 20, he: "doc", sinh_luc: 22, tan_cong: 4, phong_thu: 1, toc_do: 15 },
     // --- Tinh anh: gặp được từ tầng 1, nhưng chỉ nên đánh khi đã khá. ---
     { ma: "hac_lang", ten: "Hắc Lang Tinh Anh", hang: "tinh_anh", bac: 3, vat: "Nanh sói", so_vat: 3,
-      tu_vi: 26, nguy_hiem: 40, he: "phong", sinh_luc: 18, tan_cong: 8, phong_thu: 3, toc_do: 14 },
+      tu_vi: 26, nguy_hiem: 40, he: "phong", sinh_luc: 56, tan_cong: 8, phong_thu: 3, toc_do: 14 },
     { ma: "thiet_giap", ten: "Thiết Giáp Thử", hang: "tinh_anh", bac: 3, vat: "Mật xà", so_vat: 2,
-      tu_vi: 26, nguy_hiem: 40, he: "kim", sinh_luc: 16, tan_cong: 9, phong_thu: 7, toc_do: 9 },
+      tu_vi: 26, nguy_hiem: 40, he: "kim", sinh_luc: 64, tan_cong: 9, phong_thu: 7, toc_do: 9 },
     { ma: "xich_vien", ten: "Xích Viên Tinh Anh", hang: "tinh_anh", bac: 4, vat: "Linh thảo", so_vat: 4,
-      tu_vi: 30, nguy_hiem: 45, he: "hoa", sinh_luc: 32, tan_cong: 8, phong_thu: 4, toc_do: 13 },
+      tu_vi: 30, nguy_hiem: 45, he: "hoa", sinh_luc: 78, tan_cong: 8, phong_thu: 4, toc_do: 13 },
     // --- Yêu vương: thưởng lớn, đánh rất khó. Chỉ thắng được khi đã tầng 5-6
     //     hoặc có pháp bảo tốt / dùng Tuyết Cơ - Kiếm Linh. ---
     { ma: "bach_lang_vuong", ten: "Bạch Lang Yêu Vương", hang: "yeu_vuong", bac: 5,
       vat: "Nanh sói", so_vat: 6, tu_vi: 95, nguy_hiem: 55,
-      he: "phong", sinh_luc: 52, tan_cong: 10, phong_thu: 6, toc_do: 16, bao_kich: 80 },
+      he: "phong", sinh_luc: 92, tan_cong: 10, phong_thu: 6, toc_do: 16, bao_kich: 80 },
     { ma: "hac_xa_vuong", ten: "Hắc Xà Yêu Vương", hang: "yeu_vuong", bac: 6,
       vat: "Mật xà", so_vat: 5, tu_vi: 105, nguy_hiem: 60,
-      he: "doc", sinh_luc: 50, tan_cong: 10, phong_thu: 7, toc_do: 15, bao_kich: 90 },
+      he: "doc", sinh_luc: 100, tan_cong: 10, phong_thu: 7, toc_do: 15, bao_kich: 90 },
   ];
 
   // Tà tu phong toả Thái Nam Cốc (chương 2, ngày cuối). Không nằm trong vòng săn
@@ -93,6 +93,9 @@
 
   const TL_GAP = { thuong: 62, tinh_anh: 30, yeu_vuong: 8 };
   // Người dùng chốt: bỏ ngưỡng — tầng nào cũng có cơ hội gặp tinh anh/yêu vương.
+  // Ngưỡng cảnh giới để GẶP mỗi hạng thú — CỐ Ý để 0 (người dùng chốt 2026-11-28):
+  // tầng nào cũng có cơ duyên gặp yêu vương, nhưng tỉ lệ thắng phải rất thấp.
+  // Đừng dựng lại ngưỡng để "chữa" chuyện thắng dễ — gốc nằm ở bảng máu bên dưới.
   const TL_NGUONG = { thuong: 0, tinh_anh: 0, yeu_vuong: 0 };
   // (trần cảnh giới theo chương nằm ở TRAN_CANH_GIOI phía trên)
 
@@ -132,6 +135,13 @@
       TL_PHAM_CHAT.find((x) => x.ma === TL_PHAM_CHAT_MAC);
   }
   function _pc_ten(ma) { return _pc(ma).ten; }
+
+  // Phẩm để mua: phẩm người chơi ghi, hoặc phẩm RẺ NHẤT chợ đang bày. Mặc định
+  // "trung" thì ở chương 2 (chỉ bán hạ phẩm) bấm mua món đang thấy lại bị từ chối.
+  function _pc_mua(ma, cho_phep) {
+    if (ma) return _pc(ma).ma;
+    return cho_phep.length ? cho_phep[0] : TL_PHAM_CHAT_MAC;
+  }
 
   // Chỉ số nào nhân theo phẩm, tuỳ loại vật phẩm: pháp bảo dùng chỉ số chiến
   // đấu, đan và phù lục dùng hiệu ứng tiêu hao.
@@ -452,13 +462,20 @@
   }
 
   // Chợ chỉ bán phẩm thấp của đồ tu tiên; thượng/cực phẩm phải săn mới có.
-  const TL_PHAM_CHO = { 1: ["ha", "trung", "thuong", "cuc"], 2: ["ha", "trung"] };
-  function _pham_cho_duoc(cap) {
-    return TL_PHAM_CHO[parseInt(cap || 1, 10)] || TL_PHAM_CHO[2];
+  // Phẩm pháp bảo chợ bày, khoá theo CHƯƠNG (không theo bậc vũ khí — phàm khí
+  // bán ở chương 2 vẫn theo luật chương 2). Thượng/cực phẩm phải SĂN hoặc LUYỆN.
+  const TL_PHAM_CHO = { 1: ["ha", "trung"], 2: ["ha"] };
+  function _pham_cho_duoc(chuong) {
+    const ch = parseInt(chuong || 1, 10);
+    return TL_PHAM_CHO[ch] || TL_PHAM_CHAT.map((x) => x.ma);
   }
-  // Đan và phù lục cũng là đồ tu tiên: chương đầu chỉ bày phẩm thấp như pháp bảo.
+  // Đan dược, phù lục là đồ tu tiên — chợ thị trấn phàm nhân KHÔNG bán. Mảng
+  // rỗng nghĩa là không bán loại đó; muốn đan thì phải luyện hoặc săn.
+  // Chương 2 (Thái Nam Tiểu Hội) lần đầu chạm giới tu tiên: bày hạ phẩm.
   function _pham_tieu_hao(state) {
-    if (parseInt((state && state.chuong) || 1, 10) <= 2) return ["ha", "trung"];
+    const ch = parseInt((state && state.chuong) || 1, 10);
+    if (ch <= 1) return [];
+    if (ch === 2) return ["ha"];
     return TL_PHAM_CHAT.map((x) => x.ma);
   }
 
@@ -1100,7 +1117,7 @@
       // Chợ vùng nào bán đồ vùng đó: chương 1 phàm khí, chương 2 mới có linh khí.
       if (state && !_vu_khi_hop(state, pb)) continue;
       // Đồ phàm nhân bày đủ bốn phẩm; đồ tu tiên chỉ phẩm thấp, phẩm cao phải săn.
-      for (const pc of TL_PHAM_CHAT.filter((x) => _pham_cho_duoc(pb.cap).includes(x.ma))) {
+      for (const pc of TL_PHAM_CHAT.filter((x) => _pham_cho_duoc(state.chuong).includes(x.ma))) {
         const chi = _chi_so_vat(pb.ten, pc.ma);
         ra.push({ ma: pb.ma + "|" + pc.ma, ma_goc: pb.ma, ten: pb.ten,
           gia: _gia_theo_pham(pb.gia, pc.ma), so: 1, mo_ta: pb.mo_ta,
@@ -1126,8 +1143,8 @@
           return { loi: `Chợ vùng này không bán ${pb.ten} — đó là ` +
             `${TL_BAC_VU_KHI[pb.cap] || "đồ cao cấp"}, phải sang chương sau` };
         }
-        pc = _pc(pc).ma;
-        if (!_pham_cho_duoc(pb.cap).includes(pc)) {
+        pc = _pc_mua(pc, _pham_cho_duoc(state.chuong));
+        if (!_pham_cho_duoc(state.chuong).includes(pc)) {
           return { loi: `Chợ chỉ bán ${pb.ten} phẩm thấp — ` +
             `muốn ${_pc_ten(pc)} thì phải săn yêu vương mà đoạt` };
         }
@@ -1140,8 +1157,13 @@
         for (const ds of [TL_CONG_THUC, TL_PHU_LUC]) {
           const m = ds.find((x) => x.ma === ma_goc);
           if (m) {
-            pc = _pc(pc).ma;
-            if (!_pham_tieu_hao(state).includes(pc)) {
+            const choPhep = _pham_tieu_hao(state);
+            pc = _pc_mua(pc, choPhep);
+            if (!choPhep.length) {
+              return { loi: `Chợ thị trấn này không bán ${m.ten} — ` +
+                "đan dược, phù lục là đồ tu tiên, phải tự luyện hoặc săn mà kiếm" };
+            }
+            if (!choPhep.includes(pc)) {
               return { loi: `Chợ vùng này chỉ bán ${m.ten} phẩm thấp — ` +
                 `muốn ${_pc_ten(pc)} thì phải luyện hoặc săn mà kiếm` };
             }

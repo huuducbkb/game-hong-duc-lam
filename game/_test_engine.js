@@ -919,6 +919,26 @@ const doan_truoc = o.doan_hien_tai;
   check("có 5 con hạng thường", Engine.TL_YEU_THU.filter(t => t.hang === "thuong").length, 5);
   check("có 3 con tinh anh", Engine.TL_YEU_THU.filter(t => t.hang === "tinh_anh").length, 3);
   check("có 2 yêu vương", Engine.TL_YEU_THU.filter(t => t.hang === "yeu_vuong").length, 2);
+
+  // --- Hồi quy: tinh anh không được yếu hơn thú thường ---
+  // Người chơi báo: "tinh anh luyện khí tầng 4 mà hiện 100% thắng" khi đang tầng 1.
+  // Gốc: Hắc Lang tinh anh khai 18 máu, Thiết Giáp Thử 16, Xích Viên 32 — đều ít
+  // hơn Dã Lang thường (42), nên hạng cao chết nhanh hơn hạng thấp.
+  {
+    const mau = (hang) => Engine.TL_YEU_THU.filter(t => t.hang === hang).map(t => t.sinh_luc);
+    check("JS tinh anh trâu hơn thú thường",
+      Math.min(...mau("tinh_anh")) > Math.max(...mau("thuong")), true);
+    check("JS yêu vương trâu hơn tinh anh",
+      Math.min(...mau("yeu_vuong")) > Math.max(...mau("tinh_anh")), true);
+    const s = Engine.trang_thai_moi("M1", "tán tu", "tan_tu");
+    s.chuong = 1;
+    const cao = Engine.TL_YEU_THU.filter(t => t.hang !== "thuong");
+    check("JS tầng 1 tay không: không con nào thắng 100%",
+      cao.every(t => Engine._ti_le_thang(s, t) < 100), true);
+    const hl = Engine.TL_YEU_THU.find(t => t.ma === "hac_lang");
+    check("JS Hắc Lang tinh anh: tầng 1 thắng dưới 30%",
+      Engine._ti_le_thang(s, hl) < 30, true);
+  }
   {
     // Thua xong thì con đó KHÔNG được trả về nữa.
     const s = stTL();
@@ -1075,12 +1095,16 @@ const doan_truoc = o.doan_hien_tai;
     for (const x of Engine.tl_cho(st)) {
       if (x.la_phap_bao && x.ten === "Thạch Giáp Thuẫn") h[x.pham_chat] = x;
     }
-    check("JS chợ bày đủ 4 phẩm chất", Object.keys(h).sort(),
-      ["cuc", "ha", "thuong", "trung"]);
-    check("JS phẩm cao hơn thì phòng thủ cao hơn",
-      ["ha", "trung", "thuong", "cuc"].map((p) => h[p].chi_so.phong_thu), [4, 6, 8, 11]);
+    // Chương 2 (Thái Nam Tiểu Hội) chỉ bày hạ phẩm.
+    check("JS chương 2 chỉ bày hạ phẩm", Object.keys(h).sort(), ["ha"]);
+    check("JS thuẫn hạ phẩm phòng thủ 4", h.ha.chi_so.phong_thu, 4);
+    // Bốn phẩm vẫn có trong bảng dữ liệu — kiểm bằng hàm chỉ số, không qua chợ.
+    check("JS cùng một món, bốn phẩm khác chỉ số",
+      ["ha", "trung", "thuong", "cuc"].map((p) => Engine._chi_so_vat("Thạch Giáp Thuẫn", p).phong_thu),
+      [4, 6, 8, 11]);
     check("JS phẩm cao hơn thì giá cao hơn",
-      ["ha", "trung", "thuong", "cuc"].map((p) => h[p].gia), [6, 10, 14, 19]);
+      ["ha", "trung", "thuong", "cuc"].map((p) => Engine._gia_theo_pham(10, p)),
+      [6, 10, 14, 19]);
 
     const st2 = mk("PC2");
     st2.chuong = 2; Engine.vao_dong(st2);
@@ -1176,18 +1200,24 @@ const doan_truoc = o.doan_hien_tai;
     const cho = Engine.tl_cho(c1);
     const dan = {};
     for (const h of cho) if (h.loai_hang === "dan" && h.ten === "Tụ Khí Đan") dan[h.pham_chat] = h;
-    // Chương 1 là chợ thị trấn phàm nhân: đan/phù lục cũng chỉ bày phẩm thấp.
-    check("JS chương 1 chỉ bày đan phẩm thấp", Object.keys(dan).sort(), ["ha", "trung"]);
-    check("JS giá đan tăng theo phẩm",
-      ["ha", "trung"].map((p) => dan[p].gia), [7, 12]);
-    check("JS chương 1 chỉ bày 6 dòng phù lục",
-      cho.filter((h) => h.loai_hang === "phu_luc").length, 6);
-    check("JS chương 1 không mua được phù cực phẩm",
-      !!Engine.tl_mua(c1, "bao_viem_phu|cuc").loi, true);
-    check("JS mua được phù trung phẩm", !!Engine.tl_mua(c1, "bao_viem_phu|trung").ok, true);
-    check("JS mua về đúng phẩm",
-      c1.tui_do.filter((v) => v.ten.includes("Phù")).map((v) => v.pham_chat), ["trung"]);
-    check("JS mua được đan trung phẩm", !!Engine.tl_mua(c1, "tu_khi_dan|trung").ok, true);
+    // Chương 1 là chợ thị trấn phàm nhân: KHÔNG bán đan dược, phù lục. Đó là đồ
+    // tu tiên; muốn có thì phải LUYỆN từ nguyên liệu săn được.
+    check("JS chương 1 không bày đan dược", Object.keys(dan).sort(), []);
+    check("JS chương 1 không bày phù lục",
+      cho.filter((h) => h.loai_hang === "phu_luc").length, 0);
+    check("JS chương 1 mua đan bị từ chối kèm lý do",
+      (Engine.tl_mua(c1, "tu_khi_dan").loi || "").includes("đồ tu tiên"), true);
+    check("JS chương 1 mua phù bị từ chối kèm lý do",
+      (Engine.tl_mua(c1, "bao_viem_phu").loi || "").includes("đồ tu tiên"), true);
+    // Chương 2 (Thái Nam Tiểu Hội) mở hạ phẩm.
+    const c2 = Engine.trang_thai_moi("C2", "tán tu", "tan_tu");
+    c2.chuong = 2; c2.bac = 999;
+    const dan2 = Engine.tl_cho(c2).filter((h) => h.loai_hang === "dan"
+      && h.ten === "Tụ Khí Đan").map((h) => h.pham_chat).sort();
+    check("JS chương 2 chỉ bày đan hạ phẩm", dan2, ["ha"]);
+    check("JS chương 2 mua được đan hạ phẩm", !!Engine.tl_mua(c2, "tu_khi_dan").ok, true);
+    check("JS chương 2 không mua được đan cực phẩm",
+      !!Engine.tl_mua(c2, "tu_khi_dan|cuc").loi, true);
     const c3 = Engine.trang_thai_moi("C3", "tán tu", "tan_tu");
     c3.chuong = 3; c3.bac = 999;
     const dan3 = Engine.tl_cho(c3).filter((h) => h.loai_hang === "dan"
@@ -1271,17 +1301,17 @@ const doan_truoc = o.doan_hien_tai;
     check("JS cực phẩm rơi hiếm (dưới 10%)",
       Engine.TL_TI_LE_PHAM_ROI.find((x) => x.ma === "cuc").ti_le < 10, true);
 
-    // Chợ theo chương: phàm khí đủ phẩm, linh khí chỉ phẩm thấp.
+    // Chợ theo chương: chợ phàm nhân chỉ bày 2 phẩm thấp, tiểu hội chỉ hạ phẩm.
     const c1 = Engine.trang_thai_moi("CT1", "tán tu", "tan_tu");
     c1.chuong = 1; c1.bac = 9999;
     const vk1 = Engine.tl_cho(c1).filter((h) => h.la_phap_bao);
-    check("JS chương 1: phàm khí bán đủ 4 phẩm",
-      new Set(vk1.map((h) => h.pham_chat)).size, 4);
+    check("JS chương 1: phàm khí chỉ bán 2 phẩm thấp",
+      new Set(vk1.map((h) => h.pham_chat)).size, 2);
     const c2 = Engine.trang_thai_moi("CT2", "tán tu", "tan_tu");
     c2.chuong = 2; c2.bac = 9999;
     const linh = Engine.tl_cho(c2).filter((h) => h.la_phap_bao && h.cap === 2);
-    check("JS chương 2: linh khí chỉ bán hạ + trung phẩm",
-      [...new Set(linh.map((h) => h.pham_chat))].sort(), ["ha", "trung"]);
+    check("JS chương 2: linh khí chỉ bán hạ phẩm",
+      [...new Set(linh.map((h) => h.pham_chat))].sort(), ["ha"]);
     check("JS mua linh khí thượng phẩm bị chặn kèm lý do",
       (Engine.tl_mua(c2, "loi_dinh_chuy|thuong").loi || "").includes("săn yêu vương"), true);
     check("JS mua linh khí hạ phẩm thì được",
