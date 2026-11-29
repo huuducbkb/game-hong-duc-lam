@@ -6,6 +6,38 @@
 
 ---
 
+## ✅ XONG 2026-11-17 (tiếp 9) — Chương 2: cảnh giới viết cứng, sách mâu thuẫn, linh căn nói khống
+
+- [x] **Cảnh giới động**: `{canh_gioi}` + `{hon_nguoi}` trong lời kể, cả hai engine.
+      `canh_gioi_chu()` đổi "Luyện Khí tầng 3" → "…tầng ba"; `_khoang_cach_canh_gioi()`
+      đọc `canh_gioi_dich` của đoạn. Sửa 8 chỗ viết cứng.
+- [x] **Sách mâu thuẫn**: `c2_p12` + `c2_p13a` bỏ "Trường Xuân Công, tầng bốn tới
+      tầng sáu" (trái với `c2_p03`, cảnh không thể tránh) → "chữ lạ, sổ tay Mạc Đại Phu".
+      Bỏ luôn câu "mua được ở quầy bên kia".
+- [x] **Linh căn nói khống**: cơ chế `ke_theo_su_kien` (cả hai engine). Dùng lại cờ
+      `biet_thien_linh_can` **đã có sẵn** ở `c2_p20c`/`c2_d23c` (cờ `do_linh_can` tự
+      thêm ban đầu không bao giờ bật — đã bỏ). `c2_p24`/`c2_p25x` có bản mặc định
+      (chưa đo → giấu) và bản gắn cờ (nói thẳng). Đo: `p01 → p24` bỏ `p20c` =
+      **có đường**; `p20c → chọn → p24` ra đúng bản nói thẳng.
+- [x] **Kể ngược thời gian**: `c2_d22b` / `c2_p19b` (trước trận) thôi kể "Ta sống…";
+      dời xuống `c2_d23b`/`c2_p20b` + `c2_d23c`/`c2_p20c`, thêm nhịp nối canh ba → chiều.
+- [x] **Nhãn nút trùng câu mở đoạn**: 8 nút "Sáng hôm sau" / "Sáng ngày cuối" đổi
+      thành "Để sáng mai tính" / "Đi tiếp, không nhìn lại" / "Nói nốt rồi đi".
+- [x] **Tỉ lệ thắng trong túi đồ**: `tl_phap_bao_co` trả thêm `ti_le_thang`, chạy mô
+      phỏng thật rồi trả `trang_bi` về cũ. Đo: `tc=10, pt=8` → không mặc 92%,
+      Thanh Mộc Kiếm cực phẩm 44% (mộc bị kim khắc), Huyền Thiết Đao cực phẩm 100%.
+- [x] **Lời khuyên theo thực lực**: `{loi_khuyen}` — ≥60% thắng thì "đánh được",
+      ≥20% thì "có thể thử", dưới nữa mới "chỉ có thể sống sót". Bỏ ba câu
+      "không thắng được" tuyệt đối (tầng 6 thắng 98%, câu cũ sai).
+- [x] Đồng bộ `docs/game/du-lieu/chuong2.json` — `cmp` giống **từng byte**.
+- [x] Đo: Python **481 đạt / 0 hỏng**, JS **372 đạt / 0 hỏng**, đối chiếu hai engine
+      trên dữ liệu thật 30 mẫu **0 lệch**.
+
+### Còn lại
+- [ ] `docs/nhap/ban-dong-hanh.html` vẫn cũ (78 đoạn so với 166 đoạn thật) — chạy lại
+      `tools/tao_bao_cao_ban_dong_hanh.py`, commit riêng.
+- [ ] Chương 2 chưa có ảnh: 166 đoạn đều chưa gắn `hinh_anh`/`video`.
+
 ## ✅ XONG 2026-11-17 (tiếp 8) — Nút "Sang chương" không nhảy chương giữa truyện
 
 Phương án **A** người dùng chốt: nút hiện luôn nhưng mờ kèm lý do.

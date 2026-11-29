@@ -1472,6 +1472,22 @@ def _mo_ta_chi_so(pb: dict) -> str:
     return ", ".join(phan) if phan else "không cộng chỉ số"
 
 
+def _ti_le_neu_mac(state: dict, pb: dict, pham_chat: str) -> int | None:
+    """Tỉ lệ thắng tà tu NẾU mặc món này — để người chơi so trước khi đổi đồ.
+
+    Cùng bậc, cùng phẩm mà tỉ lệ thắng chênh rất xa (bạo kích và tốc độ quyết
+    định), mà bảng chỉ số không cho thấy điều đó. Trả None khi không mặc được.
+    """
+    if not _vu_khi_hop(state, pb):
+        return None
+    truoc = dict(state.get("trang_bi") or {})
+    state["trang_bi"] = {"phap_bao": pb["ma"], "pham_chat": _pc(pham_chat)["ma"]}
+    try:
+        return tl_ta_tu_ti_le(state)
+    finally:
+        state["trang_bi"] = truoc
+
+
 def tl_phap_bao_co(state: dict) -> list[dict]:
     """Pháp bảo trong túi, MỖI PHẨM CHẤT MỘT DÒNG.
 
@@ -1497,6 +1513,7 @@ def tl_phap_bao_co(state: dict) -> list[dict]:
                            ("tan_cong", "phong_thu", "bao_kich", "chi_mang", "xuyen_giap", "toc_do")
                            if chi.get(k)},
                 "gia_ban": _gia_theo_pham(pb["gia"], pc),
+                "ti_le_thang": _ti_le_neu_mac(state, pb, pc),
             })
     ra.sort(key=lambda x: (x["cap"], -_pc(x["pham_chat"])["he_so"]))
     return ra
@@ -2286,6 +2303,84 @@ def bat_dau(state: dict) -> dict:
     return _goi_y(state)
 
 
+SO_TIENG = ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín",
+            "mười", "mười một", "mười hai", "mười ba"]
+
+
+def canh_gioi_chu(canh: str) -> str:
+    """Cảnh giới dạng chữ để chèn vào lời kể: "Luyện Khí tầng 3" → "Luyện Khí tầng ba"."""
+    if canh.startswith("Luyện Khí") and canh in CANH_GIOI:
+        bac = CANH_GIOI.index(canh) + 1
+        if bac < len(SO_TIENG):
+            return f"Luyện Khí tầng {SO_TIENG[bac]}"
+    return canh
+
+
+def _khoang_cach_canh_gioi(state: dict, canh_dich: str) -> str:
+    """Câu mô tả khoảng cách cảnh giới giữa người chơi và địch.
+
+    Địch hơn người chơi thì nói địch hơn mấy bậc; người chơi bằng hoặc hơn thì
+    nói người chơi không còn thua kém. Nhờ vậy lời thoại không sai khi người
+    chơi đã luyện vượt mốc mà kịch bản viết cứng.
+    """
+    minh, dich = state.get("canh_gioi"), canh_dich
+    if minh not in CANH_GIOI or dich not in CANH_GIOI:
+        return "hơn ngươi một bậc"
+    lech = CANH_GIOI.index(dich) - CANH_GIOI.index(minh)
+    if lech >= 2:
+        return f"hơn ngươi {SO_TIENG[min(lech, len(SO_TIENG) - 1)]} bậc"
+    if lech == 1:
+        return "hơn ngươi một bậc"
+    return "không còn hơn ngươi nữa"
+
+
+def _loi_khuyen_song_sot(state: dict) -> str:
+    """Lời khuyên cho người chơi, dựa trên tỉ lệ thắng THẬT chứ không phải cảm tính.
+
+    Kịch bản viết cứng câu "ngươi chỉ có thể chọn cách sống sót", nhưng người chơi
+    luyện tới tầng sáu thì thắng tà tu tầng năm tới 98% — câu ấy thành sai.
+    """
+    ti_le = tl_ta_tu_ti_le(state)
+    if ti_le >= 60:
+        return "Ngươi đánh được, nhưng đừng đánh như kẻ muốn thắng."
+    if ti_le >= 20:
+        return "Ngươi có thể thử, nhưng đừng đánh như kẻ muốn thắng."
+    return "Ngươi chỉ có thể chọn cách sống sót."
+
+
+def _dien_loi_ke(ke: str, state: dict, d: dict) -> str:
+    """Thay chỗ trống trong lời kể bằng dữ kiện thật của lượt chơi hiện tại.
+
+    Đoạn truyện không nên viết cứng cảnh giới người chơi: người chơi luyện vượt
+    mốc thì câu thoại sẽ nói sai. Dùng `{canh_gioi}` cho cảnh giới thật,
+    `{hon_nguoi}` cho khoảng cách tới cảnh giới của `canh_gioi_dich` khai ở đoạn,
+    và `{loi_khuyen}` cho lời khuyên dựa trên tỉ lệ thắng thật.
+    """
+    if "{" not in ke:
+        return ke
+    ra = ke.replace("{canh_gioi}", canh_gioi_chu(state.get("canh_gioi", "")))
+    if "{hon_nguoi}" in ra:
+        ra = ra.replace("{hon_nguoi}",
+                        _khoang_cach_canh_gioi(state, d.get("canh_gioi_dich") or ""))
+    if "{loi_khuyen}" in ra:
+        ra = ra.replace("{loi_khuyen}", _loi_khuyen_song_sot(state))
+    return ra
+
+
+def _ke_theo_su_kien(d: dict, state: dict, ke_goc: str) -> str:
+    """Chọn biến thể lời kể theo cờ sự kiện người chơi đã đi qua.
+
+    Đoạn khai `ke_theo_su_kien`: danh sách {su_kien: [...], ke}. Lấy biến thể
+    ĐẦU TIÊN mà mọi cờ đều có; không có thì dùng lời kể gốc. Dùng cho chỗ mà
+    nhân vật chỉ có thể biết một điều nếu người chơi đã thật sự trải qua cảnh
+    đó — ví dụ chỉ nói ra thiên linh căn khi đã đi đo linh căn.
+    """
+    for bt in d.get("ke_theo_su_kien") or []:
+        if all(f in state["co_su_kien"] for f in bt.get("su_kien") or []):
+            return bt.get("ke", ke_goc)
+    return ke_goc
+
+
 def _ke_theo_hao_cam(d: dict, state: dict) -> str:
     """Chọn biến thể đoạn kể theo mức hảo cảm hiện tại với NPC của đoạn.
 
@@ -2481,7 +2576,7 @@ def _goi_y(state: dict) -> dict:
         "boi_canh": d.get("boi_canh"),
         "chuong": state["chuong"],
         "ten_chuong": load_chuong(state["chuong"])["ten"],
-        "ke": _ke_theo_hao_cam(d, state),
+        "ke": _dien_loi_ke(_ke_theo_su_kien(d, state, _ke_theo_hao_cam(d, state)), state, d),
         "npc_trong_canh": _npc_trong_canh(d, state),
         "hinh_anh": d.get("hinh_anh"),
         "video": d.get("video"),

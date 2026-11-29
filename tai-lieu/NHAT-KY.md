@@ -8,6 +8,89 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Chương 2: cảnh giới viết cứng, sách mâu thuẫn, linh căn nói khống
+
+Ba nhóm lỗi nội dung đã điều tra và chốt trước đó, nay sửa một lượt.
+
+### 1. Cảnh giới người chơi bị viết cứng trong lời thoại
+
+12 chỗ trong `chuong2.json` nói thẳng *"Luyện Khí tầng hai"* / *"tầng ba"*, nên
+người chơi đã luyện vượt mốc vẫn bị NPC gọi sai tầng — và lời khuyên "ngươi
+không thắng được" thành vô nghĩa khi người chơi đã mạnh hơn địch.
+
+Thêm hai chỗ trống thay được trong lời kể, cả **hai engine**:
+
+- `{canh_gioi}` → cảnh giới thật, dạng chữ (`canh_gioi_chu`): "Luyện Khí tầng 3"
+  → "Luyện Khí tầng ba".
+- `{hon_nguoi}` → khoảng cách tới cảnh giới địch khai ở `canh_gioi_dich` của đoạn:
+  hơn ≥2 bậc thì "hơn ngươi ba bậc", hơn 1 bậc thì "hơn ngươi một bậc", bằng hoặc
+  hơn thì "không còn hơn ngươi nữa".
+- `{loi_khuyen}` → lời khuyên theo **tỉ lệ thắng thật**. Kịch bản viết cứng "ngươi
+  chỉ có thể chọn cách sống sót", nhưng đo được: tầng 5 thắng **30%**, tầng 6 thắng
+  **98%** — câu ấy thành sai. Nay ≥60% → "Ngươi đánh được…", ≥20% → "Ngươi có thể
+  thử…", dưới nữa mới giữ câu gốc. Bỏ luôn ba câu "không thắng được" tuyệt đối.
+
+Số đo (cùng một state, `canh_gioi_dich = Luyện Khí tầng 5`):
+
+| Người chơi | Câu ra |
+|---|---|
+| Luyện Khí tầng 2 | "Ngươi mới Luyện Khí tầng hai. Hắn hơn ngươi ba bậc." |
+| Luyện Khí tầng 4 | "… Hắn hơn ngươi một bậc." |
+| Luyện Khí tầng 6 | "… Hắn không còn hơn ngươi nữa." |
+
+### 2. Sách của Hàn Lập mâu thuẫn với chính nó
+
+`c2_p03` (không thể tránh — đã đo bằng duyệt đồ thị: `p01 → p12` bỏ `p03` là
+**không có đường**) nói Hàn Lập mở túi lấy cuốn sách của Mạc Đại Phu, chữ lạ.
+Nhưng `c2_p12` lại bảo cuốn đó là **Trường Xuân Công, tầng bốn tới tầng sáu**, và
+`c2_p13a` lặp lại y nguyên. Sửa cả hai theo `c2_p03`: chữ lạ, sổ tay của Mạc Đại
+Phu. Đồng thời `c2_p12` bỏ câu "mua được ở quầy bên kia" — trái với nguồn gốc.
+
+### 3. Nhân vật nói mình có thiên linh căn dù chưa đi đo
+
+Đường tới `c2_p24` / `c2_p25x` có thể **tránh** cảnh đo linh căn `c2_p20c`
+(đo được: `p01 → p24` bỏ `p20c` = có đường). Trong khi đó lời thoại vẫn nói
+*"Ta có thiên linh căn"*.
+
+Thêm cơ chế biến thể theo cờ sự kiện, cả **hai engine**:
+
+- Đoạn khai `ke_theo_su_kien: [{su_kien: [...], ke}]`; lấy biến thể **đầu tiên**
+  mà mọi cờ đều có, không có thì dùng `ke` gốc.
+- Cờ dùng lại `biet_thien_linh_can` — **đã có sẵn** trong `hieu_ung` của lựa chọn ở
+  `c2_p20c` / `c2_d23c`. Ban đầu tôi định thêm cờ mới `do_linh_can`; đo bằng luồng
+  thật thì cờ bật ra là `biet_thien_linh_can`, nên biến thể **không bao giờ chạy**.
+  Đã bỏ cờ thừa, trỏ biến thể về cờ có thật — kiểm lại thì `p20c → chọn → p24`
+  ra đúng bản "nói thẳng thiên linh căn".
+- `c2_p24`, `c2_p25x`: bản `ke` gốc = **chưa đo** (giấu, không nói ra linh căn);
+  biến thể gắn cờ = bản cũ (nói thẳng thiên linh căn).
+
+### 4. Kể ngược thời gian và nhãn nút trùng câu mở đoạn
+
+- `c2_d22b` / `c2_p19b` (cảnh **trước** trận) đã kể *"Ta sống. Nhưng khi trời
+  sáng, chỗ Hàn Lập nghỉ đã trống"* — tức kể việc chưa xảy ra. Cắt đoạn kết, dời
+  xuống `c2_d23b` / `c2_p20b` (tìm hắn) và `c2_d23c` / `c2_p20c` (đi đo linh căn),
+  thêm nhịp "Ta ngồi đó tới trưa" để nối canh ba → chiều.
+- 8 nhãn nút trùng đúng câu mở đầu đoạn đích ("Sáng hôm sau", "Sáng ngày cuối")
+  → đổi thành "Để sáng mai tính" / "Đi tiếp, không nhìn lại" / "Nói nốt rồi đi".
+
+### 5. Túi đồ không cho thấy món nào thắng được
+
+`tl_phap_bao_co` thêm `ti_le_thang`: tỉ lệ thắng tà tu **nếu mặc món đó**, chạy
+mô phỏng thật rồi trả `trang_bi` về như cũ. Cùng bậc cùng phẩm mà chênh rất xa —
+đo được: `tc=10, pt=8` → không mặc **92%**, Thanh Mộc Kiếm cực phẩm **44%**
+(hệ mộc bị kim khắc), Huyền Thiết Đao cực phẩm **100%**.
+
+### Kiểm chứng
+
+| Việc | Số đo |
+|---|---|
+| Test Python | **481 đạt / 0 hỏng** |
+| Test JS (`node game/_test_engine.js`) | **372 đạt / 0 hỏng** |
+| Đối chiếu hai engine trên dữ liệu thật | 30 mẫu (3 cảnh giới × 2 cờ × 5 đoạn), **0 lệch** |
+| `chuong2.json` game/ ↔ docs/ | `cmp` giống nhau **từng byte** |
+| Cảnh giới viết cứng còn lại | 0 chỗ trong lời kể (đã quét `Luyện Khí tầng <số>`) |
+| Trạng thái sau khi tính tỉ lệ | `trang_bi` trả về nguyên vẹn |
+
 ## 2026-11-17 · Nút "Sang chương" trong động phủ không được nhảy chương giữa truyện
 
 Người chơi báo: đang ở chương 1, cốt truyện chưa xong, hết 30 ngày tu luyện thì

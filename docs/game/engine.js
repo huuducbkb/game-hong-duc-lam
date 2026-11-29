@@ -606,6 +606,20 @@
     return phan.length ? phan.join(", ") : "không cộng chỉ số";
   }
 
+  // Tỉ lệ thắng tà tu NẾU mặc món này — để người chơi so trước khi đổi đồ. Cùng
+  // bậc, cùng phẩm mà tỉ lệ thắng chênh rất xa (bạo kích và tốc độ quyết định),
+  // mà bảng chỉ số không cho thấy điều đó. Trả null khi không mặc được.
+  function _ti_le_neu_mac(state, pb, pham_chat) {
+    if (!_vu_khi_hop(state, pb)) return null;
+    const truoc = Object.assign({}, state.trang_bi || {});
+    state.trang_bi = { phap_bao: pb.ma, pham_chat: _pc(pham_chat).ma };
+    try {
+      return tl_ta_tu_ti_le(state);
+    } finally {
+      state.trang_bi = truoc;
+    }
+  }
+
   // MỖI PHẨM CHẤT MỘT DÒNG: hạ phẩm và cực phẩm không được gộp làm một.
   function tl_phap_bao_co(state) {
     const bp = state.trang_bi || {};
@@ -625,6 +639,7 @@
           chi_so: ["tan_cong", "phong_thu", "bao_kich", "chi_mang", "xuyen_giap", "toc_do"]
             .reduce((o, k) => { if (chi[k]) o[k] = chi[k]; return o; }, {}),
           gia_ban: _gia_theo_pham(pb.gia, pc),
+          ti_le_thang: _ti_le_neu_mac(state, pb, pc),
         });
       }
     }
@@ -1982,6 +1997,69 @@
     return _goi_y(state);
   }
 
+  const SO_TIENG = ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín",
+    "mười", "mười một", "mười hai", "mười ba"];
+
+  // Cảnh giới dạng chữ để chèn vào lời kể: "Luyện Khí tầng 3" → "Luyện Khí tầng ba".
+  function canh_gioi_chu(canh) {
+    if (canh.startsWith("Luyện Khí") && CANH_GIOI.includes(canh)) {
+      const bac = CANH_GIOI.indexOf(canh) + 1;
+      if (bac < SO_TIENG.length) return `Luyện Khí tầng ${SO_TIENG[bac]}`;
+    }
+    return canh;
+  }
+
+  // Câu mô tả khoảng cách cảnh giới giữa người chơi và địch. Địch hơn thì nói
+  // hơn mấy bậc; người chơi bằng hoặc hơn thì nói không còn thua kém — nhờ vậy
+  // lời thoại không sai khi người chơi đã luyện vượt mốc kịch bản viết cứng.
+  function _khoang_cach_canh_gioi(state, canh_dich) {
+    const minh = state.canh_gioi;
+    const dich = canh_dich;
+    if (!CANH_GIOI.includes(minh) || !CANH_GIOI.includes(dich)) return "hơn ngươi một bậc";
+    const lech = CANH_GIOI.indexOf(dich) - CANH_GIOI.indexOf(minh);
+    if (lech >= 2) return `hơn ngươi ${SO_TIENG[Math.min(lech, SO_TIENG.length - 1)]} bậc`;
+    if (lech === 1) return "hơn ngươi một bậc";
+    return "không còn hơn ngươi nữa";
+  }
+
+  // Lời khuyên cho người chơi, dựa trên tỉ lệ thắng THẬT chứ không phải cảm tính.
+  // Kịch bản viết cứng câu "ngươi chỉ có thể chọn cách sống sót", nhưng người chơi
+  // luyện tới tầng sáu thì thắng tà tu tầng năm tới 98% — câu ấy thành sai.
+  function _loi_khuyen_song_sot(state) {
+    const ti_le = tl_ta_tu_ti_le(state);
+    if (ti_le >= 60) return "Ngươi đánh được, nhưng đừng đánh như kẻ muốn thắng.";
+    if (ti_le >= 20) return "Ngươi có thể thử, nhưng đừng đánh như kẻ muốn thắng.";
+    return "Ngươi chỉ có thể chọn cách sống sót.";
+  }
+
+  // Thay chỗ trống trong lời kể bằng dữ kiện thật của lượt chơi hiện tại.
+  // `{canh_gioi}` → cảnh giới thật; `{hon_nguoi}` → khoảng cách tới
+  // `canh_gioi_dich` khai ở đoạn; `{loi_khuyen}` → lời khuyên theo tỉ lệ thắng thật.
+  function _dien_loi_ke(ke, state, d) {
+    if (!ke.includes("{")) return ke;
+    let ra = ke.replace(/\{canh_gioi\}/g, canh_gioi_chu(state.canh_gioi || ""));
+    if (ra.includes("{hon_nguoi}")) {
+      ra = ra.replace(/\{hon_nguoi\}/g, _khoang_cach_canh_gioi(state, d.canh_gioi_dich || ""));
+    }
+    if (ra.includes("{loi_khuyen}")) {
+      ra = ra.replace(/\{loi_khuyen\}/g, _loi_khuyen_song_sot(state));
+    }
+    return ra;
+  }
+
+  // Chọn biến thể lời kể theo cờ sự kiện người chơi đã đi qua. Đoạn khai
+  // `ke_theo_su_kien`: danh sách {su_kien: [...], ke}. Lấy biến thể ĐẦU TIÊN mà
+  // mọi cờ đều có; không có thì dùng lời kể gốc. Dùng cho chỗ mà nhân vật chỉ có
+  // thể biết một điều nếu người chơi đã thật sự trải qua cảnh đó.
+  function _ke_theo_su_kien(d, state, ke_goc) {
+    for (const bt of d.ke_theo_su_kien || []) {
+      if ((bt.su_kien || []).every((f) => state.co_su_kien.includes(f))) {
+        return bt.ke !== undefined ? bt.ke : ke_goc;
+      }
+    }
+    return ke_goc;
+  }
+
   // Chọn biến thể đoạn kể theo mức hảo cảm. Khớp đúng thì thắng; không có khớp
   // đúng thì lấy bậc thấp hơn gần nhất, nhờ vậy một đoạn chỉ cần vài biến thể.
   function _ke_theo_hao_cam(d, state) {
@@ -2155,7 +2233,7 @@
       boi_canh: d.boi_canh,
       chuong: state.chuong,
       ten_chuong: load_chuong(state.chuong).ten,
-      ke: _ke_theo_hao_cam(d, state),
+      ke: _dien_loi_ke(_ke_theo_su_kien(d, state, _ke_theo_hao_cam(d, state)), state, d),
       npc_trong_canh: _npc_trong_canh(d, state),
       hinh_anh: d.hinh_anh,
       video: d.video,
@@ -2373,7 +2451,7 @@
 
   const Engine = {
     HE_PHAP, CANH_GIOI, MUC_HAO_CAM,
-    muc_hao_cam, _zero_he,
+    muc_hao_cam, _zero_he, canh_gioi_chu,
     napXuatThan, napChuong,
     load_xuat_than, ds_xuat_than, nhan_dien_xuat_than, doan_dau_cua, chi_so_dau_cua,
     trang_thai_moi, load_chuong,
