@@ -1658,3 +1658,60 @@ Tà tu tầng 5: Python 44%, JS 46% (khác hạt giống mô phỏng, cùng mứ
 săn → nhờ Kiếm Linh ra tay → **thắng 1 đòn**, lượt 2→1 → nhắm con mới. Uống Tụ Khí Đan
 ×2 → còn ×1, tu vi +15. Mặc Huyền Thiết Đao → tỉ lệ đổi từ 22% lên đúng theo chỉ số mới.
 **0 lỗi console.**
+
+---
+
+## 2026-11-17 (tiếp) — Ba lỗi chợ/vũ khí + cấp bậc vũ khí theo chương
+
+**Người chơi báo:** đánh boss được Lôi Đình Chùy, nằm trong túi, không biết có được
+trang bị không, và cũng không bán được ở chợ.
+
+Tái hiện **cả ba** lỗi trong mã, không phải cảm giác:
+
+1. **Không bán được** — `TL_BAN_GIA` chỉ có 5 món nguyên liệu/đan. Pháp bảo không nằm
+   trong bảng nên `tl_ban` trả `"Chợ không thu …"`. Đồ rơi từ yêu vương nằm chết.
+2. **Không mua được** — `tl_cho()` **bày bán** cả 9 pháp bảo, nhưng `tl_mua()` chỉ tra
+   `TL_CHO_HANG` (2 món ăn/nguyên liệu). Bấm mua pháp bảo → `"Món này không bán"`.
+   Bày mà không bán được: lỗi nặng hơn không bày, vì người chơi tưởng game hỏng.
+3. **Không biết đã được trang bị chưa** — rơi đồ chỉ `_nhan_vat` vào túi rồi báo một
+   dòng "Đoạt được pháp bảo: X". Không nói chỉ số, không tự mặc. Người chơi phải tự
+   đoán là vào màn Săn rồi bấm chip.
+
+**Sửa:**
+
+| Lỗi | Cách sửa |
+|---|---|
+| Không bán được | `TL_BAN_GIA` sinh thêm giá bán lại = **nửa giá chợ** (Lôi Đình Chùy 30 → 15) |
+| Không mua được | `tl_mua` tra thêm `TL_PHAP_BAO` khi không thấy trong `TL_CHO_HANG` |
+| Không biết đã mặc chưa | rơi đồ mà **tay đang trống** thì `tl_mac` luôn, in kèm chỉ số: "đã tự trang bị (+7 tấn công, +25 xuyên giáp)" |
+
+**Cấp bậc vũ khí theo chương (người chơi nêu tiếp):** chương 1 còn phàm nhân, chương 2
+mới đang chuyển từ phàm sang tu tiên. Trước đây **không có** ràng buộc này — chợ bày cả
+9 món ngay từ chương 1, và Hắc Xà Yêu Vương (bậc 6) rơi `TL_PHAP_BAO[6-1]` = Lôi Đình
+Chùy, tức đồ linh khí rơi vào tay phàm nhân. Đó chính là cái người chơi gặp.
+
+Thêm hai bảng:
+
+```python
+TL_BAC_VU_KHI = {1: "Phàm khí", 2: "Linh khí", 3: "Pháp bảo"}
+TL_TRAN_VU_KHI = {1: 1, 2: 2}     # chương -> bậc tối đa
+```
+
+Gắn vào cả 4 chỗ: chợ bày hàng, mua, mặc, rơi từ yêu thú. Mặc đồ vượt cấp bị chặn kèm
+lời giải thích ("Lôi Đình Chùy là Linh khí — cảnh giới hiện tại chưa dùng được").
+
+Chia lại 9 món: **phàm khí** (Thanh Mộc Kiếm 8, Huyền Thiết Đao 12, Thạch Giáp Thuẫn 10)
+và **linh khí** (Hỏa Vân Chủy, Huyền Thủy Châm, Lôi Đình Chùy, Phong Vân Đái, Băng Tâm
+Châm, Độc Long Châu). Giá hạ theo bậc — trước đây món phàm khí bán 12–18 bạc, đắt hơn cả
+một ngày săn.
+
+**Giao diện:** chip pháp bảo và hàng chợ hiện nhãn bậc (`Phàm khí` / `Linh khí`); màn săn
+ghi rõ "Chương 1 — tối đa Phàm khí" để người chơi biết vì sao đồ bị khoá.
+
+**Bẫy test gặp phải:** test cũ `_cd5` mặc Lôi Đình Chùy trên state **không đặt chương**
+(mặc định 1), nên giờ bị chặn đúng luật và báo đỏ. Không phải hồi quy — test thiếu bối
+cảnh. Đã thêm `_cd5["chuong"] = 2`.
+
+**Test:** thêm **14 phép kiểm** cho ba lỗi và phân bậc, gồm cả nhánh chặn (chương 1
+không mua/mặc được linh khí). Python **362 đạt / 1 hỏng** (chỉ còn chốt bàn giao — phiên
+này giải), JS **277 đạt / 0 hỏng**.

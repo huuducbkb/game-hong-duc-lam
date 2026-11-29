@@ -347,25 +347,42 @@ def _ti_le_thang(state: dict, thu: dict, so_lan: int = 200) -> int:
 #
 # Pháp bảo là vũ khí: mặc vào thì cộng chỉ số. `he` là hệ nguyên tố của đòn đánh
 # (9 hệ ở HE_NGUYEN_TO). Rơi từ quái và bán ở chợ.
+# Cấp bậc vũ khí theo chương. Chương 1 người chơi còn là PHÀM NHÂN — chỉ có đồ
+# phàm. Chương 2 mới đang trên đường chuyển từ phàm sang tu tiên — có linh khí,
+# nhưng chưa đụng tới pháp bảo thật. Đây là ràng buộc CỐT TRUYỆN, không phải cân
+# bằng: bán "Lôi Đình Chùy" (linh khí) ở chương 1 là sai truyện.
+TL_BAC_VU_KHI = {1: "Phàm khí", 2: "Linh khí", 3: "Pháp bảo"}
+
+# Chương -> bậc vũ khí cao nhất được phép BÁN Ở CHỢ và RƠI TỪ YÊU THÚ.
+TL_TRAN_VU_KHI = {1: 1, 2: 2}
+
 TL_PHAP_BAO = [
-    {"ma": "thanh_moc_kiet", "ten": "Thanh Mộc Kiếm", "he": "moc", "gia": 12,
-     "tan_cong": 3, "bao_kich": 30, "mo_ta": "Kiếm gỗ linh khí, đòn đánh hệ mộc."},
-    {"ma": "huyen_thiet_dao", "ten": "Huyền Thiết Đao", "he": "kim", "gia": 18,
-     "tan_cong": 5, "xuyen_giap": 15, "mo_ta": "Đao nặng, xuyên giáp 15%."},
+    # --- Phàm khí (bậc 1): chương 1, phàm nhân dùng đồ rèn thường ---
+    {"ma": "thanh_moc_kiet", "ten": "Thanh Mộc Kiếm", "he": "moc", "gia": 8,
+     "cap": 1, "tan_cong": 3, "bao_kich": 30,
+     "mo_ta": "Kiếm gỗ tẩm linh khí — món đầu tay của kẻ mới nhập đạo."},
+    {"ma": "huyen_thiet_dao", "ten": "Huyền Thiết Đao", "he": "kim", "gia": 12,
+     "cap": 1, "tan_cong": 5, "xuyen_giap": 15,
+     "mo_ta": "Đao sắt đen của thợ rèn làng, xuyên giáp 15%."},
+    {"ma": "thach_giap_thuong", "ten": "Thạch Giáp Thuẫn", "he": "tho", "gia": 10,
+     "cap": 1, "tan_cong": 1, "phong_thu": 6,
+     "mo_ta": "Thuẫn đá thô, phòng thủ cao nhưng chậm."},
+    # --- Linh khí (bậc 2): chương 2, đồ đã nhuốm linh tính ---
     {"ma": "hoa_van_phu", "ten": "Hỏa Vân Chủy", "he": "hoa", "gia": 20,
-     "tan_cong": 4, "chi_mang": 4, "bao_kich": 40, "mo_ta": "Chủy lửa, bạo kích mạnh."},
+     "cap": 2, "tan_cong": 4, "chi_mang": 4, "bao_kich": 40,
+     "mo_ta": "Chủy lửa, bạo kích mạnh."},
     {"ma": "huyen_thuy_cham", "ten": "Huyền Thủy Châm", "he": "thuy", "gia": 22,
-     "tan_cong": 3, "toc_do": 6, "mo_ta": "Châm nước, đánh trước."},
-    {"ma": "thach_giap_thuong", "ten": "Thạch Giáp Thuẫn", "he": "tho", "gia": 16,
-     "tan_cong": 1, "phong_thu": 6, "mo_ta": "Thuẫn đá, phòng thủ cao."},
+     "cap": 2, "tan_cong": 3, "toc_do": 6, "mo_ta": "Châm nước, đánh trước."},
     {"ma": "loi_dinh_chuy", "ten": "Lôi Đình Chùy", "he": "loi", "gia": 30,
-     "tan_cong": 7, "xuyen_giap": 25, "mo_ta": "Chùy sấm, xuyên kháng hệ phụ."},
+     "cap": 2, "tan_cong": 7, "xuyen_giap": 25,
+     "mo_ta": "Chùy sấm, xuyên kháng hệ phụ."},
     {"ma": "phong_van_dai", "ten": "Phong Vân Đái", "he": "phong", "gia": 24,
-     "tan_cong": 3, "toc_do": 10, "bao_kich": 50, "mo_ta": "Đai gió, nhanh và hiểm."},
+     "cap": 2, "tan_cong": 3, "toc_do": 10, "bao_kich": 50,
+     "mo_ta": "Đai gió, nhanh và hiểm."},
     {"ma": "bang_tam_cham", "ten": "Băng Tâm Châm", "he": "bang", "gia": 26,
-     "tan_cong": 5, "chi_mang": 3, "mo_ta": "Châm băng, xuyên kháng."},
+     "cap": 2, "tan_cong": 5, "chi_mang": 3, "mo_ta": "Châm băng, xuyên kháng."},
     {"ma": "doc_long_chu", "ten": "Độc Long Châu", "he": "doc", "gia": 28,
-     "tan_cong": 6, "bao_kich": 35, "mo_ta": "Châu độc, sát thương cao."},
+     "cap": 2, "tan_cong": 6, "bao_kich": 35, "mo_ta": "Châu độc, sát thương cao."},
 ]
 
 # Phù lục dùng được trong một trận, tiêu hao. `sat_thuong` cộng thẳng vào đòn
@@ -418,6 +435,10 @@ TL_BAN_GIA = {
     "Tụ Khí Đan": 6,
     "Hồi Lực Đan": 8,
 }
+# Pháp bảo bán lại được ở nửa giá chợ bán ra. Trước đây chợ KHÔNG thu pháp bảo,
+# nên yêu vương rơi đồ mà người chơi không xoay được thành bạc — đồ nằm chết.
+for _pb in TL_PHAP_BAO:
+    TL_BAN_GIA.setdefault(_pb["ten"], max(1, _pb["gia"] // 2))
 
 
 def _hat_giong(ten: str, ngay: int) -> int:
@@ -750,11 +771,23 @@ def tl_danh(state: dict, so_hiep: int = 3, dung_buff: str | None = None,
         tb += _ap_hieu_ung(state, {"tu_vi": thu["tu_vi"]})
         dong.append(f"— THẮNG: {thu['ten']} gục sau {tran['hiep']} hiệp, "
                     f"{thu['vat']} +{thu['so_vat']}, tu vi +{thu['tu_vi']}")
-        # Yêu vương rơi pháp bảo.
+        # Yêu vương rơi pháp bảo. Đồ rơi ra mà nằm im trong túi thì người chơi
+        # tưởng nó vô dụng — nên TỰ MẶC khi tay đang trống, và nói rõ chỉ số.
         if thu["hang"] == "yeu_vuong":
-            pb = TL_PHAP_BAO[min(len(TL_PHAP_BAO) - 1, thu["bac"] - 1)]
+            # Trước đây lấy TL_PHAP_BAO[bac-1], nên Hắc Xà Yêu Vương (bậc 6) rơi
+            # Lôi Đình Chùy — một món LINH KHÍ — ngay giữa chương 2 lúc còn phàm
+            # nhân. Nay chỉ rơi món chương hiện tại cho phép.
+            _ds = [x for x in TL_PHAP_BAO if _vu_khi_hop(state, x)]
+            pb = _ds[min(len(_ds) - 1, max(0, thu["bac"] - 3))]
             tb += _ap_hieu_ung(state, {"them_vat": [{"ten": pb["ten"], "so": 1}]})
-            dong.append(f"Đoạt được pháp bảo: {pb['ten']}")
+            dang_mac = (state.get("trang_bi") or {}).get("phap_bao")
+            if not dang_mac:
+                tl_mac(state, pb["ma"])
+                dong.append(f"Đoạt được pháp bảo: {pb['ten']} — đã tự trang bị "
+                            f"({_mo_ta_chi_so(pb)})")
+            else:
+                dong.append(f"Đoạt được pháp bảo: {pb['ten']} — đang trong túi, "
+                            f"vào Săn yêu thú để đổi vũ khí")
         if thu["ma"] in tl.get("da_thua", []):
             tl["da_thua"].remove(thu["ma"])
         tl["muc_tieu"] = None
@@ -890,13 +923,30 @@ def tl_dan_uong_duoc(state: dict) -> list[dict]:
     return ra
 
 
+def _tran_vu_khi(state: dict) -> int:
+    """Bậc vũ khí cao nhất chương hiện tại cho phép (chợ bán, yêu thú rơi)."""
+    return TL_TRAN_VU_KHI.get(int(state.get("chuong") or 1), 1)
+
+
+def _vu_khi_hop(state: dict, pb: dict) -> bool:
+    return int(pb.get("cap") or 1) <= _tran_vu_khi(state)
+
+
+def _mo_ta_chi_so(pb: dict) -> str:
+    """Chỉ số một pháp bảo thành câu ngắn, để người chơi biết nó mạnh ở đâu."""
+    NHAN = {"tan_cong": "tấn công", "phong_thu": "phòng thủ", "xuyen_giap": "xuyên giáp",
+            "toc_do": "tốc độ", "bao_kich": "bạo kích", "chi_mang": "chí mạng"}
+    phan = [f"+{pb[k]} {NHAN[k]}" for k in NHAN if pb.get(k)]
+    return ", ".join(phan) if phan else "không cộng chỉ số"
+
+
 def tl_phap_bao_co(state: dict) -> list[dict]:
     """Pháp bảo đang có trong túi."""
     ra = []
     for pb in TL_PHAP_BAO:
         so = _tl_co(state, pb["ten"])
         if so > 0:
-            ra.append(dict(pb, so=so))
+            ra.append(dict(pb, so=so, cap_ten=TL_BAC_VU_KHI.get(pb.get("cap"), "?")))
     return ra
 
 
@@ -911,6 +961,9 @@ def tl_mac(state: dict, ma: str) -> dict:
         return {"loi": "Pháp bảo không có"}
     if _tl_co(state, pb["ten"]) < 1:
         return {"loi": f"Không có {pb['ten']} trong túi"}
+    if not _vu_khi_hop(state, pb):
+        return {"loi": f"{pb['ten']} là {TL_BAC_VU_KHI.get(pb['cap'], 'đồ cao cấp')} — "
+                       f"cảnh giới hiện tại chưa dùng được, phải sang chương sau"}
     bp["phap_bao"] = ma
     _ghi_nhat_ky(state, f"mặc {pb['ten']}")
     return {"ok": True, "thong_bao": [f"Đã mặc {pb['ten']}"], "chi_so": _tl_chi_so(state)}
@@ -927,15 +980,28 @@ def tl_cho(state: dict) -> list[dict]:
     """Hàng chợ: nguyên liệu, đồ ăn, và pháp bảo bán sẵn."""
     ra = [dict(h) for h in TL_CHO_HANG]
     for pb in TL_PHAP_BAO:
+        # Chợ vùng nào bán đồ vùng đó: chương 1 chỉ phàm khí, chương 2 mới có linh khí.
+        if not _vu_khi_hop(state, pb):
+            continue
         ra.append({"ma": pb["ma"], "ten": pb["ten"], "gia": pb["gia"], "so": 1,
-                   "mo_ta": pb["mo_ta"], "la_phap_bao": True})
+                   "mo_ta": pb["mo_ta"], "la_phap_bao": True, "cap": pb["cap"],
+                   "bac_ten": TL_BAC_VU_KHI.get(pb["cap"], "?")})
     return ra
 
 
 def tl_mua(state: dict, ma: str) -> dict:
     hang = next((h for h in TL_CHO_HANG if h["ma"] == ma), None)
     if hang is None:
-        return {"loi": "Món này không bán"}
+        # Chợ BÀY BÁN pháp bảo (tl_cho gắn chúng vào), nhưng trước đây tl_mua chỉ
+        # tra TL_CHO_HANG nên bấm mua là báo "Món này không bán" — bày mà không bán được.
+        pb = next((x for x in TL_PHAP_BAO if x["ma"] == ma), None)
+        if pb is None:
+            return {"loi": "Món này không bán"}
+        if not _vu_khi_hop(state, pb):
+            return {"loi": f"Chợ vùng này không bán {pb['ten']} — "
+                           f"đó là {TL_BAC_VU_KHI.get(pb['cap'], 'đồ cao cấp')}, "
+                           f"phải sang chương sau"}
+        hang = {"ma": pb["ma"], "ten": pb["ten"], "gia": pb["gia"], "so": 1}
     if not _tl_con_ngay(state, TL_VIEC["cho"]["ngay"]):
         return {"loi": "Không đủ ngày"}
     if state["bac"] < hang["gia"]:

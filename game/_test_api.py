@@ -1423,6 +1423,7 @@ check("mặc pháp bảo không có trong túi: báo lỗi",
 
 # Pháp bảo phải đổi được kết quả trận với tà tu
 _cd5 = _E.trang_thai_moi("CD5", "tán tu", "tan_tu")
+_cd5["chuong"] = 2  # Lôi Đình Chùy là linh khí: chỉ dùng được từ chương 2
 _cd5["canh_gioi"] = "Luyện Khí tầng 5"
 _cd5["chi_so"]["tan_cong"] = 11
 _cd5["chi_so"]["sinh_luc"] = {"hien": 50, "max": 50}
@@ -1434,6 +1435,54 @@ _E.tl_mac(_cd5, "loi_dinh_chuy")
 _co_chuy = _E.tl_ta_tu_ti_le(_cd5)
 check("pháp bảo tốt làm tăng tỉ lệ thắng tà tu", _co_chuy > _tay_khong, True)
 check("tà tu tầng 5: tay không chưa chắc thắng (dưới 70%)", _tay_khong < 70, True)
+
+# --- Ba lỗi người chơi báo: đồ rơi nằm chết, không bán được, mua không được ---
+_cd7 = _E.trang_thai_moi("CD7", "tán tu", "tan_tu")
+_cd7["chuong"] = 2
+_E.vao_dong(_cd7)
+_E.tl_danh(_cd7)  # mua gì cũng phải qua ngày, chỉ cần state hợp lệ
+_cd7["bac"] = 999
+_r = _E.tl_mua(_cd7, "loi_dinh_chuy")
+check("chợ mua được pháp bảo đang bày bán", _r.get("ok"), True)
+check("mua xong pháp bảo nằm trong túi", _E._tl_co(_cd7, "Lôi Đình Chùy"), 1)
+check("chợ thu lại pháp bảo (bán được)",
+      any(x["ten"] == "Lôi Đình Chùy" for x in _E.tl_ban_duoc(_cd7)), True)
+check("giá bán lại bằng nửa giá chợ",
+      _E.TL_BAN_GIA["Lôi Đình Chùy"], 15)
+
+# Yêu vương rơi đồ: tay trống thì TỰ MẶC, không nằm im trong túi
+_cd8 = _E.trang_thai_moi("CD8", "tán tu", "tan_tu")
+_cd8["chuong"] = 2
+_E.vao_dong(_cd8)
+_cd8["canh_gioi"] = "Luyện Khí tầng 5"
+_cd8["tu_luyen"]["muc_tieu"] = "hac_xa_vuong"
+_r = _E.tl_danh(_cd8, dung_buff="kiem_linh")
+check("yêu vương rơi pháp bảo", _r.get("thang"), True)
+check("rơi đồ khi tay trống thì tự mặc",
+      _cd8["trang_bi"]["phap_bao"] is not None, True)
+check("câu báo nói rõ đã trang bị",
+      any("đã tự trang bị" in d for d in _r["dong"]), True)
+
+# --- Cấp bậc vũ khí theo chương: ch1 phàm nhân, ch2 chuyển tiếp ---
+_ch1 = _E.trang_thai_moi("B1", "tán tu", "tan_tu")
+_ch1["chuong"] = 1
+_ch1["bac"] = 999
+_vk1 = [h for h in _E.tl_cho(_ch1) if h.get("la_phap_bao")]
+check("chương 1 chỉ bán phàm khí", all(h["cap"] == 1 for h in _vk1), True)
+check("chương 1 có đúng 3 món phàm khí", len(_vk1), 3)
+_ch2 = _E.trang_thai_moi("B2", "tán tu", "tan_tu")
+_ch2["chuong"] = 2
+_ch2["bac"] = 999
+_vk2 = [h for h in _E.tl_cho(_ch2) if h.get("la_phap_bao")]
+check("chương 2 bán thêm linh khí", any(h["cap"] == 2 for h in _vk2), True)
+check("chương 2 chưa bán pháp bảo thật (bậc 3)",
+      any(h["cap"] >= 3 for h in _vk2), False)
+check("chương 1 không mua được linh khí",
+      _E.tl_mua(_ch1, "loi_dinh_chuy").get("loi") is not None, True)
+_check_mac = _E._nhan_vat(_ch1, {"ten": "Lôi Đình Chùy", "so": 1})
+check("chương 1 không mặc được linh khí",
+      _E.tl_mac(_ch1, "loi_dinh_chuy").get("loi") is not None, True)
+check("tên bậc đọc được", _E.TL_BAC_VU_KHI[2], "Linh khí")
 
 # --- Lớp 3: phù lục ---
 _cd6 = _E.trang_thai_moi("CD6", "tán tu", "tan_tu")

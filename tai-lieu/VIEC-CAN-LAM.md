@@ -6,6 +6,23 @@
 
 ---
 
+## ✅ XONG 2026-11-17 (tiếp) — Vũ khí: bán được, mua được, tự mặc, phân bậc
+
+| Việc bạn báo | Trước | Sau |
+|---|---|---|
+| Bán Lôi Đình Chùy ở chợ | "Chợ không thu Lôi Đình Chùy" | **bán được 15 bạc** (nửa giá chợ) |
+| Mua pháp bảo ở chợ | bày 9 món, bấm mua → **"Món này không bán"** | mua được, đúng giá, trừ ngày |
+| Có được trang bị không | rơi vào túi, **không nói gì** | tay trống thì **tự mặc**, in rõ "+7 tấn công, +25 xuyên giáp" |
+| Phân bậc theo chương | chương 1 bày cả 9 món; boss bậc 6 rơi **linh khí** cho phàm nhân | ch1 **3 món phàm khí**; ch2 thêm **6 món linh khí**; pháp bảo thật để chương sau |
+
+Ba bậc đã đặt: **Phàm khí** (chương 1, còn là phàm nhân) → **Linh khí** (chương 2, đang
+chuyển sang tu tiên) → **Pháp bảo** (chưa mở). Nhãn bậc hiện ngay trên chip và hàng chợ.
+
+Mặc đồ vượt cấp bị chặn kèm lý do: *"Lôi Đình Chùy là Linh khí — cảnh giới hiện tại chưa
+dùng được, phải sang chương sau"*.
+
+**Test:** Python **362 đạt** (thêm 14 phép kiểm mới) · JS **277 đạt**.
+
 ## ✅ XONG 2026-11-17 — Trận đánh có chiều sâu (4 lớp chỉ số)
 
 | Việc | Trạng thái | Bằng chứng |

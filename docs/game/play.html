@@ -305,6 +305,11 @@ body{
 .tl-chip.on{border:1.4px solid var(--seal);background:rgba(168,53,42,.13);
   color:var(--seal-dam);font-weight:600}
 .tl-chip .he{font-size:10px;opacity:.75}
+.tl-tran-cap{font-size:10.5px;color:var(--ink-faint);letter-spacing:.02em;
+  margin:-2px 0 6px}
+.tl-bac{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:999px;
+  font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;
+  background:rgba(0,0,0,.06);color:var(--ink-faint);vertical-align:1px}
 .tl-dong{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
 .tl-dong::-webkit-scrollbar{display:none}
 @media (max-height:600px){.tl-viec{min-height:44px;padding:9px 11px}}
@@ -2908,15 +2913,20 @@ function tlKhoiTrangBi() {
   // Pháp bảo: chỉ hiện thứ đang có trong túi, chọn là mặc luôn.
   const dsPb = Engine.tl_phap_bao_co(st);
   const dangMac = Engine.tl_phap_bao_dang_mac(st);
+  const bacTran = (Engine.TL_BAC_VU_KHI || {})[Engine._tran_vu_khi(st)] || "Phàm khí";
   let h = "";
   if (dsPb.length) {
     h += '<div class="tl-o"><div class="top"><span class="k">Pháp bảo</span>' +
       '<span class="v">' + (dangMac ? esc(dangMac.ten) : "tay không") + "</span></div>" +
+      '<div class="tl-tran-cap">Chương ' + (st.chuong || 1) + " — tối đa " +
+      esc(bacTran) + "</div>" +
       '<div class="tl-dong">';
     for (const pb of dsPb) {
       const on = dangMac && dangMac.ma === pb.ma;
+      // Hiện cả cấp bậc để người chơi biết món này thuộc tầng nào trong truyện.
       h += '<button class="tl-chip' + (on ? " on" : "") + '" data-pb="' + pb.ma + '">' +
-        esc(pb.ten) + '<span class="he">' + esc(pb.he.toUpperCase()) + "</span></button>";
+        esc(pb.ten) + '<span class="he">' + esc(pb.he.toUpperCase()) +
+        " · " + esc((pb.cap_ten || "")) + "</span></button>";
     }
     if (dangMac) h += '<button class="tl-chip" data-pb="">Tháo</button>';
     h += "</div></div>";
@@ -3070,11 +3080,12 @@ function tlGanUong() {
 }
 
 function tlManCho() {
-  const ds = Engine.tl_cho();
+  const ds = Engine.tl_cho(st);
   let h = '<div class="tl-nhan">CHỢ BÁN</div>';
   for (const hh of ds) {
+    const nhan = hh.bac_ten ? '<span class="tl-bac">' + esc(hh.bac_ten) + "</span>" : "";
     h += '<button class="tl-viec" data-mua="' + hh.ma + '">' +
-      '<span class="trai"><span class="ten">' + esc(hh.ten) + "</span>" +
+      '<span class="trai"><span class="ten">' + esc(hh.ten) + nhan + "</span>" +
       '<span class="ghi">' + esc(hh.mo_ta) + "</span></span>" +
       '<span class="gia">1 ngày · ' + hh.gia + " bạc</span></button>";
   }

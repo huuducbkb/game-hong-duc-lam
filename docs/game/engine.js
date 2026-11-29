@@ -114,24 +114,33 @@
   const TL_BUFF_MOI_CHUONG = 2;
   const _TL_BUFF_TEN = { kiem_linh: "Kiếm Linh", tuyet_co: "Tuyết Cơ" };
 
+  // Cấp bậc vũ khí theo chương: chương 1 người chơi còn là phàm nhân, chương 2
+  // mới chuyển sang tu tiên. Ràng buộc cốt truyện, không phải cân bằng.
+  const TL_BAC_VU_KHI = { 1: "Phàm khí", 2: "Linh khí", 3: "Pháp bảo" };
+  const TL_TRAN_VU_KHI = { 1: 1, 2: 2 };
+
   const TL_PHAP_BAO = [
-    { ma: "thanh_moc_kiet", ten: "Thanh Mộc Kiếm", he: "moc", gia: 12,
-      tan_cong: 3, bao_kich: 30, mo_ta: "Kiếm gỗ linh khí, đòn đánh hệ mộc." },
-    { ma: "huyen_thiet_dao", ten: "Huyền Thiết Đao", he: "kim", gia: 18,
-      tan_cong: 5, xuyen_giap: 15, mo_ta: "Đao nặng, xuyên giáp 15%." },
-    { ma: "hoa_van_phu", ten: "Hỏa Vân Chủy", he: "hoa", gia: 20,
+    // --- Phàm khí (bậc 1): chương 1 ---
+    { ma: "thanh_moc_kiet", ten: "Thanh Mộc Kiếm", he: "moc", gia: 8, cap: 1,
+      tan_cong: 3, bao_kich: 30,
+      mo_ta: "Kiếm gỗ tẩm linh khí — món đầu tay của kẻ mới nhập đạo." },
+    { ma: "huyen_thiet_dao", ten: "Huyền Thiết Đao", he: "kim", gia: 12, cap: 1,
+      tan_cong: 5, xuyen_giap: 15,
+      mo_ta: "Đao sắt đen của thợ rèn làng, xuyên giáp 15%." },
+    { ma: "thach_giap_thuong", ten: "Thạch Giáp Thuẫn", he: "tho", gia: 10, cap: 1,
+      tan_cong: 1, phong_thu: 6, mo_ta: "Thuẫn đá thô, phòng thủ cao nhưng chậm." },
+    // --- Linh khí (bậc 2): chương 2 ---
+    { ma: "hoa_van_phu", ten: "Hỏa Vân Chủy", he: "hoa", gia: 20, cap: 2,
       tan_cong: 4, chi_mang: 4, bao_kich: 40, mo_ta: "Chủy lửa, bạo kích mạnh." },
-    { ma: "huyen_thuy_cham", ten: "Huyền Thủy Châm", he: "thuy", gia: 22,
+    { ma: "huyen_thuy_cham", ten: "Huyền Thủy Châm", he: "thuy", gia: 22, cap: 2,
       tan_cong: 3, toc_do: 6, mo_ta: "Châm nước, đánh trước." },
-    { ma: "thach_giap_thuong", ten: "Thạch Giáp Thuẫn", he: "tho", gia: 16,
-      tan_cong: 1, phong_thu: 6, mo_ta: "Thuẫn đá, phòng thủ cao." },
-    { ma: "loi_dinh_chuy", ten: "Lôi Đình Chùy", he: "loi", gia: 30,
+    { ma: "loi_dinh_chuy", ten: "Lôi Đình Chùy", he: "loi", gia: 30, cap: 2,
       tan_cong: 7, xuyen_giap: 25, mo_ta: "Chùy sấm, xuyên kháng hệ phụ." },
-    { ma: "phong_van_dai", ten: "Phong Vân Đái", he: "phong", gia: 24,
+    { ma: "phong_van_dai", ten: "Phong Vân Đái", he: "phong", gia: 24, cap: 2,
       tan_cong: 3, toc_do: 10, bao_kich: 50, mo_ta: "Đai gió, nhanh và hiểm." },
-    { ma: "bang_tam_cham", ten: "Băng Tâm Châm", he: "bang", gia: 26,
+    { ma: "bang_tam_cham", ten: "Băng Tâm Châm", he: "bang", gia: 26, cap: 2,
       tan_cong: 5, chi_mang: 3, mo_ta: "Châm băng, xuyên kháng." },
-    { ma: "doc_long_chu", ten: "Độc Long Châu", he: "doc", gia: 28,
+    { ma: "doc_long_chu", ten: "Độc Long Châu", he: "doc", gia: 28, cap: 2,
       tan_cong: 6, bao_kich: 35, mo_ta: "Châu độc, sát thương cao." },
   ];
 
@@ -308,11 +317,27 @@
     return ra;
   }
 
+  function _tran_vu_khi(state) {
+    return TL_TRAN_VU_KHI[parseInt(state.chuong || 1, 10)] || 1;
+  }
+
+  function _vu_khi_hop(state, pb) {
+    return (pb.cap || 1) <= _tran_vu_khi(state);
+  }
+
+  function _mo_ta_chi_so(pb) {
+    const NHAN = { tan_cong: "tấn công", phong_thu: "phòng thủ", xuyen_giap: "xuyên giáp",
+      toc_do: "tốc độ", bao_kich: "bạo kích", chi_mang: "chí mạng" };
+    const phan = Object.keys(NHAN).filter((k) => pb[k]).map((k) => `+${pb[k]} ${NHAN[k]}`);
+    return phan.length ? phan.join(", ") : "không cộng chỉ số";
+  }
+
   function tl_phap_bao_co(state) {
     const ra = [];
     for (const pb of TL_PHAP_BAO) {
       const so = _tl_co(state, pb.ten);
-      if (so > 0) ra.push(Object.assign({}, pb, { so }));
+      if (so > 0) ra.push(Object.assign({}, pb, { so,
+        cap_ten: TL_BAC_VU_KHI[pb.cap] || "?" }));
     }
     return ra;
   }
@@ -326,6 +351,10 @@
     const pb = TL_PHAP_BAO.find((x) => x.ma === ma);
     if (!pb) return { loi: "Pháp bảo không có" };
     if (_tl_co(state, pb.ten) < 1) return { loi: `Không có ${pb.ten} trong túi` };
+    if (!_vu_khi_hop(state, pb)) {
+      return { loi: `${pb.ten} là ${TL_BAC_VU_KHI[pb.cap] || "đồ cao cấp"} — ` +
+        `cảnh giới hiện tại chưa dùng được, phải sang chương sau` };
+    }
     state.trang_bi.phap_bao = ma;
     _ghi_nhat_ky(state, `mặc ${pb.ten}`);
     return { ok: true, thong_bao: [`Đã mặc ${pb.ten}`], chi_so: _tl_chi_so(state) };
@@ -405,6 +434,11 @@
     "Nanh sói": 1, "Mật xà": 1, "Linh thảo": 1,
     "Tụ Khí Đan": 6, "Hồi Lực Đan": 8,
   };
+  // Pháp bảo bán lại được nửa giá chợ bán — trước đây chợ không thu nên đồ rơi
+  // từ yêu vương nằm chết trong túi.
+  for (const pb of TL_PHAP_BAO) {
+    if (TL_BAN_GIA[pb.ten] === undefined) TL_BAN_GIA[pb.ten] = Math.max(1, Math.floor(pb.gia / 2));
+  }
 
   function _hat_giong(ten, ngay) {
     let h = 2166136261;
@@ -678,9 +712,18 @@
       tb = tb.concat(_ap_hieu_ung(state, { tu_vi: thu.tu_vi }));
       dong.push(`— THẮNG: ${thu.ten} gục sau ${tran.hiep} hiệp, ${thu.vat} +${thu.so_vat}, tu vi +${thu.tu_vi}`);
       if (thu.hang === "yeu_vuong") {
-        const pb = TL_PHAP_BAO[Math.min(TL_PHAP_BAO.length - 1, thu.bac - 1)];
+        // Chỉ rơi món chương hiện tại cho phép — trước đây Hắc Xà Yêu Vương (bậc 6)
+        // rơi Lôi Đình Chùy (linh khí) ngay giữa chương 2 lúc còn phàm nhân.
+        const _ds = TL_PHAP_BAO.filter((x) => _vu_khi_hop(state, x));
+        const pb = _ds[Math.min(_ds.length - 1, Math.max(0, thu.bac - 3))];
         tb = tb.concat(_ap_hieu_ung(state, { them_vat: [{ ten: pb.ten, so: 1 }] }));
-        dong.push(`Đoạt được pháp bảo: ${pb.ten}`);
+        const dangMac = (state.trang_bi || {}).phap_bao;
+        if (!dangMac) {
+          tl_mac(state, pb.ma);
+          dong.push(`Đoạt được pháp bảo: ${pb.ten} — đã tự trang bị (${_mo_ta_chi_so(pb)})`);
+        } else {
+          dong.push(`Đoạt được pháp bảo: ${pb.ten} — đang trong túi, vào Săn yêu thú để đổi vũ khí`);
+        }
       }
       if ((tl.da_thua || []).indexOf(thu.ma) >= 0) {
         tl.da_thua = tl.da_thua.filter((m) => m !== thu.ma);
@@ -746,18 +789,30 @@
     };
   }
 
-  function tl_cho() {
+  function tl_cho(state) {
     const ra = TL_CHO_HANG.map((h) => Object.assign({}, h));
     for (const pb of TL_PHAP_BAO) {
+      // Chợ vùng nào bán đồ vùng đó: chương 1 phàm khí, chương 2 mới có linh khí.
+      if (state && !_vu_khi_hop(state, pb)) continue;
       ra.push({ ma: pb.ma, ten: pb.ten, gia: pb.gia, so: 1,
-        mo_ta: pb.mo_ta, la_phap_bao: true });
+        mo_ta: pb.mo_ta, la_phap_bao: true, cap: pb.cap,
+        bac_ten: TL_BAC_VU_KHI[pb.cap] || "?" });
     }
     return ra;
   }
 
   function tl_mua(state, ma) {
-    const hang = TL_CHO_HANG.find((h) => h.ma === ma);
-    if (!hang) return { loi: "Món này không bán" };
+    let hang = TL_CHO_HANG.find((h) => h.ma === ma);
+    if (!hang) {
+      // Chợ bày bán pháp bảo nhưng tl_mua chỉ tra TL_CHO_HANG → bày mà không mua được.
+      const pb = TL_PHAP_BAO.find((x) => x.ma === ma);
+      if (!pb) return { loi: "Món này không bán" };
+      if (!_vu_khi_hop(state, pb)) {
+        return { loi: `Chợ vùng này không bán ${pb.ten} — đó là ` +
+          `${TL_BAC_VU_KHI[pb.cap] || "đồ cao cấp"}, phải sang chương sau` };
+      }
+      hang = { ma: pb.ma, ten: pb.ten, gia: pb.gia, so: 1 };
+    }
     if (!_tl_con_ngay(state, TL_VIEC.cho.ngay)) return { loi: "Không đủ ngày" };
     if (state.bac < hang.gia) {
       return { loi: `Không đủ bạc (cần ${hang.gia}, có ${state.bac})` };
@@ -1650,6 +1705,7 @@
     danh_nhan_vat, tl_ta_tu_ti_le,
     tl_uong, tl_dan_uong_duoc, tl_phap_bao_co, tl_mac, tl_phap_bao_dang_mac,
     _tl_co, _tl_chi_so, tl_nghi, tl_danh, tl_dau, _ap_hieu_ung,
+    TL_BAC_VU_KHI, TL_TRAN_VU_KHI, _tran_vu_khi, _vu_khi_hop, _mo_ta_chi_so,
     co_chuong, kiem_chuong,
     luu, nap, ds_luu, xoa_luu, tom_tat,
     _khong_dau, _trang_thai_gon, _boi_canh, _thang_cap, _dieu_kien_hop,
