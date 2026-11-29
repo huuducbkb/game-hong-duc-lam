@@ -277,6 +277,20 @@ body{
 .tl-nhat div:last-child{margin-bottom:0}
 .tl-nhan{font-size:9.5px;letter-spacing:.9px;color:var(--ink-faint);
   text-transform:uppercase;margin:4px 0 7px;font-weight:600}
+/* Nhóm hàng bấm được: cả dòng là nút, chạm ở đâu cũng mở/thu. Nền mờ để không
+   tranh chỗ với hàng hoá bên dưới, nhưng vẫn đủ rộng cho ngón tay. */
+.tl-nhan-bam{display:flex;align-items:center;gap:6px;width:100%;
+  background:rgba(255,253,246,.9);border:1px solid var(--edge);border-radius:8px;
+  padding:9px 10px;min-height:38px;cursor:pointer;text-align:left;
+  font-family:var(--serif);font-size:9.5px;letter-spacing:.9px;
+  color:var(--ink-faint);text-transform:uppercase;font-weight:600;margin:6px 0 7px}
+.tl-nhan-bam:hover{background:rgba(246,240,226,.95)}
+.tl-nhan-bam:active{transform:scale(.995)}
+.tl-nhan-mui{font-size:11px;line-height:1;opacity:.75;width:11px;flex:none}
+.tl-nhan-bam > span:nth-child(2){flex:1;min-width:0}
+.tl-nhan-so{flex:none;font-size:9px;letter-spacing:0;opacity:.6;
+  border:1px solid var(--edge);border-radius:20px;padding:1px 6px}
+.tl-cg{background:rgba(122,96,168,.12);color:#5c4386;border-color:rgba(122,96,168,.3)}
 .tl-viec.ban .gia{color:#2f7a4a}
 .tl-viec.ban{border-color:rgba(47,122,74,.35);
   background:rgba(244,251,246,.85)}
@@ -2874,6 +2888,11 @@ function gan(sel, ev, fn) {
 // tab Nhân vật thấy đổi ngay.
 let tlDangMo = false;
 let tlManCon = null;   // null = màn Động phủ; "san" | "dan" | "cho" | "do_la" = màn phụ
+// Nhóm hàng người chơi đã tự thu gọn. Nhớ trong PHIÊN chơi thôi (tải lại trang là
+// quên) — cố ý không ghi localStorage: mặc định phải luôn là "nhóm mới của chương
+// đang chơi thì mở", nếu nhớ vĩnh viễn thì sang chương mới người chơi lại thấy
+// trống trơn mà không hiểu vì sao.
+let tlChoDong = {};
 let tlKqHtml = "";     // kết quả của lần bấm trước — giữ lại qua mỗi lần vẽ lại
 // Tên chỉ số hiện cho người chơi đọc, không phải tên biến.
 const TL_NHAN_CS = {tan_cong: "tấn công", phong_thu: "phòng thủ", bao_kich: "bạo kích",
@@ -3209,36 +3228,72 @@ function tlGanUong() {
   });
 }
 
+// Nhóm hàng chợ: [mã loại, tên hiện ra, chương mở khoá].
+// Chương mở khoá là chương ĐẦU TIÊN nhóm này có hàng — dùng để ghi nhãn và để
+// quyết định nhóm nào mở sẵn khi vào chợ.
+const TL_NHOM_CHO = [
+  ["pham_nhan", "ĐỒ PHÀM NHÂN — lương thực, thuốc men, đồ dùng", 1],
+  ["phap_bao", "VŨ KHÍ BÀY BÁN", 1],
+  ["dan", "ĐAN DƯỢC", 2],
+  ["phu_luc", "PHÙ LỤC", 2],
+];
+
+// Mã hàng mà CHƯƠNG TRƯỚC đã bán. Chương 1 coi như chưa có gì, nên mọi nhóm đều
+// là "mới". Dùng để biết nhóm nào thuộc chương đang chơi → mở sẵn.
+function tlMaChoChuongTruoc() {
+  const soTruoc = (st.chuong || 1) - 1;
+  if (soTruoc < 1) return new Set();
+  const gia = Object.assign({}, st, { chuong: soTruoc });
+  return new Set(Engine.tl_cho(gia).map((h) => h.ma));
+}
+
 function tlManCho() {
   const ds = Engine.tl_cho(st);
-  // Nhóm theo loại hàng: chợ có hơn bốn chục món, trải phẳng thì người chơi chỉ
-  // thấy một dãy dài toàn đan dược. Tên nhóm nói rõ đây là chợ của thị trấn.
-  const NHOM = [
-    ["pham_nhan", "ĐỒ PHÀM NHÂN — lương thực, thuốc men, đồ dùng"],
-    ["phap_bao", "VŨ KHÍ BÀY BÁN"],
-    ["dan", "ĐAN DƯỢC"],
-    ["phu_luc", "PHÙ LỤC"],
-  ];
+  const cu = tlMaChoChuongTruoc();
   let h = "";
-  for (const [loai, tenNhom] of NHOM) {
+
+  for (const [loai, tenNhom, chuongMo] of TL_NHOM_CHO) {
     const nhom = ds.filter((x) => (x.loai_hang || "pham_nhan") === loai);
-    if (!nhom.length) continue;
-    h += '<div class="tl-nhan">' + esc(tenNhom) + "</div>";
+    if (!nhom.length) continue;   // chương này chưa bán nhóm đó
+
+    // Nhóm "thuộc chương đang chơi" = có ít nhất một món chương trước chưa bán.
+    const moiCuaChuong = nhom.some((x) => !cu.has(x.ma));
+    const khoa = (st.chuong || 1) + "|" + loai;
+    // Chưa bấm gì thì theo mặc định của chương; đã bấm thì theo ý người chơi.
+    const dong = khoa in tlChoDong ? tlChoDong[khoa] : !moiCuaChuong;
+
+    const nhanMo = chuongMo < (st.chuong || 1)
+      ? " · mở từ chương " + chuongMo
+      : "";
+    h += '<button class="tl-nhan tl-nhan-bam" data-nhom="' + loai + '"' +
+      ' aria-expanded="' + (dong ? "false" : "true") + '">' +
+      '<span class="tl-nhan-mui">' + (dong ? "▸" : "▾") + "</span>" +
+      "<span>" + esc(tenNhom) + esc(nhanMo) + "</span>" +
+      '<span class="tl-nhan-so">' + nhom.length + "</span></button>";
+
+    if (dong) continue;   // thu gọn: không vẽ món nào của nhóm này
+
     for (const hh of nhom) {
       const nhan = hh.bac_ten ? '<span class="tl-bac">' + esc(hh.bac_ten) + "</span>" : "";
       const pcNhan = hh.pham_chat_ten
         ? '<span class="tl-bac pc-tag pc-' + esc(hh.pham_chat) + '">' +
           esc(hh.pham_chat_ten) + "</span>" : "";
+      // Cảnh giới tối thiểu — chỉ hiện khi món đòi cao hơn cảnh giới người chơi,
+      // tức là món người chơi CHƯA dùng được ngay.
+      const cgNhan = hh.canh_gioi_can && hh.canh_gioi_can !== "Phàm nhân"
+        && hh.canh_gioi_can !== "Luyện Khí"
+        ? '<span class="tl-bac tl-cg">' + esc(hh.canh_gioi_can) + "</span>" : "";
       // Hiện chỉ số ngay trên hàng: người chơi thấy rõ trả thêm bạc được gì.
       const cs = hh.chi_so ? Object.entries(hh.chi_so)
         .map(([k, v]) => "+" + v + " " + (TL_NHAN_CS[k] || k)).join(", ") : "";
       h += '<button class="tl-viec" data-mua="' + esc(hh.ma) + '">' +
-        '<span class="trai"><span class="ten">' + esc(hh.ten) + nhan + pcNhan + "</span>" +
+        '<span class="trai"><span class="ten">' + esc(hh.ten) + nhan + pcNhan + cgNhan + "</span>" +
         '<span class="ghi">' + esc(cs || hh.mo_ta) + "</span></span>" +
         '<span class="gia">1 ngày · ' + hh.gia + " bạc</span></button>";
     }
   }
-  // Bán lại: chỉ hiện thứ đang có trong túi, kèm giá bán để biết trước khi bấm.
+
+  // Bán lại KHÔNG thu gọn: đây là túi của người chơi, không phải kệ hàng của chợ.
   const ban = Engine.tl_ban_duoc(st);
   if (ban.length) {
     h += '<div class="tl-nhan">BÁN LẠI — thứ ngươi có trong túi</div>';
@@ -3268,6 +3323,15 @@ function tlManCho() {
 
 function tlGanCho() {
   gan("#tlQuay", "onclick", () => { tlManCon = null; tlKqHtml = ""; tlNap(); });
+  document.querySelectorAll("#tlThan [data-nhom]").forEach(b => {
+    b.onclick = () => {
+      const khoa = (st.chuong || 1) + "|" + b.dataset.nhom;
+      // Chưa có ghi nhớ thì suy ra trạng thái đang thấy từ chính nút.
+      tlChoDong[khoa] = b.getAttribute("aria-expanded") === "true";
+      tlKqHtml = "";
+      tlNap();
+    };
+  });
   document.querySelectorAll("#tlThan [data-mua]").forEach(b => {
     b.onclick = () => {
       const r = Engine.tl_mua(st, b.dataset.mua);

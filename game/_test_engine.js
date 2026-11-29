@@ -1316,6 +1316,38 @@ const doan_truoc = o.doan_hien_tai;
       (Engine.tl_mua(c2, "loi_dinh_chuy|thuong").loi || "").includes("săn yêu vương"), true);
     check("JS mua linh khí hạ phẩm thì được",
       !!Engine.tl_mua(c2, "loi_dinh_chuy|ha").ok, true);
+
+    // --- Luật cảnh giới: món vượt trần chương thì không bày, không bán được ---
+    check("JS bậc 1 và 2 đều là pháp khí",
+      [Engine.TL_BAC_VU_KHI[1], Engine.TL_BAC_VU_KHI[2]], ["Pháp khí", "Pháp khí"]);
+    check("JS bậc 3 là linh khí (Trúc Cơ)", Engine.TL_BAC_VU_KHI[3], "Linh khí");
+    check("JS cảnh giới gốc bỏ phần tầng",
+      [Engine._canh_gioi_goc("Luyện Khí tầng 1"), Engine._canh_gioi_goc("Luyện Khí tầng 13")],
+      ["Luyện Khí", "Luyện Khí"]);
+    check("JS trần chương 2 là Luyện Khí", Engine._tran_canh_gioi_chuong(2), "Luyện Khí");
+    const TEN_TRUC_CO = ["Tử Điện Đao", "Huyền Băng Kiếm", "Thanh Liên Ấn"];
+    for (const ch of [1, 2]) {
+      const s = Engine.trang_thai_moi("CGR" + ch, "tán tu", "tan_tu");
+      s.chuong = ch; s.bac = 99999;
+      const ten = new Set(Engine.tl_cho(s).map((h) => h.ten));
+      check(`JS chương ${ch} không bày đồ Trúc Cơ`,
+        TEN_TRUC_CO.some((t) => ten.has(t)), false);
+      check(`JS chương ${ch} không bày đồ Kết Đan`, ten.has("Kim Đan Chung"), false);
+      check(`JS chương ${ch} không bày Trúc Cơ Đan`, ten.has("Trúc Cơ Đan"), false);
+      check(`JS chương ${ch} không mua được đồ Trúc Cơ`,
+        !!Engine.tl_mua(s, "tu_dien_dao|ha").loi, true);
+      check(`JS chương ${ch} không mua được Trúc Cơ Đan`,
+        !!Engine.tl_mua(s, "truc_co_dan|ha").loi, true);
+    }
+    const s3 = Engine.trang_thai_moi("CGR3", "tán tu", "tan_tu");
+    s3.chuong = 3; s3.bac = 99999;
+    const ten3 = new Set(Engine.tl_cho(s3).map((h) => h.ten));
+    check("JS chương 3 bày được đồ Trúc Cơ", ten3.has("Tử Điện Đao"), true);
+    check("JS chương 3 vẫn không bày đồ Kết Đan", ten3.has("Kim Đan Chung"), false);
+    check("JS mọi món trong chợ đều khai cảnh giới",
+      Engine.tl_cho(s3).every((h) => h.canh_gioi_can), true);
+    check("JS đồ phàm nhân khai cảnh giới Phàm nhân",
+      Engine.TL_CHO_HANG.every((x) => x.canh_gioi_can === "Phàm nhân"), true);
   }
 
   console.log(`\n${"=".repeat(46)}\nKẾT QUẢ: ${ok} đạt, ${fail} hỏng`);

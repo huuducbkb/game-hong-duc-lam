@@ -36,6 +36,36 @@
   const NGAY_MOI_CHUONG = 30;
   const TRAN_CANH_GIOI = { 1: "Luyện Khí tầng 3", 2: "Luyện Khí tầng 6" };
 
+  // Cảnh giới GỐC — bỏ phần tầng. Luyện Khí tầng 1 và tầng 13 dùng chung một
+  // hạng đồ; Luyện Khí KHÔNG dùng được đồ Trúc Cơ. Mọi món hàng khai
+  // `canh_gioi_can` theo thang này, không khai theo tầng.
+  const CANH_GIOI_GOC = ["Phàm nhân", "Luyện Khí", "Trúc Cơ", "Kết Đan", "Nguyên Anh", "Hóa Thần"];
+
+  function _canh_gioi_goc(canhGioi) {
+    const ten = String(canhGioi || "").trim();
+    if (!ten) return CANH_GIOI_GOC[0];
+    for (const goc of CANH_GIOI_GOC) {
+      if (ten === goc || ten.startsWith(goc + " ")) return goc;
+    }
+    return CANH_GIOI_GOC[0];
+  }
+
+  function _thu_hang_canh_gioi(canhGioi) {
+    const i = CANH_GIOI_GOC.indexOf(_canh_gioi_goc(canhGioi));
+    return i < 0 ? 0 : i;
+  }
+
+  function _tran_canh_gioi_chuong(chuong) {
+    const tran = TRAN_CANH_GIOI[parseInt(chuong || 1, 10)];
+    return tran ? _canh_gioi_goc(tran) : CANH_GIOI_GOC[3];
+  }
+
+  // Món có cảnh giới tối thiểu vượt trần cảnh giới của chương thì KHÔNG bày bán.
+  function _hop_canh_gioi(mon, chuong) {
+    return _thu_hang_canh_gioi(mon && mon.canh_gioi_can) <=
+      CANH_GIOI_GOC.indexOf(_tran_canh_gioi_chuong(chuong));
+  }
+
   const TL_VIEC = {
     da_toa: { ten: "Đả tọa", ngay: 3 },
     san: { ten: "Săn yêu thú", ngay: 2 },
@@ -225,41 +255,61 @@
 
   // Cấp bậc vũ khí theo chương: chương 1 người chơi còn là phàm nhân, chương 2
   // mới chuyển sang tu tiên. Ràng buộc cốt truyện, không phải cân bằng.
-  const TL_BAC_VU_KHI = { 1: "Phàm khí", 2: "Linh khí", 3: "Pháp bảo" };
-  const TL_TRAN_VU_KHI = { 1: 1, 2: 2 };
+  // Tên bậc đi theo cảnh giới NGƯỜI DÙNG: đồ Luyện Khí gọi là pháp khí (tầng nào
+  // cũng vậy), đồ Trúc Cơ gọi là linh khí, đồ Kết Đan gọi là pháp bảo.
+  const TL_BAC_VU_KHI = { 1: "Pháp khí", 2: "Pháp khí", 3: "Linh khí", 4: "Pháp bảo" };
+  const TL_TRAN_VU_KHI = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 4 };
 
   const TL_PHAP_BAO = [
-    // --- Phàm khí (bậc 1): chương 1 ---
+    // --- Pháp khí (bậc 1): Luyện Khí tầng nào cũng dùng được ---
     { ma: "thanh_moc_kiet", ten: "Thanh Mộc Kiếm", he: "moc", gia: 8, cap: 1,
-      tan_cong: 3, bao_kich: 30,
+      canh_gioi_can: "Luyện Khí", tan_cong: 3, bao_kich: 30,
       mo_ta: "Kiếm gỗ tẩm linh khí — món đầu tay của kẻ mới nhập đạo." },
     { ma: "huyen_thiet_dao", ten: "Huyền Thiết Đao", he: "kim", gia: 12, cap: 1,
-      tan_cong: 5, xuyen_giap: 15,
+      canh_gioi_can: "Luyện Khí", tan_cong: 5, xuyen_giap: 15,
       mo_ta: "Đao sắt đen của thợ rèn làng, xuyên giáp 15%." },
     { ma: "thach_giap_thuong", ten: "Thạch Giáp Thuẫn", he: "tho", gia: 10, cap: 1,
-      tan_cong: 1, phong_thu: 6, mo_ta: "Thuẫn đá thô, phòng thủ cao nhưng chậm." },
-    // --- Linh khí (bậc 2): chương 2 ---
+      canh_gioi_can: "Luyện Khí", tan_cong: 1, phong_thu: 6,
+      mo_ta: "Thuẫn đá thô, phòng thủ cao nhưng chậm." },
+    // --- Pháp khí (bậc 2): vẫn là đồ Luyện Khí, mạnh hơn bậc 1 ---
     { ma: "hoa_van_phu", ten: "Hỏa Vân Chủy", he: "hoa", gia: 20, cap: 2,
-      tan_cong: 4, chi_mang: 4, bao_kich: 40, mo_ta: "Chủy lửa, bạo kích mạnh." },
+      canh_gioi_can: "Luyện Khí", tan_cong: 4, chi_mang: 4, bao_kich: 40,
+      mo_ta: "Chủy lửa, bạo kích mạnh." },
     { ma: "huyen_thuy_cham", ten: "Huyền Thủy Châm", he: "thuy", gia: 22, cap: 2,
-      tan_cong: 3, toc_do: 6, mo_ta: "Châm nước, đánh trước." },
+      canh_gioi_can: "Luyện Khí", tan_cong: 3, toc_do: 6, mo_ta: "Châm nước, đánh trước." },
     { ma: "loi_dinh_chuy", ten: "Lôi Đình Chùy", he: "loi", gia: 30, cap: 2,
-      tan_cong: 7, xuyen_giap: 25, mo_ta: "Chùy sấm, xuyên kháng hệ phụ." },
+      canh_gioi_can: "Luyện Khí", tan_cong: 7, xuyen_giap: 25,
+      mo_ta: "Chùy sấm, xuyên kháng hệ phụ." },
     { ma: "phong_van_dai", ten: "Phong Vân Đái", he: "phong", gia: 24, cap: 2,
-      tan_cong: 3, toc_do: 10, bao_kich: 50, mo_ta: "Đai gió, nhanh và hiểm." },
+      canh_gioi_can: "Luyện Khí", tan_cong: 3, toc_do: 10, bao_kich: 50,
+      mo_ta: "Đai gió, nhanh và hiểm." },
     { ma: "bang_tam_cham", ten: "Băng Tâm Châm", he: "bang", gia: 26, cap: 2,
-      tan_cong: 5, chi_mang: 3, mo_ta: "Châm băng, xuyên kháng." },
+      canh_gioi_can: "Luyện Khí", tan_cong: 5, chi_mang: 3, mo_ta: "Châm băng, xuyên kháng." },
     { ma: "doc_long_chu", ten: "Độc Long Châu", he: "doc", gia: 28, cap: 2,
-      tan_cong: 6, bao_kich: 35, mo_ta: "Châu độc, sát thương cao." },
+      canh_gioi_can: "Luyện Khí", tan_cong: 6, bao_kich: 35, mo_ta: "Châu độc, sát thương cao." },
+    // --- Linh khí (bậc 3): đồ của TRÚC CƠ, Luyện Khí không dùng được ---
+    { ma: "tu_dien_dao", ten: "Tử Điện Đao", he: "loi", gia: 60, cap: 3,
+      canh_gioi_can: "Trúc Cơ", tan_cong: 12, xuyen_giap: 30,
+      mo_ta: "Đao tím quấn điện — linh khí của Trúc Cơ kỳ." },
+    { ma: "huyen_bang_kiem", ten: "Huyền Băng Kiếm", he: "bang", gia: 64, cap: 3,
+      canh_gioi_can: "Trúc Cơ", tan_cong: 10, chi_mang: 6, bao_kich: 60,
+      mo_ta: "Kiếm băng ngàn năm, chí mạng cao." },
+    { ma: "thanh_lien_an", ten: "Thanh Liên Ấn", he: "moc", gia: 58, cap: 3,
+      canh_gioi_can: "Trúc Cơ", tan_cong: 8, phong_thu: 10,
+      mo_ta: "Ấn sen xanh, công thủ đều." },
+    // --- Pháp bảo (bậc 4): đồ của KẾT ĐAN ---
+    { ma: "kim_dan_chung", ten: "Kim Đan Chung", he: "kim", gia: 130, cap: 4,
+      canh_gioi_can: "Kết Đan", tan_cong: 20, phong_thu: 14, xuyen_giap: 40,
+      mo_ta: "Chuông vàng của Kết Đan lão tổ." },
   ];
 
   // Phù lục dùng được một trận, tiêu hao.
   const TL_PHU_LUC = [
-    { ma: "bao_viem_phu", ten: "Bạo Viêm Phù", he: "hoa", sat_thuong: 14, gia: 12,
+    { ma: "bao_viem_phu", ten: "Bạo Viêm Phù", canh_gioi_can: "Luyện Khí", he: "hoa", sat_thuong: 14, gia: 12,
       mo_ta: "Ném ra một luồng lửa: +14 sát thương hệ hỏa trong trận." },
-    { ma: "loi_hoa_phu", ten: "Lôi Hỏa Phù", he: "loi", sat_thuong: 18, gia: 16,
+    { ma: "loi_hoa_phu", ten: "Lôi Hỏa Phù", canh_gioi_can: "Luyện Khí", he: "loi", sat_thuong: 18, gia: 16,
       mo_ta: "Sấm lửa: +18 sát thương, xuyên kháng." },
-    { ma: "kim_quang_phu", ten: "Kim Quang Phù", he: "kim", sat_thuong: 12, gia: 10,
+    { ma: "kim_quang_phu", ten: "Kim Quang Phù", canh_gioi_can: "Luyện Khí", he: "kim", sat_thuong: 12, gia: 10,
       mo_ta: "Ánh kim: +12 sát thương hệ kim." },
   ];
 
@@ -480,7 +530,7 @@
   }
 
   function _tran_vu_khi(state) {
-    return TL_TRAN_VU_KHI[parseInt(state.chuong || 1, 10)] || 1;
+    return TL_TRAN_VU_KHI[parseInt(state.chuong || 1, 10)] || 4;
   }
 
   function _vu_khi_hop(state, pb) {
@@ -597,13 +647,21 @@
   const TL_CONG_THUC = [
     {
       ma: "tu_khi_dan", ten: "Tụ Khí Đan", ngay: 1, bac: 2, ti_le: 70,
+      canh_gioi_can: "Luyện Khí",
       can: { "Nanh sói": 1, "Linh thảo": 2 }, tu_vi: 15, gia: 12,
       mo_ta: "Đan dược cơ bản, tụ khí vào đan điền.",
     },
     {
       ma: "hoi_luc_dan", ten: "Hồi Lực Đan", ngay: 1, bac: 3, ti_le: 65,
+      canh_gioi_can: "Luyện Khí",
       can: { "Mật xà": 1, "Linh thảo": 1 }, sinh_luc: 12, gia: 16,
       mo_ta: "Hồi sinh lực, dùng được sau khi bị thương.",
+    },
+    {
+      ma: "truc_co_dan", ten: "Trúc Cơ Đan", ngay: 2, bac: 6, ti_le: 45,
+      canh_gioi_can: "Trúc Cơ",
+      can: { "Linh thảo": 4, "Mật xà": 2 }, tu_vi: 40, gia: 70,
+      mo_ta: "Đan nén đạo cơ, chỉ Trúc Cơ kỳ mới chịu nổi dược lực.",
     },
   ];
 
@@ -621,53 +679,75 @@
   // chỉ có đúng hai món phàm nhân chen giữa bốn chục món tu tiên.
   const TL_CHO_HANG = [
     { ma: "linh_thao", ten: "Linh thảo", gia: 2, so: 1, loai_hang: "pham_nhan",
+      canh_gioi_can: "Phàm nhân",
       mo_ta: "Nguyên liệu luyện đan." },
     { ma: "banh_nuong", ten: "Bánh nướng", gia: 1, so: 1, loai_hang: "pham_nhan",
+      canh_gioi_can: "Phàm nhân",
       dung: { sinh_luc: 3 },
       mo_ta: "Bánh nướng của bà bán ven đường. Ăn hồi 3 sinh lực." },
     { ma: "com_nam", ten: "Cơm nắm", gia: 2, so: 1, loai_hang: "pham_nhan",
+      canh_gioi_can: "Phàm nhân",
       dung: { sinh_luc: 5 },
       mo_ta: "Cơm nắm muối vừng, lương khô của phu núi. Ăn hồi 5 sinh lực." },
     { ma: "thuoc_hoang", ten: "Thuốc hoang", gia: 4, so: 1, loai_hang: "pham_nhan",
+      canh_gioi_can: "Phàm nhân",
       dung: { sinh_luc: 9 },
       mo_ta: "Rễ cây giã nhuyễn của lão thầy lang trong trấn. Uống hồi 9 sinh lực." },
     { ma: "ruou_gao", ten: "Rượu gạo", gia: 3, so: 1, loai_hang: "pham_nhan",
+      canh_gioi_can: "Phàm nhân",
       dung: { sinh_luc: 4, than_niem: 1 },
       mo_ta: "Rượu nếp cái, uống cho ấm người. Hồi 4 sinh lực, +1 thần niệm." },
     { ma: "ao_vai", ten: "Áo vải gai", gia: 5, so: 1, loai_hang: "pham_nhan",
+      canh_gioi_can: "Phàm nhân",
       mo_ta: "Áo của người làm đồng — rẻ, bền, chẳng có gì lạ." },
     { ma: "gang_tay", ten: "Găng tay da", gia: 4, so: 1, loai_hang: "pham_nhan",
+      canh_gioi_can: "Phàm nhân",
       mo_ta: "Găng da trâu của thợ rèn, đeo cho khỏi phỏng tay." },
     { ma: "dao_thai", ten: "Dao thái thuốc", gia: 6, so: 1, loai_hang: "pham_nhan",
+      canh_gioi_can: "Phàm nhân",
       mo_ta: "Dao sắt nhỏ, người trấn dùng để thái thuốc và gọt cành." },
     { ma: "den_dau", ten: "Đèn dầu", gia: 3, so: 1, loai_hang: "pham_nhan",
+      canh_gioi_can: "Phàm nhân",
       mo_ta: "Đèn dầu leo lét — đêm đi đường núi mà không có thì lạc." },
     { ma: "muoi_trang", ten: "Muối trắng", gia: 1, so: 2, loai_hang: "pham_nhan",
+      canh_gioi_can: "Phàm nhân",
       mo_ta: "Muối hạt phơi nắng, thứ đáng giá của người nghèo." },
     { ma: "gao_te", ten: "Gạo tẻ", gia: 2, so: 2, loai_hang: "pham_nhan",
+      canh_gioi_can: "Phàm nhân",
       mo_ta: "Đấu gạo của bà Hai ngoài chợ. Ai cũng phải ăn." },
     { ma: "ca_kho", ten: "Cá khô", gia: 2, so: 1, loai_hang: "pham_nhan",
+      canh_gioi_can: "Phàm nhân",
       dung: { sinh_luc: 4 },
       mo_ta: "Cá suối phơi khô, mặn mòi. Ăn hồi 4 sinh lực." },
     { ma: "mam_tep", ten: "Mắm tép", gia: 1, so: 1, loai_hang: "pham_nhan",
+      canh_gioi_can: "Phàm nhân",
       mo_ta: "Hũ mắm tép bé tí, mùi nồng cả chợ." },
     { ma: "cui_kho", ten: "Bó củi khô", gia: 2, so: 1, loai_hang: "pham_nhan",
+      canh_gioi_can: "Phàm nhân",
       mo_ta: "Củi khô bó gọn — đêm núi lạnh, không có lửa thì co ro." },
     { ma: "noi_dat", ten: "Nồi đất", gia: 3, so: 1, loai_hang: "pham_nhan",
+      canh_gioi_can: "Phàm nhân",
       mo_ta: "Nồi đất nung của lò gốm ven sông. Nứt là bỏ." },
     { ma: "thung_gai", ten: "Thúng gai", gia: 2, so: 1, loai_hang: "pham_nhan",
+      canh_gioi_can: "Phàm nhân",
       mo_ta: "Thúng đan bằng sợi gai, người đi chợ nào cũng khoác." },
     { ma: "non_la", ten: "Nón lá", gia: 2, so: 1, loai_hang: "pham_nhan",
+      canh_gioi_can: "Phàm nhân",
       mo_ta: "Nón lá rách vành, che nắng che mưa đủ dùng." },
     { ma: "ao_toi", ten: "Áo tơi", gia: 3, so: 1, loai_hang: "pham_nhan",
+      canh_gioi_can: "Phàm nhân",
       mo_ta: "Áo tơi lá cọ — mưa núi mà không có thì ướt đến xương." },
     { ma: "guoc_moc", ten: "Guốc mộc", gia: 2, so: 1, loai_hang: "pham_nhan",
+      canh_gioi_can: "Phàm nhân",
       mo_ta: "Guốc gỗ, đi đá núi kêu cộp cộp." },
     { ma: "kim_chi", ten: "Kim chỉ", gia: 1, so: 3, loai_hang: "pham_nhan",
+      canh_gioi_can: "Phàm nhân",
       mo_ta: "Kim sắt với cuộn chỉ gai — vá được cả áo lẫn túi." },
     { ma: "giay_go", ten: "Giấy gió", gia: 1, so: 2, loai_hang: "pham_nhan",
+      canh_gioi_can: "Phàm nhân",
       mo_ta: "Giấy gió thô, thứ rẻ nhất để gói đồ." },
     { ma: "huong_tram", ten: "Hương trầm", gia: 2, so: 1, loai_hang: "pham_nhan",
+      canh_gioi_can: "Phàm nhân",
       mo_ta: "Nén hương thơm, người trấn thắp cho người đã khuất." },
   ];
 
@@ -1097,10 +1177,13 @@
   }
 
   function tl_cho(state) {
-    const ra = TL_CHO_HANG.map((h) => Object.assign({}, h));
+    const ch = state && state.chuong;
+    // Luật cảnh giới: chợ chương này không bày món vượt trần cảnh giới của chương.
+    const ra = TL_CHO_HANG.filter((h) => _hop_canh_gioi(h, ch))
+      .map((h) => Object.assign({}, h));
     // Đan và phù lục: bày đủ bốn phẩm như pháp bảo, để phẩm chất có ý nghĩa thật.
     for (const [ds, loai] of [[TL_CONG_THUC, "dan"], [TL_PHU_LUC, "phu_luc"]]) {
-      for (const m of ds) {
+      for (const m of ds.filter((x) => _hop_canh_gioi(x, ch))) {
         for (const pcx of TL_PHAM_CHAT.filter(
           (x) => _pham_tieu_hao(state).includes(x.ma))) {
           const that = _nhan_chi_so(m, pcx.ma, _CS_TIEU_HAO);
@@ -1109,19 +1192,21 @@
           ra.push({ ma: m.ma + "|" + pcx.ma, ma_goc: m.ma, ten: m.ten,
             gia: _gia_theo_pham(m.gia || 0, pcx.ma) || 1, so: 1,
             mo_ta: m.mo_ta || "", la_phap_bao: false, loai_hang: loai,
+            canh_gioi_can: _canh_gioi_goc(m.canh_gioi_can),
             pham_chat: pcx.ma, pham_chat_ten: pcx.ten, chi_so: hieu });
         }
       }
     }
     for (const pb of TL_PHAP_BAO) {
-      // Chợ vùng nào bán đồ vùng đó: chương 1 phàm khí, chương 2 mới có linh khí.
       if (state && !_vu_khi_hop(state, pb)) continue;
+      if (!_hop_canh_gioi(pb, ch)) continue;
       // Đồ phàm nhân bày đủ bốn phẩm; đồ tu tiên chỉ phẩm thấp, phẩm cao phải săn.
       for (const pc of TL_PHAM_CHAT.filter((x) => _pham_cho_duoc(state.chuong).includes(x.ma))) {
         const chi = _chi_so_vat(pb.ten, pc.ma);
         ra.push({ ma: pb.ma + "|" + pc.ma, ma_goc: pb.ma, ten: pb.ten,
           gia: _gia_theo_pham(pb.gia, pc.ma), so: 1, mo_ta: pb.mo_ta,
           la_phap_bao: true, cap: pb.cap, bac_ten: TL_BAC_VU_KHI[pb.cap] || "?",
+          canh_gioi_can: _canh_gioi_goc(pb.canh_gioi_can),
           loai_hang: "phap_bao",
           pham_chat: pc.ma, pham_chat_ten: pc.ten,
           chi_so: ["tan_cong", "phong_thu", "bao_kich", "chi_mang", "xuyen_giap", "toc_do"]
@@ -1135,10 +1220,20 @@
     const [ma_goc, pc_raw] = String(ma).split("|");
     let pc = pc_raw || null;
     let hang = TL_CHO_HANG.find((h) => h.ma === ma_goc);
+    if (hang && !_hop_canh_gioi(hang, state.chuong)) {
+      return { loi: `${hang.ten} là đồ ${_canh_gioi_goc(hang.canh_gioi_can)} — ` +
+        "chương này chưa với tới" };
+    }
     if (!hang) {
       // Chợ bày bán pháp bảo nhưng tl_mua chỉ tra TL_CHO_HANG → bày mà không mua được.
       const pb = TL_PHAP_BAO.find((x) => x.ma === ma_goc);
       if (pb) {
+        // Luật cảnh giới đứng TRƯỚC luật bậc: Luyện Khí không mua được linh khí
+        // của Trúc Cơ, dù sang chương nào đi nữa.
+        if (!_hop_canh_gioi(pb, state.chuong)) {
+          return { loi: `${pb.ten} là ${TL_BAC_VU_KHI[pb.cap] || "đồ cao cấp"} của ` +
+            `${_canh_gioi_goc(pb.canh_gioi_can)} kỳ — cảnh giới hiện tại chưa dùng được` };
+        }
         if (!_vu_khi_hop(state, pb)) {
           return { loi: `Chợ vùng này không bán ${pb.ten} — đó là ` +
             `${TL_BAC_VU_KHI[pb.cap] || "đồ cao cấp"}, phải sang chương sau` };
@@ -1156,6 +1251,10 @@
         // nào kiếm ra nên người chơi chỉ thấy chúng trong bảng dữ liệu.
         for (const ds of [TL_CONG_THUC, TL_PHU_LUC]) {
           const m = ds.find((x) => x.ma === ma_goc);
+          if (m && !_hop_canh_gioi(m, state.chuong)) {
+            return { loi: `${m.ten} là đồ ${_canh_gioi_goc(m.canh_gioi_can)} — ` +
+              "chương này chưa với tới" };
+          }
           if (m) {
             const choPhep = _pham_tieu_hao(state);
             pc = _pc_mua(pc, choPhep);
@@ -2170,6 +2269,8 @@
     _pc_theo_hat, tl_vat_chi_tiet,
     _nhan_chi_so, _dan_theo_ten_va_pham, _phu_theo_ten_va_pham,
     _CS_PHAP_BAO, _CS_TIEU_HAO,
+    CANH_GIOI_GOC, _canh_gioi_goc, _thu_hang_canh_gioi, _tran_canh_gioi_chuong,
+    _hop_canh_gioi,
     TL_TI_LE_ROI, TL_TI_LE_PHAM_ROI, TL_PHAM_CHO, _pham_cho_duoc, _pham_tieu_hao,
     _chon_theo_ti_le, _chon_do_roi, _tl_hat, _tl_ngau,
     co_chuong, kiem_chuong,

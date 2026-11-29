@@ -1563,7 +1563,43 @@ check("chương 1 không mua được linh khí",
 _check_mac = _E._nhan_vat(_ch1, {"ten": "Lôi Đình Chùy", "so": 1})
 check("chương 1 không mặc được linh khí",
       _E.tl_mac(_ch1, "loi_dinh_chuy").get("loi") is not None, True)
-check("tên bậc đọc được", _E.TL_BAC_VU_KHI[2], "Linh khí")
+# Tên bậc đi theo CẢNH GIỚI NGƯỜI DÙNG (chốt 2026-11-17): đồ Luyện Khí tầng nào
+# cũng là "pháp khí"; "linh khí" là đồ Trúc Cơ; "pháp bảo" là đồ Kết Đan.
+check("bậc 1 và 2 đều là pháp khí (đồ Luyện Khí)",
+      (_E.TL_BAC_VU_KHI[1], _E.TL_BAC_VU_KHI[2]), ("Pháp khí", "Pháp khí"))
+check("bậc 3 là linh khí (đồ Trúc Cơ)", _E.TL_BAC_VU_KHI[3], "Linh khí")
+check("bậc 4 là pháp bảo (đồ Kết Đan)", _E.TL_BAC_VU_KHI[4], "Pháp bảo")
+
+# --- Luật cảnh giới: món vượt trần chương thì không bày, không bán được ---
+check("cảnh giới gốc bỏ phần tầng",
+      (_E._canh_gioi_goc("Luyện Khí tầng 1"), _E._canh_gioi_goc("Luyện Khí tầng 13")),
+      ("Luyện Khí", "Luyện Khí"))
+check("trần chương 1 là Luyện Khí", _E._tran_canh_gioi_chuong(1), "Luyện Khí")
+check("trần chương 2 là Luyện Khí", _E._tran_canh_gioi_chuong(2), "Luyện Khí")
+for _ch in (1, 2):
+    _s = _E.trang_thai_moi("CG", "tán tu", "tan_tu")
+    _s["chuong"] = _ch
+    _s["bac"] = 99999
+    _ten = {h["ten"] for h in _E.tl_cho(_s)}
+    check(f"chương {_ch} KHÔNG bày đồ Trúc Cơ",
+          bool(_ten & {"Tử Điện Đao", "Huyền Băng Kiếm", "Thanh Liên Ấn"}), False)
+    check(f"chương {_ch} KHÔNG bày đồ Kết Đan", "Kim Đan Chung" in _ten, False)
+    check(f"chương {_ch} KHÔNG bày Trúc Cơ Đan", "Trúc Cơ Đan" in _ten, False)
+    check(f"chương {_ch} không mua được đồ Trúc Cơ",
+          _E.tl_mua(_s, "tu_dien_dao|ha").get("loi") is not None, True)
+    check(f"chương {_ch} không mua được Trúc Cơ Đan",
+          _E.tl_mua(_s, "truc_co_dan|ha").get("loi") is not None, True)
+# Chương 3 (trần Trúc Cơ) mới bày đồ Trúc Cơ, nhưng vẫn không có đồ Kết Đan.
+_s3 = _E.trang_thai_moi("CG3", "tán tu", "tan_tu")
+_s3["chuong"] = 3
+_s3["bac"] = 99999
+_ten3 = {h["ten"] for h in _E.tl_cho(_s3)}
+check("chương 3 bày được đồ Trúc Cơ", "Tử Điện Đao" in _ten3, True)
+check("chương 3 vẫn KHÔNG bày đồ Kết Đan", "Kim Đan Chung" in _ten3, False)
+check("mọi món trong chợ đều khai cảnh giới",
+      all(h.get("canh_gioi_can") for h in _E.tl_cho(_s3)), True)
+check("đồ phàm nhân khai cảnh giới Phàm nhân",
+      all(x.get("canh_gioi_can") == "Phàm nhân" for x in _E.TL_CHO_HANG), True)
 
 # --- Phẩm chất: cùng một món, bốn đẳng cấp khác chỉ số ---
 _pc1 = _E.trang_thai_moi("PC1", "tán tu", "tan_tu")

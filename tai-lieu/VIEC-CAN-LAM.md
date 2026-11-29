@@ -6,6 +6,45 @@
 
 ---
 
+## ✅ XONG 2026-11-17 (tiếp 6) — Chợ thu gọn theo nhóm + đồ chia theo cảnh giới
+
+### Luật cảnh giới (cảnh giới, không phải tầng)
+
+- [x] Thêm `CANH_GIOI_GOC` + `_canh_gioi_goc()` + `_hop_canh_gioi()`; trần chương
+      lấy từ `TRAN_CANH_GIOI`. Luyện Khí tầng 1 và tầng 13 dùng chung đồ Luyện Khí.
+- [x] Khai `canh_gioi_can` cho 22 món phàm nhân + toàn bộ vũ khí/đan/phù.
+- [x] `tl_cho` lọc theo cảnh giới; `tl_mua` từ chối kèm lý do đọc được.
+- [x] Thêm Trúc Cơ Đan + 3 món Trúc Cơ + 1 món Kết Đan để luật có vật chứng.
+- [x] Đổi tên bậc cho khớp cảnh giới: 1–2 Pháp khí (Luyện Khí), 3 Linh khí
+      (Trúc Cơ), 4 Pháp bảo (Kết Đan). `TL_TRAN_VU_KHI` = {1:1, 2:2, 3:3, 4:4, 5:4}.
+- [x] Đo chéo Python ↔ JS: mã hàng **và giá** từng chương 1–5 lệch 0.
+      28/36/94/98/98 món. Chương 1–2 không bày Trúc Cơ; chương 3 có Trúc Cơ,
+      chưa có Kết Đan.
+
+### Giao diện chợ (`docs/game/play.html`)
+
+- [x] Bốn nhóm bấm thu/mở được: Đồ phàm nhân · Vũ khí · Đan dược · Phù lục.
+- [x] Mặc định mở nhóm mới của chương đang chơi, thu gọn nhóm cũ; nhãn ghi
+      "· mở từ chương N".
+- [x] Nhớ trạng thái người chơi bấm **trong phiên**, không ghi localStorage.
+- [x] "BÁN LẠI" không thu gọn (là túi người chơi, không phải kệ hàng).
+- [x] Hiện nhãn cảnh giới trên món đòi Trúc Cơ trở lên.
+- [x] Kiểm trên trình duyệt thật: chương 2 mặc định 14 món, bấm thu gọn Đan dược
+      còn 12; thu gọn hết thì "BÁN LẠI" vẫn hiện; mua/bán chạy, ghi nhớ đúng khoá.
+
+### Test
+
+- [x] `game/_test_api.py`: 472 đạt / 1 hỏng (test bàn giao tài liệu — chính mục này).
+- [x] `game/_test_engine.js`: 364 đạt / 0 hỏng.
+- [x] Sửa test cũ đòi bậc 2 tên "Linh khí" → nay là "Pháp khí".
+
+### Còn lại
+
+- [ ] Người chơi thử chương 2–3 xem nhóm mặc định mở có đúng ý không.
+- [ ] Chương 4–5 trần Kết Đan nhưng chưa có món Nguyên Anh — cần khi viết chương 5+.
+
+---
+
 ## ✅ XONG 2026-11-17 (tiếp 5) — Tinh anh hết "100% thắng", chợ chương 1 hết đồ tu tiên
 
 ### Tinh anh / yêu vương quá yếu

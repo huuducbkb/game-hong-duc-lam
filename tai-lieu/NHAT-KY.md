@@ -8,6 +8,80 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Chợ chia nhóm thu gọn được + đồ chia theo cảnh giới (không theo tầng)
+
+Người chơi chương 2 than chợ dài, phải cuộn mãi mới thấy đồ mới; và chương 1 vẫn
+bày đan dược là đồ tu tiên. Gốc chung: **chợ không có khái niệm "vùng nào bán đồ
+vùng đó"** — mọi món đều hiện, chỉ lọc theo bậc vũ khí.
+
+### 1. Luật cảnh giới: cảnh giới, KHÔNG phải tầng
+
+Chốt với người dùng: món đồ có **cảnh giới tối thiểu** tính theo **cảnh giới gốc**,
+bỏ phần tầng. Luyện Khí tầng 1 và tầng 13 dùng chung đồ Luyện Khí; Luyện Khí
+**không** dùng được đồ Trúc Cơ. Thêm `CANH_GIOI_GOC` (Phàm nhân → Luyện Khí →
+Trúc Cơ → Kết Đan → Nguyên Anh → Hóa Thần) cùng `_canh_gioi_goc()` và
+`_hop_canh_gioi(item, chuong)`; trần chương lấy từ `TRAN_CANH_GIOI`.
+
+Trần hiện tại: chương 1–2 = Luyện Khí, chương 3 = Trúc Cơ, chương 4–5 = Kết Đan.
+
+Mọi món trong `TL_CHO_HANG` (22 món), vũ khí, đan, phù đều khai `canh_gioi_can`.
+`tl_cho` lọc theo `_hop_canh_gioi`, `tl_mua` từ chối kèm lý do đọc được. Thêm
+Trúc Cơ Đan + 3 món Trúc Cơ/1 món Kết Đan để luật có vật chứng thật.
+
+**Đổi tên bậc vũ khí** cho khớp cảnh giới (người dùng chốt phương án "khoá luôn"):
+
+| Bậc | Tên cũ | Tên mới | Cảnh giới |
+|---|---|---|---|
+| 1 | Phàm khí | Phàm khí | Luyện Khí |
+| 2 | Linh khí | **Pháp khí** | Luyện Khí |
+| 3 | Pháp bảo | **Linh khí** | Trúc Cơ |
+| 4 | — | **Pháp bảo** | Kết Đan |
+
+### 2. Số đo — Python và JS khớp tuyệt đối
+
+Đếm món chợ bày ra (bạc = 99999 để không bị chặn vì thiếu tiền):
+
+| Chương | Python | JS | Trúc Cơ có bày? | Kết Đan có bày? |
+|---|---|---|---|---|
+| 1 | 28 | 28 | không | không |
+| 2 | 36 | 36 | không | không |
+| 3 | 94 | 94 | **có** | không |
+| 4 | 98 | 98 | có | **có** |
+| 5 | 98 | 98 | có | có |
+
+So cả **mã hàng lẫn giá** từng chương: 0 lệch. Đây là kiểm chéo hai bản engine,
+không phải chỉ chạy test của từng bên.
+
+### 3. Giao diện: thu gọn từng nhóm
+
+`docs/game/play.html` chỉ (bản `game/play.html` không có màn chợ nên không đụng).
+Nhóm hàng: Đồ phàm nhân · Vũ khí · Đan dược · Phù lục. Cả dòng nhãn là nút, có
+`aria-expanded`, mũi `▸`/`▾` và số món trong nhóm.
+
+Mặc định **nhóm mới của chương đang chơi thì mở**, nhóm cũ thu gọn — biết bằng
+cách so với chợ của chương trước. Nhãn nhóm cũ ghi thêm "· mở từ chương N".
+Trạng thái người chơi tự bấm được nhớ **trong phiên**, không ghi localStorage:
+nhớ vĩnh viễn thì sang chương mới người chơi lại thấy chợ trống mà không hiểu vì sao.
+
+"BÁN LẠI" **không** thu gọn — đó là túi người chơi, không phải kệ hàng.
+
+Đo trên trình duyệt thật: chương 2 mặc định vẽ 14 món (đồ phàm nhân 22 món bị
+thu gọn), bấm nút Đan dược thì còn 12 món; thu gọn hết hai nhóm chương 1 thì chợ
+còn 3 dòng nhưng "BÁN LẠI" vẫn hiện. Bấm mua/bán đều chạy, ghi nhớ đúng khoá
+`"2|dan"`.
+
+### 4. Test
+
+Thêm 22 test Python + 18 test JS cho luật cảnh giới (tên bậc, cảnh giới gốc bỏ
+tầng, chợ từng chương không bày/không bán đồ vượt trần, mọi món đều khai cảnh
+giới). Sửa 1 test cũ đang đòi bậc 2 tên "Linh khí" — đúng chỗ vừa đổi theo yêu cầu.
+
+`game/_test_api.py`: **472 đạt, 1 hỏng** — cái hỏng là test bàn giao tài liệu, và
+chính mục này là thứ nó đòi. `game/_test_engine.js`: **364 đạt, 0 hỏng**.
+
+File đã đổi: `game/engine.py`, `docs/game/engine.js`, `docs/game/play.html`,
+`game/_test_api.py`, `game/_test_engine.js`.
+
 ## 2026-11-17 · Tinh anh tầng 4 hiện 100% thắng, và chợ chương 1 vẫn bán đan dược
 
 Hai lỗi người chơi báo, hai gốc khác nhau. Cả hai đều **không phải lỗi công thức**.
