@@ -154,7 +154,7 @@ Ta hít sâu, bước qua đám xương khô, tiến tới cái hộp.
 
 *Ảnh:* `miếu hoang, đêm, hộp gỗ, xương khô, nguy hiểm`
 
-Ta bước qua ngưỡng cửa mục nát. Mùi ẩm mốc trộn lẫn một mùi khác — mùi máu tươi, tanh nồng, chưa kịp khô.
+Bên trong, mùi ẩm mốc trộn lẫn một mùi khác — mùi máu tươi, tanh nồng, chưa kịp khô.
 
 Trên nền miếu, bên cạnh đám xương khô cổ xưa, là một xác người MỚI. Áo vải thô, tay còn nắm chặt một con dao găm. Vết thương trên cổ hắn còn rỉ máu. Ta khẽ chạm vào cánh tay hắn — vẫn còn ấm.
 
@@ -181,7 +181,7 @@ Một gã đàn ông đứng chắn ngay cửa miếu. Mặt hắn có một v�
 
 Hắn chỉ tay xuống xác người dưới nền. “Thấy chưa? Nó cũng tưởng mình có duyên. Có duyên với đao của ta thì có.”
 
-*Đỗ Tam.* Ta nhớ ra rồi — lão què ở chợ từng nhắc: một tán tu khét tiếng quanh vùng, giết người cướp của, ai gặp cũng tránh. Hắn mạnh hơn ta gấp nhiều lần.
+*Đỗ Tam.* Ta nhớ ra rồi — dân chợ từng kể về một tán tu khét tiếng quanh vùng, giết người cướp của, ai gặp cũng tránh. Hắn mạnh hơn ta gấp nhiều lần.
 
 “Cút,” — hắn gằn giọng — “Hoặc chết tại chỗ.”
 
@@ -214,7 +214,7 @@ Rồi mọi thứ đổi thay trong một khoảnh khắc.
 
 Ánh sáng trắng từ trong hộp bùng lên như một lưỡi kiếm, đâm thẳng vào mặt Đỗ Tam. Hắn gào lên — một tiếng gào không giống tiếng người. Máu trào ra từ mắt, mũi, tai, miệng hắn. Hắn buông đao, hai tay cào vào không khí, cào vào chính mặt mình, như thể có thứ gì đó đang xé nát hắn từ bên trong.
 
-“Không… xứng…” — một giọng nói vang lên từ hai thanh kiếm, lạnh như băng vạn năm.
+“Không… xứng…” — một giọng nói vang lên từ trong cái hộp, lạnh như băng vạn năm.
 
 Đỗ Tam đổ gục xuống, co giật vài cái, rồi bất động. Máu hắn loang ra, trộn với máu của kẻ hắn giết khi nãy.
 
@@ -284,7 +284,7 @@ Một lưỡi kiếm khẽ nhích trên nền đá. Không phải ta làm. Ta v�
 
 Ta bật ngửa ra sau, lưng đập vào cột miếu. Bụi rơi lả tả từ xà nhà xuống vai ta.
 
-“Ngươi là ai?” — ta hỏi, giọng vỡ ra như có ai bóp nghẹn cổ họng. “Sao lại nói trong đầu ta?”
+“Ngươi là ai?” — ta hỏi, giọng vỡ ra như có ai bóp nghẹn cổ họng. “Sao ngươi nói được? Kiếm mà biết nói?”
 
 Không ai đáp. Trong miếu chỉ có hai thanh kiếm nằm trên nền đá, lưỡi sáng lên dưới ánh trăng chéo qua mái rách.
 
@@ -351,7 +351,7 @@ Ta thở dài, buông vai xuống. “Được. Nói đi. Ngươi muốn gì?”
 
 *Ảnh:* `kiếm linh, áo trắng, đối thoại, bí ẩn`
 
-“Ta là kiếm linh của Hồng Trần Kiếm,” — y bắt đầu, giọng đều đều — “Cặp kiếm này thuộc về một kiếm tu đã ngã xuống ngàn năm trước. Trước khi chết, y phong ấn kiếm vào hộp này, chờ người kế thừa.”
+“Hồng Trần Kiếm,” — y nói, giọng đều đều — “Cặp kiếm này thuộc về một kiếm tu đã ngã xuống ngàn năm trước. Trước khi chết, y phong ấn kiếm vào hộp này, chờ người kế thừa.”
 
 “Hồng Trần… là gì?” — ta hỏi.
 
@@ -359,7 +359,7 @@ Ta thở dài, buông vai xuống. “Được. Nói đi. Ngươi muốn gì?”
 
 Ta nhíu mày. “Ta là ăn mày. Ta có gì đâu mà tu?”
 
-“Ngươi có mạng,” — y đáp gọn — “Và ngươi có ta. Ta dạy ngươi kiếm đạo. Ngươi cho ta mượn thân xác để trở lại hồng trần. Một đổi một.”
+“Ngươi có mạng,” — y đáp gọn — “Và ngươi có ta. Ta dạy ngươi kiếm đạo. Đổi lại, ngươi mang ta theo. Ta nằm trong hộp này ngàn năm — ta muốn nhìn hồng trần một lần nữa. Ngươi tới đâu, ta thấy tới đó.”
 
 👁️‍🗨️ 【Hệ thống】“Cơ duyên tới. Nắm, hay buông?”
 
@@ -399,7 +399,7 @@ Ta ngẩng lên. “Được.”
 
 *Ảnh:* `hộp kiếm, cặp kiếm, cơ duyên, vật phẩm`
 
-Ta đưa tay ra. Kiếm linh không chạm vào ta — y chỉ khẽ nâng cằm, và thanh kiếm ngắn tự bay tới, lưỡi kiếm rạch một đường mảnh trên lòng bàn tay ta.
+Ta đưa tay ra. Kiếm linh không chạm vào ta — y chỉ khẽ nâng tay, và thanh kiếm ngắn tự bay tới, lưỡi kiếm rạch một đường mảnh trên lòng bàn tay ta.
 
 Máu nhỏ xuống hai thanh kiếm. Lưỡi kiếm sáng rực lên, rồi máu thấm vào, biến mất như bị nuốt chửng.
 
@@ -429,7 +429,7 @@ Ta siết chuôi kiếm. *Ta có vũ khí. Nhưng ta còn quá yếu để dùng
 
 Ta làm theo. Lần đầu, lưỡi kiếm chỉ khẽ rung. Lần thứ mười, ta cảm nhận được một luồng ấm chảy vào kim loại lạnh.
 
-“Kẻ khác phải mất ba năm mới cảm được kiếm khí,” — y nói — “Nhưng ngươi có ta, và ngươi có cặp kiếm linh. Nhanh hơn nhiều.”
+“Kẻ khác phải mất ba năm mới cảm được kiếm khí,” — y nói — “Nhưng ngươi có ta, và ngươi có cặp kiếm. Nhanh hơn nhiều.”
 
 Đúng như lời y, một luồng khí lạnh chảy qua kinh mạch ta, rồi tụ lại nơi đan điền. *Thì ra tu luyện là thế này.*
 
@@ -459,9 +459,9 @@ Ta cảm nhận được kiếm khí chảy mạnh hơn trong kinh mạch. Sức
 
 *Ta biết.* Ta khẽ gật đầu.
 
-“Ba ngày nữa Dã Lang Bang tới,” — y nói thêm — “Ngươi chưa đủ mạnh để thắng, nhưng đủ để sống. Nhớ: cặp kiếm này là bí mật của ngươi.”
+“Đêm nay Dã Lang Bang tới,” — y nói thêm — “Ngươi chưa đủ mạnh để thắng, nhưng đủ để sống. Nhớ: cặp kiếm này là bí mật của ngươi.”
 
-Đêm ấy, ta luyện tới tận khuya, cho tới khi cảnh giới *[cảnh giới của người chơi]* vững vàng trong người.
+Ta luyện tới tận khuya, cho tới khi cảnh giới *[cảnh giới của người chơi]* vững vàng trong người.
 
 **Lựa chọn:**
 
@@ -510,7 +510,7 @@ Nhưng không kịp sợ — hai tên nữa đã ập tới. Ta vung trường k
 
 “Tốt,” — kiếm linh nói gọn — “Hai tay phối hợp. Đừng dừng.”
 
-Ta đẩy lùi bọn chúng, kéo đứa bé chạy về phía con hẻm. Đêm ấy, ta cứu được vài mạng người, và lần đầu nếm mùi hồng trần mà kiếm linh nói tới.
+Ta đẩy lùi bọn chúng, kéo đứa bé chạy về phía con hẻm. Trong hẻm, mấy người dân đang trốn. Một người đàn bà chìa tay đón lấy nó. Ta quay lại. Đêm ấy, ta cứu được vài mạng người, và lần đầu nếm mùi hồng trần mà kiếm linh nói tới.
 
 **Lựa chọn:**
 
@@ -546,7 +546,7 @@ Ta cắn răng, rút lui về phía sân trong. Trong đám người hỗn loạ
 
 Trận đánh tạm lắng khi trời gần sáng. Ta ngồi bệt xuống bậc đá, toàn thân đau nhức, áo quần rách bươm.
 
-Thất Huyền trấn tan hoang. Khói còn vương trong gió, mùi máu tanh không tan. Người ta lặng lẽ khiêng xác đi.
+Nơi này tan hoang. Khói còn vương trong gió, mùi máu tanh không tan. Người ta lặng lẽ khiêng xác đi.
 
 *Ta đã sống qua đêm nay.* Nhưng trong lòng ta không có chút vui mừng nào. Ta chỉ thấy rõ hơn bao giờ hết: kẻ yếu không có chỗ đứng trong thế giới này.
 
@@ -577,11 +577,11 @@ Miếu vẫn như ta rời đi: mái vỡ, cột mục, cửa mở toang. Gió l
 
 “Ngồi đó làm gì?” — kiếm linh nói, giọng trầm mà phẳng.
 
-“Gã gầy gò vừa rồi đi về hậu sơn. Hắn đã nhìn ngươi.”
+“Gã gầy gò vừa rồi đi về hậu sơn,” — kiếm linh nói tiếp. — “Hắn đã nhìn ngươi.”
 
 *Kẻ đó.* Trong lòng ta chợt dấy lên một nỗi bất an không tên — như có ai vừa khắc một dấu lạ lên vách đá, mà ta thì chưa đọc được nghĩa.
 
-Ta im lặng rất lâu. Mệt đến mức mí mắt nặng như đá. Nhưng ta biết y nói phải.
+Ta ngồi đó, nhắm mắt một lúc. Chỉ một lúc. Rồi ta im lặng rất lâu, mệt đến mức mí mắt nặng như đá. Nhưng ta biết y nói phải.
 
 “Ta biết rồi,” — ta nói, chống kiếm đứng dậy.
 
@@ -611,7 +611,7 @@ Hắn quay lại. Ánh mắt sắc như dao, lạnh như băng — nhưng ta th�
 
 👁️‍🗨️ 【Hệ thống】“Hàn Lập. Đệ tử Thất Huyền Môn. Cũng là kẻ sẽ đứng trên đỉnh của thế gian này.”
 
-*Hàn Lập.* Ta khẽ siết tay áo, che đi vẻ kinh ngạc. Người trước mặt ta — kẻ gầy gò, ít nói — chính là nhân vật chính của thế giới này.
+*Hàn Lập.* Ta khẽ siết cán kiếm, che đi vẻ kinh ngạc. Người trước mặt ta — kẻ gầy gò, ít nói — chính là nhân vật chính của thế giới này.
 
 “Ngươi không phải kẻ tầm thường,” — hắn nói, giọng không cao không thấp. “Và ngươi cũng đang giấu thứ gì đó.”
 
@@ -637,13 +637,13 @@ Hắn quay lại. Ánh mắt sắc như dao, lạnh như băng — nhưng ta th�
 
 Ta không nói. Ta không biết phải nói gì.
 
-Thay vào đó, ta tháo cái bầu nước ở thắt lưng ra, đưa tới trước mặt hắn. Bầu bằng gốm, đậy nắp, còn ấm. Ta đã hứng nó từ sáng, chưa uống ngụm nào.
+Thay vào đó, ta móc trong ngực áo ra một vò nước nhỏ nhặt được trong đám cháy, đưa tới trước mặt hắn. Vò bằng gốm, đậy nắp, còn ấm. Ta chưa uống ngụm nào.
 
-Hắn nhìn cái bầu, rồi nhìn ta. Một lúc lâu.
+Hắn nhìn cái vò, rồi nhìn ta. Một lúc lâu.
 
 Rồi hắn cầm lấy. Hắn uống — không vội, mà từng ngụm một, như người ta uống thứ quý giá.
 
-“Ngươi không sợ người,” — hắn nói, giọng khàn hơn trước. Rồi hắn đưa bầu lại, và im.
+“Ngươi không sợ người,” — hắn nói, giọng khàn hơn trước. Rồi hắn đưa vò lại, và im.
 
 **Lựa chọn:**
 
@@ -723,7 +723,7 @@ Lần này hắn nhìn ta lâu hơn. Trong mắt hắn có thứ gì đó lạnh
 
 Hàn Lập im lặng một lúc lâu, đủ để ta nghe rõ tiếng tim mình đập.
 
-“Người ở đây chỉ nhìn thấy một kẻ lang thang nơi ta,” — cuối cùng hắn nói — “Còn ngươi… nhìn thấy gì khác.”
+“Người ở đây chỉ nhìn thấy một kẻ lang thang như ta,” — cuối cùng hắn nói — “Còn ngươi… nhìn thấy gì khác.”
 
 Hắn không hỏi thêm. Chỉ cúi xuống, lau vết máu trên ống tay áo, như thể câu chuyện đã kết thúc. Nhưng ta biết, hắn đã ghi nhớ ta.
 
@@ -788,7 +788,7 @@ Hắn không cười, không gật, chỉ nhìn ta một lúc rồi cúi xuống
 
 Trời sáng. Ta bước khỏi hậu sơn, ánh bình minh đầu tiên rọi lên vai áo rách.
 
-Sau lưng, cặp kiếm khẽ rung. “Ngươi đã sống qua đêm đầu tiên,” — kiếm linh nói, giọng yếu nhưng mang theo ý cười — “Và ngươi đã lên Luyện Khí tầng ba. Không tồi cho một kẻ ăn mày.”
+Sau lưng, cặp kiếm khẽ rung. “Ngươi đã sống qua đêm ấy,” — kiếm linh nói, giọng yếu nhưng mang theo ý cười — “Và ngươi đã lên *[cảnh giới của người chơi]*. Không tồi cho một kẻ ăn mày.”
 
 Ta khẽ cười. Bốn ngày trước, ta còn là kẻ co ro trong góc chợ, chẳng ai nhớ mặt. Giờ đây, ta đã có thực lực để đứng vững, có một cơ duyên mà không ai có, và một bí mật mà không ai biết.
 
@@ -796,7 +796,7 @@ Ta khẽ cười. Bốn ngày trước, ta còn là kẻ co ro trong góc chợ,
 
 👁️‍🗨️ 【Hệ thống】— lần cuối — “Chương một, kết thúc. Hồng Trần Kiếm đã nhận chủ.”
 
-Ta hít sâu, nhìn ánh bình minh sau núi. Thất Huyền trấn tan hoang nhưng chưa gục. Hàn Lập đã bắt đầu con đường của hắn. Còn ta — ta đã có cặp kiếm, có kiếm linh, và một cơ duyên mà kẻ khác cả đời không gặp.
+Ta hít sâu, nhìn ánh bình minh sau núi. Nơi này tan hoang nhưng chưa gục. Hàn Lập đã bắt đầu con đường của hắn. Còn ta — ta đã có cặp kiếm, có kiếm linh, và một cơ duyên mà kẻ khác cả đời không gặp.
 
 *Con đường phía trước… ta tự chọn.*
 

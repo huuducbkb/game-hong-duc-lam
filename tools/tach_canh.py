@@ -25,7 +25,7 @@ them("c1_d05", 0,
      """
 Ta bật ngửa ra sau, lưng đập vào cột miếu. Bụi rơi lả tả từ xà nhà xuống vai ta.
 
-“Ngươi là ai?” — ta hỏi, giọng vỡ ra như có ai bóp nghẹn cổ họng. “Sao lại nói trong đầu ta?”
+“Ngươi là ai?” — ta hỏi, giọng vỡ ra như có ai bóp nghẹn cổ họng. “Sao ngươi nói được? Kiếm mà biết nói?”
 
 Không ai đáp. Trong miếu chỉ có hai thanh kiếm nằm trên nền đá, lưỡi sáng lên dưới ánh trăng chéo qua mái rách.
 
@@ -99,13 +99,13 @@ them("c1_d15", 3,
      """
 Ta không nói. Ta không biết phải nói gì.
 
-Thay vào đó, ta tháo cái bầu nước ở thắt lưng ra, đưa tới trước mặt hắn. Bầu bằng gốm, đậy nắp, còn ấm. Ta đã hứng nó từ sáng, chưa uống ngụm nào.
+Thay vào đó, ta móc trong ngực áo ra một vò nước nhỏ nhặt được trong đám cháy, đưa tới trước mặt hắn. Vò bằng gốm, đậy nắp, còn ấm. Ta chưa uống ngụm nào.
 
-Hắn nhìn cái bầu, rồi nhìn ta. Một lúc lâu.
+Hắn nhìn cái vò, rồi nhìn ta. Một lúc lâu.
 
 Rồi hắn cầm lấy. Hắn uống — không vội, mà từng ngụm một, như người ta uống thứ quý giá.
 
-“Ngươi không sợ người,” — hắn nói, giọng khàn hơn trước. Rồi hắn đưa bầu lại, và im.
+“Ngươi không sợ người,” — hắn nói, giọng khàn hơn trước. Rồi hắn đưa vò lại, và im.
 """,
      "Nghe hắn nói tiếp")
 

@@ -8,6 +8,59 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Rà soát cốt truyện đợt 2 (Chương 1, nhánh tán tu) — sửa 21 lỗi
+
+Rà 32 đoạn nhánh tán tu Chương 1 (`c1_d*`). Nhánh này dùng **kiếm linh Hồng Trần**
+và **cặp kiếm** thay cho Tuyết Cơ / ngọc cốt — **dòng thời gian riêng**, không đối
+chiếu với nhánh tông môn.
+
+### Lỗi NẶNG (6)
+
+| Mã | Đoạn | Lỗi |
+|---|---|---|
+| N1 | `c1_d04c` | "lão què từng nhắc" về Đỗ Tam — quét `c1_d02`/`c1_d02b`: chữ "Đỗ Tam" **0 lần** |
+| N2 | `c1_d05` ↔ `c1_d06_0` | `d05` nói "**không phải** trong đầu ta", `d06_0` hỏi "sao nói **trong đầu** ta" |
+| N3 | `c1_d10` | "ba ngày nữa Dã Lang Bang tới" — nhưng `d02` nói còn 3 ngày, `d11` nói đêm thứ tư |
+| N4 | `c1_d04d` | Giọng nói "từ **hai thanh kiếm**" trong khi hộp **còn đóng nguyên**, chưa ai thấy kiếm |
+| N5 | `c1_d07` | Giao kèo "mượn **thân xác**" ≠ `d07b` "**đi giữa hồng trần**" — hai giao kèo, không bao giờ nhắc lại |
+| N6 | `c1_d16` | Câu gãy chữ: "một kẻ lang thang **nơi ta**" |
+
+### Lỗi VỪA (6)
+
+V1 `d04b` vào miếu hai lần · V2 `d07` kiếm linh tự giới thiệu lần hai ·
+V3 `d16_3` bầu nước mọc từ hư không (quét 32 đoạn: chữ "bầu" chỉ có ở đây) ·
+V4 `d14b` lựa chọn hứa "nghỉ" nhưng không nghỉ + câu thoại trơ trọi không rõ ai nói ·
+V5 `d14` sai địa danh ("Thất Huyền trấn" trong khi đứng ở Thất Huyền Môn) ·
+V6 `d12` đứa bé được cứu rồi biến mất.
+
+### Lỗi NHẸ (5)
+
+L1 `d09` "cặp kiếm linh" → "cặp kiếm" · L2 `d08` "nâng cằm" → "nâng tay" ·
+L3 `d17` "Luyện Khí tầng ba" viết cứng → `{canh_gioi}` · L4 `d17` "đêm đầu tiên"
+(kỳ thực đã 4 ngày) → "đêm ấy" · L5 `d15` "siết tay áo" → "siết cán kiếm".
+
+### Sếp chọn lại 2 chỗ
+
+Đề xuất đầu của em cho N5 và V6 bị sếp bác vì **thay hình ảnh cụ thể bằng thứ trừu
+tượng** ("một chỗ đứng giữa hồng trần", "đẩy nó vào gầm nhà" — đọc không hiểu).
+Sếp chọn: **N5 = B** (kiếm linh muốn *nhìn hồng trần một lần nữa*, người chơi
+*mang y theo*) — trả lời được "kiếm linh mạnh vậy sao cần ta". **V6 = A** (trao đứa
+bé cho một người đàn bà trong hẻm).
+
+### Sót cùng loại, đã sửa
+
+`c1_d17` câu kết cũng ghi "Thất Huyền trấn tan hoang" — cùng bệnh V5, đổi theo đúng
+chữ sếp đã duyệt: "Nơi này tan hoang nhưng chưa gục."
+
+**Còn 1 chỗ chưa sửa, chờ sếp:** `c1_d04c` có *"Ba ngày nữa Dã Lang Bang tới"* —
+đúng ở ngày 1 nhưng sai nếu người chơi đi đường quan sát (đã sang ngày 2). Cùng bệnh
+N3 nhưng khác đoạn.
+
+**Máy sinh:** `tools/tach_canh.py` chứa 4 câu trong số này — đã sửa cả máy sinh.
+
+**Test:** Python **522 đạt / 1 hỏng** (chỉ chốt bàn giao — chính mục này), JS
+**396 đạt / 0 hỏng**. Hai tệp JSON khớp md5.
+
 ## 2026-11-17 · Rà soát cốt truyện đợt 1 (Chương 1, nhánh tông môn) — sửa 13 lỗi
 
 Sếp yêu cầu rà toàn bộ Chương 1 & 2 tìm **đoạn văn vô nghĩa**. Chốt bộ **20 tiêu chí**

@@ -6,6 +6,32 @@
 
 ---
 
+## ✅ XONG 2026-11-17 (tiếp 15) — Rà soát đợt 2: Chương 1 nhánh tán tu
+
+- [x] **21 lỗi đã sửa**: 6 NẶNG, 6 VỪA, 5 NHẸ + 1 sót cùng loại (`c1_d17`).
+- [x] **NẶNG**: N1 "lão què từng nhắc" Đỗ Tam (kiểm: 0 lần) · N2 giọng nói "trong
+      đầu" vs "từ hai thanh kiếm" · N3 "ba ngày nữa" phá mốc thời gian · N4 giọng
+      nói từ hai thanh kiếm khi hộp còn đóng · N5 hai giao kèo khác nhau ·
+      N6 câu gãy "nơi ta".
+- [x] **VỪA**: V1 vào miếu hai lần · V2 kiếm linh giới thiệu lần hai · V3 bầu nước
+      từ hư không · V4 hứa nghỉ mà không nghỉ · V5 sai địa danh · V6 đứa bé bị bỏ lửng.
+- [x] **NHẸ**: L1 "cặp kiếm linh" · L2 "nâng cằm" · L3 `{canh_gioi}` (sếp chốt a) ·
+      L4 "đêm đầu tiên" · L5 "siết tay áo".
+- [x] **Sếp chọn**: N5 = B (kiếm linh muốn nhìn hồng trần, người chơi mang y theo) ·
+      V6 = A (trao đứa bé cho người đàn bà trong hẻm).
+- [x] **Sửa cả máy sinh** `tools/tach_canh.py` (4 câu).
+- [x] **Xuất lại bản thảo**, 2 tệp JSON khớp md5.
+- [x] **Test**: Python **522/523** (chỉ chốt bàn giao), JS **396/396**.
+
+- [ ] **Chờ sếp chốt**: `c1_d04c` còn *"Ba ngày nữa Dã Lang Bang tới"* — đúng ở
+      ngày 1, sai nếu đi đường quan sát (sang ngày 2). Cùng bệnh N3, khác đoạn.
+- [ ] **Đợt 3** — Chương 2, nhánh tông môn (79 đoạn)
+- [ ] **Đợt 4** — Chương 2, nhánh tán tu (87 đoạn)
+- [ ] Tạo `tai-lieu/LOI-DA-SUA.md` + mục trong `AGENTS.md`
+- [ ] Thêm trường `tom_tat` + ô gập trong play.html (242 đoạn)
+
+---
+
 ## ✅ XONG 2026-11-17 (tiếp 14) — Rà soát cốt truyện đợt 1: Chương 1 nhánh tông môn
 
 - [x] **Chốt quy trình**: 20 tiêu chí kiểm lỗi, 3 mức NẶNG/VỪA/NHẸ, 4 đợt theo nhánh.
