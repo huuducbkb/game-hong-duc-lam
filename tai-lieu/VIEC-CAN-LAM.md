@@ -6,6 +6,31 @@
 
 ---
 
+## ✅ XONG 2026-11-17 (tiếp 14) — Rà soát cốt truyện đợt 1: Chương 1 nhánh tông môn
+
+- [x] **Chốt quy trình**: 20 tiêu chí kiểm lỗi, 3 mức NẶNG/VỪA/NHẸ, 4 đợt theo nhánh.
+      Chỉ **liệt kê + đề xuất**, sếp duyệt từng dòng mới sửa.
+- [x] **Đợt 1 xong**: rà 44 đoạn nhánh tông môn Chương 1 → **13 lỗi đã sửa**
+      (6 NẶNG, 4 VỪA, 2 NHẸ + 1 lỗi N6 phát sinh).
+- [x] **NẶNG**: N1 `c1_p08b` + N2 `c1_p19` + N6 `c1_p09c` (nhắc "gã to con" dù
+      không phải ai cũng gặp) · N3 `c1_p09c` "chưa đầy một ngày" · N4 `c1_p09`
+      Tuyết Cơ tự giới thiệu lần hai · N5 `c1_p09` nàng biết chuyện Hàn Lập lén học.
+- [x] **VỪA**: V1 đoản đao từ hư không · V2 "sinh cơ" → "dương khí" · V3 câu hỏi bị
+      bỏ lơ · V5 Hàn Lập phàm nhân mà cảm nhận được ngọc cốt.
+- [x] **NHẸ**: L1 "nhặt lá" → "bó thuốc" · L3 thêm "cuối cùng trong túi".
+- [x] **Sếp bác**: V4 giữ nguyên "tới sớm hơn ta nghĩ" (cảnh đã ngầm nói tới sớm) ·
+      N5b sửa "tim ta thắt lại" → **"ta giật mình"**.
+- [x] **Xuất lại bản thảo** bằng `tools/export_ban_thao.py 1`.
+- [x] **Test**: Python **522/523** (chỉ chốt bàn giao), JS **396/396**.
+
+- [ ] **Đợt 2** — Chương 1, nhánh tán tu (32 đoạn)
+- [ ] **Đợt 3** — Chương 2, nhánh tông môn (79 đoạn)
+- [ ] **Đợt 4** — Chương 2, nhánh tán tu (87 đoạn)
+- [ ] Tạo `tai-lieu/LOI-DA-SUA.md` + mục trong `AGENTS.md`
+- [ ] Thêm trường `tom_tat` (ô gập "▸ Tóm tắt cảnh này") cho cả 242 đoạn
+
+---
+
 ## ✅ XONG 2026-11-17 (tiếp 13) — Thay cảnh song tu bằng bản thứ hai
 
 - [x] **Thay hẳn** phần kể `c1_p10b` bằng bản mới sếp gửi (20 đoạn). Bản trước (13

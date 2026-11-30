@@ -3,7 +3,7 @@
 
 > **Tóm tắt:** Người chơi xuyên không tới Thất Huyền trấn ngay trước khi Dã Lang Bang tập kích Thất Huyền Môn. Trong hỗn loạn, lần đầu chạm mặt Hàn Lập — khi đó còn là một tạp dịch đệ tử gầy gò, ít nói.
 
-*Nhánh này gồm 41 đoạn.*
+*Nhánh này gồm 44 đoạn.*
 
 **Sơ đồ nhánh** — cùng một nhánh, nhưng rẽ thành nhiều hướng; mỗi hướng là một cách gặp cơ duyên riêng:
 
@@ -16,7 +16,7 @@ c1_p01  c1_p02   ← rẽ 3 hướng
   └─ ③ Lân la hỏi chuyện, dò la tin tức Dã Lang Bang
   │     c1_p05 · c1_p05b · c1_p05c
   ↓
-  Hội tụ → c1_p07 · c1_p08 · c1_p08b · c1_p09 · …   (mọi đường dùng chung)
+  Hội tụ → c1_p07 · c1_p08_1 · c1_p08_0 · c1_p08 · …   (mọi đường dùng chung)
 ```
 
 > Các đoạn có nhãn **[ĐƯỜNG ①/②/③]** là đường riêng — người chơi chỉ đi MỘT đường. Đoạn không nhãn là dùng chung.
@@ -172,9 +172,9 @@ Giữa lúc thu quyền, ta chợt thấy một vệt sáng mờ nhạt lóe lê
 
 Ta quỳ xuống, gạt lớp lá mục. Đất mềm, tơi như vừa được ai xới. Móng tay ta cào xuống vài tấc, chạm phải một vật lạnh buốt — cứng như đá mà trơn như ngọc.
 
-Một khối ngọc cốt nằm sâu trong đất, ánh sáng mờ nhạt chớp lên rồi tắt. Trong khoảnh khắc, ta thoáng thấy một bóng người mờ ảo bên trong — dáng nữ, tóc dài, nhưng không kịp nhìn rõ. Rồi khối ngọc bỗng **ấm lên** trong lòng bàn tay ta, như có mạch đập riêng.
+Một khối ngọc cốt nằm sâu dưới rễ cây, ánh sáng mờ nhạt chớp lên rồi tắt. Thoáng một cái, ta thấy trong đó có bóng người — dáng nữ, tóc dài buông, nhưng mờ quá, không kịp nhìn rõ. Rồi khối ngọc **ấm lên** trong lòng bàn tay ta, nóng dần như có mạch máu riêng.
 
-*Thứ này… không phải phàm vật.* Ta ngồi giữa bóng tối, khối ngọc trong tay, không biết nên mừng hay nên sợ.
+*Thứ này… không phải phàm vật.* Ta ngồi bệt xuống đất lạnh, ôm khối ngọc trong tay, trong lòng mừng sợ lẫn lộn.
 
 👁️‍🗨️ 【Hệ thống】“Cơ duyên… đã tới.”
 
@@ -196,11 +196,13 @@ Một khối ngọc cốt nằm sâu trong đất, ánh sáng mờ nhạt chớp
 
 Ta vội vàng lấp đất lại, tay run đến mức lá mục văng cả ra ngoài. *Không phải của ta. Không nên dính vào.* Ta tự nhủ, rồi lặng lẽ quay về tân xá.
 
-Nhưng đêm ấy, ta không sao ngủ được. Trong giấc mơ chập chờn, một bóng người nữ hiện lên, mờ ảo như sương, giọng nói như rót mật vào tai: “Ngươi… đã chạm vào ta rồi.”
+Đêm ấy, ta nằm co ro trên phản gỗ, mắt nhắm mà lòng không yên. Vừa chợp được một chút, ta đã thấy vệt sáng xanh dưới gốc cổ thụ chớp lên như đang gọi tên ta. Rồi một giọng nữ rất khẽ, mềm như tơ, luồn vào giấc ngủ: “Ngươi… đã chạm vào ta rồi. Đừng bỏ ta lại.”
 
-Ta choàng tỉnh, mồ hôi ướt đẫm lưng áo. *Không thể nào.* Nhưng tiếng gọi ấy vẫn vang vọng, kéo ta ra khỏi chăn, kéo ta lê bước trở lại sân sau giữa đêm.
+Ta choàng tỉnh. Áo ướt đẫm mồ hôi, tay vẫn còn run. *Không thể nào.* Nhưng tiếng gọi ấy vẫn vang vọng trong đầu, dai dẳng như mùi hương chưa tan.
 
-Ta đào lên. Khối ngọc vẫn nằm đó dưới gốc cổ thụ, ánh sáng mờ nhạt như đang chờ ta. Lần này, ta không chôn nữa.
+Ta không sao ngủ lại được. Càng cố quên, chân ta càng như tự kéo về phía sân sau — nơi gốc cổ thụ già đứng im giữa bóng tối, chờ ta như thể nó chưa từng bị ai đào lên.
+
+Ta quỳ xuống, đào lại chỗ cũ. Đất vẫn tơi như vừa được ai xới. Khối ngọc nằm đó, ánh sáng mờ nhạt như đang thở. Lần này, ta không chôn nữa.
 
 **Lựa chọn:**
 
@@ -245,7 +247,7 @@ Ta không kìm được. “Tiền bối thấy ở vãn bối… điều gì kh
 
 Mạc Đại Phu ngừng tay bó thuốc. Ông nhìn ta một lúc lâu, ánh mắt già nua mà sâu như giếng cổ. “Ta làm y mấy chục năm,” — ông chậm rãi nói — “Người bị thương thì ta nhìn ra ngay. Nhưng ngươi… không giống kẻ bị thương.”
 
-Ta nuốt khan, không dám hỏi thêm. Ông cũng không nói gì nữa, chỉ lặng lẽ bó tiếp nắm thuốc trong tay. Ta đành ngồi xuống bên cạnh, phụ ông nhặt lá.
+Ta nuốt khan, không dám hỏi thêm. Ông cũng không nói gì nữa, chỉ lặng lẽ bó tiếp nắm thuốc trong tay. Ta đành ngồi xuống bên cạnh, phụ ông bó thuốc.
 
 **Lựa chọn:**
 
@@ -285,9 +287,9 @@ Ta cùng Mạc Đại Phu ngồi bó thuốc. Ông lão nói chuyện rời rạ
 
 Mạc Đại Phu khẽ gật gù, không nói thêm. Ông đứng dậy, chỉ vào góc vườn: “Chỗ đó có mấy luống cỏ dại, ngươi nhổ giúp ta. Tay chân lanh lẹ chút.”
 
-Ta cúi xuống nhổ cỏ. Móng tay ta cào vào lớp rêu ẩm, rồi bỗng chạm phải một vật lạnh buốt — cứng như đá mà trơn như ngọc. Ta giật mình rụt tay lại.
+Ta cúi xuống nhổ cỏ. Móng tay ta cào vào lớp rêu ẩm, rồi bỗng chạm phải một vật cứng, nhẵn và lạnh — không giống đá cuội trong vườn chút nào. Ta giật mình rụt tay lại.
 
-Một khối ngọc cốt nằm sâu trong đất, ánh sáng mờ nhạt chớp lên rồi tắt. Trong khoảnh khắc, ta thoáng thấy một bóng người mờ ảo bên trong — dáng nữ, tóc dài, nhưng không kịp nhìn rõ. Rồi khối ngọc bỗng **ấm lên** trong lòng bàn tay ta, như có mạch đập riêng.
+Dưới lớp rêu ấy là một khối ngọc, ánh sáng bên trong chớp lên một cái rồi tắt. Ta kịp thấy một bóng nữ mờ ảo, tóc dài, rồi nó tan đi như hơi nước. Ngay sau đó, khối ngọc **ấm lên** trong tay ta, ấm một cách lạ lùng giữa buổi sớm còn sương.
 
 Ta vội liếc về phía Mạc Đại Phu. Ông lão vẫn cúi bó thuốc, tay thoăn thoắt, mặt không đổi sắc. *Ông ấy không cảm nhận được… hay là giả vờ không cảm nhận?*
 
@@ -309,15 +311,15 @@ Ta vội liếc về phía Mạc Đại Phu. Ông lão vẫn cúi bó thuốc, t
 
 *Ảnh:* `vườn thuốc, đêm, trăn trở`
 
-Ta vội vàng lấp đất lại, tay run đến mức rêu văng cả ra ngoài. *Không phải của ta. Không nên dính vào.* Ta tự nhủ như vậy, rồi cúi đầu bó thuốc tiếp cho xong.
+Ta vội vàng lấp đất lại, tay run đến mức rêu văng cả ra ngoài. *Không phải của ta. Không nên dính vào.* Ta tự nhủ như vậy, rồi cúi đầu bó thuốc tiếp cho xong, không dám nhìn về phía luống cỏ.
 
-Mạc Đại Phu rời vườn khi trời sẩm tối. Ta cũng lặng lẽ trở về tân xá. Nhưng đêm ấy, ta không sao ngủ được.
+Mạc Đại Phu rời vườn khi trời sẩm tối. Ta cũng lặng lẽ trở về tân xá. Nhưng đêm ấy, mùi cam thảo và đương quy cứ vương mãi nơi mũi, trộn lẫn với một mùi lạ khác — mùi hoa đêm ngọt mà lạnh, thứ mùi ta ngửi thấy đúng lúc chạm vào khối ngọc.
 
-Trong giấc mơ chập chờn, một bóng người nữ hiện lên, mờ ảo như sương, giọng nói như rót mật vào tai: “Ngươi… đã chạm vào ta rồi.”
+Ta trằn trọc tới nửa đêm. Trong cơn mơ màng, ta thấy mình ngồi giữa vườn thuốc, tay bới đất, còn Mạc Đại Phu đứng sau lưng lặng nhìn — nhưng khi ta quay lại thì chẳng có ai.
 
-Ta choàng tỉnh, mồ hôi ướt đẫm lưng áo. *Không thể nào.* Nhưng tiếng gọi ấy vẫn vang vọng, kéo ta ra khỏi chăn, kéo ta lê bước trở lại vườn thuốc giữa đêm.
+Ta bật dậy, mồ hôi ướt trán. *Ông ấy có biết không?* Câu hỏi ấy day dứt hơn cả nỗi sợ. Rồi chân ta đã tự bước ra khỏi tân xá, về phía vườn thuốc.
 
-Ta đào lên. Khối ngọc vẫn nằm đó, ánh sáng mờ nhạt như đang chờ ta. Lần này, ta không chôn nữa.
+Ta quỳ xuống luống cỏ, đào lên. Khối ngọc vẫn nằm đó, ánh sáng mờ nhạt như đang chờ. Lần này, ta không chôn nữa.
 
 **Lựa chọn:**
 
@@ -331,7 +333,7 @@ Ta đào lên. Khối ngọc vẫn nằm đó, ánh sáng mờ nhạt như đang
 
 *Ảnh:* `quán nước, dò tin, giang hồ`
 
-Ta lân la tới quán nước đầu trấn, nơi khách giang hồ tụ tập. Chỉ cần mấy đồng bạc lẻ, ta được ngồi ở góc tối và nghe ngóng.
+Ta lân la tới quán nước đầu trấn, nơi khách giang hồ tụ tập. Chỉ cần mấy đồng bạc lẻ cuối cùng trong túi, ta được ngồi ở góc tối và nghe ngóng.
 
 “Dã Lang Bang dạo này động tĩnh lạ lắm,” — một gã đàn ông râu quai nón hạ giọng. “Chúng kéo tới mấy trăm người, dòm ngó Thất Huyền Môn suốt mấy tháng rồi. Cầm đầu là Hùng Bá — tay đao nặng trịch, nổi tiếng tàn độc.”
 
@@ -367,11 +369,11 @@ Khe núi nằm khuất sau một vách đá, hẹp và sâu, quanh năm ẩm ư�
 
 Rồi ta thấy nó — một vệt sáng xanh mờ nhạt chớp lên từ đám rêu ướt nơi vách khe, chớp một cái rồi tắt. Ta nín thở, men theo vách đá tới chỗ ấy.
 
-Đất nơi đó mềm và tơi, như vừa được ai xới lên. Ta quỳ xuống, đào bới. Móng tay cào xuống vài tấc, chạm phải một vật lạnh buốt — cứng như đá mà trơn như ngọc.
+Đất chỗ đó tơi xốp lạ thường, như có bàn tay nào vừa xới lên rồi lấp vội. Ta quỳ xuống, bới từng lớp rêu. Đào tới gang tay thứ ba, đầu ngón ta chạm một vật lạnh buốt, nhẵn bóng không giống sỏi đá.
 
-Một khối ngọc cốt nằm sâu trong đất, ánh sáng mờ nhạt chớp lên rồi tắt. Trong khoảnh khắc, ta thoáng thấy một bóng người mờ ảo bên trong — dáng nữ, tóc dài, nhưng không kịp nhìn rõ. Rồi khối ngọc bỗng **ấm lên** trong lòng bàn tay ta, như có mạch đập riêng.
+Trong hốc đất ấy có một khối ngọc, bên trong mờ mờ một dáng người. Ta còn chưa kịp định thần thì nó đã **ấm lên** trong lòng bàn tay, ấm như hơi thở của một người đang ngủ.
 
-*Thứ này… không phải phàm vật.* Ta ngồi giữa khe núi tối tăm, khối ngọc trong tay, không biết nên mừng hay nên sợ.
+*Không phải đồ phàm trần.* Ta ngồi giữa khe núi tối om, hai tay ôm khối ngọc, nghe rõ tiếng tim mình đập.
 
 👁️‍🗨️ 【Hệ thống】“Cơ duyên… đã tới.”
 
@@ -389,13 +391,15 @@ Một khối ngọc cốt nằm sâu trong đất, ánh sáng mờ nhạt chớp
 
 *Ảnh:* `hậu sơn, khe núi, trăn trở`
 
-Ta vội vàng lấp đất lại, tay run đến mức rêu văng cả ra ngoài. *Không phải của ta. Không nên dính vào.* Ta tự nhủ, rồi lặng lẽ theo đường mòn trở về tân xá.
+Ta vội vàng lấp đất lại, tay run đến mức rêu văng cả ra ngoài. *Không phải của ta. Không nên dính vào.* Ta tự nhủ, rồi men theo vách đá trở về tân xá.
 
-Nhưng đêm ấy, ta không sao ngủ được. Trong giấc mơ chập chờn, một bóng người nữ hiện lên, mờ ảo như sương, giọng nói như rót mật vào tai: “Ngươi… đã chạm vào ta rồi.”
+Đêm ấy, ta không sao ngủ được. Gió lùa qua khe cửa nghe như tiếng ai đó thở dài — đúng cái âm thanh ta đã nghe nơi miệng khe núi. Mỗi cơn gió qua, lòng ta lại nặng thêm một chút, như có sợi dây vô hình buộc ta vào chỗ ấy.
 
-Ta choàng tỉnh, mồ hôi ướt đẫm lưng áo. *Không thể nào.* Nhưng tiếng gọi ấy vẫn vang vọng, kéo ta ra khỏi chăn, kéo ta lê bước trở lại khe núi sau hậu sơn giữa đêm.
+Ta trở mình, đếm từng nhịp thở. *Chỉ là trùng hợp. Chỉ là tiếng gió.* Nhưng tới khi trăng xuống thấp, ta đã đứng dậy, mở cửa, lẻn ra ngoài mà không nhớ mình quyết định từ lúc nào.
 
-Ta đào lên. Khối ngọc vẫn nằm đó nơi vách khe, ánh sáng mờ nhạt như đang chờ ta. Lần này, ta không chôn nữa.
+Con đường mòn ra hậu sơn đêm ấy sao mà ngắn. Khe núi vẫn hẹp, vẫn sâu, vẫn lạnh như nuốt chửng tiếng bước chân. Ta quỳ xuống chỗ vách đá, đào bới.
+
+Khối ngọc vẫn nằm nguyên đó, ánh sáng mờ nhạt như đang đợi. Lần này, ta không chôn nữa.
 
 **Lựa chọn:**
 
@@ -428,8 +432,50 @@ Một giọng nữ vang lên, mềm như tơ, nhưng lạnh như băng: “Ngư�
 **Lựa chọn:**
 
 - Lùi lại, hỏi thân phận: “Ngươi là ai? Sao ở trong ngọc?”  
-  → `c1_p08`
+  → `c1_p08_0`
 - Im lặng quan sát, chờ nàng nói tiếp  
+  → `c1_p08_1`
+
+---
+
+### Đoạn `c1_p08_1` — Tân xá — đêm, khối ngọc phát sáng
+
+*Ảnh:* `ngọc cốt, đối thoại, bí ẩn`
+
+Ta không lùi, cũng không hỏi. Ta ngồi im, khối ngọc trên lòng bàn tay, mắt không rời bóng người trong ấy.
+
+Nàng cũng không nói. Hai bên im, và trong cái im ấy, khối ngọc sáng lên nhấp nháy như có mạch đập.
+
+Rồi nàng nghiêng đầu.
+
+“Ngươi không sợ người,” — nàng nói, giọng như rót mật. — “Ta đợi ngươi hỏi, mà ngươi ngồi im. Người ta thường thấy lạ thì hỏi trước.”
+
+“Ta không biết phải hỏi gì.” — ta nói thật.
+
+“Vậy thì để ta mở lời.” — Nàng nhìn ta, mắt sáng lên. — “Ngươi có biết mình đang cầm thứ gì trong tay không?”
+
+**Lựa chọn:**
+
+- Nghe nàng nói  
+  → `c1_p08`
+
+---
+
+### Đoạn `c1_p08_0` — Tân xá — đêm, khối ngọc phát sáng
+
+*Ảnh:* `ngọc cốt, đối thoại, bí ẩn`
+
+Ta lùi lại một bước, lưng chạm vào vách gỗ.
+
+“Ngươi… ngươi là ai? Sao lại ở trong khối ngọc này?”
+
+Nàng không bước ra khỏi khối ngọc, chỉ nghiêng đầu nhìn ta. Đôi mắt nàng sáng như sao, nhưng sâu hun hút như vực thẳm.
+
+“Ngươi hỏi ta trước à.” — Nàng khẽ cười, một nụ cười không ấm. — “Kẻ lạc vào đây thường sợ đến mức không hỏi được gì.”
+
+**Lựa chọn:**
+
+- Nghe nàng nói  
   → `c1_p08`
 
 ---
@@ -438,11 +484,7 @@ Một giọng nữ vang lên, mềm như tơ, nhưng lạnh như băng: “Ngư�
 
 *Ảnh:* `ngọc cốt, đối thoại, bí ẩn`
 
-Ta lùi lại một bước, lưng chạm vào vách gỗ. “Ngươi… ngươi là ai? Sao lại ở trong khối ngọc này?”
-
-Nàng không bước ra khỏi khối ngọc, chỉ nghiêng đầu nhìn ta. Đôi mắt nàng sáng như sao, nhưng sâu hun hút như vực thẳm.
-
-“Ta hỏi ngươi trước — ngươi là ai?” — nàng nói, rồi khẽ nhíu mày, như đang lắng nghe thứ gì đó trong ta. “Lạ thật… Hồn phách ngươi không giống người ở đây. Nó sạch — sạch đến lạ. Như thể ngươi vừa mới sinh ra, mà cũng như thể… đã sống ở một nơi rất xa.”
+Ta chưa kịp trả lời, nàng đã hỏi ngược. “Trước hết — ngươi là ai?” — nàng nói, rồi khẽ nhíu mày, như đang lắng nghe thứ gì đó trong ta. “Lạ thật… Hồn phách ngươi không giống người ở đây. Nó sạch — sạch đến lạ. Như thể ngươi vừa mới sinh ra, mà cũng như thể… đã sống ở một nơi rất xa.”
 
 *Nàng cảm nhận được.* Tim ta đập mạnh. *Nhưng nàng chỉ biết hồn ta khác thường — nàng không biết ta từ đâu tới. Không được để nàng biết.*
 
@@ -471,7 +513,7 @@ Nàng im lặng một lúc lâu, rồi khẽ cười. Nụ cười ấy không �
 
 Tuyết Cơ không giận. Nàng chỉ đưa bàn tay lên, và khối ngọc trong tay ta nóng ran. Một luồng khí ấm chảy dọc cánh tay ta, rồi tới tận tim.
 
-Ta giật mình nhìn xuống. Vết bầm tím trên vai — thứ mà gã to con gây ra lúc chiều — đang mờ dần, da thịt lành lại. *Nàng… đang chữa cho ta?*
+Ta giật mình nhìn xuống. Vết bầm nơi vai — dấu vết của mấy ngày đầu ở cái môn phái này — đang mờ dần, da thịt lành lại. *Nàng… đang chữa cho ta?*
 
 “Nếu ta muốn hại ngươi,” — nàng nói, giọng nhẹ như không — “thì ngươi đã chết từ lúc chạm vào ngọc.”
 
@@ -490,7 +532,7 @@ Ta buông khối ngọc xuống lòng bàn tay, thở dài. “Được. Nói đ
 
 *Ảnh:* `Tuyết Cơ, Hợp Hoan Tông, song tu`
 
-“Ta là Tuyết Cơ,” — nàng bắt đầu, giọng như kể một câu chuyện đã cũ ngàn năm — “Nội môn đệ tử Hợp Hoan Tông, một trong những tông môn song tu nổi tiếng nhất Cửu Châu.”
+“Ngươi đã biết ta là ai rồi,” — nàng nói, giọng như kể một câu chuyện đã cũ ngàn năm — “Nhưng ngươi chưa biết Hợp Hoan Tông là gì. Một trong những tông môn song tu nổi tiếng nhất Cửu Châu.”
 
 “Song tu?” — ta nhíu mày.
 
@@ -506,9 +548,9 @@ Ta nuốt khan. *Song tu với một kẻ trong ngọc.*
 
 “Tu luyện?” — ta sửng sốt. “Nhưng… đây là môn phái võ lâm. Trong môn không ai tu tiên cả.”
 
-“Đúng vậy,” — nàng nghiêng người tới gần, hơi thở thơm mùi hoa đêm phả vào mặt ta — “Cho nên đây sẽ là bí mật của riêng ngươi. Giống như gã đệ tử gầy gò kia lén học công pháp của Mạc Đại Phu vậy.”
+“Đúng vậy,” — nàng nghiêng người tới gần, hơi thở thơm mùi hoa đêm phả vào mặt ta — “Cho nên đây sẽ là bí mật của riêng ngươi. Giống như kẻ gầy gò kia vậy — ta ngửi được mùi lạ trên hắn, dù hắn giấu kín đến đâu.”
 
-*Hàn Lập.* Tim ta thắt lại. Nàng biết cả chuyện đó.
+*Hàn Lập.* Ta giật mình. Nàng đã đánh hơi ra hắn.
 
 “Thế nào?” — nàng hỏi, giọng vẫn nhẹ như tơ. “Dám ký không?”
 
@@ -529,7 +571,7 @@ Ta nuốt khan. *Song tu với một kẻ trong ngọc.*
 
 Tuyết Cơ nhìn ta, trong mắt có chút hứng thú. “Ngươi khác đám phàm nhân ngoài kia. Ít ra còn biết hỏi trước khi bán mạng.”
 
-“Ta cần dương khí,” — nàng nói thẳng — “Mỗi lần song tu, ta hút một phần sinh cơ của ngươi để vá nguyên thần. Ngươi yếu thì ta lấy ít, ngươi mạnh thì ta lấy nhiều.”
+“Ta cần dương khí,” — nàng nói thẳng — “Mỗi lần song tu, ta hút một phần dương khí của ngươi để vá nguyên thần. Ngươi yếu thì ta lấy ít, ngươi mạnh thì ta lấy nhiều.”
 
 “Rồi sau đó?”
 
@@ -556,18 +598,19 @@ Ta im lặng, nhìn khối ngọc trong lòng bàn tay. Ánh sáng bên trong n�
 
 *Một phần dương khí.* Nàng nói nhẹ như không. Nhưng ta hiểu: đó là một phần sinh mệnh của ta, lấy đi mỗi lần nàng hồi phục, không lấy lại được. Mỗi lần nàng mạnh lên, là một lần ta yếu đi.
 
-Ta nhớ lại khuôn mặt mình trong gương nước đêm qua — gầy gò, xanh xao, mắt thâm quầng vì thiếu ngủ. Ta mới xuyên tới đây chưa đầy một ngày. Vậy mà đã phải đem mạng mình ra đặt cược.
+Ta nhớ lại khuôn mặt mình trong gương nước đêm qua — gầy gò, xanh xao, mắt thâm quầng vì thiếu ngủ. Ta mới xuyên tới đây, chưa kịp hiểu gì. Vậy mà đã phải đem mạng mình ra đặt cược.
 
 *Còn cách nào khác không?*
 
-Ta nghĩ tới gã to con ở sân tập. Nghĩ tới Dã Lang Bang đang kéo tới. Nghĩ tới cái chết đang chờ kẻ yếu trong trận đại chiến kia. Không. Không có cách nào khác.
+Ta nghĩ tới cái sân tập, nơi ta là kẻ yếu nhất trong đám đệ tử. Nghĩ tới Dã Lang Bang đang kéo tới. Nghĩ tới cái chết đang chờ kẻ yếu trong trận đại chiến kia. Không. Không có cách nào khác.
 
 Ta hít một hơi thật sâu, rồi chậm rãi ngẩng đầu lên. *Kẻ yếu không có quyền lựa chọn. Nhưng kẻ dám đánh đổi — thì có.*
 
 **Lựa chọn:**
 
 - “Ta ký.”  
-  → `c1_p10`
+  → `c1_p10`  
+  ✦ mở cờ: tuyet_co_khe_uoc
 
 ---
 
@@ -769,9 +812,9 @@ Ta đưa tay chạm vào ngọc cốt, cảm nhận mạch đập yếu ớt bê
 
 Tiếp theo là tiếng hét, tiếng cháy, tiếng đao chạm đao. Cổng đông Thất Huyền Môn bùng lên ánh lửa. Qua khe cửa, ta thấy bóng người chạy tán loạn, đệ tử ngã xuống như rạ.
 
-“Dã Lang Bang tới sớm hơn ta nghĩ,” — Tuyết Cơ nói, giọng nghiêm lại — “Ngươi mới tầng hai, đủ để sống, nhưng không đủ để thắng. Nhớ kỹ: giấu tu vi, chỉ dùng võ công phàm nhân trước mặt người khác.”
+“Dã Lang Bang tới sớm hơn ta nghĩ,” — Tuyết Cơ nói, giọng nghiêm lại — “Ngươi mới *[cảnh giới của người chơi]*, đủ để sống, nhưng không đủ để thắng. Nhớ kỹ: giấu tu vi, chỉ dùng võ công phàm nhân trước mặt người khác.”
 
-Ta đứng dậy, nắm chặt thanh đoản đao nhặt được. Trong người ta, luồng linh khí mới tu luyện chảy mạnh hơn. *Lần này, ta không chạy trốn nữa.*
+Ta đứng dậy, nắm chặt thanh đoản đao vừa nhặt dưới xác một tên địch. Trong người ta, luồng linh khí mới tu luyện chảy mạnh hơn. *Lần này, ta không chạy trốn nữa.*
 
 Trước mặt ta, con đường rẽ làm hai: một hướng ra cổng đông, nơi trận đánh dữ dội nhất; một hướng về phía tiếng kêu cứu vang lên trong khói lửa.
 
@@ -930,7 +973,7 @@ Thất Huyền Môn vẫn chưa gục, nhưng tổn thất nặng nề. Giữa �
 
 *Ta đã sống qua đêm nay.* Nhưng trong lòng ta không có chút vui mừng nào. Ta chỉ thấy rõ hơn bao giờ hết: kẻ yếu không có chỗ đứng trong thế giới này.
 
-Mạc Đại Phu lặng lẽ đi qua đám đông, tay xách hòm thuốc, cứu chữa người bị thương. Khi ngang qua ta, ông dừng lại, nhìn ta một lúc lâu.
+Mạc Đại Phu lặng lẽ đi qua đám đông, tay xách hòm thuốc, cứu chữa người bị thương. Khi ngang qua ta, ông dừng lại, nhìn ta một lúc lâu. Áo ông ướt một mảng sẫm màu bên ngực trái — nhưng tay ông vẫn vững, vẫn bó thuốc, vẫn cúi xuống với người nằm dưới đất.
 
 “Ngươi sống sót… là tốt,” — ông khẽ nói. Rồi ông mở hòm thuốc, lấy ra một gói giấy nhỏ, đưa cho ta. “Cầm lấy. Thuốc phòng thân — cần thì dùng.”
 
@@ -950,8 +993,42 @@ Trong đám người qua lại, một bóng dáng gầy gò lặng lẽ bước 
   → `c1_p17`  
   ✦ sinh lực +10; mở cờ: mac_dai_phu_tang_thuoc; nhận: Gói thuốc phòng thân
 - Về tân xá, tìm chỗ nghỉ lấy sức  
+  → `c1_p16b`  
+  ✦ sinh lực +18; mở cờ: mac_dai_phu_tang_thuoc; nhận: Gói thuốc phòng thân
+
+---
+
+### Đoạn `c1_p16b` — Tân xá — một mình trong đêm
+
+*Ảnh:* `tân xá, đêm, mệt, ngọc cốt`
+
+Ta quay lưng lại đám người đang khiêng xác, men theo bức tường đổ trở về tân xá.
+
+Tân xá cũng chẳng còn nguyên vẹn. Mái ngói thủng một mảng, gió lùa qua khe hở, thổi tro bay lả tả trên nền đất. Vài người bị thương nằm la liệt, tiếng rên khe khẽ, đứt quãng.
+
+Ta ngồi xuống bậc cửa, lưng tựa vào cột gỗ. Toàn thân đau nhức, hai chân run lên vì mệt. Ta nhắm mắt lại, chỉ định nghỉ một chốc.
+
+Trong vạt áo, khối ngọc cốt khẽ ấm lên.
+
+“Ngồi đó làm gì?” — Tuyết Cơ nói, giọng ngọt mà như đang trêu — “Gã gầy gò vừa rồi đi về hậu sơn. Hắn đã nhìn ngươi.”
+
+*Kẻ đó.* Trong lòng ta chợt dấy lên một nỗi bất an không tên — như có ai vừa khắc một dấu lạ lên vách đá, mà ta thì chưa đọc được nghĩa.
+
+Ta im lặng rất lâu. Mệt đến mức mí mắt nặng như đá. Nhưng ta biết nàng nói phải.
+
+“Ta biết rồi,” — ta nói, chống tay đứng dậy.
+
+Khối ngọc lại ấm lên, lần này như có tiếng cười rất khẽ ở bên trong.
+
+Trời chưa sáng hẳn. Ta bước ra khỏi tân xá, đi về phía hậu sơn.
+
+Đi được một quãng, phía trước, bóng dáng gầy gò ấy hiện ra trong sương — không đi nhanh, cũng không ngoái lại, như thể đang chờ một kẻ mà hắn biết chắc sẽ tới.
+
+**Lựa chọn:**
+
+- Đứng dậy, đi về phía hậu sơn  
   → `c1_p17`  
-  ✦ sinh lực +10; mở cờ: mac_dai_phu_tang_thuoc; nhận: Gói thuốc phòng thân
+  ✦ mở cờ: nghe_tuyet_co_goi_day
 
 ---
 
@@ -961,19 +1038,19 @@ Trong đám người qua lại, một bóng dáng gầy gò lặng lẽ bước 
 
 *Ảnh:* `Hàn Lập, gặp gỡ, hậu sơn`
 
-Ta theo bóng người ấy tới một góc khuất sau hậu sơn. Hắn dừng lại, không quay đầu, giọng trầm: “Theo ta lâu vậy, không mệt sao?”
+Ta bám theo bóng người ấy, vòng qua mấy tảng đá sau hậu sơn, tới một góc khuất không ai qua lại. Hắn dừng chân nhưng không quay đầu. Giọng trầm, đều đều: “Theo ta suốt đoạn đường vậy, không mệt sao?”
 
-Ta khựng lại. *Hắn biết từ đầu.* Ta siết chặt vạt áo, nơi khối ngọc cốt vẫn nằm im.
+*Hắn biết từ đầu.* Tay ta vô thức siết lấy vạt áo, nơi khối ngọc cốt vẫn nằm im.
 
-Hắn quay lại. Ánh mắt sắc như dao, lạnh như băng — nhưng ta thấy trong đó một tia mỏi mệt, thứ mỏi mệt của kẻ đã giấu quá nhiều bí mật.
+Hắn chậm rãi quay người. Gương mặt gầy, gò má hơi cao, đôi mắt sắc đến mức ta có cảm giác hắn nhìn thấu cả lớp áo rách trên người ta. Nhưng trong ánh mắt ấy, ta bắt gặp một thứ khác — sự mỏi mệt của kẻ đã quá quen với việc giấu mình.
 
-👁️‍🗨️ 【Hệ thống】— lần này, như có chút hứng thú — “Hàn Lập. Đệ tử Thất Huyền Môn. Kẻ sẽ đứng trên đỉnh của thế gian này.”
+👁️‍🗨️ 【Hệ thống】— lần này giọng có vẻ hứng thú hơn — “Hàn Lập. Đệ tử Thất Huyền Môn. Kẻ sẽ đứng trên đỉnh thế gian này.”
 
-*Hàn Lập.* Ta khẽ siết tay áo, che đi vẻ kinh ngạc. Người trước mặt ta — kẻ gầy gò, ít nói, bí mật học công pháp của Mạc Đại Phu — chính là nhân vật chính của thế giới này.
+*Hàn Lập.* Ta cúi mặt, giấu đi vẻ sửng sốt. Kẻ đứng trước ta — một tạp dịch đệ tử gầy gò, lặng lẽ học lén công pháp của Mạc Đại Phu — lại chính là nhân vật trung tâm của cả thế giới này.
 
-“Ngươi không phải kẻ tầm thường,” — hắn nói, giọng không cao không thấp. “Và ngươi cũng đang giấu thứ gì đó.”
+“Ngươi không giống kẻ tầm thường,” — hắn nói, giọng không cao không thấp. “Và ngươi giấu thứ gì đó sau cái vẻ mặt kia.”
 
-*Hắn nhận ra rồi.* Ta nuốt nước bọt. Đây là cơ hội — hoặc là hiểm họa. Một lời nói sai, có thể đổi cả tương lai.
+*Hắn đã nhận ra.* Cổ họng ta khô lại. Đây có thể là khởi đầu của một đồng minh — hoặc là dấu chấm hết cho ta. Chỉ một câu nói lệch, cả tương lai có thể rẽ sang hướng khác.
 
 **Lựa chọn:**
 
@@ -1085,17 +1162,25 @@ Hắn bước đi, để lại ta đứng một mình. Trong bóng tối, khóe 
 
 *Ảnh:* `bình minh, kết chương, ngọc cốt`
 
-Trời sáng. Ta bước khỏi góc hậu sơn, ánh bình minh đầu tiên rọi lên vai áo rách.
+Trời hửng sáng. Ta rời khỏi góc hậu sơn, để ánh bình minh đầu tiên phủ lên tấm áo đã rách bươm.
 
-Trong vạt áo, khối ngọc cốt ấm lên. “Ngươi đã sống qua đêm đầu tiên,” — Tuyết Cơ nói, giọng còn yếu nhưng mang theo ý cười — “Và ngươi đã lên Luyện Khí tầng hai. Không tồi cho một kẻ tân đệ tử.”
+Trong vạt áo, khối ngọc cốt khẽ ấm lên, như có ai vừa thức giấc. “Ngươi sống được qua đêm đầu tiên,” — Tuyết Cơ nói, giọng còn yếu ớt nhưng đã phảng phất ý cười — “Và ngươi đã lên *[cảnh giới của người chơi]*. Với một kẻ tân đệ tử, vậy là không tồi.”
 
-Ta khẽ cười. Nửa tháng trước, ta còn là kẻ bị đẩy ngã giữa sân tập, chẳng ai nhớ mặt. Giờ đây, ta đã có thực lực để đứng vững, có một cơ duyên mà không ai có, và một bí mật mà không ai biết.
+Ta bật cười khẽ. Nửa tháng trước, ta còn là kẻ chẳng ai buồn nhớ mặt. Bây giờ, ta đã có chút thực lực để tự đứng vững, một cơ duyên không ai có, và một bí mật phải mang theo tới hết đời.
 
-“Nhớ kỹ,” — Tuyết Cơ dặn — “Ở môn phái võ lâm này, tu vi của ngươi là tội chết. Giấu cho kỹ. Và gã Hàn Lập kia… hắn sẽ là người quan trọng nhất trong đời ngươi.”
+“Nhớ cho kỹ,” — Tuyết Cơ dặn, giọng nghiêm lại — “Ở chốn võ lâm này, thứ tu vi của ngươi là tội chết. Giấu cho sâu. Còn gã Hàn Lập kia… hắn sẽ là người quan trọng nhất trong đời ngươi.”
 
-👁️‍🗨️ 【Hệ thống】— lần cuối, không còn hoàn toàn lạnh như trước, thoáng một chút hài lòng — “Chương một, kết thúc. Ngọc cốt đã nhận chủ. Ngươi… bắt đầu giống một kẻ đáng để ta để mắt tới.”
+👁️‍🗨️ 【Hệ thống】— lần cuối, giọng đã bớt lạnh, thoáng chút hài lòng — “Chương một, khép lại. Ngọc cốt đã nhận chủ. Ngươi… bắt đầu giống một kẻ đáng để ta để mắt.”
 
-Ta hít sâu, nhìn ánh bình minh sau núi. Thất Huyền Môn tan hoang nhưng chưa gục. Mạc Đại Phu vẫn lặng lẽ cứu người. Hàn Lập đã bắt đầu con đường của hắn. Còn ta — ta đã có ngọc cốt, có Tuyết Cơ, và một cơ duyên mà kẻ khác cả đời không gặp.
+Ta hít một hơi sâu, nhìn về phía núi sau. Thất Huyền Môn tan hoang nhưng chưa gục.
+
+Ở cổng đông, người ta đang quỳ quanh một bóng áo xám. Mạc Đại Phu. Đêm qua, lúc trận còn chưa dứt, một chưởng của Dã Lang Bang đã xuyên qua ngực ông. Ông vẫn tỉnh — chỉ là không đứng dậy nổi nữa.
+
+Hàn Lập quỳ bên cạnh, hai tay đỡ lấy lưng thầy. Ông lão nói gì đó rất khẽ, rồi ho, và máu trào ra theo. Hàn Lập cúi xuống, gật đầu, gật đầu, gật đầu.
+
+*Ông ấy sắp đi.* Ta đứng từ xa, không bước tới. Ta không có quyền bước tới.
+
+Còn ta — ta có ngọc cốt, có Tuyết Cơ, và một cơ duyên mà kẻ khác cả đời cũng không gặp.
 
 *Con đường phía trước… ta tự chọn.*
 

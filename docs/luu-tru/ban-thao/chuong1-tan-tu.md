@@ -3,7 +3,7 @@
 
 > **Tóm tắt:** Người chơi xuyên không tới Thất Huyền trấn ngay trước khi Dã Lang Bang tập kích Thất Huyền Môn. Trong hỗn loạn, lần đầu chạm mặt Hàn Lập — khi đó còn là một tạp dịch đệ tử gầy gò, ít nói.
 
-*Nhánh này gồm 23 đoạn.*
+*Nhánh này gồm 32 đoạn.*
 
 **Sơ đồ nhánh** — cùng một nhánh, nhưng rẽ thành nhiều hướng; mỗi hướng là một cách gặp cơ duyên riêng:
 
@@ -104,7 +104,7 @@ Trời sẩm tối, ta đứng dậy, lặng lẽ bước về phía con đườ
 
 ### Đoạn `c1_d03` — Đường mòn lên núi — chạng vạng
 
-*Ảnh:* `đường mòn, hoàng hôn, hẻo lánh`
+*Ảnh:* `đường mòn, núi, chạng vạng, một mình`
 
 Con đường mòn dẫn lên núi hẹp và dốc, hai bên là cỏ dại cao quá đầu. Trời nhá nhem, tiếng dế kêu rả rích, thỉnh thoảng có tiếng chim đêm vỗ cánh khiến ta giật mình.
 
@@ -129,7 +129,7 @@ Trong miếu, ta thoáng thấy một vật gì đó phản chiếu ánh trăng 
 
 ### Đoạn `c1_d04` — Ngoài miếu — quan sát
 
-*Ảnh:* `miếu, quan sát, căng thẳng`
+*Ảnh:* `miếu hoang, đêm, hộp gỗ, xương khô, nguy hiểm`
 
 Ta đứng ngoài, nín thở quan sát. Dưới ánh trăng nhạt, ta thấy trên nền miếu có mấy bộ xương khô, áo quần mục nát — kẻ từng tới đây và không đi ra.
 
@@ -152,7 +152,7 @@ Ta hít sâu, bước qua đám xương khô, tiến tới cái hộp.
 
 ### Đoạn `c1_d04b` — Trong miếu — xác người còn ấm
 
-*Ảnh:* `miếu, xác, kinh hoàng`
+*Ảnh:* `miếu hoang, đêm, hộp gỗ, xương khô, nguy hiểm`
 
 Ta bước qua ngưỡng cửa mục nát. Mùi ẩm mốc trộn lẫn một mùi khác — mùi máu tươi, tanh nồng, chưa kịp khô.
 
@@ -173,7 +173,7 @@ Ngay lúc ấy, phía sau ta vang lên tiếng bước chân — chậm, nặng,
 
 ### Đoạn `c1_d04c` — Đỗ Tam — kẻ tranh giành
 
-*Ảnh:* `Đỗ Tam, tranh giành, nguy hiểm`
+*Ảnh:* `miếu hoang, đêm, hộp gỗ, xương khô, nguy hiểm`
 
 Một gã đàn ông đứng chắn ngay cửa miếu. Mặt hắn có một vết sẹo dài chéo qua mắt trái, thân hình vạm vỡ, tay phải cầm một thanh đao bản to đã sứt mẻ. Hắn nhìn ta, rồi nhìn cái hộp dài, khóe miệng nhếch lên.
 
@@ -200,7 +200,7 @@ Ta không cúi đầu. Ta nhìn thẳng vào mắt hắn, chậm rãi nói: “H
 
 ### Đoạn `c1_d04d` — Đoạt hộp — Đỗ Tam phản phệ
 
-*Ảnh:* `giao chiến, phản phệ, trọng thương`
+*Ảnh:* `miếu hoang, đêm, hộp gỗ, xương khô, nguy hiểm`
 
 Ta xông thẳng tới. Đỗ Tam cười khẩy, vung đao.
 
@@ -236,7 +236,7 @@ Ta gượng đứng dậy, máu vẫn nhỏ giọt xuống nền, bước tới 
 
 ### Đoạn `c1_d05` — Trong miếu — chạm vào hộp kiếm
 
-*Ảnh:* `hộp kiếm, cơ duyên, run rẩy`
+*Ảnh:* `hộp kiếm, cặp kiếm, cơ duyên, vật phẩm`
 
 Ta quỳ xuống trước cái hộp dài, phủi lớp bụi dày. Đó là một cái hộp gỗ đen, khắc những đường vân lạ, nặng hơn ta tưởng.
 
@@ -251,15 +251,59 @@ Và rồi, một giọng nói vang lên — không phải trong đầu ta, mà t
 **Lựa chọn:**
 
 - Lùi lại, hỏi: “Ngươi là ai?”  
-  → `c1_d06`
+  → `c1_d06_0`
 - Im lặng, chờ đợi xem nó nói gì  
+  → `c1_d06_1`
+
+---
+
+### Đoạn `c1_d06_1` — Trong miếu — chạm vào hộp kiếm
+
+*Ảnh:* `kiếm linh, áo trắng, đối thoại, bí ẩn`
+
+Ta không lùi, cũng không đáp. Ta đứng nguyên tại chỗ, hai tay buông, mắt không rời hai lưỡi kiếm.
+
+Trong miếu im đến mức ta nghe được tiếng máu mình chạy trong tai. Một hạt bụi rơi từ xà nhà, chạm xuống nắp hộp, kêu một tiếng khẽ đến mức không đáng kể.
+
+Ta chờ. Ta đã học được cách chờ — chờ qua đêm, chờ người ta khinh rẻ, chờ cho cơn đau dịu xuống.
+
+“Ngươi không sợ,” — giọng ấy lên tiếng, và lần này nó chậm hơn, như đã quyết định. — “Bọn chúng lùi lại, hoặc bỏ chạy. Ngươi đứng im.”
+
+Một lưỡi kiếm khẽ nhích trên nền đá. Không phải ta làm. Ta vẫn không nhúc nhích.
+
+**Lựa chọn:**
+
+- Nghe tiếng nói ấy  
+  → `c1_d06`
+
+---
+
+### Đoạn `c1_d06_0` — Trong miếu — chạm vào hộp kiếm
+
+*Ảnh:* `kiếm linh, áo trắng, đối thoại, bí ẩn`
+
+Ta bật ngửa ra sau, lưng đập vào cột miếu. Bụi rơi lả tả từ xà nhà xuống vai ta.
+
+“Ngươi là ai?” — ta hỏi, giọng vỡ ra như có ai bóp nghẹn cổ họng. “Sao lại nói trong đầu ta?”
+
+Không ai đáp. Trong miếu chỉ có hai thanh kiếm nằm trên nền đá, lưỡi sáng lên dưới ánh trăng chéo qua mái rách.
+
+Rồi một tiếng cười khẽ. Không vui, không ác — như tiếng đá lạnh cạ vào đá lạnh.
+
+“Ngươi lùi lại,” — giọng ấy nói. — “Nhưng tay ngươi vẫn còn trên nắp hộp. Kẻ sợ thì không làm vậy.”
+
+Ta nhìn xuống. Đúng thế thật. Tay ta vẫn đặt trên thành hộp, như có thứ gì khác đã giữ tay ta lại.
+
+**Lựa chọn:**
+
+- Nghe tiếng nói ấy  
   → `c1_d06`
 
 ---
 
 ### Đoạn `c1_d06` — Kiếm linh hiện hình
 
-*Ảnh:* `kiếm linh, bí ẩn, đối thoại`
+*Ảnh:* `kiếm linh, áo trắng, đối thoại, bí ẩn`
 
 Hai thanh kiếm khẽ rung lên, và từ giữa chúng, một bóng người mờ ảo hiện ra. Đó là một thanh niên áo trắng, mặt lạnh như băng, mắt sáng như kiếm quang. Y đứng đó, nhưng ta biết y không phải người sống.
 
@@ -284,7 +328,7 @@ Y nhìn thẳng vào ta. “Còn ngươi… linh hồn ngươi không thuộc v�
 
 ### Đoạn `c1_d06b` — Kiếm linh — thử thách
 
-*Ảnh:* `cảnh giác, thử thách, kiếm`
+*Ảnh:* `kiếm linh, áo trắng, đối thoại, bí ẩn`
 
 “Tin ngươi?” — ta cười gằn. “Ta mới xuyên tới đây, chưa gì đã tin một con ma trong miếu hoang?”
 
@@ -305,7 +349,7 @@ Ta thở dài, buông vai xuống. “Được. Nói đi. Ngươi muốn gì?”
 
 ### Đoạn `c1_d07` — Kiếm linh giới thiệu thân phận
 
-*Ảnh:* `kiếm linh, thân phận, hồng trần`
+*Ảnh:* `kiếm linh, áo trắng, đối thoại, bí ẩn`
 
 “Ta là kiếm linh của Hồng Trần Kiếm,” — y bắt đầu, giọng đều đều — “Cặp kiếm này thuộc về một kiếm tu đã ngã xuống ngàn năm trước. Trước khi chết, y phong ấn kiếm vào hộp này, chờ người kế thừa.”
 
@@ -330,7 +374,7 @@ Ta nhíu mày. “Ta là ăn mày. Ta có gì đâu mà tu?”
 
 ### Đoạn `c1_d07b` — Điều kiện nhận chủ
 
-*Ảnh:* `kiếm linh, điều kiện, hồng trần`
+*Ảnh:* `kiếm linh, áo trắng, đối thoại, bí ẩn`
 
 “Ta cần biết rõ,” — ta nói — “Ngươi đòi gì ở ta?”
 
@@ -353,7 +397,7 @@ Ta ngẩng lên. “Được.”
 
 ### Đoạn `c1_d08` — Nhận chủ
 
-*Ảnh:* `nhận chủ, khế ước, kiếm`
+*Ảnh:* `hộp kiếm, cặp kiếm, cơ duyên, vật phẩm`
 
 Ta đưa tay ra. Kiếm linh không chạm vào ta — y chỉ khẽ nâng cằm, và thanh kiếm ngắn tự bay tới, lưỡi kiếm rạch một đường mảnh trên lòng bàn tay ta.
 
@@ -377,7 +421,7 @@ Ta siết chuôi kiếm. *Ta có vũ khí. Nhưng ta còn quá yếu để dùng
 
 ### Đoạn `c1_d09` — Tu luyện kiếm đạo — đêm đầu
 
-*Ảnh:* `tu luyện, kiếm khí, miếu hoang`
+*Ảnh:* `miếu hoang, đêm, hộp gỗ, xương khô, nguy hiểm`
 
 Đêm ấy, trong miếu hoang, ta ngồi đối diện kiếm linh. Y không dạy ta múa kiếm như võ phu — y dạy ta cách đưa khí vào lưỡi kiếm.
 
@@ -403,7 +447,7 @@ Khi trời sáng, ta mở mắt, và cảm nhận được một sức mạnh m�
 
 ### Đoạn `c1_d10` — Đột phá Luyện Khí
 
-*Ảnh:* `tu luyện, đột phá, bí mật`
+*Ảnh:* `miếu hoang, đêm, hộp gỗ, xương khô, nguy hiểm`
 
 Ba ngày sau, ta đã không còn là kẻ ăn mày chỉ biết co ro. Kiếm linh dạy ta từng chút, nghiêm khắc như một sư phụ thực thụ.
 
@@ -417,7 +461,7 @@ Ta cảm nhận được kiếm khí chảy mạnh hơn trong kinh mạch. Sức
 
 “Ba ngày nữa Dã Lang Bang tới,” — y nói thêm — “Ngươi chưa đủ mạnh để thắng, nhưng đủ để sống. Nhớ: cặp kiếm này là bí mật của ngươi.”
 
-Đêm ấy, ta luyện tới tận khuya, cho tới khi cảnh giới Luyện Khí tầng ba vững vàng trong người.
+Đêm ấy, ta luyện tới tận khuya, cho tới khi cảnh giới *[cảnh giới của người chơi]* vững vàng trong người.
 
 **Lựa chọn:**
 
@@ -429,7 +473,7 @@ Ta cảm nhận được kiếm khí chảy mạnh hơn trong kinh mạch. Sức
 
 ### Đoạn `c1_d11` — Dã Lang Bang tập kích
 
-*Ảnh:* `tập kích, lửa, biến cố`
+*Ảnh:* `trấn cháy, Dã Lang Bang, tập kích, hỗn loạn`
 
 Đêm thứ tư, ta đang ngồi điều tức trong miếu thì tiếng tù và vang lên từ phía trấn. Ta mở bừng mắt.
 
@@ -454,7 +498,7 @@ Trước mặt ta, con đường rẽ làm hai: một hướng xuống trấn, n
 
 ### Đoạn `c1_d12` — Xuống trấn — cứu dân
 
-*Ảnh:* `cứu người, lửa, kiếm`
+*Ảnh:* `trấn cháy, Dã Lang Bang, tập kích, hỗn loạn`
 
 Ta lao xuống núi, hai thanh kiếm tuốt khỏi vỏ. Trấn Thất Huyền đang chìm trong lửa. Dân thường chạy tán loạn, đám cướp Dã Lang Bang đuổi theo chém giết.
 
@@ -477,7 +521,7 @@ Ta đẩy lùi bọn chúng, kéo đứa bé chạy về phía con hẻm. Đêm 
 
 ### Đoạn `c1_d13` — Thất Huyền Môn — cổng vỡ
 
-*Ảnh:* `chiến đấu, cổng, kiếm`
+*Ảnh:* `trấn cháy, Dã Lang Bang, tập kích, hỗn loạn`
 
 Ta chạy về phía Thất Huyền Môn. Cổng môn đã vỡ, đệ tử ngã la liệt. Ta thấy mấy kẻ mặc áo xanh đang chống trả, nhưng đông quá.
 
@@ -498,7 +542,7 @@ Ta cắn răng, rút lui về phía sân trong. Trong đám người hỗn loạ
 
 ### Đoạn `c1_d14` — Sau trận — giữa đống đổ nát
 
-*Ảnh:* `hậu trận, tàn khốc, gặp gỡ`
+*Ảnh:* `đổ nát, sau trận, bình minh, tang thương`
 
 Trận đánh tạm lắng khi trời gần sáng. Ta ngồi bệt xuống bậc đá, toàn thân đau nhức, áo quần rách bươm.
 
@@ -515,9 +559,41 @@ Ta đứng dậy, phủi bụi trên áo. Trong đám người qua lại, một 
 **Lựa chọn:**
 
 - Lặng lẽ bám theo bóng người ấy  
-  → `c1_d15`
+  → `c1_d15`  
+  ✦ sinh lực +10
 - Về nơi trú, tìm chỗ nghỉ lấy sức  
-  → `c1_d15`
+  → `c1_d14b`  
+  ✦ sinh lực +18
+
+---
+
+### Đoạn `c1_d14b` — Miếu hoang — một mình trong đêm
+
+*Ảnh:* `miếu hoang, đêm, mệt, kiếm linh`
+
+Ta quay lưng lại đám người đang khiêng xác, men theo con đường mòn trở về miếu hoang.
+
+Miếu vẫn như ta rời đi: mái vỡ, cột mục, cửa mở toang. Gió lùa qua khe vách, thổi tro bay lả tả trên nền đá. Ta ngồi xuống cạnh bệ thờ, lưng tựa vào cột, hai chân run lên vì mệt.
+
+“Ngồi đó làm gì?” — kiếm linh nói, giọng trầm mà phẳng.
+
+“Gã gầy gò vừa rồi đi về hậu sơn. Hắn đã nhìn ngươi.”
+
+*Kẻ đó.* Trong lòng ta chợt dấy lên một nỗi bất an không tên — như có ai vừa khắc một dấu lạ lên vách đá, mà ta thì chưa đọc được nghĩa.
+
+Ta im lặng rất lâu. Mệt đến mức mí mắt nặng như đá. Nhưng ta biết y nói phải.
+
+“Ta biết rồi,” — ta nói, chống kiếm đứng dậy.
+
+Trời chưa sáng hẳn. Ta bước ra khỏi miếu, đi về phía hậu sơn.
+
+Đi được một quãng, phía trước, bóng dáng gầy gò ấy hiện ra trong sương — không đi nhanh, cũng không ngoái lại, như thể đang chờ một kẻ mà hắn biết chắc sẽ tới.
+
+**Lựa chọn:**
+
+- Chống kiếm đứng dậy, đi về phía hậu sơn  
+  → `c1_d15`  
+  ✦ sinh lực +18; mở cờ: nghe_kiem_linh_goi_day
 
 ---
 
@@ -525,7 +601,7 @@ Ta đứng dậy, phủi bụi trên áo. Trong đám người qua lại, một 
 
 ### Đoạn `c1_d15` — Gặp Hàn Lập — hậu sơn
 
-*Ảnh:* `Hàn Lập, gặp gỡ, kết`
+*Ảnh:* `Hàn Lập, đối thoại, hậu sơn, bí ẩn`
 
 Ta theo bóng người ấy tới một góc khuất sau hậu sơn. Hắn dừng lại, không quay đầu, giọng trầm: “Theo ta lâu vậy, không mệt sao?”
 
@@ -544,20 +620,106 @@ Hắn quay lại. Ánh mắt sắc như dao, lạnh như băng — nhưng ta th�
 **Lựa chọn:**
 
 - Thành thật: “Ta biết tương lai của ngươi.”  
-  → `c1_d16`  
+  → `c1_d16_0`  
   ✦ mở cờ: noi_that_han_lap
 - Cười trừ: “Ta chỉ là kẻ tình cờ ở đây.”  
-  → `c1_d16`
+  → `c1_d16_1`
 - Hỏi ngược: “Vậy ngươi là ai?”  
-  → `c1_d16`
+  → `c1_d16_2`
 - Im lặng, đưa hắn bầu nước của mình  
+  → `c1_d16_3`
+
+---
+
+### Đoạn `c1_d16_3` — Gặp Hàn Lập — hậu sơn
+
+*Ảnh:* `Hàn Lập, đối thoại, hậu sơn, bí ẩn`
+
+Ta không nói. Ta không biết phải nói gì.
+
+Thay vào đó, ta tháo cái bầu nước ở thắt lưng ra, đưa tới trước mặt hắn. Bầu bằng gốm, đậy nắp, còn ấm. Ta đã hứng nó từ sáng, chưa uống ngụm nào.
+
+Hắn nhìn cái bầu, rồi nhìn ta. Một lúc lâu.
+
+Rồi hắn cầm lấy. Hắn uống — không vội, mà từng ngụm một, như người ta uống thứ quý giá.
+
+“Ngươi không sợ người,” — hắn nói, giọng khàn hơn trước. Rồi hắn đưa bầu lại, và im.
+
+**Lựa chọn:**
+
+- Nghe hắn nói tiếp  
+  → `c1_d16`
+
+---
+
+### Đoạn `c1_d16_2` — Gặp Hàn Lập — hậu sơn
+
+*Ảnh:* `Hàn Lập, đối thoại, hậu sơn, bí ẩn`
+
+Ta không trả lời. Ta hỏi ngược.
+
+“Vậy ngươi là ai?” — ta nói. — “Ngươi biết ta đang giấu thứ gì, còn ta thì chỉ biết ngươi là đệ tử Thất Huyền Môn. Thế thì không công bằng.”
+
+Hắn khẽ nhích mày. Lần đầu tiên, có gì đó trong mắt hắn đổi — không phải giận, mà như một thứ ta không ngờ tới.
+
+“Ngươi không sợ người,” — hắn nói. — “Người ở đây không hỏi thẳng như thế.”
+
+Rồi hắn im. Và trong cái im ấy, ta nghe rõ hơn tiếng áo hắn sột soạt qua lớp vải mỏng.
+
+**Lựa chọn:**
+
+- Nghe hắn nói tiếp  
+  → `c1_d16`
+
+---
+
+### Đoạn `c1_d16_1` — Gặp Hàn Lập — hậu sơn
+
+*Ảnh:* `Hàn Lập, đối thoại, hậu sơn, bí ẩn`
+
+Ta bật cười. Một nụ cười nhẹ, không tới mắt — thứ cười ta đã tập đủ nhiều lần để không ai thấy ta đang sợ.
+
+“Ta chỉ là kẻ tình cờ ở đây.” — ta nói, giọng nhẹ như không có gì. — “Đi ngang thì lạc đường, đứng lại thì nghe chuyện. Chỉ thế thôi.”
+
+Hắn nhìn ta. Không đáp. Ánh mắt ấy không đổi, nhưng ta biết hắn không tin một chữ nào trong câu ta vừa nói.
+
+“Tình cờ,” — hắn nhắc lại, chậm rãi. — “Tình cờ thì không đứng đây nghe người ta nói chuyện.”
+
+Ta không đáp được. Hắn đã bắt đúng chỗ ta không nói.
+
+**Lựa chọn:**
+
+- Nghe hắn nói tiếp  
+  → `c1_d16`
+
+---
+
+### Đoạn `c1_d16_0` — Gặp Hàn Lập — hậu sơn
+
+*Ảnh:* `Hàn Lập, đối thoại, hậu sơn, bí ẩn`
+
+Ta không cười, không đánh lưng. Ta nhìn thẳng vào hắn và nói thật — không phải nửa sự thật, mà là tất cả.
+
+“Ta biết tương lai của ngươi.”
+
+Gió ngừng. Hắn không đổi sắc mặt, nhưng bàn tay phải khẽ dừng lại.
+
+“Ngươi biết gì?”
+
+“Ta biết ngươi sẽ đứng trên đỉnh của thế gian này.” — ta nói. — “Ta biết ngươi sẽ mất rất nhiều thứ trước khi tới được đó. Và ta biết, trong tất cả những kẻ ở đây, chỉ có ngươi là còn sống khi những người này đã chết.”
+
+Lần này hắn nhìn ta lâu hơn. Trong mắt hắn có thứ gì đó lạnh hơn cả sự khinh ngạc.
+
+**Lựa chọn:**
+
+- Nghe hắn nói tiếp  
   → `c1_d16`
 
 ---
 
 ### Đoạn `c1_d16` — Đối thoại với Hàn Lập
 
-*Ảnh:* `Hàn Lập, đối thoại, kết`
+*Ảnh:* `Hàn Lập, đối thoại, hậu sơn, bí ẩn`
 
 Hàn Lập im lặng một lúc lâu, đủ để ta nghe rõ tiếng tim mình đập.
 
@@ -574,15 +736,55 @@ Ta đứng dậy, khẽ gật đầu. Sau lưng, cặp kiếm khẽ rung — nh�
 **Lựa chọn:**
 
 - “Vậy hẹn gặp lại khi ngươi mạnh hơn.”  
-  → `c1_d17`
+  → `c1_d17_0`
 - Im lặng gật đầu rồi rời đi  
+  → `c1_d17_1`
+
+---
+
+### Đoạn `c1_d17_1` — Đối thoại với Hàn Lập
+
+*Ảnh:* `bình minh, kết chương, hy vọng`
+
+Ta không nói gì. Ta gật đầu, một cái gật nhẹ, rồi quay đi.
+
+Sau lưng, ta nghe tiếng hắn dừng tay lại — một nhịp, rồi tiếp tục. Hắn không gọi ta lại.
+
+Ta đi dọc theo bức tường hậu sơn, tay sờ vào vách đá lạnh. Trong đêm ấy, ta đã học được một điều: có những người không cần lời hứa, họ chỉ cần người khác đứng đây.
+
+**Lựa chọn:**
+
+- Rời hậu sơn  
+  → `c1_d17`
+
+---
+
+### Đoạn `c1_d17_0` — Đối thoại với Hàn Lập
+
+*Ảnh:* `bình minh, kết chương, hy vọng`
+
+Ta đứng dậy, phủi bụi trên vạt áo.
+
+“Vậy hẹn gặp lại khi ngươi mạnh hơn.” — ta nói.
+
+Hắn ngước lên nhìn ta. Lần đầu tiên trong mắt hắn có gì đó không phải lạnh.
+
+“Ngươi chắc?” — hắn hỏi.
+
+“Chắc.” — ta đáp. — “Ta sẽ còn ở đây khi ngươi quay lại.”
+
+Hắn không cười, không gật, chỉ nhìn ta một lúc rồi cúi xuống tiếp tục lau vết máu. Ta quay đi. Đêm còn lại phía sau.
+
+**Lựa chọn:**
+
+- Rời hậu sơn  
   → `c1_d17`
 
 ---
 
 ### Đoạn `c1_d17` — Kết chương — bình minh Thất Huyền trấn
 
-*Ảnh:* `bình minh, kết chương, kiếm`
+*Ảnh:* `bình minh, kết chương, hy vọng`
 
 Trời sáng. Ta bước khỏi hậu sơn, ánh bình minh đầu tiên rọi lên vai áo rách.
 

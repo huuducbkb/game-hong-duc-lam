@@ -77,7 +77,25 @@ def doan_mo_coi(ch: dict, nhom: list[dict]) -> list[dict]:
 
 # ------------------------------------------------------------------ kết xuất
 
+# Chỗ trống động do engine điền lúc chơi (`_dien_loi_ke` trong engine.py). Bản
+# thảo là để đọc và duyệt, không có lượt chơi nào — hiện thẳng mã thô thì người
+# đọc thấy `{canh_gioi}` giữa câu. Thay bằng nhãn nói rõ đây là chỗ động.
+CHO_TRONG = {
+    "{canh_gioi}": "*[cảnh giới của người chơi]*",
+    "{hon_nguoi}": "*[khoảng cách cảnh giới]*",
+    "{loi_khuyen}": "*[lời khuyên theo tỉ lệ thắng]*",
+}
+
+
+def _dien_cho_trong(ke: str) -> str:
+    for ma, chu in CHO_TRONG.items():
+        ke = ke.replace(ma, chu)
+    return ke
+
+
 def _ke_html(ke: str) -> str:
+    ke = _dien_cho_trong(ke)
+
     def _p(p: str) -> str:
         e = html.escape(p)
         # *…* → nội tâm in nghiêng
@@ -250,7 +268,7 @@ def xuat_md(ch: dict, doan: list[dict], ten_nhanh: str | None = None,
         if d.get("video"):
             L.append(f"*Video:* `{d['video'].get('mau', '')}`")
             L.append("")
-        for p in (d.get("ke") or "").split("\n\n"):
+        for p in _dien_cho_trong(d.get("ke") or "").split("\n\n"):
             if p.strip():
                 L.append(p.strip())
                 L.append("")

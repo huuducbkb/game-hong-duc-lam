@@ -8,6 +8,70 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Rà soát cốt truyện đợt 1 (Chương 1, nhánh tông môn) — sửa 13 lỗi
+
+Sếp yêu cầu rà toàn bộ Chương 1 & 2 tìm **đoạn văn vô nghĩa**. Chốt bộ **20 tiêu chí**
+kiểm lỗi, gắn mức **NẶNG / VỪA / NHẸ**, chia **4 đợt** theo nhánh. Đợt 1: 44 đoạn
+nhánh tông môn Chương 1.
+
+**Luật sếp nhấn mạnh:** nhánh tán tu (`c2_d*`) và nhánh tông môn (`c2_p*`) là **hai
+dòng thời gian riêng, không liên quan nhau** — không bao giờ đối chiếu chéo.
+
+### Lỗi NẶNG (6)
+
+| Mã | Đoạn | Lỗi |
+|---|---|---|
+| N1 | `c1_p08b` | Nhắc "gã to con gây ra lúc chiều" — ai đi vườn thuốc/dò tin ở `c1_p02` đâu có gặp hắn |
+| N2 | `c1_p19` | "bị xô ngã giữa sân tập" — cùng bệnh, ở câu kết chương |
+| N3 | `c1_p09c` | "chưa đầy một ngày" — đường sân tập đã trôi 6–7 đêm |
+| N4 | `c1_p09` | Tuyết Cơ **tự giới thiệu lần hai** (đã nói ở `c1_p08`) |
+| N5 | `c1_p09` | Tuyết Cơ biết Hàn Lập lén học công pháp — nàng phong ấn ngàn năm, không thể biết |
+| N6 | `c1_p09c` | "gã to con ở sân tập" — cùng bệnh N1 |
+
+### Lỗi VỪA (4 sửa)
+
+V1 `c1_p13` đoản đao xuất hiện từ hư không · V2 `c1_p09b` "sinh cơ" → "dương khí" ·
+V3 `c1_p08` câu hỏi của Tuyết Cơ bị bỏ lơ · V5 `c1_p17` Hàn Lập còn phàm nhân mà
+"cảm nhận" được ngọc cốt.
+
+### Lỗi NHẸ (2 sửa)
+
+L1 `c1_p04a` "nhặt lá" → "bó thuốc" (khớp nhãn lựa chọn) · L3 `c1_p05` thêm "cuối
+cùng trong túi".
+
+### Sếp bác 2 đề xuất
+
+- **V4** `c1_p13` "tới sớm hơn ta nghĩ" — sếp giữ nguyên. Đúng: `c1_p13` mở bằng
+  *"đêm cuối cùng **trước khi ta tưởng**"*, tức cảnh đã ngầm nói chúng tới sớm một
+  đêm. Không phải lỗi, em bắt quá tay.
+- **N5b** — sếp chỉnh "tim ta thắt lại" → **"ta giật mình"**, vì "tim thắt lại" là
+  cụm dành cho **mất mát** (người thân, chia tay), không dùng cho **sợ bị lộ**.
+
+### Lỗi phát sinh khi xuất bản thảo (em tự gây, đã sửa)
+
+`tools/export_ban_thao.py` in thẳng `ke` mà **không điền chỗ trống động**, nên bản
+thảo hiện `{canh_gioi}` thô giữa câu thoại. Ba chỗ: `c1_p13`, `c1_p19`, `c1_d10`.
+Bản thảo cũ không dính vì còn là bản xuất tay từ trước.
+
+Đã thêm `_dien_cho_trong()` — thay `{canh_gioi}` / `{hon_nguoi}` / `{loi_khuyen}`
+bằng nhãn đọc được (`*[cảnh giới của người chơi]*`), áp cho cả Markdown lẫn HTML.
+Kiểm: 0 placeholder thô trong cả hai bản thảo.
+
+### Bản thảo tán tu đã cũ từ trước (phát hiện thêm)
+
+`chuong1-tan-tu.md` ghi *"23 đoạn"* trong khi dữ liệu có 32, và **lẫn cả đoạn nhánh
+môn phái** vào cuối file. Xuất lại bằng `export_ban_thao.py 1` đã sửa: đúng 32 đoạn,
+0 đoạn `c1_p*` lẫn vào.
+
+### Sửa ở đâu
+
+Chương 1 **không có máy sinh** — `tools/xuong_monphai.py` chỉ là tài liệu mô tả,
+không chứa câu văn. Nên chỉ sửa 2 tệp JSON (khớp md5) rồi **xuất lại bản thảo**
+bằng `tools/export_ban_thao.py 1`.
+
+**Test:** Python **522 đạt / 1 hỏng** (chỉ chốt bàn giao — chính mục này), JS
+**396 đạt / 0 hỏng**.
+
 ## 2026-11-17 · Cảnh song tu đầu tiên: thay bằng bản thứ hai
 
 Sếp gửi bản mới cho `c1_p10b` và thay hẳn bản viết lại lúc trước. Bản này dài hơn

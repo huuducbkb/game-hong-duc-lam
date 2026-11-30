@@ -158,10 +158,11 @@ def dung():
         "Nhưng khi ta đi được mười bước, ta nghe phía sau có tiếng gã áo gấm cười, và tiếng Hàn Lập nói rất khẽ: "
         "“Được. Ba viên.”\n\n"
         "Ta không quay lại.\n\n"
-        "“Ngươi vừa làm đúng,” — Tuyết Cơ nói. — “Và ngươi vừa mất một thứ.”\n\n"
-        "“Thứ gì?”\n\n"
-        "“Một người.” — Nàng ngừng. — “Nhưng ngươi mới tới đây một ngày. Ngươi không thể cứu tất cả những kẻ "
-        "mà ngươi sẽ gặp. Nếu ngươi thử, ngươi sẽ chết trước khi học được cách cứu ai.”",
+        "“Ngươi vừa làm đúng,” — Tuyết Cơ nói. — “Nhưng ngươi cũng vừa để hắn thấy ngươi.”\n\n"
+        "“Thấy gì?”\n\n"
+        "“Thấy một kẻ đứng nhìn rồi quay đi. Hàn Lập không quên những chuyện như thế.” — Nàng ngừng. — "
+        "“Hắn bán rẻ thứ đáng gấp mười. Hắn biết mình bị hớ — nhưng hắn cần tiền hôm nay hơn cần đúng giá. "
+        "Ngươi cũng biết. Chỉ có điều ngươi chọn không nói.”",
         [chon("Đi tiếp vào chợ", "c2_p12")]))
 
     d.append(doan(
