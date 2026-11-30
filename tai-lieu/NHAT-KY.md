@@ -8,6 +8,84 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Kinh tế: tách hai ví — bạc cho phàm trần, linh thạch cho tu tiên
+
+Truyện đã nói rõ từ `c2_d09`: *"Ở Thái Nam sơn, người ta không mua bán bằng bạc."*
+Nhưng engine vẫn chỉ có **một** ví `bac` từ đầu đến cuối, và **săn yêu thú không
+cho đồng nào** — tiền chỉ đến từ việc bán xác thú. Người chơi chương 2 đi săn 30
+ngày gom được **26 đơn vị tiền**, trong khi món pháp bảo rẻ nhất giá **8** và Kim
+Đan Chung giá **130**: kinh tế không đỡ nổi chính nó.
+
+### Hai ví, không có tỉ giá
+
+Không đổi bạc ra linh thạch được, và cũng không cần: mỗi ví có nguồn riêng.
+
+| Ví | Kiếm từ đâu | Tiêu vào đâu |
+|---|---|---|
+| **Bạc** | bán hàng phàm nhân (nón lá, bánh nướng, rượu) | hàng phàm nhân ở chợ, **luyện đan** |
+| **Linh thạch** | giết yêu thú, giết tà tu, bán nguyên liệu/đan/pháp bảo | đan, phù lục, pháp bảo, nguyên liệu |
+
+Luật chia ví nằm ở một hàm duy nhất, `_tien_cua` (bản JS: `_tien_cua`), nên sửa
+một chỗ là cả hai engine đổi theo:
+
+- `loai_hang == "pham_nhan"` → **bạc**, mọi chương.
+- Còn lại → **linh thạch**, nhưng **chỉ từ chương 2**. Chương 1 người chơi còn là
+  phàm nhân, chợ trấn chỉ biết bạc — nên chương 1 mọi món vẫn trả bạc (test khoá).
+
+Sếp chốt: **luyện đan vẫn tốn bạc** (công lửa, củi, thời gian là thứ phàm trần),
+còn **bán nguyên liệu thì thu linh thạch** (nanh sói, mật xà là hàng của người tu).
+
+### Rơi linh thạch khai riêng từng con
+
+Tỉ lệ thắng đo được chênh nhau **0% tới 100%** giữa các con, nên dùng chung một
+tỉ lệ theo hạng là sai: Bạch Thố Tinh ở tầng 1 thắng 100% sẽ thành máy in, còn
+Hắc Xà Yêu Vương thắng 0–6% thì không ai buồn đánh.
+
+| Con | Hạng | Tỉ lệ rơi | Số viên |
+|---|---|---|---|
+| Sơn Trư | thường | 30% | 1 |
+| Thanh Xà | thường | 35% | 1 |
+| Bạch Thố Tinh | thường | 25% | 1 |
+| Dã Lang | thường | 45% | 1 |
+| Hắc Thử | thường | 30% | 1 |
+| Hắc Lang Tinh Anh | tinh anh | 55% | 2 |
+| Thiết Giáp Thử | tinh anh | 55% | 2 |
+| Xích Viên Tinh Anh | tinh anh | 65% | 2 |
+| Bạch Lang Yêu Vương | yêu vương | **100%** | 5 |
+| Hắc Xà Yêu Vương | yêu vương | **100%** | 6 |
+
+Tà tu (`c2_d25c_1` đã ghi *"trong túi hắn có ba viên linh thạch"*) cho **cố định
+3 viên** khi thắng — giết người là mốc truyện, không đổ xúc xắc.
+
+Đo thật, 30 nhân vật × 25 trận ở tầng 6: **440 trận thắng, 125 lần rơi = 28.4%**.
+Chương 1 chạy cùng cách: **0 linh thạch** (đúng luật chia ví).
+
+### Sửa kèm: Hắc Thử thôi rơi "Bạc vụn"
+
+`TL_YEU_THU` khai Hắc Thử rơi `"Bạc vụn"` với `so_vat: 2` — nhưng "Bạc vụn" là
+**tên vật phẩm khởi đầu**, không phải tiền: nhặt được 2 cái "Bạc vụn" mà ví không
+tăng đồng nào, và bán lại cũng không ai thu. Đổi sang `Nanh sói ×1` cho khớp bảng
+nguyên liệu luyện đan.
+
+### Bản lưu cũ
+
+`linh_thach` từng là **bí danh** của `bac` trong `luu`/`nap`, nên bản lưu cũ chỉ
+có một trong hai khoá. Nay thêm `phien_ban_tien = 2` làm dấu: bản lưu **không có**
+dấu này bị coi là bản cũ, `linh_thach` bị xoá và dồn hết về bạc. Bản lưu mới giữ
+hai ví riêng.
+
+### Giao diện
+
+Bảng chỉ số thêm dòng **Linh thạch** (`dBac` trước đây đọc `tt.linh_thach ?? 0` —
+đúng cái bí danh cũ, nay đọc thẳng `tt.bac`). Màn động phủ thêm ô thứ hai. Chợ và
+danh sách bán lại đọc `h.tien` / `v.tien` do engine trả về, nên mỗi dòng hiện đúng
+đơn vị của món đó thay vì viết cứng "bạc".
+
+**Test:** Python **502 đạt / 1 hỏng** (chỉ còn chốt bàn giao — mục này giải), JS
+**389 đạt / 0 hỏng**. Thêm 22 phép kiểm Python + 17 phép kiểm JS cho hai ví, rơi
+linh thạch, tà tu và bản lưu cũ. Đối chiếu chéo: 5 nhân vật × 20 trận cho ra **cùng
+một dãy số** ở hai engine.
+
 ## 2026-11-17 · Chương 2: cảnh giới viết cứng, sách mâu thuẫn, linh căn nói khống
 
 Ba nhóm lỗi nội dung đã điều tra và chốt trước đó, nay sửa một lượt.

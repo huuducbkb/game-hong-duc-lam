@@ -454,6 +454,35 @@ ra từ liên kết, nên tự đúng cho mọi nhánh.
 - **Số đoạn/chương: KHÔNG ép cứng** — viết bao nhiêu tuỳ cốt truyện cần (trước đây từng
   đặt mục tiêu 18 đoạn ≈ 45 phút, nay **bỏ ràng buộc này** để truyện khỏi bị gò).
 
+## KINH TẾ — HAI VÍ TIỀN, KHÔNG TỈ GIÁ (BẮT BUỘC)
+
+Canon `c2_d09`: *"Ở Thái Nam sơn, người ta không mua bán bằng bạc."* Nên từ chương
+2 có **hai ví tách hẳn**, không đổi qua lại được:
+
+| Ví | Kiếm từ đâu | Tiêu vào đâu |
+|---|---|---|
+| `bac` | bán hàng phàm nhân (nón lá, bánh nướng, rượu) | hàng phàm nhân, **luyện đan** |
+| `linh_thach` | giết yêu thú, giết tà tu, bán nguyên liệu/đan/pháp bảo | đan, phù lục, pháp bảo, nguyên liệu |
+
+Luật chia ví nằm ở **một** chỗ: `_tien_cua(state, loai_hang)` + `_vi_ban(state, ten)`,
+có ở **cả hai** engine. Đừng rải điều kiện `if chuong >= 2` ra chỗ khác.
+
+- `loai_hang == "pham_nhan"` → bạc, **mọi chương**.
+- Còn lại → linh thạch, **chỉ từ chương 2** (`CHUONG_CO_LINH_THACH`). Chương 1 người
+  chơi còn là phàm nhân, chợ trấn chỉ biết bạc — test khoá điều này.
+- Món nào trả ví nào thì engine trả kèm trường `tien` (`"bac"` / `"linh_thach"`) trong
+  `tl_cho` và `tl_ban_duoc`. Giao diện **đọc trường đó**, không viết cứng "bạc".
+
+Rơi linh thạch khai **riêng từng con** ở `TL_ROI_LINH_THACH`, không theo hạng: tỉ lệ
+thắng đo được chênh nhau 0–100%, dùng chung một tỉ lệ là con dễ thành máy in. Tà tu
+cho cố định `TL_TA_TU_LINH_THACH = 3` (canon `c2_d25c_1`: "ba viên linh thạch").
+
+Bản lưu cũ: `linh_thach` từng là bí danh của `bac`. Nay `phien_ban_tien = 2` là dấu —
+bản lưu không có dấu thì `linh_thach` bị xoá, dồn hết về bạc.
+
+Test khoá: `game/_test_api.py` cuối tệp (khối "Hai ví tiền"), `game/_test_engine.js`
+khối **TL. Hai ví tiền**.
+
 ## CANON — BẮT BUỘC ĐÚNG (đọc trước khi viết truyện)
 
 > Đã từng viết sai nặng vì coi Thất Huyền Môn là tông môn tu tiên. Ghi lại để không tái phạm.

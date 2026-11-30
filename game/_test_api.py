@@ -1239,9 +1239,9 @@ _b["tui_do"].append({"ten": "Nanh sói", "so": 3})
 _bd = _E.tl_ban_duoc(_b)
 check("chợ thấy Nanh sói để bán", any(v["ten"] == "Nanh sói" and v["so"] == 3 for v in _bd), True)
 check("chợ KHÔNG thu bạc", any(v["ten"] == "Bạc vụn" for v in _bd), False)
-_tr = _b["bac"]
+_tr = _b["linh_thach"]
 _r = _E.tl_ban(_b, "Nanh sói", 2)
-check("bán 2 nanh sói được +2 bạc", _b["bac"] - _tr, 2)
+check("chương 2 bán 2 nanh sói được +2 linh thạch", _b["linh_thach"] - _tr, 2)
 check("bán xong túi còn 1 nanh sói", _E._tl_co(_b, "Nanh sói"), 1)
 check("bán xong báo thông báo", "Nanh sói" in " ".join(_r["thong_bao"]), True)
 check("bán thứ không có thì báo lỗi", bool(_E.tl_ban(_b, "Vũ khí thần", 1).get("loi")), True)
@@ -1521,6 +1521,7 @@ _cd7["chuong"] = 2
 _E.vao_dong(_cd7)
 _E.tl_danh(_cd7)  # mua gì cũng phải qua ngày, chỉ cần state hợp lệ
 _cd7["bac"] = 999
+_cd7["linh_thach"] = 999
 # Không ghi phẩm = mua phẩm chợ đang bày (chương 2 chỉ hạ phẩm).
 _r = _E.tl_mua(_cd7, "loi_dinh_chuy")
 check("chợ mua được pháp bảo đang bày bán", _r.get("ok"), True)
@@ -1774,6 +1775,7 @@ check("chương 1 mua phù lục bị từ chối kèm lý do",
 _c2 = _E.trang_thai_moi("C2", "tán tu", "tan_tu")
 _c2["chuong"] = 2
 _c2["bac"] = 999
+_c2["linh_thach"] = 999
 _cho2 = _E.tl_cho(_c2)
 _dan2 = {h["pham_chat"]: h for h in _cho2 if h.get("loai_hang") == "dan"
          and h["ten"] == "Tụ Khí Đan"}
@@ -1789,6 +1791,7 @@ check("chương 2 không mua được đan cực phẩm",
 _c3 = _E.trang_thai_moi("C3", "tán tu", "tan_tu")
 _c3["chuong"] = 3
 _c3["bac"] = 999
+_c3["linh_thach"] = 999
 _dan3 = sorted(h["pham_chat"] for h in _E.tl_cho(_c3)
                if h.get("loai_hang") == "dan" and h["ten"] == "Tụ Khí Đan")
 check("chương 3 bày lại đủ 4 phẩm", _dan3, ["cuc", "ha", "thuong", "trung"])
@@ -1898,6 +1901,7 @@ check("chương 1: phàm khí chỉ bán 2 phẩm thấp", len({h["pham_chat"] f
 _cp2 = _E.trang_thai_moi("CT2", "tán tu", "tan_tu")
 _cp2["chuong"] = 2
 _cp2["bac"] = 9999
+_cp2["linh_thach"] = 9999
 _linh = [h for h in _E.tl_cho(_cp2) if h.get("la_phap_bao") and h["cap"] == 2]
 check("chương 2: linh khí chỉ bán hạ phẩm",
       sorted({h["pham_chat"] for h in _linh}), ["ha"])
@@ -1996,6 +2000,113 @@ for _ in range(6):
 check("luyện đan ra lò: KHÔNG cộng tu vi ngay", _cd13["tu_vi"]["hien"], _tv0)
 check("luyện đan ra lò: đan nằm trong túi",
       _E._tl_co(_cd13, "Tụ Khí Đan") > 0 or _E._tl_co(_cd13, "Nanh sói") == 0, True)
+
+# --- Hai ví tiền: bạc cho hàng phàm nhân, linh thạch cho hàng tu tiên ---
+_w1 = _E.trang_thai_moi("ViTien1", "tán tu", "tan_tu")
+check("tân thủ: bạc 3, linh thạch 0",
+      [_w1["bac"], _w1["linh_thach"]], [3, 0])
+check("tân thủ: có dấu phiên bản tiền", _w1.get("phien_ban_tien"), _E.PHIEN_BAN_TIEN)
+_cho1 = {h["ma"]: h for h in _E.tl_cho(_w1)}
+check("chương 1: mọi món đều trả bạc",
+      {h.get("tien") for h in _E.tl_cho(_w1)}, {"bac"})
+_w1["bac"] = 50
+check("chương 1: mua pháp bảo trừ bạc",
+      _E.tl_mua(_w1, "thanh_moc_kiet|ha").get("ok"), True)
+check("chương 1: mua xong bạc giảm, linh thạch nguyên",
+      [_w1["bac"] < 50, _w1["linh_thach"]], [True, 0])
+_w2 = _E.trang_thai_moi("ViTien2", "tán tu", "tan_tu")
+_w2["chuong"] = 2
+_loai2 = {(h.get("loai_hang"), h.get("tien")) for h in _E.tl_cho(_w2)}
+check("chương 2: hàng phàm nhân trả bạc",
+      ("pham_nhan", "bac") in _loai2, True)
+check("chương 2: pháp bảo/đan/phù trả linh thạch",
+      {("phap_bao", "linh_thach"), ("dan", "linh_thach"), ("phu_luc", "linh_thach")}
+      <= _loai2, True)
+check("chương 2: không đủ linh thạch thì chặn kèm lý do",
+      "linh thạch" in (_E.tl_mua(_w2, "tu_khi_dan").get("loi") or ""), True)
+_w2["linh_thach"] = 40
+_w2["bac"] = 0
+check("chương 2: có linh thạch là mua được đan",
+      _E.tl_mua(_w2, "tu_khi_dan").get("ok"), True)
+check("chương 2: mua đan trừ linh thạch, không đụng bạc",
+      [_w2["linh_thach"] < 40, _w2["bac"]], [True, 0])
+# Bán: nguyên liệu săn được là hàng tu tiên → linh thạch. Đồ phàm nhân vẫn bạc.
+_w2["tui_do"].append({"ten": "Mật xà", "so": 2})
+check("bán nguyên liệu trả linh thạch",
+      {v["ten"]: v.get("tien") for v in _E.tl_ban_duoc(_w2)}.get("Mật xà"),
+      "linh_thach")
+_w2["tui_do"].append({"ten": "Nón lá", "so": 1})
+check("bán đồ phàm nhân trả bạc",
+      {v["ten"]: v.get("tien") for v in _E.tl_ban_duoc(_w2)}.get("Nón lá"), "bac")
+
+# Rơi linh thạch khi giết yêu thú — chương 1 KHÔNG có, chương 2 mới có.
+def _san_thu(_ten, _chuong, _so=40):
+    _s = _E.trang_thai_moi(_ten, "tán tu", "tan_tu")
+    _s["chuong"] = _chuong
+    _s["canh_gioi"] = "Luyện Khí tầng 6"
+    for _i in range(40):
+        _s["tu_luyen"]["ngay_con"] = 99
+        _E.tl_da_toa(_s)
+    _s["tu_luyen"]["ngay_con"] = 99
+    _thang = _roi = 0
+    for _i in range(_so):
+        _s["chi_so"]["sinh_luc"]["hien"] = _s["chi_so"]["sinh_luc"]["max"]
+        _tr = _s["linh_thach"]
+        _r = _E.tl_san(_s)
+        if _r.get("loi"):
+            break
+        if _r.get("thang"):
+            _thang += 1
+            if _s["linh_thach"] > _tr:
+                _roi += 1
+    return _thang, _roi, _s["linh_thach"]
+
+_thang1, _roi1, _lt1 = _san_thu("RoiLT1", 1)
+check("chương 1 săn bao nhiêu cũng KHÔNG ra linh thạch",
+      [_roi1, _lt1], [0, 0])
+_thang2, _roi2, _lt2 = _san_thu("RoiLT2", 2)
+check("chương 2 giết yêu thú có rơi linh thạch", _roi2 > 0, True)
+check("chương 2 rơi linh thạch nhưng KHÔNG phải trận nào cũng rơi",
+      _roi2 < _thang2, True)
+# Bảng tỉ lệ khai riêng từng con: con dễ rơi ít, yêu vương rơi chắc và rơi nhiều.
+check("bảng rơi phủ đủ 10 con",
+      sorted(_E.TL_ROI_LINH_THACH),
+      sorted(x["ma"] for x in _E.TL_YEU_THU))
+check("yêu vương rơi chắc chắn 100%",
+      all(_E.TL_ROI_LINH_THACH[x["ma"]][0] == 100 for x in _E.TL_YEU_THU
+          if x["hang"] == "yeu_vuong"), True)
+check("yêu vương rơi nhiều hơn thú thường",
+      min(_E.TL_ROI_LINH_THACH[x["ma"]][1] for x in _E.TL_YEU_THU
+          if x["hang"] == "yeu_vuong") >
+      max(_E.TL_ROI_LINH_THACH[x["ma"]][1] for x in _E.TL_YEU_THU
+          if x["hang"] == "thuong"), True)
+check("không còn con nào rơi 'Bạc vụn'",
+      [x["ma"] for x in _E.TL_YEU_THU if x["vat"] == "Bạc vụn"], [])
+
+# Giết tà tu để lại linh thạch — truyện ghi "ba viên linh thạch".
+_tt = _E.trang_thai_moi("TaTu", "tán tu", "tan_tu")
+_tt["chuong"] = 2
+_tt["canh_gioi"] = "Luyện Khí tầng 6"
+_tt["chi_so"]["sinh_luc"] = {"hien": 9999, "max": 9999}
+_lt_truoc = _tt["linh_thach"]
+_r = _E.danh_nhan_vat(_tt, _E.TL_TA_TU)
+if _r.get("thang"):
+    check("giết tà tu được 3 linh thạch",
+          _tt["linh_thach"] - _lt_truoc, _E.TL_TA_TU_LINH_THACH)
+    check("giết tà tu có dòng nhật ký lục túi",
+          any("linh thạch" in d for d in _r["dong"]), True)
+
+# Nạp bản lưu cũ: `linh_thach` từng là bí danh của bạc, phải dồn về bạc.
+import json as _json, tempfile as _tf, os as _os
+_cu = {"ten_nhan_vat": "Cu", "bac": 7, "chuong": 1}
+_p = _os.path.join(_E.SAVES_DIR, "_test_cu.json")
+_os.makedirs(_E.SAVES_DIR, exist_ok=True)
+with open(_p, "w", encoding="utf-8") as _f:
+    _json.dump(_cu, _f, ensure_ascii=False)
+_nap = _E.nap("_test_cu")
+_os.remove(_p)
+check("bản lưu cũ: bạc giữ nguyên, linh thạch về 0",
+      [_nap["bac"], _nap["linh_thach"]], [7, 0])
 
 print(f"\n{'='*46}\nKẾT QUẢ: {ok} đạt, {fail} hỏng")
 sys.exit(1 if fail else 0)

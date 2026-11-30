@@ -34,6 +34,25 @@
   // số với bản Python, không thì test đối chiếu ở khối TL sẽ bắt được.
 
   const NGAY_MOI_CHUONG = 30;
+
+  // Hai ví tiền tách hẳn. Chương 1 là chợ phàm nhân, chỉ biết bạc. Từ chương 2
+  // người chơi bước vào Thái Nam Tiểu Hội — chợ của người tu, nơi canon nói rõ
+  // "không mua bán bằng bạc" (c2_d09): hàng phàm nhân vẫn trả bạc, còn đan dược,
+  // phù lục, pháp bảo và nguyên liệu trả linh thạch. Không có tỉ giá giữa hai ví —
+  // linh thạch chỉ đến từ giết yêu thú, giết tà tu và bán đồ tu tiên.
+  const PHIEN_BAN_TIEN = 2;
+  const CHUONG_CO_LINH_THACH = 2;
+
+  // Tỉ lệ rơi linh thạch của từng con, khai riêng chứ không theo hạng: con càng
+  // khó đánh càng phải cho nhiều (tỉ lệ thắng đo được chênh nhau 0% tới 100%).
+  const TL_ROI_LINH_THACH = {
+    son_tru: [30, 1], thanh_xa: [35, 1], bach_tho: [25, 1], da_lang: [45, 1],
+    hac_thu: [30, 1], hac_lang: [55, 2], thiet_giap: [55, 2], xich_vien: [65, 2],
+    bach_lang_vuong: [100, 5], hac_xa_vuong: [100, 6],
+  };
+  // Tà tu chết để lại túi — truyện đã ghi "ba viên linh thạch" (c2_d25c_1).
+  const TL_TA_TU_LINH_THACH = 3;
+
   const TRAN_CANH_GIOI = { 1: "Luyện Khí tầng 3", 2: "Luyện Khí tầng 6" };
 
   // Cảnh giới GỐC — bỏ phần tầng. Luyện Khí tầng 1 và tầng 13 dùng chung một
@@ -102,7 +121,7 @@
       tu_vi: 12, nguy_hiem: 15, he: "moc", sinh_luc: 30, tan_cong: 2, phong_thu: 2, toc_do: 14 },
     { ma: "da_lang", ten: "Dã Lang", hang: "thuong", bac: 2, vat: "Nanh sói", so_vat: 2,
       tu_vi: 16, nguy_hiem: 35, he: "phong", sinh_luc: 42, tan_cong: 4, phong_thu: 3, toc_do: 13 },
-    { ma: "hac_thu", ten: "Hắc Thử", hang: "thuong", bac: 1, vat: "Bạc vụn", so_vat: 2,
+    { ma: "hac_thu", ten: "Hắc Thử", hang: "thuong", bac: 1, vat: "Nanh sói", so_vat: 1,
       tu_vi: 12, nguy_hiem: 20, he: "doc", sinh_luc: 22, tan_cong: 4, phong_thu: 1, toc_do: 15 },
     // --- Tinh anh: gặp được từ tầng 1, nhưng chỉ nên đánh khi đã khá. ---
     { ma: "hac_lang", ten: "Hắc Lang Tinh Anh", hang: "tinh_anh", bac: 3, vat: "Nanh sói", so_vat: 3,
@@ -581,9 +600,25 @@
     const ch = parseInt(chuong || 1, 10);
     return TL_PHAM_CHO[ch] || TL_PHAM_CHAT.map((x) => x.ma);
   }
-  // Đan dược, phù lục là đồ tu tiên — chợ thị trấn phàm nhân KHÔNG bán. Mảng
-  // rỗng nghĩa là không bán loại đó; muốn đan thì phải luyện hoặc săn.
-  // Chương 2 (Thái Nam Tiểu Hội) lần đầu chạm giới tu tiên: bày hạ phẩm.
+  // Ví nào phải trả cho món hàng này. Hàng phàm nhân luôn trả bạc; hàng tu tiên
+  // trả linh thạch nhưng chỉ từ chương 2 — chương 1 người chơi còn là phàm nhân.
+  function _tien_cua(state, loai_hang) {
+    if (loai_hang === "pham_nhan") return "bac";
+    if ((parseInt(state && state.chuong, 10) || 1) >= CHUONG_CO_LINH_THACH) return "linh_thach";
+    return "bac";
+  }
+
+  function _ten_tien(vi) { return vi === "linh_thach" ? "linh thạch" : "bạc"; }
+  function _so_tien(state, vi) { return parseInt((state && state[vi]) || 0, 10) || 0; }
+  function _tru_tien(state, vi, so) { state[vi] = Math.max(0, _so_tien(state, vi) - so); }
+  function _cong_tien(state, vi, so) { state[vi] = _so_tien(state, vi) + so; }
+
+  // Ví nhận tiền khi BÁN: hàng phàm nhân trả bạc, còn lại trả linh thạch.
+  function _vi_ban(state, ten) {
+    if (TL_CHO_HANG.some((h) => h.ten === ten)) return "bac";
+    return _tien_cua(state, null);
+  }
+
   function _pham_tieu_hao(state) {
     const ch = parseInt((state && state.chuong) || 1, 10);
     if (ch <= 1) return [];
@@ -713,6 +748,10 @@
     const mau_max = Math.max(1, cs_minh.mau || 1);
     const mat = TL_SINH_LUC_SAU_TRAN * (1 - tran.hp_minh / mau_max);
     sl.hien = Math.max(1, sl.hien - Math.max(1, Math.round(mat)));
+    if (tran.thang && (parseInt(state.chuong, 10) || 1) >= CHUONG_CO_LINH_THACH) {
+      _cong_tien(state, "linh_thach", TL_TA_TU_LINH_THACH);
+      dong.push(`Lục túi ${doi_thu.ten}: +${TL_TA_TU_LINH_THACH} viên linh thạch`);
+    }
     return { ok: true, thang: tran.thang, dong, hiep: tran.hiep,
       phu_da_dung: phu_da_dung ? phu_da_dung.ten : null };
   }
@@ -986,6 +1025,7 @@
       sinh_luc: Object.assign({}, cs.sinh_luc),
       linh_luc: Object.assign({}, cs.linh_luc),
       bac: state.bac,
+      linh_thach: parseInt(state.linh_thach || 0, 10) || 0,
       tan_cong: cs.tan_cong,
       phong_thu: cs.phong_thu,
       nhat_ky: tl.nhat_ky.slice(-8),
@@ -1181,6 +1221,15 @@
       tb = tb.concat(_ap_hieu_ung(state, { them_vat: [{ ten: thu.vat, so: thu.so_vat }] }));
       tb = tb.concat(_ap_hieu_ung(state, { tu_vi: thu.tu_vi }));
       dong.push(`— THẮNG: ${thu.ten} gục sau ${tran.hiep} hiệp, ${thu.vat} +${thu.so_vat}, tu vi +${thu.tu_vi}`);
+      // Linh thạch rơi theo TỪNG CON. Chương 1 chưa có: túi người chơi chỉ có bạc.
+      if ((parseInt(state.chuong, 10) || 1) >= CHUONG_CO_LINH_THACH) {
+        const [tiLe, soLt] = TL_ROI_LINH_THACH[thu.ma] || [0, 0];
+        if (soLt && _tl_ngau(state) * 100 < tiLe) {
+          _cong_tien(state, "linh_thach", soLt);
+          tb.push(`Linh thạch +${soLt}`);
+          dong.push(`Trong xác ${thu.ten} có ${soLt} viên linh thạch`);
+        }
+      }
       // Đồ rơi: GIEO XÚC XẮC mỗi trận, không phải "yêu vương thì chắc chắn có".
       // Trước đây tỉ lệ rơi 100% và hạt giống chỉ phụ thuộc (tên, bậc thú) nên farm
       // cùng con ra đúng một món y hệt — 2 con yêu vương ra 2 cái giáp thuẫn.
@@ -1278,6 +1327,7 @@
     // cảnh giới người chơi — xem `_tran_canh_gioi_hieu_dung`).
     const ra = TL_CHO_HANG.filter((h) => _hop_canh_gioi(h, state))
       .map((h) => Object.assign({}, h));
+    for (const h of ra) h.tien = _tien_cua(state, h.loai_hang);
     // Đan và phù lục: bày đủ bốn phẩm như pháp bảo, để phẩm chất có ý nghĩa thật.
     for (const [ds, loai] of [[TL_CONG_THUC, "dan"], [TL_PHU_LUC, "phu_luc"]]) {
       for (const m of ds.filter((x) => _hop_canh_gioi(x, state))) {
@@ -1290,7 +1340,8 @@
             gia: _gia_theo_pham(m.gia || 0, pcx.ma) || 1, so: 1,
             mo_ta: m.mo_ta || "", la_phap_bao: false, loai_hang: loai,
             canh_gioi_can: _canh_gioi_goc(m.canh_gioi_can),
-            pham_chat: pcx.ma, pham_chat_ten: pcx.ten, chi_so: hieu });
+            pham_chat: pcx.ma, pham_chat_ten: pcx.ten,
+            tien: _tien_cua(state, loai), chi_so: hieu });
         }
       }
     }
@@ -1306,6 +1357,7 @@
           canh_gioi_can: _canh_gioi_goc(pb.canh_gioi_can),
           loai_hang: "phap_bao",
           pham_chat: pc.ma, pham_chat_ten: pc.ten,
+          tien: _tien_cua(state, "phap_bao"),
           chi_so: ["tan_cong", "phong_thu", "bao_kich", "chi_mang", "xuyen_giap", "toc_do"]
             .reduce((o, k) => { if (chi[k]) o[k] = chi[k]; return o; }, {}) });
       }
@@ -1372,15 +1424,17 @@
       if (!hang) return { loi: "Món này không bán" };
     }
     if (!_tl_con_ngay(state, TL_VIEC.cho.ngay)) return { loi: "Không đủ ngày" };
-    if (state.bac < hang.gia) {
-      return { loi: `Không đủ bạc (cần ${hang.gia}, có ${state.bac})` };
+    const vi = _tien_cua(state, hang.loai_hang);
+    if (_so_tien(state, vi) < hang.gia) {
+      return { loi: `Không đủ ${_ten_tien(vi)} (cần ${hang.gia}, có ${_so_tien(state, vi)})` };
     }
-    state.bac -= hang.gia;
+    _tru_tien(state, vi, hang.gia);
     _tl_ghi(state, `mua ${hang.ten}`, TL_VIEC.cho.ngay);
     const vat = { ten: hang.ten, so: hang.so };
     if (hang.pham_chat) vat.pham_chat = hang.pham_chat;
     _ap_hieu_ung(state, { them_vat: [vat] });
-    return { ok: true, thong_bao: [`Mua ${hang.ten} (-${hang.gia} bạc)`], chi_so: _tl_chi_so(state) };
+    return { ok: true, thong_bao: [`Mua ${hang.ten} (-${hang.gia} ${_ten_tien(vi)})`],
+      chi_so: _tl_chi_so(state) };
   }
 
   function tl_ban(state, ten, so, pham_chat) {
@@ -1404,8 +1458,9 @@
     const tien = _gia_theo_pham(gia_goc, pham_chat) * so;
     _tl_ghi(state, `bán ${ten} x${so}`, TL_VIEC.cho.ngay);
     _tl_bot(state, ten, so, pham_chat);
-    state.bac += tien;
-    return { ok: true, thong_bao: [`Bán ${ten} x${so} (+${tien} bạc)${thao}`],
+    const vi = _vi_ban(state, ten);
+    _cong_tien(state, vi, tien);
+    return { ok: true, thong_bao: [`Bán ${ten} x${so} (+${tien} ${_ten_tien(vi)})${thao}`],
       chi_so: _tl_chi_so(state) };
   }
 
@@ -1497,8 +1552,9 @@
       return ra;
     }
     Object.assign(ra, {
-      cong_dung: "Nguyên liệu — bán lấy bạc hoặc dùng để luyện đan.",
+      cong_dung: "Nguyên liệu — bán lấy linh thạch hoặc dùng để luyện đan.",
       gia_ban: TL_BAN_GIA[ten] === undefined ? null : TL_BAN_GIA[ten],
+      tien_ban: _vi_ban(state, ten),
       dung_duoc: ["bán"],
     });
     return ra;
@@ -1511,6 +1567,7 @@
       const gia_goc = TL_BAN_GIA[ten];
       if (gia_goc !== undefined && so > 0) {
         ra.push({ ten: ten, so: so, gia: _gia_theo_pham(gia_goc, v.pham_chat),
+          tien: _vi_ban(state, ten),
           pham_chat: v.pham_chat,
           pham_chat_ten: v.pham_chat ? _pc_ten(v.pham_chat) : null });
       }
@@ -1702,6 +1759,8 @@
         khang_phep: _zero_he(),
       }),
       bac: dau.bac,
+      linh_thach: 0,
+      phien_ban_tien: PHIEN_BAN_TIEN,
       tui_do: [
         { ten: "Bạc vụn", so: dau.bac, mo_ta: "Tiền tệ nơi phàm trần." },
       ],
@@ -1806,8 +1865,9 @@
       if (typeof ds === "string") ds = [ds];
       if (!ds.includes(state.nhom_xuat_than || "")) return false;
     }
-    const tien = dk.bac !== undefined ? dk.bac : dk.linh_thach;
-    if (tien !== undefined && tien !== null && state.bac < tien) return false;
+    if (dk.bac !== undefined && dk.bac !== null && state.bac < dk.bac) return false;
+    if (dk.linh_thach !== undefined && dk.linh_thach !== null &&
+        _so_tien(state, "linh_thach") < dk.linh_thach) return false;
     if ("co_su_kien" in dk) {
       if (!dk.co_su_kien.every((f) => state.co_su_kien.includes(f))) return false;
     }
@@ -1882,10 +1942,13 @@
   function _ap_hieu_ung(state, hu) {
     if (!hu) return [];
     const tb = [];
-    const tien = hu.bac !== undefined ? hu.bac : hu.linh_thach;
-    if (tien !== undefined && tien !== null) {
-      state.bac = Math.max(0, state.bac + tien);
-      tb.push(`Bạc ${tien > 0 ? "+" : ""}${tien}`);
+    if (hu.bac !== undefined && hu.bac !== null) {
+      state.bac = Math.max(0, state.bac + hu.bac);
+      tb.push(`Bạc ${hu.bac > 0 ? "+" : ""}${hu.bac}`);
+    }
+    if (hu.linh_thach !== undefined && hu.linh_thach !== null) {
+      _cong_tien(state, "linh_thach", hu.linh_thach);
+      tb.push(`Linh thạch ${hu.linh_thach > 0 ? "+" : ""}${hu.linh_thach}`);
     }
     if ("tu_vi" in hu) {
       const tv = state.tu_vi;
@@ -2264,7 +2327,8 @@
       phong_thu: cs.phong_thu,
       toc_do: cs.toc_do,
       bac: state.bac,
-      linh_thach: state.bac,
+      linh_thach: parseInt(state.linh_thach || 0, 10) || 0,
+      phien_ban_tien: PHIEN_BAN_TIEN,
       tui_do: state.tui_do.map((v) => Object.assign({}, v)),
       ky_nang: state.ky_nang.slice(),
       npc: Object.fromEntries(Object.entries(state.npc).map(([k, v]) => [k, Object.assign({}, v)])),
@@ -2414,10 +2478,15 @@
     const raw = goc.localStorage.getItem(key);
     if (raw === null) return null;
     const state = JSON.parse(raw);
-    if (!("bac" in state)) {
-      state.bac = state.linh_thach !== undefined ? state.linh_thach : 0;
+    // Bản lưu cũ: `linh_thach` từng là bí danh của `bac`, nên chỉ có một trong
+    // hai khoá và cả hai đều là bạc. Nay là ví riêng — chỉ đọc nó khi bản lưu đã
+    // có `phien_ban_tien`, còn không thì dồn hết về bạc.
+    if (!("phien_ban_tien" in state)) {
+      if (!("bac" in state)) state.bac = state.linh_thach || 0;
       delete state.linh_thach;
     }
+    state.linh_thach = parseInt(state.linh_thach || 0, 10) || 0;
+    state.phien_ban_tien = PHIEN_BAN_TIEN;
     return state;
   }
 
@@ -2443,7 +2512,8 @@
     return (
       `Chương ${state.chuong}: ${load_chuong(state.chuong).ten}. ` +
       `Đoạn ${d.id} (${d.boi_canh}). ` +
-      `Cảnh giới ${state.canh_gioi}, bạc ${state.bac}. ` +
+      `Cảnh giới ${state.canh_gioi}, bạc ${state.bac}, ` +
+      `linh thạch ${parseInt(state.linh_thach || 0, 10) || 0}. ` +
       `Nhân vật đã gặp: ${npcs}. ` +
       `Sự kiện: ${state.co_su_kien.join(", ") || "chưa có"}.`
     );
@@ -2460,6 +2530,8 @@
     tl_luyen_dan, tl_cho, tl_mua, tl_ban, tl_ban_duoc, tl_do_la, tl_nghi, vao_dong, ra_dong,
     TL_VIEC, TL_YEU_THU, TL_CONG_THUC, TL_TIN, TL_CHO_HANG, TL_BAN_GIA, TL_TU_VI_THUA, TRAN_CANH_GIOI,
     NGAY_MOI_CHUONG, _hat_giong, _ngau_nhien,
+    PHIEN_BAN_TIEN, CHUONG_CO_LINH_THACH, TL_ROI_LINH_THACH, TL_TA_TU_LINH_THACH,
+    _tien_cua, _ten_tien, _vi_ban,
     // chiến đấu
     TL_PHAP_BAO, TL_PHU_LUC, TL_TA_TU, KHAC_CHE, HE_PHU, HE_PHAP,
     TL_SAT_THUONG_K, TL_MAU_HE_SO, TL_SINH_LUC_SAU_TRAN, TL_SO_HIEP_TOI_DA,

@@ -6,6 +6,28 @@
 
 ---
 
+## ✅ XONG 2026-11-17 (tiếp 10) — Kinh tế: tách hai ví bạc / linh thạch
+
+- [x] **Hai ví riêng, không tỉ giá.** `state["linh_thach"]` là ví mới; luật chia ví
+      nằm ở `_tien_cua` / `_vi_ban` (cả hai engine). Hàng `pham_nhan` → bạc mọi
+      chương; đan/phù/pháp bảo/nguyên liệu → linh thạch **từ chương 2**.
+      Chương 1 test khoá: mọi món vẫn trả bạc.
+- [x] **Rơi linh thạch khai riêng từng con** — `TL_ROI_LINH_THACH`, 10/10 con:
+      thường 25–45% ×1, tinh anh 55–65% ×2, yêu vương 100% ×5–6. Đo: 440 trận
+      thắng → 125 lần rơi = **28.4%**; chương 1 = **0 viên**.
+- [x] **Tà tu**: thắng là lấy **3 viên** cố định (`TL_TA_TU_LINH_THACH`), khớp
+      `c2_d25c_1` "trong túi hắn có ba viên linh thạch".
+- [x] **Bán nguyên liệu → linh thạch**, bán hàng phàm nhân → bạc. `tl_ban_duoc`
+      trả thêm `tien` để giao diện hiện đúng đơn vị từng dòng.
+- [x] **Luyện đan vẫn tốn bạc** (sếp chốt) — không đụng `tl_luyen_dan`.
+- [x] **Hắc Thử** thôi rơi "Bạc vụn" (tên vật phẩm, không phải tiền) → `Nanh sói ×1`.
+- [x] **Bản lưu cũ**: thêm dấu `phien_ban_tien = 2`; bản lưu không có dấu thì
+      `linh_thach` bị xoá, dồn hết về bạc.
+- [x] **Giao diện**: bảng chỉ số + màn động phủ thêm dòng Linh thạch; chợ và danh
+      sách bán lại hiện đơn vị theo `h.tien` / `v.tien`.
+- [x] **Test**: Python **502/503** (chỉ còn chốt bàn giao), JS **389/389**.
+      Đối chiếu chéo 5 nhân vật × 20 trận: hai engine ra **cùng dãy số**.
+
 ## ✅ XONG 2026-11-17 (tiếp 9) — Chương 2: cảnh giới viết cứng, sách mâu thuẫn, linh căn nói khống
 
 - [x] **Cảnh giới động**: `{canh_gioi}` + `{hon_nguoi}` trong lời kể, cả hai engine.

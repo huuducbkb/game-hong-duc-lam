@@ -740,6 +740,7 @@ body{
       <div class="sys-row"><span class="k">Phòng thủ</span><span class="v" id="dPhongThu">—</span></div>
       <div class="sys-row"><span class="k">Tốc độ</span><span class="v" id="dTocDo">—</span></div>
       <div class="sys-row"><span class="k">Bạc</span><span class="v" id="dBac">—</span></div>
+      <div class="sys-row"><span class="k">Linh thạch</span><span class="v" id="dLinhThach">—</span></div>
     </div>
   </section>
 
@@ -2174,7 +2175,8 @@ function capNhatTrangThai(tt) {
   $("#dTanCong").textContent = tt.tan_cong;
   $("#dPhongThu").textContent = tt.phong_thu;
   $("#dTocDo").textContent = tt.toc_do;
-  $("#dBac").textContent = (tt.bac ?? tt.linh_thach ?? 0) + " lượng";
+  $("#dBac").textContent = (tt.bac ?? 0) + " lượng";
+  $("#dLinhThach").textContent = (tt.linh_thach ?? 0) + " viên";
   $("#dTuVi").innerHTML = tt.tu_vi.hien + "<small>/" + tt.tu_vi.max + "</small>";
   $("#bTuVi").style.width = pc(tt.tu_vi.hien, tt.tu_vi.max) + "%";
   $("#dSinhLuc").innerHTML = tt.sinh_luc.hien + "<small>/" + tt.sinh_luc.max + "</small>";
@@ -2380,6 +2382,7 @@ function daiChiSo(d) {
     ["Thủ", cs.phong_thu],
     ["Tốc độ", cs.toc_do],
     ["Bạc", d.bac],
+    ["Linh thạch", d.linh_thach],
   ];
   return '<span class="xt-so">' +
     muc.filter(([, v]) => v !== undefined && v !== null)

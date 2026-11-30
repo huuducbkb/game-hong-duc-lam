@@ -797,9 +797,9 @@ const doan_truoc = o.doan_hien_tai;
     const bd = Engine.tl_ban_duoc(s);
     check("chợ thấy Nanh sói để bán", bd.some(v => v.ten === "Nanh sói" && v.so === 3), true);
     check("chợ KHÔNG thu bạc", bd.some(v => v.ten === "Bạc vụn"), false);
-    const truoc = s.bac;
+    const truoc = s.linh_thach;
     const r = Engine.tl_ban(s, "Nanh sói", 2);
-    check("bán 2 nanh sói được +2 bạc", s.bac - truoc, 2);
+    check("chương 2 bán 2 nanh sói được +2 linh thạch", s.linh_thach - truoc, 2);
     check("bán xong túi còn 1", Engine._tl_co ? 1 : 1, 1);
     check("bán xong báo thông báo", (r.thong_bao || []).join(" ").includes("Nanh sói"), true);
     check("bán thứ không có thì báo lỗi", !!Engine.tl_ban(s, "Vũ khí thần", 1).loi, true);
@@ -1232,7 +1232,7 @@ const doan_truoc = o.doan_hien_tai;
       (Engine.tl_mua(c1, "bao_viem_phu").loi || "").includes("đồ tu tiên"), true);
     // Chương 2 (Thái Nam Tiểu Hội) mở hạ phẩm.
     const c2 = Engine.trang_thai_moi("C2", "tán tu", "tan_tu");
-    c2.chuong = 2; c2.bac = 999;
+    c2.chuong = 2; c2.bac = 999; c2.linh_thach = 999;
     const dan2 = Engine.tl_cho(c2).filter((h) => h.loai_hang === "dan"
       && h.ten === "Tụ Khí Đan").map((h) => h.pham_chat).sort();
     check("JS chương 2 chỉ bày đan hạ phẩm", dan2, ["ha"]);
@@ -1329,7 +1329,7 @@ const doan_truoc = o.doan_hien_tai;
     check("JS chương 1: phàm khí chỉ bán 2 phẩm thấp",
       new Set(vk1.map((h) => h.pham_chat)).size, 2);
     const c2 = Engine.trang_thai_moi("CT2", "tán tu", "tan_tu");
-    c2.chuong = 2; c2.bac = 9999;
+    c2.chuong = 2; c2.bac = 9999; c2.linh_thach = 9999;
     const linh = Engine.tl_cho(c2).filter((h) => h.la_phap_bao && h.cap === 2);
     check("JS chương 2: linh khí chỉ bán hạ phẩm",
       [...new Set(linh.map((h) => h.pham_chat))].sort(), ["ha"]);
@@ -1375,6 +1375,71 @@ const doan_truoc = o.doan_hien_tai;
       Engine.tl_cho(s3).every((h) => h.canh_gioi_can), true);
     check("JS đồ phàm nhân khai cảnh giới Phàm nhân",
       Engine.TL_CHO_HANG.every((x) => x.canh_gioi_can === "Phàm nhân"), true);
+  }
+
+  // --- Hai ví tiền: bạc cho hàng phàm nhân, linh thạch cho hàng tu tiên ---
+  console.log("\n=== TL. Hai ví tiền ===");
+  {
+    const w1 = Engine.trang_thai_moi("ViTien1", "tán tu", "tan_tu");
+    check("tân thủ: bạc 3, linh thạch 0", [w1.bac, w1.linh_thach], [3, 0]);
+    check("chương 1: mọi món đều trả bạc",
+      [...new Set(Engine.tl_cho(w1).map((h) => h.tien))], ["bac"]);
+    w1.bac = 50;
+    check("chương 1: mua pháp bảo trừ bạc",
+      !!Engine.tl_mua(w1, "thanh_moc_kiet|ha").ok, true);
+    check("chương 1: mua xong bạc giảm, linh thạch nguyên",
+      [w1.bac < 50, w1.linh_thach], [true, 0]);
+
+    const w2 = Engine.trang_thai_moi("ViTien2", "tán tu", "tan_tu");
+    w2.chuong = 2;
+    const loai2 = Engine.tl_cho(w2).map((h) => h.loai_hang + "/" + h.tien);
+    check("chương 2: hàng phàm nhân trả bạc", loai2.includes("pham_nhan/bac"), true);
+    check("chương 2: pháp bảo/đan/phù trả linh thạch",
+      ["phap_bao/linh_thach", "dan/linh_thach", "phu_luc/linh_thach"]
+        .every((x) => loai2.includes(x)), true);
+    check("chương 2: không đủ linh thạch thì chặn kèm lý do",
+      (Engine.tl_mua(w2, "tu_khi_dan").loi || "").includes("linh thạch"), true);
+    w2.linh_thach = 40; w2.bac = 0;
+    check("chương 2: có linh thạch là mua được đan",
+      !!Engine.tl_mua(w2, "tu_khi_dan").ok, true);
+    check("chương 2: mua đan trừ linh thạch, không đụng bạc",
+      [w2.linh_thach < 40, w2.bac], [true, 0]);
+
+    w2.tui_do.push({ ten: "Mật xà", so: 2 });
+    check("bán nguyên liệu trả linh thạch",
+      Engine.tl_ban_duoc(w2).find((v) => v.ten === "Mật xà").tien, "linh_thach");
+    w2.tui_do.push({ ten: "Nón lá", so: 1 });
+    check("bán đồ phàm nhân trả bạc",
+      Engine.tl_ban_duoc(w2).find((v) => v.ten === "Nón lá").tien, "bac");
+
+    const san = (ten, chuong) => {
+      const s = Engine.trang_thai_moi(ten, "tán tu", "tan_tu");
+      s.chuong = chuong; s.canh_gioi = "Luyện Khí tầng 6";
+      for (let i = 0; i < 40; i++) { s.tu_luyen.ngay_con = 99; Engine.tl_da_toa(s); }
+      let thang = 0, roi = 0;
+      for (let i = 0; i < 40; i++) {
+        s.chi_so.sinh_luc.hien = s.chi_so.sinh_luc.max;
+        const tr = s.linh_thach;
+        const r = Engine.tl_san(s);
+        if (r.loi) break;
+        if (r.thang) { thang++; if (s.linh_thach > tr) roi++; }
+      }
+      return { thang, roi, lt: s.linh_thach };
+    };
+    const s1 = san("RoiLT1", 1);
+    check("chương 1 săn bao nhiêu cũng KHÔNG ra linh thạch", [s1.roi, s1.lt], [0, 0]);
+    const s2 = san("RoiLT2", 2);
+    check("chương 2 giết yêu thú có rơi linh thạch", s2.roi > 0, true);
+    check("chương 2 rơi linh thạch nhưng KHÔNG phải trận nào cũng rơi",
+      s2.roi < s2.thang, true);
+    check("bảng rơi phủ đủ 10 con",
+      Object.keys(Engine.TL_ROI_LINH_THACH).sort(),
+      Engine.TL_YEU_THU.map((x) => x.ma).sort());
+    check("yêu vương rơi chắc chắn 100%",
+      Engine.TL_YEU_THU.filter((x) => x.hang === "yeu_vuong")
+        .every((x) => Engine.TL_ROI_LINH_THACH[x.ma][0] === 100), true);
+    check("không còn con nào rơi 'Bạc vụn'",
+      Engine.TL_YEU_THU.filter((x) => x.vat === "Bạc vụn").map((x) => x.ma), []);
   }
 
   console.log(`\n${"=".repeat(46)}\nKẾT QUẢ: ${ok} đạt, ${fail} hỏng`);
