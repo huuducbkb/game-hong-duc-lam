@@ -8,6 +8,38 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Sự cố deploy Pages: rerun sinh 2 artifact cùng tên
+
+Commit `a51a263` deploy **fail** ở bước `deploy-pages`:
+
+```
+##[error]Fetching artifact metadata failed.
+##[error]Error: No artifacts named "github-pages" were found
+```
+
+Lỗi hạ tầng, không phải mã. Rerun `rerun-failed-jobs` → **vẫn fail**, nhưng lần này
+đổi thông báo:
+
+```
+##[error]Error: Multiple artifacts named "github-pages" were unexpectedly found.
+        Artifact count is 2.
+```
+
+Nguyên nhân: `upload-pages-artifact` chạy lại trong **cùng một run** sinh ra **hai**
+artifact `github-pages`. `deploy-pages` không biết lấy cái nào → fail.
+
+Hai lần thử sai, ghi lại để lần sau khỏi mất thời gian:
+
+1. **Rerun không cứu được.** Rerun giữ nguyên run id, nên artifact cũ vẫn nằm đó.
+2. **Commit rỗng không kích hoạt workflow.** `pages.yml` lọc `paths: ["docs/**"]`;
+   commit rỗng không đụng `docs/` → không có run nào.
+
+Cách đúng: `POST /actions/workflows/pages.yml/dispatches` với `{"ref":"main"}`.
+Run mới, run id mới, một artifact duy nhất → **success** (run `46464349355`).
+
+Kiểm LIVE sau deploy: nhánh `c2_p*` còn **0** chỗ "Ba tấm lệnh"; `c2_p24` — `ke` gốc,
+1 `ke_theo_su_kien`, 6 `bien_the` — **tất cả** đều "Hai tấm".
+
 ## 2026-11-17 · Đợt 3 — phát sinh: bản sao trong `bien_the` bị bỏ sót
 
 Hai việc, phát sinh khi sếp hỏi *"việc `p21b_1` làm chưa"*.

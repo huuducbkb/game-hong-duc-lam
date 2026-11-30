@@ -27,6 +27,9 @@
       phải kèm nguyên văn + số chữ + mất gì; hỏi "nội dung dở hay dây nối hỏng";
       việc xoá duyệt riêng từng cái.
 
+- [x] **Deploy Pages**: commit `a51a263` fail vì hạ tầng; rerun sinh 2 artifact cùng
+      tên. Xử bằng `workflow_dispatch` → run `46464349355` success, LIVE đã kiểm.
+      **Đừng rerun** workflow pages — phải dispatch run mới.
 - [ ] **Đợt 4** — Chương 2, nhánh tán tu (87 đoạn `c2_d*`) — **các câu sửa của đợt 3
       còn tồn tại y nguyên trong nhánh này**, phải rà lại cùng bộ tiêu chí.
 - [ ] Tạo `tai-lieu/LOI-DA-SUA.md` + mục trong `AGENTS.md`
