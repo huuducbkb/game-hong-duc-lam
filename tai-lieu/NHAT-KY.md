@@ -52,9 +52,10 @@ bé cho một người đàn bà trong hẻm).
 `c1_d17` câu kết cũng ghi "Thất Huyền trấn tan hoang" — cùng bệnh V5, đổi theo đúng
 chữ sếp đã duyệt: "Nơi này tan hoang nhưng chưa gục."
 
-**Còn 1 chỗ chưa sửa, chờ sếp:** `c1_d04c` có *"Ba ngày nữa Dã Lang Bang tới"* —
-đúng ở ngày 1 nhưng sai nếu người chơi đi đường quan sát (đã sang ngày 2). Cùng bệnh
-N3 nhưng khác đoạn.
+**Chỗ treo, sếp đã chốt:** `c1_d04c` có *"Ba ngày nữa Dã Lang Bang tới"* — đúng ở
+ngày 1 nhưng sai nếu người chơi đi đường quan sát (đã sang ngày 2, xác còn ấm). Sếp
+chọn **(a)**: đổi thành *"Dã Lang Bang **sắp** tới"* — đúng cho cả hai đường, không
+nêu con số. Đã sửa.
 
 **Máy sinh:** `tools/tach_canh.py` chứa 4 câu trong số này — đã sửa cả máy sinh.
 

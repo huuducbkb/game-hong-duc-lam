@@ -185,7 +185,7 @@ Hắn chỉ tay xuống xác người dưới nền. “Thấy chưa? Nó cũng 
 
 “Cút,” — hắn gằn giọng — “Hoặc chết tại chỗ.”
 
-Nhưng mắt ta dán vào cái hộp. *Ba ngày nữa Dã Lang Bang tới. Nếu ta bỏ đi bây giờ, ta vẫn là kẻ ăn mày chờ chết.*
+Nhưng mắt ta dán vào cái hộp. *Dã Lang Bang sắp tới. Nếu ta bỏ đi bây giờ, ta vẫn là kẻ ăn mày chờ chết.*
 
 👁️‍🗨️ 【Hệ thống】“Kiếm đạo không sợ kẻ mạnh hơn. Chỉ sợ kẻ bỏ chạy.”
 

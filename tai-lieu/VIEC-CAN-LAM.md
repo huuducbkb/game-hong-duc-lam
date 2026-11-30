@@ -23,8 +23,8 @@
 - [x] **Xuất lại bản thảo**, 2 tệp JSON khớp md5.
 - [x] **Test**: Python **522/523** (chỉ chốt bàn giao), JS **396/396**.
 
-- [ ] **Chờ sếp chốt**: `c1_d04c` còn *"Ba ngày nữa Dã Lang Bang tới"* — đúng ở
-      ngày 1, sai nếu đi đường quan sát (sang ngày 2). Cùng bệnh N3, khác đoạn.
+- [x] **`c1_d04c`**: sếp chốt (a) — *"Ba ngày nữa Dã Lang Bang tới"* → *"Dã Lang
+      Bang **sắp** tới"*, đúng cho cả đường thẳng vào miếu và đường quan sát.
 - [ ] **Đợt 3** — Chương 2, nhánh tông môn (79 đoạn)
 - [ ] **Đợt 4** — Chương 2, nhánh tán tu (87 đoạn)
 - [ ] Tạo `tai-lieu/LOI-DA-SUA.md` + mục trong `AGENTS.md`
