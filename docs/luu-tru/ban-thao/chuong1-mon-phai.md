@@ -603,31 +603,45 @@ Ta ngồi một mình trong bóng tối, khối ngọc cốt nằm trong lòng b
 
 *Ảnh:* `song tu, Tuyết Cơ, đêm, dương khí`
 
-Ta thổi tắt đèn dầu. Ngọn lửa tắt phụt. Căn phòng chìm vào bóng tối đặc quánh, chỉ còn khối ngọc cốt trên lồng ngực ta tỏa ra thứ ánh sáng mờ nhạt, phập phồng chậm rãi theo từng nhịp thở dồn nén.
+Ngọn đèn dầu tắt phụt. Bóng tối đặc quánh trùm lên căn phòng, chỉ còn khối ngọc cốt nơi lồng ngực ta khẽ lay động — ánh sáng dịu mờ tỏa ra chậm rãi, đều đặn như một nhịp tim thứ hai vừa thức giấc.
 
-Trong màn đêm không một tia sáng, thân thể mềm mại, nóng rực của nàng áp trọn lên người ta. Làn da trần trụi, trơn mượt như ngọc ấm áp sát vào từng thớ thịt của ta, mang theo sức nóng lan nhanh đến bỏng rát. Hương hoa đêm bừng nở đột ngột, quấn chặt lấy khứu giác, đặc quánh và ngọt lịm đến mức khiến đầu óc ta quay cuồng, lý trí chao đảo ngay từ những cái chạm đầu tiên.
+Trong quầng sáng chập chờn ấy, lớp y phục mỏng manh trên người nàng khẽ xô lệch. Cổ áo trượt xuống khỏi bờ vai, để lộ đường nét cổ cao, xương quai xanh mảnh mai và làn da trắng ngần như sữa đông. Vạt áo mỏng buông lơi theo nhịp thở, không còn che kín nơi lồng ngực — dưới ánh ngọc cốt mờ ảo, hai đóa hoa nhỏ ửng hồng hiện ra, căng tròn theo từng nhịp phập phồng, run rẩy như vừa chạm phải hơi lạnh của đêm. Đầu ngực nàng săn lại, căng mọng dưới làn da mỏng, như hai nụ hoa đêm chực bung nở dưới hơi ấm bàn tay ta.
 
-“Đừng chống cự,” — giọng nàng kề sát bên tai, trầm khàn, hơi thở nóng hổi phả thẳng vào vành tai khiến ta rùng mình. “Chỉ mượn một chút dương khí thôi.”
+Bên dưới, dải lụa mềm trượt khỏi hông nàng, để lộ vùng bụng phẳng lì và nơi thầm kín nhất — một khe hồng mềm mại, ẩm ướt như cánh hoa đêm vừa hé nở, khẽ co lại rồi lại giãn ra theo từng nhịp thở dồn dập, như đang chờ đợi điều gì đó. Nơi ấy, một lớp lông tơ mềm mượt, xoăn nhẹ như rêu non bám đá, phủ lên khe hồng một tầng mờ ảo, ẩm ướt và óng ánh dưới ánh ngọc cốt, như sương mai còn đọng trên lá cỏ non. Hai môi thịt ửng hồng khép hờ, rồi theo nhịp thở của nàng mà hé mở, để lộ ra một thoáng ướt át, nóng hổi bên trong, như dòng suối nhỏ chực tràn qua kẽ đá.
 
-Ngón tay nàng trượt dọc từ cổ xuống lồng ngực rồi miết sâu xuống hạ đan điền. Từng cái vuốt ve, từng nhịp áp sát dồn dập khiến dòng máu nóng trong người ta sôi trào, cuộn trào mãnh liệt. Hai cơ thể quấn chặt vào nhau trong bóng tối, nhịp thở gấp gáp hòa quyện, từng chuyển động chầm chậm mà sâu sắc đẩy sức nóng lên tới cực hạn.
+Không tiếng chân, không bóng dáng — chỉ có luồng khí ấm áp, mềm mại men theo từng tấc da, lan chậm như sương đêm trườn trên mặt hồ tĩnh. Ta không nhìn thấy trọn vẹn khuôn mặt nàng, chỉ thấy hơi thở ấm nóng của nàng phả sát bên cổ, mang theo mùi hoa đêm bừng nở — ban đầu thoang thoảng, rồi đặc quánh, quấn riết lấy yết hầu, ngọt lịm đến mức khiến lồng ngực ta dâng lên một cơn choáng váng mơ hồ.
 
-Rồi ta cảm nhận rõ rệt sự biến chuyển nơi đan điền: một luồng dương khí thuần khiết, nóng rực như lửa ngầm bị kéo bật khỏi gốc rễ, theo từng nhịp giao hòa cuồn cuộn chảy ngược lên, dồn thẳng vào lòng bàn tay và thân thể đang ôm ghì lấy ta. Mỗi lần rút dẫn, cơ thể ta vừa dâng lên một cơn tê dại choáng ngợp, vừa rỗng đi một phần sinh lực; cảm giác rã rời, nhũn mềm lan nhanh từ thắt lưng lên tận bả vai, khiến ta chỉ còn biết thở dốc dưới sự dẫn dắt của nàng.
+“Đừng sợ,” — giọng nàng thì thầm sát bên tai, ấm nóng và khẽ run. Ta không rõ đó là rung động thật sự, hay chỉ là hơi thở nàng đang vướng nơi cổ ta. “Chỉ mượn một chút dương khí thôi.”
 
-“Khá lắm... giữ vững tâm thần...” — tiếng nàng thì thầm đứt quãng, lẫn trong tiếng thở gấp và nhịp va chạm da thịt dồn dập, nghe vừa mê hoặc vừa gấp gáp.
+Đầu ngón tay nàng chạm vào cổ ta, trượt chậm qua hõm cổ, men theo xương quai xanh rồi miết sâu xuống vùng hạ đan điền. Nơi đầu ngón tay lướt qua, da thịt ta bừng nóng như chạm phải than hồng, kéo theo một luồng nhiệt lưu cuộn trào từ sâu bên trong. Lý trí ta muốn giữ lại chút chủ động cuối cùng, nhưng thân xác đã sớm buông lỏng, tự động nghiêng theo nhịp dẫn dắt của nàng.
 
-Ta nhắm nghiền mắt, mặc cho dòng dương khí nóng bỏng bị rút cạn từng đợt, từng đợt một, hòa tan vào hơi ấm quấn quýt nơi bóng tối. Thần trí ta chìm dần vào cơn say mù mịt, nhịp tim đập loạn xạ, không còn phân biệt nổi ranh giới giữa khoái cảm, sự kiệt sức và luồng khí đang rời khỏi cơ thể mình.
+Nàng áp sát trọn vẹn hơn nữa. Hai thân thể quấn lấy nhau trong bóng tối, hơi thở dồn dập đan xen, mùi hoa đêm đậm đặc đến nghẹn thở, mở ra cánh cửa âm dương giao hòa. Bàn tay nàng trượt xuống dưới, luồn qua lớp áo ta, những ngón tay mềm mại lướt qua bụng dưới rồi chạm vào nơi ấy — vật thể nóng rực, căng cứng như sắt nung, khẽ giật mình dưới làn da mỏng. Nơi gốc rễ ấy, một lớp lông tơ thưa thớt, xoăn nhẹ và mềm mại như cỏ non đầu mùa, men theo đường gân nổi mà run lên dưới đầu ngón tay nàng. Nàng vuốt ve chậm rãi, từng ngón tay men theo đường gân nổi, khiến ta bất giác rùng mình, hơi thở bật ra thành tiếng nấc nghẹn. Rồi bàn tay nàng khép lại, bao trọn lấy vật thể ấy, siết nhẹ rồi lại lỏng ra, vuốt dọc theo thân mình nóng rực, khiến từng đợt sóng nhiệt dội lên sống lưng ta, tê dại đến tận đỉnh đầu.
 
-Đến khi sức lực gần như chạm đáy, nàng khẽ thở dài bên môi ta, giọng nhỏ nhẹ mà thỏa mãn:
+Cùng lúc, nàng dịch người, để nơi thầm kín của nàng áp sát vào đùi ta — một luồng ẩm nóng lan ra, thấm qua lớp vải mỏng, như dòng suối nhỏ len lỏi qua kẽ đá, chờ đợi được hòa vào mạch nước lớn. Lớp lông tơ mềm mượt nơi ấy khẽ cọ vào da thịt ta, mơn trớn như tơ nhện vương trên cánh tay trần, khiến ta bất giác run lên, hơi thở đứt quãng.
+
+Mười ngón tay nàng đan chặt vào tay ta, siết nhẹ — vừa như níu giữ, vừa cuốn ta chìm sâu vào cơn say không lối thoát. Rồi nàng khẽ nâng người, để hai nơi ấy chạm vào nhau — một thoáng chạm mềm mại, ẩm ướt, nóng bỏng, như hai dòng suối gặp nhau giữa lòng đất tối, khẽ run lên rồi hòa làm một. Lông tơ hai bên quấn quýt lấy nhau, mềm mại và rối ren, như cỏ non đan vào nhau trong một cơn gió đêm. Nàng khẽ rên lên, một tiếng nhỏ, mảnh như tơ trời đứt đoạn, rồi từ từ hạ người xuống, để vật thể nóng rực ấy trượt sâu vào trong — từng tấc một, chậm rãi, như dòng nước len qua khe đá, ấm nóng và siết chặt. Thịt non mềm mại bên trong ôm lấy ta, co thắt từng đợt, như đói khát đã lâu ngày, như muốn giữ chặt lấy thứ đang dần bị rút cạn.
+
+Sâu nơi khí hải, mặt nước vốn tĩnh lặng bỗng dậy sóng dữ dội; luồng dương khí thuần khiết, nóng rực như nham thạch ngầm bị kéo bật khỏi gốc rễ, dâng lên theo từng đợt triều cường, chảy ngược dọc theo kinh mạch rồi hội tụ về điểm giao nhau giữa hai người. Mỗi nhịp giao hòa là một lần dòng dương khí bị nàng dẫn đi từng đợt — không hề đau đớn, chỉ có cảm giác tê dại choáng ngợp xen lẫn khoảng rỗng lan dần từ hạ đan điền lên tận lồng ngực, như thể biển khí trong người ta đang rút nước theo từng con sóng, đổ thẳng vào cơn khát sâu thẳm của nàng.
+
+Nàng chuyển động chậm rãi, nhịp nhàng, như sóng triều dâng lên rồi rút xuống, mỗi lần hạ xuống là một lần siết chặt, mỗi lần nâng lên là một thoáng buông lơi, khiến ta chìm dần vào một cơn say không đáy. Bàn tay nàng vẫn đan chặt lấy tay ta, ngón tay siết nhẹ theo từng nhịp, như muốn truyền cho ta chút hơi ấm cuối cùng trước khi rút cạn.
+
+“Một chút nữa thôi...” — nàng thì thầm bên vành tai, bờ môi gần như chạm vào da thịt, giọng nói run rẩy, mong manh đến mức suýt vỡ. “Giữ vững tâm thần...”
+
+Ta khép mắt. Nhịp tim ta loạng choạng — lúc chùng xuống đến ngưng đọng, lúc dồn dập dội lên từng nhịp nóng rực, hòa cùng nhịp thở và hơi ấm của nàng. Trong bóng tối, hai nhịp thở quấn chặt lấy nhau, hai luồng khí âm dương rối ren đến mức không còn phân biệt được đâu là của nàng, đâu là của ta. Ta chỉ còn là nguồn ấm dưới vòng tay nàng; còn nàng là kẻ biết cách lấy đi mà khiến người ta tự nguyện buông lơi.
+
+Đúng vào khoảnh khắc khí hải gần như chạm đáy, nàng khẽ cất lời — nhỏ nhẹ, mảnh như tơ trời lướt qua đầu lưỡi:
 
 “Đa tạ.”
 
-Ngay khoảnh khắc ấy, mọi giác quan bỗng sụp đổ thành một mảng mờ trắng.
+Ngay lập tức, mọi giác quan bỗng sụp đổ thành một mảng mờ trắng.
 
-Không còn âm thanh, không còn hình ảnh — chỉ còn một khoảng trống đứt gãy trong ký ức, sắc lẹm như vết cắt trên lụa mỏng. Ta biết rõ mình vừa mất đi một phần tinh hoa bản thân, nhưng lại không sao nhớ nổi khoảnh khắc cuối cùng ấy đã diễn ra thế nào.
+Không còn âm thanh, không còn hình ảnh — chỉ còn một khoảng trống đứt gãy trong ký ức, sắc lẹm như trang cổ thư bị xé phăng, để lại lởm chởm những mép răng cưa. Ta biết rõ mình vừa đánh đổi một phần dương khí bản mệnh, chỉ là không thể gọi tên món nợ ấy.
 
-Khi ta mở mắt, ánh bình minh đã len qua khe cửa. Cơ thể rã rời, mềm nhũn như vừa trải qua một trận hao tổn khí lực kịch liệt, nhưng tâm thần lại tỉnh táo lạ thường. Khối ngọc cốt trên ngực đã tối sầm, lịm hẳn như hòn đá lạnh; bên trong, Tuyết Cơ nằm im lìm, không chút động tĩnh.
+Khi ta mở mắt, rạng sáng đã lấp ló ngoài khung cửa. Thân thể rã rời, tứ chi mềm nhũn như vừa trải qua một đêm dài hao tổn khí lực, khí hải trống rỗng nhưng thần thức lại sáng trong, nhẹ bẫng đến kỳ lạ. Trên ngực, khối ngọc cốt đã tối sầm, lịm hẳn như đá nguội. Bên trong lớp ngọc ấy, Tuyết Cơ nằm yên, tĩnh lặng không một gợn dao động.
 
-Ta khẽ đưa tay chạm lên khối ngọc, cảm nhận từng cơn rã rời nơi đan điền chưa kịp hồi phục. Dương khí đã mất, ký ức đứt đoạn — chỉ còn mùi hoa đêm vương lại nơi chăn gối như lời nhắc nhở về một đêm giao hòa đầy bí ẩn.
+Ta đặt tay lên hạ đan điền rồi khẽ chạm vào khối ngọc, bất giác thấy sống lưng se lạnh.
+
+Ta đã trao cho nàng bao nhiêu dương khí, và thứ bị xóa khỏi ký ức rốt cuộc là gì? Câu hỏi ấy treo lơ lửng trong căn phòng sáng sớm — chỉ còn lại mùi hoa đêm vương vấn nơi chiếc gối ấm chưa chịu tan.
 
 **Lựa chọn:**
 

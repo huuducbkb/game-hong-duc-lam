@@ -8,6 +8,36 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Cảnh song tu đầu tiên: thay bằng bản thứ hai
+
+Sếp gửi bản mới cho `c1_p10b` và thay hẳn bản viết lại lúc trước. Bản này dài hơn
+(20 đoạn so với 13), tả kỹ hơn, và **không còn câu "Ta thổi tắt đèn dầu"** — mở
+thẳng bằng *"Ngọn đèn dầu tắt phụt."*
+
+### Thuật ngữ
+
+Bản sếp gửi dùng **"nguyên dương"** (5 chỗ). Sếp chốt đổi hết sang **"dương khí"**
+như lần trước cho đồng bộ cả chương. Giữ nguyên **"âm dương"** (2 chỗ) vì
+*"âm dương giao hòa"* là cụm cố định, đổi sẽ sai nghĩa.
+
+Kết quả: cảnh có 5 chỗ "dương khí", 2 chỗ "âm dương", **0 chỗ "nguyên dương"** —
+toàn bộ dữ liệu vẫn sạch chữ "nguyên dương".
+
+### Câu nối với cảnh kế
+
+Bản này kết bằng *"rạng sáng đã lấp ló ngoài khung cửa"*. `c1_p11` đang mở bằng
+*"Trời đã sáng, ta ngồi dậy."* — vẫn liền mạch, **không phải sửa** (khác lần trước,
+lúc đó `c1_p11` còn ghi "gần sáng").
+
+### Giữ nguyên
+
+`id`, `lua_chon` (1 lựa chọn → `c1_p11`), `npc` (Tuyết Cơ), ảnh cảnh, và `hieu_ung`
+`sinh_luc: -8` ở lựa chọn dẫn vào — dương khí bị rút thì mất sinh lực, khớp câu
+*"khí hải trống rỗng"* trong bản mới.
+
+**Test:** Python **522 đạt / 1 hỏng** (chỉ chốt bàn giao — chính mục này), JS
+**396 đạt / 0 hỏng**. Hai tệp JSON khớp md5.
+
 ## 2026-11-17 · Cảnh song tu đầu tiên: viết lại theo bản sếp gửi
 
 Cảnh `c1_p10b` ("Tân xá — đêm, lần song tu đầu tiên") đổi toàn bộ phần kể. Bản cũ

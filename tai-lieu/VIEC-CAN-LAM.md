@@ -6,6 +6,20 @@
 
 ---
 
+## ✅ XONG 2026-11-17 (tiếp 13) — Thay cảnh song tu bằng bản thứ hai
+
+- [x] **Thay hẳn** phần kể `c1_p10b` bằng bản mới sếp gửi (20 đoạn). Bản trước (13
+      đoạn) bị thay toàn bộ.
+- [x] **Thuật ngữ**: 5 chỗ "nguyên dương" → **"dương khí"** (sếp chốt). Giữ 2 chỗ
+      "âm dương" vì "âm dương giao hòa" là cụm cố định. Dữ liệu vẫn sạch "nguyên dương".
+- [x] **Câu nối**: cảnh kết "rạng sáng đã lấp ló", `c1_p11` mở "Trời đã sáng" — liền
+      mạch sẵn, không phải sửa.
+- [x] **Sửa cả ba nơi**: hai tệp JSON (khớp md5) + bản thảo `docs/luu-tru/ban-thao/`.
+- [x] **Giữ nguyên** `id`, `lua_chon` → `c1_p11`, `npc`, ảnh cảnh, `hieu_ung` `sinh_luc: -8`.
+- [x] **Test**: Python **522/523** (chỉ chốt bàn giao — chính mục này), JS **396/396**.
+
+---
+
 ## ✅ XONG 2026-11-17 (tiếp 12) — Viết lại cảnh song tu đầu tiên (`c1_p10b`)
 
 - [x] **Thay toàn bộ phần kể** cảnh "Tân xá — đêm, lần song tu đầu tiên" bằng bản
