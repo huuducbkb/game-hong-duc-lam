@@ -6,6 +6,25 @@
 
 ---
 
+## ✅ XONG 2026-11-17 (tiếp 12) — Viết lại cảnh song tu đầu tiên (`c1_p10b`)
+
+- [x] **Thay toàn bộ phần kể** cảnh "Tân xá — đêm, lần song tu đầu tiên" bằng bản
+      sếp gửi. Bản cũ tả nàng "mờ ảo, mềm hơn khói" (ra hồn ma); canon ghi rõ Tuyết
+      Cơ là **phân thân da thịt thật**, nên bản mới khớp canon hơn.
+- [x] **Câu mở** thành "Ta thổi tắt đèn dầu. Ngọn lửa tắt phụt." — khớp hành động
+      của lựa chọn dẫn vào cảnh.
+- [x] **Thuật ngữ**: 4 chỗ "nguyên dương" → **"dương khí"** cho đồng bộ cả chương
+      (sếp chốt). Toàn bộ dữ liệu không còn chữ "nguyên dương".
+- [x] **Sửa mở `c1_p11`**: "Trời gần sáng" → "Trời **đã sáng**" — cảnh trước đã tới
+      bình minh, để "gần sáng" thì thời gian lùi lại.
+- [x] **Sửa cả ba nơi**: hai tệp JSON (`game/chapters/`, `docs/game/du-lieu/`) khớp
+      md5 + bản thảo `docs/luu-tru/ban-thao/chuong1-mon-phai.md`.
+- [x] **Giữ nguyên** `hieu_ung` (`sinh_luc: -8`), `id`, `lua_chon`, `npc`, ảnh cảnh.
+- [x] **Không thêm chặn tuổi** — sếp chốt game dành cho người trên 18, nội dung đã lọc.
+- [x] **Test**: Python **522/523** (chỉ chốt bàn giao — chính mục này), JS **396/396**.
+
+---
+
 ## ✅ XONG 2026-11-17 (tiếp 11) — Động phủ mở theo cốt truyện + trần theo nhánh
 
 - [x] **Cổng mở động phủ**: cờ `mo_tu_luyen`, bật ở đoạn JSON khai `"mo_tu_luyen": true`,

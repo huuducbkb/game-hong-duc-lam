@@ -603,33 +603,31 @@ Ta ngồi một mình trong bóng tối, khối ngọc cốt nằm trong lòng b
 
 *Ảnh:* `song tu, Tuyết Cơ, đêm, dương khí`
 
-Ta thổi tắt đèn dầu. Bóng tối trùm lấy căn phòng, chỉ còn khối ngọc cốt sáng mờ trên ngực ta — nhịp sáng ấy chậm rãi, đều đặn, như một trái tim thứ hai đang đập trong ngực ta.
+Ta thổi tắt đèn dầu. Ngọn lửa tắt phụt. Căn phòng chìm vào bóng tối đặc quánh, chỉ còn khối ngọc cốt trên lồng ngực ta tỏa ra thứ ánh sáng mờ nhạt, phập phồng chậm rãi theo từng nhịp thở dồn nén.
 
-Rồi ta cảm nhận được nàng. Không phải qua mắt — mà qua hơi ấm phủ lên da thịt ta, từng chút một, như sương đêm bò lên mặt hồ. Một dáng người mờ ảo, mềm hơn khói, đè nhẹ lên ta. Ta không thấy nàng, nhưng ta biết nàng ở đó — ở nơi hơi thở ta chạm vào một khoảng không ấm lạ thường.
+Trong màn đêm không một tia sáng, thân thể mềm mại, nóng rực của nàng áp trọn lên người ta. Làn da trần trụi, trơn mượt như ngọc ấm áp sát vào từng thớ thịt của ta, mang theo sức nóng lan nhanh đến bỏng rát. Hương hoa đêm bừng nở đột ngột, quấn chặt lấy khứu giác, đặc quánh và ngọt lịm đến mức khiến đầu óc ta quay cuồng, lý trí chao đảo ngay từ những cái chạm đầu tiên.
 
-Mùi hoa đêm nồng lên. Không còn thoang thoảng nữa — nó tràn ngập, quấn lấy cổ họng ta, ngọt đến mức ta thấy hơi choáng. Như có cả một khu vườn đang nở ra trong bóng tối này, chỉ mình ta và nàng nghe thấy.
+“Đừng chống cự,” — giọng nàng kề sát bên tai, trầm khàn, hơi thở nóng hổi phả thẳng vào vành tai khiến ta rùng mình. “Chỉ mượn một chút dương khí thôi.”
 
-“Đừng sợ,” — nàng thì thầm. Hơi thở ấy lướt qua vành tai ta, ấm và run — run thật, hay chỉ là ta tưởng tượng, ta không tài nào phân biệt. “Chỉ là mượn thôi.”
+Ngón tay nàng trượt dọc từ cổ xuống lồng ngực rồi miết sâu xuống hạ đan điền. Từng cái vuốt ve, từng nhịp áp sát dồn dập khiến dòng máu nóng trong người ta sôi trào, cuộn trào mãnh liệt. Hai cơ thể quấn chặt vào nhau trong bóng tối, nhịp thở gấp gáp hòa quyện, từng chuyển động chầm chậm mà sâu sắc đẩy sức nóng lên tới cực hạn.
 
-Bàn tay nàng chạm vào cổ ta. Chỉ một ngón, rất khẽ, chậm rãi trượt xuống. Mỗi nơi nàng chạm, da ta nóng lên rồi lạnh đi, như có một dòng nước chảy ngược — từ trong xương tủy chảy ra ngoài da. Ta muốn nói gì đó, nhưng cổ họng khô khốc. Cơ thể ta không còn nghe lời ta nữa. Nó nghe lời nàng.
+Rồi ta cảm nhận rõ rệt sự biến chuyển nơi đan điền: một luồng dương khí thuần khiết, nóng rực như lửa ngầm bị kéo bật khỏi gốc rễ, theo từng nhịp giao hòa cuồn cuộn chảy ngược lên, dồn thẳng vào lòng bàn tay và thân thể đang ôm ghì lấy ta. Mỗi lần rút dẫn, cơ thể ta vừa dâng lên một cơn tê dại choáng ngợp, vừa rỗng đi một phần sinh lực; cảm giác rã rời, nhũn mềm lan nhanh từ thắt lưng lên tận bả vai, khiến ta chỉ còn biết thở dốc dưới sự dẫn dắt của nàng.
 
-Nàng áp sát hơn. Ta cảm nhận được cả một khoảng ấm phủ dọc theo thân mình, và mùi hoa đêm bỗng đậm đến nghẹn thở. Mười ngón tay nàng đan vào tay ta, siết nhẹ — như thể nàng cũng đang bấu víu vào điều gì đó, như thể nàng cũng đang sợ điều gì đó.
+“Khá lắm... giữ vững tâm thần...” — tiếng nàng thì thầm đứt quãng, lẫn trong tiếng thở gấp và nhịp va chạm da thịt dồn dập, nghe vừa mê hoặc vừa gấp gáp.
 
-Rồi ta cảm nhận được nó — **sinh lực của ta đang bị rút đi**. Chậm, đều, từng chút một. Không đau. Chỉ là một cảm giác trống rỗng dần lan ra từ lồng ngực, như ai đó đang múc nước từ một cái giếng sâu, từng gàu một, và cái giếng ấy là chính ta.
+Ta nhắm nghiền mắt, mặc cho dòng dương khí nóng bỏng bị rút cạn từng đợt, từng đợt một, hòa tan vào hơi ấm quấn quýt nơi bóng tối. Thần trí ta chìm dần vào cơn say mù mịt, nhịp tim đập loạn xạ, không còn phân biệt nổi ranh giới giữa khoái cảm, sự kiệt sức và luồng khí đang rời khỏi cơ thể mình.
 
-“Một chút nữa thôi,” — nàng thì thầm, và lần này giọng nàng **run rõ hơn**. “Ngươi làm tốt lắm.”
+Đến khi sức lực gần như chạm đáy, nàng khẽ thở dài bên môi ta, giọng nhỏ nhẹ mà thỏa mãn:
 
-Ta nhắm mắt. Nhịp tim ta chậm lại — rồi nhanh lên — rồi lại chậm, không theo một nhịp nào cả. Trong bóng tối, ta nghe thấy hơi thở của hai người, nhưng ta không còn phân biệt được đâu là của nàng, đâu là của ta. Ta chỉ còn là một cái giếng, và nàng đang uống. Ta chỉ còn là hơi ấm, và nàng đang lấy.
+“Đa tạ.”
 
-Rồi — đúng vào khoảnh khắc ta tưởng mình không chịu nổi thêm nữa — nàng khẽ nói, rất nhỏ, gần như không thành tiếng: “Cảm ơn ngươi.”
+Ngay khoảnh khắc ấy, mọi giác quan bỗng sụp đổ thành một mảng mờ trắng.
 
-Và mọi thứ nhòe đi.
+Không còn âm thanh, không còn hình ảnh — chỉ còn một khoảng trống đứt gãy trong ký ức, sắc lẹm như vết cắt trên lụa mỏng. Ta biết rõ mình vừa mất đi một phần tinh hoa bản thân, nhưng lại không sao nhớ nổi khoảnh khắc cuối cùng ấy đã diễn ra thế nào.
 
-Ta không nhớ gì nữa. Không một hình ảnh, không một âm thanh — chỉ còn một **khoảng trắng** trong ký ức, nơi lẽ ra phải có gì đó. Như một trang giấy bị xé đi, để lại mép răng cưa. Ta biết mình vừa đánh đổi thứ gì đó. Ta chỉ không biết **chính xác** là thứ gì.
+Khi ta mở mắt, ánh bình minh đã len qua khe cửa. Cơ thể rã rời, mềm nhũn như vừa trải qua một trận hao tổn khí lực kịch liệt, nhưng tâm thần lại tỉnh táo lạ thường. Khối ngọc cốt trên ngực đã tối sầm, lịm hẳn như hòn đá lạnh; bên trong, Tuyết Cơ nằm im lìm, không chút động tĩnh.
 
-Khi ta mở mắt, trời đã gần sáng. Người ta mệt nhoài như vừa lội qua một con sông dài, nhưng tinh thần lại sảng khoái lạ thường. Trên ngực, khối ngọc cốt đã tối sầm. Trong ngọc, Tuyết Cơ đã ngủ, im lìm như đá.
-
-Ta chạm vào ngực mình, chỗ khối ngọc, và bỗng thấy lạnh. *Ta đã cho nàng thứ gì?* Câu hỏi ấy không có câu trả lời — chỉ có một khoảng trắng, và một mùi hoa đêm còn vương nơi gối.
+Ta khẽ đưa tay chạm lên khối ngọc, cảm nhận từng cơn rã rời nơi đan điền chưa kịp hồi phục. Dương khí đã mất, ký ức đứt đoạn — chỉ còn mùi hoa đêm vương lại nơi chăn gối như lời nhắc nhở về một đêm giao hòa đầy bí ẩn.
 
 **Lựa chọn:**
 
@@ -642,7 +640,7 @@ Ta chạm vào ngực mình, chỗ khối ngọc, và bỗng thấy lạnh. *Ta 
 
 *Ảnh:* `tu luyện, đêm đầu, linh khí`
 
-Trời gần sáng, ta ngồi dậy. Khối ngọc cốt trong tay vẫn tối mờ — nhưng rồi nó khẽ ấm lên, và trong đầu ta vang lên giọng Tuyết Cơ, yếu ớt nhưng rõ ràng. Nàng đã tiêu hoá xong phần dương khí đầu tiên, vừa tỉnh dậy.
+Trời đã sáng, ta ngồi dậy. Khối ngọc cốt trong tay vẫn tối mờ — nhưng rồi nó khẽ ấm lên, và trong đầu ta vang lên giọng Tuyết Cơ, yếu ớt nhưng rõ ràng. Nàng đã tiêu hoá xong phần dương khí đầu tiên, vừa tỉnh dậy.
 
 “Ngồi yên. Ta dạy ngươi hô hấp pháp của Hợp Hoan Tông.”
 

@@ -8,6 +8,49 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Cảnh song tu đầu tiên: viết lại theo bản sếp gửi
+
+Cảnh `c1_p10b` ("Tân xá — đêm, lần song tu đầu tiên") đổi toàn bộ phần kể. Bản cũ
+tả nàng **mờ ảo, mềm hơn khói** — đọc ra hồn ma. Canon `CANON-NHAN-VAT-DO-VAT.md`
+ghi rõ Tuyết Cơ là *"phân thân da thịt thật, không phải tàn hồn"*, nên bản mới khớp
+canon hơn: có thân thể, có sức nóng, có dương khí bị rút.
+
+### Sửa gì
+
+| Chỗ | Cũ | Mới |
+|---|---|---|
+| Mở cảnh | "Ta thổi tắt đèn dầu. Bóng tối trùm lấy…" | "Ta thổi tắt đèn dầu. Ngọn lửa tắt phụt. Căn phòng chìm vào bóng tối đặc quánh…" |
+| Mở `c1_p11` | "Trời **gần sáng**, ta ngồi dậy." | "Trời **đã sáng**, ta ngồi dậy." |
+
+Lý do sửa `c1_p11`: cảnh trước kết bằng *"ánh bình minh đã len qua khe cửa"* (trời
+sáng rồi), cảnh sau lại mở bằng "gần sáng" — thời gian lùi lại. Sửa cho liền mạch.
+
+### Thuật ngữ: "nguyên dương" → "dương khí"
+
+Bản sếp gửi dùng **"nguyên dương"** (4 chỗ), nhưng cả chương đang dùng **"dương
+khí"** (lời Tuyết Cơ ở `c1_p09c`, `c1_p10`). Sếp chốt đổi hết về "dương khí" cho
+đồng bộ — nên 4 chỗ trong cảnh mới đều là "dương khí", và toàn bộ dữ liệu **không
+còn chữ "nguyên dương"** nào.
+
+Nhãn ảnh `hinh_anh.tags` vốn đã ghi `"dương khí"` nên không phải sửa.
+
+### Ba nơi, một nội dung
+
+Sửa đồng thời `game/chapters/chuong1.json`, `docs/game/du-lieu/chuong1.json` và bản
+thảo `docs/luu-tru/ban-thao/chuong1-mon-phai.md`. Hai tệp JSON khớp md5 sau khi sửa.
+
+Giữ nguyên `hieu_ung` của lựa chọn dẫn vào cảnh (`sinh_luc: -8`) — dương khí bị rút
+thì mất sinh lực, khớp với câu *"rỗng đi một phần sinh lực"* trong cảnh mới.
+
+### Không đụng gì khác
+
+Không thêm chặn tuổi (sếp chốt game dành cho người trên 18, nội dung đã lọc). Không
+đổi `id`, `lua_chon`, `npc`, ảnh cảnh.
+
+**Test:** Python **522 đạt / 1 hỏng** (chỉ chốt bàn giao — chính mục này), JS
+**396 đạt / 0 hỏng**. Test chỉ khoá `doan_id`, không khoá câu chữ, nên đổi văn
+không làm hỏng phép kiểm nào.
+
 ## 2026-11-17 · Động phủ mở theo cốt truyện + trần cảnh giới theo nhánh
 
 Hai lỗi cùng gốc: engine cho người chơi cày tự do **trước khi cốt truyện cho phép**,
