@@ -98,11 +98,25 @@ TL_ROI_LINH_THACH = {
 TL_TA_TU_LINH_THACH = 3
 
 
-# Trần cảnh giới theo chương: cày bao nhiêu cũng không vượt. Chương 1 khép lại ở
-# tầng 2 (chương 2 viết cho tầng 1-6), chương 2 chặn ở tầng 6 — cũng là lý do phải
-# tìm đường khác qua cổng boss. Chương 1 trước đây KHÔNG có trần: săn may mắn vài
-# trận là vượt tầng 2, sang chương 2 với cảnh giới lệch hẳn kịch bản.
+# Trần cảnh giới theo chương: cày bao nhiêu cũng không vượt. Chương 2 chặn ở
+# tầng 6 — cũng là lý do phải tìm đường khác qua cổng boss.
 TRAN_CANH_GIOI = {1: "Luyện Khí tầng 3", 2: "Luyện Khí tầng 6"}
+
+# Chương 1 có hai nhánh kể chuyện, mỗi nhánh đột phá ở một tầng khác nhau:
+# `mon_phai` đột phá tầng hai ở c1_p12 rồi khép chương ở tầng hai, `tan_tu` đột
+# phá tầng ba ở c1_d10. Trần chung tầng ba từng để nhánh `mon_phai` cày vượt mốc
+# truyện, rồi tới c1_p12 câu thoại "Luyện Khí tầng hai" hoá sai.
+TRAN_CANH_GIOI_THEO_NHOM = {
+    1: {"mon_phai": "Luyện Khí tầng 2", "tan_tu": "Luyện Khí tầng 3"},
+}
+
+
+def _tran_canh_gioi(state: dict) -> str | None:
+    """Trần cảnh giới của lượt chơi: trần riêng của nhánh trước, rồi trần chương."""
+    chuong = int(state.get("chuong") or 1)
+    rieng = (TRAN_CANH_GIOI_THEO_NHOM.get(chuong) or {}).get(
+        state.get("nhom_xuat_than") or "")
+    return rieng or TRAN_CANH_GIOI.get(chuong)
 
 # Cảnh giới GỐC — bỏ phần tầng. Người chơi Luyện Khí tầng 1 và tầng 13 dùng
 # chung một hạng đồ; Luyện Khí KHÔNG dùng được đồ Trúc Cơ. Mọi món hàng khai
@@ -933,7 +947,7 @@ def _tl_chi_so(state: dict) -> dict:
         "ngay_da_dung": tl["ngay_da_dung"],
         "trong_dong": state.get("trong_dong", False),
         "canh_gioi": state["canh_gioi"],
-        "tran": TRAN_CANH_GIOI.get(state.get("chuong")),
+        "tran": _tran_canh_gioi(state),
         "chuong": state.get("chuong"),
         "ket_thuc": bool(state.get("ket_thuc")),
         "chuong_sau": _chuong_sau_cua(state.get("chuong")),
@@ -1942,6 +1956,8 @@ def vao_dong(state: dict) -> dict:
     """Bước vào động phủ. Chỉ số nền không đổi — đây là chế độ, không phải hành động."""
     if state.get("ket_thuc"):
         return {"loi": "Chương đã khép lại — không tu luyện được nữa"}
+    if not state.get("mo_tu_luyen"):
+        return {"loi": "Chưa tới lúc mở động phủ — cứ đi tiếp cốt truyện"}
     state["trong_dong"] = True
     return {"ok": True, **tl_trang_thai(state)}
 
@@ -2094,6 +2110,7 @@ def trang_thai_moi(ten_nhan_vat: str, xuat_than: str = "", nhom: str = "") -> di
         "nhat_ky": [],
         "tu_luyen": tl_moi(),
         "trong_dong": False,
+        "mo_tu_luyen": False,
         "chuong": 1,
         "doan_hien_tai": None,
         "da_qua": [],
@@ -2178,6 +2195,10 @@ def _doan(state: dict) -> dict:
         )
     d = ch["_theo_id"][did]
     _ap_hieu_ung_vao(state, d)
+    if d.get("mo_tu_luyen"):
+        # Chốt mở một chiều: tới đoạn truyện cho phép thì động phủ mở và ở mở
+        # suốt phần còn lại của chương, để người chơi cày đủ mạnh cho trận sắp tới.
+        state["mo_tu_luyen"] = True
     return d
 
 
@@ -2371,7 +2392,7 @@ def _nhan_vat(state: dict, v: dict) -> None:
 def _thang_cap(state: dict, tb: list[str]) -> None:
     """Tu vi đầy → lên tầng cảnh giới, nhưng không vượt trần của chương."""
     tv = state["tu_vi"]
-    tran = TRAN_CANH_GIOI.get(state.get("chuong"))
+    tran = _tran_canh_gioi(state)
     while tv["hien"] >= tv["max"]:
         idx = CANH_GIOI.index(state["canh_gioi"])
         if idx + 1 >= len(CANH_GIOI):
@@ -2567,6 +2588,8 @@ def sang_chuong(state: dict, so: int | None = None) -> dict:
     state["chuong"] = so
     state["doan_hien_tai"] = None
     state["ket_thuc"] = False
+    # Động phủ đóng lại khi sang chương: mỗi chương tự mở ở đoạn truyện của nó.
+    state["mo_tu_luyen"] = False
     # Mỗi chương một ngân sách ngày riêng. Giữ `ngay_da_dung` để dãy ngẫu nhiên
     # không lặp lại y nguyên ở chương sau; tin đã biết cũng mang theo.
     tl = _tl(state)
@@ -2715,6 +2738,7 @@ def _trang_thai_gon(state: dict) -> dict:
         "npc": {k: dict(v) for k, v in state["npc"].items()},
         "co_su_kien": list(state["co_su_kien"]),
         "chuong": state["chuong"],
+        "mo_tu_luyen": bool(state.get("mo_tu_luyen")),
     }
 
 
@@ -2896,7 +2920,25 @@ def nap(slot: str) -> dict | None:
         state.pop("linh_thach", None)
     state["linh_thach"] = int(state.get("linh_thach") or 0)
     state["phien_ban_tien"] = PHIEN_BAN_TIEN
+    if "mo_tu_luyen" not in state:
+        state["mo_tu_luyen"] = _da_qua_cong_mo(state)
     return state
+
+
+def _da_qua_cong_mo(state: dict) -> bool:
+    """Bản lưu cũ chưa có `mo_tu_luyen`: mở nếu người chơi đã đi qua đoạn cho phép.
+
+    Không suy ra từ số ngày đã dùng: người chơi có thể đã tiêu ngày ở chương trước.
+    Chỉ tin `da_qua` — nó ghi đúng những đoạn đã bước vào.
+    """
+    try:
+        ch = load_chuong(state.get("chuong") or 1)
+    except (OSError, ValueError, KeyError):
+        return False
+    da_di = set(state.get("da_qua") or [])
+    if state.get("doan_hien_tai"):
+        da_di.add(state["doan_hien_tai"])
+    return any(d.get("mo_tu_luyen") and d.get("id") in da_di for d in ch["doan"])
 
 
 def tom_tat(state: dict) -> str:

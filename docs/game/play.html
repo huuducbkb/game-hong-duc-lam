@@ -2414,6 +2414,18 @@ function capNhatTrangThai(tt) {
   if (nutNgay && st && st.tu_luyen) {
     nutNgay.textContent = st.tu_luyen.ngay_con + "/" + Engine.NGAY_MOI_CHUONG + " ngày";
   }
+  // Động phủ chỉ mở từ đoạn truyện mà cốt truyện cho phép cày. Khoá nút cho khớp
+  // với `vao_dong`, không thì người chơi bấm rồi mới biết là chưa tới lúc.
+  const nutMo = $("#moTuLuyen");
+  if (nutMo) {
+    const mo = !!(st && st.mo_tu_luyen);
+    nutMo.disabled = !mo;
+    nutMo.style.opacity = mo ? "" : ".55";
+    const nhan = nutMo.querySelector("span");
+    if (nhan && !nutMo._hen) {
+      nhan.textContent = mo ? "🧘 Tiến vào tu luyện" : "🔒 Chưa tới lúc tu luyện";
+    }
+  }
   const pc = (a, b) => b ? Math.min(100, Math.round(a / b * 100)) : 0;
   $("#dTen").textContent = tt.ten_nhan_vat;
   $("#dCanhGioi").textContent = tt.canh_gioi;
@@ -3459,7 +3471,19 @@ function tlXuatDong() {
 function tlMo() {
   if (!st) return;
   const r = Engine.vao_dong(st);
-  if (r.loi) return;
+  if (r.loi) {
+    // Trước đây chỗ này `return` im lặng: người chơi bấm nút mà không thấy gì,
+    // tưởng game treo. Nay nói rõ vì sao chưa vào được.
+    const nut = $("#moTuLuyen");
+    if (nut) {
+      const goc = nut.dataset.goc || nut.innerHTML;
+      nut.dataset.goc = goc;
+      nut.innerHTML = '<span>🔒 ' + esc(r.loi) + "</span>";
+      clearTimeout(nut._hen);
+      nut._hen = setTimeout(() => { nut.innerHTML = goc; }, 2600);
+    }
+    return;
+  }
   tlDangMo = true;
   tlManCon = null;
   tlDongNganKeo();

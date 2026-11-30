@@ -707,14 +707,40 @@ const doan_truoc = o.doan_hien_tai;
   // cảnh giới, hạt giống khớp bản Python, và khoá cổng boss.
   console.log("\n=== TL. Tu luyện ===");
 
+  // Các test dưới đây dựng trạng thái trực tiếp để kiểm cơ chế tu luyện, không đi
+  // qua đoạn truyện mở cổng — nên bật cờ mở sẵn.
   const stTL = () => {
     const s = Engine.trang_thai_moi("Hồng Đức", "", "tan_tu");
     s.chuong = 2;
+    s.mo_tu_luyen = true;
     return s;
   };
 
   check("bản lưu mới có khối tu_luyen", Engine.trang_thai_moi("A", "", "tan_tu").tu_luyen.ngay_con, 30);
+  check("bản lưu mới: động phủ ĐÓNG", Engine.trang_thai_moi("A", "", "tan_tu").mo_tu_luyen, false);
   check("vao_dong bật cờ trong_dong", Engine.vao_dong(stTL()).ok, true);
+
+  // Cổng mở theo cốt truyện: chưa tới đoạn mở thì `vao_dong` phải từ chối, kèm lý do.
+  {
+    const s = Engine.trang_thai_moi("Cổng", "", "tan_tu");
+    check("chưa mở cổng: vao_dong bị chặn", Engine.vao_dong(s).loi,
+      "Chưa tới lúc mở động phủ — cứ đi tiếp cốt truyện");
+    check("chưa mở cổng: KHÔNG bật trong_dong", s.trong_dong, false);
+    const r = Engine.bat_dau(s);
+    check("đoạn mở đầu chưa mở cổng", r.trang_thai.mo_tu_luyen, false);
+  }
+
+  // Đi tới đoạn khai `mo_tu_luyen` thì cổng mở, và ở mở suốt phần còn lại.
+  {
+    const s = Engine.trang_thai_moi("Mở", "", "mon_phai");
+    let r = Engine.bat_dau(s);
+    for (let i = 0; i < 90 && r.doan_id !== "c1_p13"; i++) r = Engine.chon(s, 0);
+    check("tới c1_p13 (mon_phai): cổng MỞ", s.mo_tu_luyen, true);
+    check("tới c1_p13: vao_dong được", Engine.vao_dong(s).ok, true);
+    Engine.ra_dong(s);
+    r = Engine.chon(s, 0);
+    check("qua đoạn khác: cổng vẫn mở", s.mo_tu_luyen, true);
+  }
 
   // Ngân sách cách A: vào nhiều lần vẫn còn ngần ấy ngày, không cấp lại.
   {

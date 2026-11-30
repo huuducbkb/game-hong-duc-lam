@@ -8,6 +8,76 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Động phủ mở theo cốt truyện + trần cảnh giới theo nhánh
+
+Hai lỗi cùng gốc: engine cho người chơi cày tự do **trước khi cốt truyện cho phép**,
+và trần cảnh giới khai **một con số cho cả chương** dù chương 1 có hai nhánh kể khác nhau.
+
+### Đo trước khi sửa
+
+Cho máy chơi đúng cốt truyện, **không cày**, rồi tới trận tà tu chương 2:
+
+| Nhánh | Cảnh giới tới boss | Thắng boss |
+|---|---|---|
+| `mon_phai` | Luyện Khí tầng 2 | **0/40** |
+| `tan_tu` | Luyện Khí tầng 3 | **0/40** |
+
+Trận đó khoá cứng — không cày thì không bao giờ qua. Nhưng cày *lúc nào* cũng được,
+kể cả ở đoạn đầu chương 1 khi nhân vật còn chưa biết tu luyện. Truyện kể "đêm thứ tư
+ngồi điều tức trong miếu" mà người chơi đã tiêu 30 ngày trước đó.
+
+### Cổng mở: chỉ cày từ đoạn truyện cho phép
+
+Đoạn JSON khai `"mo_tu_luyen": true` thì cổng mở, và **ở mở suốt phần còn lại của
+chương**. Bốn đoạn mở: `c1_d11`, `c1_p13` (chương 1), `c2_d27`, `c2_p23` (chương 2) —
+mỗi nhánh một đoạn, ngay trước trận lớn.
+
+`vao_dong` từ chối kèm lý do thay vì im lặng. Bản lưu cũ chưa có cờ thì suy từ `da_qua`
+(`_da_qua_cong_mo`), nên người đang chơi dở không bị khoá oan.
+
+### Trần cảnh giới: tách theo nhánh
+
+`TRAN_CANH_GIOI` (một số/chương) → `_tran_canh_gioi(state)` (hàm, xét nhánh trước):
+
+| Chương | Nhánh | Trần |
+|---|---|---|
+| 1 | `mon_phai` | Luyện Khí tầng 2 |
+| 1 | `tan_tu` | Luyện Khí tầng 3 |
+| 2 | — | Luyện Khí tầng 6 |
+
+Lý do: nhánh `mon_phai` đột phá tầng hai ở `c1_p12`, nên trần chung tầng 3 để người
+chơi cày vượt mốc rồi câu thoại *"Luyện Khí tầng hai"* hoá sai. Nhánh `tan_tu` đột
+phá tầng ba ở `c1_d10`, nên trần tầng 3 mới đúng.
+
+### Đo sau khi sửa
+
+Cày hết 30 ngày ở đúng cổng, rồi đánh trận thật (40 ván mỗi nhánh):
+
+| Nhánh | Cày xong | Thắng boss |
+|---|---|---|
+| `mon_phai` | Luyện Khí tầng 4 | **36/40** |
+| `tan_tu` | Luyện Khí tầng 4 | **30/40** |
+
+Cày ở cổng chương 1 (30 ngày) đưa nhánh `mon_phai` lên **đúng tầng 2**, không vượt —
+đó là điều test khoá.
+
+### Giao diện
+
+Nút "Tiến vào tu luyện" khoá mờ khi cổng chưa mở, nhãn đổi thành *"🔒 Chưa tới lúc
+tu luyện"*. Bấm vào (nếu còn bấm được) thì nút hiện lý do 2,6 giây thay vì không phản
+hồi gì — trước đây `tlMo` `return` im lặng, người chơi tưởng game treo.
+
+### Hai bản engine
+
+Sửa **cả** `game/engine.py` và `docs/game/engine.js`: `_tran_canh_gioi`, cổng trong
+`vao_dong`, mở cổng trong `_goi_y`, đóng cổng trong `sang_chuong`, migration trong
+`nap`, cờ trong `trang_thai_moi` + `_trang_thai_gon`.
+
+**Test:** Python **522 đạt / 1 hỏng** (chỉ còn chốt bàn giao — chính là mục này),
+JS **396 đạt / 0 hỏng**. Thêm 21 phép kiểm Python + 8 phép kiểm JS cho cổng, trần
+theo nhánh, migration bản lưu cũ. Kiểm giao diện thật trên trình duyệt: nút khoá
+đúng ở đoạn đầu, mở đúng ở `c1_d11`, vào bảng được, "Xuất động" về truyện được.
+
 ## 2026-11-17 · Kinh tế: tách hai ví — bạc cho phàm trần, linh thạch cho tu tiên
 
 Truyện đã nói rõ từ `c2_d09`: *"Ở Thái Nam sơn, người ta không mua bán bằng bạc."*

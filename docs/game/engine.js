@@ -55,6 +55,23 @@
 
   const TRAN_CANH_GIOI = { 1: "Luyện Khí tầng 3", 2: "Luyện Khí tầng 6" };
 
+  // Chương 1 có hai nhánh kể chuyện, mỗi nhánh đột phá ở một tầng khác nhau:
+  // `mon_phai` đột phá tầng hai ở c1_p12 rồi khép chương ở tầng hai, `tan_tu` đột
+  // phá tầng ba ở c1_d10. Trần chung tầng ba từng để nhánh `mon_phai` cày vượt mốc
+  // truyện, rồi tới c1_p12 câu thoại "Luyện Khí tầng hai" hoá sai.
+  const TRAN_CANH_GIOI_THEO_NHOM = {
+    1: { mon_phai: "Luyện Khí tầng 2", tan_tu: "Luyện Khí tầng 3" },
+  };
+
+  // Trần của lượt chơi: trần riêng của nhánh trước, rồi trần chương.
+  function _tran_canh_gioi(state) {
+    const chuong = parseInt((state && state.chuong) || 1, 10);
+    const rieng = (TRAN_CANH_GIOI_THEO_NHOM[chuong] || {})[
+      (state && state.nhom_xuat_than) || ""
+    ];
+    return rieng || TRAN_CANH_GIOI[chuong] || null;
+  }
+
   // Cảnh giới GỐC — bỏ phần tầng. Luyện Khí tầng 1 và tầng 13 dùng chung một
   // hạng đồ; Luyện Khí KHÔNG dùng được đồ Trúc Cơ. Mọi món hàng khai
   // `canh_gioi_can` theo thang này, không khai theo tầng.
@@ -1016,7 +1033,7 @@
       ngay_da_dung: tl.ngay_da_dung,
       trong_dong: !!state.trong_dong,
       canh_gioi: state.canh_gioi,
-      tran: TRAN_CANH_GIOI[state.chuong] || null,
+      tran: _tran_canh_gioi(state),
       chuong: state.chuong,
       ket_thuc: !!state.ket_thuc,
       chuong_sau: _chuong_sau_cua(state.chuong),
@@ -1603,6 +1620,9 @@
 
   function vao_dong(state) {
     if (state.ket_thuc) return { loi: "Chương đã khép lại — không tu luyện được nữa" };
+    if (!state.mo_tu_luyen) {
+      return { loi: "Chưa tới lúc mở động phủ — cứ đi tiếp cốt truyện" };
+    }
     state.trong_dong = true;
     return Object.assign({ ok: true }, tl_trang_thai(state));
   }
@@ -1772,6 +1792,7 @@
       nhat_ky: [],
       tu_luyen: tl_moi(),
       trong_dong: false,
+      mo_tu_luyen: false,
       chuong: 1,
       doan_hien_tai: null,
       da_qua: [],
@@ -2028,7 +2049,7 @@
 
   function _thang_cap(state, tb) {
     const tv = state.tu_vi;
-    const tran = TRAN_CANH_GIOI[state.chuong];
+    const tran = _tran_canh_gioi(state);
     while (tv.hien >= tv.max) {
       const idx = CANH_GIOI.indexOf(state.canh_gioi);
       if (idx + 1 >= CANH_GIOI.length) break;
@@ -2199,6 +2220,8 @@
     state.chuong = so;
     state.doan_hien_tai = null;
     state.ket_thuc = false;
+    // Động phủ đóng lại khi sang chương: mỗi chương tự mở ở đoạn truyện của nó.
+    state.mo_tu_luyen = false;
     // Mỗi chương một ngân sách ngày riêng. Giữ `ngay_da_dung` để dãy ngẫu nhiên
     // không lặp lại y nguyên ở chương sau; tin đã biết cũng mang theo.
     const tl = _tl(state);
@@ -2280,6 +2303,12 @@
       return _man_ket_thua(state, d);
     }
 
+    if (d.mo_tu_luyen) {
+      // Chốt mở một chiều: tới đoạn truyện cho phép thì động phủ mở và ở mở suốt
+      // phần còn lại của chương, để người chơi cày đủ mạnh cho trận sắp tới.
+      state.mo_tu_luyen = true;
+    }
+
     const lua_chon = [];
     (d.lua_chon || []).forEach((lc, i) => {
       const hop = _dieu_kien_hop(state, lc.dieu_kien);
@@ -2334,6 +2363,7 @@
       npc: Object.fromEntries(Object.entries(state.npc).map(([k, v]) => [k, Object.assign({}, v)])),
       co_su_kien: state.co_su_kien.slice(),
       chuong: state.chuong,
+      mo_tu_luyen: !!state.mo_tu_luyen,
     };
   }
 
@@ -2487,7 +2517,25 @@
     }
     state.linh_thach = parseInt(state.linh_thach || 0, 10) || 0;
     state.phien_ban_tien = PHIEN_BAN_TIEN;
+    if (!("mo_tu_luyen" in state)) {
+      state.mo_tu_luyen = _da_qua_cong_mo(state);
+    }
     return state;
+  }
+
+  // Bản lưu cũ chưa có `mo_tu_luyen`: mở nếu người chơi đã đi qua đoạn cho phép.
+  // Không suy ra từ số ngày đã dùng: người chơi có thể đã tiêu ngày ở chương trước.
+  // Chỉ tin `da_qua` — nó ghi đúng những đoạn đã bước vào.
+  function _da_qua_cong_mo(state) {
+    let ch;
+    try {
+      ch = load_chuong(state.chuong || 1);
+    } catch (e) {
+      return false;
+    }
+    const daDi = new Set(state.da_qua || []);
+    if (state.doan_hien_tai) daDi.add(state.doan_hien_tai);
+    return (ch.doan || []).some((d) => d.mo_tu_luyen && daDi.has(d.id));
   }
 
   function ds_luu() {

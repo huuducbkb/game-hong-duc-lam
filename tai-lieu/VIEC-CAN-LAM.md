@@ -6,6 +6,24 @@
 
 ---
 
+## ✅ XONG 2026-11-17 (tiếp 11) — Động phủ mở theo cốt truyện + trần theo nhánh
+
+- [x] **Cổng mở động phủ**: cờ `mo_tu_luyen`, bật ở đoạn JSON khai `"mo_tu_luyen": true`,
+      ở mở suốt phần còn lại của chương. Bốn đoạn: `c1_d11`, `c1_p13`, `c2_d27`, `c2_p23`.
+- [x] **`vao_dong` từ chối kèm lý do** thay vì im lặng — cả hai engine.
+- [x] **Trần cảnh giới theo nhánh**: `TRAN_CANH_GIOI` → `_tran_canh_gioi(state)`.
+      Chương 1: `mon_phai` tầng 2, `tan_tu` tầng 3. Chương 2: tầng 6.
+- [x] **Đóng cổng khi sang chương** — mỗi chương tự mở ở đoạn của nó.
+- [x] **Bản lưu cũ** chưa có cờ → suy từ `da_qua` (`_da_qua_cong_mo`), không khoá oan.
+- [x] **Giao diện**: nút tu luyện khoá mờ + nhãn "🔒 Chưa tới lúc tu luyện";
+      bấm vào thì hiện lý do 2,6 giây thay vì không phản hồi.
+- [x] **Đo**: không cày → thắng boss **0/40** cả hai nhánh. Cày 30 ngày ở cổng →
+      **36/40** (`mon_phai`) và **30/40** (`tan_tu`).
+- [x] **Test**: Python **522 đạt / 1 hỏng** (chỉ còn chốt bàn giao — chính mục này),
+      JS **396 đạt / 0 hỏng**. Kiểm giao diện thật trên trình duyệt.
+
+---
+
 ## ✅ XONG 2026-11-17 (tiếp 10) — Kinh tế: tách hai ví bạc / linh thạch
 
 - [x] **Hai ví riêng, không tỉ giá.** `state["linh_thach"]` là ví mới; luật chia ví
