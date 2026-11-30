@@ -2081,3 +2081,23 @@ qua `--window-size` nên **phải đo trong iframe**, đừng tin `--window-size
 # xuất trang đo vào docs/ rồi: scrollWidth phải BẰNG clientWidth
 chromium --headless=new --no-sandbox --disable-gpu --dump-dom <url-trang-do>
 ```
+
+## Luật duyệt: không xoá nội dung bằng một dòng
+
+Đã xảy ra (2026-11-17): em đưa "N5: bỏ nút" vào bảng duyệt 16 lỗi. Sếp gật một chữ
+"bỏ nút" — không thể biết phía sau là **724 chữ truyện** (`c2_p23c_1`, cảnh dùng phù
+thoát thân, viết tốt). Nếu sếp không hỏi lại "đoạn đó là gì", em đã xoá. Lỗi thật
+không phải đề xuất sai, mà là **lấy được chữ đồng ý cho việc sếp không nhìn thấy**.
+
+Từ nay:
+
+1. **Đề xuất xoá phải kèm nguyên văn + số chữ + mất cái gì.** Thiếu một trong ba thì
+   không đưa vào bảng duyệt. "Bỏ nút", "bỏ đoạn", "gộp lại" đều là xoá — tính như xoá.
+2. **Trước khi xoá, hỏi: nội dung dở, hay dây nối hỏng?** Ca trên là dây nối hỏng:
+   `c2_p22c_1` kể "lục được một mảnh phù" nhưng `hieu_ung: {}` không trao vật, nên nút
+   `co_vat` không bao giờ mở. Sửa đúng là thêm một dòng `them_vat` (bảng `TL_VAT_DUNG`
+   đã có sẵn "Tráo phù chưa dùng"), không phải xoá 724 chữ.
+3. **Trong bảng duyệt, việc xoá nằm ở mục riêng, duyệt từng cái.** Sửa chữ gật cả loạt
+   được; xoá thì không.
+4. Xoá một đoạn kéo theo đoạn mồ côi — kiểm `_test_api.py` ("không có đoạn mồ côi")
+   trước khi tin là xoá sạch.

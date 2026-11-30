@@ -8,6 +8,70 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Rà soát cốt truyện đợt 3 (Chương 2, nhánh tông môn) — sửa 16 lỗi
+
+Rà 79 đoạn nhánh tông môn Chương 2 (`c2_p*`). Kiểm chứng bằng script trên chính
+dữ liệu, không suy đoán: đếm số lần một tên xuất hiện, đối chiếu mốc thời gian,
+đối chiếu điều kiện mở khoá với vật phẩm thật trong `tui_do`.
+
+### Lỗi NẶNG (7)
+
+| Mã | Đoạn | Lỗi |
+|---|---|---|
+| N1 | `c2_p04di` → `c2_p05` | "Chúng ta ra khỏi cổng môn… Hàn Lập đi trước" nhưng `p05` mở bằng "**Ta** đi bộ hai ngày" — quét `p05`→`p09`: chữ "Hàn Lập" **0 lần** |
+| N2 | `c2_p03` ↔ `c2_p12` | `p03` "ta **không đọc được**. Chữ lạ" → `p12` "ta **đọc được** chữ này", giữa hai đoạn không có gì xảy ra; `p12` còn lặp y nguyên lời Tuyết Cơ ở `p03` |
+| N3 | `c2_p12_0` | "**Áo này ta nhặt được**" — người chơi nhánh này là tân đệ tử thật (`c1_p12`: "hòa mình vào đám đệ tử, tập côn, gánh nước") |
+| N4 | `c2_p16` + `c2_p20c` | "**viên linh thạch** cuối cùng" — quét cả chương 1 và 2: **0 lựa chọn nào** trao `linh_thach`; `c2_p09` còn nói "ngươi đang nghèo" |
+| N5 | `c2_p23c_0` | Nút "bóc tráo phù" khoá bằng `co_vat` nhưng `c2_p22c_1` kể "lục được một mảnh phù" mà `hieu_ung: {}` — **không trao vật**, nên nút **không bao giờ** mở |
+| N6 | `c2_p13a` | "Ngươi nợ ta **hai lần**. Lần trước là mảnh ngọc" — nhưng vào được từ `p11b` ("Ta đứng nhìn") và `p11c` ("Ta quay đi"), người chơi **không giúp gì** |
+| N7 | `c2_p23c_thua` | Câu gãy nghĩa ở đoạn kết thua: "Đó là chỗ ta chết. **Không phải ở cổ họng**" |
+
+### Lỗi VỪA (4)
+
+V1 `c2_p24` "**ba** tấm lệnh" — `p21b_1` đổi một tấm, `p23` nhặt một tấm, `p16` nói cả cốc có ba → phải là **hai** ·
+V2 `c2_p22` câu gãy chữ "trước khi chúng tìm thấy." ·
+V3 `c2_p23` "Hàn Lập cất cái bình" nhưng `c2_p23giu` nói bình nằm trong túi **người chơi** ·
+V4 **rút** — "2 ngày + 1 ngày mưa + nửa buổi lạc = chiều ngày 4" **khớp**, em bắt sai.
+
+### Lỗi NHẸ (4)
+
+L1 `c2_p15` Vạn Tiểu Sơn mặc "áo xám dài", trùng y phục 3 kẻ bám đuôi ở `p18` ·
+L2 `c2_p18` "Áo xám, không có pháp khí" mơ hồ → nói rõ là bọn bám đuôi ·
+L3 `c2_p19b` nói sớm câu "đừng đánh như kẻ muốn thắng" (điểm nhấn thật ở `p23c_thua`) ·
+L4 `c2_p20c` "cả năm chưa thấy lần thứ hai" rồi ngay sau "cả năm chưa thấy một lần".
+
+### Sếp chốt
+
+N1 = **(b)** (sửa `p04di`, `p05` giữ nguyên) · N5 = **trao vật, KHÔNG xoá** (xem mục
+dưới) · N7 = **A** ("Ta còn sống. Nhưng Tuyết Cơ đã nằm trong tay hắn…") ·
+V5 ngưỡng hảo cảm **giữ nguyên 50** (không sửa).
+
+### Bài học: suýt xoá 724 chữ vì một chữ "đồng ý"
+
+Em đề xuất "N5: bỏ nút". Sếp gật. Nhưng `c2_p23c_1` — đoạn duy nhất mở bằng nút ấy —
+là **724 chữ truyện viết tốt** (cảnh dùng phù thoát thân, kết bằng "Ở chỗ này, người
+ta không hỏi nhau những câu như thế"). Sếp hỏi lại "đoạn đó là gì" thì mới lộ ra.
+
+Lỗi thật không phải đề xuất sai, mà là **lấy được chữ đồng ý cho việc sếp không nhìn
+thấy**. Sửa đúng rẻ hơn 700 lần: `c2_p22c_1` thêm `them_vat` một dòng — bảng
+`TL_VAT_DUNG` trong `engine.py` **đã có sẵn** "Tráo phù chưa dùng". Luật đã ghi vào
+`AGENTS.md`.
+
+### Đã đổi tệp
+
+- `game/chapters/chuong2.json` + `docs/game/du-lieu/chuong2.json` (md5 khớp) — 16 chỗ.
+- `tools/dung_chuong2_monphai.py` — 12 câu (gồm 3 câu trải trên hai dòng mã).
+- `tools/canh_c2_4.py` — 1 câu ("Áo này ta nhặt được").
+- `AGENTS.md` — 4 luật duyệt-xoá.
+- **Không đụng** `tools/dung_chuong2_tantu.py` và các đoạn `c2_d*` (đợt 4).
+
+### Kiểm chứng
+
+- 16/16 câu sửa có mặt; 8 câu cũ đã sạch trong nhánh `c2_p*` (còn lại chỉ ở `c2_d*`).
+- Quét chữ lặp liền nhau toàn chương 2: **0** (đã bắt và sửa một chỗ do chính lượt
+  sửa gây ra: `p19b` thành "ngươi mới ngươi mới").
+- Python **522/523** · JS chờ chạy.
+
 ## 2026-11-17 · Rà soát cốt truyện đợt 2 (Chương 1, nhánh tán tu) — sửa 21 lỗi
 
 Rà 32 đoạn nhánh tán tu Chương 1 (`c1_d*`). Nhánh này dùng **kiếm linh Hồng Trần**

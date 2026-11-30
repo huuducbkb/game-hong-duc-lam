@@ -2,7 +2,37 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-11-17**
+> Cập nhật lần cuối: **2026-11-17** (đợt 3 xong)
+
+---
+
+## ✅ XONG 2026-11-17 (tiếp 16) — Rà soát đợt 3: Chương 2 nhánh tông môn
+
+- [x] **16 lỗi đã sửa**: 7 NẶNG, 4 VỪA, 4 NHẸ (+1 lỗi em tự gây ra lúc sửa, đã bắt).
+- [x] **NẶNG**: N1 Hàn Lập đi cùng rồi biến mất 5 đoạn · N2 "không đọc được" →
+      "đọc được" + Tuyết Cơ nói lặp · N3 "áo này ta nhặt được" (nhân vật là đệ tử
+      thật) · N4 "viên linh thạch cuối cùng" trong khi **0 lựa chọn nào** trao linh
+      thạch · N5 nút "bóc tráo phù" khoá vĩnh viễn · N6 "nợ ta hai lần" với người
+      chơi không giúp gì · N7 câu gãy nghĩa ở đoạn kết thua.
+- [x] **VỪA**: V1 "ba tấm lệnh" → **hai** · V2 câu gãy "trước khi chúng tìm thấy." ·
+      V3 bình ở túi ai · V4 **rút** (em bắt sai, phép tính ngày khớp).
+- [x] **NHẸ**: L1 "áo xám dài" · L2 rõ 3 kẻ bám đuôi · L3 bỏ câu nói sớm ·
+      L4 bỏ câu lặp.
+- [x] **Sếp chốt**: N1 = (b) · N5 = **trao vật, KHÔNG xoá** · N7 = A ·
+      V5 ngưỡng hảo cảm giữ nguyên 50.
+- [x] **Sửa cả máy sinh**: `tools/dung_chuong2_monphai.py` (12 câu) +
+      `tools/canh_c2_4.py` (1 câu). **Không** đụng `dung_chuong2_tantu.py`.
+- [x] **2 tệp JSON khớp md5**.
+- [x] **Bài học ghi vào `AGENTS.md`**: không đề xuất xoá nội dung bằng một dòng —
+      phải kèm nguyên văn + số chữ + mất gì; hỏi "nội dung dở hay dây nối hỏng";
+      việc xoá duyệt riêng từng cái.
+
+- [ ] **Đợt 4** — Chương 2, nhánh tán tu (87 đoạn `c2_d*`) — **các câu sửa của đợt 3
+      còn tồn tại y nguyên trong nhánh này**, phải rà lại cùng bộ tiêu chí.
+- [ ] Tạo `tai-lieu/LOI-DA-SUA.md` + mục trong `AGENTS.md`
+- [ ] Thêm trường `tom_tat` + ô gập trong play.html (242 đoạn)
+- [ ] `c2_p21b_1`: đường "đổi một tấm lệnh" làm Hàn Lập còn **1** tấm, lệch với
+      `p24` (đã sửa thành **2**). Cần một câu riêng cho đường này.
 
 ---
 
@@ -25,7 +55,7 @@
 
 - [x] **`c1_d04c`**: sếp chốt (a) — *"Ba ngày nữa Dã Lang Bang tới"* → *"Dã Lang
       Bang **sắp** tới"*, đúng cho cả đường thẳng vào miếu và đường quan sát.
-- [ ] **Đợt 3** — Chương 2, nhánh tông môn (79 đoạn)
+- [x] **Đợt 3** — Chương 2, nhánh tông môn (79 đoạn) — xong 2026-11-17
 - [ ] **Đợt 4** — Chương 2, nhánh tán tu (87 đoạn)
 - [ ] Tạo `tai-lieu/LOI-DA-SUA.md` + mục trong `AGENTS.md`
 - [ ] Thêm trường `tom_tat` + ô gập trong play.html (242 đoạn)
@@ -50,7 +80,7 @@
 - [x] **Test**: Python **522/523** (chỉ chốt bàn giao), JS **396/396**.
 
 - [ ] **Đợt 2** — Chương 1, nhánh tán tu (32 đoạn)
-- [ ] **Đợt 3** — Chương 2, nhánh tông môn (79 đoạn)
+- [x] **Đợt 3** — Chương 2, nhánh tông môn (79 đoạn) — xong 2026-11-17
 - [ ] **Đợt 4** — Chương 2, nhánh tán tu (87 đoạn)
 - [ ] Tạo `tai-lieu/LOI-DA-SUA.md` + mục trong `AGENTS.md`
 - [ ] Thêm trường `tom_tat` (ô gập "▸ Tóm tắt cảnh này") cho cả 242 đoạn

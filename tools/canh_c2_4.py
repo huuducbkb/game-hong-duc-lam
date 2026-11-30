@@ -15,7 +15,7 @@ Ta không hỏi vì sao hắn bán rẻ. Ta đi sau hắn nửa bước, và ta 
 
 “Ngươi mặc áo Thất Huyền Môn,” — hắn nói, không quay lại. — “Vậy mà ngươi đi bộ tới đây.”
 
-“Áo này ta nhặt được.”
+“Ta mặc nó. Nhưng ta không phải người của họ.”
 
 Hắn khựng lại nửa bước. Rồi hắn đi tiếp, và ta nghe hắn thở ra một tiếng rất khẽ — gần như một tiếng cười.
 """,

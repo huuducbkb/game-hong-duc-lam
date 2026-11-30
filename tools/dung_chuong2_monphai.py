@@ -170,7 +170,7 @@ def dung():
         "Đèn lồng trong thung lũng thắp lên cùng một lúc, và cái chợ đổi hẳn màu.\n\n"
         "Ta ngồi trên một tảng đá, giữa hai dãy hàng đã bắt đầu dọn. Không xa, Hàn Lập ngồi một mình, "
         "trong tay là cuốn sách ố mua được ở quầy bên kia.\n\n"
-        "“Ta đọc được chữ này,” — hắn nói, và giọng hắn có gì đó ta chưa từng nghe — như thể hắn đang tự nói với mình.\n\n"
+        "“Ta đọc được vài chữ,” — hắn nói, và giọng hắn có gì đó ta chưa từng nghe — như thể hắn đang tự nói với mình.\n\n"
         "Tuyết Cơ trong vạt áo ta khẽ nói:\n\n"
         "“Trường Xuân Công. Tầng bốn tới tầng sáu. Thứ này ở chợ phàm không có.”\n\n"
         "Ta biết một thứ mà Hàn Lập không biết ta biết.",
@@ -189,7 +189,7 @@ def dung():
         "Nhưng ta không muốn ngươi bán rẻ thứ này cho gã áo gấm nào nữa.”\n\n"
         "Hắn im lâu. Rồi hắn gật đầu, chậm.\n\n"
         "“Vậy thì ta nợ ngươi một lần.”\n\n"
-        "“Ngươi nợ ta hai lần.” — Ta cười. — “Lần trước là mảnh ngọc.”\n\n"
+        "“Ngươi nợ ta một lần.” — Ta ngừng. — “Lần này.”\n\n"
         "“Ta nhớ.” — Hắn cất sách vào áo. — “Ta nhớ hết.”\n\n"
         "*Hắn nhớ hết.* Ta tin câu đó. Ta không biết vì sao, nhưng ta tin.",
         [chon("Hỏi hắn về Mạc Đại Phu", "c2_p14",
@@ -232,7 +232,7 @@ def dung():
     d.append(doan(
         "c2_p15", "Giữa thung lũng — sáng sớm",
         "Sáng hôm sau, giữa thung lũng có một đám đông tụ lại.\n\n"
-        "Ta tới gần. Ở giữa đám đông là một cái bục đá thấp, và trên bục là một ông lão mặc áo xám dài, "
+        "Ta tới gần. Ở giữa đám đông là một cái bục đá thấp, và trên bục là một ông lão mặc áo the dài, "
         "tóc bạc buộc gọn, tay chống một cây gậy gỗ trơn nhẵn.\n\n"
         "“Linh thạch hạ phẩm đổi một câu hỏi,” — ông nói, giọng không to nhưng ai cũng nghe. — "
         "“Trung phẩm đổi một lần chỉ. Thượng phẩm thì ta không dám nhận.”\n\n"
@@ -245,7 +245,7 @@ def dung():
 
     d.append(doan(
         "c2_p16", "Bục đá — sáng",
-        "Ta đặt viên linh thạch cuối cùng của mình xuống.\n\n"
+        "Ta đặt mấy nén bạc cuối cùng của mình xuống.\n\n"
         "Vạn Tiểu Sơn nhìn viên thạch, rồi nhìn ta — nhìn rất lâu, từ đầu tới chân, không vội. "
         "Rồi lão nhìn xuống vạt áo ta, chỗ khối ngọc cốt.\n\n"
         "“Hỏi đi.”\n\n"
@@ -301,8 +301,8 @@ def dung():
         "Nếu hắn đã hỏi, hắn đã ghi câu trả lời vào đâu đó trong đầu.\n\n"
         "“Đêm nay ngươi ngủ đâu?” — hắn hỏi.\n\n"
         "“Ngoài gờ đá.”\n\n"
-        "“Có người để ý ngươi rồi.” — Hắn nói, giọng đều. — “Ba kẻ. Áo xám, không có pháp khí, "
-        "nhưng đi theo ngươi từ dãy đông tới giờ.”\n\n"
+        "“Có người để ý ngươi rồi.” — Hắn nói, giọng đều. — “Ba kẻ. Áo xám, không pháp khí — "
+        "cùng bọn đã bám ngươi từ dãy đông tới giờ.”\n\n"
         "Ta không quay lại. Tuyết Cơ trong vạt áo khẽ nói: “Hắn nói đúng. Ta thấy chúng từ trưa.”\n\n"
         "“Vậy làm gì?” — ta hỏi.\n\n"
         "Hàn Lập nhìn ta. Lần này hắn nhìn lâu hơn mọi lần trước.",
@@ -346,8 +346,8 @@ def dung():
         "“Vậy thì tự lo.”\n\n"
         "Đêm ấy ta ngồi một mình dưới gờ đá, khối ngọc cốt trong ngực ấm ran. Ba kẻ áo xám tới lúc gần sáng.\n\n"
         "Ta không gọi ai. Tuyết Cơ nói một câu duy nhất trước khi chúng tới:\n\n"
-        "“Đánh thì đánh, nhưng đừng đánh như kẻ muốn thắng. Đánh như kẻ muốn sống. "
-        "Và nhớ: ngươi mới tầng hai. Ngươi không thắng được ba kẻ tầng bốn. Ngươi chỉ cần chạy nhanh hơn chúng.”\n\n"
+        "“Đánh thì đánh, nhưng nhớ: ngươi mới tầng hai. Ngươi không thắng được ba kẻ tầng bốn. "
+        "Ngươi chỉ cần chạy nhanh hơn chúng.”\n\n"
         "Ta sống. Nhưng khi trời sáng, chỗ Hàn Lập nghỉ đã trống. Hắn đi lúc nào ta không biết. "
         "Hắn không để lại gì — không một lời, không một dấu.\n\n"
         "*Hắn không đợi ta.*",
@@ -370,10 +370,10 @@ def dung():
     d.append(doan(
         "c2_p20c", "Rìa thung lũng — chiều ngày thứ tư",
         "Ta không tìm.\n\n"
-        "Ta đi về phía đông, tới chỗ bà lão đo linh căn, và ta trả một viên linh thạch cuối cùng để biết mình là thứ gì.\n\n"
+        "Ta đi về phía đông, tới chỗ bà lão đo linh căn, và ta trả mấy nén bạc cuối cùng để biết mình là thứ gì.\n\n"
         "Viên đá sáng lên — một sợi chỉ sáng mảnh như tơ, chạy dọc từ trong ra ngoài, không chen với màu nào khác.\n\n"
         "Bà lão nhìn rất lâu. Rồi bà cất viên đá đi, rất nhanh.\n\n"
-        "“Thiên linh căn,” — bà nói, và giọng bà đổi hẳn. — “Một loại. Cả năm ta chưa thấy lần thứ hai.”\n\n"
+        "“Thiên linh căn,” — bà nói, và giọng bà đổi hẳn. — “Một loại.”\n\n"
         "“Nghĩa là tốt?”\n\n"
         "“Nghĩa là ngươi không được để ai biết.” — Bà nhìn quanh. — “Nghe cho kỹ. Ta đo linh căn bốn mươi năm. "
         "Tứ linh căn, ngũ hành linh căn — đám ấy vứt đi. Tam linh căn, song linh căn — còn dùng được. "
@@ -406,7 +406,7 @@ def dung():
 
     d.append(doan(
         "c2_p22", "Khe đá — chạng vạng",
-        "Ta tìm thấy Hàn Lập trước khi chúng tìm thấy.\n\n"
+        "Ta tìm thấy Hàn Lập trước khi chúng tìm thấy hắn.\n\n"
         "Hắn ngồi trong khe đá, cái hòm gỗ dựng bên cạnh, và trước mặt hắn là một cái bình nhỏ màu xanh — "
         "cao chừng hai đốt ngón tay, men đã sứt một miếng.\n\n"
         "“Cái này,” — hắn nói, đặt nó xuống tảng đá — “ta nhặt được ở Thất Huyền Môn. Trong đám đổ nát, sau trận.”\n\n"
@@ -446,7 +446,7 @@ def dung():
 
     d.append(doan(
         "c2_p23", "Khe đá — đêm ngày cuối",
-        "Hàn Lập cất cái bình vào áo, rất chậm, rồi gật đầu.\n\n"
+        "Cái bình đã được cất đi, rất chậm, rồi hắn gật đầu.\n\n"
         "“Vậy thì ta giữ.”\n\n"
         "Bên ngoài, khói đã dày đặc. Tiếng chân người chạy qua khe đá, rồi tiếng một vật nặng đổ.\n\n"
         "“Ra ngoài xem,” — Hàn Lập nói, đứng dậy.\n\n"
@@ -475,7 +475,7 @@ def dung():
         "Phía sau, Thái Nam Cốc vẫn còn cháy. Không phải cháy lớn — chỉ là mấy đám lửa nhỏ ở rìa, chỗ những lều bị đốt. "
         "Đủ để thấy đường mà đi.\n\n"
         "Hàn Lập dừng lại ở miệng một khe núi, quay đầu nhìn lần cuối.\n\n"
-        "“Ba tấm lệnh,” — hắn nói. — “Ta có ba tấm. Cả cái cốc này có ba tấm.”\n\n"
+        "“Hai tấm lệnh,” — hắn nói. — “Ta có hai tấm. Cả cái cốc này có ba tấm.”\n\n"
         "“Vậy ngươi sẽ đi đâu?”\n\n"
         "“Hoàng Phong Cốc.” — Hắn nói, không do dự. — “Một trong Thất Đại Môn Phái. Ở đó có người dạy ta cách dùng thứ này.”\n\n"
         "Hắn nhìn ta. Rồi hắn rút ra một tấm lệnh, đưa về phía ta.\n\n"

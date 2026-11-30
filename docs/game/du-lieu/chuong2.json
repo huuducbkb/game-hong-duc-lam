@@ -2055,7 +2055,7 @@
       "id": "c2_p04di",
       "hoi": "Thân",
       "boi_canh": "Cổng môn — trước khi trời sáng",
-      "ke": "Chúng ta ra khỏi cổng môn khi trời còn tối.\n\nHàn Lập đi trước, bước nhanh và không ngoái lại. Ta đi sau nửa bước, cái hòm gỗ trên lưng hắn, còn ta thì mang túi áo nhẹ — mấy nén bạc, khối ngọc cốt, và không có gì khác.\n\n“Ngươi đi chậm quá,” — hắn nói, không quay đầu.\n\n“Ta đi vừa sức ta.”\n\n“Vậy thì ta đi chậm lại.” — Và hắn chậm lại thật.\n\nChúng ta đi về phía nam, và trên đường ấy, hắn không hỏi ta một câu nào về việc ta là ai. Ta biết hắn đang chờ ta tự nói.",
+      "ke": "Chúng ta ra khỏi cổng môn khi trời còn tối.\n\nHàn Lập đi trước, bước nhanh và không ngoái lại. Ta đi sau nửa bước, cái hòm gỗ trên lưng hắn, còn ta thì mang túi áo nhẹ — mấy nén bạc, khối ngọc cốt, và không có gì khác.\n\n“Ngươi đi chậm quá,” — hắn nói, không quay đầu.\n\n“Ta đi vừa sức ta.”\n\n“Vậy thì ta đi chậm lại.” — Và hắn chậm lại thật.\n\nChúng ta đi về phía nam, và trên đường ấy, hắn không hỏi ta một câu nào về việc ta là ai. Ta biết hắn đang chờ ta tự nói.\n\nSáng hôm sau, hắn đi trước. Ta biết hắn muốn đi một mình.",
       "lua_chon": [
         {
           "chu": "Xuống núi",
@@ -2263,7 +2263,7 @@
       "id": "c2_p12",
       "hoi": "Thân",
       "boi_canh": "Góc chợ — tối",
-      "ke": "Đèn lồng trong thung lũng thắp lên cùng một lúc, và cái chợ đổi hẳn màu.\n\nTa ngồi trên một tảng đá, giữa hai dãy hàng đã bắt đầu dọn. Không xa, Hàn Lập ngồi một mình, trong tay là cuốn sách ố lấy ra từ túi vải.\n\n“Ta đọc được chữ này,” — hắn nói, và giọng hắn có gì đó ta chưa từng nghe — như thể hắn đang tự nói với mình.\n\nTuyết Cơ trong vạt áo ta khẽ nói:\n\n“Chữ này không phải chữ của người phàm. Đây là sổ tay của một kẻ đã từng giết người vì nó — và nó chưa mở hết.”\n\nTa biết một thứ mà Hàn Lập không biết ta biết.",
+      "ke": "Đèn lồng trong thung lũng thắp lên cùng một lúc, và cái chợ đổi hẳn màu.\n\nTa ngồi trên một tảng đá, giữa hai dãy hàng đã bắt đầu dọn. Không xa, Hàn Lập ngồi một mình, trong tay là cuốn sách ố lấy ra từ túi vải.\n\n“Ta đọc được vài chữ,” — hắn nói, và giọng hắn có gì đó ta chưa từng nghe — như thể hắn đang tự nói với mình.\n\nTuyết Cơ trong vạt áo ta khẽ nói:\n\n“Chữ này không phải chữ của người phàm. Và cuốn sách này chưa mở hết.”\n\nNàng không nói thêm. Nàng đã nói câu ấy một lần rồi — ở sân tập, khi cuốn sách còn trong túi vải.\n\nTa biết một thứ mà Hàn Lập không biết ta biết.",
       "lua_chon": [
         {
           "chu": "Nói cho hắn biết sách viết gì",
@@ -2295,7 +2295,7 @@
       "id": "c2_p12_0",
       "hoi": "Thân",
       "boi_canh": "Dãy hàng phía đông",
-      "ke": "Ta đi theo hắn.\n\nTa không hỏi vì sao hắn bán rẻ. Ta đi sau hắn nửa bước, và ta để khoảng cách ấy nguyên vẹn — đủ gần để hắn biết ta còn đó, đủ xa để hắn không phải quay lại.\n\n“Ngươi mặc áo Thất Huyền Môn,” — hắn nói, không quay lại. — “Vậy mà ngươi đi bộ tới đây.”\n\n“Áo này ta nhặt được.”\n\nHắn khựng lại nửa bước. Rồi hắn đi tiếp, và ta nghe hắn thở ra một tiếng rất khẽ — gần như một tiếng cười.",
+      "ke": "Ta đi theo hắn.\n\nTa không hỏi vì sao hắn bán rẻ. Ta đi sau hắn nửa bước, và ta để khoảng cách ấy nguyên vẹn — đủ gần để hắn biết ta còn đó, đủ xa để hắn không phải quay lại.\n\n“Ngươi mặc áo Thất Huyền Môn,” — hắn nói, không quay lại. — “Vậy mà ngươi đi bộ tới đây.”\n\n“Ta mặc nó. Nhưng ta không phải người của họ.”\n\nHắn khựng lại nửa bước. Rồi hắn đi tiếp, và ta nghe hắn thở ra một tiếng rất khẽ — gần như một tiếng cười.",
       "lua_chon": [
         {
           "chu": "Vào chợ đêm",
@@ -2319,7 +2319,7 @@
       "id": "c2_p13a",
       "hoi": "Thân",
       "boi_canh": "Góc chợ — tối",
-      "ke": "“Sổ tay của Mạc Đại Phu,” — ta nói. — “Chữ lạ. Không phải chữ người phàm.”\n\nHàn Lập ngẩng lên rất nhanh. Mắt hắn sắc lại, và lần đầu tiên ta thấy hắn nhìn ta như nhìn một người chứ không phải một cái bóng.\n\n“Ngươi đọc được chữ này?”\n\n“Không phải ta.” — Ta ngừng một nhịp, chọn lời. — “Ta có một thứ giúp ta đọc. Ta chưa thể nói là gì. Nhưng ta không muốn ngươi bán rẻ thứ này cho gã áo gấm nào nữa.”\n\nHắn im lâu. Rồi hắn gật đầu, chậm.\n\n“Vậy thì ta nợ ngươi một lần.”\n\n“Ngươi nợ ta hai lần.” — Ta cười. — “Lần trước là mảnh ngọc.”\n\n“Ta nhớ.” — Hắn cất sách vào áo. — “Ta nhớ hết.”\n\n*Hắn nhớ hết.* Ta tin câu đó. Ta không biết vì sao, nhưng ta tin.",
+      "ke": "“Sổ tay của Mạc Đại Phu,” — ta nói. — “Chữ lạ. Không phải chữ người phàm.”\n\nHàn Lập ngẩng lên rất nhanh. Mắt hắn sắc lại, và lần đầu tiên ta thấy hắn nhìn ta như nhìn một người chứ không phải một cái bóng.\n\n“Ngươi đọc được chữ này?”\n\n“Không phải ta.” — Ta ngừng một nhịp, chọn lời. — “Ta có một thứ giúp ta đọc. Ta chưa thể nói là gì. Nhưng ta không muốn ngươi bán rẻ thứ này cho gã áo gấm nào nữa.”\n\nHắn im lâu. Rồi hắn gật đầu, chậm.\n\n“Vậy thì ta nợ ngươi một lần.”\n\n“Ngươi nợ ta một lần.” — Ta ngừng. — “Lần này.”\n\n“Ta nhớ.” — Hắn cất sách vào áo. — “Ta nhớ hết.”\n\n*Hắn nhớ hết.* Ta tin câu đó. Ta không biết vì sao, nhưng ta tin.",
       "lua_chon": [
         {
           "chu": "Hỏi hắn về Mạc Đại Phu",
@@ -2409,7 +2409,7 @@
       "id": "c2_p15",
       "hoi": "Thân",
       "boi_canh": "Giữa thung lũng — sáng sớm",
-      "ke": "Sáng hôm sau, giữa thung lũng có một đám đông tụ lại.\n\nTa tới gần. Ở giữa đám đông là một cái bục đá thấp, và trên bục là một ông lão mặc áo xám dài, tóc bạc buộc gọn, tay chống một cây gậy gỗ trơn nhẵn.\n\n“Linh thạch hạ phẩm đổi một câu hỏi,” — ông nói, giọng không to nhưng ai cũng nghe. — “Trung phẩm đổi một lần chỉ. Thượng phẩm thì ta không dám nhận.”\n\n“Vạn Tiểu Sơn,” — Tuyết Cơ nói. — “Tán tu. Luyện Khí tầng tám. Lão kiêu ngạo tới mức cả cái cốc này phải nể, vì lão là người duy nhất ở đây dám nói thẳng giá của từng thứ.”\n\n“Lão nói thật?”\n\n“Lão nói giá. Giá và thật là hai chuyện khác nhau. Nhưng ở đây, biết giá đã là sống.”",
+      "ke": "Sáng hôm sau, giữa thung lũng có một đám đông tụ lại.\n\nTa tới gần. Ở giữa đám đông là một cái bục đá thấp, và trên bục là một ông lão mặc áo the dài, tóc bạc buộc gọn, tay chống một cây gậy gỗ trơn nhẵn.\n\n“Linh thạch hạ phẩm đổi một câu hỏi,” — ông nói, giọng không to nhưng ai cũng nghe. — “Trung phẩm đổi một lần chỉ. Thượng phẩm thì ta không dám nhận.”\n\n“Vạn Tiểu Sơn,” — Tuyết Cơ nói. — “Tán tu. Luyện Khí tầng tám. Lão kiêu ngạo tới mức cả cái cốc này phải nể, vì lão là người duy nhất ở đây dám nói thẳng giá của từng thứ.”\n\n“Lão nói thật?”\n\n“Lão nói giá. Giá và thật là hai chuyện khác nhau. Nhưng ở đây, biết giá đã là sống.”",
       "lua_chon": [
         {
           "chu": "Bước lên, đặt một viên linh thạch",
@@ -2449,7 +2449,7 @@
       "id": "c2_p16",
       "hoi": "Thân",
       "boi_canh": "Bục đá — sáng",
-      "ke": "Ta đặt viên linh thạch cuối cùng của mình xuống.\n\nVạn Tiểu Sơn nhìn viên thạch, rồi nhìn ta — nhìn rất lâu, từ đầu tới chân, không vội. Rồi lão nhìn xuống vạt áo ta, chỗ khối ngọc cốt.\n\n“Hỏi đi.”\n\n“Thăng Tiên Lệnh là gì?”\n\nĐám đông im bặt. Vạn Tiểu Sơn chậm rãi nhấc cây gậy lên, gõ xuống bục một tiếng.\n\n“Câu hỏi của kẻ không biết mình đang hỏi gì.” — Lão cười, không có vẻ gì là chế giễu. — “Thăng Tiên Lệnh là tấm lệnh cho phép ngươi bái nhập trực tiếp một trong Thất Đại Môn Phái. Không khảo hạch. Không xét linh căn. Kèm một viên Trúc Cơ Đan.”\n\nLão cúi xuống, gần ta hơn.\n\n“Và cả cái Thái Nam Cốc này, mấy trăm con người, chỉ có ba tấm. Ba. Ngươi hiểu chưa?”\n\nTa hiểu. Ta hiểu vì sao đám đông im.\n\n“Còn ai có?” — ta hỏi.\n\n“Một kẻ đã có.” — Lão đứng thẳng. — “Một kẻ đang giữ. Và một kẻ sẽ chết vì nó trong mấy ngày tới.”",
+      "ke": "Ta đặt mấy nén bạc cuối cùng của mình xuống.\n\nVạn Tiểu Sơn nhìn viên thạch, rồi nhìn ta — nhìn rất lâu, từ đầu tới chân, không vội. Rồi lão nhìn xuống vạt áo ta, chỗ khối ngọc cốt.\n\n“Hỏi đi.”\n\n“Thăng Tiên Lệnh là gì?”\n\nĐám đông im bặt. Vạn Tiểu Sơn chậm rãi nhấc cây gậy lên, gõ xuống bục một tiếng.\n\n“Câu hỏi của kẻ không biết mình đang hỏi gì.” — Lão cười, không có vẻ gì là chế giễu. — “Thăng Tiên Lệnh là tấm lệnh cho phép ngươi bái nhập trực tiếp một trong Thất Đại Môn Phái. Không khảo hạch. Không xét linh căn. Kèm một viên Trúc Cơ Đan.”\n\nLão cúi xuống, gần ta hơn.\n\n“Và cả cái Thái Nam Cốc này, mấy trăm con người, chỉ có ba tấm. Ba. Ngươi hiểu chưa?”\n\nTa hiểu. Ta hiểu vì sao đám đông im.\n\n“Còn ai có?” — ta hỏi.\n\n“Một kẻ đã có.” — Lão đứng thẳng. — “Một kẻ đang giữ. Và một kẻ sẽ chết vì nó trong mấy ngày tới.”",
       "lua_chon": [
         {
           "chu": "Hỏi: kẻ nào đang giữ?",
@@ -2582,7 +2582,7 @@
       "id": "c2_p18",
       "hoi": "Thân",
       "boi_canh": "Rìa thung lũng — chiều ngày thứ ba",
-      "ke": "Ba ngày trôi qua.\n\nTa học được nhiều thứ đến mức đầu ta đau. Rằng linh thạch có bốn phẩm. Rằng pháp khí chia theo cấp. Rằng có những kẻ ở đây đã tu hành cả trăm năm mà trông vẫn như thanh niên hai mươi.\n\nVà ta học được một thứ nữa, không ai dạy: rằng Hàn Lập không bao giờ hỏi thẳng một câu hai lần. Nếu hắn đã hỏi, hắn đã ghi câu trả lời vào đâu đó trong đầu.\n\n“Đêm nay ngươi ngủ đâu?” — hắn hỏi.\n\n“Ngoài gờ đá.”\n\n“Có người để ý ngươi rồi.” — Hắn nói, giọng đều. — “Ba kẻ. Áo xám, không có pháp khí, nhưng đi theo ngươi từ dãy đông tới giờ.”\n\nTa không quay lại. Tuyết Cơ trong vạt áo khẽ nói: “Hắn nói đúng. Ta thấy chúng từ trưa.”\n\n“Vậy làm gì?” — ta hỏi.\n\nHàn Lập nhìn ta. Lần này hắn nhìn lâu hơn mọi lần trước.",
+      "ke": "Ba ngày trôi qua.\n\nTa học được nhiều thứ đến mức đầu ta đau. Rằng linh thạch có bốn phẩm. Rằng pháp khí chia theo cấp. Rằng có những kẻ ở đây đã tu hành cả trăm năm mà trông vẫn như thanh niên hai mươi.\n\nVà ta học được một thứ nữa, không ai dạy: rằng Hàn Lập không bao giờ hỏi thẳng một câu hai lần. Nếu hắn đã hỏi, hắn đã ghi câu trả lời vào đâu đó trong đầu.\n\n“Đêm nay ngươi ngủ đâu?” — hắn hỏi.\n\n“Ngoài gờ đá.”\n\n“Có người để ý ngươi rồi.” — Hắn nói, giọng đều. — “Ba kẻ. Áo xám, không pháp khí — cùng bọn đã bám ngươi từ dãy đông tới giờ.”\n\nTa không quay lại. Tuyết Cơ trong vạt áo khẽ nói: “Hắn nói đúng. Ta thấy chúng từ trưa.”\n\n“Vậy làm gì?” — ta hỏi.\n\nHàn Lập nhìn ta. Lần này hắn nhìn lâu hơn mọi lần trước.",
       "lua_chon": [
         {
           "chu": "“Đêm nay ta ngủ chỗ ngươi.”",
@@ -2682,7 +2682,7 @@
       "id": "c2_p19b",
       "hoi": "Thân",
       "boi_canh": "Gờ đá — đêm",
-      "ke": "“Ta tự lo được,” — ta nói.\n\nHàn Lập nhìn ta một lúc. Rồi hắn gật đầu, rất nhẹ, và quay đi.\n\n“Vậy thì tự lo.”\n\nĐêm ấy ta ngồi một mình dưới gờ đá, khối ngọc cốt trong ngực ấm ran.\n\nTa không gọi ai. Tuyết Cơ nói một câu duy nhất, rất khẽ:\n\n“Đánh thì đánh, nhưng đừng đánh như kẻ muốn thắng. Đánh như kẻ muốn sống. Và nhớ: ngươi mới {canh_gioi}. Ba kẻ đó, kẻ mạnh nhất {hon_nguoi}. Ngươi chỉ cần chạy nhanh hơn chúng.”\n\nRồi nàng im. Và ta nghe tiếng sỏi rơi ở phía không ai đáng phải đi.",
+      "ke": "“Ta tự lo được,” — ta nói.\n\nHàn Lập nhìn ta một lúc. Rồi hắn gật đầu, rất nhẹ, và quay đi.\n\n“Vậy thì tự lo.”\n\nĐêm ấy ta ngồi một mình dưới gờ đá, khối ngọc cốt trong ngực ấm ran.\n\nTa không gọi ai. Tuyết Cơ nói một câu duy nhất, rất khẽ:\n\n“Đánh thì đánh, nhưng nhớ: ngươi mới {canh_gioi}. Ba kẻ đó, kẻ mạnh nhất {hon_nguoi}. Ngươi chỉ cần chạy nhanh hơn chúng.”\n\nRồi nàng im. Và ta nghe tiếng sỏi rơi ở phía không ai đáng phải đi.",
       "lua_chon": [
         {
           "chu": "Đứng dậy, vận quyền",
@@ -2863,7 +2863,7 @@
       "id": "c2_p20c",
       "hoi": "Thân",
       "boi_canh": "Rìa thung lũng — chiều ngày thứ tư",
-      "ke": "Trời sáng, và chỗ Hàn Lập nghỉ đã trống. Hắn đi lúc nào ta không biết. Hắn không để lại gì — không một lời, không một dấu.\n\n*Hắn không đợi ta.*\n\nTa ngồi đó tới trưa. Rồi ta đứng dậy.\n\nTa không tìm.\n\nTa đi về phía đông, tới chỗ bà lão đo linh căn, và ta trả một viên linh thạch cuối cùng để biết mình là thứ gì.\n\nViên đá sáng lên — một sợi chỉ sáng mảnh như tơ, chạy dọc từ trong ra ngoài, không chen với màu nào khác.\n\nBà lão nhìn rất lâu. Rồi bà cất viên đá đi, rất nhanh.\n\n“Thiên linh căn,” — bà nói, và giọng bà đổi hẳn. — “Một loại. Cả năm ta chưa thấy lần thứ hai.”\n\n“Nghĩa là tốt?”\n\n“Nghĩa là ngươi không được để ai biết.” — Bà nhìn quanh. — “Nghe cho kỹ. Ta đo linh căn bốn mươi năm. Tứ linh căn, ngũ hành linh căn — đám ấy vứt đi. Tam linh căn, song linh căn — còn dùng được. Còn một loại thì cả năm ta chưa thấy một lần. Thiên linh căn. Chân truyền đệ tử. Thiên tài của một tông môn.”\n\nBà ngừng.\n\n“Và là thứ mà cả cái cốc này sẽ giết để có.”\n\nTuyết Cơ trong vạt áo nói, rất khẽ: “Nàng ta nói đúng. Và ta sẽ nói thêm một điều nàng ta không dám nói: ngươi không cần Thăng Tiên Lệnh. Ngươi có thứ quý hơn.”",
+      "ke": "Trời sáng, và chỗ Hàn Lập nghỉ đã trống. Hắn đi lúc nào ta không biết. Hắn không để lại gì — không một lời, không một dấu.\n\n*Hắn không đợi ta.*\n\nTa ngồi đó tới trưa. Rồi ta đứng dậy.\n\nTa không tìm.\n\nTa đi về phía đông, tới chỗ bà lão đo linh căn, và ta trả mấy nén bạc cuối cùng để biết mình là thứ gì.\n\nViên đá sáng lên — một sợi chỉ sáng mảnh như tơ, chạy dọc từ trong ra ngoài, không chen với màu nào khác.\n\nBà lão nhìn rất lâu. Rồi bà cất viên đá đi, rất nhanh.\n\n“Thiên linh căn,” — bà nói, và giọng bà đổi hẳn. — “Một loại.”\n\n“Nghĩa là tốt?”\n\n“Nghĩa là ngươi không được để ai biết.” — Bà nhìn quanh. — “Nghe cho kỹ. Ta đo linh căn bốn mươi năm. Tứ linh căn, ngũ hành linh căn — đám ấy vứt đi. Tam linh căn, song linh căn — còn dùng được. Còn một loại thì cả năm ta chưa thấy một lần. Thiên linh căn. Chân truyền đệ tử. Thiên tài của một tông môn.”\n\nBà ngừng.\n\n“Và là thứ mà cả cái cốc này sẽ giết để có.”\n\nTuyết Cơ trong vạt áo nói, rất khẽ: “Nàng ta nói đúng. Và ta sẽ nói thêm một điều nàng ta không dám nói: ngươi không cần Thăng Tiên Lệnh. Ngươi có thứ quý hơn.”",
       "lua_chon": [
         {
           "chu": "Cúi đầu cảm ơn, đi",
@@ -2928,7 +2928,7 @@
       "id": "c2_p22",
       "hoi": "Thân",
       "boi_canh": "Khe đá — chạng vạng",
-      "ke": "Ta tìm thấy Hàn Lập trước khi chúng tìm thấy.\n\nHắn ngồi trong khe đá, cái hòm gỗ dựng bên cạnh, và trước mặt hắn là một cái bình nhỏ màu xanh — cao chừng hai đốt ngón tay, men đã sứt một miếng.\n\n“Cái này,” — hắn nói, đặt nó xuống tảng đá — “ta nhặt được ở Thất Huyền Môn. Trong đám đổ nát, sau trận.”\n\n“Là gì?”\n\n“Ta không biết.” — Hắn xoay cái bình. — “Ta đã thử đựng nước. Nước không đổi. Ta đã thử chôn nó. Nó lại nằm trên mặt đất sáng hôm sau. Ta đã thử bỏ nó. Nó quay lại trong túi ta.”\n\nTuyết Cơ trong ngực ta bỗng nói, giọng đổi hẳn — không lạnh, mà như có gì bị nén lại:\n\n“Cất nó đi. Đừng cho ai thấy. Đừng nói với ai — kể cả ta, sau này.”\n\n“Nó là gì?” — ta hỏi khẽ.\n\n“Là thứ mà nếu người ta biết hắn có, thì cái cốc này sẽ không còn đủ chỗ cho xác hắn.” — Nàng ngừng. — “Ta không đọc được hết. Nhưng ta biết một điều: nó không thuộc về hắn. Nó đang chờ một người.”\n\nHàn Lập nhìn ta. Hắn không biết ta vừa nghe gì.",
+      "ke": "Ta tìm thấy Hàn Lập trước khi chúng tìm thấy hắn.\n\nHắn ngồi trong khe đá, cái hòm gỗ dựng bên cạnh, và trước mặt hắn là một cái bình nhỏ màu xanh — cao chừng hai đốt ngón tay, men đã sứt một miếng.\n\n“Cái này,” — hắn nói, đặt nó xuống tảng đá — “ta nhặt được ở Thất Huyền Môn. Trong đám đổ nát, sau trận.”\n\n“Là gì?”\n\n“Ta không biết.” — Hắn xoay cái bình. — “Ta đã thử đựng nước. Nước không đổi. Ta đã thử chôn nó. Nó lại nằm trên mặt đất sáng hôm sau. Ta đã thử bỏ nó. Nó quay lại trong túi ta.”\n\nTuyết Cơ trong ngực ta bỗng nói, giọng đổi hẳn — không lạnh, mà như có gì bị nén lại:\n\n“Cất nó đi. Đừng cho ai thấy. Đừng nói với ai — kể cả ta, sau này.”\n\n“Nó là gì?” — ta hỏi khẽ.\n\n“Là thứ mà nếu người ta biết hắn có, thì cái cốc này sẽ không còn đủ chỗ cho xác hắn.” — Nàng ngừng. — “Ta không đọc được hết. Nhưng ta biết một điều: nó không thuộc về hắn. Nó đang chờ một người.”\n\nHàn Lập nhìn ta. Hắn không biết ta vừa nghe gì.",
       "lua_chon": [
         {
           "chu": "“Giấu nó đi. Đừng cho ai thấy.”",
@@ -3007,11 +3007,19 @@
       "id": "c2_p22c_1",
       "hoi": "Thân",
       "boi_canh": "Miệng khe phía bắc — chiều ngày cuối",
-      "ke": "Bốn bước.\n\nTa lao vào trong ba bước, và tấm phù bùng sáng đúng lúc ta tới — hắn không kịp ném, nhưng nó vẫn nổ. Một luồng nóng quất ngang vai ta, và ta nghe tiếng da mình cháy.\n\nTa vẫn tới được. Cùi chỏ ta vào đúng chỗ ta nhắm: dưới xương sườn, chỗ hắn đang ép tay. Rồi ta đánh lần thứ hai, và lần thứ ba.\n\nHắn không kêu. Hắn nhìn ta, ngạc nhiên — như nhìn một thứ không đáng phải ngạc nhiên. Rồi hắn đổ sang bên.\n\nTa ngồi xuống cạnh hắn, và ta ngồi đó rất lâu.\n\n*Ta vừa giết người bằng tay không.*\n\nTa đã thấy người chết. Ta đã thấy Mạc Đại Phu chết ở cổng đông. Nhưng lần ấy ta đứng nhìn. Lần này ta là người làm ra nó.\n\nTa lục áo hắn. Ta không muốn, nhưng ở chỗ này kẻ chết không cần gì nữa.\n\nTrong túi hắn có ba viên linh thạch và một mảnh phù chưa dùng.\n\nKhi trời tối hẳn, khối ngọc trong ngực ta ấm lại một chút. Giọng Tuyết Cơ, rất yếu:\n\n“Ngươi làm gì ta cũng biết.” — Nàng ngừng. — “Ta không nói ngươi sai. Ta chỉ nói: đừng để nó dễ.”",
+      "ke": "Bốn bước.\n\nTa lao vào trong ba bước, và tấm phù bùng sáng đúng lúc ta tới — hắn không kịp ném, nhưng nó vẫn nổ. Một luồng nóng quất ngang vai ta, và ta nghe tiếng da mình cháy.\n\nTa vẫn tới được. Cùi chỏ ta vào đúng chỗ ta nhắm: dưới xương sườn, chỗ hắn đang ép tay. Rồi ta đánh lần thứ hai, và lần thứ ba.\n\nHắn không kêu. Hắn nhìn ta, ngạc nhiên — như nhìn một thứ không đáng phải ngạc nhiên. Rồi hắn đổ sang bên.\n\nTa ngồi xuống cạnh hắn, và ta ngồi đó rất lâu.\n\n*Ta vừa giết người bằng tay không.*\n\nTa đã thấy người chết. Ta đã thấy Mạc Đại Phu chết ở cổng đông. Nhưng lần ấy ta đứng nhìn. Lần này ta là người làm ra nó.\n\nTa lục áo hắn. Ta không muốn, nhưng ở chỗ này kẻ chết không cần gì nữa.\n\nTrong túi hắn có ba viên linh thạch và một tấm tráo phù chưa dùng.\n\nKhi trời tối hẳn, khối ngọc trong ngực ta ấm lại một chút. Giọng Tuyết Cơ, rất yếu:\n\n“Ngươi làm gì ta cũng biết.” — Nàng ngừng. — “Ta không nói ngươi sai. Ta chỉ nói: đừng để nó dễ.”",
       "lua_chon": [
         {
           "chu": "Đi tiếp",
-          "den": "c2_p22"
+          "den": "c2_p22",
+          "hieu_ung": {
+            "them_vat": [
+              {
+                "ten": "Tráo phù chưa dùng",
+                "so": 1
+              }
+            ]
+          }
         }
       ],
       "hieu_ung_vao": {
@@ -3050,7 +3058,7 @@
       "mo_tu_luyen": true,
       "hoi": "Thân",
       "boi_canh": "Khe đá — đêm ngày cuối",
-      "ke": "Hàn Lập cất cái bình vào áo, rất chậm, rồi gật đầu.\n\n“Vậy thì ta giữ.”\n\nBên ngoài, khói đã dày đặc. Tiếng chân người chạy qua khe đá, rồi tiếng một vật nặng đổ.\n\n“Ra ngoài xem,” — Hàn Lập nói, đứng dậy.\n\nTa theo hắn ra.\n\nXác người nằm sấp trên đá. Áo trắng — không, áo xám đã bạc màu, và một vùng sẫm loang từ vai xuống hông.\n\nHàn Lập quỳ xuống. Hắn không run. Đó là điều làm ta sợ nhất.\n\nHắn luồn tay dưới người chết, luồn rất nhanh, rất thành thạo như một kẻ đã làm quen với việc này từ nhỏ. Khi hắn rút tay ra, trong tay hắn là một cái túi vải nhỏ màu xám — một túi trữ vật.\n\n“Đi,” — hắn nói, đứng dậy.\n\n“Khoan.” — Ta nắm vai hắn. — “Hắn là ai?”\n\n“Kim Quang Thượng Nhân.” — Hàn Lập nhìn xuống. — “Luyện Khí tầng chín. Hắn có một tấm Thăng Tiên Lệnh. Và hắn vừa định giết ta để lấy tấm thứ hai.”\n\nHắn mở túi. Bên trong: một tấm lệnh bài, một mảnh kim quang lấp lánh, và vài viên linh thạch.\n\n“Hắn chết vì hắn chậm hơn ta một nhịp,” — Hàn Lập nói, giọng không có gì. — “Không có gì khác.”",
+      "ke": "Cái bình đã được cất đi, rất chậm, rồi hắn gật đầu.\n\n“Vậy thì ta giữ.”\n\nBên ngoài, khói đã dày đặc. Tiếng chân người chạy qua khe đá, rồi tiếng một vật nặng đổ.\n\n“Ra ngoài xem,” — Hàn Lập nói, đứng dậy.\n\nTa theo hắn ra.\n\nXác người nằm sấp trên đá. Áo trắng — không, áo xám đã bạc màu, và một vùng sẫm loang từ vai xuống hông.\n\nHàn Lập quỳ xuống. Hắn không run. Đó là điều làm ta sợ nhất.\n\nHắn luồn tay dưới người chết, luồn rất nhanh, rất thành thạo như một kẻ đã làm quen với việc này từ nhỏ. Khi hắn rút tay ra, trong tay hắn là một cái túi vải nhỏ màu xám — một túi trữ vật.\n\n“Đi,” — hắn nói, đứng dậy.\n\n“Khoan.” — Ta nắm vai hắn. — “Hắn là ai?”\n\n“Kim Quang Thượng Nhân.” — Hàn Lập nhìn xuống. — “Luyện Khí tầng chín. Hắn có một tấm Thăng Tiên Lệnh. Và hắn vừa định giết ta để lấy tấm thứ hai.”\n\nHắn mở túi. Bên trong: một tấm lệnh bài, một mảnh kim quang lấp lánh, và vài viên linh thạch.\n\n“Hắn chết vì hắn chậm hơn ta một nhịp,” — Hàn Lập nói, giọng không có gì. — “Không có gì khác.”",
       "lua_chon": [
         {
           "chu": "“Ngươi vừa giết người.”",
@@ -3223,7 +3231,7 @@
       "id": "c2_p23c_thua",
       "hoi": "Thân",
       "boi_canh": "Sườn đông — đêm ngày cuối",
-      "ke": "Ta vận quyền Thất Huyền.\n\nBộ quyền ấy dạy ta giữ mạng, không dạy ta thắng kẻ tầng năm. Ta biết điều đó. Nhưng ta không còn gì khác — khối ngọc đã tối, và không có ai nói cho ta biết phải làm gì.\n\nHắn không rút vũ khí. Hắn chờ ta tới.\n\nĐòn đầu ta đỡ được. Đòn thứ hai ta đỡ được. Đòn thứ ba thì không — ta không kịp thấy nó, ta chỉ thấy trời nghiêng, và đá dưới lưng ta lạnh.\n\nTa nằm ngửa, nhìn lên. Hắn đứng trên ta, và hắn không vội.\n\n“Quyền pháp cũng được,” — hắn nói, giọng như đang nhận xét một món hàng. — “Nhưng ngươi đánh như kẻ muốn thắng.”\n\n*Đánh như kẻ muốn thắng.*\n\nTa muốn nói với hắn rằng ta đã được dạy khác, rằng ta biết, rằng ta đã nghe câu ấy một lần trong bóng tối khe đá. Nhưng ta không nói được. Máu trong miệng ta nhiều hơn không khí.\n\nHắn cúi xuống, lấy túi ta và cái bọc trong ngực áo ta.\n\nRồi hắn khựng lại.\n\n“Khối ngọc này…” — Hắn nhìn nó rất lâu. Rồi hắn nhìn ta, và lần này mắt hắn khác hẳn. — “Ngươi biết trong này có gì không?”\n\nTa không trả lời được.\n\n“Không sao.” — Hắn cất khối ngọc vào áo. — “Ta sẽ tự hỏi nó.”\n\nRồi hắn đi.\n\n*Ta nằm trên đá. Khối ngọc trong ngực hắn lạnh dần, và ta biết ta vừa trao cho người ta thứ mà cả giới tu tiên giết nhau để có.*\n\n*Đó là chỗ ta chết. Không phải ở cổ họng.*\n\n*Và nó còn tệ hơn.*",
+      "ke": "Ta vận quyền Thất Huyền.\n\nBộ quyền ấy dạy ta giữ mạng, không dạy ta thắng kẻ tầng năm. Ta biết điều đó. Nhưng ta không còn gì khác — khối ngọc đã tối, và không có ai nói cho ta biết phải làm gì.\n\nHắn không rút vũ khí. Hắn chờ ta tới.\n\nĐòn đầu ta đỡ được. Đòn thứ hai ta đỡ được. Đòn thứ ba thì không — ta không kịp thấy nó, ta chỉ thấy trời nghiêng, và đá dưới lưng ta lạnh.\n\nTa nằm ngửa, nhìn lên. Hắn đứng trên ta, và hắn không vội.\n\n“Quyền pháp cũng được,” — hắn nói, giọng như đang nhận xét một món hàng. — “Nhưng ngươi đánh như kẻ muốn thắng.”\n\n*Đánh như kẻ muốn thắng.*\n\nTa muốn nói với hắn rằng ta đã được dạy khác, rằng ta biết, rằng ta đã nghe câu ấy một lần trong bóng tối khe đá. Nhưng ta không nói được. Máu trong miệng ta nhiều hơn không khí.\n\nHắn cúi xuống, lấy túi ta và cái bọc trong ngực áo ta.\n\nRồi hắn khựng lại.\n\n“Khối ngọc này…” — Hắn nhìn nó rất lâu. Rồi hắn nhìn ta, và lần này mắt hắn khác hẳn. — “Ngươi biết trong này có gì không?”\n\nTa không trả lời được.\n\n“Không sao.” — Hắn cất khối ngọc vào áo. — “Ta sẽ tự hỏi nó.”\n\nRồi hắn đi.\n\n*Ta nằm trên đá. Khối ngọc trong ngực hắn lạnh dần, và ta biết ta vừa trao cho người ta thứ mà cả giới tu tiên giết nhau để có.*\n\n*Ta còn sống. Nhưng Tuyết Cơ đã nằm trong tay hắn. Đó mới là chỗ ta chết.*\n\n*Và nó còn tệ hơn.*",
       "lua_chon": [],
       "ket_thuc": true,
       "thua": true
@@ -3244,7 +3252,7 @@
       "id": "c2_p24",
       "hoi": "Thân",
       "boi_canh": "Rìa thung lũng — đêm ngày cuối",
-      "ke": "Chúng ta ra khỏi cốc khi trời đã tối hẳn.\n\nPhía sau, Thái Nam Cốc vẫn còn cháy. Không phải cháy lớn — chỉ là mấy đám lửa nhỏ ở rìa, chỗ những lều bị đốt. Đủ để thấy đường mà đi.\n\nHàn Lập dừng lại ở miệng một khe núi, quay đầu nhìn lần cuối.\n\n“Ba tấm lệnh,” — hắn nói. — “Ta có ba tấm. Cả cái cốc này có ba tấm.”\n\n“Vậy ngươi sẽ đi đâu?”\n\n“Hoàng Phong Cốc.” — Hắn nói, không do dự. — “Một trong Thất Đại Môn Phái. Ở đó có người dạy ta cách dùng thứ này.”\n\nHắn nhìn ta. Rồi hắn rút ra một tấm lệnh, đưa về phía ta.\n\n“Cầm.”\n\n“Ta không cần.” — Ta nói, và ta thấy mặt hắn đổi.\n\n“Không cần?”\n\n“Ta có thứ khác.” — Ta đặt tay lên ngực, chỗ khối ngọc cốt. — “Ta có một thứ mà ngươi không có. Và ta chưa muốn nói nó là gì.”\n\nHàn Lập nhìn ta rất lâu.\n\n“Ngươi giấu được.” — Hắn nói, và trong giọng hắn có gì đó ta không đọc được. — “Ở cái cốc này, giấu được là sống.”\n\n“Ta biết.”\n\n“Và ngươi vẫn đứng đây nói chuyện với ta.”\n\n“Vì ngươi đã nói cho ta biết ngươi có Trường Xuân Công.” — Ta nhún vai. — “Ta nợ ngươi một lần. Giờ trả xong.”",
+      "ke": "Chúng ta ra khỏi cốc khi trời đã tối hẳn.\n\nPhía sau, Thái Nam Cốc vẫn còn cháy. Không phải cháy lớn — chỉ là mấy đám lửa nhỏ ở rìa, chỗ những lều bị đốt. Đủ để thấy đường mà đi.\n\nHàn Lập dừng lại ở miệng một khe núi, quay đầu nhìn lần cuối.\n\n“Hai tấm lệnh,” — hắn nói. — “Ta có hai tấm. Cả cái cốc này có ba tấm.”\n\n“Vậy ngươi sẽ đi đâu?”\n\n“Hoàng Phong Cốc.” — Hắn nói, không do dự. — “Một trong Thất Đại Môn Phái. Ở đó có người dạy ta cách dùng thứ này.”\n\nHắn nhìn ta. Rồi hắn rút ra một tấm lệnh, đưa về phía ta.\n\n“Cầm.”\n\n“Ta không cần.” — Ta nói, và ta thấy mặt hắn đổi.\n\n“Không cần?”\n\n“Ta có thứ khác.” — Ta đặt tay lên ngực, chỗ khối ngọc cốt. — “Ta có một thứ mà ngươi không có. Và ta chưa muốn nói nó là gì.”\n\nHàn Lập nhìn ta rất lâu.\n\n“Ngươi giấu được.” — Hắn nói, và trong giọng hắn có gì đó ta không đọc được. — “Ở cái cốc này, giấu được là sống.”\n\n“Ta biết.”\n\n“Và ngươi vẫn đứng đây nói chuyện với ta.”\n\n“Vì ngươi đã nói cho ta biết ngươi có Trường Xuân Công.” — Ta nhún vai. — “Ta nợ ngươi một lần. Giờ trả xong.”",
       "lua_chon": [
         {
           "chu": "“Vậy thì đừng chết.”",
