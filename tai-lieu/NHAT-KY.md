@@ -8,6 +8,44 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Đợt 3 — phát sinh: bản sao trong `bien_the` bị bỏ sót
+
+Hai việc, phát sinh khi sếp hỏi *"việc `p21b_1` làm chưa"*.
+
+### (a) Việc em ghi sổ là SAI — không cần câu riêng cho `p21b_1`
+
+Em đã ghi "đường `p21b_1` làm Hàn Lập còn 1 tấm, lệch với `p24` (2)". Tính lại thì
+**không lệch**:
+
+| Đoạn | Nói | Suy ra |
+|---|---|---|
+| `p16` | cả cốc có **3** tấm | tổng 3 |
+| `p23` | Kim Quang có 1; "định giết ta để lấy tấm thứ **hai**" | Hàn Lập **≥1** |
+| `p21b_1` | "đổi **một** tấm" | trước đó **≥2** |
+| `p24` | "Ta có **hai** tấm" | |
+
+Mô hình khớp mọi đoạn: Hàn Lập đầu **2** → đổi 1 → còn 1 → giết Kim Quang lấy 1 → **2**.
+Tổng 2 + 1 = 3 ✓ khớp `p16`. **"Hai tấm" đúng cho mọi đường.** Đã xoá việc này khỏi sổ.
+
+### (b) Lỗi THẬT: sửa V1 của đợt 3 không tới được người chơi
+
+`c2_p24` có **6 biến thể `bien_the`** (theo 6 mức hảo cảm Hàn Lập), và chúng **phủ hết
+mọi mức**. Engine đọc `_ke_theo_hao_cam` trước, `ke` gốc chỉ là đường lui không bao giờ
+dùng. Em đợt trước chỉ sửa `ke` gốc → **không ai đọc được câu đã sửa**.
+
+Kiểm bằng engine thật trước khi sửa: cả 6 mức đều trả về **"Ba tấm"**.
+
+Đã sửa **7 bản** trong `c2_p24`: `ke` gốc + 1 `ke_theo_su_kien` + 6 `bien_the`.
+Kiểm lại bằng `_ke_theo_hao_cam` + `_ke_theo_su_kien` trên 6 mức: **6/6 ra "Hai tấm"**.
+Quét toàn bộ: nhánh `c2_p*` còn **0** chỗ "Ba tấm lệnh".
+
+### Luật thêm vào AGENTS.md
+
+Sửa câu trong đoạn có `bien_the` / `ke_theo_su_kien` phải sửa **mọi bản sao**, và phải
+kiểm bằng cách **gọi engine thật** — không được tin `grep` trên `ke` gốc.
+
+- Test: Python **523/523**, JS **396/396**.
+
 ## 2026-11-17 · Rà soát cốt truyện đợt 3 (Chương 2, nhánh tông môn) — sửa 16 lỗi
 
 Rà 79 đoạn nhánh tông môn Chương 2 (`c2_p*`). Kiểm chứng bằng script trên chính

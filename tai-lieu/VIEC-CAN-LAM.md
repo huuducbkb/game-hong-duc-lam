@@ -31,8 +31,10 @@
       còn tồn tại y nguyên trong nhánh này**, phải rà lại cùng bộ tiêu chí.
 - [ ] Tạo `tai-lieu/LOI-DA-SUA.md` + mục trong `AGENTS.md`
 - [ ] Thêm trường `tom_tat` + ô gập trong play.html (242 đoạn)
-- [ ] `c2_p21b_1`: đường "đổi một tấm lệnh" làm Hàn Lập còn **1** tấm, lệch với
-      `p24` (đã sửa thành **2**). Cần một câu riêng cho đường này.
+- [x] ~~`c2_p21b_1` lệch số lệnh~~ — **RÚT**: tính lại thì khớp (Hàn Lập đầu 2 → đổi 1
+      → còn 1 → lấy của Kim Quang 1 → 2; tổng 3 khớp `p16`). Không cần sửa gì.
+- [x] **Phát sinh**: `c2_p24` có 6 `bien_the` phủ hết mọi mức hảo cảm, nên `ke` gốc
+      (đã sửa) **không bao giờ hiển thị**. Đã sửa 7 bản, kiểm bằng engine thật 6/6.
 
 ---
 

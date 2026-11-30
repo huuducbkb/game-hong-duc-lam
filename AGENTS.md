@@ -2101,3 +2101,17 @@ Từ nay:
    được; xoá thì không.
 4. Xoá một đoạn kéo theo đoạn mồ côi — kiểm `_test_api.py` ("không có đoạn mồ côi")
    trước khi tin là xoá sạch.
+
+## Sửa câu trong đoạn có biến thể: sửa MỌI bản sao, kiểm bằng engine
+
+Đã xảy ra (2026-11-17): sửa "Ba tấm lệnh" → "Hai tấm" chỉ trong `ke` gốc của `c2_p24`.
+Nhưng đoạn đó có **6 `bien_the`** (theo 6 mức hảo cảm) **phủ hết mọi mức** — engine đọc
+`_ke_theo_hao_cam` trước, `ke` gốc không bao giờ được dùng. Kết quả: **không người chơi
+nào đọc được câu đã sửa**, mà `grep` trên `ke` gốc vẫn báo "đã sạch".
+
+Ba nơi chứa chữ trong một đoạn: `ke`, `ke_theo_su_kien[].ke`, `bien_the[].ke`.
+
+1. Sửa câu thì phải sửa **cả ba nơi**, không chỉ `ke`.
+2. Kiểm bằng cách **gọi engine thật** (`_ke_theo_hao_cam` + `_ke_theo_su_kien`) trên
+   **mọi mức hảo cảm**, không tin `grep`. Đoạn có đủ 6 `bien_the` thì `ke` gốc là mã chết.
+3. Đoạn nào có `bien_the` mà muốn `ke` gốc còn dùng được thì phải **bỏ bớt biến thể**.
