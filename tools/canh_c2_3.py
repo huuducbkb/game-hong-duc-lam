@@ -146,6 +146,12 @@ Hắn nhìn ta một lúc. Kẻ áo xám đã đi xa, không quay lại. Rồi h
 “Ngươi đổi thứ ngươi cần nhất.”
 
 “Ta đổi thứ ta cần nhất để có thứ ta cần hơn.” — Hắn nhìn thẳng vào ta. — “Đừng hỏi nữa.”
+
+Ta gật đầu, và ta không hỏi nữa.
+
+Nhưng khi hắn quay đi, mắt ta bắt được vạt áo hắn. Chỗ ấy phồng lên — ba cái gờ, không phải hai. Ta đếm, rồi ta tự bảo mình đếm nhầm.
+
+Kiếm linh nói rất khẽ, chỉ đủ cho ta nghe: “Hắn nói dối. Nhưng hắn nói dối để ngươi thôi hỏi, không phải để lừa ngươi. Có những câu nói dối là một cách đóng cửa.”
 """,
      "Sáng ngày cuối")
 

@@ -1212,7 +1212,7 @@
       "id": "c2_d24b_1",
       "hoi": "Thân",
       "boi_canh": "Thung lũng — sáng ngày thứ tư",
-      "ke": "Ta bước tới.\n\n“Ngươi đưa hắn cái gì?”\n\nHàn Lập quay lại rất nhanh. Lần đầu tiên ta thấy hắn giật mình.\n\n“Ngươi đi theo ta?”\n\n“Ta tìm ngươi suốt buổi sáng.”\n\nHắn nhìn ta một lúc. Kẻ áo xám đã đi xa, không quay lại. Rồi hắn nói, giọng thấp: “Một tấm lệnh. Ta đổi một tấm lệnh lấy một con đường.”\n\n“Ngươi đổi thứ ngươi cần nhất.”\n\n“Ta đổi thứ ta cần nhất để có thứ ta cần hơn.” — Hắn nhìn thẳng vào ta. — “Đừng hỏi nữa.”",
+      "ke": "Ta bước tới.\n\n“Ngươi đưa hắn cái gì?”\n\nHàn Lập quay lại rất nhanh. Lần đầu tiên ta thấy hắn giật mình.\n\n“Ngươi đi theo ta?”\n\n“Ta tìm ngươi suốt buổi sáng.”\n\nHắn nhìn ta một lúc. Kẻ áo xám đã đi xa, không quay lại. Rồi hắn nói, giọng thấp: “Một tấm lệnh. Ta đổi một tấm lệnh lấy một con đường.”\n\n“Ngươi đổi thứ ngươi cần nhất.”\n\n“Ta đổi thứ ta cần nhất để có thứ ta cần hơn.” — Hắn nhìn thẳng vào ta. — “Đừng hỏi nữa.”\n\nTa gật đầu, và ta không hỏi nữa.\n\nNhưng khi hắn quay đi, mắt ta bắt được vạt áo hắn. Chỗ ấy phồng lên — ba cái gờ, không phải hai. Ta đếm, rồi ta tự bảo mình đếm nhầm.\n\nKiếm linh nói rất khẽ, chỉ đủ cho ta nghe: “Hắn nói dối. Nhưng hắn nói dối để ngươi thôi hỏi, không phải để lừa ngươi. Có những câu nói dối là một cách đóng cửa.”",
       "lua_chon": [
         {
           "chu": "Nói nốt rồi đi",
@@ -1541,7 +1541,7 @@
       "id": "c2_d27c_2",
       "hoi": "Thân",
       "boi_canh": "Sườn đông — đêm ngày cuối",
-      "ke": "Ta chỉ tay về phía bắc.\n\n“Hắn đi hướng ấy. Có một mình. Ta thấy hắn đi lúc trời còn sáng.”\n\nĐó là một câu nói dối dở. Ta biết nó dở. Hắn cũng biết.\n\nHắn nhìn ta một lúc lâu, rồi hắn cười.\n\n“Ngươi không giỏi nói dối.” — Hắn hạ tay xuống. — “Nhưng ngươi giỏi chọn. Kẻ biết chỉ sai đường thì biết mình đang ở đâu trong câu chuyện này.”\n\nHắn đi về phía bắc.\n\nTa đứng lại rất lâu sau khi hắn khuất. Rồi ta ngồi xuống, và ta nhận ra hai chân ta đã mềm từ lúc nào.\n\n“Ngươi vừa bán một người,” — kiếm linh nói.\n\n“Ta vừa không bán ai. Ta chỉ chỉ một hướng.”\n\n“Hướng ấy có hắn.” — Nó ngừng. — “Ngươi muốn ta nói ngươi đúng, hay ngươi muốn ta nói thật?”\n\n“Nói thật.”\n\n“Thật thì: ngươi vừa làm một việc mà ngươi sẽ nhớ rất lâu. Không phải vì nó ác. Vì nó dễ.”",
+      "ke": "Ta chỉ tay về phía bắc.\n\n“Hắn đi hướng ấy. Có một mình. Ta thấy hắn đi lúc trời còn sáng.”\n\nĐó là một câu nói dối dở. Ta biết nó dở. Hắn cũng biết.\n\nHắn nhìn ta một lúc lâu, rồi hắn cười.\n\n“Ngươi không giỏi nói dối.” — Hắn hạ tay xuống. — “Nhưng ngươi giỏi chọn. Kẻ biết chỉ sai đường thì biết mình đang ở đâu trong câu chuyện này.”\n\nHắn đi về phía bắc.\n\nTa đứng lại rất lâu sau khi hắn khuất. Rồi ta ngồi xuống, và ta nhận ra hai chân ta đã mềm từ lúc nào.\n\n“Ngươi vừa bán một người,” — kiếm linh nói.\n\n“Ta vừa không bán ai. Ta chỉ một hướng.”\n\n“Hướng ấy có hắn.” — Nó ngừng. — “Ngươi muốn ta nói ngươi đúng, hay ngươi muốn ta nói thật?”\n\n“Nói thật.”\n\n“Thật thì: ngươi vừa làm một việc mà ngươi sẽ nhớ rất lâu. Không phải vì nó ác. Vì nó dễ.”",
       "lua_chon": [
         {
           "chu": "Đi tiếp",

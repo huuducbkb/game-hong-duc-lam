@@ -2,7 +2,7 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-11-17** (đợt 3 xong)
+> Cập nhật lần cuối: **2026-11-17** (đợt 4 xong)
 
 ---
 
@@ -30,8 +30,15 @@
 - [x] **Deploy Pages**: commit `a51a263` fail vì hạ tầng; rerun sinh 2 artifact cùng
       tên. Xử bằng `workflow_dispatch` → run `46464349355` success, LIVE đã kiểm.
       **Đừng rerun** workflow pages — phải dispatch run mới.
-- [ ] **Đợt 4** — Chương 2, nhánh tán tu (87 đoạn `c2_d*`) — **các câu sửa của đợt 3
-      còn tồn tại y nguyên trong nhánh này**, phải rà lại cùng bộ tiêu chí.
+- [x] **Đợt 4** — Chương 2, nhánh tán tu (87 đoạn `c2_d*`). Rà **105 ngăn chứa chữ**
+      → 13 câu nghi vấn → **11 câu KHÔNG phải lỗi** (nhánh tán tu khác dòng thời gian:
+      có kiếm linh đọc chữ, có 10 viên linh thạch từ bán ngọc, "Ba tấm" đúng 2+1=3).
+      **2 lỗi thật**: `c2_d27c_2` "chỉ chỉ" → "chỉ"; `c2_d24b_1` mâu thuẫn số tấm →
+      sếp chốt **(c)** Hàn Lập nói dối (thêm 3 câu "ba cái gờ, không phải hai").
+      Kiểm: Python 523/523 · JS 396/396 · engine thật `d28` 6/6 mức → "Ba tấm".
+      md5 khớp. Port vào `tools/canh_c2_3.py`.
+- [ ] ⚠️ **`tools/lap_chuong2.py` KHÔNG dùng được** — máy sinh chỉ có **59/166 đoạn**,
+      chạy nó sẽ **xoá 107 đoạn**. Muốn dùng phải bổ sung đủ đoạn vào máy sinh trước.
 - [ ] Tạo `tai-lieu/LOI-DA-SUA.md` + mục trong `AGENTS.md`
 - [ ] Thêm trường `tom_tat` + ô gập trong play.html (242 đoạn)
 - [x] ~~`c2_p21b_1` lệch số lệnh~~ — **RÚT**: tính lại thì khớp (Hàn Lập đầu 2 → đổi 1

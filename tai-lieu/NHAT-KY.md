@@ -8,6 +8,80 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Đợt 4 — rà soát Chương 2 nhánh tán tu (`c2_d*`)
+
+Sếp duyệt **lỗi 1 = có**, **lỗi 2 = phương án (c)**.
+
+### Rà 87 đoạn, 105 ngăn chứa chữ → 13 câu nghi vấn, chỉ **2 lỗi thật**
+
+Em đã định "port mù" 13 câu từ nhánh tông môn sang. **Sai.** Nhánh tán tu là dòng thời
+gian khác — 11/13 câu là **đúng** trong ngữ cảnh của nó:
+
+| Câu | Vì sao đúng ở nhánh tán tu |
+|---|---|
+| `d15` "Ta đọc được chữ này" | Là **Hàn Lập** đọc, không phải người chơi |
+| `d16a` "nợ ta hai lần… mảnh ngọc" | Đường này người chơi **thật sự giúp** ở `d14a` (bán ngọc 10 viên) |
+| `d19`, `d23c` "linh thạch cuối cùng" | Nhánh này **có** linh thạch thật — `d14a` bán ngọc được 10 viên |
+| `d18` "áo xám dài" | Là Vạn Tiểu Sơn (lão bán tin), không phải kẻ bám đuôi |
+| `d21` "không có pháp khí" | Câu rõ, có tiền ngữ đầy đủ |
+| `d22b` "đừng đánh như kẻ muốn thắng" | **Lần đầu** kiếm linh dạy; `d27c_thua` là điểm nhấn có chủ đích |
+| `d25` "trước khi chúng tìm thấy" | Có tiền ngữ: `d21` giới thiệu "ba kẻ", `d22c_*` là cảnh đánh |
+| `d25c_1/2` "mảnh phù" | Không nút khoá nào ở nhánh `d` — chỉ là lời kể |
+| `d28` "Ba tấm" | **Đúng** — xem số học dưới |
+| `d27c_thua` "Không phải ở cổ họng" | Ẩn dụ có chủ đích: chỗ thua trong tâm, không phải vết thương |
+
+### Số học "tấm lệnh" — hai nhánh KHÁC nhau, không được port
+
+```
+p (tông môn): 2 (đầu) − 1 (đổi thật ở p21b_1) + 1 (lột Kim Quang) = 2  -> "Hai tấm" ✓
+d (tán tu)  : 2 (đầu) − 0 (KHÔNG đổi)          + 1 (lột Kim Quang) = 3  -> "Ba tấm"  ✓
+```
+
+Kiểm đường đi: **cả 33 đường** `p20 → p24` **không** đi qua cảnh giao dịch `p20b`.
+Ở nhánh `d`, `d24b_1` là **nhánh phụ** — nhưng `d24b_1` **cũng** dẫn tới `d28` và `d29_1`.
+
+### Lỗi 1 — `c2_d27c_2`: lặp chữ
+
+`"Ta vừa không bán ai. Ta **chỉ chỉ** một hướng."` → `"Ta **chỉ** một hướng."`
+Sửa 1 chữ, không mất nội dung.
+
+### Lỗi 2 — `c2_d24b_1`: mâu thuẫn số tấm, sửa bằng phương án (c)
+
+Đi qua `d24b_1` thì Hàn Lập **nói** đã đổi 1 tấm → còn 2 → lột Kim Quang 1 → 3. Nhưng
+`d28` nói "ba tấm" (đúng với đường không đổi). Mâu thuẫn.
+
+Phương án (c) sếp chốt: **hắn nói dối**. Thêm 3 câu ngắn vào `c2_d24b_1`:
+
+> Nhưng khi hắn quay đi, mắt ta bắt được vạt áo hắn. Chỗ ấy phồng lên — **ba cái gờ,
+> không phải hai**. Ta đếm, rồi ta tự bảo mình đếm nhầm.
+>
+> Kiếm linh: *"Hắn nói dối. Nhưng hắn nói dối để ngươi thôi hỏi, không phải để lừa ngươi.
+> Có những câu nói dối là một cách đóng cửa."*
+
+Nhờ vậy `d28` "ba tấm" **đúng cho cả hai đường**, và mâu thuẫn thành **tính cách nhân vật**.
+Không phải sửa con số nào.
+
+### Đã đổi file
+
+- `game/chapters/chuong2.json` + `docs/game/du-lieu/chuong2.json` — **md5 khớp**
+  (`bfd69028f83322ff7cc44946f3400174`)
+- `tools/canh_c2_3.py` — port 3 câu vào máy sinh `c2_d23b` lựa chọn 1 (khớp JSON: True)
+
+### Số đo kiểm chứng
+
+- **Python 523/523**, **JS 396/396**
+- Gọi **engine thật** (`_ke_theo_hao_cam` + `_ke_theo_su_kien`) cho `d28` trên **6 mức
+  hảo cảm**: 6/6 → "Ba tấm" ×1, "Hai tấm" ×0
+- `d24b_1`, `d27c_2` không có `bien_the` → `ke` gốc **luôn** hiển thị
+- Quét lại **toàn bộ 166 đoạn**: 0 lỗi lặp chữ (bỏ "đều đều" hợp lệ); "chỉ chỉ" **SẠCH**
+- Máy sinh `canh_c2_3.py` vs JSON: **khớp True**
+
+### Ghi chú kỹ thuật
+
+`tools/lap_chuong2.py` **KHÔNG dùng được** cho việc này: máy sinh chỉ có **59/166 đoạn**,
+chạy nó sẽ **xoá 107 đoạn**. Sửa thẳng JSON như các commit trước, rồi port sang máy sinh
+bằng tay.
+
 ## 2026-11-17 · Sự cố deploy Pages: rerun sinh 2 artifact cùng tên
 
 Commit `a51a263` deploy **fail** ở bước `deploy-pages`:
