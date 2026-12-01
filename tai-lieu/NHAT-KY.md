@@ -8,6 +8,72 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Ba lỗi liền: lặp cảnh thung lũng (#12), lặp "Nàng ngừng" (#13), mâu thuẫn tầng tà tu
+
+Sếp giao **"làm 2 việc luôn và cái mâu thuẫn tà tu"**.
+
+### 1. #12 — hai đoạn liền tả cùng một cảnh thung lũng
+
+`c2_p06` kết bằng *"Một thung lũng đầy lều trại, đèn lồng treo khắp nơi"*, rồi
+`c2_p07` mở ra và **tả lại y hệt**: *"thung lũng trải ra như một cái chợ khổng lồ:
+hàng trăm lều trại dựng san sát, đèn lồng treo thành dãy"*.
+
+**Phát hiện thêm khi kiểm**: cặp `c2_d10`/`c2_d11` (nhánh Tán tu) **lặp y hệt** —
+cùng một câu, cùng một vị trí. Nên phải sửa **cả hai nhánh**, không chỉ nhánh môn phái.
+
+| | Trước | Sau |
+|---|---|---|
+| `p07` | tả lại cảnh thung lũng | *"Ta bước xuống dốc. Con đường mòn dẫn thẳng vào chỗ ồn nhất."* |
+| `d11` | tả lại y hệt | *"Ta nhìn xuống. Chân ta chưa nhấc, nhưng mắt ta đã đi trước."* |
+
+Lần viết đầu em để `p07` kết bằng *"Bây giờ — Chúng ta xuống"*, nhưng câu ngay trên đã
+là *"Xuống dưới kia"* → lặp ý. Đã đổi. Ở `d11` cũng vậy: em viết *"Xuống đi"* trùng
+*"Xuống dưới kia đi"* và *"giọng khô"* trùng *"khô như đá"* ngay trên → đã bỏ cả hai.
+
+### 2. #13 — "Nàng ngừng" 19 lần
+
+Thay 18 chỗ bằng câu khác, mỗi câu dùng **tối đa 2 lần**:
+
+`Nàng nói, không đổi giọng` · `Nàng thở ra` · `Giọng nàng đổi` · `Nàng hạ giọng` ·
+`Nàng nói chậm` · `Nàng nói tiếp` · `Nàng nói, rất khẽ` · `Nàng nói` ·
+`Nàng nhìn sang chỗ khác` · `Nàng đáp ngay` · `Nàng nói, như nhớ lại` ·
+`Nàng nói, giọng đã mỏng` · `Rồi nàng không nói nữa`
+
+**19 → 1.** Làm luôn cho kiếm linh: `Nó ngừng` **7 → 2**.
+
+**Một lỗi em tự mắc rồi tự bắt**: lần đầu em dùng *"Nàng nói chậm"* **4 lần** — tức là
+đổi một cụm lặp thành một cụm lặp khác. Đã siết còn 2.
+
+### 3. Mâu thuẫn tà tu — gốc là **hai nhóm khác nhau bị gộp làm một**
+
+- `c2_d22c_0` / `c2_p19c_0`: đêm đó **ba kẻ** — *một tầng bốn, hai tầng ba*.
+- `c2_d24b` / `c2_p21b`: *"một tên tà tu thấp nhất ở đây cũng **tầng năm**"*.
+
+Đọc kỹ thì đây **không phải lỗi số** mà là **lỗi logic**: câu "thấp nhất cũng tầng năm"
+hàm ý cả bọn đều từ tầng năm trở lên — mà ba kẻ kia chỉ tầng ba, tầng bốn. Và nó cũng
+vô tình nói rằng trận đánh đêm ấy là vô vọng, trong khi người chơi **sống sót được**.
+
+**Cách sửa: tách làm hai nhóm, giữ nguyên mọi con số.**
+
+> "Đêm nay chúng chỉ cho ba tên đi bắt người — một tầng bốn, hai tầng ba. Nhưng kẻ
+> **sai khiến** ba tên ấy thì khác. Hắn tầng năm — {hon_nguoi}. {loi_khuyen}"
+
+Sửa ở **cả 4 chỗ** (`d24b`, `p21b` và bản song song). Thêm một câu ở `d27c_0` và
+`p23c_0` để kẻ tầng năm trong trận **rõ là kẻ khác** ba tên bắt người:
+
+> "Ba tên bắt người đã đi từ lâu. Kẻ này ở lại — và khí tức hắn dày hơn hẳn ba tên kia."
+
+**Một lỗi em tự mắc rồi tự bắt (lần 2)**: em viết *"Gặp hắn thì ngươi **không đánh được
+đâu**"* — đúng loại **câu tuyệt đối** của #21, và nó phá luôn `{loi_khuyen}` (hàm này
+tính tỉ lệ thắng thật; người luyện tầng sáu thắng tà tu tầng năm 98%). Đã trả lại
+`{hon_nguoi}` + `{loi_khuyen}`.
+
+Em cũng **hoàn nguyên** một sửa ở `c2_p19c_0`: định thêm cảnh báo tầng năm vào đó,
+nhưng `c2_p19b` ngay trước **đã** cảnh báo ba kẻ → thêm nữa là lặp (#12).
+
+**Kiểm:** md5 hai bản khớp `f3bb4f39`. Python **580/0**, JS **400/0**,
+`kiem_tuyet_doi.py` exit 0, CAO thiếu dẫn chứng **0**. Dựng lại 4 đầu ra.
+
 ## 2026-11-17 · `c2_p06`: viết lại ba lượt thoại linh khí đậm/loãng (cách A)
 
 Sếp chốt **cách A** và hai điều chỉnh sau khi em trình ba chỗ gãy.

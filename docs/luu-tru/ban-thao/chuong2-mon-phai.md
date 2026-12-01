@@ -121,7 +121,7 @@ Trong vạt áo, khối ngọc cốt ấm lên.
 
 “Hai ngày?”
 
-“Đêm ấy ngươi dùng quá nhiều linh lực.” — Nàng ngừng một chút. — “Và có chuyện ngươi cần biết. Mạc Đại Phu đã mất.”
+“Đêm ấy ngươi dùng quá nhiều linh lực.” — Nàng thở ra. — “Và có chuyện ngươi cần biết. Mạc Đại Phu đã mất.”
 
 Ta ngồi bật dậy, đầu choáng váng.
 
@@ -401,7 +401,7 @@ Còn ở đây, nó được nói bằng một giọng khác. Như thể nói t�
 
 “Nơi đó có gì?”
 
-“Một cái chợ.” — Nàng ngừng. — “Và những thứ mà người phàm không được nhìn thấy.”
+“Một cái chợ.” — Nàng hạ giọng. — “Và những thứ mà người phàm không được nhìn thấy.”
 
 **Lựa chọn:**
 
@@ -459,7 +459,7 @@ Trong vạt áo ta, khối ngọc cốt nóng ran.
 
 “Trúc Cơ?”
 
-“Trên Luyện Khí một bậc. Một bậc thôi, nhưng khoảng cách giữa hai bậc ấy là khoảng cách giữa người biết bơi và người biết đi trên nước.” — Nàng ngừng. — “Ta từng ở bậc đó. Rất lâu rồi.”
+“Trên Luyện Khí một bậc. Một bậc thôi, nhưng khoảng cách giữa hai bậc ấy là khoảng cách giữa người biết bơi và người biết đi trên nước.” — Nàng nói, như nhớ lại. — “Ta từng ở bậc đó. Rất lâu rồi.”
 
 Ta nín thở. Người áo trắng đứng trên kiếm nhìn về phía thung lũng, không nhìn xuống ta.
 
@@ -467,7 +467,7 @@ Rồi hắn bay đi.
 
 “Xuống dưới kia,” — Tuyết Cơ nói, giọng đã dịu lại. — “Đây là lần đầu ngươi được thấy giới tu hành thật. Nhìn cho kỹ, nhưng đừng tỏ ra ngươi hiểu gì. Người hiểu nhiều ở đây thường chết sớm.”
 
-Phía dưới, thung lũng trải ra như một cái chợ khổng lồ: hàng trăm lều trại dựng san sát, đèn lồng treo thành dãy, và ở giữa là một khoảng trống lớn nơi người ta bày hàng trên những tấm vải trải đất.
+Ta bước xuống dốc. Con đường mòn dẫn thẳng vào chỗ ồn nhất.
 
 **Lựa chọn:**
 
@@ -500,7 +500,7 @@ Rồi nàng nói thêm, nhỏ hơn, giọng bớt đùa: “Nhưng ta dạy ngư
 
 “Học được gì?”
 
-“Nhìn tay người bán, biết ai thật ai giả.” — Nàng ngừng một nhịp. — “Cái chợ này là chỗ dễ bị lừa nhất, cũng là chỗ dạy người ta nhìn người nhanh nhất. Ngươi nhìn được tay kẻ bán hàng thì sau này nhìn được tay kẻ đang tính lừa ngươi. Đó là thứ ta muốn ngươi mang theo, không phải mấy đồng bạc.”
+“Nhìn tay người bán, biết ai thật ai giả.” — Nàng nhìn sang chỗ khác. — “Cái chợ này là chỗ dễ bị lừa nhất, cũng là chỗ dạy người ta nhìn người nhanh nhất. Ngươi nhìn được tay kẻ bán hàng thì sau này nhìn được tay kẻ đang tính lừa ngươi. Đó là thứ ta muốn ngươi mang theo, không phải mấy đồng bạc.”
 
 **Lựa chọn:**
 
@@ -521,7 +521,7 @@ Rồi nàng nói thêm, nhỏ hơn, giọng bớt đùa: “Nhưng ta dạy ngư
 
 Nàng im một nhịp, như đang cân nhắc nên nói bao nhiêu.
 
-“Bốn. Hạ, trung, thượng, cực phẩm. Một viên trung phẩm bằng mười hạ phẩm. Một viên thượng phẩm bằng mười trung. Cực phẩm thì không ai đổi — người có nó không cần đổi.” — Nàng ngừng. — “Và ngươi đang nghèo.”
+“Bốn. Hạ, trung, thượng, cực phẩm. Một viên trung phẩm bằng mười hạ phẩm. Một viên thượng phẩm bằng mười trung. Cực phẩm thì không ai đổi — người có nó không cần đổi.” — Nàng nói, không đổi giọng. — “Và ngươi đang nghèo.”
 
 “Ta biết.”
 
@@ -551,7 +551,7 @@ Tuyết Cơ im rất lâu. Lâu đến mức ta tưởng nàng đã ngủ.
 
 “Vậy sao ta phải tin nàng?”
 
-“Vì ta chưa từng nói dối ngươi.” — Nàng ngừng. — “Và vì ngươi không còn lựa chọn nào khác. Đó là hai lý do khác nhau. Ngươi tự chọn lấy một.”
+“Vì ta chưa từng nói dối ngươi.” — Nàng đáp ngay. — “Và vì ngươi không còn lựa chọn nào khác. Đó là hai lý do khác nhau. Ngươi tự chọn lấy một.”
 
 **Lựa chọn:**
 
@@ -669,7 +669,7 @@ Ta không quay lại.
 
 “Thấy gì?”
 
-“Thấy một kẻ đứng nhìn rồi quay đi. Hàn Lập không quên những chuyện như thế.” — Nàng ngừng. — “Hắn bán rẻ thứ đáng gấp mười. Hắn biết mình bị hớ — nhưng hắn cần tiền hôm nay hơn cần đúng giá. Ngươi cũng biết. Chỉ có điều ngươi chọn không nói.”
+“Thấy một kẻ đứng nhìn rồi quay đi. Hàn Lập không quên những chuyện như thế.” — Nàng thở ra. — “Hắn bán rẻ thứ đáng gấp mười. Hắn biết mình bị hớ — nhưng hắn cần tiền hôm nay hơn cần đúng giá. Ngươi cũng biết. Chỉ có điều ngươi chọn không nói.”
 
 **Lựa chọn:**
 
@@ -815,7 +815,7 @@ Ta ngồi. Khối ngọc cốt trong ngực ấm ran.
 
 “Vì ở đây có kẻ cảm được linh khí của người khác.” — Giọng nàng nghiêm lại. — “Nếu ngươi hấp thu quá nhanh, ngươi sẽ sáng như đèn trong đêm. Và kẻ mạnh nhất trong cái cốc này sẽ tới hỏi ngươi đang giấu gì.”
 
-Nàng ngừng.
+Rồi nàng không nói nữa.
 
 “Cho nên đêm nay ngươi không học cách hấp thu. Ngươi học cách giấu.”
 
@@ -1278,7 +1278,7 @@ Ta chạy tới khi hết dốc. Ta ngồi xuống và ta nôn, và ta nhận ra
 
 “Ta không sợ.”
 
-“Ta không nói ngươi sợ. Ta nói ngươi nôn.” — Nàng ngừng. — “Ngươi còn sống. Đó là tất cả những gì cần đêm nay.”
+“Ta không nói ngươi sợ. Ta nói ngươi nôn.” — Giọng nàng đổi. — “Ngươi còn sống. Đó là tất cả những gì cần đêm nay.”
 
 **Lựa chọn:**
 
@@ -1342,7 +1342,7 @@ Sau lưng, tiếng chân đã thôi.
 
 “Ta chọn chỗ chạy.”
 
-“Đó là cùng một việc.” — Nàng ngừng. — “Ngươi biết không: kẻ mạnh chọn chỗ đánh. Kẻ sống chọn chỗ chạy. Ngàn năm nay ta gặp rất ít kẻ làm được việc thứ hai.”
+“Đó là cùng một việc.” — Nàng hạ giọng. — “Ngươi biết không: kẻ mạnh chọn chỗ đánh. Kẻ sống chọn chỗ chạy. Ngàn năm nay ta gặp rất ít kẻ làm được việc thứ hai.”
 
 **Lựa chọn:**
 
@@ -1367,7 +1367,7 @@ Bên ngoài, trời bắt đầu xám. Khối ngọc cốt trong ngực ta khẽ
 
 “Thứ gì?”
 
-“Một người.” — Nàng ngừng. — “Ta đã sống ngàn năm và ta chưa từng thấy ai giữ được thứ đó lâu. Nhưng ngươi thử đi.”
+“Một người.” — Nàng nói chậm. — “Ta đã sống ngàn năm và ta chưa từng thấy ai giữ được thứ đó lâu. Nhưng ngươi thử đi.”
 
 Trời sáng. Ngày cuối của hội bắt đầu.
 
@@ -1520,11 +1520,11 @@ Người ta dọn hàng nhanh hơn. Những tấm vải cuốn lại, lều hạ
 
 Khối ngọc cốt trong ngực ta khẽ rung.
 
-“Đây là lúc ta nói thật với ngươi,” — Tuyết Cơ nói, giọng lạnh hơn mọi khi. — “Ngươi mới *[cảnh giới của người chơi]*. Một tên tà tu thấp nhất ở đây cũng tầng năm — hắn *[khoảng cách cảnh giới]*. *[lời khuyên theo tỉ lệ thắng]*”
+“Đây là lúc ta nói thật với ngươi,” — Tuyết Cơ nói, giọng lạnh hơn mọi khi. — “Ngươi mới *[cảnh giới của người chơi]*. Đêm nay chúng chỉ cho ba tên đi bắt người — một tầng bốn, hai tầng ba. Nhưng kẻ sai khiến ba tên ấy thì khác. Hắn tầng năm — *[khoảng cách cảnh giới]*. *[lời khuyên theo tỉ lệ thắng]*”
 
 “Còn nàng?”
 
-“Ta đang ngủ dở.” — Nàng ngừng. — “Ta chỉ tỉnh được nửa canh giờ nữa. Sau đó ngọc cốt sẽ tối. Ngươi phải chọn trước khi ta ngủ lại.”
+“Ta đang ngủ dở.” — Nàng nói, giọng đã mỏng. — “Ta chỉ tỉnh được nửa canh giờ nữa. Sau đó ngọc cốt sẽ tối. Ngươi phải chọn trước khi ta ngủ lại.”
 
 Ta chờ nàng nói tiếp, và nàng nói — giọng đã khác, không còn cái lạnh của lần đầu gặp: “Nửa canh giờ. Ta đã tiêu gần hết phần dương khí ngươi cho ta để giữ mình tỉnh tới đây. Đừng để ta tỉnh lại và thấy ngươi đã chọn sai.”
 
@@ -1549,7 +1549,7 @@ Tuyết Cơ nói: “Ngươi chọn đúng.”
 
 “Ta biết.”
 
-“Nhưng ngươi sẽ nhớ nó.” — Nàng ngừng. — “Và cái nhớ ấy sẽ thành một cái gai. Gai thì có ích. Gai nhắc ngươi đừng ngủ quên.”
+“Nhưng ngươi sẽ nhớ nó.” — Nàng nói. — “Và cái nhớ ấy sẽ thành một cái gai. Gai thì có ích. Gai nhắc ngươi đừng ngủ quên.”
 
 **Lựa chọn:**
 
@@ -1601,7 +1601,7 @@ Tuyết Cơ trong ngực ta bỗng nói, giọng đổi hẳn — không lạnh,
 
 “Nó là gì?” — ta hỏi khẽ.
 
-“Là thứ mà nếu người ta biết hắn có, thì cái cốc này sẽ không còn đủ chỗ cho xác hắn.” — Nàng ngừng. — “Ta không đọc được hết. Nhưng ta biết một điều: nó không thuộc về hắn. Nó đang chờ một người.”
+“Là thứ mà nếu người ta biết hắn có, thì cái cốc này sẽ không còn đủ chỗ cho xác hắn.” — Nàng nói tiếp. — “Ta không đọc được hết. Nhưng ta biết một điều: nó không thuộc về hắn. Nó đang chờ một người.”
 
 Hàn Lập nhìn ta. Hắn không biết ta vừa nghe gì.
 
@@ -1697,7 +1697,7 @@ Trong túi hắn có ba viên linh thạch và một tấm tráo phù chưa dùn
 
 Khi trời tối hẳn, khối ngọc trong ngực ta ấm lại một chút. Giọng Tuyết Cơ, rất yếu:
 
-“Ngươi làm gì ta cũng biết.” — Nàng ngừng. — “Ta không nói ngươi sai. Ta chỉ nói: đừng để nó dễ.”
+“Ngươi làm gì ta cũng biết.” — Nàng nói, rất khẽ. — “Ta không nói ngươi sai. Ta chỉ nói: đừng để nó dễ.”
 
 **Lựa chọn:**
 
@@ -1831,7 +1831,7 @@ Tuyết Cơ khẽ nói trong ngực ta: “Hắn không biết hắn vừa nói 
 
 Ta đi về phía đông, chỗ có tiếng đánh nhau.
 
-Ta tìm thấy hắn giữa hai tảng đá: một kẻ áo xám đứng, một xác người dưới chân hắn. Hắn đang lục túi cái xác ấy, chậm và kỹ, như người không sợ bị ai thấy.
+Ta tìm thấy hắn giữa hai tảng đá: một kẻ áo xám đứng, một xác người dưới chân hắn. Ba tên bắt người đã đi từ lâu. Kẻ này ở lại — và khí tức hắn dày hơn hẳn ba tên kia. Hắn đang lục túi cái xác ấy, chậm và kỹ, như người không sợ bị ai thấy.
 
 Rồi hắn ngẩng lên.
 
@@ -1941,7 +1941,7 @@ Khi trời gần sáng, khối ngọc khẽ ấm. Giọng Tuyết Cơ, rất y�
 
 “Ta chỉ sợ.”
 
-“Sợ cũng là một cách khôn.” — Nàng ngừng. — “Đừng để ai dạy ngươi khác.”
+“Sợ cũng là một cách khôn.” — Nàng nói. — “Đừng để ai dạy ngươi khác.”
 
 **Lựa chọn:**
 
@@ -2232,7 +2232,7 @@ Khi mặt trời lên khỏi núi, khối ngọc trong tay ta khẽ ấm.
 
 “Vẫn còn.”
 
-“Tốt.” — Nàng ngừng. — “Vậy thì đi tiếp.”
+“Tốt.” — Nàng nói. — “Vậy thì đi tiếp.”
 
 **Lựa chọn:**
 
@@ -2273,7 +2273,7 @@ Ta nghĩ rất lâu.
 
 “Không.”
 
-“Vậy thì giữ câu đó.” — Nàng ngừng. — “Ngươi sẽ cần nó.”
+“Vậy thì giữ câu đó.” — Nàng nói rất khẽ. — “Ngươi sẽ cần nó.”
 
 **Lựa chọn:**
 

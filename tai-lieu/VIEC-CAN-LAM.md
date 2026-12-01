@@ -2,9 +2,26 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-11-17** (viết lại thoại linh khí `c2_p06`)
+> Cập nhật lần cuối: **2026-11-17** (sửa #12, #13, mâu thuẫn tầng tà tu)
 
 ---
+
+## ✅ XONG 2026-11-17 (tiếp 26) — Ba lỗi: lặp cảnh (#12), lặp "Nàng ngừng" (#13), tà tu
+
+md5 hai bản khớp `f3bb4f39`. Python **580/0**, JS **400/0**, quét tuyệt đối exit 0.
+
+- [x] **#12 lặp cảnh thung lũng** — `c2_p06`→`c2_p07` và `c2_d10`→`c2_d11` **cùng một
+      câu tả** lặp hai lần. **Lỗi ở cả hai nhánh**, đã sửa cả hai. Câu mới:
+      `p07` → *"Ta bước xuống dốc…"*, `d11` → *"Ta nhìn xuống. Chân ta chưa nhấc…"*
+- [x] **#13 "Nàng ngừng"** — **19 → 1**. `Nó ngừng` **7 → 2**. Mỗi câu thay dùng ≤ 2 lần.
+- [x] **Mâu thuẫn tà tu** — gốc là **hai nhóm bị gộp làm một**: ba tên đi bắt (tầng 4,
+      tầng 3) khác kẻ **sai khiến** chúng (tầng 5). Giữ nguyên mọi con số, sửa 4 chỗ
+      (`d24b`, `p21b` + bản song song) và thêm 1 câu phân biệt ở `d27c_0`, `p23c_0`.
+- [x] Em tự bắt **2 lỗi của chính mình**: (a) đổi "Nàng ngừng" thành "Nàng nói chậm"
+      4 lần → siết còn 2; (b) viết *"không đánh được đâu"* là **câu tuyệt đối #21** và
+      phá `{loi_khuyen}` → trả lại `{hon_nguoi}` + `{loi_khuyen}`.
+- [x] Dựng lại 4 đầu ra (bản thảo ×4 + sơ đồ cốt truyện).
+- [ ] Commit + push + PR — **chờ sếp duyệt**.
 
 ## ✅ XONG 2026-11-17 (tiếp 25) — Viết lại ba lượt thoại linh khí ở `c2_p06`
 

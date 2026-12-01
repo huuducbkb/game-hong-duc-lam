@@ -633,9 +633,9 @@ Ta đứng im rất lâu.
 
 “Trả giá bằng gì?”
 
-“Bằng chính cái ngươi đang có.” — Nó ngừng một nhịp. — “Xuống dưới kia đi. Cái chợ đó là hồng trần đậm nhất ngươi từng gặp. Kiếm này tu giữa đời, không tu trong hang. Ngươi xuống đó mà học.”
+“Bằng chính cái ngươi đang có.” — Nó đáp. — “Xuống dưới kia đi. Cái chợ đó là hồng trần đậm nhất ngươi từng gặp. Kiếm này tu giữa đời, không tu trong hang. Ngươi xuống đó mà học.”
 
-Phía dưới, thung lũng trải ra như một cái chợ khổng lồ: hàng trăm lều trại dựng san sát, đèn lồng treo thành dãy, và ở giữa là một khoảng trống lớn nơi người ta bày hàng trên những tấm vải trải đất.
+Ta nhìn xuống. Chân ta chưa nhấc, nhưng mắt ta đã đi trước.
 
 **Lựa chọn:**
 
@@ -1466,7 +1466,7 @@ Bên ngoài, trời bắt đầu xám. Kiếm linh trong vạt áo khẽ nói, c
 
 “Thứ gì?”
 
-“Một người.” — Nó ngừng. — “Ta đã sống lâu hơn ngươi tưởng, và ta chưa từng thấy ai giữ được thứ đó lâu. Nhưng ngươi thử đi.”
+“Một người.” — Nó nói chậm. — “Ta đã sống lâu hơn ngươi tưởng, và ta chưa từng thấy ai giữ được thứ đó lâu. Nhưng ngươi thử đi.”
 
 Trời sáng. Ngày cuối của hội bắt đầu.
 
@@ -1611,7 +1611,7 @@ Người ta dọn hàng nhanh hơn. Những tấm vải cuốn lại, lều hạ
 
 Kiếm linh trong vạt áo khẽ rung.
 
-“Đây là lúc ta nói thật với ngươi,” — nó nói, giọng lạnh hơn mọi khi. — “Ngươi mới *[cảnh giới của người chơi]*. Một tên tà tu thấp nhất ở đây cũng tầng năm — hắn *[khoảng cách cảnh giới]*. *[lời khuyên theo tỉ lệ thắng]*”
+“Đây là lúc ta nói thật với ngươi,” — nó nói, giọng lạnh hơn mọi khi. — “Ngươi mới *[cảnh giới của người chơi]*. Đêm nay chúng chỉ cho ba tên đi bắt người — một tầng bốn, hai tầng ba. Nhưng kẻ sai khiến ba tên ấy thì khác. Hắn tầng năm — *[khoảng cách cảnh giới]*. *[lời khuyên theo tỉ lệ thắng]*”
 
 Rồi giọng y đổi — không lạnh nữa, mà là cái giọng của kẻ vừa quyết một việc mà y biết là dại: “Ta sẽ đánh cùng ngươi. Ta nói trước cho ngươi biết: ta đánh thì kiếm nguyên của ta cạn, và ta sẽ ngủ. Có thể một năm. Có thể không tỉnh.”
 
@@ -1775,7 +1775,7 @@ Ta ngồi xuống cạnh hắn, và ta ngồi đó rất lâu.
 
 “Hắn định giết ta.”
 
-“Ừ.” — Nó ngừng. — “Và ngươi vẫn là ngươi. Đó mới là việc phải nhớ.”
+“Ừ.” — Nó nói. — “Và ngươi vẫn là ngươi. Đó mới là việc phải nhớ.”
 
 Ta lục áo hắn. Ta không muốn, nhưng ta đã thấy Hàn Lập làm, và ta hiểu vì sao người ở đây làm thế: kẻ chết không cần gì nữa, kẻ sống thì cần tất cả.
 
@@ -1831,7 +1831,7 @@ Rồi kiếm linh nói, và giọng nó khác hẳn mọi khi — không lạnh,
 
 “Nó là gì?”
 
-“Là thứ mà nếu người ta biết ngươi có, thì cái cốc này sẽ không còn đủ chỗ cho xác ngươi.” — Nó ngừng. — “Ta không đọc được hết. Nhưng ta biết một điều: nó không thuộc về ngươi, và nó cũng không thuộc về hắn. Nó đang chờ một người.”
+“Là thứ mà nếu người ta biết ngươi có, thì cái cốc này sẽ không còn đủ chỗ cho xác ngươi.” — Nó nói tiếp. — “Ta không đọc được hết. Nhưng ta biết một điều: nó không thuộc về ngươi, và nó cũng không thuộc về hắn. Nó đang chờ một người.”
 
 Hàn Lập nhìn ta. Hắn không hỏi thêm. Hắn chỉ cất cái bình vào áo, rất chậm, rồi gật đầu.
 
@@ -2017,7 +2017,7 @@ Ta đi về phía bắc. Trời sáng dần. Và trong lòng ta có một chỗ 
 
 Ta đi về phía đông, chỗ có tiếng đánh nhau.
 
-Ta tìm thấy hắn giữa hai tảng đá: một kẻ áo xám đứng, một xác người dưới chân hắn. Hắn đang lục túi cái xác ấy, và hắn làm rất chậm, rất kỹ — như người không sợ bị ai thấy.
+Ta tìm thấy hắn giữa hai tảng đá: một kẻ áo xám đứng, một xác người dưới chân hắn. Ba tên bắt người đã đi từ lâu. Kẻ này ở lại — và khí tức hắn dày hơn hẳn ba tên kia. Hắn đang lục túi cái xác ấy, và hắn làm rất chậm, rất kỹ — như người không sợ bị ai thấy.
 
 Rồi hắn ngẩng lên.
 
@@ -2096,7 +2096,7 @@ Ta đứng lại rất lâu sau khi hắn khuất. Rồi ta ngồi xuống, và 
 
 “Ta vừa không bán ai. Ta chỉ một hướng.”
 
-“Hướng ấy có hắn.” — Nó ngừng. — “Ngươi muốn ta nói ngươi đúng, hay ngươi muốn ta nói thật?”
+“Hướng ấy có hắn.” — Giọng nó đổi. — “Ngươi muốn ta nói ngươi đúng, hay ngươi muốn ta nói thật?”
 
 “Nói thật.”
 
