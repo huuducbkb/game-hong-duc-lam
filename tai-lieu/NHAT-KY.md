@@ -61,6 +61,23 @@ công cũ về mo. Đã dọn:
 - Quét toàn kho: `hao_cam` trong dữ liệu game + `docs/game` = **0**.
 - Máy sinh chạy lại: `hao_cam` sinh ra = **0**.
 
+### ⚠️ Cảnh báo: `tools/lap_chuong2.py` là BẪY, đừng vá rồi chạy
+
+Lần đầu đọc file này em tưởng “chỉ cần thêm 10 mã `_0/_1/_2` vào danh sách `GIU`
+là xong”. **Sai, và nguy hiểm.** Con số thật:
+
+| | số đoạn |
+|---|---|
+| Máy sinh dựng lại được | **78** (59 sinh + 19 giữ) |
+| `chuong2.json` đang có | **166** |
+| Đoạn viết tay máy sinh không biết | **88** |
+
+Chạy máy sinh = **ghi đè, xoá 88 đoạn**. Đã thử thật: 166 → 88, md5 đổi, phải
+khôi phục từ `/tmp/c2_goc.json`. Vì vậy `GIU` đã trả về nguyên trạng.
+
+Muốn dùng lại máy sinh thì phải **dạy nó biết đủ 166 đoạn** trước, không phải vá
+assert cho qua.
+
 ## 2026-11-17 · Chương 1 `c1_d16` — sếp bắt lỗi đoạn thoại Hàn Lập
 
 Sếp dán nguyên đoạn và hỏi 3 điều. Em tra ra đoạn là **`c1_d16`** (Chương 1, nhánh tán tu,

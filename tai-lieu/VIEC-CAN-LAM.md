@@ -25,10 +25,13 @@
 - [x] `game/play.html` (bản dev) port cùng `docs/game/play.html`
 - [x] Chốt lần cuối: Python **537/537** · JS **398/398** · md5 **4/4 cặp khớp**
 - [x] Dọn 2 tệp save lạ ở gốc kho (`hong-duc-*.json`, không thuộc mã nguồn)
-- [ ] **Nợ kỹ thuật**: `tools/lap_chuong2.py` hỏng sẵn từ `HEAD` — assert
-      “đích trỏ vào hư không” ở `c2_d06→c2_d07_0`, `c2_p02→c2_p03_0`… (các mã
-      `_0/_1/_2` đã bị gộp, máy sinh chưa cập nhật). Không chặn game, chỉ chặn
-      đường sinh lại Chương 2.
+- [ ] 🔴 **Nợ kỹ thuật — `tools/lap_chuong2.py` PHẢI SỬA TRƯỚC KHI DÙNG.**
+      Máy sinh chỉ dựng lại được **78/166** đoạn; **88 đoạn viết tay** nằm ngoài
+      tầm hiểu của nó. Nếu chỉ vá assert cho qua (thêm 10 mã `_0/_1/_2` vào `GIU`),
+      chạy máy sinh sẽ **ghi đè và xoá mất 88 đoạn** — đã thử và đúng như vậy
+      (166 → 88), phải khôi phục từ bản sao.
+      → Chỉ có hai đường: **xoá máy sinh** (file đã là nguồn chính thức), hoặc
+      dạy nó biết đủ 166 đoạn. **Không vá assert rồi chạy.**
 
 ## 🔴 ĐANG CHỜ SẾP CHỐT — Chương 1 `c1_d16` (đoạn thoại Hàn Lập)
 
