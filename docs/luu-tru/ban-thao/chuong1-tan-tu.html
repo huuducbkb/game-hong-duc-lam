@@ -33,19 +33,293 @@ p{margin:0 0 15px;text-align:justify}
 hr{border:0;border-top:1px dashed var(--edge);margin:30px 0}
 a{color:var(--seal)}
 .back{display:inline-block;margin-bottom:20px;font-size:14px}
+
+.sd{margin:18px 0 26px;padding:14px;background:rgba(255,253,246,.72);
+  border:1px solid rgba(40,34,26,.15);border-radius:12px}
+.sd-dau h4{margin:0 0 6px;font-size:14px;letter-spacing:1.2px;color:#a8352a;
+  text-transform:uppercase}
+.sd-phu{margin:0 0 10px;font-size:13px;color:#6d6454;line-height:1.55}
+.sd-congcu{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.sd-congcu button{font-family:inherit;font-size:12.5px;padding:5px 10px;border-radius:7px;
+  border:1px solid rgba(168,53,42,.3);background:rgba(168,53,42,.08);color:#a8352a;
+  cursor:pointer;font-weight:600}
+.sd-congcu button:active{background:rgba(168,53,42,.2)}
+.sd-loc{font-size:12.5px;color:#3a342b;display:flex;gap:5px;align-items:center;
+  margin-left:auto;background:rgba(40,34,26,.05);padding:5px 9px;border-radius:7px}
+.sd-dem{font-size:12px;color:#6d6454;width:100%}
+.sd-khung{overflow:auto;max-height:460px;border:1px solid rgba(40,34,26,.12);
+  border-radius:9px;background:rgba(255,255,255,.5);-webkit-overflow-scrolling:touch}
+.sd-ve{transform-origin:0 0}
+.sd-ve svg{display:block;transform-origin:0 0}
+.sd-o{cursor:pointer}
+.sd-o rect{fill:#fffdf6;stroke:rgba(40,34,26,.28);stroke-width:1.2}
+.sd-o:hover rect{stroke:#a8352a;stroke-width:2}
+.sd-o.di rect{fill:#fdf0ec;stroke:#a8352a;stroke-width:2.4}
+.sd-o.dang rect{fill:#a8352a;stroke:#5c1a14}
+.sd-o text{font-family:"Noto Serif",serif;font-size:10.5px;fill:#3a342b;
+  pointer-events:none}
+.sd-o .s-so{font-size:9.5px;font-weight:700;fill:#a8352a;
+  font-family:ui-monospace,Menlo,monospace}
+.sd-o.dang .s-so,.sd-o.dang text{fill:#fff8ef}
+.sd-o .s-het{font-size:9.5px;fill:#7a6a52}
+.sd-c{fill:none;stroke:rgba(40,34,26,.26);stroke-width:1.3}
+.sd-c.di{stroke:#a8352a;stroke-width:2.6}
+.sd-duong{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(40,34,26,.18)}
+.sd-nhan{font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;
+  color:#a8352a;font-weight:700;margin-bottom:7px}
+.sd-vet{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:9px}
+.sd-vet button{font-family:inherit;font-size:11.5px;padding:3px 8px;border-radius:99px;
+  border:1px solid rgba(168,53,42,.3);background:rgba(168,53,42,.1);color:#7c2a20;
+  cursor:pointer}
+.sd-chon{display:flex;flex-direction:column;gap:6px}
+.sd-chon button{font-family:inherit;font-size:13.5px;text-align:left;padding:10px 12px;
+  border-radius:9px;border:1px solid rgba(40,34,26,.16);background:#fffdf6;
+  color:#1b1915;cursor:pointer;line-height:1.45}
+.sd-chon button:active{background:rgba(168,53,42,.1)}
+.sd-chon button.khoa{opacity:.55;cursor:not-allowed;border-style:dashed}
+.sd-chon .nhan-co{display:inline-block;font-size:10.5px;font-weight:700;
+  color:#fff;background:#3f7d4e;border-radius:99px;padding:1px 7px;margin-left:6px;
+  vertical-align:1px}
+.sd-chon .nhan-khoa{display:inline-block;font-size:10.5px;color:#8a5a12;
+  background:rgba(200,150,40,.18);border-radius:99px;padding:1px 7px;margin-left:6px}
+.sd-chon .sd-het{text-align:center;color:#a8352a;letter-spacing:3px;font-size:13px;
+  padding:10px;font-weight:600}
+.sd-co{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.sd-co span{font-size:11px;font-family:ui-monospace,Menlo,monospace;
+  background:rgba(63,125,78,.14);color:#2f6b45;border:1px solid rgba(63,125,78,.3);
+  border-radius:99px;padding:2px 8px}
+.doan-an{display:none !important}
+.doan-nhay{animation:sd-nhay 1.6s ease}
+@keyframes sd-nhay{0%,100%{background:transparent}30%{background:rgba(168,53,42,.12)}}
 </style></head><body><div class='wrap'>
 <a class='back' href='index.html'>← Mục lục bản thảo</a>
 <h1>Chương 1 — Đại chiến Dã Lang Bang</h1>
 <div class='tom'><b>Nhánh:</b> Tán tu / ăn mày</div>
 <div class='meta'>Nhánh này gồm 34 đoạn · bản thảo để duyệt</div>
-<div class='choice'><h4>Sơ đồ nhánh</h4><div style='font-size:13px;color:#6d6454;margin-bottom:8px'>Cùng một nhánh, nhưng rẽ thành nhiều hướng — mỗi hướng là một cách gặp cơ duyên riêng. Các đoạn có nhãn <b>[ĐƯỜNG ①/②/③]</b> là đường riêng (người chơi chỉ đi MỘT đường). Đoạn không nhãn là dùng chung.</div><pre style='margin:0;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;white-space:pre-wrap;color:#3a342b'>c1_d01  c1_d02   ← rẽ 2 hướng
-  ├─ ① Tới miếu hoang sau núi, xem thử
-  │     (đi thẳng tới hội tụ)
-  └─ ② Ở lại trấn, kiếm ăn qua ngày cho an toàn
-  │     c1_d02b
-  ↓
-  Hội tụ → c1_d03 · c1_d04 · c1_d04b · c1_d04c · …   (mọi đường dùng chung)</pre></div>
+<div class="sd" id="sd-goc"><div class="sd-dau"><h4>Sơ đồ nhánh — Tán tu / ăn mày</h4><p class="sd-phu">Bấm một ô để nhảy tới đoạn đó. Bấm lựa chọn ở khung <b>Đường đang đi</b> để đi theo nhánh như đang chơi — sơ đồ tô đỏ đường vừa chọn, cờ nhận được hiện thành nhãn.</p></div><div class="sd-congcu"><button type="button" data-sd="thu">−</button><button type="button" data-sd="phong">+</button><button type="button" data-sd="vua">Vừa khung</button><button type="button" data-sd="dau">Về bước đầu</button><label class="sd-loc"><input type="checkbox" id="sd-loc-bai"> Chỉ hiện đoạn trên đường này</label><span class="sd-dem" id="sd-dem"></span></div><div class="sd-khung" id="sd-khung"><div class="sd-ve" id="sd-ve"><svg id="sd-svg"></svg></div></div><div class="sd-duong"><div class="sd-nhan">Đường đang đi <span id="sd-buoc"></span></div><div class="sd-vet" id="sd-vet"></div><div class="sd-chon" id="sd-chon"></div><div class="sd-co" id="sd-co"></div></div></div><script type="application/json" id="sd-data">{"nut": [{"id": "c1_d01", "so": 1, "ten": "Chợ sớm Thất Huyền trấn", "hoi": "Mở", "tat": "Ta mở mắt giữa một góc chợ, lưng tựa vào bức tường lạnh, trước mặt là mấy chiếc sọt rách. Mùi…", "x": 0, "y": 0, "lc": [{"chu": "Lê bước tới ngõ sau chợ, tìm đám ăn mày", "den": "c1_d02", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d02", "so": 2, "ten": "Ngõ nhỏ sau chợ — lời đồn", "hoi": "Mở", "tat": "Ta lê bước vào ngõ nhỏ sau chợ, nơi đám ăn mày tụ tập quanh đống lửa nhỏ. Bụng ta đói cồn cào,…", "x": 0, "y": 80, "lc": [{"chu": "Tới miếu hoang sau núi, xem thử", "den": "c1_d03", "co": [], "khoa": []}, {"chu": "Ở lại trấn, kiếm ăn qua ngày cho an toàn", "den": "c1_d02b", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d02b", "so": 3, "ten": "Góc chợ — một ngày mòn mỏi", "hoi": "Mở", "tat": "Ta quyết định ở lại trấn, bám lấy những gì quen thuộc. Một ngày dài ta bò khắp các góc chợ, xin…", "x": 0, "y": 160, "lc": [{"chu": "Đi lên núi, tới miếu hoang", "den": "c1_d03", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d03", "so": 4, "ten": "Đường mòn lên núi — chạng vạng", "hoi": "Mở", "tat": "Con đường mòn dẫn lên núi hẹp và dốc, hai bên là cỏ dại cao quá đầu. Trời nhá nhem, tiếng dế…", "x": 0, "y": 240, "lc": [{"chu": "Bước thẳng vào trong miếu", "den": "c1_d04b", "co": [], "khoa": []}, {"chu": "Đứng ngoài quan sát trước đã", "den": "c1_d04", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d04", "so": 5, "ten": "Ngoài miếu — quan sát", "hoi": "Mở", "tat": "Ta đứng ngoài, nín thở quan sát. Dưới ánh trăng nhạt, ta thấy trên nền miếu có mấy bộ xương…", "x": 0, "y": 320, "lc": [{"chu": "Quỳ xuống, chạm vào nắp hộp", "den": "c1_d04b", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d04b", "so": 6, "ten": "Trong miếu — xác người còn ấm", "hoi": "Mở", "tat": "Bên trong, mùi ẩm mốc trộn lẫn một mùi khác — mùi máu tươi, tanh nồng, chưa kịp khô.", "x": 0, "y": 400, "lc": [{"chu": "Quay phắt lại", "den": "c1_d04c", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d04c", "so": 7, "ten": "Đỗ Tam — kẻ tranh giành", "hoi": "Mở", "tat": "Một gã đàn ông đứng chắn ngay cửa miếu. Mặt hắn có một vết sẹo dài chéo qua mắt trái, thân hình…", "x": 0, "y": 480, "lc": [{"chu": "Xông thẳng ra giành hộp — không lùi một bước", "den": "c1_d04d", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d04d", "so": 8, "ten": "Đoạt hộp — Đỗ Tam phản phệ", "hoi": "Mở", "tat": "Ta xông thẳng tới. Đỗ Tam cười khẩy, vung đao.", "x": 0, "y": 560, "lc": [{"chu": "Quỳ xuống, chạm vào hai thanh kiếm", "den": "c1_d05", "co": ["thay_do_tam_chet"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d05", "so": 9, "ten": "Trong miếu — chạm vào hộp kiếm", "hoi": "Thân", "tat": "Ta quỳ xuống trước cái hộp dài, phủi lớp bụi dày. Đó là một cái hộp gỗ đen, khắc những đường…", "x": 0, "y": 640, "lc": [{"chu": "Lùi lại, hỏi: “Ngươi là ai?”", "den": "c1_d06_0", "co": [], "khoa": []}, {"chu": "Im lặng, chờ đợi xem nó nói gì", "den": "c1_d06_1", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d06_1", "so": 10, "ten": "Trong miếu — chạm vào hộp kiếm", "hoi": "Thân", "tat": "Ta không lùi, cũng không đáp. Ta đứng nguyên tại chỗ, hai tay buông, mắt không rời hai lưỡi…", "x": 0, "y": 720, "lc": [{"chu": "Nghe tiếng nói ấy", "den": "c1_d06", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d06_0", "so": 11, "ten": "Trong miếu — chạm vào hộp kiếm", "hoi": "Thân", "tat": "Ta bật ngửa ra sau, lưng đập vào cột miếu. Bụi rơi lả tả từ xà nhà xuống vai ta.", "x": 158, "y": 720, "lc": [{"chu": "Nghe tiếng nói ấy", "den": "c1_d06", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d06", "so": 12, "ten": "Kiếm linh hiện hình", "hoi": "Thân", "tat": "Hai thanh kiếm khẽ rung lên, và từ giữa chúng, một bóng người mờ ảo hiện ra. Đó là một thanh…", "x": 0, "y": 800, "lc": [{"chu": "Hỏi thẳng: “Ngươi muốn gì ở ta?”", "den": "c1_d07", "co": [], "khoa": []}, {"chu": "Cảnh giác: “Ta không dại mà tin ngươi.”", "den": "c1_d06b", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d06b", "so": 13, "ten": "Kiếm linh — thử thách", "hoi": "Thân", "tat": "“Tin ngươi?” — ta cười gằn. “Ta mới xuyên tới đây, chưa gì đã tin một con ma trong miếu hoang?”", "x": 0, "y": 880, "lc": [{"chu": "Nghe y nói rõ thân phận và điều kiện", "den": "c1_d07", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d07", "so": 14, "ten": "Kiếm linh giới thiệu thân phận", "hoi": "Thân", "tat": "“Hồng Trần Kiếm,” — y nói, giọng đều đều — “Cặp kiếm này thuộc về một kiếm tu đã ngã xuống ngàn…", "x": 0, "y": 960, "lc": [{"chu": "Nghiến răng: “Ta nhận.”", "den": "c1_d08", "co": [], "khoa": []}, {"chu": "Do dự: “Ta cần biết rõ điều kiện.”", "den": "c1_d07b", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d07b", "so": 15, "ten": "Điều kiện nhận chủ", "hoi": "Thân", "tat": "“Ta cần biết rõ,” — ta nói — “Ngươi đòi gì ở ta?”", "x": 0, "y": 1040, "lc": [{"chu": "Đưa tay ra, nhận chủ", "den": "c1_d08", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d08", "so": 16, "ten": "Nhận chủ", "hoi": "Thân", "tat": "Ta đưa tay ra. Kiếm linh không chạm vào ta — y chỉ khẽ nâng tay, và thanh kiếm ngắn tự bay tới,…", "x": 0, "y": 1120, "lc": [{"chu": "Ngồi xuống, nghe y dạy kiếm đạo", "den": "c1_d09", "co": ["co_kiem_hong_tran"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d09", "so": 17, "ten": "Tu luyện kiếm đạo — đêm đầu", "hoi": "Thân", "tat": "Đêm ấy, trong miếu hoang, ta ngồi đối diện kiếm linh. Y không dạy ta múa kiếm như võ phu — y…", "x": 0, "y": 1200, "lc": [{"chu": "Tiếp tục tu luyện theo lời kiếm linh", "den": "c1_d10", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d10", "so": 18, "ten": "Đột phá Luyện Khí", "hoi": "Thân", "tat": "Ba ngày sau, ta đã không còn là kẻ ăn mày chỉ biết co ro. Kiếm linh dạy ta từng chút, nghiêm…", "x": 0, "y": 1280, "lc": [{"chu": "Nắm chắc thực lực mới, chờ biến cố", "den": "c1_d11", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d11", "so": 19, "ten": "Dã Lang Bang tập kích", "hoi": "Thân", "tat": "Đêm thứ tư, ta đang ngồi điều tức trong miếu thì tiếng tù và vang lên từ phía trấn. Ta mở bừng…", "x": 0, "y": 1360, "lc": [{"chu": "Xuống trấn, cứu dân thường", "den": "c1_d12", "co": [], "khoa": []}, {"chu": "Tới Thất Huyền Môn, nơi trận đánh chính", "den": "c1_d13", "co": [], "khoa": []}], "het": false, "tu_luyen": true}, {"id": "c1_d12", "so": 20, "ten": "Xuống trấn — cứu dân", "hoi": "Thân", "tat": "Ta lao xuống núi, hai thanh kiếm tuốt khỏi vỏ. Trấn Thất Huyền đang chìm trong lửa. Dân thường…", "x": 0, "y": 1440, "lc": [{"chu": "Rút khỏi đám cháy, tìm nơi an toàn", "den": "c1_d14a", "co": ["cuu_dan"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d13", "so": 21, "ten": "Thất Huyền Môn — cổng vỡ", "hoi": "Thân", "tat": "Ta chạy về phía Thất Huyền Môn. Cổng môn đã vỡ, đệ tử ngã la liệt. Ta thấy mấy kẻ mặc áo xanh…", "x": 158, "y": 1440, "lc": [{"chu": "Nấp vào bóng tối, chờ trận lắng", "den": "c1_d14c", "co": ["va_cong_mon"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d14a", "so": 22, "ten": "Trấn Thất Huyền — đêm ấy, sau khi cứu người", "hoi": "Thân", "tat": "Trời gần sáng. Ta ngồi bệt xuống bậc đá trước căn nhà cháy dở, toàn thân vẫn còn run.", "x": 0, "y": 1520, "lc": [{"chu": "Đứng dậy, đi về phía hậu sơn", "den": "c1_d14", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d14c", "so": 23, "ten": "Thất Huyền Môn — đêm ấy, sau khi rút lui", "hoi": "Thân", "tat": "Trời gần sáng. Ta ngồi bệt xuống bậc đá trong sân Thất Huyền Môn, toàn thân đau nhức.", "x": 158, "y": 1520, "lc": [{"chu": "Đứng dậy, đi về phía hậu sơn", "den": "c1_d14", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d14", "so": 24, "ten": "Sau trận — giữa đống đổ nát", "hoi": "Thân", "tat": "Trời sáng hẳn. Toàn thân ta đau nhức, áo quần rách bươm.", "x": 0, "y": 1600, "lc": [{"chu": "Lặng lẽ bám theo bóng người ấy", "den": "c1_d15", "co": [], "khoa": []}, {"chu": "Về nơi trú, tìm chỗ nghỉ lấy sức", "den": "c1_d14b", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d14b", "so": 25, "ten": "Miếu hoang — một mình trong đêm", "hoi": "Thân", "tat": "Ta quay lưng lại đám người đang khiêng xác, men theo con đường mòn trở về miếu hoang.", "x": 0, "y": 1680, "lc": [{"chu": "Chống kiếm đứng dậy, đi về phía hậu sơn", "den": "c1_d15", "co": ["nghe_kiem_linh_goi_day"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d15", "so": 26, "ten": "Gặp Hàn Lập — hậu sơn", "hoi": "Kết", "tat": "Ta theo bóng người ấy tới một góc khuất sau hậu sơn. Hắn dừng lại, không quay đầu, giọng trầm:…", "x": 0, "y": 1760, "lc": [{"chu": "Thành thật: “Ta biết tương lai của ngươi.”", "den": "c1_d16_0", "co": ["noi_that_han_lap"], "khoa": []}, {"chu": "Cười trừ: “Ta chỉ là kẻ tình cờ ở đây.”", "den": "c1_d16_1", "co": [], "khoa": []}, {"chu": "Hỏi ngược: “Vậy ngươi là ai?”", "den": "c1_d16_2", "co": [], "khoa": []}, {"chu": "Im lặng, đưa hắn bầu nước của mình", "den": "c1_d16_3", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d16_3", "so": 27, "ten": "Gặp Hàn Lập — hậu sơn", "hoi": "Kết", "tat": "Ta không nói. Ta không biết phải nói gì.", "x": 0, "y": 1840, "lc": [{"chu": "Nghe hắn nói tiếp", "den": "c1_d16", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d16_2", "so": 28, "ten": "Gặp Hàn Lập — hậu sơn", "hoi": "Kết", "tat": "Ta không trả lời. Ta hỏi ngược.", "x": 158, "y": 1840, "lc": [{"chu": "Nghe hắn nói tiếp", "den": "c1_d16", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d16_1", "so": 29, "ten": "Gặp Hàn Lập — hậu sơn", "hoi": "Kết", "tat": "Ta bật cười. Một nụ cười nhẹ, không tới mắt — thứ cười ta đã tập đủ nhiều lần để không ai thấy…", "x": 316, "y": 1840, "lc": [{"chu": "Nghe hắn nói tiếp", "den": "c1_d16", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d16_0", "so": 30, "ten": "Gặp Hàn Lập — hậu sơn", "hoi": "Kết", "tat": "Ta không cười, không đánh lưng. Ta nhìn thẳng vào hắn và nói thật — không phải nửa sự thật, mà…", "x": 474, "y": 1840, "lc": [{"chu": "Nghe hắn nói tiếp", "den": "c1_d16", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d16", "so": 31, "ten": "Đối thoại với Hàn Lập", "hoi": "Kết", "tat": "Hàn Lập im lặng một lúc lâu, đủ để ta nghe rõ tiếng tim mình đập.", "x": 0, "y": 1920, "lc": [{"chu": "“Vậy hẹn gặp lại khi ngươi mạnh hơn.”", "den": "c1_d17_0", "co": [], "khoa": []}, {"chu": "Im lặng gật đầu rồi rời đi", "den": "c1_d17_1", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d17_1", "so": 32, "ten": "Đối thoại với Hàn Lập", "hoi": "Kết", "tat": "Ta không nói gì. Ta gật đầu, một cái gật nhẹ, rồi quay đi.", "x": 0, "y": 2000, "lc": [{"chu": "Rời hậu sơn", "den": "c1_d17", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d17_0", "so": 33, "ten": "Đối thoại với Hàn Lập", "hoi": "Kết", "tat": "Ta đứng dậy, phủi bụi trên vạt áo.", "x": 158, "y": 2000, "lc": [{"chu": "Rời hậu sơn", "den": "c1_d17", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_d17", "so": 34, "ten": "Kết chương — bình minh Thất Huyền trấn", "hoi": "Kết", "tat": "Trời sáng. Ta bước khỏi hậu sơn, ánh bình minh đầu tiên rọi lên vai áo rách.", "x": 0, "y": 2080, "lc": [], "het": true, "tu_luyen": false}], "canh": [{"tu": "c1_d01", "den": "c1_d02"}, {"tu": "c1_d02", "den": "c1_d03"}, {"tu": "c1_d02", "den": "c1_d02b"}, {"tu": "c1_d02b", "den": "c1_d03"}, {"tu": "c1_d03", "den": "c1_d04b"}, {"tu": "c1_d03", "den": "c1_d04"}, {"tu": "c1_d04", "den": "c1_d04b"}, {"tu": "c1_d04b", "den": "c1_d04c"}, {"tu": "c1_d04c", "den": "c1_d04d"}, {"tu": "c1_d04d", "den": "c1_d05"}, {"tu": "c1_d05", "den": "c1_d06_0"}, {"tu": "c1_d05", "den": "c1_d06_1"}, {"tu": "c1_d06_1", "den": "c1_d06"}, {"tu": "c1_d06_0", "den": "c1_d06"}, {"tu": "c1_d06", "den": "c1_d07"}, {"tu": "c1_d06", "den": "c1_d06b"}, {"tu": "c1_d06b", "den": "c1_d07"}, {"tu": "c1_d07", "den": "c1_d08"}, {"tu": "c1_d07", "den": "c1_d07b"}, {"tu": "c1_d07b", "den": "c1_d08"}, {"tu": "c1_d08", "den": "c1_d09"}, {"tu": "c1_d09", "den": "c1_d10"}, {"tu": "c1_d10", "den": "c1_d11"}, {"tu": "c1_d11", "den": "c1_d12"}, {"tu": "c1_d11", "den": "c1_d13"}, {"tu": "c1_d12", "den": "c1_d14a"}, {"tu": "c1_d13", "den": "c1_d14c"}, {"tu": "c1_d14a", "den": "c1_d14"}, {"tu": "c1_d14c", "den": "c1_d14"}, {"tu": "c1_d14", "den": "c1_d15"}, {"tu": "c1_d14", "den": "c1_d14b"}, {"tu": "c1_d14b", "den": "c1_d15"}, {"tu": "c1_d15", "den": "c1_d16_0"}, {"tu": "c1_d15", "den": "c1_d16_1"}, {"tu": "c1_d15", "den": "c1_d16_2"}, {"tu": "c1_d15", "den": "c1_d16_3"}, {"tu": "c1_d16_3", "den": "c1_d16"}, {"tu": "c1_d16_2", "den": "c1_d16"}, {"tu": "c1_d16_1", "den": "c1_d16"}, {"tu": "c1_d16_0", "den": "c1_d16"}, {"tu": "c1_d16", "den": "c1_d17_0"}, {"tu": "c1_d16", "den": "c1_d17_1"}, {"tu": "c1_d17_1", "den": "c1_d17"}, {"tu": "c1_d17_0", "den": "c1_d17"}], "dau": "c1_d01", "rong": 606, "cao": 2142}</script><script>
+(function(){
+  var D = JSON.parse(document.getElementById('sd-data').textContent);
+  var theo = {}, thuTu = [];
+  D.nut.forEach(function(n){ theo[n.id] = n; thuTu.push(n.id); });
+  if (!D.dau) return;
+
+  var svg = document.getElementById('sd-svg');
+  var ve = document.getElementById('sd-ve');
+  var NS = 'http://www.w3.org/2000/svg';
+  var R = 132, C = 62;
+  var duong = [D.dau];
+  var thuPhong = 1;
+
+  function el(t, a){
+    var e = document.createElementNS(NS, t);
+    for (var k in a) e.setAttribute(k, a[k]);
+    return e;
+  }
+
+  function veSoDo(){
+    svg.setAttribute('width', D.rong + 4);
+    svg.setAttribute('height', D.cao + 4);
+    svg.innerHTML = '';
+    D.canh.forEach(function(c){
+      var a = theo[c.tu], b = theo[c.den];
+      if (!a || !b) return;
+      var x1 = a.x + R/2, y1 = a.y + C, x2 = b.x + R/2, y2 = b.y;
+      var giua = Math.max(14, (y2 - y1)/2);
+      svg.appendChild(el('path', {
+        d: 'M' + x1 + ',' + y1 + ' C' + x1 + ',' + (y1+giua) + ' ' +
+           x2 + ',' + (y2-giua) + ' ' + x2 + ',' + y2,
+        'class': 'sd-c', 'data-tu': c.tu, 'data-den': c.den
+      }));
+    });
+    D.nut.forEach(function(n){
+      var g = el('g', {'class': 'sd-o', 'data-id': n.id});
+      g.appendChild(el('rect', {x: n.x, y: n.y, width: R, height: C}));
+      var t1 = el('text', {x: n.x + 7, y: n.y + 13, 'class': 's-so'});
+      t1.textContent = n.so + (n.het ? ' · HẾT' : '');
+      g.appendChild(t1);
+      var ten = n.ten.length > 26 ? n.ten.slice(0, 25) + '…' : n.ten;
+      var t2 = el('text', {x: n.x + 7, y: n.y + 27});
+      t2.textContent = ten;
+      g.appendChild(t2);
+      var t3 = el('text', {x: n.x + 7, y: n.y + 41, 'class': 's-het'});
+      t3.textContent = n.lc.length ? (n.lc.length + ' lựa chọn')
+                                   : (n.het ? 'kết chương' : 'hết nhánh');
+      g.appendChild(t3);
+      var t4 = el('text', {x: n.x + 7, y: n.y + 53, 'class': 's-het'});
+      t4.textContent = n.id;
+      g.appendChild(t4);
+      g.addEventListener('click', function(){ nhayToi(n.id); });
+      svg.appendChild(g);
+    });
+    toSang();
+  }
+
+  function toSang(){
+    var tren = {}, canhDi = {};
+    duong.forEach(function(id){ tren[id] = 1; });
+    for (var i = 0; i + 1 < duong.length; i++) canhDi[duong[i] + '>' + duong[i+1]] = 1;
+    Array.prototype.forEach.call(svg.querySelectorAll('.sd-c'), function(p){
+      var k = p.getAttribute('data-tu') + '>' + p.getAttribute('data-den');
+      p.setAttribute('class', 'sd-c' + (canhDi[k] ? ' di' : ''));
+    });
+    Array.prototype.forEach.call(svg.querySelectorAll('.sd-o'), function(g){
+      var id = g.getAttribute('data-id');
+      var lop = 'sd-o';
+      if (tren[id]) lop += ' di';
+      if (id === duong[duong.length - 1]) lop += ' dang';
+      g.setAttribute('class', lop);
+    });
+  }
+
+  function coDangCo(){
+    var co = {};
+    for (var i = 0; i + 1 < duong.length; i++){
+      var a = theo[duong[i]];
+      (a.lc || []).forEach(function(lc){
+        if (lc.den === duong[i+1]) (lc.co || []).forEach(function(c){ co[c] = 1; });
+      });
+    }
+    return co;
+  }
+
+  function veDuong(){
+    var cuoi = theo[duong[duong.length - 1]];
+    var vet = document.getElementById('sd-vet');
+    vet.innerHTML = '';
+    duong.forEach(function(id, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = (i + 1) + '. ' + (theo[id] ? theo[id].ten : id);
+      b.title = 'Cắt về bước này';
+      b.addEventListener('click', function(){ duong = duong.slice(0, i + 1); capNhat(); });
+      vet.appendChild(b);
+    });
+    document.getElementById('sd-buoc').textContent =
+      '(bước ' + duong.length + ' · ' + cuoi.id + ')';
+
+    var co = coDangCo();
+    var chon = document.getElementById('sd-chon');
+    chon.innerHTML = '';
+    if (!cuoi.lc.length){
+      var h = document.createElement('div');
+      h.className = 'sd-het';
+      h.textContent = cuoi.het ? '— HẾT CHƯƠNG —' : '— HẾT NHÁNH —';
+      chon.appendChild(h);
+    }
+    cuoi.lc.forEach(function(lc){
+      var thieu = (lc.khoa || []).filter(function(k){ return !co[k]; });
+      var b = document.createElement('button');
+      b.type = 'button';
+      var ten = document.createElement('span');
+      ten.textContent = lc.chu;
+      b.appendChild(ten);
+      (lc.co || []).forEach(function(c){
+        var s = document.createElement('span');
+        s.className = 'nhan-co';
+        s.textContent = '✦ ' + c;
+        b.appendChild(s);
+      });
+      if (thieu.length){
+        b.className = 'khoa';
+        var s2 = document.createElement('span');
+        s2.className = 'nhan-khoa';
+        s2.textContent = '🔒 cần cờ: ' + thieu.join(', ');
+        b.appendChild(s2);
+      } else {
+        b.addEventListener('click', function(){ duong.push(lc.den); capNhat(); });
+      }
+      chon.appendChild(b);
+    });
+
+    var hop = document.getElementById('sd-co');
+    hop.innerHTML = '';
+    Object.keys(co).forEach(function(c){
+      var s = document.createElement('span');
+      s.textContent = c;
+      hop.appendChild(s);
+    });
+  }
+
+  function locBai(){
+    var bat = document.getElementById('sd-loc-bai').checked;
+    var tren = {}, tong = 0, hien = 0;
+    duong.forEach(function(id){ tren[id] = 1; });
+    Array.prototype.forEach.call(document.querySelectorAll('.doan'), function(s){
+      tong++;
+      var an = bat && !tren[s.getAttribute('data-id')];
+      s.classList.toggle('doan-an', an);
+      if (!an) hien++;
+    });
+    var dem = document.getElementById('sd-dem');
+    dem.textContent = D.nut.length + ' đoạn · ' + D.canh.length + ' nhánh nối · ' +
+      D.nut.filter(function(n){ return n.lc.length > 1; }).length + ' điểm rẽ' +
+      (bat ? ' · đang hiện ' + hien + '/' + tong + ' đoạn' : '');
+  }
+
+  function capNhat(){
+    toSang();
+    veDuong();
+    locBai();
+    try { history.replaceState(null, '', '#duong=' + duong.join(',')); } catch (e) {}
+  }
+
+  function nhayToi(id){
+    var d = document.getElementById('doan-' + id);
+    if (!d) return;
+    document.getElementById('sd-loc-bai').checked = false;
+    locBai();
+    d.scrollIntoView({behavior: 'smooth', block: 'start'});
+    d.classList.remove('doan-nhay');
+    void d.offsetWidth;
+    d.classList.add('doan-nhay');
+  }
+
+  function datPhong(p){
+    thuPhong = Math.min(1.6, Math.max(0.35, p));
+    ve.style.width = (D.rong * thuPhong) + 'px';
+    ve.style.height = (D.cao * thuPhong) + 'px';
+    svg.style.transform = 'scale(' + thuPhong + ')';
+  }
+
+  function vuaKhung(){
+    var k = document.getElementById('sd-khung');
+    datPhong(Math.min(1, (k.clientWidth - 14) / D.rong));
+  }
+
+  Array.prototype.forEach.call(
+    document.querySelectorAll('.sd-congcu button'), function(b){
+      b.addEventListener('click', function(){
+        var v = b.getAttribute('data-sd');
+        if (v === 'thu') datPhong(thuPhong - 0.15);
+        else if (v === 'phong') datPhong(thuPhong + 0.15);
+        else if (v === 'vua') vuaKhung();
+        else if (v === 'dau'){ duong = [D.dau]; capNhat(); }
+      });
+    });
+  document.getElementById('sd-loc-bai').addEventListener('change', locBai);
+
+  var m = /#duong=([^&]+)/.exec(location.hash);
+  if (m){
+    var ds = m[1].split(',').filter(function(x){ return theo[x]; });
+    if (ds.length && ds[0] === D.dau){
+      var hop = [ds[0]];
+      for (var i = 1; i < ds.length; i++){
+        var a = theo[hop[hop.length - 1]];
+        if (!(a.lc || []).some(function(l){ return l.den === ds[i]; })) break;
+        hop.push(ds[i]);
+      }
+      duong = hop;
+    }
+  }
+
+  veSoDo();
+  veDuong();
+  locBai();
+  vuaKhung();
+})();
+</script>
 <h2>Hồi Mở</h2>
+<section class='doan' id='doan-c1_d01' data-id='c1_d01'>
 <h3>Chợ sớm Thất Huyền trấn <span class='id'>c1_d01</span></h3>
 <div class='tags'>Ảnh: chợ, ăn mày, sáng</div>
 <p>Ta mở mắt giữa một góc chợ, lưng tựa vào bức tường lạnh, trước mặt là mấy chiếc sọt rách. Mùi thuốc bắc, mùi cá khô, mùi người chen chúc xộc vào mũi. Tiếng mặc cả ồn ào, tiếng ngựa hí, tiếng trẻ con khóc vang lên chát chúa.</p><p><em class='noi-tam'>Đây… là đâu?</em> Ta cố nhớ, nhưng ký ức hỗn độn như nước đục — chỉ còn một hình ảnh mờ của màn hình máy tính và tiếng còi xe ngoài cửa sổ.</p><p>“Tránh ra! Tránh ra!” — một gã phu khuân vác quát, suýt giẫm lên chân ta.</p><p>Ta lồm cồm bò dậy. Hai bàn tay ta chai sạn, móng đen kịt, quần áo vá chằng vá đụp. <em class='noi-tam'>Thân thể này không phải của ta.</em> Ký ức của nó ùa về từng mảnh: một kẻ ăn mày vô danh, không cha mẹ, không tông môn, sống nhờ lòng thương hại của người qua đường ở Thất Huyền trấn.</p><p>Rồi trước mắt ta, một dòng chữ mờ ảo hiện ra lơ lửng giữa không trung — như khắc bằng ánh sáng xanh lam, chỉ mình ta nhìn thấy:</p><p>👁️‍🗨️ 【 Hệ Thống · Nghịch Chuyển Càn Khôn 】 đã kích hoạt.</p><p>Một giọng nói vô cảm vang lên trong đầu ta, đều đều như máy móc: “Ngươi đã xuyên qua. Từ nay, ta là hệ thống của ngươi.”</p><p>Ta nghiến răng, đè nén cơn choáng. <em class='noi-tam'>Ta xuyên không rồi. Vào thân xác kẻ thấp nhất trong cái trấn này.</em> Ta đưa tay chạm vào dòng chữ — ngón tay xuyên thẳng qua. Nó chỉ tồn tại trong đầu ta.</p><p>Ta đếm những gì mình có: vài đồng bạc lẻ trong túi rách, một mạng người chưa biết dùng thế nào, và một thứ vừa cất lên trong đầu ta — thứ mà ta chỉ từng thấy trong mấy trò chơi ở thế giới cũ.</p>
@@ -53,7 +327,9 @@ a{color:var(--seal)}
 <li>Lê bước tới ngõ sau chợ, tìm đám ăn mày<div class='to'>→ c1_d02</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d02' data-id='c1_d02'>
 <h3>Ngõ nhỏ sau chợ — lời đồn <span class='id'>c1_d02</span></h3>
 <div class='tags'>Ảnh: ngõ, đói, tin tức</div>
 <p>Ta lê bước vào ngõ nhỏ sau chợ, nơi đám ăn mày tụ tập quanh đống lửa nhỏ. Bụng ta đói cồn cào, nhưng cái đói chưa bằng nỗi sợ đang lớn dần trong lòng.</p><p>“Mấy ngày nữa Dã Lang Bang đánh tới,” — một lão ăn mày què chân lẩm bẩm. “Ta nghe đám buôn nói vậy. Chúng dòm ngó Thất Huyền Môn mấy tháng rồi.”</p><p>“Đánh nhau thì ăn mày như ta chết trước,” — gã khác cười gằn. “Mà biết đâu, loạn lạc lại có đồ nhặt.”</p><p><em class='noi-tam'>Loạn lạc lại có đồ nhặt.</em> Câu nói ấy khiến tim ta khẽ động. Nhưng ta còn yếu hơn cả ăn mày bình thường — không võ công, không ai chống lưng.</p><p>Rồi lão què hạ giọng, kể chuyện khác: “Nghe nói sau núi có cái miếu hoang. Trong đó có một cái hộp kiếm cũ. Ai chạm vào đều phát bệnh, có kẻ chết luôn. Mấy năm nay không ai dám lại gần.”</p><p><em class='noi-tam'>Miếu hoang… hộp kiếm.</em> Ta nhíu mày. 👁️‍🗨️ 【Hệ thống】“Cơ duyên nằm nơi người khác tránh.”</p><p>Ta nuốt khan. <em class='noi-tam'>Ba ngày. Ta có ba ngày trước khi trận chiến ập tới.</em></p>
@@ -63,7 +339,9 @@ a{color:var(--seal)}
 <li>Ở lại trấn, kiếm ăn qua ngày cho an toàn<div class='to'>→ c1_d02b</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d02b' data-id='c1_d02b'>
 <h3>Góc chợ — một ngày mòn mỏi <span style='color:#a8352a;font-size:13px'>· ĐƯỜNG ②</span> <span class='id'>c1_d02b</span></h3>
 <div class='tags'>Ảnh: chợ, chiều, quyết định</div>
 <p>Ta quyết định ở lại trấn, bám lấy những gì quen thuộc. Một ngày dài ta bò khắp các góc chợ, xin ăn, nhặt nhạnh từng thứ người ta bỏ đi.</p><p>Nhưng hôm ấy người ta bận rộn lo chuyện Dã Lang Bang, chẳng ai buồn bố thí. Ta chỉ kiếm được nửa ổ bánh mốc và một trận mắng.</p><p><em class='noi-tam'>Ở lại đây, ta chỉ chờ chết.</em> Ta ngồi bệt xuống, nhìn bầu trời chiều ngả màu.</p><p>👁️‍🗨️ 【Hệ thống】“Cơ duyên không tự tới. Phải đi tìm.”</p><p>Ta siết nắm tay, nhớ tới lời lão què về cái miếu hoang sau núi. <em class='noi-tam'>Miếu hoang. Hộp kiếm.</em></p><p>Trời sẩm tối, ta đứng dậy, lặng lẽ bước về phía con đường mòn dẫn lên núi.</p>
@@ -71,7 +349,9 @@ a{color:var(--seal)}
 <li>Đi lên núi, tới miếu hoang<div class='to'>→ c1_d03</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d03' data-id='c1_d03'>
 <h3>Đường mòn lên núi — chạng vạng <span class='id'>c1_d03</span></h3>
 <div class='tags'>Ảnh: đường mòn, núi, chạng vạng, một mình</div>
 <p>Con đường mòn dẫn lên núi hẹp và dốc, hai bên là cỏ dại cao quá đầu. Trời nhá nhem, tiếng dế kêu rả rích, thỉnh thoảng có tiếng chim đêm vỗ cánh khiến ta giật mình.</p><p>Ta đi một mình. Không ai tiễn, không ai cản. <em class='noi-tam'>Kẻ ăn mày như ta, chết trên núi cũng chẳng ai hay.</em></p><p>Càng lên cao, không khí càng lạnh. Trước mặt, một ngôi miếu nhỏ hiện ra trong sương — mái ngói vỡ, cột gỗ mục, cửa mở toang như cái miệng đen.</p><p>Trong miếu, ta thoáng thấy một vật gì đó phản chiếu ánh trăng — một cái hộp dài, phủ bụi dày.</p><p><em class='noi-tam'>Đó là nó.</em> Tim ta đập nhanh. Nhưng chân ta lại khựng lại. Lời đồn về kẻ chạm vào rồi chết vẫn vang trong đầu.</p><p>👁️‍🗨️ 【Hệ thống】“Sợ, thì quay về. Chọn.”</p>
@@ -81,7 +361,9 @@ a{color:var(--seal)}
 <li>Đứng ngoài quan sát trước đã<div class='to'>→ c1_d04</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d04' data-id='c1_d04'>
 <h3>Ngoài miếu — quan sát <span class='id'>c1_d04</span></h3>
 <div class='tags'>Ảnh: miếu hoang, đêm, hộp gỗ, xương khô, nguy hiểm</div>
 <p>Ta đứng ngoài, nín thở quan sát. Dưới ánh trăng nhạt, ta thấy trên nền miếu có mấy bộ xương khô, áo quần mục nát — kẻ từng tới đây và không đi ra.</p><p>Bên cạnh chúng, ta thấy những vết cào trên vách gỗ, sâu hoắm, như ai đó tuyệt vọng cào trước khi chết.</p><p><em class='noi-tam'>Không phải ma quái.</em> Ta nhíu mày. <em class='noi-tam'>Là hộp kiếm này… từ chối kẻ chạm vào nó.</em></p><p>👁️‍🗨️ 【Hệ thống】“Kiếm có linh. Kẻ không xứng, chết. Kẻ xứng…”</p><p>Ta nhìn cái hộp dài phủ bụi, rồi nhìn đôi bàn tay chai sạn của mình. <em class='noi-tam'>Ta có gì để mất đâu.</em></p><p>Ta hít sâu, bước qua đám xương khô, tiến tới cái hộp.</p>
@@ -89,7 +371,9 @@ a{color:var(--seal)}
 <li>Quỳ xuống, chạm vào nắp hộp<div class='to'>→ c1_d04b</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d04b' data-id='c1_d04b'>
 <h3>Trong miếu — xác người còn ấm <span class='id'>c1_d04b</span></h3>
 <div class='tags'>Ảnh: miếu hoang, đêm, hộp gỗ, xương khô, nguy hiểm</div>
 <p>Bên trong, mùi ẩm mốc trộn lẫn một mùi khác — mùi máu tươi, tanh nồng, chưa kịp khô.</p><p>Trên nền miếu, bên cạnh đám xương khô cổ xưa, là một xác người MỚI. Áo vải thô, tay còn nắm chặt một con dao găm. Vết thương trên cổ hắn còn rỉ máu. Ta khẽ chạm vào cánh tay hắn — vẫn còn ấm.</p><p><em class='noi-tam'>Hắn chết chưa đầy nửa khắc.</em> Ta nuốt khan, sống lưng lạnh toát. <em class='noi-tam'>Không phải xương khô ngàn năm. Có kẻ vừa ở đây. Có kẻ đang ở đây.</em></p><p>👁️‍🗨️ 【Hệ thống】“Ngươi không phải kẻ duy nhất nghe đồn.”</p><p>Ngay lúc ấy, phía sau ta vang lên tiếng bước chân — chậm, nặng, không hề giấu diếm.</p>
@@ -97,7 +381,9 @@ a{color:var(--seal)}
 <li>Quay phắt lại<div class='to'>→ c1_d04c</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d04c' data-id='c1_d04c'>
 <h3>Đỗ Tam — kẻ tranh giành <span class='id'>c1_d04c</span></h3>
 <div class='tags'>Ảnh: miếu hoang, đêm, hộp gỗ, xương khô, nguy hiểm</div>
 <p>Một gã đàn ông đứng chắn ngay cửa miếu. Mặt hắn có một vết sẹo dài chéo qua mắt trái, thân hình vạm vỡ, tay phải cầm một thanh đao bản to đã sứt mẻ. Hắn nhìn ta, rồi nhìn cái hộp dài, khóe miệng nhếch lên.</p><p>“Lại thêm một con chuột,” — hắn nói, giọng khàn — “Ta nghe đồn về cái hộp này ba năm rồi. Ba năm! Ta đã giết hai kẻ tới trước. Ngươi là kẻ thứ ba.”</p><p>Hắn chỉ tay xuống xác người dưới nền. “Thấy chưa? Nó cũng tưởng mình có duyên. Có duyên với đao của ta thì có.”</p><p><em class='noi-tam'>Đỗ Tam.</em> Ta nhớ ra rồi — dân chợ từng kể về một tán tu khét tiếng quanh vùng, giết người cướp của, ai gặp cũng tránh. Hắn mạnh hơn ta gấp nhiều lần.</p><p>“Cút,” — hắn gằn giọng — “Hoặc chết tại chỗ.”</p><p>Nhưng mắt ta dán vào cái hộp. <em class='noi-tam'>Dã Lang Bang sắp tới. Nếu ta bỏ đi bây giờ, ta vẫn là kẻ ăn mày chờ chết.</em></p><p>👁️‍🗨️ 【Hệ thống】“Kiếm đạo không sợ kẻ mạnh hơn. Chỉ sợ kẻ bỏ chạy.”</p><p>Ta không cúi đầu. Ta nhìn thẳng vào mắt hắn, chậm rãi nói: “Hộp này… không phải của ngươi.”</p>
@@ -105,7 +391,9 @@ a{color:var(--seal)}
 <li>Xông thẳng ra giành hộp — không lùi một bước<div class='to'>→ c1_d04d</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d04d' data-id='c1_d04d'>
 <h3>Đoạt hộp — Đỗ Tam phản phệ <span class='id'>c1_d04d</span></h3>
 <div class='tags'>Ảnh: miếu hoang, đêm, hộp gỗ, xương khô, nguy hiểm</div>
 <p>Ta xông thẳng tới. Đỗ Tam cười khẩy, vung đao.</p><p>Hắn nhanh hơn ta tưởng. Một đao chém trúng vai ta, rách toạc áo, máu phun ra. Cơn đau xé toạc khiến ta khuỵu gối. Ta lăn một vòng, chộp lấy cái hộp trước khi hắn kịp tới.</p><p>“Ngu xuẩn,” — hắn gầm lên, một tay túm lấy hộp, giật mạnh khỏi tay ta. “Để ta cho ngươi xem, kẻ có duyên trông ra sao.”</p><p>Hắn đặt bàn tay lên nắp hộp.</p><p>Rồi mọi thứ đổi thay trong một khoảnh khắc.</p><p>Ánh sáng trắng từ trong hộp bùng lên như một lưỡi kiếm, đâm thẳng vào mặt Đỗ Tam. Hắn gào lên — một tiếng gào không giống tiếng người. Máu trào ra từ mắt, mũi, tai, miệng hắn. Hắn buông đao, hai tay cào vào không khí, cào vào chính mặt mình, như thể có thứ gì đó đang xé nát hắn từ bên trong.</p><p>“Không… xứng…” — một giọng nói vang lên từ trong cái hộp, lạnh như băng vạn năm.</p><p>Đỗ Tam đổ gục xuống, co giật vài cái, rồi bất động. Máu hắn loang ra, trộn với máu của kẻ hắn giết khi nãy.</p><p>Ta ôm vai rỉ máu, thở dốc, nhìn cái xác. <em class='noi-tam'>Hắn chết… không phải vì ta. Vì hắn không xứng.</em></p><p>👁️‍🗨️ 【Hệ thống】“Kiếm chọn người. Ngươi hiểu chưa?”</p><p>Ta gượng đứng dậy, máu vẫn nhỏ giọt xuống nền, bước tới bên cái hộp vẫn đóng nguyên.</p>
@@ -114,8 +402,10 @@ a{color:var(--seal)}
 <div class='hu'>✦ sinh lực -12; mở cờ: thay_do_tam_chet</div>
 </li>
 </ol></div>
+</section>
 <hr>
 <h2>Hồi Thân</h2>
+<section class='doan' id='doan-c1_d05' data-id='c1_d05'>
 <h3>Trong miếu — chạm vào hộp kiếm <span class='id'>c1_d05</span></h3>
 <div class='tags'>Ảnh: hộp kiếm, cặp kiếm, cơ duyên, vật phẩm</div>
 <p>Ta quỳ xuống trước cái hộp dài, phủi lớp bụi dày. Đó là một cái hộp gỗ đen, khắc những đường vân lạ, nặng hơn ta tưởng.</p><p>Ngón tay ta run run chạm vào nắp. Ngay khoảnh khắc ấy, một luồng lạnh buốt chạy dọc cánh tay, như có thứ gì đó đang dò xét ta từ bên trong.</p><p>Ta muốn rụt tay lại, nhưng không kịp — nắp hộp tự bật mở, ánh sáng trắng lóe lên, chói đến mức ta phải nhắm mắt.</p><p>Khi mở mắt ra, trước mặt ta là hai thanh kiếm nằm song song — một dài, một ngắn — lưỡi kiếm sáng như gương, không hề gỉ sét dù nằm trong miếu hoang bao năm.</p><p>Và rồi, một giọng nói vang lên — không phải trong đầu ta, mà từ chính hai thanh kiếm: “Ngươi… khác bọn chúng.”</p>
@@ -125,7 +415,9 @@ a{color:var(--seal)}
 <li>Im lặng, chờ đợi xem nó nói gì<div class='to'>→ c1_d06_1</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d06_1' data-id='c1_d06_1'>
 <h3>Trong miếu — chạm vào hộp kiếm <span class='id'>c1_d06_1</span></h3>
 <div class='tags'>Ảnh: kiếm linh, áo trắng, đối thoại, bí ẩn</div>
 <p>Ta không lùi, cũng không đáp. Ta đứng nguyên tại chỗ, hai tay buông, mắt không rời hai lưỡi kiếm.</p><p>Trong miếu im đến mức ta nghe được tiếng máu mình chạy trong tai. Một hạt bụi rơi từ xà nhà, chạm xuống nắp hộp, kêu một tiếng khẽ đến mức không đáng kể.</p><p>Ta chờ. Ta đã học được cách chờ — chờ qua đêm, chờ người ta khinh rẻ, chờ cho cơn đau dịu xuống.</p><p>“Ngươi không sợ,” — giọng ấy lên tiếng, và lần này nó chậm hơn, như đã quyết định. — “Bọn chúng lùi lại, hoặc bỏ chạy. Ngươi đứng im.”</p><p>Một lưỡi kiếm khẽ nhích trên nền đá. Không phải ta làm. Ta vẫn không nhúc nhích.</p>
@@ -133,7 +425,9 @@ a{color:var(--seal)}
 <li>Nghe tiếng nói ấy<div class='to'>→ c1_d06</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d06_0' data-id='c1_d06_0'>
 <h3>Trong miếu — chạm vào hộp kiếm <span class='id'>c1_d06_0</span></h3>
 <div class='tags'>Ảnh: kiếm linh, áo trắng, đối thoại, bí ẩn</div>
 <p>Ta bật ngửa ra sau, lưng đập vào cột miếu. Bụi rơi lả tả từ xà nhà xuống vai ta.</p><p>“Ngươi là ai?” — ta hỏi, giọng vỡ ra như có ai bóp nghẹn cổ họng. “Sao ngươi nói được? Kiếm mà biết nói?”</p><p>Không ai đáp. Trong miếu chỉ có hai thanh kiếm nằm trên nền đá, lưỡi sáng lên dưới ánh trăng chéo qua mái rách.</p><p>Rồi một tiếng cười khẽ. Không vui, không ác — như tiếng đá lạnh cạ vào đá lạnh.</p><p>“Ngươi lùi lại,” — giọng ấy nói. — “Nhưng tay ngươi vẫn còn trên nắp hộp. Kẻ sợ thì không làm vậy.”</p><p>Ta nhìn xuống. Đúng thế thật. Tay ta vẫn đặt trên thành hộp, như có thứ gì khác đã giữ tay ta lại.</p>
@@ -141,7 +435,9 @@ a{color:var(--seal)}
 <li>Nghe tiếng nói ấy<div class='to'>→ c1_d06</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d06' data-id='c1_d06'>
 <h3>Kiếm linh hiện hình <span class='id'>c1_d06</span></h3>
 <div class='tags'>Ảnh: kiếm linh, áo trắng, đối thoại, bí ẩn</div>
 <p>Hai thanh kiếm khẽ rung lên, và từ giữa chúng, một bóng người mờ ảo hiện ra. Đó là một thanh niên áo trắng, mặt lạnh như băng, mắt sáng như kiếm quang. Y đứng đó, nhưng ta biết y không phải người sống.</p><p>“Ta là kiếm linh Hồng Trần,” — y nói, giọng lạnh và ngắn — “Kẻ giữ cặp kiếm này đã chết ngàn năm. Ta chờ người kế tiếp.”</p><p><em class='noi-tam'>Kiếm linh.</em> Ta nuốt khan. Đây không phải thứ ta gặp mỗi ngày.</p><p>“Bao nhiêu kẻ đã tới đây,” — y nói tiếp, mắt quét qua đám xương khô — “Nhưng linh hồn chúng quá ô trọc. Kiếm không nhận.”</p><p>Y nhìn thẳng vào ta. “Còn ngươi… linh hồn ngươi không thuộc về thế giới này. Nó sạch, và nó lạ. Đó là lý do ngươi còn sống.”</p><p><em class='noi-tam'>Y nhận ra hồn ta khác thường.</em> Ta siết chặt tay, không biết nên sợ hay nên mừng. <em class='noi-tam'>Nhưng y chỉ biết hồn ta khác — y không biết ta từ đâu tới. Bí mật này, phải giữ.</em></p>
@@ -151,7 +447,9 @@ a{color:var(--seal)}
 <li>Cảnh giác: “Ta không dại mà tin ngươi.”<div class='to'>→ c1_d06b</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d06b' data-id='c1_d06b'>
 <h3>Kiếm linh — thử thách <span class='id'>c1_d06b</span></h3>
 <div class='tags'>Ảnh: kiếm linh, áo trắng, đối thoại, bí ẩn</div>
 <p>“Tin ngươi?” — ta cười gằn. “Ta mới xuyên tới đây, chưa gì đã tin một con ma trong miếu hoang?”</p><p>Kiếm linh không giận. Y chỉ đưa tay, và thanh kiếm ngắn khẽ bay lên, xoay một vòng rồi dừng lại trước mặt ta, mũi kiếm chúc xuống.</p><p>“Kiếm này,” — y nói — “Nếu ta muốn giết ngươi, ngươi đã chết từ lúc chạm vào hộp. Kiếm đã nhận ngươi — ta không thể đổi ý.”</p><p>Ta nhìn thanh kiếm lơ lửng, sống lưng lạnh toát. Y nói đúng. Nếu muốn hại, ta đã không còn đứng đây.</p><p>Ta thở dài, buông vai xuống. “Được. Nói đi. Ngươi muốn gì?”</p>
@@ -159,7 +457,9 @@ a{color:var(--seal)}
 <li>Nghe y nói rõ thân phận và điều kiện<div class='to'>→ c1_d07</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d07' data-id='c1_d07'>
 <h3>Kiếm linh giới thiệu thân phận <span class='id'>c1_d07</span></h3>
 <div class='tags'>Ảnh: kiếm linh, áo trắng, đối thoại, bí ẩn</div>
 <p>“Hồng Trần Kiếm,” — y nói, giọng đều đều — “Cặp kiếm này thuộc về một kiếm tu đã ngã xuống ngàn năm trước. Trước khi chết, y phong ấn kiếm vào hộp này, chờ người kế thừa.”</p><p>“Hồng Trần… là gì?” — ta hỏi.</p><p>“Hồng trần là bụi trần,” — y nói — “Cặp kiếm này hấp thu hồng trần — sinh tử, vui buồn, máu và nước mắt của chúng sinh. Kiếm càng trải, càng sắc. Kẻ cầm kiếm phải đi giữa hồng trần, chứ không ẩn tu nơi tiên cảnh.”</p><p>Ta nhíu mày. “Ta là ăn mày. Ta có gì đâu mà tu?”</p><p>“Ngươi có mạng,” — y đáp gọn — “Và ngươi có ta. Ta dạy ngươi kiếm đạo. Đổi lại, ngươi mang ta theo. Ta nằm trong hộp này ngàn năm — ta muốn nhìn hồng trần một lần nữa. Ngươi tới đâu, ta thấy tới đó.”</p><p>👁️‍🗨️ 【Hệ thống】“Cơ duyên tới. Nắm, hay buông?”</p>
@@ -169,7 +469,9 @@ a{color:var(--seal)}
 <li>Do dự: “Ta cần biết rõ điều kiện.”<div class='to'>→ c1_d07b</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d07b' data-id='c1_d07b'>
 <h3>Điều kiện nhận chủ <span class='id'>c1_d07b</span></h3>
 <div class='tags'>Ảnh: kiếm linh, áo trắng, đối thoại, bí ẩn</div>
 <p>“Ta cần biết rõ,” — ta nói — “Ngươi đòi gì ở ta?”</p><p>“Ta đòi ngươi đi giữa hồng trần,” — y đáp — “Kiếm này không thể tu trong hang động. Ngươi càng lăn lộn, càng sống chết, kiếm càng mạnh. Ngược lại — ngươi nhát gan, ẩn mình, kiếm sẽ bỏ ngươi mà đi.”</p><p>“Nếu ta chết thì sao?”</p><p>“Thì ta lại ngủ, chờ kẻ khác.” — Y nhìn thẳng vào ta — “Nhưng ngươi sẽ không chết dễ vậy. Ta dạy ngươi cách sống.”</p><p>Ta cúi đầu nhìn đôi tay chai sạn. <em class='noi-tam'>Kẻ ăn mày vô danh… hay một kiếm tu đi giữa hồng trần?</em> Nếu từ chối, ta vẫn là kẻ chờ chết trong góc chợ.</p><p>Ta ngẩng lên. “Được.”</p>
@@ -177,7 +479,9 @@ a{color:var(--seal)}
 <li>Đưa tay ra, nhận chủ<div class='to'>→ c1_d08</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d08' data-id='c1_d08'>
 <h3>Nhận chủ <span class='id'>c1_d08</span></h3>
 <div class='tags'>Ảnh: hộp kiếm, cặp kiếm, cơ duyên, vật phẩm</div>
 <p>Ta đưa tay ra. Kiếm linh không chạm vào ta — y chỉ khẽ nâng tay, và thanh kiếm ngắn tự bay tới, lưỡi kiếm rạch một đường mảnh trên lòng bàn tay ta.</p><p>Máu nhỏ xuống hai thanh kiếm. Lưỡi kiếm sáng rực lên, rồi máu thấm vào, biến mất như bị nuốt chửng.</p><p>Một luồng khí lạnh chạy dọc cánh tay ta, rồi lan khắp người. Ta nghiến răng chịu đau, nhưng rồi cơn đau tan biến, thay bằng một cảm giác sắc bén lạ thường — như thể tay ta vừa có thêm một giác quan mới.</p><p>“Xong rồi,” — kiếm linh nói — “Từ giờ, hai thanh kiếm này là của ngươi. Một dài một ngắn — trường kiếm giết địch, đoản kiếm hộ mệnh. Học cách dùng cả hai cùng lúc.”</p><p>Ta siết chuôi kiếm. <em class='noi-tam'>Ta có vũ khí. Nhưng ta còn quá yếu để dùng nó.</em></p><p>“Nghỉ đi,” — y nói — “Đêm nay, ta dạy ngươi bài đầu tiên.”</p>
@@ -186,7 +490,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ mở cờ: co_kiem_hong_tran; nhận: Hồng Trần Kiếm Hạp</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d09' data-id='c1_d09'>
 <h3>Tu luyện kiếm đạo — đêm đầu <span class='id'>c1_d09</span></h3>
 <div class='tags'>Ảnh: miếu hoang, đêm, hộp gỗ, xương khô, nguy hiểm</div>
 <p>Đêm ấy, trong miếu hoang, ta ngồi đối diện kiếm linh. Y không dạy ta múa kiếm như võ phu — y dạy ta cách đưa khí vào lưỡi kiếm.</p><p>“Hít vào,” — y nói — “Rồi đẩy khí xuống tay, xuống chuôi, xuống mũi kiếm. Kiếm là một phần thân thể ngươi.”</p><p>Ta làm theo. Lần đầu, lưỡi kiếm chỉ khẽ rung. Lần thứ mười, ta cảm nhận được một luồng ấm chảy vào kim loại lạnh.</p><p>“Kẻ khác phải mất ba năm mới cảm được kiếm khí,” — y nói — “Nhưng ngươi có ta, và ngươi có cặp kiếm. Nhanh hơn nhiều.”</p><p>Đúng như lời y, một luồng khí lạnh chảy qua kinh mạch ta, rồi tụ lại nơi đan điền. <em class='noi-tam'>Thì ra tu luyện là thế này.</em></p><p>Ta nhắm mắt, dồn hết tâm trí. Mồ hôi ướt đẫm lưng áo, nhưng ta không dừng.</p><p>Khi trời sáng, ta mở mắt, và cảm nhận được một sức mạnh mới trong từng nhịp thở — thứ sức mạnh mà bao năm ăn mày ta chưa từng có.</p>
@@ -195,7 +501,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ tu vi +90; học: Hồng Trần kiếm khí</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d10' data-id='c1_d10'>
 <h3>Đột phá Luyện Khí <span class='id'>c1_d10</span></h3>
 <div class='tags'>Ảnh: miếu hoang, đêm, hộp gỗ, xương khô, nguy hiểm</div>
 <p>Ba ngày sau, ta đã không còn là kẻ ăn mày chỉ biết co ro. Kiếm linh dạy ta từng chút, nghiêm khắc như một sư phụ thực thụ.</p><p>“Ngươi lên tầng rồi,” — y nói, giọng có chút ngạc nhiên — “Nhanh hơn ta tưởng. Cặp kiếm này… đúng là chọn đúng người.”</p><p>Ta cảm nhận được kiếm khí chảy mạnh hơn trong kinh mạch. Sức mạnh tăng lên từng ngày — không nhiều, nhưng đủ để ta thấy mình đã khác trước.</p><p>“Nhưng nghe cho kỹ,” — y nói, giọng nghiêm lại — “Đây là phàm trần. Người thường không tu tiên. Nếu ngươi lộ kiếm khí trước mặt người khác, ngươi sẽ bị coi là yêu nhân mà giết.”</p><p><em class='noi-tam'>Ta biết.</em> Ta khẽ gật đầu.</p><p>“Đêm nay Dã Lang Bang tới,” — y nói thêm — “Ngươi chưa đủ mạnh để thắng, nhưng đủ để sống. Nhớ: cặp kiếm này là bí mật của ngươi.”</p><p>Ta luyện tới tận khuya, cho tới khi cảnh giới <em class='noi-tam'>[cảnh giới của người chơi]</em> vững vàng trong người.</p>
@@ -204,7 +512,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ tu vi +135</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d11' data-id='c1_d11'>
 <h3>Dã Lang Bang tập kích <span class='id'>c1_d11</span></h3>
 <div class='tags'>Ảnh: trấn cháy, Dã Lang Bang, tập kích, hỗn loạn</div>
 <p>Đêm thứ tư, ta đang ngồi điều tức trong miếu thì tiếng tù và vang lên từ phía trấn. Ta mở bừng mắt.</p><p><em class='noi-tam'>Đến rồi.</em></p><p>Tiếp theo là tiếng hét, tiếng cháy, tiếng đao chạm đao. Từ trên núi, ta thấy lửa bùng lên ở phía Thất Huyền trấn, rồi lan về phía Thất Huyền Môn.</p><p>“Dã Lang Bang tới sớm hơn ta nghĩ,” — kiếm linh nói, giọng nghiêm lại — “Ngươi có hai thanh kiếm, nhưng ngươi chưa từng giết ai. Đêm nay sẽ khác.”</p><p>Rồi y nói thêm, và lần này giọng y không còn là giọng của kẻ đứng ngoài quan sát: “Ta đã đứng sau lưng năm mươi bảy người cầm cặp kiếm này. Bốn người sống qua đêm đầu tiên. Ta không muốn ngươi là người thứ năm mươi tám mà ta phải nhìn chết.”</p><p>Ta đứng dậy, đeo cặp kiếm sau lưng. Trong người ta, kiếm khí chảy mạnh hơn. <em class='noi-tam'>Lần này, ta không chạy trốn nữa.</em></p><p>Trước mặt ta, con đường rẽ làm hai: một hướng xuống trấn, nơi dân thường đang bị tàn sát; một hướng về phía Thất Huyền Môn, nơi trận đánh dữ dội nhất.</p>
@@ -214,7 +524,9 @@ a{color:var(--seal)}
 <li>Tới Thất Huyền Môn, nơi trận đánh chính<div class='to'>→ c1_d13</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d12' data-id='c1_d12'>
 <h3>Xuống trấn — cứu dân <span class='id'>c1_d12</span></h3>
 <div class='tags'>Ảnh: trấn cháy, Dã Lang Bang, tập kích, hỗn loạn</div>
 <p>Ta lao xuống núi, hai thanh kiếm tuốt khỏi vỏ. Trấn Thất Huyền đang chìm trong lửa. Dân thường chạy tán loạn, đám cướp Dã Lang Bang đuổi theo chém giết.</p><p>Một tên cướp túm tóc một đứa bé, giơ đao. Ta không kịp nghĩ — chân ta lao tới, trường kiếm đâm thẳng.</p><p>Lần đầu tiên trong đời, ta giết một người. Máu bắn lên mặt ta, nóng hổi. <em class='noi-tam'>Ta… vừa giết.</em></p><p>Nhưng không kịp sợ — hai tên nữa đã ập tới. Ta vung trường kiếm đỡ đòn, tay trái đưa đoản kiếm đâm vào hông một tên.</p><p>“Tốt,” — kiếm linh nói gọn — “Hai tay phối hợp. Đừng dừng.”</p><p>Ta đẩy lùi bọn chúng, kéo đứa bé chạy về phía con hẻm. Trong hẻm, mấy người dân đang trốn. Một người đàn bà chìa tay đón lấy nó. Ta quay lại. Đêm ấy, ta cứu được vài mạng người, và lần đầu nếm mùi hồng trần mà kiếm linh nói tới.</p>
@@ -223,7 +535,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ mở cờ: cuu_dan</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d13' data-id='c1_d13'>
 <h3>Thất Huyền Môn — cổng vỡ <span class='id'>c1_d13</span></h3>
 <div class='tags'>Ảnh: trấn cháy, Dã Lang Bang, tập kích, hỗn loạn</div>
 <p>Ta chạy về phía Thất Huyền Môn. Cổng môn đã vỡ, đệ tử ngã la liệt. Ta thấy mấy kẻ mặc áo xanh đang chống trả, nhưng đông quá.</p><p>Một tên cướp xông tới. Ta nghiêng người né, trường kiếm chém chéo. Tên địch ngã xuống, mắt trợn tròn. <em class='noi-tam'>Ta… vừa đánh ngã một kẻ luyện võ nhiều năm.</em></p><p>Ta vận kiếm khí, một luồng khí lạnh chảy khắp người. Tốc độ ta tăng lên, đường kiếm sắc hơn. Từng bước một, ta đẩy lùi bọn chúng.</p><p>“Đừng ham đánh,” — kiếm linh nhắc trong đầu — “Ngươi không đủ sức đánh lâu. Giữ mạng.”</p><p>Ta cắn răng, rút lui về phía sân trong. Trong đám người hỗn loạn, ta thoáng thấy một bóng dáng gầy gò lướt qua — nhanh như mèo, hướng thẳng vào hậu trận địch.</p>
@@ -232,7 +546,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ mở cờ: va_cong_mon</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d14a' data-id='c1_d14a'>
 <h3>Trấn Thất Huyền — đêm ấy, sau khi cứu người <span class='id'>c1_d14a</span></h3>
 <div class='tags'>Ảnh: trấn cháy, sau trận, đứa bé, hẻm</div>
 <p>Trời gần sáng. Ta ngồi bệt xuống bậc đá trước căn nhà cháy dở, toàn thân vẫn còn run.</p><p>Trong hẻm, đứa bé vẫn nép sau lưng mẹ. Người đàn bà không nói gì với ta — chỉ cúi đầu, rất sâu. Một lão ăn mày đi ngang, nhét vào lòng bàn tay ta nắm cơm nguội, rồi đi.</p><p><em class='noi-tam'>Ta đã cứu người.</em> Ba mạng, có lẽ. Ta đếm đi đếm lại, mà không chắc.</p><p>Nhưng bàn tay thì nhớ. Cổ tay còn giữ nguyên cú nảy lên khi lưỡi kiếm gặp xương.</p>
@@ -240,7 +556,9 @@ a{color:var(--seal)}
 <li>Đứng dậy, đi về phía hậu sơn<div class='to'>→ c1_d14</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d14c' data-id='c1_d14c'>
 <h3>Thất Huyền Môn — đêm ấy, sau khi rút lui <span class='id'>c1_d14c</span></h3>
 <div class='tags'>Ảnh: cổng môn vỡ, sau trận, đệ tử, khói</div>
 <p>Trời gần sáng. Ta ngồi bệt xuống bậc đá trong sân Thất Huyền Môn, toàn thân đau nhức.</p><p>Đệ tử áo xanh khiêng xác qua trước mặt ta. Không ai nhìn ta. Ta là kẻ lạ — tới, đánh ngã một người, rồi rút lui.</p><p><em class='noi-tam'>Ta đã sống.</em> Nhưng đêm ấy ta không cứu một ai. Không ai biết ta đã ở đó, và cũng không ai cần biết.</p><p>Tay ta không run. Đó mới là điều làm ta sợ.</p>
@@ -248,7 +566,9 @@ a{color:var(--seal)}
 <li>Đứng dậy, đi về phía hậu sơn<div class='to'>→ c1_d14</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d14' data-id='c1_d14'>
 <h3>Sau trận — giữa đống đổ nát <span class='id'>c1_d14</span></h3>
 <div class='tags'>Ảnh: đổ nát, sau trận, bình minh, tang thương</div>
 <p>Trời sáng hẳn. Toàn thân ta đau nhức, áo quần rách bươm.</p><p>Nơi này tan hoang. Khói còn vương trong gió, mùi máu tanh không tan. Người ta lặng lẽ khiêng xác đi.</p><p><em class='noi-tam'>Ta đã sống qua đêm nay.</em> Nhưng trong lòng ta không có chút vui mừng nào. Ta chỉ thấy rõ hơn bao giờ hết: kẻ yếu không có chỗ đứng trong thế giới này.</p><p>“Ngươi làm tốt,” — kiếm linh nói, giọng hiếm khi dịu — “Nhưng đây mới chỉ là khởi đầu.”</p><p>Ta đứng dậy, phủi bụi trên áo. Trong đám người qua lại, một bóng dáng gầy gò lặng lẽ bước về phía hậu sơn. Dáng đi ấy không vội, cũng không chậm — như kẻ đã quen đường.</p><p><em class='noi-tam'>Kẻ đó… không tầm thường.</em></p>
@@ -260,7 +580,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ sinh lực +18</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d14b' data-id='c1_d14b'>
 <h3>Miếu hoang — một mình trong đêm <span class='id'>c1_d14b</span></h3>
 <div class='tags'>Ảnh: miếu hoang, đêm, mệt, kiếm linh</div>
 <p>Ta quay lưng lại đám người đang khiêng xác, men theo con đường mòn trở về miếu hoang.</p><p>Miếu vẫn như ta rời đi: mái vỡ, cột mục, cửa mở toang. Gió lùa qua khe vách, thổi tro bay lả tả trên nền đá. Ta ngồi xuống cạnh bệ thờ, lưng tựa vào cột, hai chân run lên vì mệt.</p><p>“Ngồi đó làm gì?” — kiếm linh nói, giọng trầm mà phẳng.</p><p>“Gã gầy gò vừa rồi đi về hậu sơn,” — kiếm linh nói tiếp. — “Hắn đã nhìn ngươi.”</p><p><em class='noi-tam'>Kẻ đó.</em> Trong lòng ta chợt dấy lên một nỗi bất an không tên — như có ai vừa khắc một dấu lạ lên vách đá, mà ta thì chưa đọc được nghĩa.</p><p>Ta ngồi đó, nhắm mắt một lúc. Chỉ một lúc. Rồi ta im lặng rất lâu, mệt đến mức mí mắt nặng như đá. Nhưng ta biết y nói phải.</p><p>“Ta biết rồi,” — ta nói, chống kiếm đứng dậy.</p><p>Trời chưa sáng hẳn. Ta bước ra khỏi miếu, đi về phía hậu sơn.</p><p>Đi được một quãng, phía trước, bóng dáng gầy gò ấy hiện ra trong sương — không đi nhanh, cũng không ngoái lại, như thể đang chờ một kẻ mà hắn biết chắc sẽ tới.</p>
@@ -269,8 +591,10 @@ a{color:var(--seal)}
 <div class='hu'>✦ sinh lực +18; mở cờ: nghe_kiem_linh_goi_day</div>
 </li>
 </ol></div>
+</section>
 <hr>
 <h2>Hồi Kết</h2>
+<section class='doan' id='doan-c1_d15' data-id='c1_d15'>
 <h3>Gặp Hàn Lập — hậu sơn <span class='id'>c1_d15</span></h3>
 <div class='tags'>Ảnh: Hàn Lập, đối thoại, hậu sơn, bí ẩn</div>
 <p>Ta theo bóng người ấy tới một góc khuất sau hậu sơn. Hắn dừng lại, không quay đầu, giọng trầm: “Theo ta lâu vậy, không mệt sao?”</p><p>Ta khựng lại. <em class='noi-tam'>Hắn biết từ đầu.</em> Ta siết chặt cán kiếm sau lưng.</p><p>Hắn quay lại. Ánh mắt sắc như dao, lạnh như băng — nhưng ta thấy trong đó một tia mỏi mệt, thứ mỏi mệt của kẻ đã giấu quá nhiều bí mật.</p><p>👁️‍🗨️ 【Hệ thống】“Hàn Lập. Đệ tử Thất Huyền Môn. Cũng là kẻ sẽ đứng trên đỉnh của thế gian này.”</p><p><em class='noi-tam'>Hàn Lập.</em> Ta khẽ siết cán kiếm, che đi vẻ kinh ngạc. Người trước mặt ta — kẻ gầy gò, ít nói — chính là nhân vật chính của thế giới này.</p><p>“Ngươi không phải kẻ tầm thường,” — hắn nói, giọng không cao không thấp. “Và ngươi cũng đang giấu thứ gì đó.”</p><p><em class='noi-tam'>Hắn nhận ra rồi.</em> Ta nuốt nước bọt. Đây là cơ hội — hoặc là hiểm họa. Một lời nói sai, có thể đổi cả tương lai.</p>
@@ -285,7 +609,9 @@ a{color:var(--seal)}
 <li>Im lặng, đưa hắn bầu nước của mình<div class='to'>→ c1_d16_3</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d16_3' data-id='c1_d16_3'>
 <h3>Gặp Hàn Lập — hậu sơn <span class='id'>c1_d16_3</span></h3>
 <div class='tags'>Ảnh: Hàn Lập, đối thoại, hậu sơn, bí ẩn</div>
 <p>Ta không nói. Ta không biết phải nói gì.</p><p>Thay vào đó, ta móc trong ngực áo ra một vò nước nhỏ nhặt được trong đám cháy, đưa tới trước mặt hắn. Vò bằng gốm, đậy nắp, còn ấm. Ta chưa uống ngụm nào.</p><p>Hắn nhìn cái vò, rồi nhìn ta. Một lúc lâu.</p><p>Rồi hắn cầm lấy. Hắn uống — không vội, mà từng ngụm một, như người ta uống thứ quý giá.</p><p>“Ngươi không sợ người,” — hắn nói, giọng khàn hơn trước. Rồi hắn đưa vò lại, và im.</p>
@@ -293,7 +619,9 @@ a{color:var(--seal)}
 <li>Nghe hắn nói tiếp<div class='to'>→ c1_d16</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d16_2' data-id='c1_d16_2'>
 <h3>Gặp Hàn Lập — hậu sơn <span class='id'>c1_d16_2</span></h3>
 <div class='tags'>Ảnh: Hàn Lập, đối thoại, hậu sơn, bí ẩn</div>
 <p>Ta không trả lời. Ta hỏi ngược.</p><p>“Vậy ngươi là ai?” — ta nói. — “Ngươi biết ta đang giấu thứ gì, còn ta thì chỉ biết ngươi là đệ tử Thất Huyền Môn. Thế thì không công bằng.”</p><p>Hắn khẽ nhích mày. Lần đầu tiên, có gì đó trong mắt hắn đổi — không phải giận, mà như một thứ ta không ngờ tới.</p><p>“Ngươi không sợ người,” — hắn nói. — “Người ở đây không hỏi thẳng như thế.”</p><p>Rồi hắn im. Và trong cái im ấy, ta nghe rõ hơn tiếng áo hắn sột soạt qua lớp vải mỏng.</p>
@@ -301,7 +629,9 @@ a{color:var(--seal)}
 <li>Nghe hắn nói tiếp<div class='to'>→ c1_d16</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d16_1' data-id='c1_d16_1'>
 <h3>Gặp Hàn Lập — hậu sơn <span class='id'>c1_d16_1</span></h3>
 <div class='tags'>Ảnh: Hàn Lập, đối thoại, hậu sơn, bí ẩn</div>
 <p>Ta bật cười. Một nụ cười nhẹ, không tới mắt — thứ cười ta đã tập đủ nhiều lần để không ai thấy ta đang sợ.</p><p>“Ta chỉ là kẻ tình cờ ở đây.” — ta nói, giọng nhẹ như không có gì. — “Đi ngang thì lạc đường, đứng lại thì nghe chuyện. Chỉ thế thôi.”</p><p>Hắn nhìn ta. Không đáp. Ánh mắt ấy không đổi, nhưng ta biết hắn không tin một chữ nào trong câu ta vừa nói.</p><p>“Tình cờ,” — hắn nhắc lại, chậm rãi. — “Tình cờ thì không đứng đây nghe người ta nói chuyện.”</p><p>Ta không đáp được. Hắn đã bắt đúng chỗ ta không nói.</p>
@@ -309,7 +639,9 @@ a{color:var(--seal)}
 <li>Nghe hắn nói tiếp<div class='to'>→ c1_d16</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d16_0' data-id='c1_d16_0'>
 <h3>Gặp Hàn Lập — hậu sơn <span class='id'>c1_d16_0</span></h3>
 <div class='tags'>Ảnh: Hàn Lập, đối thoại, hậu sơn, bí ẩn</div>
 <p>Ta không cười, không đánh lưng. Ta nhìn thẳng vào hắn và nói thật — không phải nửa sự thật, mà là tất cả.</p><p>“Ta biết tương lai của ngươi.”</p><p>Gió ngừng. Hắn không đổi sắc mặt, nhưng bàn tay phải khẽ dừng lại.</p><p>“Ngươi biết gì?”</p><p>“Ta biết ngươi sẽ đứng trên đỉnh của thế gian này.” — ta nói. — “Ta biết ngươi sẽ mất rất nhiều thứ trước khi tới được đó. Và ta biết, trong tất cả những kẻ ở đây, chỉ có ngươi là còn sống khi những người này đã chết.”</p><p>Lần này hắn nhìn ta lâu hơn. Trong mắt hắn có thứ gì đó lạnh hơn cả sự khinh ngạc.</p>
@@ -317,7 +649,9 @@ a{color:var(--seal)}
 <li>Nghe hắn nói tiếp<div class='to'>→ c1_d16</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d16' data-id='c1_d16'>
 <h3>Đối thoại với Hàn Lập <span class='id'>c1_d16</span></h3>
 <div class='tags'>Ảnh: Hàn Lập, đối thoại, hậu sơn, bí ẩn</div>
 <p>Hàn Lập im lặng một lúc lâu, đủ để ta nghe rõ tiếng tim mình đập.</p><p>“Người ở đây nhìn ta, chỉ thấy một kẻ tạp dịch quét sân.” — cuối cùng hắn nói. — “Còn ngươi… ngươi nhìn thấy gì khác.”</p><p>Hắn không nói thêm. Chỉ cúi xuống, lau vết máu trên ống tay áo, như thể câu chuyện đã kết thúc. Nhưng ta biết, hắn đã ghi nhớ ta — không hơn, không kém một người vừa đi qua đời hắn đúng lúc hắn cần.</p><p>“Đêm nay, ngươi giữ được mạng mình,” — hắn nói, không ngẩng lên — “Nhưng con đường phía trước còn dài. Đừng để bị cuốn vào chuyện không liên quan.”</p><p><em class='noi-tam'>Hắn đang nhắc ta.</em> Trong lòng ta dâng lên một cảm giác lạ — vừa sợ, vừa kính phục. Người này, dù còn yếu, đã có thứ khí độ mà ta chưa từng thấy ở bất kỳ ai.</p><p>Ta đứng dậy, khẽ gật đầu. Sau lưng, cặp kiếm khẽ rung — như thể kiếm linh cũng đang nhìn theo bóng người ấy.</p>
@@ -327,7 +661,9 @@ a{color:var(--seal)}
 <li>Im lặng gật đầu rồi rời đi<div class='to'>→ c1_d17_1</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d17_1' data-id='c1_d17_1'>
 <h3>Đối thoại với Hàn Lập <span class='id'>c1_d17_1</span></h3>
 <div class='tags'>Ảnh: bình minh, kết chương, hy vọng</div>
 <p>Ta không nói gì. Ta gật đầu, một cái gật nhẹ, rồi quay đi.</p><p>Sau lưng, ta nghe tiếng hắn dừng tay lại — một nhịp, rồi tiếp tục. Hắn không gọi ta lại.</p><p>Ta đi dọc theo bức tường hậu sơn, tay sờ vào vách đá lạnh. Trong đêm ấy, ta đã học được một điều: có những người không cần lời hứa, họ chỉ cần người khác đứng đây.</p>
@@ -335,7 +671,9 @@ a{color:var(--seal)}
 <li>Rời hậu sơn<div class='to'>→ c1_d17</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d17_0' data-id='c1_d17_0'>
 <h3>Đối thoại với Hàn Lập <span class='id'>c1_d17_0</span></h3>
 <div class='tags'>Ảnh: bình minh, kết chương, hy vọng</div>
 <p>Ta đứng dậy, phủi bụi trên vạt áo.</p><p>“Vậy hẹn gặp lại khi ngươi mạnh hơn.” — ta nói.</p><p>Hắn ngước lên nhìn ta. Lần đầu tiên trong mắt hắn có gì đó không phải lạnh.</p><p>“Ngươi chắc?” — hắn hỏi.</p><p>“Chắc.” — ta đáp. — “Ta sẽ còn ở đây khi ngươi quay lại.”</p><p>Hắn không cười, không gật, chỉ nhìn ta một lúc rồi cúi xuống tiếp tục lau vết máu. Ta quay đi. Đêm còn lại phía sau.</p>
@@ -343,7 +681,9 @@ a{color:var(--seal)}
 <li>Rời hậu sơn<div class='to'>→ c1_d17</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_d17' data-id='c1_d17'>
 <h3>Kết chương — bình minh Thất Huyền trấn <span class='id'>c1_d17</span></h3>
 <div class='tags'>Ảnh: bình minh, kết chương, hy vọng</div>
 <p>Trời sáng. Ta bước khỏi hậu sơn, ánh bình minh đầu tiên rọi lên vai áo rách.</p><p>Sau lưng, cặp kiếm khẽ rung. “Ngươi đã sống qua đêm ấy,” — kiếm linh nói, giọng yếu nhưng mang theo ý cười — “Và ngươi đã lên <em class='noi-tam'>[cảnh giới của người chơi]</em>. Không tồi cho một kẻ ăn mày.”</p><p>Ta khẽ cười. Bốn ngày trước, ta còn là kẻ co ro trong góc chợ, chẳng ai nhớ mặt. Giờ đây, ta đã có thực lực để đứng vững, có một cơ duyên mà không ai có, và một bí mật mà không ai biết.</p><p>“Nhớ kỹ,” — kiếm linh dặn — “Kiếm này tu giữa hồng trần. Ngươi càng trải, càng mạnh. Và gã Hàn Lập kia… hắn sẽ là người quan trọng nhất trong đời ngươi.”</p><p>👁️‍🗨️ 【Hệ thống】— lần cuối — “Chương một, kết thúc. Hồng Trần Kiếm đã nhận chủ.”</p><p>Ta hít sâu, nhìn ánh bình minh sau núi. Nơi này tan hoang nhưng chưa gục. Hàn Lập đã bắt đầu con đường của hắn. Còn ta — ta đã có cặp kiếm, có kiếm linh, và một cơ duyên mà kẻ khác cả đời không gặp.</p><p><em class='noi-tam'>Con đường phía trước… ta tự chọn.</em></p>
@@ -352,5 +692,6 @@ a{color:var(--seal)}
 </li>
 </ol></div>
 <div class='het'>— HẾT CHƯƠNG —</div>
+</section>
 <hr>
 </div></body></html>

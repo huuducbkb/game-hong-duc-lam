@@ -33,21 +33,293 @@ p{margin:0 0 15px;text-align:justify}
 hr{border:0;border-top:1px dashed var(--edge);margin:30px 0}
 a{color:var(--seal)}
 .back{display:inline-block;margin-bottom:20px;font-size:14px}
+
+.sd{margin:18px 0 26px;padding:14px;background:rgba(255,253,246,.72);
+  border:1px solid rgba(40,34,26,.15);border-radius:12px}
+.sd-dau h4{margin:0 0 6px;font-size:14px;letter-spacing:1.2px;color:#a8352a;
+  text-transform:uppercase}
+.sd-phu{margin:0 0 10px;font-size:13px;color:#6d6454;line-height:1.55}
+.sd-congcu{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.sd-congcu button{font-family:inherit;font-size:12.5px;padding:5px 10px;border-radius:7px;
+  border:1px solid rgba(168,53,42,.3);background:rgba(168,53,42,.08);color:#a8352a;
+  cursor:pointer;font-weight:600}
+.sd-congcu button:active{background:rgba(168,53,42,.2)}
+.sd-loc{font-size:12.5px;color:#3a342b;display:flex;gap:5px;align-items:center;
+  margin-left:auto;background:rgba(40,34,26,.05);padding:5px 9px;border-radius:7px}
+.sd-dem{font-size:12px;color:#6d6454;width:100%}
+.sd-khung{overflow:auto;max-height:460px;border:1px solid rgba(40,34,26,.12);
+  border-radius:9px;background:rgba(255,255,255,.5);-webkit-overflow-scrolling:touch}
+.sd-ve{transform-origin:0 0}
+.sd-ve svg{display:block;transform-origin:0 0}
+.sd-o{cursor:pointer}
+.sd-o rect{fill:#fffdf6;stroke:rgba(40,34,26,.28);stroke-width:1.2}
+.sd-o:hover rect{stroke:#a8352a;stroke-width:2}
+.sd-o.di rect{fill:#fdf0ec;stroke:#a8352a;stroke-width:2.4}
+.sd-o.dang rect{fill:#a8352a;stroke:#5c1a14}
+.sd-o text{font-family:"Noto Serif",serif;font-size:10.5px;fill:#3a342b;
+  pointer-events:none}
+.sd-o .s-so{font-size:9.5px;font-weight:700;fill:#a8352a;
+  font-family:ui-monospace,Menlo,monospace}
+.sd-o.dang .s-so,.sd-o.dang text{fill:#fff8ef}
+.sd-o .s-het{font-size:9.5px;fill:#7a6a52}
+.sd-c{fill:none;stroke:rgba(40,34,26,.26);stroke-width:1.3}
+.sd-c.di{stroke:#a8352a;stroke-width:2.6}
+.sd-duong{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(40,34,26,.18)}
+.sd-nhan{font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;
+  color:#a8352a;font-weight:700;margin-bottom:7px}
+.sd-vet{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:9px}
+.sd-vet button{font-family:inherit;font-size:11.5px;padding:3px 8px;border-radius:99px;
+  border:1px solid rgba(168,53,42,.3);background:rgba(168,53,42,.1);color:#7c2a20;
+  cursor:pointer}
+.sd-chon{display:flex;flex-direction:column;gap:6px}
+.sd-chon button{font-family:inherit;font-size:13.5px;text-align:left;padding:10px 12px;
+  border-radius:9px;border:1px solid rgba(40,34,26,.16);background:#fffdf6;
+  color:#1b1915;cursor:pointer;line-height:1.45}
+.sd-chon button:active{background:rgba(168,53,42,.1)}
+.sd-chon button.khoa{opacity:.55;cursor:not-allowed;border-style:dashed}
+.sd-chon .nhan-co{display:inline-block;font-size:10.5px;font-weight:700;
+  color:#fff;background:#3f7d4e;border-radius:99px;padding:1px 7px;margin-left:6px;
+  vertical-align:1px}
+.sd-chon .nhan-khoa{display:inline-block;font-size:10.5px;color:#8a5a12;
+  background:rgba(200,150,40,.18);border-radius:99px;padding:1px 7px;margin-left:6px}
+.sd-chon .sd-het{text-align:center;color:#a8352a;letter-spacing:3px;font-size:13px;
+  padding:10px;font-weight:600}
+.sd-co{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.sd-co span{font-size:11px;font-family:ui-monospace,Menlo,monospace;
+  background:rgba(63,125,78,.14);color:#2f6b45;border:1px solid rgba(63,125,78,.3);
+  border-radius:99px;padding:2px 8px}
+.doan-an{display:none !important}
+.doan-nhay{animation:sd-nhay 1.6s ease}
+@keyframes sd-nhay{0%,100%{background:transparent}30%{background:rgba(168,53,42,.12)}}
 </style></head><body><div class='wrap'>
 <a class='back' href='index.html'>← Mục lục bản thảo</a>
 <h1>Chương 1 — Đại chiến Dã Lang Bang</h1>
 <div class='tom'><b>Nhánh:</b> Đệ tử môn phái</div>
 <div class='meta'>Nhánh này gồm 44 đoạn · bản thảo để duyệt</div>
-<div class='choice'><h4>Sơ đồ nhánh</h4><div style='font-size:13px;color:#6d6454;margin-bottom:8px'>Cùng một nhánh, nhưng rẽ thành nhiều hướng — mỗi hướng là một cách gặp cơ duyên riêng. Các đoạn có nhãn <b>[ĐƯỜNG ①/②/③]</b> là đường riêng (người chơi chỉ đi MỘT đường). Đoạn không nhãn là dùng chung.</div><pre style='margin:0;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;white-space:pre-wrap;color:#3a342b'>c1_p01  c1_p02   ← rẽ 3 hướng
-  ├─ ① Ở lại sân tập, luyện võ cho bằng các sư huynh
-  │     c1_p03 · c1_p03b / c1_p03c · c1_p03d · c1_p03e
-  ├─ ② Tìm tới vườn thuốc của môn, xem có gì dùng được
-  │     c1_p04 · c1_p04a / c1_p04b · c1_p06 · c1_p06b
-  └─ ③ Lân la hỏi chuyện, dò la tin tức Dã Lang Bang
-  │     c1_p05 · c1_p05b · c1_p05c
-  ↓
-  Hội tụ → c1_p07 · c1_p08_1 · c1_p08_0 · c1_p08 · …   (mọi đường dùng chung)</pre></div>
+<div class="sd" id="sd-goc"><div class="sd-dau"><h4>Sơ đồ nhánh — Đệ tử môn phái</h4><p class="sd-phu">Bấm một ô để nhảy tới đoạn đó. Bấm lựa chọn ở khung <b>Đường đang đi</b> để đi theo nhánh như đang chơi — sơ đồ tô đỏ đường vừa chọn, cờ nhận được hiện thành nhãn.</p></div><div class="sd-congcu"><button type="button" data-sd="thu">−</button><button type="button" data-sd="phong">+</button><button type="button" data-sd="vua">Vừa khung</button><button type="button" data-sd="dau">Về bước đầu</button><label class="sd-loc"><input type="checkbox" id="sd-loc-bai"> Chỉ hiện đoạn trên đường này</label><span class="sd-dem" id="sd-dem"></span></div><div class="sd-khung" id="sd-khung"><div class="sd-ve" id="sd-ve"><svg id="sd-svg"></svg></div></div><div class="sd-duong"><div class="sd-nhan">Đường đang đi <span id="sd-buoc"></span></div><div class="sd-vet" id="sd-vet"></div><div class="sd-chon" id="sd-chon"></div><div class="sd-co" id="sd-co"></div></div></div><script type="application/json" id="sd-data">{"nut": [{"id": "c1_p01", "so": 1, "ten": "Tân xá Thất Huyền Môn — sáng", "hoi": "Mở", "tat": "Ta choàng tỉnh trên một tấm phản gỗ cứng, toàn thân ê ẩm như vừa bị ai đánh. Mùi cỏ khô, mùi mồ…", "x": 0, "y": 0, "lc": [{"chu": "Ra sân tập, cố gắng hòa nhập với các sư huynh", "den": "c1_p02", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p02", "so": 2, "ten": "Sân tập Thất Huyền Môn — giữa ngày", "hoi": "Mở", "tat": "Sân tập rộng lớn, đất nện phẳng lì, hai bên cắm cờ xanh lam của môn phái. Hàng trăm đệ tử đang…", "x": 0, "y": 80, "lc": [{"chu": "Ở lại sân tập, luyện võ cho bằng các sư huynh", "den": "c1_p03", "co": [], "khoa": []}, {"chu": "Tìm tới vườn thuốc của môn, xem có gì dùng được", "den": "c1_p04", "co": [], "khoa": []}, {"chu": "Lân la hỏi chuyện, dò la tin tức Dã Lang Bang", "den": "c1_p05", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p03", "so": 3, "ten": "Sân tập — bị chèn ép", "hoi": "Mở", "tat": "Ta đứng vào hàng, bắt chước các sư huynh múa côn. Nhưng tay chân ta vụng về, côn gỗ đập vào đâu…", "x": 0, "y": 160, "lc": [{"chu": "Cúi đầu, nuốt nhục — lặng lẽ luyện lại một mình", "den": "c1_p03b", "co": [], "khoa": []}, {"chu": "Cãi lại, dù biết mình sẽ thua", "den": "c1_p03c", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p03b", "so": 4, "ten": "Tân xá — luyện lén trong đêm", "hoi": "Mở", "tat": "Ta cúi đầu, không đáp. Nhục thì nhục, nhưng cãi lại chỉ chuốc thêm đau. Ta lồm cồm bò dậy, nhặt…", "x": 0, "y": 240, "lc": [{"chu": "Luyện xong, tình cờ thấy ánh sáng lạ dưới gốc cổ thụ", "den": "c1_p03d", "co": ["hoc_that_huyen_quyen"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p03c", "so": 5, "ten": "Sân tập — cãi lại", "hoi": "Mở", "tat": "“Ta không núp sau lưng ai cả,” — ta nói, giọng run nhưng mắt không cúi.", "x": 158, "y": 240, "lc": [{"chu": "Đêm ấy, luyện xong thì thấy ánh sáng lạ dưới gốc cổ thụ", "den": "c1_p03d", "co": ["hoc_that_huyen_quyen", "khong_khuat_phuc"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p03d", "so": 6, "ten": "Sân sau — đêm, dưới gốc cổ thụ", "hoi": "Mở", "tat": "Mấy đêm sau, ta luyện tới khi trăng lên đỉnh đầu. Sân sau vắng lặng, chỉ có tiếng dế và hơi…", "x": 0, "y": 320, "lc": [{"chu": "Siết chặt khối ngọc, mang về tân xá", "den": "c1_p07", "co": ["co_ngoc_cot"], "khoa": []}, {"chu": "Hoảng hốt chôn trả lại — thứ này quá tà dị", "den": "c1_p03e", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p03e", "so": 7, "ten": "Sân sau — chôn trả lại", "hoi": "Thân", "tat": "Ta vội vàng lấp đất lại, tay run đến mức lá mục văng cả ra ngoài. Không phải của ta. Không nên…", "x": 0, "y": 400, "lc": [{"chu": "Siết chặt khối ngọc, mang về tân xá", "den": "c1_p07", "co": ["co_ngoc_cot"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p04", "so": 8, "ten": "Vườn thuốc phía sau môn", "hoi": "Mở", "tat": "Vườn thuốc của Thất Huyền Môn nằm ở góc khuất sau núi, cách biệt hẳn sân tập ồn ào. Mùi cam…", "x": 158, "y": 160, "lc": [{"chu": "Giật mình, hỏi ông thấy gì khác thường", "den": "c1_p04a", "co": [], "khoa": []}, {"chu": "Không dám hỏi nhiều, im lặng phụ ông", "den": "c1_p04b", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p04a", "so": 9, "ten": "Vườn thuốc — hỏi thẳng", "hoi": "Mở", "tat": "Ta không kìm được. “Tiền bối thấy ở vãn bối… điều gì khác thường?”", "x": 316, "y": 240, "lc": [{"chu": "Ngồi xuống phụ ông bó thuốc", "den": "c1_p06", "co": ["mac_dai_phu_de_y"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p04b", "so": 10, "ten": "Vườn thuốc — im lặng", "hoi": "Mở", "tat": "Ta cúi đầu, không dám hỏi thêm. Ở chốn môn phái này, biết quá nhiều chưa chắc đã là chuyện tốt.", "x": 474, "y": 240, "lc": [{"chu": "Ngồi xuống phụ ông bó thuốc", "den": "c1_p06", "co": ["mac_dai_phu_an_tuong"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p05", "so": 11, "ten": "Quán nước đầu trấn — dò tin", "hoi": "Mở", "tat": "Ta lân la tới quán nước đầu trấn, nơi khách giang hồ tụ tập. Chỉ cần mấy đồng bạc lẻ cuối cùng…", "x": 632, "y": 240, "lc": [{"chu": "Lặng lẽ tới khe núi sau hậu sơn", "den": "c1_p05b", "co": ["biet_dau_linh"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p05b", "so": 12, "ten": "Hậu sơn — khe núi đêm, theo lời đồn", "hoi": "Mở", "tat": "Đêm buông xuống, ta lẻn ra khỏi tân xá, theo con đường mòn vòng ra sau hậu sơn. Trăng lưỡi liềm…", "x": 632, "y": 320, "lc": [{"chu": "Siết chặt khối ngọc, mang về tân xá", "den": "c1_p07", "co": ["co_ngoc_cot"], "khoa": []}, {"chu": "Hoảng hốt chôn trả lại — thứ này quá tà dị", "den": "c1_p05c", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p05c", "so": 13, "ten": "Hậu sơn — chôn trả lại", "hoi": "Thân", "tat": "Ta vội vàng lấp đất lại, tay run đến mức rêu văng cả ra ngoài. Không phải của ta. Không nên…", "x": 632, "y": 400, "lc": [{"chu": "Siết chặt khối ngọc, mang về tân xá", "den": "c1_p07", "co": ["co_ngoc_cot"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p06", "so": 14, "ten": "Vườn thuốc — Mạc Đại Phu và khối ngọc", "hoi": "Thân", "tat": "Ta cùng Mạc Đại Phu ngồi bó thuốc. Ông lão nói chuyện rời rạc, khi thì về thời tiết, khi thì về…", "x": 316, "y": 320, "lc": [{"chu": "Chờ Mạc Đại Phu đi khỏi, đào lên giấu vào người", "den": "c1_p07", "co": ["co_ngoc_cot"], "khoa": []}, {"chu": "Hoảng hốt chôn trả lại — thứ này quá tà dị", "den": "c1_p06b", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p06b", "so": 15, "ten": "Vườn thuốc — chôn trả lại", "hoi": "Thân", "tat": "Ta vội vàng lấp đất lại, tay run đến mức rêu văng cả ra ngoài. Không phải của ta. Không nên…", "x": 316, "y": 400, "lc": [{"chu": "Siết chặt khối ngọc, mang về tân xá", "den": "c1_p07", "co": ["co_ngoc_cot"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p07", "so": 16, "ten": "Tân xá — đêm, khối ngọc phát sáng", "hoi": "Thân", "tat": "Đêm buông xuống, tân xá chìm vào im lặng. Ta nằm trên phản gỗ, đợi cho mọi người ngủ hết, rồi…", "x": 0, "y": 480, "lc": [{"chu": "Lùi lại, hỏi thân phận: “Ngươi là ai? Sao ở trong ngọc?”", "den": "c1_p08_0", "co": [], "khoa": []}, {"chu": "Im lặng quan sát, chờ nàng nói tiếp", "den": "c1_p08_1", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p08_1", "so": 17, "ten": "Tân xá — đêm, khối ngọc phát sáng", "hoi": "Thân", "tat": "Ta không lùi, cũng không hỏi. Ta ngồi im, khối ngọc trên lòng bàn tay, mắt không rời bóng người…", "x": 0, "y": 560, "lc": [{"chu": "Nghe nàng nói", "den": "c1_p08", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p08_0", "so": 18, "ten": "Tân xá — đêm, khối ngọc phát sáng", "hoi": "Thân", "tat": "Ta lùi lại một bước, lưng chạm vào vách gỗ.", "x": 158, "y": 560, "lc": [{"chu": "Nghe nàng nói", "den": "c1_p08", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p08", "so": 19, "ten": "Ngọc cốt — người trong ngọc", "hoi": "Thân", "tat": "Ta chưa kịp trả lời, nàng đã hỏi ngược. “Trước hết — ngươi là ai?” — nàng nói, rồi khẽ nhíu…", "x": 0, "y": 640, "lc": [{"chu": "Cảnh giác: “Cần ta? Ta không dại mà tin ngươi.”", "den": "c1_p08b", "co": [], "khoa": []}, {"chu": "Hỏi thẳng: “Ngươi muốn gì ở ta?”", "den": "c1_p09", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p08b", "so": 20, "ten": "Ngọc cốt — cảnh giác", "hoi": "Thân", "tat": "“Cần ta?” — ta cười gằn, dù trong lòng lạnh toát. “Ta mới xuyên tới đây, chưa gì đã tin một thứ…", "x": 0, "y": 720, "lc": [{"chu": "Nghe nàng nói rõ thân phận và điều kiện", "den": "c1_p09", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p09", "so": 21, "ten": "Ngọc cốt — Tuyết Cơ giới thiệu thân phận", "hoi": "Thân", "tat": "“Ngươi đã biết ta là ai rồi,” — nàng nói, giọng như kể một câu chuyện đã cũ ngàn năm — “Nhưng…", "x": 0, "y": 800, "lc": [{"chu": "Nghiến răng: “Ký. Ta cần sức mạnh.”", "den": "c1_p09c", "co": [], "khoa": []}, {"chu": "Do dự: “Ta cần biết rõ hơn — ngươi sẽ đòi gì?”", "den": "c1_p09b", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p09b", "so": 22, "ten": "Ngọc cốt — điều kiện khế ước", "hoi": "Thân", "tat": "“Ta cần biết rõ,” — ta nói, dù giọng đã run — “Ngươi sẽ đòi gì ở ta? Mạng? Hồn? Hay thứ gì tệ…", "x": 0, "y": 880, "lc": [{"chu": "Suy nghĩ thật kỹ trước khi quyết", "den": "c1_p09c", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p09c", "so": 23, "ten": "Ngọc cốt — khoảnh khắc do dự", "hoi": "Thân", "tat": "Ta im lặng, nhìn khối ngọc trong lòng bàn tay. Ánh sáng bên trong nó nhấp nháy như nhịp thở.", "x": 0, "y": 960, "lc": [{"chu": "“Ta ký.”", "den": "c1_p10", "co": ["tuyet_co_khe_uoc"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p10", "so": 24, "ten": "Ngọc cốt — ký khế ước", "hoi": "Thân", "tat": "Ta cắn môi, nhìn khối ngọc trong tay. Kẻ yếu không có quyền lựa chọn. Ta chỉ có một con đường…", "x": 0, "y": 1040, "lc": [{"chu": "Thổi tắt đèn dầu, chuẩn bị cho lần song tu đầu tiên", "den": "c1_p10b", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p10b", "so": 25, "ten": "Tân xá — đêm, lần song tu đầu tiên", "hoi": "Thân", "tat": "Ngọn đèn dầu tắt phụt. Bóng tối đặc quánh trùm lên căn phòng, chỉ còn khối ngọc cốt nơi lồng…", "x": 0, "y": 1120, "lc": [{"chu": "Ngồi dậy, nghe Tuyết Cơ hướng dẫn tu luyện", "den": "c1_p11", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p11", "so": 26, "ten": "Tân xá — tu luyện đêm đầu", "hoi": "Thân", "tat": "Trời đã sáng, ta ngồi dậy. Khối ngọc cốt trong tay vẫn tối mờ — nhưng rồi nó khẽ ấm lên, và…", "x": 0, "y": 1200, "lc": [{"chu": "Tiếp tục khổ tu những đêm sau", "den": "c1_p11b", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p11b", "so": 27, "ten": "Tân xá — khổ tu, lần thất bại", "hoi": "Thân", "tat": "Đêm thứ hai, ta lại ngồi vào góc tối, dẫn khí theo lời Tuyết Cơ. Nhưng lần này, mọi thứ không…", "x": 0, "y": 1280, "lc": [{"chu": "Đêm sau lại tiếp tục", "den": "c1_p11c", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p11c", "so": 28, "ten": "Tân xá — suýt bị phát hiện", "hoi": "Thân", "tat": "Đêm thứ mười mấy, ta đang điều tức thì nghe tiếng bước chân ngoài hành lang. Ta giật mình mở…", "x": 0, "y": 1360, "lc": [{"chu": "Tiếp tục khổ tu bằng sức mình", "den": "c1_p12", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p12", "so": 29, "ten": "Tân xá — đột phá Luyện Khí tầng hai", "hoi": "Thân", "tat": "Nửa tháng trôi qua kể từ đêm đầu tiên ấy.", "x": 0, "y": 1440, "lc": [{"chu": "Nắm chắc thực lực mới, chờ biến cố", "den": "c1_p13", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p13", "so": 30, "ten": "Đêm cuối — Dã Lang Bang tập kích", "hoi": "Thân", "tat": "Đêm cuối cùng trước khi ta tưởng Dã Lang Bang sẽ tới, trời đang yên tĩnh thì tiếng tù và vang…", "x": 0, "y": 1520, "lc": [{"chu": "Xông thẳng ra cổng đông", "den": "c1_p14", "co": [], "khoa": []}, {"chu": "Chạy về phía tiếng kêu cứu", "den": "c1_p15", "co": [], "khoa": []}], "het": false, "tu_luyen": true}, {"id": "c1_p14", "so": 31, "ten": "Cổng đông — đối mặt địch", "hoi": "Thân", "tat": "Ta chạy ngược dòng người đang tháo chạy, thẳng tới cổng đông. Cổng đã vỡ, đệ tử ngã la liệt,…", "x": 0, "y": 1600, "lc": [{"chu": "Giấu thực lực — chỉ dùng thân pháp võ công phàm nhân", "den": "c1_p14b", "co": [], "khoa": []}, {"chu": "Dùng toàn lực ngọc cốt — tốc chiến tốc thắng", "den": "c1_p14c", "co": [], "khoa": []}, {"chu": "Vận Thất Huyền quyền đỡ đòn rồi phản kích", "den": "c1_p14d", "co": [], "khoa": ["hoc_that_huyen_quyen"]}, {"chu": "Quát lớn: “Hùng Bá! Ngươi ra đây!”", "den": "c1_p14e", "co": ["goi_ten_hung_ba"], "khoa": ["biet_dau_linh"]}], "het": false, "tu_luyen": false}, {"id": "c1_p14b", "so": 32, "ten": "Cổng đông — giấu thực lực", "hoi": "Thân", "tat": "Ta nghiến răng, dồn linh khí xuống chân nhưng chỉ dùng vừa đủ để trông như thân pháp võ công.…", "x": 0, "y": 1680, "lc": [{"chu": "Nấp vào bóng tối, chờ trận lắng", "den": "c1_p16", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p14c", "so": 33, "ten": "Cổng đông — dùng toàn lực", "hoi": "Thân", "tat": "Ta quyết định không giấu nữa. Ta vận toàn lực ngọc cốt, một luồng khí ấm chảy khắp người. Tốc…", "x": 158, "y": 1680, "lc": [{"chu": "Thu khí, rút lui", "den": "c1_p16", "co": ["nghi_ngo_tu_vi"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p14d", "so": 34, "ten": "Cổng đông — Thất Huyền quyền", "hoi": "Thân", "tat": "Ta hạ thấp trọng tâm, hai tay dựng thế — đúng bài Thất Huyền quyền ta khổ luyện những đêm qua.…", "x": 316, "y": 1680, "lc": [{"chu": "Nấp vào bóng tối, chờ trận lắng", "den": "c1_p16", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p14e", "so": 35, "ten": "Cổng đông — gọi tên Hùng Bá", "hoi": "Thân", "tat": "Ta hít sâu, rồi quát lớn về phía đám địch: “Hùng Bá! Ngươi núp đâu? Để đàn em chết thay, còn…", "x": 474, "y": 1680, "lc": [{"chu": "Nấp vào bóng tối, chờ trận lắng", "den": "c1_p16", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p15", "so": 36, "ten": "Hỏa trường — cứu người", "hoi": "Thân", "tat": "Ta chạy về phía tiếng kêu cứu. Ngọn lửa từ dãy nhà kho lan sang tân xá, khói đen cuồn cuộn,…", "x": 632, "y": 1680, "lc": [{"chu": "Rút khỏi đám cháy, tìm nơi an toàn", "den": "c1_p16", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p16", "so": 37, "ten": "Sau trận — giữa đống đổ nát", "hoi": "Thân", "tat": "Trận đánh tạm lắng khi trời gần sáng. Ta ngồi bệt xuống bậc đá, toàn thân đau nhức, áo quần…", "x": 0, "y": 1760, "lc": [{"chu": "Lặng lẽ bám theo bóng người ấy", "den": "c1_p17", "co": ["mac_dai_phu_tang_thuoc"], "khoa": []}, {"chu": "Về tân xá, tìm chỗ nghỉ lấy sức", "den": "c1_p16b", "co": ["mac_dai_phu_tang_thuoc"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p16b", "so": 38, "ten": "Tân xá — một mình trong đêm", "hoi": "Thân", "tat": "Ta quay lưng lại đám người đang khiêng xác, men theo bức tường đổ trở về tân xá.", "x": 0, "y": 1840, "lc": [{"chu": "Đứng dậy, đi về phía hậu sơn", "den": "c1_p17", "co": ["nghe_tuyet_co_goi_day"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p17", "so": 39, "ten": "Gặp Hàn Lập — sau trận", "hoi": "Kết", "tat": "Ta bám theo bóng người ấy, vòng qua mấy tảng đá sau hậu sơn, tới một góc khuất không ai qua…", "x": 0, "y": 1920, "lc": [{"chu": "Thành thật: “Ta biết tương lai của ngươi.”", "den": "c1_p18a", "co": ["noi_that_han_lap"], "khoa": []}, {"chu": "Cười trừ: “Ta chỉ là kẻ tình cờ ở đây.”", "den": "c1_p18b", "co": [], "khoa": []}, {"chu": "Hỏi ngược: “Vậy ngươi là ai?”", "den": "c1_p18c", "co": [], "khoa": []}, {"chu": "Im lặng, đưa hắn bầu nước của mình", "den": "c1_p18d", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p18a", "so": 40, "ten": "Hàn Lập — lời thành thật", "hoi": "Kết", "tat": "Ta nói ra, giọng khàn đi: “Ta biết tương lai của ngươi. Ta đã đọc về ngươi — về tất cả những gì…", "x": 0, "y": 2000, "lc": [{"chu": "Nín thở, đứng nhìn theo bóng hắn khuất dần", "den": "c1_p19", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p18b", "so": 41, "ten": "Hàn Lập — lời cười trừ", "hoi": "Kết", "tat": "Ta cười gượng: “Ta chỉ là kẻ tình cờ ở đây thôi. Chẳng biết gì cả.”", "x": 158, "y": 2000, "lc": [{"chu": "Đứng lặng, nghe tiếng bước chân hắn xa dần", "den": "c1_p19", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p18c", "so": 42, "ten": "Hàn Lập — hỏi ngược", "hoi": "Kết", "tat": "Ta hỏi ngược lại: “Vậy ngươi là ai? Một đệ tử hạng bét mà lại khiến cả sư phụ để mắt, khiến Dã…", "x": 316, "y": 2000, "lc": [{"chu": "Gật đầu, để hắn đi", "den": "c1_p19", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p18d", "so": 43, "ten": "Hàn Lập — bầu nước", "hoi": "Kết", "tat": "Ta không nói gì. Ta chỉ tháo bầu nước bên hông, đưa tới trước mặt hắn.", "x": 474, "y": 2000, "lc": [{"chu": "Nhìn theo bóng hắn khuất dần", "den": "c1_p19", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c1_p19", "so": 44, "ten": "Kết chương — bình minh Thất Huyền Môn", "hoi": "Kết", "tat": "Trời hửng sáng. Ta rời khỏi góc hậu sơn, để ánh bình minh đầu tiên phủ lên tấm áo đã rách bươm.", "x": 0, "y": 2080, "lc": [], "het": true, "tu_luyen": false}], "canh": [{"tu": "c1_p01", "den": "c1_p02"}, {"tu": "c1_p02", "den": "c1_p03"}, {"tu": "c1_p02", "den": "c1_p04"}, {"tu": "c1_p02", "den": "c1_p05"}, {"tu": "c1_p03", "den": "c1_p03b"}, {"tu": "c1_p03", "den": "c1_p03c"}, {"tu": "c1_p03b", "den": "c1_p03d"}, {"tu": "c1_p03c", "den": "c1_p03d"}, {"tu": "c1_p03d", "den": "c1_p07"}, {"tu": "c1_p03d", "den": "c1_p03e"}, {"tu": "c1_p03e", "den": "c1_p07"}, {"tu": "c1_p04", "den": "c1_p04a"}, {"tu": "c1_p04", "den": "c1_p04b"}, {"tu": "c1_p04a", "den": "c1_p06"}, {"tu": "c1_p04b", "den": "c1_p06"}, {"tu": "c1_p05", "den": "c1_p05b"}, {"tu": "c1_p05b", "den": "c1_p07"}, {"tu": "c1_p05b", "den": "c1_p05c"}, {"tu": "c1_p05c", "den": "c1_p07"}, {"tu": "c1_p06", "den": "c1_p07"}, {"tu": "c1_p06", "den": "c1_p06b"}, {"tu": "c1_p06b", "den": "c1_p07"}, {"tu": "c1_p07", "den": "c1_p08_0"}, {"tu": "c1_p07", "den": "c1_p08_1"}, {"tu": "c1_p08_1", "den": "c1_p08"}, {"tu": "c1_p08_0", "den": "c1_p08"}, {"tu": "c1_p08", "den": "c1_p08b"}, {"tu": "c1_p08", "den": "c1_p09"}, {"tu": "c1_p08b", "den": "c1_p09"}, {"tu": "c1_p09", "den": "c1_p09c"}, {"tu": "c1_p09", "den": "c1_p09b"}, {"tu": "c1_p09b", "den": "c1_p09c"}, {"tu": "c1_p09c", "den": "c1_p10"}, {"tu": "c1_p10", "den": "c1_p10b"}, {"tu": "c1_p10b", "den": "c1_p11"}, {"tu": "c1_p11", "den": "c1_p11b"}, {"tu": "c1_p11b", "den": "c1_p11c"}, {"tu": "c1_p11c", "den": "c1_p12"}, {"tu": "c1_p12", "den": "c1_p13"}, {"tu": "c1_p13", "den": "c1_p14"}, {"tu": "c1_p13", "den": "c1_p15"}, {"tu": "c1_p14", "den": "c1_p14b"}, {"tu": "c1_p14", "den": "c1_p14c"}, {"tu": "c1_p14", "den": "c1_p14d"}, {"tu": "c1_p14", "den": "c1_p14e"}, {"tu": "c1_p14b", "den": "c1_p16"}, {"tu": "c1_p14c", "den": "c1_p16"}, {"tu": "c1_p14d", "den": "c1_p16"}, {"tu": "c1_p14e", "den": "c1_p16"}, {"tu": "c1_p15", "den": "c1_p16"}, {"tu": "c1_p16", "den": "c1_p17"}, {"tu": "c1_p16", "den": "c1_p16b"}, {"tu": "c1_p16b", "den": "c1_p17"}, {"tu": "c1_p17", "den": "c1_p18a"}, {"tu": "c1_p17", "den": "c1_p18b"}, {"tu": "c1_p17", "den": "c1_p18c"}, {"tu": "c1_p17", "den": "c1_p18d"}, {"tu": "c1_p18a", "den": "c1_p19"}, {"tu": "c1_p18b", "den": "c1_p19"}, {"tu": "c1_p18c", "den": "c1_p19"}, {"tu": "c1_p18d", "den": "c1_p19"}], "dau": "c1_p01", "rong": 764, "cao": 2142}</script><script>
+(function(){
+  var D = JSON.parse(document.getElementById('sd-data').textContent);
+  var theo = {}, thuTu = [];
+  D.nut.forEach(function(n){ theo[n.id] = n; thuTu.push(n.id); });
+  if (!D.dau) return;
+
+  var svg = document.getElementById('sd-svg');
+  var ve = document.getElementById('sd-ve');
+  var NS = 'http://www.w3.org/2000/svg';
+  var R = 132, C = 62;
+  var duong = [D.dau];
+  var thuPhong = 1;
+
+  function el(t, a){
+    var e = document.createElementNS(NS, t);
+    for (var k in a) e.setAttribute(k, a[k]);
+    return e;
+  }
+
+  function veSoDo(){
+    svg.setAttribute('width', D.rong + 4);
+    svg.setAttribute('height', D.cao + 4);
+    svg.innerHTML = '';
+    D.canh.forEach(function(c){
+      var a = theo[c.tu], b = theo[c.den];
+      if (!a || !b) return;
+      var x1 = a.x + R/2, y1 = a.y + C, x2 = b.x + R/2, y2 = b.y;
+      var giua = Math.max(14, (y2 - y1)/2);
+      svg.appendChild(el('path', {
+        d: 'M' + x1 + ',' + y1 + ' C' + x1 + ',' + (y1+giua) + ' ' +
+           x2 + ',' + (y2-giua) + ' ' + x2 + ',' + y2,
+        'class': 'sd-c', 'data-tu': c.tu, 'data-den': c.den
+      }));
+    });
+    D.nut.forEach(function(n){
+      var g = el('g', {'class': 'sd-o', 'data-id': n.id});
+      g.appendChild(el('rect', {x: n.x, y: n.y, width: R, height: C}));
+      var t1 = el('text', {x: n.x + 7, y: n.y + 13, 'class': 's-so'});
+      t1.textContent = n.so + (n.het ? ' · HẾT' : '');
+      g.appendChild(t1);
+      var ten = n.ten.length > 26 ? n.ten.slice(0, 25) + '…' : n.ten;
+      var t2 = el('text', {x: n.x + 7, y: n.y + 27});
+      t2.textContent = ten;
+      g.appendChild(t2);
+      var t3 = el('text', {x: n.x + 7, y: n.y + 41, 'class': 's-het'});
+      t3.textContent = n.lc.length ? (n.lc.length + ' lựa chọn')
+                                   : (n.het ? 'kết chương' : 'hết nhánh');
+      g.appendChild(t3);
+      var t4 = el('text', {x: n.x + 7, y: n.y + 53, 'class': 's-het'});
+      t4.textContent = n.id;
+      g.appendChild(t4);
+      g.addEventListener('click', function(){ nhayToi(n.id); });
+      svg.appendChild(g);
+    });
+    toSang();
+  }
+
+  function toSang(){
+    var tren = {}, canhDi = {};
+    duong.forEach(function(id){ tren[id] = 1; });
+    for (var i = 0; i + 1 < duong.length; i++) canhDi[duong[i] + '>' + duong[i+1]] = 1;
+    Array.prototype.forEach.call(svg.querySelectorAll('.sd-c'), function(p){
+      var k = p.getAttribute('data-tu') + '>' + p.getAttribute('data-den');
+      p.setAttribute('class', 'sd-c' + (canhDi[k] ? ' di' : ''));
+    });
+    Array.prototype.forEach.call(svg.querySelectorAll('.sd-o'), function(g){
+      var id = g.getAttribute('data-id');
+      var lop = 'sd-o';
+      if (tren[id]) lop += ' di';
+      if (id === duong[duong.length - 1]) lop += ' dang';
+      g.setAttribute('class', lop);
+    });
+  }
+
+  function coDangCo(){
+    var co = {};
+    for (var i = 0; i + 1 < duong.length; i++){
+      var a = theo[duong[i]];
+      (a.lc || []).forEach(function(lc){
+        if (lc.den === duong[i+1]) (lc.co || []).forEach(function(c){ co[c] = 1; });
+      });
+    }
+    return co;
+  }
+
+  function veDuong(){
+    var cuoi = theo[duong[duong.length - 1]];
+    var vet = document.getElementById('sd-vet');
+    vet.innerHTML = '';
+    duong.forEach(function(id, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = (i + 1) + '. ' + (theo[id] ? theo[id].ten : id);
+      b.title = 'Cắt về bước này';
+      b.addEventListener('click', function(){ duong = duong.slice(0, i + 1); capNhat(); });
+      vet.appendChild(b);
+    });
+    document.getElementById('sd-buoc').textContent =
+      '(bước ' + duong.length + ' · ' + cuoi.id + ')';
+
+    var co = coDangCo();
+    var chon = document.getElementById('sd-chon');
+    chon.innerHTML = '';
+    if (!cuoi.lc.length){
+      var h = document.createElement('div');
+      h.className = 'sd-het';
+      h.textContent = cuoi.het ? '— HẾT CHƯƠNG —' : '— HẾT NHÁNH —';
+      chon.appendChild(h);
+    }
+    cuoi.lc.forEach(function(lc){
+      var thieu = (lc.khoa || []).filter(function(k){ return !co[k]; });
+      var b = document.createElement('button');
+      b.type = 'button';
+      var ten = document.createElement('span');
+      ten.textContent = lc.chu;
+      b.appendChild(ten);
+      (lc.co || []).forEach(function(c){
+        var s = document.createElement('span');
+        s.className = 'nhan-co';
+        s.textContent = '✦ ' + c;
+        b.appendChild(s);
+      });
+      if (thieu.length){
+        b.className = 'khoa';
+        var s2 = document.createElement('span');
+        s2.className = 'nhan-khoa';
+        s2.textContent = '🔒 cần cờ: ' + thieu.join(', ');
+        b.appendChild(s2);
+      } else {
+        b.addEventListener('click', function(){ duong.push(lc.den); capNhat(); });
+      }
+      chon.appendChild(b);
+    });
+
+    var hop = document.getElementById('sd-co');
+    hop.innerHTML = '';
+    Object.keys(co).forEach(function(c){
+      var s = document.createElement('span');
+      s.textContent = c;
+      hop.appendChild(s);
+    });
+  }
+
+  function locBai(){
+    var bat = document.getElementById('sd-loc-bai').checked;
+    var tren = {}, tong = 0, hien = 0;
+    duong.forEach(function(id){ tren[id] = 1; });
+    Array.prototype.forEach.call(document.querySelectorAll('.doan'), function(s){
+      tong++;
+      var an = bat && !tren[s.getAttribute('data-id')];
+      s.classList.toggle('doan-an', an);
+      if (!an) hien++;
+    });
+    var dem = document.getElementById('sd-dem');
+    dem.textContent = D.nut.length + ' đoạn · ' + D.canh.length + ' nhánh nối · ' +
+      D.nut.filter(function(n){ return n.lc.length > 1; }).length + ' điểm rẽ' +
+      (bat ? ' · đang hiện ' + hien + '/' + tong + ' đoạn' : '');
+  }
+
+  function capNhat(){
+    toSang();
+    veDuong();
+    locBai();
+    try { history.replaceState(null, '', '#duong=' + duong.join(',')); } catch (e) {}
+  }
+
+  function nhayToi(id){
+    var d = document.getElementById('doan-' + id);
+    if (!d) return;
+    document.getElementById('sd-loc-bai').checked = false;
+    locBai();
+    d.scrollIntoView({behavior: 'smooth', block: 'start'});
+    d.classList.remove('doan-nhay');
+    void d.offsetWidth;
+    d.classList.add('doan-nhay');
+  }
+
+  function datPhong(p){
+    thuPhong = Math.min(1.6, Math.max(0.35, p));
+    ve.style.width = (D.rong * thuPhong) + 'px';
+    ve.style.height = (D.cao * thuPhong) + 'px';
+    svg.style.transform = 'scale(' + thuPhong + ')';
+  }
+
+  function vuaKhung(){
+    var k = document.getElementById('sd-khung');
+    datPhong(Math.min(1, (k.clientWidth - 14) / D.rong));
+  }
+
+  Array.prototype.forEach.call(
+    document.querySelectorAll('.sd-congcu button'), function(b){
+      b.addEventListener('click', function(){
+        var v = b.getAttribute('data-sd');
+        if (v === 'thu') datPhong(thuPhong - 0.15);
+        else if (v === 'phong') datPhong(thuPhong + 0.15);
+        else if (v === 'vua') vuaKhung();
+        else if (v === 'dau'){ duong = [D.dau]; capNhat(); }
+      });
+    });
+  document.getElementById('sd-loc-bai').addEventListener('change', locBai);
+
+  var m = /#duong=([^&]+)/.exec(location.hash);
+  if (m){
+    var ds = m[1].split(',').filter(function(x){ return theo[x]; });
+    if (ds.length && ds[0] === D.dau){
+      var hop = [ds[0]];
+      for (var i = 1; i < ds.length; i++){
+        var a = theo[hop[hop.length - 1]];
+        if (!(a.lc || []).some(function(l){ return l.den === ds[i]; })) break;
+        hop.push(ds[i]);
+      }
+      duong = hop;
+    }
+  }
+
+  veSoDo();
+  veDuong();
+  locBai();
+  vuaKhung();
+})();
+</script>
 <h2>Hồi Mở</h2>
+<section class='doan' id='doan-c1_p01' data-id='c1_p01'>
 <h3>Tân xá Thất Huyền Môn — sáng <span class='id'>c1_p01</span></h3>
 <div class='tags'>Ảnh: tân xá, võ lâm, sáng</div>
 <p>Ta choàng tỉnh trên một tấm phản gỗ cứng, toàn thân ê ẩm như vừa bị ai đánh. Mùi cỏ khô, mùi mồ hôi, mùi thuốc bắc thoang thoảng trong căn phòng chật hẹp. Ngoài kia, tiếng người hô hào luyện võ vang đều đều, lẫn tiếng côn gỗ đập vào nhau chan chát.</p><p><em class='noi-tam'>Đây… là đâu?</em> Ta cố nhớ lại, nhưng ký ức hỗn độn như nước đục — chỉ còn một hình ảnh mờ nhòe của màn hình máy tính và tiếng còi xe ngoài cửa sổ.</p><p>“Tân đệ tử! Còn nằm đó à?”</p><p>Một gã đàn ông lực lưỡng đá tung cửa bước vào, tay cầm cây côn gỗ. Hắn mặc võ phục xanh, đai lưng thắt chặt, giọng oang oang. “Thất Huyền Môn không nuôi kẻ lười. Ra sân tập ngay! Trễ một khắc, ta đánh gãy chân ngươi đấy.”</p><p><em class='noi-tam'>Thất Huyền Môn.</em> Ta chưa từng nghe tên ấy, vậy mà trong lòng đã dâng lên một nỗi sợ lạnh buốt — như thể thân thể này đã biết nơi đây là đâu.</p><p>Rồi trước mắt ta, một dòng chữ mờ ảo hiện ra lơ lửng giữa không trung — như khắc bằng ánh sáng xanh lam, chỉ mình ta nhìn thấy:</p><p>👁️‍🗨️ 【 Hệ Thống · Nghịch Chuyển Càn Khôn 】 đã kích hoạt.</p><p>Ta sững người. <em class='noi-tam'>Hệ thống?</em> — cái thứ ta từng thấy trong mấy trò chơi, mấy cuốn truyện ở thế giới cũ?</p><p>Một giọng nói vô cảm vang lên trong đầu ta, đều đều như máy móc: “Ngươi đã xuyên qua. Từ nay, ta là hệ thống của ngươi.”</p><p>Ta đưa tay chạm vào dòng chữ — ngón tay xuyên thẳng qua, không chạm được gì. Nó chỉ tồn tại trong đầu ta. <em class='noi-tam'>Vậy là… ta thật sự đã rời khỏi thế giới cũ.</em></p><p><em class='noi-tam'>Thân thể này không phải của ta.</em> Nhưng ta đang sống trong nó, bằng xương bằng thịt. Ký ức của thân thể này ùa về từng mảnh: ta là tân đệ tử vừa trúng tuyển của Thất Huyền Môn — một môn phái võ lâm danh tiếng — nhưng thân thủ hạng bét, chỉ hơn kẻ mới học võ chút đỉnh.</p><p>Ta nghiến răng ngồi dậy. <em class='noi-tam'>Muốn sống, trước hết phải hiểu mình đang ở đâu.</em></p>
@@ -55,7 +327,9 @@ a{color:var(--seal)}
 <li>Ra sân tập, cố gắng hòa nhập với các sư huynh<div class='to'>→ c1_p02</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p02' data-id='c1_p02'>
 <h3>Sân tập Thất Huyền Môn — giữa ngày <span class='id'>c1_p02</span></h3>
 <div class='tags'>Ảnh: sân tập, đệ tử, ban ngày</div>
 <p>Sân tập rộng lớn, đất nện phẳng lì, hai bên cắm cờ xanh lam của môn phái. Hàng trăm đệ tử đang múa côn, đánh quyền, tiếng thở dốc vang khắp sân. Không khí nóng hừng hực như lò rèn.</p><p><em class='noi-tam'>Toàn là phàm nhân luyện võ.</em> Ta nhận ra điều đó ngay — không một ai tỏa ra linh khí. Ta biết thế gian này có tu tiên, bởi ta đã đọc về nó; nhưng Thất Huyền Môn chỉ là một môn phái võ lâm phàm tục, chốn giang hồ thuần túy, cách xa tiên đạo một trời.</p><p>Ở góc sân, một thanh niên gầy gò, áo vải thô, đang lặng lẽ luyện một bài quyền. Động tác của y không đẹp, nhưng mắt y sắc như dao, không hề rời khỏi mục tiêu. Ta chợt khựng lại — dáng người ấy, ánh mắt ấy, ta đã gặp trong từng trang truyện. <em class='noi-tam'>Hàn Lập.</em></p><p>👁️‍🗨️ 【Hệ thống】“Đúng vậy. Kẻ sẽ đứng trên đỉnh của thế gian này.”</p><p><em class='noi-tam'>Hàn Lập.</em> Ta siết chặt tay, cố giữ vẻ mặt bình thản. Kẻ mà ta từng đọc, từng biết trước từng bước đi — giờ đang đứng cách ta vài chục bước chân, lặng lẽ luyện quyền như bao kẻ vô danh khác.</p><p>“Nghe chưa? Dã Lang Bang sắp đánh tới,” — một đệ tử bên cạnh thì thào — “Chúng dòm ngó môn ta mấy tháng nay rồi. Nghe đâu nửa tháng nữa là chúng kéo tới.”</p><p>“Suỵt! Muốn chết à?” — kẻ khác bịt miệng hắn. “Để sư phụ nghe được, cả hai đứa bị phạt quỳ đấy.”</p><p><em class='noi-tam'>Nửa tháng.</em> Ta nuốt khan. Nửa tháng để một kẻ hạng bét như ta tìm đường sống — hoặc là chết trong trận đại chiến đầu tiên.</p>
@@ -67,7 +341,9 @@ a{color:var(--seal)}
 <li>Lân la hỏi chuyện, dò la tin tức Dã Lang Bang<div class='to'>→ c1_p05</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p03' data-id='c1_p03'>
 <h3>Sân tập — bị chèn ép <span style='color:#a8352a;font-size:13px'>· ĐƯỜNG ①</span> <span class='id'>c1_p03</span></h3>
 <div class='tags'>Ảnh: sân tập, chèn ép, nhục nhã</div>
 <p>Ta đứng vào hàng, bắt chước các sư huynh múa côn. Nhưng tay chân ta vụng về, côn gỗ đập vào đâu cũng trật, mấy lần suýt đánh trúng người bên cạnh.</p><p>“Nhìn kìa, tên tân đệ tử!” — một gã to con cười nhạo — “Đánh côn mà như búa đập ruồi. Môn ta năm nay tuyển được cái thứ gì vậy?”</p><p>Đám đệ tử xung quanh cười ồ lên. Mặt ta nóng ran.</p><p>Gã to con tiến tới, đẩy mạnh vai ta một cái. Ta loạng choạng ngã ngồi xuống đất, côn gỗ văng ra xa. “Nghe cho rõ,” — hắn cúi sát mặt ta — “Mấy ngày tới động thủ với Dã Lang Bang, ngươi cứ nấp sau lưng ta. Đừng có mà liều, chết rồi lại phiền.”</p><p>Hắn cười khẩy. Ta ngồi dưới đất, hai tay siết chặt. Máu nóng bốc lên mặt. <em class='noi-tam'>Nuốt nhục, hay cãi lại?</em></p>
@@ -77,7 +353,9 @@ a{color:var(--seal)}
 <li>Cãi lại, dù biết mình sẽ thua<div class='to'>→ c1_p03c</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p03b' data-id='c1_p03b'>
 <h3>Tân xá — luyện lén trong đêm <span style='color:#a8352a;font-size:13px'>· ĐƯỜNG ①</span> <span class='id'>c1_p03b</span></h3>
 <div class='tags'>Ảnh: luyện võ, đêm, quyết tâm</div>
 <p>Ta cúi đầu, không đáp. Nhục thì nhục, nhưng cãi lại chỉ chuốc thêm đau. Ta lồm cồm bò dậy, nhặt cây côn gỗ, lặng lẽ bước ra khỏi sân.</p><p>Đêm ấy, khi cả tân xá đã ngủ, ta lén ra sân sau, chỗ khuất nhất, tập lại bài quyền mà ban ngày ta đã nhìn lén các sư huynh múa. Không ai chỉ, ta chỉ bắt chước — sai thì sửa, ngã thì đứng lên.</p><p>Một đêm, hai đêm, ba đêm. Tay chân ta rã rời, nhưng từng chiêu một dần vào nếp. Đến đêm thứ tư, ta bỗng nhận ra mình đã đánh trọn một bài mà không trật nhịp nào.</p><p><em class='noi-tam'>Thất Huyền quyền.</em> Ta nhớ tên bài quyền ấy — bài nhập môn của Thất Huyền Môn. Với kẻ khác, nó chỉ là sơ đẳng. Với ta, nó là thứ đầu tiên ta thật sự nắm được bằng mồ hôi của mình.</p><p>Ta nắm chặt tay, cảm nhận sức lực đã khác trước. <em class='noi-tam'>Ít ra, lần này ta không còn tay không.</em></p>
@@ -86,7 +364,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ mở cờ: hoc_that_huyen_quyen; học: Thất Huyền quyền</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p03c' data-id='c1_p03c'>
 <h3>Sân tập — cãi lại <span style='color:#a8352a;font-size:13px'>· ĐƯỜNG ①</span> <span class='id'>c1_p03c</span></h3>
 <div class='tags'>Ảnh: cãi lại, nhục nhã, bản lĩnh</div>
 <p>“Ta không núp sau lưng ai cả,” — ta nói, giọng run nhưng mắt không cúi.</p><p>Gã to con sững lại một thoáng, rồi mặt hắn đỏ bừng. “Láo!” — hắn vung tay tát ta một cái như trời giáng. Ta ngã dúi xuống, khóe miệng bật máu.</p><p>“Tân đệ tử mà dám cãi!” — hắn đá thêm một cái — “Để xem ngươi trụ được mấy ngày.”</p><p>Đám đông xung quanh im phăng phắc. Không ai đỡ ta, nhưng cũng không ai cười nữa. Trong mắt vài người, ta thoáng thấy một tia khác lạ — không phải thương hại, mà là chút gì đó giống sự nể.</p><p>Hắn bỏ đi. Ta gượng ngồi dậy, lau máu nơi khóe miệng. <em class='noi-tam'>Đau. Nhưng ít ra, ta đã không cúi đầu.</em></p><p>Đêm ấy, ta lén ra sân sau luyện lại bài quyền nhập môn đã nhìn lén ban ngày. Đau thì đau, nhưng ta luyện tới khi trọn bài. <em class='noi-tam'>Thất Huyền quyền.</em> Lần đầu tiên, ta nắm được một thứ bằng chính mình.</p>
@@ -95,7 +375,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ mở cờ: hoc_that_huyen_quyen, khong_khuat_phuc; học: Thất Huyền quyền</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p03d' data-id='c1_p03d'>
 <h3>Sân sau — đêm, dưới gốc cổ thụ <span style='color:#a8352a;font-size:13px'>· ĐƯỜNG ①</span> <span class='id'>c1_p03d</span></h3>
 <div class='tags'>Ảnh: sân sau, đêm, ánh sáng lạ</div>
 <p>Mấy đêm sau, ta luyện tới khi trăng lên đỉnh đầu. Sân sau vắng lặng, chỉ có tiếng dế và hơi sương lạnh.</p><p>Giữa lúc thu quyền, ta chợt thấy một vệt sáng mờ nhạt lóe lên dưới gốc cổ thụ già — chỗ rễ cây xù xì nổi lên khỏi mặt đất. Ánh sáng ấy không phải ánh trăng, cũng không phải đom đóm. Nó xanh lạnh, chớp một cái rồi tắt.</p><p><em class='noi-tam'>Cái gì vậy?</em> Ta đứng lặng, tim đập nhanh. Trong môn, đêm nào cũng có kẻ canh gác — nếu bị bắt gặp lục lọi quanh gốc cây, ta chắc chắn bị đuổi.</p><p>Ta quỳ xuống, gạt lớp lá mục. Đất mềm, tơi như vừa được ai xới. Móng tay ta cào xuống vài tấc, chạm phải một vật lạnh buốt — cứng như đá mà trơn như ngọc.</p><p>Một khối ngọc cốt nằm sâu dưới rễ cây, ánh sáng mờ nhạt chớp lên rồi tắt. Thoáng một cái, ta thấy trong đó có bóng người — dáng nữ, tóc dài buông, nhưng mờ quá, không kịp nhìn rõ. Rồi khối ngọc *<em class='noi-tam'>ấm lên</em>* trong lòng bàn tay ta, nóng dần như có mạch máu riêng.</p><p><em class='noi-tam'>Thứ này… không phải phàm vật.</em> Ta ngồi bệt xuống đất lạnh, ôm khối ngọc trong tay, trong lòng mừng sợ lẫn lộn.</p><p>👁️‍🗨️ 【Hệ thống】“Cơ duyên… đã tới.”</p>
@@ -106,8 +388,10 @@ a{color:var(--seal)}
 <li>Hoảng hốt chôn trả lại — thứ này quá tà dị<div class='to'>→ c1_p03e</div>
 </li>
 </ol></div>
+</section>
 <hr>
 <h2>Hồi Thân</h2>
+<section class='doan' id='doan-c1_p03e' data-id='c1_p03e'>
 <h3>Sân sau — chôn trả lại <span style='color:#a8352a;font-size:13px'>· ĐƯỜNG ①</span> <span class='id'>c1_p03e</span></h3>
 <div class='tags'>Ảnh: sân sau, đêm, trăn trở</div>
 <p>Ta vội vàng lấp đất lại, tay run đến mức lá mục văng cả ra ngoài. <em class='noi-tam'>Không phải của ta. Không nên dính vào.</em> Ta tự nhủ, rồi lặng lẽ quay về tân xá.</p><p>Đêm ấy, ta nằm co ro trên phản gỗ, mắt nhắm mà lòng không yên. Vừa chợp được một chút, ta đã thấy vệt sáng xanh dưới gốc cổ thụ chớp lên như đang gọi tên ta. Rồi một giọng nữ rất khẽ, mềm như tơ, luồn vào giấc ngủ: “Ngươi… đã chạm vào ta rồi. Đừng bỏ ta lại.”</p><p>Ta choàng tỉnh. Áo ướt đẫm mồ hôi, tay vẫn còn run. <em class='noi-tam'>Không thể nào.</em> Nhưng tiếng gọi ấy vẫn vang vọng trong đầu, dai dẳng như mùi hương chưa tan.</p><p>Ta không sao ngủ lại được. Càng cố quên, chân ta càng như tự kéo về phía sân sau — nơi gốc cổ thụ già đứng im giữa bóng tối, chờ ta như thể nó chưa từng bị ai đào lên.</p><p>Ta quỳ xuống, đào lại chỗ cũ. Đất vẫn tơi như vừa được ai xới. Khối ngọc nằm đó, ánh sáng mờ nhạt như đang thở. Lần này, ta không chôn nữa.</p>
@@ -116,7 +400,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ mở cờ: co_ngoc_cot; nhận: Ngọc cốt bí ẩn</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p04' data-id='c1_p04'>
 <h3>Vườn thuốc phía sau môn <span style='color:#a8352a;font-size:13px'>· ĐƯỜNG ②</span> <span class='id'>c1_p04</span></h3>
 <div class='tags'>Ảnh: vườn thuốc, thảo dược, yên tĩnh</div>
 <p>Vườn thuốc của Thất Huyền Môn nằm ở góc khuất sau núi, cách biệt hẳn sân tập ồn ào. Mùi cam thảo, mùi đương quy, mùi đất ẩm quyện vào nhau, dịu mũi đến lạ.</p><p>Ta men theo luống dược, vừa đi vừa nhìn. Không có linh thảo gì ở đây — chỉ toàn thuốc bắc phàm trần, thứ mà người thường dùng để trị thương cảm mạo. <em class='noi-tam'>Đúng là chốn phàm nhân.</em></p><p>Rồi ta chợt dừng lại. Ở góc vườn, một ông lão áo xám đang ngồi bó thuốc, động tác chậm rãi mà chuẩn xác. Thấy ta, ông ngước lên — đôi mắt già nua nhưng sáng lạ thường.</p><p>“Tân đệ tử?” — ông hỏi, giọng khàn khàn. “Ta là Mạc Đại Phu, coi sóc vườn thuốc này.”</p><p><em class='noi-tam'>Mạc Đại Phu.</em> 👁️‍🗨️ 【Hệ thống】“Sư phụ của Hàn Lập. Kẻ sẽ truyền cho hắn Trường Xuân Công.”</p><p>Ta cố giữ vẻ mặt bình thản, cúi chào. “Vãn bối bị thương nhẹ khi luyện võ, muốn xin ít thuốc.”</p><p>Mạc Đại Phu nhìn ta một lúc lâu, rồi khẽ gật đầu. “Thuốc thì có. Nhưng ta thấy ở ngươi… có thứ gì đó khác thường.”</p>
@@ -126,7 +412,9 @@ a{color:var(--seal)}
 <li>Không dám hỏi nhiều, im lặng phụ ông<div class='to'>→ c1_p04b</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p04a' data-id='c1_p04a'>
 <h3>Vườn thuốc — hỏi thẳng <span style='color:#a8352a;font-size:13px'>· ĐƯỜNG ②</span> <span class='id'>c1_p04a</span></h3>
 <div class='tags'>Ảnh: vườn thuốc, Mạc Đại Phu, cảnh giác</div>
 <p>Ta không kìm được. “Tiền bối thấy ở vãn bối… điều gì khác thường?”</p><p>Mạc Đại Phu ngừng tay bó thuốc. Ông nhìn ta một lúc lâu, ánh mắt già nua mà sâu như giếng cổ. “Ta làm y mấy chục năm,” — ông chậm rãi nói — “Người bị thương thì ta nhìn ra ngay. Nhưng ngươi… không giống kẻ bị thương.”</p><p>Ta nuốt khan, không dám hỏi thêm. Ông cũng không nói gì nữa, chỉ lặng lẽ bó tiếp nắm thuốc trong tay. Ta đành ngồi xuống bên cạnh, phụ ông bó thuốc.</p>
@@ -135,7 +423,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ mở cờ: mac_dai_phu_de_y</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p04b' data-id='c1_p04b'>
 <h3>Vườn thuốc — im lặng <span style='color:#a8352a;font-size:13px'>· ĐƯỜNG ②</span> <span class='id'>c1_p04b</span></h3>
 <div class='tags'>Ảnh: vườn thuốc, Mạc Đại Phu, kín đáo</div>
 <p>Ta cúi đầu, không dám hỏi thêm. Ở chốn môn phái này, biết quá nhiều chưa chắc đã là chuyện tốt.</p><p>“Đa tạ tiền bối,” — ta nói, rồi đứng lặng chờ.</p><p>Mạc Đại Phu nhìn ta thêm một lát, rồi khẽ gật gù — như hài lòng vì ta không hỏi. Ông cúi xuống bó tiếp nắm thuốc. Ta lặng lẽ ngồi xuống bên cạnh, phụ ông nhặt lá.</p>
@@ -144,7 +434,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ mở cờ: mac_dai_phu_an_tuong</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p06' data-id='c1_p06'>
 <h3>Vườn thuốc — Mạc Đại Phu và khối ngọc <span style='color:#a8352a;font-size:13px'>· ĐƯỜNG ②</span> <span class='id'>c1_p06</span></h3>
 <div class='tags'>Ảnh: vườn thuốc, Mạc Đại Phu, khối ngọc</div>
 <p>Ta cùng Mạc Đại Phu ngồi bó thuốc. Ông lão nói chuyện rời rạc, khi thì về thời tiết, khi thì về mấy vị thuốc quý, nhưng ánh mắt thì cứ nhìn ta như muốn soi thấu điều gì.</p><p>“Ngươi tới đây tự nguyện à?” — ông hỏi. “Không ai dẫn tới sao?”</p><p>“Vãn bối tự tới dự tuyển,” — ta đáp. “Không có người thân.”</p><p>Mạc Đại Phu khẽ gật gù, không nói thêm. Ông đứng dậy, chỉ vào góc vườn: “Chỗ đó có mấy luống cỏ dại, ngươi nhổ giúp ta. Tay chân lanh lẹ chút.”</p><p>Ta cúi xuống nhổ cỏ. Móng tay ta cào vào lớp rêu ẩm, rồi bỗng chạm phải một vật cứng, nhẵn và lạnh — không giống đá cuội trong vườn chút nào. Ta giật mình rụt tay lại.</p><p>Dưới lớp rêu ấy là một khối ngọc, ánh sáng bên trong chớp lên một cái rồi tắt. Ta kịp thấy một bóng nữ mờ ảo, tóc dài, rồi nó tan đi như hơi nước. Ngay sau đó, khối ngọc *<em class='noi-tam'>ấm lên</em>* trong tay ta, ấm một cách lạ lùng giữa buổi sớm còn sương.</p><p>Ta vội liếc về phía Mạc Đại Phu. Ông lão vẫn cúi bó thuốc, tay thoăn thoắt, mặt không đổi sắc. <em class='noi-tam'>Ông ấy không cảm nhận được… hay là giả vờ không cảm nhận?</em></p><p><em class='noi-tam'>Thứ này… không phải phàm vật.</em> Ta vội lấp đất lại, che nó đi.</p><p>👁️‍🗨️ 【Hệ thống】“Cơ duyên… đã tới.”</p>
@@ -155,7 +447,9 @@ a{color:var(--seal)}
 <li>Hoảng hốt chôn trả lại — thứ này quá tà dị<div class='to'>→ c1_p06b</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p06b' data-id='c1_p06b'>
 <h3>Vườn thuốc — chôn trả lại <span style='color:#a8352a;font-size:13px'>· ĐƯỜNG ②</span> <span class='id'>c1_p06b</span></h3>
 <div class='tags'>Ảnh: vườn thuốc, đêm, trăn trở</div>
 <p>Ta vội vàng lấp đất lại, tay run đến mức rêu văng cả ra ngoài. <em class='noi-tam'>Không phải của ta. Không nên dính vào.</em> Ta tự nhủ như vậy, rồi cúi đầu bó thuốc tiếp cho xong, không dám nhìn về phía luống cỏ.</p><p>Mạc Đại Phu rời vườn khi trời sẩm tối. Ta cũng lặng lẽ trở về tân xá. Nhưng đêm ấy, mùi cam thảo và đương quy cứ vương mãi nơi mũi, trộn lẫn với một mùi lạ khác — mùi hoa đêm ngọt mà lạnh, thứ mùi ta ngửi thấy đúng lúc chạm vào khối ngọc.</p><p>Ta trằn trọc tới nửa đêm. Trong cơn mơ màng, ta thấy mình ngồi giữa vườn thuốc, tay bới đất, còn Mạc Đại Phu đứng sau lưng lặng nhìn — nhưng khi ta quay lại thì chẳng có ai.</p><p>Ta bật dậy, mồ hôi ướt trán. <em class='noi-tam'>Ông ấy có biết không?</em> Câu hỏi ấy day dứt hơn cả nỗi sợ. Rồi chân ta đã tự bước ra khỏi tân xá, về phía vườn thuốc.</p><p>Ta quỳ xuống luống cỏ, đào lên. Khối ngọc vẫn nằm đó, ánh sáng mờ nhạt như đang chờ. Lần này, ta không chôn nữa.</p>
@@ -164,7 +458,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ mở cờ: co_ngoc_cot; nhận: Ngọc cốt bí ẩn</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p05' data-id='c1_p05'>
 <h3>Quán nước đầu trấn — dò tin <span style='color:#a8352a;font-size:13px'>· ĐƯỜNG ③</span> <span class='id'>c1_p05</span></h3>
 <div class='tags'>Ảnh: quán nước, dò tin, giang hồ</div>
 <p>Ta lân la tới quán nước đầu trấn, nơi khách giang hồ tụ tập. Chỉ cần mấy đồng bạc lẻ cuối cùng trong túi, ta được ngồi ở góc tối và nghe ngóng.</p><p>“Dã Lang Bang dạo này động tĩnh lạ lắm,” — một gã đàn ông râu quai nón hạ giọng. “Chúng kéo tới mấy trăm người, dòm ngó Thất Huyền Môn suốt mấy tháng rồi. Cầm đầu là Hùng Bá — tay đao nặng trịch, nổi tiếng tàn độc.”</p><p><em class='noi-tam'>Hùng Bá.</em> Ta khắc cái tên ấy vào lòng. Biết tên đầu lĩnh, có khi tới lúc nguy cấp lại dùng được.</p><p>“Suỵt!” — kẻ bên cạnh huých tay hắn. “Nói bậy mất mạng như chơi.”</p><p>“Nghe nói trong môn có một gã đệ tử gầy gò, ít nói, mà mấy vị sư phụ để mắt lắm,” — gã râu quai nón nói tiếp. “Hình như tên là Hàn gì đó…”</p><p><em class='noi-tam'>Hàn Lập.</em> Ta cúi mặt vào chén nước. Ngay cả kẻ ngoài môn cũng để ý tới hắn — trong khi ta thì chẳng ai nhớ mặt. <em class='noi-tam'>Ta phải tự tìm đường cho mình.</em></p><p>“Mà này,” — gã râu quai nón hạ giọng, như nói với chính mình — “nghe đâu sau hậu sơn có cái khe núi lạ lắm. Đêm đêm có ánh sáng xanh chớp lên. Mấy kẻ tò mò tới đó rồi… chẳng ai kể lại được gì.”</p><p><em class='noi-tam'>Ánh sáng xanh.</em> Ta khẽ nhíu mày. Giữa lúc môn ta sắp bị đánh tới nơi, một chuyện lạ như vậy… biết đâu lại là cơ hội của kẻ chẳng còn gì để mất.</p><p>Ta đứng dậy, tính tiền nước. Đêm nay, ta sẽ tới khe núi sau hậu sơn xem thử.</p>
@@ -173,7 +469,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ mở cờ: biet_dau_linh</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p05b' data-id='c1_p05b'>
 <h3>Hậu sơn — khe núi đêm, theo lời đồn <span style='color:#a8352a;font-size:13px'>· ĐƯỜNG ③</span> <span class='id'>c1_p05b</span></h3>
 <div class='tags'>Ảnh: hậu sơn, khe núi, đêm</div>
 <p>Đêm buông xuống, ta lẻn ra khỏi tân xá, theo con đường mòn vòng ra sau hậu sơn. Trăng lưỡi liềm treo thấp, đủ soi những phiến đá xám nằm rải rác ven đường.</p><p>Khe núi nằm khuất sau một vách đá, hẹp và sâu, quanh năm ẩm ướt. Ta đứng trên miệng khe, lắng nghe. Gió lùa qua khe đá nghe như tiếng ai đó thở dài.</p><p>Rồi ta thấy nó — một vệt sáng xanh mờ nhạt chớp lên từ đám rêu ướt nơi vách khe, chớp một cái rồi tắt. Ta nín thở, men theo vách đá tới chỗ ấy.</p><p>Đất chỗ đó tơi xốp lạ thường, như có bàn tay nào vừa xới lên rồi lấp vội. Ta quỳ xuống, bới từng lớp rêu. Đào tới gang tay thứ ba, đầu ngón ta chạm một vật lạnh buốt, nhẵn bóng không giống sỏi đá.</p><p>Trong hốc đất ấy có một khối ngọc, bên trong mờ mờ một dáng người. Ta còn chưa kịp định thần thì nó đã *<em class='noi-tam'>ấm lên</em>* trong lòng bàn tay, ấm như hơi thở của một người đang ngủ.</p><p><em class='noi-tam'>Không phải đồ phàm trần.</em> Ta ngồi giữa khe núi tối om, hai tay ôm khối ngọc, nghe rõ tiếng tim mình đập.</p><p>👁️‍🗨️ 【Hệ thống】“Cơ duyên… đã tới.”</p>
@@ -184,7 +482,9 @@ a{color:var(--seal)}
 <li>Hoảng hốt chôn trả lại — thứ này quá tà dị<div class='to'>→ c1_p05c</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p05c' data-id='c1_p05c'>
 <h3>Hậu sơn — chôn trả lại <span style='color:#a8352a;font-size:13px'>· ĐƯỜNG ③</span> <span class='id'>c1_p05c</span></h3>
 <div class='tags'>Ảnh: hậu sơn, khe núi, trăn trở</div>
 <p>Ta vội vàng lấp đất lại, tay run đến mức rêu văng cả ra ngoài. <em class='noi-tam'>Không phải của ta. Không nên dính vào.</em> Ta tự nhủ, rồi men theo vách đá trở về tân xá.</p><p>Đêm ấy, ta không sao ngủ được. Gió lùa qua khe cửa nghe như tiếng ai đó thở dài — đúng cái âm thanh ta đã nghe nơi miệng khe núi. Mỗi cơn gió qua, lòng ta lại nặng thêm một chút, như có sợi dây vô hình buộc ta vào chỗ ấy.</p><p>Ta trở mình, đếm từng nhịp thở. <em class='noi-tam'>Chỉ là trùng hợp. Chỉ là tiếng gió.</em> Nhưng tới khi trăng xuống thấp, ta đã đứng dậy, mở cửa, lẻn ra ngoài mà không nhớ mình quyết định từ lúc nào.</p><p>Con đường mòn ra hậu sơn đêm ấy sao mà ngắn. Khe núi vẫn hẹp, vẫn sâu, vẫn lạnh như nuốt chửng tiếng bước chân. Ta quỳ xuống chỗ vách đá, đào bới.</p><p>Khối ngọc vẫn nằm nguyên đó, ánh sáng mờ nhạt như đang đợi. Lần này, ta không chôn nữa.</p>
@@ -193,7 +493,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ mở cờ: co_ngoc_cot; nhận: Ngọc cốt bí ẩn</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p07' data-id='c1_p07'>
 <h3>Tân xá — đêm, khối ngọc phát sáng <span class='id'>c1_p07</span></h3>
 <div class='tags'>Ảnh: tân xá, đêm, ngọc phát sáng</div>
 <p>Đêm buông xuống, tân xá chìm vào im lặng. Ta nằm trên phản gỗ, đợi cho mọi người ngủ hết, rồi mới lấy khối ngọc ra.</p><p>Dưới ánh đèn dầu leo lét, nó chợt sáng lên — không phải thứ ánh sáng phản chiếu, mà là ánh sáng từ bên trong. Khối ngọc ấm dần, như có mạch đập riêng.</p><p><em class='noi-tam'>Ngươi… là gì?</em></p><p>Rồi bóng người trong ngọc cốt hiện ra rõ hơn. Một dáng nữ, tóc dài buông xuống, thân hình như được khắc từ ánh trăng. Nàng không phải tàn hồn mờ ảo — mà là da thịt thật, sống động đến mức ta nghe được cả hơi thở.</p><p>Cùng lúc ấy, một mùi hương lạ len vào mũi ta — mùi hoa đêm, ngọt mà lạnh, như thứ hoa chỉ nở khi trăng lên. Ta chưa từng ngửi thấy mùi ấy ở đâu. Về sau ta mới biết: mỗi lần nàng hiện thân, mùi hoa đêm ấy lại theo nàng mà tới.</p><p>Ta sững người, tim đập đến nghẹn cổ. <em class='noi-tam'>Cái này… không thể là thật.</em></p><p>👁️‍🗨️ 【Hệ thống】“Hợp Hoan Tông. Phân thân. Bị phong ấn ngàn năm.”</p><p>Một giọng nữ vang lên, mềm như tơ, nhưng lạnh như băng: “Ngươi… cuối cùng cũng tới rồi.”</p>
@@ -203,7 +505,9 @@ a{color:var(--seal)}
 <li>Im lặng quan sát, chờ nàng nói tiếp<div class='to'>→ c1_p08_1</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p08_1' data-id='c1_p08_1'>
 <h3>Tân xá — đêm, khối ngọc phát sáng <span class='id'>c1_p08_1</span></h3>
 <div class='tags'>Ảnh: ngọc cốt, đối thoại, bí ẩn</div>
 <p>Ta không lùi, cũng không hỏi. Ta ngồi im, khối ngọc trên lòng bàn tay, mắt không rời bóng người trong ấy.</p><p>Nàng cũng không nói. Hai bên im, và trong cái im ấy, khối ngọc sáng lên nhấp nháy như có mạch đập.</p><p>Rồi nàng nghiêng đầu.</p><p>“Ngươi không sợ người,” — nàng nói, giọng như rót mật. — “Ta đợi ngươi hỏi, mà ngươi ngồi im. Người ta thường thấy lạ thì hỏi trước.”</p><p>“Ta không biết phải hỏi gì.” — ta nói thật.</p><p>“Vậy thì để ta mở lời.” — Nàng nhìn ta, mắt sáng lên. — “Ngươi có biết mình đang cầm thứ gì trong tay không?”</p>
@@ -211,7 +515,9 @@ a{color:var(--seal)}
 <li>Nghe nàng nói<div class='to'>→ c1_p08</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p08_0' data-id='c1_p08_0'>
 <h3>Tân xá — đêm, khối ngọc phát sáng <span class='id'>c1_p08_0</span></h3>
 <div class='tags'>Ảnh: ngọc cốt, đối thoại, bí ẩn</div>
 <p>Ta lùi lại một bước, lưng chạm vào vách gỗ.</p><p>“Ngươi… ngươi là ai? Sao lại ở trong khối ngọc này?”</p><p>Nàng không bước ra khỏi khối ngọc, chỉ nghiêng đầu nhìn ta. Đôi mắt nàng sáng như sao, nhưng sâu hun hút như vực thẳm.</p><p>“Ngươi hỏi ta trước à.” — Nàng khẽ cười, một nụ cười không ấm. — “Kẻ lạc vào đây thường sợ đến mức không hỏi được gì.”</p>
@@ -219,7 +525,9 @@ a{color:var(--seal)}
 <li>Nghe nàng nói<div class='to'>→ c1_p08</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p08' data-id='c1_p08'>
 <h3>Ngọc cốt — người trong ngọc <span class='id'>c1_p08</span></h3>
 <div class='tags'>Ảnh: ngọc cốt, đối thoại, bí ẩn</div>
 <p>Ta chưa kịp trả lời, nàng đã hỏi ngược. “Trước hết — ngươi là ai?” — nàng nói, rồi khẽ nhíu mày, như đang lắng nghe thứ gì đó trong ta. “Lạ thật… Hồn phách ngươi không giống người ở đây. Nó sạch — sạch đến lạ. Như thể ngươi vừa mới sinh ra, mà cũng như thể… đã sống ở một nơi rất xa.”</p><p><em class='noi-tam'>Nàng cảm nhận được.</em> Tim ta đập mạnh. <em class='noi-tam'>Nhưng nàng chỉ biết hồn ta khác thường — nàng không biết ta từ đâu tới. Không được để nàng biết.</em></p><p>Ta cúi mặt, giấu ánh mắt. “Ta… không nhớ rõ. Từ lúc tỉnh dậy, ký ức ta hỗn độn như nước đục.”</p><p>Nàng im lặng một lúc lâu, rồi khẽ cười. Nụ cười ấy không ấm, mà như lưỡi dao cắt qua không khí. “Giấu cũng được. Ta không cần biết ngươi từ đâu. Ta chỉ cần biết ngươi có ích cho ta hay không.”</p><p>“Còn ngươi?” — ta siết chặt khối ngọc — “Ngươi là thứ gì?”</p><p>“Ta là Tuyết Cơ,” — nàng nói, giọng như rót mật — “Phân thân của một nữ tu Hợp Hoan Tông. Bị phong ấn trong khối ngọc này ngàn năm. Và ta… cần ngươi.”</p>
@@ -229,7 +537,9 @@ a{color:var(--seal)}
 <li>Hỏi thẳng: “Ngươi muốn gì ở ta?”<div class='to'>→ c1_p09</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p08b' data-id='c1_p08b'>
 <h3>Ngọc cốt — cảnh giác <span class='id'>c1_p08b</span></h3>
 <div class='tags'>Ảnh: ngọc cốt, cảnh giác, chữa lành</div>
 <p>“Cần ta?” — ta cười gằn, dù trong lòng lạnh toát. “Ta mới xuyên tới đây, chưa gì đã tin một thứ ở trong ngọc? Ngươi tưởng ta ngốc à?”</p><p>Tuyết Cơ không giận. Nàng chỉ đưa bàn tay lên, và khối ngọc trong tay ta nóng ran. Một luồng khí ấm chảy dọc cánh tay ta, rồi tới tận tim.</p><p>Ta giật mình nhìn xuống. Vết bầm nơi vai — dấu vết của mấy ngày đầu ở cái môn phái này — đang mờ dần, da thịt lành lại. <em class='noi-tam'>Nàng… đang chữa cho ta?</em></p><p>“Nếu ta muốn hại ngươi,” — nàng nói, giọng nhẹ như không — “thì ngươi đã chết từ lúc chạm vào ngọc.”</p><p>Ta cứng họng. Nàng nói đúng. Nếu nàng là tà vật, ta đã không còn đứng đây.</p><p>Ta buông khối ngọc xuống lòng bàn tay, thở dài. “Được. Nói đi. Ngươi muốn gì?”</p>
@@ -237,7 +547,9 @@ a{color:var(--seal)}
 <li>Nghe nàng nói rõ thân phận và điều kiện<div class='to'>→ c1_p09</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p09' data-id='c1_p09'>
 <h3>Ngọc cốt — Tuyết Cơ giới thiệu thân phận <span class='id'>c1_p09</span></h3>
 <div class='tags'>Ảnh: Tuyết Cơ, Hợp Hoan Tông, song tu</div>
 <p>“Ngươi đã biết ta là ai rồi,” — nàng nói, giọng như kể một câu chuyện đã cũ ngàn năm — “Nhưng ngươi chưa biết Hợp Hoan Tông là gì. Một trong những tông môn song tu nổi tiếng nhất Cửu Châu.”</p><p>“Song tu?” — ta nhíu mày.</p><p>Nàng khẽ cười, tiếng cười như chuông bạc. “Đừng vội nghĩ bậy. Song tu là đạo — cách hai người tu luyện cùng nhau, lấy dương bổ âm, lấy âm dưỡng dương. Và với ta, nó còn là cách duy nhất để hồi phục.”</p><p>“Ngàn năm trước,” — nàng nói tiếp, ánh mắt xa xăm — “ta bị kẻ thù ám toán, nguyên thần tan vỡ. Chỉ còn một phân thân bị nhốt trong khối ngọc cốt này. Muốn khôi phục, ta phải *<em class='noi-tam'>song tu với ngươi</em>* — hút dương khí của ngươi để vá lại nguyên thần. Không có cách nào khác.”</p><p>Ta nuốt khan. <em class='noi-tam'>Song tu với một kẻ trong ngọc.</em></p><p>“Khế ước gì?” — ta hỏi, trong lòng vừa sợ vừa tò mò.</p><p>“Khế ước nô lệ,” — nàng nói, và lần đầu tiên trong mắt nàng lóe lên một tia sắc lạnh — “Ngươi làm chủ, ta làm tớ. Ngươi cho ta mượn dương khí để khôi phục, ta dạy ngươi tu luyện. Một đổi một.”</p><p>“Tu luyện?” — ta sửng sốt. “Nhưng… đây là môn phái võ lâm. Trong môn không ai tu tiên cả.”</p><p>“Đúng vậy,” — nàng nghiêng người tới gần, hơi thở thơm mùi hoa đêm phả vào mặt ta — “Cho nên đây sẽ là bí mật của riêng ngươi. Giống như kẻ gầy gò kia vậy — ta ngửi được mùi lạ trên hắn, dù hắn giấu kín đến đâu.”</p><p><em class='noi-tam'>Hàn Lập.</em> Ta giật mình. Nàng đã đánh hơi ra hắn.</p><p>“Thế nào?” — nàng hỏi, giọng vẫn nhẹ như tơ. “Dám ký không?”</p>
@@ -247,7 +559,9 @@ a{color:var(--seal)}
 <li>Do dự: “Ta cần biết rõ hơn — ngươi sẽ đòi gì?”<div class='to'>→ c1_p09b</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p09b' data-id='c1_p09b'>
 <h3>Ngọc cốt — điều kiện khế ước <span class='id'>c1_p09b</span></h3>
 <div class='tags'>Ảnh: Tuyết Cơ, khế ước, điều kiện</div>
 <p>“Ta cần biết rõ,” — ta nói, dù giọng đã run — “Ngươi sẽ đòi gì ở ta? Mạng? Hồn? Hay thứ gì tệ hơn?”</p><p>Tuyết Cơ nhìn ta, trong mắt có chút hứng thú. “Ngươi khác đám phàm nhân ngoài kia. Ít ra còn biết hỏi trước khi bán mạng.”</p><p>“Ta cần dương khí,” — nàng nói thẳng — “Mỗi lần song tu, ta hút một phần dương khí của ngươi để vá nguyên thần. Ngươi yếu thì ta lấy ít, ngươi mạnh thì ta lấy nhiều.”</p><p>“Rồi sau đó?”</p><p>“Sau đó ta phải *<em class='noi-tam'>ngủ</em><em class='noi-tam'> — ngủ để tiêu hoá dương khí. Trong lúc ta ngủ, ngọc cốt này im lìm, ngươi </em><em class='noi-tam'>không dùng được nó</em>*.” — Nàng nghiêng đầu — “Đó là luật. Không có ngoại lệ.”</p><p><em class='noi-tam'>Không dùng được ngọc cốt trong lúc nàng ngủ.</em> Ta nhớ kỹ điều ấy. Trong trận chiến sắp tới, biết đâu đó lại là điều quyết định sống chết.</p><p>“Còn lại,” — nàng nói tiếp — “ta dạy ngươi tu luyện. Ngọc cốt là vật chứa, cũng là bảo vật. Ngươi dùng nó hấp thu linh khí nhanh gấp mấy lần người thường. Kẻ yếu như ngươi, muốn sống trong trận đại chiến sắp tới, đây là đường duy nhất.”</p><p>“Ký hay không?” — nàng hỏi. “Ta không ép. Nhưng cơ hội chỉ tới một lần.”</p>
@@ -255,7 +569,9 @@ a{color:var(--seal)}
 <li>Suy nghĩ thật kỹ trước khi quyết<div class='to'>→ c1_p09c</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p09c' data-id='c1_p09c'>
 <h3>Ngọc cốt — khoảnh khắc do dự <span class='id'>c1_p09c</span></h3>
 <div class='tags'>Ảnh: do dự, cái giá, quyết định</div>
 <p>Ta im lặng, nhìn khối ngọc trong lòng bàn tay. Ánh sáng bên trong nó nhấp nháy như nhịp thở.</p><p><em class='noi-tam'>Một phần dương khí.</em> Nàng nói nhẹ như không. Nhưng ta hiểu: đó là một phần sinh mệnh của ta, lấy đi mỗi lần nàng hồi phục, không lấy lại được. Mỗi lần nàng mạnh lên, là một lần ta yếu đi.</p><p>Ta nhớ lại khuôn mặt mình trong gương nước đêm qua — gầy gò, xanh xao, mắt thâm quầng vì thiếu ngủ. Ta mới xuyên tới đây, chưa kịp hiểu gì. Vậy mà đã phải đem mạng mình ra đặt cược.</p><p><em class='noi-tam'>Còn cách nào khác không?</em></p><p>Ta nghĩ tới cái sân tập, nơi ta là kẻ yếu nhất trong đám đệ tử. Nghĩ tới Dã Lang Bang đang kéo tới. Nghĩ tới cái chết đang chờ kẻ yếu trong trận đại chiến kia. Không. Không có cách nào khác.</p><p>Ta hít một hơi thật sâu, rồi chậm rãi ngẩng đầu lên. <em class='noi-tam'>Kẻ yếu không có quyền lựa chọn. Nhưng kẻ dám đánh đổi — thì có.</em></p>
@@ -264,7 +580,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ mở cờ: tuyet_co_khe_uoc</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p10' data-id='c1_p10'>
 <h3>Ngọc cốt — ký khế ước <span class='id'>c1_p10</span></h3>
 <div class='tags'>Ảnh: khế ước, phù văn, đêm</div>
 <p>Ta cắn môi, nhìn khối ngọc trong tay. <em class='noi-tam'>Kẻ yếu không có quyền lựa chọn.</em> Ta chỉ có một con đường sống — nắm lấy nó.</p><p>“Ta ký,” — ta nói.</p><p>Tuyết Cơ khẽ mỉm cười, và nụ cười ấy lần này có chút gì đó ấm. “Tốt. Đưa tay ngươi đây.”</p><p>Ta đưa tay ra. Nàng đặt bàn tay mình lên mu bàn tay ta — bàn tay ấy ấm và mềm, không giống thứ gì ta từng chạm. Một luồng khí nóng từ tay nàng chảy vào người ta, rồi khối ngọc cốt sáng rực lên.</p><p>Trên da ta, những đường phù văn đỏ hiện ra, uốn lượn như rễ cây. Ta nghiến răng chịu đau, nhưng rồi cơn đau tan biến, thay bằng một cảm giác ấm áp lạ thường.</p><p>“Xong rồi,” — Tuyết Cơ nói, giọng đã yếu hơn trước — “Từ giờ, ngươi là chủ, ta là tớ.”</p><p>Rồi nàng tan vào khối ngọc. Nhưng trước khi biến mất, nàng quay lại nhìn ta — một cái nhìn thoáng qua, rất nhanh, như thể nàng vừa cân nhắc điều gì đó rồi mới quyết. <em class='noi-tam'>Nàng đang tính toán điều gì?</em> Ý nghĩ ấy vụt qua rồi tan.</p><p>Ta ngồi một mình trong bóng tối, khối ngọc cốt nằm trong lòng bàn tay, ấm ran.</p>
@@ -273,7 +591,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ sinh lực -8</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p10b' data-id='c1_p10b'>
 <h3>Tân xá — đêm, lần song tu đầu tiên <span class='id'>c1_p10b</span></h3>
 <div class='tags'>Ảnh: song tu, Tuyết Cơ, đêm, dương khí</div>
 <p>Ngọn đèn dầu tắt phụt. Bóng tối đặc quánh trùm lên căn phòng, chỉ còn khối ngọc cốt nơi lồng ngực ta khẽ lay động — ánh sáng dịu mờ tỏa ra chậm rãi, đều đặn như một nhịp tim thứ hai vừa thức giấc.</p><p>Trong quầng sáng chập chờn ấy, lớp y phục mỏng manh trên người nàng khẽ xô lệch. Cổ áo trượt xuống khỏi bờ vai, để lộ đường nét cổ cao, xương quai xanh mảnh mai và làn da trắng ngần như sữa đông. Vạt áo mỏng buông lơi theo nhịp thở, không còn che kín nơi lồng ngực — dưới ánh ngọc cốt mờ ảo, hai đóa hoa nhỏ ửng hồng hiện ra, căng tròn theo từng nhịp phập phồng, run rẩy như vừa chạm phải hơi lạnh của đêm. Đầu ngực nàng săn lại, căng mọng dưới làn da mỏng, như hai nụ hoa đêm chực bung nở dưới hơi ấm bàn tay ta.</p><p>Bên dưới, dải lụa mềm trượt khỏi hông nàng, để lộ vùng bụng phẳng lì và nơi thầm kín nhất — một khe hồng mềm mại, ẩm ướt như cánh hoa đêm vừa hé nở, khẽ co lại rồi lại giãn ra theo từng nhịp thở dồn dập, như đang chờ đợi điều gì đó. Nơi ấy, một lớp lông tơ mềm mượt, xoăn nhẹ như rêu non bám đá, phủ lên khe hồng một tầng mờ ảo, ẩm ướt và óng ánh dưới ánh ngọc cốt, như sương mai còn đọng trên lá cỏ non. Hai môi thịt ửng hồng khép hờ, rồi theo nhịp thở của nàng mà hé mở, để lộ ra một thoáng ướt át, nóng hổi bên trong, như dòng suối nhỏ chực tràn qua kẽ đá.</p><p>Không tiếng chân, không bóng dáng — chỉ có luồng khí ấm áp, mềm mại men theo từng tấc da, lan chậm như sương đêm trườn trên mặt hồ tĩnh. Ta không nhìn thấy trọn vẹn khuôn mặt nàng, chỉ thấy hơi thở ấm nóng của nàng phả sát bên cổ, mang theo mùi hoa đêm bừng nở — ban đầu thoang thoảng, rồi đặc quánh, quấn riết lấy yết hầu, ngọt lịm đến mức khiến lồng ngực ta dâng lên một cơn choáng váng mơ hồ.</p><p>“Đừng sợ,” — giọng nàng thì thầm sát bên tai, ấm nóng và khẽ run. Ta không rõ đó là rung động thật sự, hay chỉ là hơi thở nàng đang vướng nơi cổ ta. “Chỉ mượn một chút dương khí thôi.”</p><p>Đầu ngón tay nàng chạm vào cổ ta, trượt chậm qua hõm cổ, men theo xương quai xanh rồi miết sâu xuống vùng hạ đan điền. Nơi đầu ngón tay lướt qua, da thịt ta bừng nóng như chạm phải than hồng, kéo theo một luồng nhiệt lưu cuộn trào từ sâu bên trong. Lý trí ta muốn giữ lại chút chủ động cuối cùng, nhưng thân xác đã sớm buông lỏng, tự động nghiêng theo nhịp dẫn dắt của nàng.</p><p>Nàng áp sát trọn vẹn hơn nữa. Hai thân thể quấn lấy nhau trong bóng tối, hơi thở dồn dập đan xen, mùi hoa đêm đậm đặc đến nghẹn thở, mở ra cánh cửa âm dương giao hòa. Bàn tay nàng trượt xuống dưới, luồn qua lớp áo ta, những ngón tay mềm mại lướt qua bụng dưới rồi chạm vào nơi ấy — vật thể nóng rực, căng cứng như sắt nung, khẽ giật mình dưới làn da mỏng. Nơi gốc rễ ấy, một lớp lông tơ thưa thớt, xoăn nhẹ và mềm mại như cỏ non đầu mùa, men theo đường gân nổi mà run lên dưới đầu ngón tay nàng. Nàng vuốt ve chậm rãi, từng ngón tay men theo đường gân nổi, khiến ta bất giác rùng mình, hơi thở bật ra thành tiếng nấc nghẹn. Rồi bàn tay nàng khép lại, bao trọn lấy vật thể ấy, siết nhẹ rồi lại lỏng ra, vuốt dọc theo thân mình nóng rực, khiến từng đợt sóng nhiệt dội lên sống lưng ta, tê dại đến tận đỉnh đầu.</p><p>Cùng lúc, nàng dịch người, để nơi thầm kín của nàng áp sát vào đùi ta — một luồng ẩm nóng lan ra, thấm qua lớp vải mỏng, như dòng suối nhỏ len lỏi qua kẽ đá, chờ đợi được hòa vào mạch nước lớn. Lớp lông tơ mềm mượt nơi ấy khẽ cọ vào da thịt ta, mơn trớn như tơ nhện vương trên cánh tay trần, khiến ta bất giác run lên, hơi thở đứt quãng.</p><p>Mười ngón tay nàng đan chặt vào tay ta, siết nhẹ — vừa như níu giữ, vừa cuốn ta chìm sâu vào cơn say không lối thoát. Rồi nàng khẽ nâng người, để hai nơi ấy chạm vào nhau — một thoáng chạm mềm mại, ẩm ướt, nóng bỏng, như hai dòng suối gặp nhau giữa lòng đất tối, khẽ run lên rồi hòa làm một. Lông tơ hai bên quấn quýt lấy nhau, mềm mại và rối ren, như cỏ non đan vào nhau trong một cơn gió đêm. Nàng khẽ rên lên, một tiếng nhỏ, mảnh như tơ trời đứt đoạn, rồi từ từ hạ người xuống, để vật thể nóng rực ấy trượt sâu vào trong — từng tấc một, chậm rãi, như dòng nước len qua khe đá, ấm nóng và siết chặt. Thịt non mềm mại bên trong ôm lấy ta, co thắt từng đợt, như đói khát đã lâu ngày, như muốn giữ chặt lấy thứ đang dần bị rút cạn.</p><p>Sâu nơi khí hải, mặt nước vốn tĩnh lặng bỗng dậy sóng dữ dội; luồng dương khí thuần khiết, nóng rực như nham thạch ngầm bị kéo bật khỏi gốc rễ, dâng lên theo từng đợt triều cường, chảy ngược dọc theo kinh mạch rồi hội tụ về điểm giao nhau giữa hai người. Mỗi nhịp giao hòa là một lần dòng dương khí bị nàng dẫn đi từng đợt — không hề đau đớn, chỉ có cảm giác tê dại choáng ngợp xen lẫn khoảng rỗng lan dần từ hạ đan điền lên tận lồng ngực, như thể biển khí trong người ta đang rút nước theo từng con sóng, đổ thẳng vào cơn khát sâu thẳm của nàng.</p><p>Nàng chuyển động chậm rãi, nhịp nhàng, như sóng triều dâng lên rồi rút xuống, mỗi lần hạ xuống là một lần siết chặt, mỗi lần nâng lên là một thoáng buông lơi, khiến ta chìm dần vào một cơn say không đáy. Bàn tay nàng vẫn đan chặt lấy tay ta, ngón tay siết nhẹ theo từng nhịp, như muốn truyền cho ta chút hơi ấm cuối cùng trước khi rút cạn.</p><p>“Một chút nữa thôi...” — nàng thì thầm bên vành tai, bờ môi gần như chạm vào da thịt, giọng nói run rẩy, mong manh đến mức suýt vỡ. “Giữ vững tâm thần...”</p><p>Ta khép mắt. Nhịp tim ta loạng choạng — lúc chùng xuống đến ngưng đọng, lúc dồn dập dội lên từng nhịp nóng rực, hòa cùng nhịp thở và hơi ấm của nàng. Trong bóng tối, hai nhịp thở quấn chặt lấy nhau, hai luồng khí âm dương rối ren đến mức không còn phân biệt được đâu là của nàng, đâu là của ta. Ta chỉ còn là nguồn ấm dưới vòng tay nàng; còn nàng là kẻ biết cách lấy đi mà khiến người ta tự nguyện buông lơi.</p><p>Đúng vào khoảnh khắc khí hải gần như chạm đáy, nàng khẽ cất lời — nhỏ nhẹ, mảnh như tơ trời lướt qua đầu lưỡi:</p><p>“Đa tạ.”</p><p>Ngay lập tức, mọi giác quan bỗng sụp đổ thành một mảng mờ trắng.</p><p>Không còn âm thanh, không còn hình ảnh — chỉ còn một khoảng trống đứt gãy trong ký ức, sắc lẹm như trang cổ thư bị xé phăng, để lại lởm chởm những mép răng cưa. Ta biết rõ mình vừa đánh đổi một phần dương khí bản mệnh, chỉ là không thể gọi tên món nợ ấy.</p><p>Khi ta mở mắt, rạng sáng đã lấp ló ngoài khung cửa. Thân thể rã rời, tứ chi mềm nhũn như vừa trải qua một đêm dài hao tổn khí lực, khí hải trống rỗng nhưng thần thức lại sáng trong, nhẹ bẫng đến kỳ lạ. Trên ngực, khối ngọc cốt đã tối sầm, lịm hẳn như đá nguội. Bên trong lớp ngọc ấy, Tuyết Cơ nằm yên, tĩnh lặng không một gợn dao động.</p><p>Ta đặt tay lên hạ đan điền rồi khẽ chạm vào khối ngọc, bất giác thấy sống lưng se lạnh.</p><p>Ta đã trao cho nàng bao nhiêu dương khí, và thứ bị xóa khỏi ký ức rốt cuộc là gì? Câu hỏi ấy treo lơ lửng trong căn phòng sáng sớm — chỉ còn lại mùi hoa đêm vương vấn nơi chiếc gối ấm chưa chịu tan.</p>
@@ -281,7 +601,9 @@ a{color:var(--seal)}
 <li>Ngồi dậy, nghe Tuyết Cơ hướng dẫn tu luyện<div class='to'>→ c1_p11</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p11' data-id='c1_p11'>
 <h3>Tân xá — tu luyện đêm đầu <span class='id'>c1_p11</span></h3>
 <div class='tags'>Ảnh: tu luyện, đêm đầu, linh khí</div>
 <p>Trời đã sáng, ta ngồi dậy. Khối ngọc cốt trong tay vẫn tối mờ — nhưng rồi nó khẽ ấm lên, và trong đầu ta vang lên giọng Tuyết Cơ, yếu ớt nhưng rõ ràng. Nàng đã tiêu hoá xong phần dương khí đầu tiên, vừa tỉnh dậy.</p><p>“Ngồi yên. Ta dạy ngươi hô hấp pháp của Hợp Hoan Tông.”</p><p>Ta làm theo lời nàng. Hít vào, giữ khí, rồi thở ra — không phải kiểu thở bình thường, mà là cách đưa linh khí từ đất trời vào từng thớ thịt.</p><p>“Kẻ khác phải mất ba năm mới cảm nhận được linh khí,” — nàng nói — “Nhưng ngươi có ngọc cốt. Linh khí sẽ tự tìm tới ngươi.”</p><p>Đúng như lời nàng, một luồng khí mát lạnh tràn vào người ta, chảy qua kinh mạch. Ta thấy rõ từng đường đi của nó, như thấy một dòng nước chảy trong bóng tối. <em class='noi-tam'>Thì ra tu luyện là thế này.</em></p><p>“Tập trung,” — nàng nhắc — “Dẫn khí về đan điền. Đừng vội.”</p><p>Ta nhắm mắt, dồn hết tâm trí. Trong người ta, một luồng ấm nóng dần tụ lại dưới rốn, rồi xoay tròn. Mồ hôi ướt đẫm lưng áo, nhưng ta không dừng.</p><p>Khi trời sáng hẳn, ta mở mắt. Luồng khí trong người đã đọng lại thành một khối nhỏ nơi đan điền — mới chỉ là mầm mống, chưa đủ để phá ngưỡng. <em class='noi-tam'>Một đêm vẫn chưa đủ.</em></p>
@@ -290,7 +612,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ tu vi +30; học: Hợp Hoan hô hấp pháp</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p11b' data-id='c1_p11b'>
 <h3>Tân xá — khổ tu, lần thất bại <span class='id'>c1_p11b</span></h3>
 <div class='tags'>Ảnh: khổ tu, thất bại, kiên trì</div>
 <p>Đêm thứ hai, ta lại ngồi vào góc tối, dẫn khí theo lời Tuyết Cơ. Nhưng lần này, mọi thứ không suôn sẻ như đêm đầu.</p><p>Luồng khí vừa tụ được nơi đan điền thì bỗng tán loạn, chạy ngược khắp kinh mạch. Ta đau đến mức ôm ngực, mồ hôi lạnh túa ra, suýt ngã ngửa.</p><p>“Sai rồi,” — Tuyết Cơ nói, giọng nghiêm — “Ngươi vội. Dẫn khí là chuyện của mười năm, không phải một đêm.”</p><p>Ta nghiến răng, ngồi thẳng dậy, làm lại từ đầu. Lần này chậm hơn, từng chút một. Khí lại tán. Ta làm lại. Lại tán.</p><p>Đến khi trời gần sáng, ta mới gom được một luồng nhỏ nơi đan điền — ít ỏi hơn cả đêm đầu. Ta mệt lử, người đau như bị ai đánh, nhưng trong lòng lại lặng lẽ dâng lên một thứ gì đó.</p><p><em class='noi-tam'>Thì ra khổ tu là thế này. Không phải một đêm thần kỳ, mà là trăm lần thất bại rồi mới được một lần thành.</em></p>
@@ -299,7 +623,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ tu vi +30</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p11c' data-id='c1_p11c'>
 <h3>Tân xá — suýt bị phát hiện <span class='id'>c1_p11c</span></h3>
 <div class='tags'>Ảnh: nguy hiểm, suýt lộ, Tuyết Cơ ngủ</div>
 <p>Đêm thứ mười mấy, ta đang điều tức thì nghe tiếng bước chân ngoài hành lang. Ta giật mình mở mắt — một sư huynh đi kiểm tra tân xá ban đêm.</p><p>Ta vội giấu khối ngọc vào vạt áo. Nhưng linh khí trong người ta đang vận chuyển, không kịp thu lại. Chỉ một thoáng nữa thôi là hắn sẽ cảm nhận được luồng khí lạ.</p><p>Ngay lúc ấy, Tuyết Cơ bỗng lên tiếng, giọng gấp gáp: “Để ta lo.” Rồi một luồng lạnh buốt phủ lên người ta, dập tắt hết khí tức. Khối ngọc trong vạt áo tối sầm lại.</p><p>Sư huynh dừng trước cửa, nhìn vào, thấy ta nằm im như ngủ. Hắn gật gù rồi bỏ đi.</p><p>Khi tiếng chân xa dần, ta thở phào. “May quá…”</p><p>“Không may đâu,” — Tuyết Cơ nói, giọng đã yếu hẳn — “Ta vừa tiêu hết phần dương khí tích được. Ta phải ngủ một thời gian. Từ giờ tới khi ta tỉnh, ngọc cốt vô dụng. Đừng gọi ta — ta không nghe được đâu.”</p><p>Rồi nàng im bặt. Ta cầm khối ngọc lạnh ngắt trên tay, bỗng thấy trống trải lạ thường. <em class='noi-tam'>Thì ra, cái giá của sức mạnh là như vậy.</em></p>
@@ -308,7 +634,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ tu vi +30</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p12' data-id='c1_p12'>
 <h3>Tân xá — đột phá Luyện Khí tầng hai <span class='id'>c1_p12</span></h3>
 <div class='tags'>Ảnh: đột phá, Luyện Khí, bình minh</div>
 <p>Nửa tháng trôi qua kể từ đêm đầu tiên ấy.</p><p>Ngày thì ta hòa mình vào đám đệ tử, tập côn, gánh nước, làm những việc phàm tục nhất để không ai để ý. Đêm đến, ta lén lút ngồi trong góc tân xá, dẫn khí theo lời Tuyết Cơ.</p><p>Có đêm, khí tán loạn, đau đến mức ta phải nghiến răng chịu đựng. Có đêm, ta suýt ngủ gục giữa chừng. Nhưng ngày nào cũng vậy, ta không bỏ.</p><p>Rồi một đêm, khi luồng khí trong đan điền đã dày đặc đến mức không thể đè nén thêm, ta đẩy mạnh một cái — và *<em class='noi-tam'>ngưỡng cửa vỡ ra</em>*.</p><p>“Ngươi lên tầng rồi,” — Tuyết Cơ nói, giọng vừa tỉnh ngủ, có chút ngạc nhiên — “Luyện Khí tầng hai. Nửa tháng. Nhanh hơn ta tưởng.”</p><p>Ta thở ra một hơi dài. Nửa tháng, so với kẻ khác phải mất nhiều năm, vẫn là quá nhanh. Nhưng ta đã tự mình trải qua từng đêm khổ tu, từng lần thất bại — không phải chuyện một sớm một chiều.</p><p>“Nhưng nghe cho kỹ,” — nàng nói, giọng nghiêm lại — “Đây là môn phái võ lâm. Không ai tu tiên ở đây cả. Nếu ngươi để lộ, ngươi sẽ chết — không phải vì Dã Lang Bang, mà vì chính đồng môn của ngươi.”</p><p><em class='noi-tam'>Ta biết.</em> Ta khẽ gật đầu.</p><p>“Còn nữa,” — nàng nói thêm — “Mỗi lần ta song tu để khôi phục, ta phải ngủ một thời gian, ngọc cốt sẽ im lìm. Nhớ lấy. Đừng chủ quan mà dựa dẫm vào nó.”</p><p>Ta đưa tay chạm vào ngọc cốt, cảm nhận mạch đập yếu ớt bên trong. <em class='noi-tam'>Tầng hai. Vẫn còn quá yếu so với Hùng Bá, so với Dã Lang Bang. Nhưng ít nhất… ta không còn là kẻ tay không.</em></p>
@@ -316,7 +644,9 @@ a{color:var(--seal)}
 <li>Nắm chắc thực lực mới, chờ biến cố<div class='to'>→ c1_p13</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p13' data-id='c1_p13'>
 <h3>Đêm cuối — Dã Lang Bang tập kích <span class='id'>c1_p13</span></h3>
 <div class='tags'>Ảnh: tập kích, lửa, biến cố</div>
 <p>Đêm cuối cùng trước khi ta tưởng Dã Lang Bang sẽ tới, trời đang yên tĩnh thì tiếng tù và vang lên từ phía rừng.</p><p><em class='noi-tam'>Đến rồi.</em></p><p>Tiếp theo là tiếng hét, tiếng cháy, tiếng đao chạm đao. Cổng đông Thất Huyền Môn bùng lên ánh lửa. Qua khe cửa, ta thấy bóng người chạy tán loạn, đệ tử ngã xuống như rạ.</p><p>“Dã Lang Bang tới sớm hơn ta nghĩ,” — Tuyết Cơ nói, giọng nghiêm lại — “Ngươi mới <em class='noi-tam'>[cảnh giới của người chơi]</em>, đủ để sống, nhưng không đủ để thắng. Nhớ kỹ: giấu tu vi, chỉ dùng võ công phàm nhân trước mặt người khác.”</p><p>Nàng ngừng một nhịp, rồi nói thêm, và lần này giọng nàng không còn là giọng của kẻ đang dặn dò một món nợ: “Ta nói câu này không phải vì khế ước. Ta nói vì ta không muốn tỉnh dậy trong một cái xác không còn ai gọi ta.”</p><p>Ta đứng dậy, nắm chặt thanh đoản đao nhặt được. Trong người ta, luồng linh khí mới tu luyện chảy mạnh hơn. <em class='noi-tam'>Lần này, ta không chạy trốn nữa.</em></p><p>Trước mặt ta, con đường rẽ làm hai: một hướng ra cổng đông, nơi trận đánh dữ dội nhất; một hướng về phía tiếng kêu cứu vang lên trong khói lửa.</p>
@@ -326,7 +656,9 @@ a{color:var(--seal)}
 <li>Chạy về phía tiếng kêu cứu<div class='to'>→ c1_p15</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p14' data-id='c1_p14'>
 <h3>Cổng đông — đối mặt địch <span class='id'>c1_p14</span></h3>
 <div class='tags'>Ảnh: cổng đông, giao chiến, lựa chọn</div>
 <p>Ta chạy ngược dòng người đang tháo chạy, thẳng tới cổng đông. Cổng đã vỡ, đệ tử ngã la liệt, máu thấm đẫm đá.</p><p>Một tên Dã Lang Bang xông tới, đao giơ cao. Ta dồn linh khí xuống chân, nghiêng người né. Nhưng quanh ta, còn ba bốn tên nữa đang áp tới, thế đao dày đặc.</p><p><em class='noi-tam'>Nếu ta dùng toàn lực, ta thắng nhanh — nhưng sẽ lộ tu vi. Nếu ta giấu, ta an toàn hơn, nhưng vất vả hơn.</em></p><p>Trong đầu, Tuyết Cơ nhắc: “Chọn đi. Nhưng nhớ luật của ta.”</p>
@@ -343,7 +675,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ mở cờ: goi_ten_hung_ba</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p14b' data-id='c1_p14b'>
 <h3>Cổng đông — giấu thực lực <span class='id'>c1_p14b</span></h3>
 <div class='tags'>Ảnh: giấu thực lực, võ công, an toàn</div>
 <p>Ta nghiến răng, dồn linh khí xuống chân nhưng chỉ dùng vừa đủ để trông như thân pháp võ công. Không hào quang, không khí tức lạ — chỉ là một tên đệ tử võ lâm vụng về nhưng dai sức.</p><p>Ta nghiêng người né, vung đao chém chéo. Tên địch đầu tiên ngã xuống. Rồi hai tên nữa ập tới, ta đỡ đòn, lùi dần, từng bước một.</p><p>Vất vả, nhưng an toàn. Không ai trong đám đệ tử xung quanh kịp nhận ra điều gì khác thường nơi ta.</p><p>“Đúng rồi,” — Tuyết Cơ nhắc trong đầu — “Giấu cho kỹ. Sống qua đêm nay quan trọng hơn thắng.”</p><p>Ta cắn răng, rút lui từng bước về phía dãy nhà kho. Trận đánh vẫn tiếp diễn sau lưng, nhưng ta đã sống qua đợt tấn kích đầu tiên.</p>
@@ -352,7 +686,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ sinh lực -6</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p14c' data-id='c1_p14c'>
 <h3>Cổng đông — dùng toàn lực <span class='id'>c1_p14c</span></h3>
 <div class='tags'>Ảnh: toàn lực, ngọc cốt, nguy cơ lộ</div>
 <p>Ta quyết định không giấu nữa. Ta vận toàn lực ngọc cốt, một luồng khí ấm chảy khắp người. Tốc độ ta tăng vọt, đường đao sắc lẹm, mỗi nhát chém đều chuẩn xác đến lạ.</p><p>Ba tên địch gục xuống chỉ trong vài hơi thở. Đám đệ tử xung quanh sững người, có kẻ quay lại nhìn ta đầy nghi hoặc.</p><p>“Ngươi… dùng gì vậy?” — một sư huynh thì thào, mắt trợn tròn.</p><p>Ta vội thu khí, cúi mặt: “Thân pháp tổ truyền thôi.” Nhưng ta biết, ánh mắt nghi ngờ ấy đã bám theo ta.</p><p>“Nhanh thì nhanh,” — Tuyết Cơ nói, giọng không vui — “Nhưng ngươi vừa để lộ. Nhớ lấy: có kẻ đã bắt đầu để ý ngươi.”</p>
@@ -361,7 +697,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ sinh lực -3; mở cờ: nghi_ngo_tu_vi</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p14d' data-id='c1_p14d'>
 <h3>Cổng đông — Thất Huyền quyền <span class='id'>c1_p14d</span></h3>
 <div class='tags'>Ảnh: võ công, phòng thủ, phản kích</div>
 <p>Ta hạ thấp trọng tâm, hai tay dựng thế — đúng bài *<em class='noi-tam'>Thất Huyền quyền</em>* ta khổ luyện những đêm qua. Tên địch vung đao bổ xuống, ta nghiêng người gạt đòn, rồi thuận thế phản kích một quyền vào ngực hắn.</p><p>Đòn đánh không hào nhoáng, nhưng chuẩn xác và tiết kiệm sức. Ta dùng chính võ công phàm nhân ấy để đỡ đòn, chỉ điểm thêm chút linh khí vào những lúc hiểm — không ai nhận ra.</p><p>Một tên, rồi hai tên ngã xuống. Ta rút lui, người không hề hấn gì nặng.</p><p>“Khá lắm,” — Tuyết Cơ nói — “Võ công phàm nhân của ngươi, dùng đúng chỗ, lại thành lá chắn tốt nhất.”</p>
@@ -370,7 +708,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ tu vi +8</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p14e' data-id='c1_p14e'>
 <h3>Cổng đông — gọi tên Hùng Bá <span class='id'>c1_p14e</span></h3>
 <div class='tags'>Ảnh: Hùng Bá, thoại, khựng lại</div>
 <p>Ta hít sâu, rồi quát lớn về phía đám địch: “Hùng Bá! Ngươi núp đâu? Để đàn em chết thay, còn ngươi trốn sau lưng chúng à?”</p><p>Đám địch khựng lại. Mấy tên đang xông tới bỗng chần chừ, quay đầu nhìn nhau. Cái tên ấy là uy danh của bang chủ — bị một tân đệ tử gọi thẳng ra giữa trận, chúng không ngờ.</p><p>Từ trong bóng tối phía xa, một giọng khàn vang lên: “Ai dám gọi tên ta?”</p><p>Chỉ một khoảnh khắc chần chừ ấy cũng đủ. Ta nắm lấy thời cơ, đánh ngã hai tên trước mặt rồi rút lui về phía nhà kho.</p><p>“Liều đấy,” — Tuyết Cơ nói — “Nhưng hay. Ngươi vừa khiến chúng biết trong môn có kẻ nhớ mặt chúng.”</p>
@@ -378,7 +718,9 @@ a{color:var(--seal)}
 <li>Nấp vào bóng tối, chờ trận lắng<div class='to'>→ c1_p16</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p15' data-id='c1_p15'>
 <h3>Hỏa trường — cứu người <span class='id'>c1_p15</span></h3>
 <div class='tags'>Ảnh: lửa, cứu người, khói</div>
 <p>Ta chạy về phía tiếng kêu cứu. Ngọn lửa từ dãy nhà kho lan sang tân xá, khói đen cuồn cuộn, nóng đến bỏng da.</p><p>Trong khói, một đệ tử nhỏ tuổi bị cột gỗ đè lên chân, mặt mũi lem luốc. Nó khóc, gọi mãi một cái tên ta không nghe rõ.</p><p>Ta lao vào, hai tay bẩy thanh gỗ. Ngày trước, ta không đủ sức. Nhưng giờ, linh khí trong người ta chảy mạnh — thanh gỗ nặng bị ta hất văng.</p><p>Ta kéo thằng bé ra ngoài, áo cháy xém. “Sư huynh… cảm ơn…” — nó thều thào. <em class='noi-tam'>Ta chưa từng được gọi là sư huynh.</em></p><p>“Đi! Ra chỗ trống!” — ta quát, đẩy nó về phía sân. Rồi ta quay lại, vì còn tiếng kêu khác trong khói.</p><p>Một tên Dã Lang Bang lao ra từ đám lửa. Ta né đòn, rồi dùng cán đao đánh vào gáy hắn. Hắn gục xuống.</p><p>“Đủ rồi,” — Tuyết Cơ nói — “Ngươi đã cứu được người. Giờ lo cho mạng mình.”</p>
@@ -386,7 +728,9 @@ a{color:var(--seal)}
 <li>Rút khỏi đám cháy, tìm nơi an toàn<div class='to'>→ c1_p16</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p16' data-id='c1_p16'>
 <h3>Sau trận — giữa đống đổ nát <span class='id'>c1_p16</span></h3>
 <div class='tags'>Ảnh: hậu trận, Mạc Đại Phu, gói thuốc</div>
 <p>Trận đánh tạm lắng khi trời gần sáng. Ta ngồi bệt xuống bậc đá, toàn thân đau nhức, áo quần rách bươm.</p><p>Thất Huyền Môn vẫn chưa gục, nhưng tổn thất nặng nề. Giữa đống đổ nát, người ta lặng lẽ khiêng xác đồng môn đi. Khói còn vương trong gió, mùi máu tanh không tan.</p><p><em class='noi-tam'>Ta đã sống qua đêm nay.</em> Nhưng trong lòng ta không có chút vui mừng nào. Ta chỉ thấy rõ hơn bao giờ hết: kẻ yếu không có chỗ đứng trong thế giới này.</p><p>Mạc Đại Phu lặng lẽ đi qua đám đông, tay xách hòm thuốc, cứu chữa người bị thương. Khi ngang qua ta, ông dừng lại, nhìn ta một lúc lâu. Áo ông ướt một mảng sẫm màu bên ngực trái — nhưng tay ông vẫn vững, vẫn bó thuốc, vẫn cúi xuống với người nằm dưới đất.</p><p>“Ngươi sống sót… là tốt,” — ông khẽ nói. Rồi ông mở hòm thuốc, lấy ra một gói giấy nhỏ, đưa cho ta. “Cầm lấy. Thuốc phòng thân — cần thì dùng.”</p><p>Ta đón lấy, hơi sững người. “Vãn bối… cảm tạ.”</p><p>Khi ta đưa tay đón, ánh mắt ông chợt dừng lại nơi vạt áo ta — nơi khối ngọc cốt nằm im. Rất nhanh, ông nhìn đi chỗ khác, nhưng ta kịp thấy. Ông khẽ nói, giọng chỉ đủ cho ta nghe: “Đêm nay ngươi không bị thương nặng… lạ thật.”</p><p>Nói xong, ông đứng dậy, bước tiếp vào đám đông, không nhìn ta thêm lần nào. Ta siết chặt gói thuốc trong tay, sống lưng lạnh buốt. <em class='noi-tam'>Ông ấy biết. Ông ấy biết nhiều hơn ta tưởng.</em></p><p>Trong đám người qua lại, một bóng dáng gầy gò lặng lẽ bước về phía hậu sơn. Dáng đi ấy không vội, cũng không chậm — như kẻ đã quen đường.</p><p><em class='noi-tam'>Kẻ đó… không tầm thường.</em></p>
@@ -398,7 +742,9 @@ a{color:var(--seal)}
 <div class='hu'>✦ sinh lực +18; mở cờ: mac_dai_phu_tang_thuoc; nhận: Gói thuốc phòng thân</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p16b' data-id='c1_p16b'>
 <h3>Tân xá — một mình trong đêm <span class='id'>c1_p16b</span></h3>
 <div class='tags'>Ảnh: tân xá, đêm, mệt, ngọc cốt</div>
 <p>Ta quay lưng lại đám người đang khiêng xác, men theo bức tường đổ trở về tân xá.</p><p>Tân xá cũng chẳng còn nguyên vẹn. Mái ngói thủng một mảng, gió lùa qua khe hở, thổi tro bay lả tả trên nền đất. Vài người bị thương nằm la liệt, tiếng rên khe khẽ, đứt quãng.</p><p>Ta ngồi xuống bậc cửa, lưng tựa vào cột gỗ. Toàn thân đau nhức, hai chân run lên vì mệt. Ta nhắm mắt lại, chỉ định nghỉ một chốc.</p><p>Trong vạt áo, khối ngọc cốt khẽ ấm lên.</p><p>“Ngồi đó làm gì?” — Tuyết Cơ nói, giọng ngọt mà như đang trêu — “Gã gầy gò vừa rồi đi về hậu sơn. Hắn đã nhìn ngươi.”</p><p><em class='noi-tam'>Kẻ đó.</em> Trong lòng ta chợt dấy lên một nỗi bất an không tên — như có ai vừa khắc một dấu lạ lên vách đá, mà ta thì chưa đọc được nghĩa.</p><p>Ta im lặng rất lâu. Mệt đến mức mí mắt nặng như đá. Nhưng ta biết nàng nói phải.</p><p>“Ta biết rồi,” — ta nói, chống tay đứng dậy.</p><p>Khối ngọc lại ấm lên, lần này như có tiếng cười rất khẽ ở bên trong.</p><p>Trời chưa sáng hẳn. Ta bước ra khỏi tân xá, đi về phía hậu sơn.</p><p>Đi được một quãng, phía trước, bóng dáng gầy gò ấy hiện ra trong sương — không đi nhanh, cũng không ngoái lại, như thể đang chờ một kẻ mà hắn biết chắc sẽ tới.</p>
@@ -407,8 +753,10 @@ a{color:var(--seal)}
 <div class='hu'>✦ mở cờ: nghe_tuyet_co_goi_day</div>
 </li>
 </ol></div>
+</section>
 <hr>
 <h2>Hồi Kết</h2>
+<section class='doan' id='doan-c1_p17' data-id='c1_p17'>
 <h3>Gặp Hàn Lập — sau trận <span class='id'>c1_p17</span></h3>
 <div class='tags'>Ảnh: Hàn Lập, gặp gỡ, hậu sơn</div>
 <p>Ta bám theo bóng người ấy, vòng qua mấy tảng đá sau hậu sơn, tới một góc khuất không ai qua lại. Hắn dừng chân nhưng không quay đầu. Giọng trầm, đều đều: “Theo ta suốt đoạn đường vậy, không mệt sao?”</p><p><em class='noi-tam'>Hắn biết từ đầu.</em> Tay ta vô thức siết lấy vạt áo, nơi khối ngọc cốt vẫn nằm im.</p><p>Hắn chậm rãi quay người. Gương mặt gầy, gò má hơi cao, đôi mắt sắc đến mức ta có cảm giác hắn nhìn thấu cả lớp áo rách trên người ta. Nhưng trong ánh mắt ấy, ta bắt gặp một thứ khác — sự mỏi mệt của kẻ đã quá quen với việc giấu mình.</p><p>👁️‍🗨️ 【Hệ thống】— lần này giọng có vẻ hứng thú hơn — “Hàn Lập. Đệ tử Thất Huyền Môn. Kẻ sẽ đứng trên đỉnh thế gian này.”</p><p><em class='noi-tam'>Hàn Lập.</em> Ta cúi mặt, giấu đi vẻ sửng sốt. Kẻ đứng trước ta — một tạp dịch đệ tử gầy gò, lặng lẽ học lén công pháp của Mạc Đại Phu — lại chính là nhân vật trung tâm của cả thế giới này.</p><p>“Ngươi không giống kẻ tầm thường,” — hắn nói, giọng không cao không thấp. “Và ngươi giấu thứ gì đó sau cái vẻ mặt kia.”</p><p><em class='noi-tam'>Hắn đã nhận ra.</em> Cổ họng ta khô lại. Đây có thể là khởi đầu của một đồng minh — hoặc là dấu chấm hết cho ta. Chỉ một câu nói lệch, cả tương lai có thể rẽ sang hướng khác.</p>
@@ -423,7 +771,9 @@ a{color:var(--seal)}
 <li>Im lặng, đưa hắn bầu nước của mình<div class='to'>→ c1_p18d</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p18a' data-id='c1_p18a'>
 <h3>Hàn Lập — lời thành thật <span class='id'>c1_p18a</span></h3>
 <div class='tags'>Ảnh: Hàn Lập, áp lực, bí mật</div>
 <p>Ta nói ra, giọng khàn đi: “Ta biết tương lai của ngươi. Ta đã đọc về ngươi — về tất cả những gì ngươi sẽ làm.”</p><p>Hàn Lập im lặng rất lâu. Lâu đến mức ta nghe rõ từng nhịp tim mình đập trong lồng ngực.</p><p>Rồi hắn nhìn thẳng vào ta. Ánh mắt ấy lạnh đến mức ta rùng mình. “Vậy…” — hắn nói, chậm rãi từng tiếng — “ngươi có biết ta sẽ làm gì với kẻ biết quá nhiều không?”</p><p>Ta nghẹn thở. Một luồng lạnh chạy dọc sống lưng. <em class='noi-tam'>Hắn đang cân nhắc giết ta.</em></p><p>Nhưng rồi hắn cúi xuống, lau vết máu trên ống tay áo, như thể vừa quyết định điều gì đó. “Ta không giết ngươi,” — hắn nói — “Không phải đêm nay. Nhưng từ giờ, ta sẽ để mắt tới ngươi. Đừng để ta thất vọng.”</p><p>Nói xong, hắn quay lưng bước đi, không nhìn lại. Ta đứng nguyên tại chỗ, mồ hôi lạnh ướt đẫm lưng áo. <em class='noi-tam'>Ta vừa chạm vào một con dao. Và con dao ấy biết ta biết.</em></p>
@@ -431,7 +781,9 @@ a{color:var(--seal)}
 <li>Nín thở, đứng nhìn theo bóng hắn khuất dần<div class='to'>→ c1_p19</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p18b' data-id='c1_p18b'>
 <h3>Hàn Lập — lời cười trừ <span class='id'>c1_p18b</span></h3>
 <div class='tags'>Ảnh: Hàn Lập, nghi ngờ, kín đáo</div>
 <p>Ta cười gượng: “Ta chỉ là kẻ tình cờ ở đây thôi. Chẳng biết gì cả.”</p><p>Hàn Lập nhìn ta, không đáp. Trong mắt hắn, ta thấy rõ một điều: hắn không tin một chữ nào.</p><p>“Kẻ tình cờ,” — hắn lặp lại, giọng không cao không thấp — “Kẻ tình cờ thì không bám theo người khác lên hậu sơn lúc rạng sáng.”</p><p>Ta cứng họng. Hắn nói đúng.</p><p>“Thôi được,” — hắn nói, cúi xuống lau vết máu trên ống tay áo — “Ngươi không muốn nói, ta không hỏi nữa. Nhưng nhớ: ở cái trấn này, kẻ giấu bí mật thường chết vì chính bí mật của mình.”</p><p>Hắn bước đi, để lại ta đứng một mình trong bóng tối. <em class='noi-tam'>Hắn đã ghi nhớ ta. Và hắn sẽ không quên lời nói dối của ta.</em></p>
@@ -439,7 +791,9 @@ a{color:var(--seal)}
 <li>Đứng lặng, nghe tiếng bước chân hắn xa dần<div class='to'>→ c1_p19</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p18c' data-id='c1_p18c'>
 <h3>Hàn Lập — hỏi ngược <span class='id'>c1_p18c</span></h3>
 <div class='tags'>Ảnh: Hàn Lập, thăm dò, im lặng</div>
 <p>Ta hỏi ngược lại: “Vậy ngươi là ai? Một đệ tử hạng bét mà lại khiến cả sư phụ để mắt, khiến Dã Lang Bang dòm ngó. Ngươi giấu thứ gì?”</p><p>Hàn Lập khựng lại một thoáng — rất ngắn, nhưng ta kịp thấy. Rồi hắn khẽ cười. Nụ cười ấy không vui, cũng không giận, chỉ lạnh lẽo như sương đêm.</p><p>“Ta cũng đang tự hỏi điều tương tự về ngươi,” — hắn nói.</p><p>Hai kẻ cùng giấu bí mật, đứng đối diện nhau dưới ánh trăng nhạt. Không ai chịu mở lời trước.</p><p>“Đêm nay, ai cũng có thứ để giấu,” — cuối cùng hắn nói — “Ta không hỏi ngươi, ngươi cũng đừng hỏi ta. Cứ như vậy mà sống.”</p><p>Hắn quay lưng bước đi. Ta đứng nhìn theo, trong lòng dâng lên một cảm giác lạ — như thể ta vừa chạm mặt một kẻ đồng loại.</p>
@@ -447,7 +801,9 @@ a{color:var(--seal)}
 <li>Gật đầu, để hắn đi<div class='to'>→ c1_p19</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p18d' data-id='c1_p18d'>
 <h3>Hàn Lập — bầu nước <span class='id'>c1_p18d</span></h3>
 <div class='tags'>Ảnh: Hàn Lập, ghi nhận, im lặng</div>
 <p>Ta không nói gì. Ta chỉ tháo bầu nước bên hông, đưa tới trước mặt hắn.</p><p>Hàn Lập nhìn bầu nước, rồi nhìn ta. Một thoáng ngạc nhiên lướt qua mặt hắn — thứ cảm xúc mà ta đoán hắn rất ít khi để lộ.</p><p>Hắn nhận lấy, mở nắp, uống một ngụm. Rồi hắn đưa lại, khẽ nói: “Ngươi không giống người ở đây.”</p><p><em class='noi-tam'>Câu ấy, ta đã nghe một lần rồi — từ chính hắn, trong truyện.</em> Ta siết chặt bầu nước, cố giữ mặt bình thản.</p><p>“Đêm nay ngươi sống sót,” — hắn nói, đứng dậy — “Người ở cái trấn này thường chỉ nghĩ tới mạng mình. Ngươi lại đưa nước cho kẻ khác giữa lúc loạn. Thú vị đấy.”</p><p>Hắn bước đi, để lại ta đứng một mình. Trong bóng tối, khóe miệng ta khẽ nhếch lên. <em class='noi-tam'>Hắn đã nhớ mặt ta. Không phải như một kẻ đáng ngờ — mà như một kẻ đáng nhớ.</em></p>
@@ -455,7 +811,9 @@ a{color:var(--seal)}
 <li>Nhìn theo bóng hắn khuất dần<div class='to'>→ c1_p19</div>
 </li>
 </ol></div>
+</section>
 <hr>
+<section class='doan' id='doan-c1_p19' data-id='c1_p19'>
 <h3>Kết chương — bình minh Thất Huyền Môn <span class='id'>c1_p19</span></h3>
 <div class='tags'>Ảnh: bình minh, kết chương, ngọc cốt</div>
 <p>Trời hửng sáng. Ta rời khỏi góc hậu sơn, để ánh bình minh đầu tiên phủ lên tấm áo đã rách bươm.</p><p>Trong vạt áo, khối ngọc cốt khẽ ấm lên, như có ai vừa thức giấc. “Ngươi sống được qua đêm đầu tiên,” — Tuyết Cơ nói, giọng còn yếu ớt nhưng đã phảng phất ý cười — “Và ngươi đã lên <em class='noi-tam'>[cảnh giới của người chơi]</em>. Với một kẻ tân đệ tử, vậy là không tồi.”</p><p>Ta bật cười khẽ. Nửa tháng trước, ta còn là kẻ chẳng ai buồn nhớ mặt. Bây giờ, ta đã có chút thực lực để tự đứng vững, một cơ duyên không ai có, và một bí mật phải mang theo tới hết đời.</p><p>“Nhớ cho kỹ,” — Tuyết Cơ dặn, giọng nghiêm lại — “Ở chốn võ lâm này, thứ tu vi của ngươi là tội chết. Giấu cho sâu. Còn gã Hàn Lập kia… hắn sẽ là người quan trọng nhất trong đời ngươi.”</p><p>👁️‍🗨️ 【Hệ thống】— lần cuối, giọng đã bớt lạnh, thoáng chút hài lòng — “Chương một, khép lại. Ngọc cốt đã nhận chủ. Ngươi… bắt đầu giống một kẻ đáng để ta để mắt.”</p><p>Ta hít một hơi sâu, nhìn về phía núi sau. Thất Huyền Môn tan hoang nhưng chưa gục.</p><p>Ở cổng đông, người ta đang quỳ quanh một bóng áo xám. Mạc Đại Phu. Đêm qua, lúc trận còn chưa dứt, một chưởng của Dã Lang Bang đã xuyên qua ngực ông. Ông vẫn tỉnh — chỉ là không đứng dậy nổi nữa.</p><p>Hàn Lập quỳ bên cạnh, hai tay đỡ lấy lưng thầy. Ông lão nói gì đó rất khẽ, rồi ho, và máu trào ra theo. Hàn Lập cúi xuống, gật đầu, gật đầu, gật đầu.</p><p><em class='noi-tam'>Ông ấy sắp đi.</em> Ta đứng từ xa, không bước tới. Ta không có quyền bước tới.</p><p>Còn ta — ta có ngọc cốt, có Tuyết Cơ, và một cơ duyên mà kẻ khác cả đời cũng không gặp.</p><p><em class='noi-tam'>Con đường phía trước… ta tự chọn.</em></p>
@@ -464,5 +822,6 @@ a{color:var(--seal)}
 </li>
 </ol></div>
 <div class='het'>— HẾT CHƯƠNG —</div>
+</section>
 <hr>
 </div></body></html>

@@ -8,6 +8,53 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Bản thảo: sơ đồ nhánh bấm được (thay sơ đồ chỉ vẽ 1 điểm rẽ)
+
+Sếp: *"cái link mục bản thảo đó bạn thiết kế sơ đồ nhánh chi tiết hơn, chọn cách nhánh
+được luôn để tôi theo dõi cốt truyện rõ hơn"*.
+
+### Lỗi tìm được trước khi sửa
+
+`phan_tich_nhanh()` trong `tools/export_ban_thao.py` chỉ dò **điểm rẽ ĐẦU TIÊN**, in ra
+rồi gộp mọi thứ còn lại thành một dòng `Hội tụ → …`. Đo được: nhánh tán tu có **9 điểm
+rẽ**, môn phái **13** — bản thảo cũ chỉ hiện **1**. Người đọc mất dấu 8–12 chỗ rẽ.
+
+### Đã làm
+
+| Việc | Số đo |
+|---|---|
+| Tệp mới `tools/so_do_nhanh.py`: tính toạ độ cây từ dữ liệu, sinh SVG + JS tự chứa | 0 phụ thuộc ngoài |
+| Sơ đồ **bấm được**: bấm lựa chọn để đi như đang chơi, đường tô đỏ | tán tu 34 ô / 44 cạnh |
+| Bảng **Đường đang đi**: hiện cờ nhận được (`✦`), khoá thiếu cờ (`🔒`) | môn phái 44 ô / 61 cạnh |
+| Lọc bản thảo theo đường đang đi | bật lọc → hiện **3/34** đoạn |
+| Lưu đường vào `#duong=…` để mở lại đúng chỗ | mở lại 19 bước khôi phục đúng `c1_p14` |
+| Bản Markdown: 2 bảng (điểm rẽ + chỗ nhập lại) thay cây thụt 27 tầng | môn phái 13 điểm rẽ |
+
+Bố cục đổi sang **dọc** (cuộn dọc tự nhiên trên iPad) sau khi đo bản ngang rộng **4240px**
+— không dùng được. Bản dọc: **606×2142px** (tán tu), **764×2142px** (môn phái), không
+tràn ngang (`trànNgang: false` ở khung 648px).
+
+### Kiểm chứng
+
+- Playwright + chromium thật, cửa sổ 820×1180 (cỡ iPad dọc):
+  - 34 ô, 44 cạnh, 34 `<section>`; bộ đếm `34 đoạn · 44 nhánh nối · 9 điểm rẽ`
+  - đi 2 bước → hash `#duong=c1_d01,c1_d02,c1_d02b`, ô đang đứng `c1_d02b`, 3 ô tô đỏ
+  - bật lọc → **hiện 3 / ẩn 31 / tổng 34**, đúng 3 đoạn của đường
+  - bấm ô `c1_d15` → cuộn tới đúng (top = 0 sau 1,5s), có hiệu ứng nháy
+  - lựa chọn bị khoá hiện đúng: *"Quát lớn: Hùng Bá… 🔒 cần cờ: biet_dau_linh"*
+  - **không lỗi JS** (404 duy nhất là `favicon.ico`, không liên quan)
+- `game/_test_api.py`: thêm **10 test** chặn hồi quy (đủ 9 / 13 điểm rẽ, mọi đoạn có
+  `<section>` + id). Tổng **550 đạt**, 1 hỏng duy nhất là test bàn giao (đã xử lý sau).
+- `game/_test_engine.js`: **400 đạt, 0 hỏng**.
+
+### Chưa làm
+
+- **Chương 2 chưa có bản thảo**: `export_ban_thao.py` báo `166 đoạn không thuộc nhánh nào`
+  cho `c2_*` vì `game/xuat_than.json` chỉ khai `doan_dau` cho chương 1. Lỗi có sẵn từ
+  trước, không do lần này. Cần sửa `xuat_than.json` thêm `doan_dau` theo chương — chờ
+  sếp chốt cách (xem `VIEC-CAN-LAM.md`).
+- Dàn ý chương vẫn chưa làm, đúng yêu cầu "kiểm tra xong rồi hãy tới dàn ý chương".
+
 ## 2026-11-17 · Chương 1 tán tu: tách lời kể 2 nhánh + sửa câu Hàn Lập + chốt 20 tiêu chí vào repo
 
 Ba việc, sếp duyệt từng phương án trước khi sửa.

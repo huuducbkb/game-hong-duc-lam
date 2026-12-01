@@ -2,9 +2,32 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-11-17** (Ch1 tán tu: tách lời kể 2 nhánh xong; 20 tiêu chí đã vào repo)
+> Cập nhật lần cuối: **2026-11-17** (bản thảo: sơ đồ nhánh bấm được)
 
 ---
+
+## ✅ XONG 2026-11-17 (tiếp 19) — Bản thảo: sơ đồ nhánh bấm được
+
+Sếp: *"thiết kế sơ đồ nhánh chi tiết hơn, chọn cách nhánh được luôn để tôi theo dõi
+cốt truyện rõ hơn"*.
+
+- [x] **`tools/so_do_nhanh.py`** (mới) — tính toạ độ cây từ `chuong*.json`, sinh SVG +
+      JS tự chứa (không thư viện ngoài).
+- [x] Thay `phan_tich_nhanh()` trong `export_ban_thao.py`: bản cũ chỉ vẽ **1** điểm rẽ
+      rồi gộp phần còn lại thành "hội tụ" — thực tế tán tu có **9**, môn phái **13**.
+- [x] Sơ đồ **bấm được**: bấm lựa chọn đi như đang chơi, đường tô đỏ, cờ hiện thành nhãn.
+- [x] Lọc bản thảo theo đường đang đi (đo được: **3/34** đoạn khi đi 2 bước).
+- [x] Lưu đường vào `#duong=…` → mở lại đúng chỗ (đo: 19 bước khôi phục đúng `c1_p14`).
+- [x] Bố cục **dọc** thay ngang: bản ngang rộng **4240px** không dùng được; bản dọc
+      **606×2142** / **764×2142**, không tràn khung 648px.
+- [x] Bản Markdown: 2 bảng (điểm rẽ + chỗ nhập lại) thay cây thụt 27 tầng.
+- [x] Test chặn: **+10 test** trong `game/_test_api.py` (đủ 9/13 điểm rẽ, mọi đoạn có
+      `<section>` + id). Python **550 đạt**, JS **400 đạt**.
+- [ ] **Chương 2 chưa có bản thảo** — `export_ban_thao.py` báo `166 đoạn không thuộc
+      nhánh nào` (`c2_*`). Nguyên nhân: `game/xuat_than.json` chỉ khai `doan_dau` cho
+      chương 1. **Chờ sếp chốt**: thêm khoá `doan_dau_theo_chuong` vào `xuat_than.json`
+      (khuyến nghị), hay tách mỗi chương một tệp `xuat_than_chuongN.json`?
+- [ ] **Dàn ý chương** — chưa làm, đúng yêu cầu "kiểm tra xong rồi hãy tới dàn ý chương".
 
 ## ✅ XONG 2026-11-17 (tiếp 18) — Chương 1 tán tu: tách lời kể + câu Hàn Lập + 20 tiêu chí vào repo
 

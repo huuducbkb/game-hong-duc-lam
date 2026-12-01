@@ -5,19 +5,50 @@
 
 *Nhánh này gồm 34 đoạn.*
 
-**Sơ đồ nhánh** — cùng một nhánh, nhưng rẽ thành nhiều hướng; mỗi hướng là một cách gặp cơ duyên riêng:
+**Sơ đồ nhánh** — toàn cảnh mọi điểm rẽ và mọi chỗ hội tụ.
 
-```
-c1_d01  c1_d02   ← rẽ 2 hướng
-  ├─ ① Tới miếu hoang sau núi, xem thử
-  │     (đi thẳng tới hội tụ)
-  └─ ② Ở lại trấn, kiếm ăn qua ngày cho an toàn
-  │     c1_d02b
-  ↓
-  Hội tụ → c1_d03 · c1_d04 · c1_d04b · c1_d04c · …   (mọi đường dùng chung)
-```
+**Điểm rẽ** — mỗi dòng là một chỗ cốt truyện tách ra.
 
-> Các đoạn có nhãn **[ĐƯỜNG ①/②/③]** là đường riêng — người chơi chỉ đi MỘT đường. Đoạn không nhãn là dùng chung.
+| # | Tại đoạn | Chọn | Đi tới | Cờ nhận | Khoá |
+|---|---|---|---|---|---|
+| 1 | c1_d02 · Ngõ nhỏ sau chợ — lời đồn | ① Tới miếu hoang sau núi, xem thử | `c1_d03` | — | — |
+|  |  | ② Ở lại trấn, kiếm ăn qua ngày cho an toàn | `c1_d02b` | — | — |
+| 2 | c1_d03 · Đường mòn lên núi — chạng vạng | ① Bước thẳng vào trong miếu | `c1_d04b` | — | — |
+|  |  | ② Đứng ngoài quan sát trước đã | `c1_d04` | — | — |
+| 3 | c1_d05 · Trong miếu — chạm vào hộp kiếm | ① Lùi lại, hỏi: “Ngươi là ai?” | `c1_d06_0` | — | — |
+|  |  | ② Im lặng, chờ đợi xem nó nói gì | `c1_d06_1` | — | — |
+| 4 | c1_d06 · Kiếm linh hiện hình | ① Hỏi thẳng: “Ngươi muốn gì ở ta?” | `c1_d07` | — | — |
+|  |  | ② Cảnh giác: “Ta không dại mà tin ngươi.” | `c1_d06b` | — | — |
+| 5 | c1_d07 · Kiếm linh giới thiệu thân phận | ① Nghiến răng: “Ta nhận.” | `c1_d08` | — | — |
+|  |  | ② Do dự: “Ta cần biết rõ điều kiện.” | `c1_d07b` | — | — |
+| 6 | c1_d11 · Dã Lang Bang tập kích | ① Xuống trấn, cứu dân thường | `c1_d12` | — | — |
+|  |  | ② Tới Thất Huyền Môn, nơi trận đánh chính | `c1_d13` | — | — |
+| 7 | c1_d14 · Sau trận — giữa đống đổ nát | ① Lặng lẽ bám theo bóng người ấy | `c1_d15` | — | — |
+|  |  | ② Về nơi trú, tìm chỗ nghỉ lấy sức | `c1_d14b` | — | — |
+| 8 | c1_d15 · Gặp Hàn Lập — hậu sơn | ① Thành thật: “Ta biết tương lai của ngươi.” | `c1_d16_0` | noi_that_han_lap | — |
+|  |  | ② Cười trừ: “Ta chỉ là kẻ tình cờ ở đây.” | `c1_d16_1` | — | — |
+|  |  | ③ Hỏi ngược: “Vậy ngươi là ai?” | `c1_d16_2` | — | — |
+|  |  | ④ Im lặng, đưa hắn bầu nước của mình | `c1_d16_3` | — | — |
+| 9 | c1_d16 · Đối thoại với Hàn Lập | ① “Vậy hẹn gặp lại khi ngươi mạnh hơn.” | `c1_d17_0` | — | — |
+|  |  | ② Im lặng gật đầu rồi rời đi | `c1_d17_1` | — | — |
+
+**Chỗ các đường nhập lại** — từ đây mọi đường đi chung.
+
+| Đoạn | Các đường cùng dẫn tới |
+|---|---|
+| `c1_d03` · Đường mòn lên núi — chạng vạng | `c1_d02`, `c1_d02b` |
+| `c1_d04b` · Trong miếu — xác người còn ấm | `c1_d03`, `c1_d04` |
+| `c1_d06` · Kiếm linh hiện hình | `c1_d06_1`, `c1_d06_0` |
+| `c1_d07` · Kiếm linh giới thiệu thân phận | `c1_d06`, `c1_d06b` |
+| `c1_d08` · Nhận chủ | `c1_d07`, `c1_d07b` |
+| `c1_d14` · Sau trận — giữa đống đổ nát | `c1_d14a`, `c1_d14c` |
+| `c1_d15` · Gặp Hàn Lập — hậu sơn | `c1_d14`, `c1_d14b` |
+| `c1_d16` · Đối thoại với Hàn Lập | `c1_d16_3`, `c1_d16_2`, `c1_d16_1`, `c1_d16_0` |
+| `c1_d17` · Kết chương — bình minh Thất Huyền trấn | `c1_d17_1`, `c1_d17_0` |
+
+**Đoạn kết:** `c1_d17`.
+
+> Bản HTML có sơ đồ **bấm được**: chọn từng bước như đang chơi, thấy đường tô đỏ và cờ nhận được — `chuong1-Tán tu / ăn mày.html`.
 
 ---
 

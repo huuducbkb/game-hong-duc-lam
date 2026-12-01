@@ -25,6 +25,10 @@ import html
 import json
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import so_do_nhanh as SDN  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CH_DIR = os.path.join(ROOT, "game", "chapters")
@@ -238,16 +242,14 @@ def xuat_md(ch: dict, doan: list[dict], ten_nhanh: str | None = None,
     L.append("")
 
     doan, nhan, so_do = phan_tich_nhanh(ch, doan, doan_dau)
-    if so_do:
-        L.append("**Sơ đồ nhánh** — cùng một nhánh, nhưng rẽ thành nhiều hướng; "
-                 "mỗi hướng là một cách gặp cơ duyên riêng:")
+    so_chu = SDN.so_do_chu(SDN.tai_du_lieu(ch, doan_dau)) if doan_dau else []
+    if so_chu:
+        L.append("**Sơ đồ nhánh** — toàn cảnh mọi điểm rẽ và mọi chỗ hội tụ.")
         L.append("")
-        L.append("```")
-        L.extend(so_do)
-        L.append("```")
-        L.append("")
-        L.append("> Các đoạn có nhãn **[ĐƯỜNG ①/②/③]** là đường riêng — "
-                 "người chơi chỉ đi MỘT đường. Đoạn không nhãn là dùng chung.")
+        L.extend(so_chu)
+        L.append("> Bản HTML có sơ đồ **bấm được**: chọn từng bước như đang chơi, "
+                 "thấy đường tô đỏ và cờ nhận được — `chuong{}-{}.html`."
+                 .format(ch["chuong"], slug(ten_nhanh or "")))
         L.append("")
 
     L.append("---")
@@ -326,7 +328,7 @@ p{margin:0 0 15px;text-align:justify}
 hr{border:0;border-top:1px dashed var(--edge);margin:30px 0}
 a{color:var(--seal)}
 .back{display:inline-block;margin-bottom:20px;font-size:14px}
-"""
+""" + SDN.CSS_SD
 
 
 def xuat_html(ch: dict, doan: list[dict], ten_nhanh: str | None = None,
@@ -347,14 +349,7 @@ def xuat_html(ch: dict, doan: list[dict], ten_nhanh: str | None = None,
 
     doan, nhan, so_do = phan_tich_nhanh(ch, doan, doan_dau)
     if so_do:
-        H.append("<div class='choice'><h4>Sơ đồ nhánh</h4>"
-                 "<div style='font-size:13px;color:#6d6454;margin-bottom:8px'>"
-                 "Cùng một nhánh, nhưng rẽ thành nhiều hướng — mỗi hướng là một cách gặp cơ duyên riêng. "
-                 "Các đoạn có nhãn <b>[ĐƯỜNG ①/②/③]</b> là đường riêng (người chơi chỉ đi MỘT đường). "
-                 "Đoạn không nhãn là dùng chung.</div>"
-                 "<pre style='margin:0;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;"
-                 "white-space:pre-wrap;color:#3a342b'>"
-                 + html.escape("\n".join(so_do)) + "</pre></div>")
+        H.append(SDN.so_do_html(SDN.tai_du_lieu(ch, doan_dau), ten_nhanh or ""))
 
     da_in_hoi = set()
     for d in doan:
@@ -363,6 +358,7 @@ def xuat_html(ch: dict, doan: list[dict], ten_nhanh: str | None = None,
             H.append(f"<h2>{html.escape(HOI_TEN.get(d.get('hoi'), d.get('hoi') or ''))}</h2>")
         nhan_d = (f" <span style='color:#a8352a;font-size:13px'>· ĐƯỜNG "
                   f"{chr(0x2460 + nhan[d['id']])}</span>") if d["id"] in nhan else ""
+        H.append(f"<section class='doan' id='doan-{d['id']}' data-id='{d['id']}'>")
         H.append(f"<h3>{html.escape(d.get('boi_canh', ''))}{nhan_d} "
                  f"<span class='id'>{d['id']}</span></h3>")
         tags = []
@@ -389,6 +385,7 @@ def xuat_html(ch: dict, doan: list[dict], ten_nhanh: str | None = None,
             H.append("</ol></div>")
         if d.get("ket_thuc"):
             H.append("<div class='het'>— HẾT CHƯƠNG —</div>")
+        H.append("</section>")
         H.append("<hr>")
     H.append("</div></body></html>")
     return "\n".join(H)

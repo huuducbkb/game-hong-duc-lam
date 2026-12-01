@@ -2193,5 +2193,30 @@ _os.remove(_p)
 check("bản lưu cũ: bạc giữ nguyên, linh thạch về 0",
       [_nap["bac"], _nap["linh_thach"]], [7, 0])
 
+# ---- Bản thảo: sơ đồ nhánh phải vẽ ĐỦ mọi điểm rẽ, không chỉ điểm đầu.
+# Bản cũ chỉ vẽ điểm rẽ đầu tiên rồi gộp phần còn lại thành "hội tụ" — người
+# đọc mất dấu cốt truyện. Test này chặn việc quay lại lỗi đó.
+import re as _re, json as _json2
+_BT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                    "docs", "luu-tru", "ban-thao")
+for _ten, _dau, _so_re in (("tan-tu", "c1_d01", 9), ("mon-phai", "c1_p01", 13)):
+    _f = _os.path.join(_BT, f"chuong1-{_ten}.html")
+    if not _os.path.exists(_f):
+        check(f"bản thảo {_ten}: có tệp HTML", False, True)
+        continue
+    _s = open(_f, encoding="utf-8").read()
+    _m = _re.search(r'id="sd-data">(.*?)</script>', _s, _re.S)
+    check(f"bản thảo {_ten}: nhúng dữ liệu sơ đồ", bool(_m), True)
+    if not _m:
+        continue
+    _d = _json2.loads(_m.group(1).replace("<\\/", "</"))
+    _re_nut = [n["id"] for n in _d["nut"] if len(n["lc"]) > 1]
+    check(f"bản thảo {_ten}: vẽ đủ {_so_re} điểm rẽ", len(_re_nut), _so_re)
+    check(f"bản thảo {_ten}: bắt đầu đúng đoạn nhánh", _d["dau"], _dau)
+    check(f"bản thảo {_ten}: mỗi đoạn có <section> để nhảy tới",
+          _s.count("<section class='doan'"), len(_d["nut"]))
+    check(f"bản thảo {_ten}: mọi đoạn đều có id",
+          len(_re.findall(r"id='doan-", _s)), len(_d["nut"]))
+
 print(f"\n{'='*46}\nKẾT QUẢ: {ok} đạt, {fail} hỏng")
 sys.exit(1 if fail else 0)

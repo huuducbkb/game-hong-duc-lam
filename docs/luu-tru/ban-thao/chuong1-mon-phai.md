@@ -5,21 +5,61 @@
 
 *Nhánh này gồm 44 đoạn.*
 
-**Sơ đồ nhánh** — cùng một nhánh, nhưng rẽ thành nhiều hướng; mỗi hướng là một cách gặp cơ duyên riêng:
+**Sơ đồ nhánh** — toàn cảnh mọi điểm rẽ và mọi chỗ hội tụ.
 
-```
-c1_p01  c1_p02   ← rẽ 3 hướng
-  ├─ ① Ở lại sân tập, luyện võ cho bằng các sư huynh
-  │     c1_p03 · c1_p03b / c1_p03c · c1_p03d · c1_p03e
-  ├─ ② Tìm tới vườn thuốc của môn, xem có gì dùng được
-  │     c1_p04 · c1_p04a / c1_p04b · c1_p06 · c1_p06b
-  └─ ③ Lân la hỏi chuyện, dò la tin tức Dã Lang Bang
-  │     c1_p05 · c1_p05b · c1_p05c
-  ↓
-  Hội tụ → c1_p07 · c1_p08_1 · c1_p08_0 · c1_p08 · …   (mọi đường dùng chung)
-```
+**Điểm rẽ** — mỗi dòng là một chỗ cốt truyện tách ra.
 
-> Các đoạn có nhãn **[ĐƯỜNG ①/②/③]** là đường riêng — người chơi chỉ đi MỘT đường. Đoạn không nhãn là dùng chung.
+| # | Tại đoạn | Chọn | Đi tới | Cờ nhận | Khoá |
+|---|---|---|---|---|---|
+| 1 | c1_p02 · Sân tập Thất Huyền Môn — giữa ngày | ① Ở lại sân tập, luyện võ cho bằng các sư huynh | `c1_p03` | — | — |
+|  |  | ② Tìm tới vườn thuốc của môn, xem có gì dùng được | `c1_p04` | — | — |
+|  |  | ③ Lân la hỏi chuyện, dò la tin tức Dã Lang Bang | `c1_p05` | — | — |
+| 2 | c1_p03 · Sân tập — bị chèn ép | ① Cúi đầu, nuốt nhục — lặng lẽ luyện lại một mình | `c1_p03b` | — | — |
+|  |  | ② Cãi lại, dù biết mình sẽ thua | `c1_p03c` | — | — |
+| 3 | c1_p03d · Sân sau — đêm, dưới gốc cổ thụ | ① Siết chặt khối ngọc, mang về tân xá | `c1_p07` | co_ngoc_cot | — |
+|  |  | ② Hoảng hốt chôn trả lại — thứ này quá tà dị | `c1_p03e` | — | — |
+| 4 | c1_p04 · Vườn thuốc phía sau môn | ① Giật mình, hỏi ông thấy gì khác thường | `c1_p04a` | — | — |
+|  |  | ② Không dám hỏi nhiều, im lặng phụ ông | `c1_p04b` | — | — |
+| 5 | c1_p05b · Hậu sơn — khe núi đêm, theo lời đồn | ① Siết chặt khối ngọc, mang về tân xá | `c1_p07` | co_ngoc_cot | — |
+|  |  | ② Hoảng hốt chôn trả lại — thứ này quá tà dị | `c1_p05c` | — | — |
+| 6 | c1_p06 · Vườn thuốc — Mạc Đại Phu và khối ngọc | ① Chờ Mạc Đại Phu đi khỏi, đào lên giấu vào người | `c1_p07` | co_ngoc_cot | — |
+|  |  | ② Hoảng hốt chôn trả lại — thứ này quá tà dị | `c1_p06b` | — | — |
+| 7 | c1_p07 · Tân xá — đêm, khối ngọc phát sáng | ① Lùi lại, hỏi thân phận: “Ngươi là ai? Sao ở trong ngọc?” | `c1_p08_0` | — | — |
+|  |  | ② Im lặng quan sát, chờ nàng nói tiếp | `c1_p08_1` | — | — |
+| 8 | c1_p08 · Ngọc cốt — người trong ngọc | ① Cảnh giác: “Cần ta? Ta không dại mà tin ngươi.” | `c1_p08b` | — | — |
+|  |  | ② Hỏi thẳng: “Ngươi muốn gì ở ta?” | `c1_p09` | — | — |
+| 9 | c1_p09 · Ngọc cốt — Tuyết Cơ giới thiệu thân phận | ① Nghiến răng: “Ký. Ta cần sức mạnh.” | `c1_p09c` | — | — |
+|  |  | ② Do dự: “Ta cần biết rõ hơn — ngươi sẽ đòi gì?” | `c1_p09b` | — | — |
+| 10 | c1_p13 · Đêm cuối — Dã Lang Bang tập kích | ① Xông thẳng ra cổng đông | `c1_p14` | — | — |
+|  |  | ② Chạy về phía tiếng kêu cứu | `c1_p15` | — | — |
+| 11 | c1_p14 · Cổng đông — đối mặt địch | ① Giấu thực lực — chỉ dùng thân pháp võ công phàm nhân | `c1_p14b` | — | — |
+|  |  | ② Dùng toàn lực ngọc cốt — tốc chiến tốc thắng | `c1_p14c` | — | — |
+|  |  | ③ Vận Thất Huyền quyền đỡ đòn rồi phản kích | `c1_p14d` | — | hoc_that_huyen_quyen |
+|  |  | ④ Quát lớn: “Hùng Bá! Ngươi ra đây!” | `c1_p14e` | goi_ten_hung_ba | biet_dau_linh |
+| 12 | c1_p16 · Sau trận — giữa đống đổ nát | ① Lặng lẽ bám theo bóng người ấy | `c1_p17` | mac_dai_phu_tang_thuoc | — |
+|  |  | ② Về tân xá, tìm chỗ nghỉ lấy sức | `c1_p16b` | mac_dai_phu_tang_thuoc | — |
+| 13 | c1_p17 · Gặp Hàn Lập — sau trận | ① Thành thật: “Ta biết tương lai của ngươi.” | `c1_p18a` | noi_that_han_lap | — |
+|  |  | ② Cười trừ: “Ta chỉ là kẻ tình cờ ở đây.” | `c1_p18b` | — | — |
+|  |  | ③ Hỏi ngược: “Vậy ngươi là ai?” | `c1_p18c` | — | — |
+|  |  | ④ Im lặng, đưa hắn bầu nước của mình | `c1_p18d` | — | — |
+
+**Chỗ các đường nhập lại** — từ đây mọi đường đi chung.
+
+| Đoạn | Các đường cùng dẫn tới |
+|---|---|
+| `c1_p03d` · Sân sau — đêm, dưới gốc cổ thụ | `c1_p03b`, `c1_p03c` |
+| `c1_p06` · Vườn thuốc — Mạc Đại Phu và khối ngọc | `c1_p04a`, `c1_p04b` |
+| `c1_p07` · Tân xá — đêm, khối ngọc phát sáng | `c1_p03d`, `c1_p03e`, `c1_p05b`, `c1_p05c`, `c1_p06`, `c1_p06b` |
+| `c1_p08` · Ngọc cốt — người trong ngọc | `c1_p08_1`, `c1_p08_0` |
+| `c1_p09` · Ngọc cốt — Tuyết Cơ giới thiệu thân phận | `c1_p08`, `c1_p08b` |
+| `c1_p09c` · Ngọc cốt — khoảnh khắc do dự | `c1_p09`, `c1_p09b` |
+| `c1_p16` · Sau trận — giữa đống đổ nát | `c1_p14b`, `c1_p14c`, `c1_p14d`, `c1_p14e`, `c1_p15` |
+| `c1_p17` · Gặp Hàn Lập — sau trận | `c1_p16`, `c1_p16b` |
+| `c1_p19` · Kết chương — bình minh Thất Huyền Môn | `c1_p18a`, `c1_p18b`, `c1_p18c`, `c1_p18d` |
+
+**Đoạn kết:** `c1_p19`.
+
+> Bản HTML có sơ đồ **bấm được**: chọn từng bước như đang chơi, thấy đường tô đỏ và cờ nhận được — `chuong1-Đệ tử môn phái.html`.
 
 ---
 
