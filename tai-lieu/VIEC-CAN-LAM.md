@@ -21,6 +21,9 @@
 - [x] **Sửa lỗi sau khi đẩy**: 2 cảnh mới bị **mồ côi** — thêm vào `ASSETS` nhưng
       quên khai trong `NHOM_CANH`, nên trang Xưởng ảnh **không hiện** (`grep` → 0).
       Đã gắn vào nhóm `d-tran-lua` + dựng lại trang (`grep` → 9, mồ côi → 0).
+- [x] **Sửa lỗi thứ hai**: trang bị **dựng đè** bằng `ASSETS` cũ trong bộ nhớ server
+      (test `/luu_loat` gọi `_dung_lai_xuong()`). Phải **khởi động lại server** sau khi
+      sửa `tools_server.py`; nếu không trang tụt về 0 cảnh mới.
 - [ ] **CHƯA có file ảnh/tiếng thật** cho 2 cảnh mới — sếp làm sau.
 
 ## ✅ XONG 2026-11-17 (tiếp 17) — Bỏ hảo cảm số, thay bằng quan hệ + tính cách

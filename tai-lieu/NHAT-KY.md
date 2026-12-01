@@ -78,6 +78,20 @@ Lỗi này do em gây ra: đã đẩy `e5d065b` rồi mới kiểm trang sống,
 thiếu 2 cảnh. Bài học: thêm asset xong **phải kiểm trang đã dựng**, không chỉ kiểm
 danh sách `ASSETS`.
 
+### 6. Lỗi thứ hai: trang bị **dựng đè** bằng dữ liệu cũ trong bộ nhớ
+
+Sau khi sửa `tools_server.py` và dựng lại trang, nội dung mới **biến mất** khỏi
+`docs/xuong/index.html` (`grep` lại về **0**). Nguyên nhân: `game_server.py` đang chạy
+giữ `tools_server` **cũ** trong bộ nhớ; test `/luu_loat` gọi `_dung_lai_xuong()`, hàm
+này dựng đè trang bằng `ASSETS` cũ (không có 2 cảnh mới).
+
+Đo được: khởi động lại server → dựng lại → `grep` = **9**, và chạy lại test xong vẫn
+giữ **9** (trước khi restart thì tụt về **0**).
+
+Bài học (đã ghi cùng bẫy ở mục 1): **sửa `tools_server.py` bắt buộc khởi động lại
+server**, nếu không mọi thao tác dựng trang sẽ ghi đè bằng dữ liệu cũ. Không chỉ
+`engine._cache` của chương — `ASSETS`/`NHOM_CANH` cũng nằm trong bộ nhớ.
+
 ### Sửa ở đâu
 
 - `game/chapters/chuong1.json` + `docs/game/du-lieu/chuong1.json` — **76 → 78 đoạn**,
