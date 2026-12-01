@@ -814,7 +814,9 @@ Tiếp theo là tiếng hét, tiếng cháy, tiếng đao chạm đao. Cổng đ
 
 “Dã Lang Bang tới sớm hơn ta nghĩ,” — Tuyết Cơ nói, giọng nghiêm lại — “Ngươi mới *[cảnh giới của người chơi]*, đủ để sống, nhưng không đủ để thắng. Nhớ kỹ: giấu tu vi, chỉ dùng võ công phàm nhân trước mặt người khác.”
 
-Ta đứng dậy, nắm chặt thanh đoản đao vừa nhặt dưới xác một tên địch. Trong người ta, luồng linh khí mới tu luyện chảy mạnh hơn. *Lần này, ta không chạy trốn nữa.*
+Nàng ngừng một nhịp, rồi nói thêm, và lần này giọng nàng không còn là giọng của kẻ đang dặn dò một món nợ: “Ta nói câu này không phải vì khế ước. Ta nói vì ta không muốn tỉnh dậy trong một cái xác không còn ai gọi ta.”
+
+Ta đứng dậy, nắm chặt thanh đoản đao nhặt được. Trong người ta, luồng linh khí mới tu luyện chảy mạnh hơn. *Lần này, ta không chạy trốn nữa.*
 
 Trước mặt ta, con đường rẽ làm hai: một hướng ra cổng đông, nơi trận đánh dữ dội nhất; một hướng về phía tiếng kêu cứu vang lên trong khói lửa.
 

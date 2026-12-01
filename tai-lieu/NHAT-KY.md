@@ -8,6 +8,90 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Chương 1 tán tu: tách lời kể 2 nhánh + sửa câu Hàn Lập + chốt 20 tiêu chí vào repo
+
+Ba việc, sếp duyệt từng phương án trước khi sửa.
+
+### 1. Tách lời kể nhánh `c1_d11` (vấn đề P1 cũ)
+
+`c1_d12` (xuống trấn, cứu dân) và `c1_d13` (ra cổng môn, không cứu ai) trước đây
+**cùng đổ vào `c1_d14`** — một bản kể duy nhất → người chơi mất ngữ cảnh nhánh mình
+chọn. Nay chèn **mỗi nhánh một đoạn riêng**, rồi mới hội tụ:
+
+```
+c1_d11 ─→ c1_d12 (cứu dân)  ─→ c1_d14a (MỚI) ─→ c1_d14 (hội tụ) ─→ …
+        ─→ c1_d13 (cổng môn) ─→ c1_d14c (MỚI) ─→ c1_d14 (hội tụ) ─→ …
+```
+
+Gắn cờ `cuu_dan` / `va_cong_mon` ở lựa chọn để Chương 3 dùng lại.
+Câu mở `c1_d14` đổi *"Trận đánh tạm lắng khi trời gần sáng. Ta ngồi bệt xuống bậc
+đá…"* → *"Trời sáng hẳn. Toàn thân ta đau nhức…"* vì "ngồi bệt xuống bậc đá" đã
+nằm ở cả hai đoạn mới (lỗi 13 — lặp cụm).
+
+### 2. Câu Hàn Lập ở `c1_d16` — phương án A
+
+Sửa lỗi 14 (sai nghề): Hàn Lập là **tạp dịch đệ tử**, không phải "kẻ lang thang".
+
+- Bỏ: *"Người ở đây chỉ nhìn thấy một kẻ lang thang như ta," — cuối cùng hắn nói —
+  "Còn ngươi… nhìn thấy gì khác."*
+- Thay: *"Người ở đây nhìn ta, chỉ thấy một kẻ tạp dịch quét sân." — cuối cùng hắn
+  nói. — "Còn ngươi… ngươi nhìn thấy gì khác."*
+
+Giữ nguyên cấu trúc "thấy / thấy khác" mà **4 lựa chọn trả lời** (`c1_d16_0`…`_3`)
+đang dựa vào.
+
+### 3. Bộ 20 tiêu chí đã vào repo
+
+`tai-lieu/20-TIEU-CHI.md` — trước đây bộ này **chỉ được nhắc tên** trong `NHAT-KY.md`
+và `VIEC-CAN-LAM.md`, **không lưu nguyên văn**. Hệ quả: phiên sau đọc repo không thấy,
+nên lỗi cũ lặp lại.
+
+Hai lỗi sếp bắt được trong bản nháp (đã sửa, ghi thành ca thật trong tài liệu):
+
+| Ca | Lỗi | Sửa |
+|---|---|---|
+| `c1_d14a` | *"cán kiếm lún vào **thứ gì đó mềm**"* — **cán kiếm** là tay cầm, không lún vào ai; và "thứ gì đó" là né tránh (tiêu chí 6) | *"cổ tay còn giữ nguyên cú nảy lên khi lưỡi kiếm gặp xương"* |
+| `c1_d14c` | *"không có ai nhớ ơn ta"* — nhánh này **không cứu ai** → than vãn về thứ chưa từng cho (tiêu chí 7) | *"đêm ấy ta không cứu một ai. Không ai biết ta đã ở đó, và cũng không ai cần biết."* |
+
+### 4. Xưởng ảnh + xưởng âm thanh
+
+Thêm **2 cảnh mới**, sếp tự gắn ảnh/tiếng sau:
+
+- Ảnh: `bc_tran_lua_2_hoi.jpg` (d14a), `bc_tran_lua_3_hoi.jpg` (d14c) — có prompt
+  trong `tools_server.py`, đã vào `docs/xuong/index.html`.
+- Tiếng: `tran_lua_2_hoi` (353 ký tự), `tran_lua_3_hoi` (321 ký tự) — dưới trần 450,
+  đã vào `docs/xuong-am/index.html`.
+- Đã đăng ký 2 tên trong `docs/assets/library/index.json` với cờ `chua_co_anh: true`
+  để test ảnh đúng và Xưởng biết còn thiếu. **Chưa có file ảnh/tiếng thật.**
+
+### Sửa ở đâu
+
+- `game/chapters/chuong1.json` + `docs/game/du-lieu/chuong1.json` — **76 → 78 đoạn**,
+  md5 khớp `eeb57c9a24fbf00f0729df2f4f50e082`.
+- `game/_test_api.py` (4 test đường đi → 8 test, thêm kiểm 2 cờ).
+- `game/_test_engine.js` (2 test → 4 test).
+- `tools_server.py` (2 asset + bản đồ ảnh→đoạn).
+- `game/du_lieu_am.py` + `game/prompt_am.py` (2 cảnh tiếng).
+- Dựng lại `docs/xuong/index.html` + `docs/xuong-am/index.html`.
+- Xuất lại bản thảo: `chuong1-tan-tu.md` **34 đoạn** (trước 32).
+- **Thêm mới** `tai-lieu/20-TIEU-CHI.md`.
+
+### Kiểm chứng
+
+- Python **540 đạt / 1 hỏng** — chỉ hỏng test bàn giao (chính mục nhật ký này).
+- JS **400 đạt / 0 hỏng**.
+- `kiem_noi_tiep`: 72 cảnh mới, **0** cụm 6 từ lặp với đoạn đích.
+- `kiem_chuong`: **0 lỗi** (không đích hư không, không mã trùng).
+- Hai tệp JSON khớp md5.
+- Đi trực tiếp: `d11 →(1) d13 → d14c → d14`, `d11 →(0) d12 → d14a → d14`, cả hai cờ
+  `va_cong_mon` / `cuu_dan` đều gắn đúng.
+
+> **Bẫy đã gặp**: `_test_api.py` chạy qua **server đang sống** ở cổng 12001.
+> `engine.load_chuong` có `_cache` theo số chương, nên sửa JSON mà không khởi động
+> lại server thì test vẫn đọc **dữ liệu cũ trong bộ nhớ** và báo "đạt" sai. Phải
+> `kill` + chạy lại `python3 game_server.py` trước khi kiểm.
+
+
 ## 2026-11-17 · `c1_d16`: sửa lỗi B + D (sếp chốt)
 
 Đoạn Hàn Lập nói chuyện lần đầu. Hai câu sai nghĩa, mỗi câu **1 chỗ** (các bản

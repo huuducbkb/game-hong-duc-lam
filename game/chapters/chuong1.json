@@ -491,7 +491,12 @@
       "lua_chon": [
         {
           "chu": "Rút khỏi đám cháy, tìm nơi an toàn",
-          "den": "c1_d14"
+          "den": "c1_d14a",
+          "hieu_ung": {
+            "co_su_kien": [
+              "cuu_dan"
+            ]
+          }
         }
       ]
     },
@@ -512,6 +517,53 @@
       "lua_chon": [
         {
           "chu": "Nấp vào bóng tối, chờ trận lắng",
+          "den": "c1_d14c",
+          "hieu_ung": {
+            "co_su_kien": [
+              "va_cong_mon"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c1_d14a",
+      "hoi": "Thân",
+      "boi_canh": "Trấn Thất Huyền — đêm ấy, sau khi cứu người",
+      "hinh_anh": {
+        "tags": [
+          "trấn cháy",
+          "sau trận",
+          "đứa bé",
+          "hẻm"
+        ],
+        "anh": "bc_tran_lua_2_hoi.jpg"
+      },
+      "ke": "Trời gần sáng. Ta ngồi bệt xuống bậc đá trước căn nhà cháy dở, toàn thân vẫn còn run.\n\nTrong hẻm, đứa bé vẫn nép sau lưng mẹ. Người đàn bà không nói gì với ta — chỉ cúi đầu, rất sâu. Một lão ăn mày đi ngang, nhét vào lòng bàn tay ta nắm cơm nguội, rồi đi.\n\n*Ta đã cứu người.* Ba mạng, có lẽ. Ta đếm đi đếm lại, mà không chắc.\n\nNhưng bàn tay thì nhớ. Cổ tay còn giữ nguyên cú nảy lên khi lưỡi kiếm gặp xương.",
+      "lua_chon": [
+        {
+          "chu": "Đứng dậy, đi về phía hậu sơn",
+          "den": "c1_d14"
+        }
+      ]
+    },
+    {
+      "id": "c1_d14c",
+      "hoi": "Thân",
+      "boi_canh": "Thất Huyền Môn — đêm ấy, sau khi rút lui",
+      "hinh_anh": {
+        "tags": [
+          "cổng môn vỡ",
+          "sau trận",
+          "đệ tử",
+          "khói"
+        ],
+        "anh": "bc_tran_lua_3_hoi.jpg"
+      },
+      "ke": "Trời gần sáng. Ta ngồi bệt xuống bậc đá trong sân Thất Huyền Môn, toàn thân đau nhức.\n\nĐệ tử áo xanh khiêng xác qua trước mặt ta. Không ai nhìn ta. Ta là kẻ lạ — tới, đánh ngã một người, rồi rút lui.\n\n*Ta đã sống.* Nhưng đêm ấy ta không cứu một ai. Không ai biết ta đã ở đó, và cũng không ai cần biết.\n\nTay ta không run. Đó mới là điều làm ta sợ.",
+      "lua_chon": [
+        {
+          "chu": "Đứng dậy, đi về phía hậu sơn",
           "den": "c1_d14"
         }
       ]
@@ -529,7 +581,7 @@
         ],
         "anh": "bc_tan_hoang.jpg"
       },
-      "ke": "Trận đánh tạm lắng khi trời gần sáng. Ta ngồi bệt xuống bậc đá, toàn thân đau nhức, áo quần rách bươm.\n\nNơi này tan hoang. Khói còn vương trong gió, mùi máu tanh không tan. Người ta lặng lẽ khiêng xác đi.\n\n*Ta đã sống qua đêm nay.* Nhưng trong lòng ta không có chút vui mừng nào. Ta chỉ thấy rõ hơn bao giờ hết: kẻ yếu không có chỗ đứng trong thế giới này.\n\n“Ngươi làm tốt,” — kiếm linh nói, giọng hiếm khi dịu — “Nhưng đây mới chỉ là khởi đầu.”\n\nTa đứng dậy, phủi bụi trên áo. Trong đám người qua lại, một bóng dáng gầy gò lặng lẽ bước về phía hậu sơn. Dáng đi ấy không vội, cũng không chậm — như kẻ đã quen đường.\n\n*Kẻ đó… không tầm thường.*",
+      "ke": "Trời sáng hẳn. Toàn thân ta đau nhức, áo quần rách bươm.\n\nNơi này tan hoang. Khói còn vương trong gió, mùi máu tanh không tan. Người ta lặng lẽ khiêng xác đi.\n\n*Ta đã sống qua đêm nay.* Nhưng trong lòng ta không có chút vui mừng nào. Ta chỉ thấy rõ hơn bao giờ hết: kẻ yếu không có chỗ đứng trong thế giới này.\n\n“Ngươi làm tốt,” — kiếm linh nói, giọng hiếm khi dịu — “Nhưng đây mới chỉ là khởi đầu.”\n\nTa đứng dậy, phủi bụi trên áo. Trong đám người qua lại, một bóng dáng gầy gò lặng lẽ bước về phía hậu sơn. Dáng đi ấy không vội, cũng không chậm — như kẻ đã quen đường.\n\n*Kẻ đó… không tầm thường.*",
       "lua_chon": [
         {
           "chu": "Lặng lẽ bám theo bóng người ấy",
@@ -711,7 +763,7 @@
         ],
         "anh": "nv_han_lap_2.jpg"
       },
-      "ke": "Hàn Lập im lặng một lúc lâu, đủ để ta nghe rõ tiếng tim mình đập.\n\n“Người ở đây chỉ nhìn thấy một kẻ lang thang như ta,” — cuối cùng hắn nói — “Còn ngươi… nhìn thấy gì khác.”\n\nHắn không nói thêm. Chỉ cúi xuống, lau vết máu trên ống tay áo, như thể câu chuyện đã kết thúc. Nhưng ta biết, hắn đã ghi nhớ ta — không hơn, không kém một người vừa đi qua đời hắn đúng lúc hắn cần.\n\n“Đêm nay, ngươi giữ được mạng mình,” — hắn nói, không ngẩng lên — “Nhưng con đường phía trước còn dài. Đừng để bị cuốn vào chuyện không liên quan.”\n\n*Hắn đang nhắc ta.* Trong lòng ta dâng lên một cảm giác lạ — vừa sợ, vừa kính phục. Người này, dù còn yếu, đã có thứ khí độ mà ta chưa từng thấy ở bất kỳ ai.\n\nTa đứng dậy, khẽ gật đầu. Sau lưng, cặp kiếm khẽ rung — như thể kiếm linh cũng đang nhìn theo bóng người ấy.",
+      "ke": "Hàn Lập im lặng một lúc lâu, đủ để ta nghe rõ tiếng tim mình đập.\n\n“Người ở đây nhìn ta, chỉ thấy một kẻ tạp dịch quét sân.” — cuối cùng hắn nói. — “Còn ngươi… ngươi nhìn thấy gì khác.”\n\nHắn không nói thêm. Chỉ cúi xuống, lau vết máu trên ống tay áo, như thể câu chuyện đã kết thúc. Nhưng ta biết, hắn đã ghi nhớ ta — không hơn, không kém một người vừa đi qua đời hắn đúng lúc hắn cần.\n\n“Đêm nay, ngươi giữ được mạng mình,” — hắn nói, không ngẩng lên — “Nhưng con đường phía trước còn dài. Đừng để bị cuốn vào chuyện không liên quan.”\n\n*Hắn đang nhắc ta.* Trong lòng ta dâng lên một cảm giác lạ — vừa sợ, vừa kính phục. Người này, dù còn yếu, đã có thứ khí độ mà ta chưa từng thấy ở bất kỳ ai.\n\nTa đứng dậy, khẽ gật đầu. Sau lưng, cặp kiếm khẽ rung — như thể kiếm linh cũng đang nhìn theo bóng người ấy.",
       "lua_chon": [
         {
           "chu": "“Vậy hẹn gặp lại khi ngươi mạnh hơn.”",

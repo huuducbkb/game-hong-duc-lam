@@ -456,7 +456,10 @@ check("tới d11 (Dã Lang Bang tập kích)", r["doan_id"], "c1_d11")
 r = call(o24, "/api/chon", {"chi_so": 1})   # tới Thất Huyền Môn
 check("d11 → d13 (cổng vỡ)", r["doan_id"], "c1_d13")
 r = call(o24, "/api/chon", {"chi_so": 0})
-check("d13 → d14 (sau trận)", r["doan_id"], "c1_d14")
+check("d13 → d14c (nhánh rút lui, có lời kể riêng)", r["doan_id"], "c1_d14c")
+check("  cờ va_cong_mon đã gắn", "va_cong_mon" in call(o24, "/api/state")["trang_thai"]["co_su_kien"], True)
+r = call(o24, "/api/chon", {"chi_so": 0})
+check("d14c → d14 (hội tụ kết chương)", r["doan_id"], "c1_d14")
 
 # đường chiến trận: d11 → d12 (cứu dân)
 o24b = mk()
@@ -465,7 +468,10 @@ r = toi(o24b, "c1_d11")
 r = call(o24b, "/api/chon", {"chi_so": 0})   # xuống trấn cứu dân
 check("d11 → d12 (cứu dân)", r["doan_id"], "c1_d12")
 r = call(o24b, "/api/chon", {"chi_so": 0})
-check("d12 → d14 (sau trận)", r["doan_id"], "c1_d14")
+check("d12 → d14a (nhánh cứu dân, có lời kể riêng)", r["doan_id"], "c1_d14a")
+check("  cờ cuu_dan đã gắn", "cuu_dan" in call(o24b, "/api/state")["trang_thai"]["co_su_kien"], True)
+r = call(o24b, "/api/chon", {"chi_so": 0})
+check("d14a → d14 (hội tụ kết chương)", r["doan_id"], "c1_d14")
 
 # tán tu tu luyện: d09 → d10 đột phá Luyện Khí
 o25 = mk()

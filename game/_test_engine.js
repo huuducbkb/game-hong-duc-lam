@@ -146,13 +146,15 @@ Engine.bat_dau(o);
 r = toi(o, "c1_d11");
 check("tới d11 (Dã Lang Bang)", r.doan_id, "c1_d11");
 check("d11 → d13 (môn phái)", Engine.chon(o, 1).doan_id, "c1_d13");
-check("d13 → d14", Engine.chon(o, 0).doan_id, "c1_d14");
+check("d13 → d14c", Engine.chon(o, 0).doan_id, "c1_d14c");
+check("d14c → d14", Engine.chon(o, 0).doan_id, "c1_d14");
 
 o = mk("TT5", "tan_tu");
 Engine.bat_dau(o);
 toi(o, "c1_d11");
 check("d11 → d12 (cứu dân)", Engine.chon(o, 0).doan_id, "c1_d12");
-check("d12 → d14", Engine.chon(o, 0).doan_id, "c1_d14");
+check("d12 → d14a", Engine.chon(o, 0).doan_id, "c1_d14a");
+check("d14a → d14", Engine.chon(o, 0).doan_id, "c1_d14");
 
 o = mk("TT6", "tan_tu");
 Engine.bat_dau(o);

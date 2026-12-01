@@ -2,9 +2,23 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-11-17** (bỏ hảo cảm số xong; `c1_d16` B/C/D xong; xoá máy sinh Chương 2)
+> Cập nhật lần cuối: **2026-11-17** (Ch1 tán tu: tách lời kể 2 nhánh xong; 20 tiêu chí đã vào repo)
 
 ---
+
+## ✅ XONG 2026-11-17 (tiếp 18) — Chương 1 tán tu: tách lời kể + câu Hàn Lập + 20 tiêu chí vào repo
+
+- [x] **`tai-lieu/20-TIEU-CHI.md`** — lưu **nguyên văn 20 tiêu chí** vào repo (trước chỉ
+      nhắc tên, không có nội dung → lỗi cũ lặp lại). Có 2 ca thật ghi kèm.
+- [x] **Tách lời kể P1**: `c1_d12 → c1_d14a`, `c1_d13 → c1_d14c`, cả hai rồi về `c1_d14`.
+      Gắn cờ `cuu_dan` / `va_cong_mon`. Chương 1: **76 → 78 đoạn**.
+- [x] Câu mở `c1_d14` đổi để không lặp "ngồi bệt xuống bậc đá".
+- [x] **Câu Hàn Lập `c1_d16` — phương án A**: "kẻ lang thang" → "kẻ tạp dịch quét sân".
+- [x] Xưởng ảnh: 2 cảnh mới `bc_tran_lua_2_hoi`, `bc_tran_lua_3_hoi` (sếp tự gắn ảnh).
+- [x] Xưởng âm: 2 cảnh `tran_lua_2_hoi` (353 ký tự), `tran_lua_3_hoi` (321) — sếp tự gắn.
+- [x] Đăng ký 2 tên ảnh trong `docs/assets/library/index.json` (cờ `chua_co_anh`).
+- [x] Test: Python **540/541** (chỉ chốt bàn giao), JS **400/400**.
+- [ ] **CHƯA có file ảnh/tiếng thật** cho 2 cảnh mới — sếp làm sau.
 
 ## ✅ XONG 2026-11-17 (tiếp 17) — Bỏ hảo cảm số, thay bằng quan hệ + tính cách
 
@@ -129,7 +143,7 @@
 - [x] **Xuất lại bản thảo** bằng `tools/export_ban_thao.py 1`.
 - [x] **Test**: Python **522/523** (chỉ chốt bàn giao), JS **396/396**.
 
-- [ ] **Đợt 2** — Chương 1, nhánh tán tu (32 đoạn)
+- [x] **Đợt 2** — Chương 1, nhánh tán tu (32 đoạn) — xong 2026-11-17 (thêm 2 đoạn tách nhánh → 34)
 - [x] **Đợt 3** — Chương 2, nhánh tông môn (79 đoạn) — xong 2026-11-17
 - [ ] **Đợt 4** — Chương 2, nhánh tán tu (87 đoạn)
 - [ ] Tạo `tai-lieu/LOI-DA-SUA.md` + mục trong `AGENTS.md`

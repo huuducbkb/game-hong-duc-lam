@@ -587,6 +587,26 @@ ASSETS = [
     },
 
     {
+        "key": "bc_tran_lua_2_hoi",
+        "name": "D.12b Trấn cháy — sau khi cứu người",
+        "ratio": "3:4 dọc (900×1200)",
+        "file": "bc_tran_lua_2_hoi.jpg",
+        "nhom": "dot1",
+        "use": "Sau khi cứu dân: ngồi bậc đá trước nhà cháy dở, đứa bé nép sau lưng mẹ (d14a).",
+        "prompt": STYLE_MAU + " " + "A burnt street of an ancient Chinese market town at first light, seen at eye level. A ragged youth sits slumped on a stone doorstep before a half-burnt wooden house, sword resting across his knees, hands still trembling. A few paces away a small child clings behind a woman in a torn robe, who bows deeply toward the youth. Thin grey smoke drifts, embers still glow in rubble. Restrained ink-wash tones with one faint ember accent. Composition keeps the upper part hazy and calm for game text. Exhausted, quiet, humane.",
+    },
+
+    {
+        "key": "bc_tran_lua_3_hoi",
+        "name": "D.13b Cổng môn vỡ — sau khi rút lui",
+        "ratio": "3:4 dọc (900×1200)",
+        "file": "bc_tran_lua_3_hoi.jpg",
+        "nhom": "dot1",
+        "use": "Sau khi rút lui: ngồi bậc đá trong sân Thất Huyền Môn, đệ tử khiêng xác qua (d14c).",
+        "prompt": STYLE_MAU + " " + "The inner courtyard of a shattered ancient Chinese martial sect at first light, seen at eye level. A ragged youth in torn robes sits alone on a stone step, sword laid flat beside him, face unreadable, hands perfectly still. In the middle distance disciples in blue robes carry a stretcher past, none of them looking at him. Broken gate beams and scattered debris, ash in the air. Restrained ink-wash tones with one faint ember accent far off. Composition keeps the upper part hazy and calm for game text. Cold, isolated, unsettling.",
+    },
+
+    {
         "key": "nv_han_lap_2",
         "name": "D.16 Đối thoại với Hàn Lập",
         "ratio": "3:4 dọc (900×1200)",
@@ -782,6 +802,8 @@ DOAN_CUA_ANH = {
     "bc_tran_lua": ["c1_d11"],
     "bc_tran_lua_2": ["c1_d12"],
     "bc_tran_lua_3": ["c1_d13"],
+    "bc_tran_lua_2_hoi": ["c1_d14a"],
+    "bc_tran_lua_3_hoi": ["c1_d14c"],
     "bc_tan_hoang": ["c1_d14"],
     "bc_mieu_hoang_nghi_dem": ["c1_d14b"],
     "nv_han_lap": ["c1_d15"],

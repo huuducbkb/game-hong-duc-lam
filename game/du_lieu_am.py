@@ -76,6 +76,24 @@ MOI = [
      "Cổng gỗ vỡ: tiếng gỗ lớn gãy, bản lề bật, đám đông tràn qua. Nặng, chát, có "
      "lực va đập thật."),
 
+    ("tran_lua_2_hoi", "Trấn cháy — sau khi cứu người", "tran",
+     "bc_tran_lua_2_hoi.jpg",
+     ["after fire rescue ambience", "burnt street dawn ambience",
+      "quiet smoking ruins sound"],
+     ["dawn after burning town ambience", "embers and smoke ambience",
+      "silence after rescue soundscape"],
+     "Lửa đã lụi, chỉ còn tàn: gỗ nổ lép bép xa, tro rơi, một người thở dốc, "
+     "tiếng trẻ con nấc. Im lặng nặng, không ai nói.", 10),
+
+    ("tran_lua_3_hoi", "Cổng môn vỡ — sau khi rút lui", "tran",
+     "bc_tran_lua_3_hoi.jpg",
+     ["shattered courtyard dawn ambience", "after battle courtyard sound",
+      "ash and ruin quiet ambience"],
+     ["dawn courtyard after raid ambience", "broken gate ruin soundscape",
+      "distant stretcher and ash sound"],
+     "Sân môn tan hoang lúc rạng sáng: gỗ vỡ rơi lẻ tẻ, bước chân nặng của "
+     "người khiêng cáng, tro bay. Lạnh, vắng, không tiếng ai gọi ai.", 10),
+
     ("cong_dong_doi_mat", "Cổng đông — đối mặt địch", "tran",
      "bc_cong_dong_doi_mat.jpg",
      ["standoff tension ambience", "facing enemy silence",

@@ -76,6 +76,23 @@ PROMPT = {
         "urgent field recording."
     ),
 
+    "tran_lua_2_hoi": (
+        "8-second near-quiet dawn ambience in a burnt town street. Distant "
+        "timber crackles and settles, ash sifts down, a woman breathes out "
+        "slowly close at the ear. A small child hiccups once, muffled against "
+        "cloth. A boy's voice, sixteen, warm and low, tired, murmurs close in "
+        "Mandarin: 「三个。也许。」 Then the same voice: 「手还记得。」 Quiet, "
+        "heavy, dawn field recording."
+    ),
+
+    "tran_lua_3_hoi": (
+        "8-second cold, empty dawn ambience in a shattered stone courtyard. "
+        "Loose timber drops somewhere close, a stretcher creaks and heavy boots "
+        "scrape past on stone, no one speaks. Ash drifts. A boy's voice, sixteen, "
+        "warm and low, flat and hushed, says close in Mandarin: 「我活下来了。」 "
+        "Cold, hollow, stone courtyard field recording."
+    ),
+
     "tran_lua_3": (
         "10-second frantic, enclosed night ambience at the shattered gate of a "
         "martial sect under assault. Close by, a heavy gate splinters, hinges "

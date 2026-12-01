@@ -3,7 +3,7 @@
 
 > **Tóm tắt:** Người chơi xuyên không tới Thất Huyền trấn ngay trước khi Dã Lang Bang tập kích Thất Huyền Môn. Trong hỗn loạn, lần đầu chạm mặt Hàn Lập — khi đó còn là một tạp dịch đệ tử gầy gò, ít nói.
 
-*Nhánh này gồm 32 đoạn.*
+*Nhánh này gồm 34 đoạn.*
 
 **Sơ đồ nhánh** — cùng một nhánh, nhưng rẽ thành nhiều hướng; mỗi hướng là một cách gặp cơ duyên riêng:
 
@@ -483,6 +483,8 @@ Tiếp theo là tiếng hét, tiếng cháy, tiếng đao chạm đao. Từ trê
 
 “Dã Lang Bang tới sớm hơn ta nghĩ,” — kiếm linh nói, giọng nghiêm lại — “Ngươi có hai thanh kiếm, nhưng ngươi chưa từng giết ai. Đêm nay sẽ khác.”
 
+Rồi y nói thêm, và lần này giọng y không còn là giọng của kẻ đứng ngoài quan sát: “Ta đã đứng sau lưng năm mươi bảy người cầm cặp kiếm này. Bốn người sống qua đêm đầu tiên. Ta không muốn ngươi là người thứ năm mươi tám mà ta phải nhìn chết.”
+
 Ta đứng dậy, đeo cặp kiếm sau lưng. Trong người ta, kiếm khí chảy mạnh hơn. *Lần này, ta không chạy trốn nữa.*
 
 Trước mặt ta, con đường rẽ làm hai: một hướng xuống trấn, nơi dân thường đang bị tàn sát; một hướng về phía Thất Huyền Môn, nơi trận đánh dữ dội nhất.
@@ -515,7 +517,8 @@ Ta đẩy lùi bọn chúng, kéo đứa bé chạy về phía con hẻm. Trong 
 **Lựa chọn:**
 
 - Rút khỏi đám cháy, tìm nơi an toàn  
-  → `c1_d14`
+  → `c1_d14a`  
+  ✦ mở cờ: cuu_dan
 
 ---
 
@@ -536,6 +539,45 @@ Ta cắn răng, rút lui về phía sân trong. Trong đám người hỗn loạ
 **Lựa chọn:**
 
 - Nấp vào bóng tối, chờ trận lắng  
+  → `c1_d14c`  
+  ✦ mở cờ: va_cong_mon
+
+---
+
+### Đoạn `c1_d14a` — Trấn Thất Huyền — đêm ấy, sau khi cứu người
+
+*Ảnh:* `trấn cháy, sau trận, đứa bé, hẻm`
+
+Trời gần sáng. Ta ngồi bệt xuống bậc đá trước căn nhà cháy dở, toàn thân vẫn còn run.
+
+Trong hẻm, đứa bé vẫn nép sau lưng mẹ. Người đàn bà không nói gì với ta — chỉ cúi đầu, rất sâu. Một lão ăn mày đi ngang, nhét vào lòng bàn tay ta nắm cơm nguội, rồi đi.
+
+*Ta đã cứu người.* Ba mạng, có lẽ. Ta đếm đi đếm lại, mà không chắc.
+
+Nhưng bàn tay thì nhớ. Cổ tay còn giữ nguyên cú nảy lên khi lưỡi kiếm gặp xương.
+
+**Lựa chọn:**
+
+- Đứng dậy, đi về phía hậu sơn  
+  → `c1_d14`
+
+---
+
+### Đoạn `c1_d14c` — Thất Huyền Môn — đêm ấy, sau khi rút lui
+
+*Ảnh:* `cổng môn vỡ, sau trận, đệ tử, khói`
+
+Trời gần sáng. Ta ngồi bệt xuống bậc đá trong sân Thất Huyền Môn, toàn thân đau nhức.
+
+Đệ tử áo xanh khiêng xác qua trước mặt ta. Không ai nhìn ta. Ta là kẻ lạ — tới, đánh ngã một người, rồi rút lui.
+
+*Ta đã sống.* Nhưng đêm ấy ta không cứu một ai. Không ai biết ta đã ở đó, và cũng không ai cần biết.
+
+Tay ta không run. Đó mới là điều làm ta sợ.
+
+**Lựa chọn:**
+
+- Đứng dậy, đi về phía hậu sơn  
   → `c1_d14`
 
 ---
@@ -544,7 +586,7 @@ Ta cắn răng, rút lui về phía sân trong. Trong đám người hỗn loạ
 
 *Ảnh:* `đổ nát, sau trận, bình minh, tang thương`
 
-Trận đánh tạm lắng khi trời gần sáng. Ta ngồi bệt xuống bậc đá, toàn thân đau nhức, áo quần rách bươm.
+Trời sáng hẳn. Toàn thân ta đau nhức, áo quần rách bươm.
 
 Nơi này tan hoang. Khói còn vương trong gió, mùi máu tanh không tan. Người ta lặng lẽ khiêng xác đi.
 
@@ -723,11 +765,11 @@ Lần này hắn nhìn ta lâu hơn. Trong mắt hắn có thứ gì đó lạnh
 
 Hàn Lập im lặng một lúc lâu, đủ để ta nghe rõ tiếng tim mình đập.
 
-“Người ở đây chỉ nhìn thấy một kẻ lang thang như ta,” — cuối cùng hắn nói — “Còn ngươi… nhìn thấy gì khác.”
+“Người ở đây nhìn ta, chỉ thấy một kẻ tạp dịch quét sân.” — cuối cùng hắn nói. — “Còn ngươi… ngươi nhìn thấy gì khác.”
 
-Hắn không hỏi thêm. Chỉ cúi xuống, lau vết máu trên ống tay áo, như thể câu chuyện đã kết thúc. Nhưng ta biết, hắn đã ghi nhớ ta.
+Hắn không nói thêm. Chỉ cúi xuống, lau vết máu trên ống tay áo, như thể câu chuyện đã kết thúc. Nhưng ta biết, hắn đã ghi nhớ ta — không hơn, không kém một người vừa đi qua đời hắn đúng lúc hắn cần.
 
-“Đêm nay, ngươi cứu được mạng mình,” — hắn nói, không ngẩng lên — “Nhưng con đường phía trước còn dài. Đừng để bị cuốn vào chuyện không liên quan.”
+“Đêm nay, ngươi giữ được mạng mình,” — hắn nói, không ngẩng lên — “Nhưng con đường phía trước còn dài. Đừng để bị cuốn vào chuyện không liên quan.”
 
 *Hắn đang nhắc ta.* Trong lòng ta dâng lên một cảm giác lạ — vừa sợ, vừa kính phục. Người này, dù còn yếu, đã có thứ khí độ mà ta chưa từng thấy ở bất kỳ ai.
 

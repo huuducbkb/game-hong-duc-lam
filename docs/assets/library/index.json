@@ -1123,6 +1123,42 @@
       "dung_o": [
         "c1_d14b"
       ]
+    },
+    "bc_tran_lua_2_hoi.jpg": {
+      "loai": "boi_canh",
+      "mo_ta": "Sau khi cứu dân: ngồi bậc đá trước nhà cháy dở, đứa bé nép sau lưng mẹ (d14a).",
+      "tags": [
+        "Sau",
+        "khi",
+        "cứu",
+        "dân:",
+        "ngồi",
+        "bậc",
+        "đá",
+        "trước"
+      ],
+      "dung_o": [
+        "c1_d14a"
+      ],
+      "chua_co_anh": true
+    },
+    "bc_tran_lua_3_hoi.jpg": {
+      "loai": "boi_canh",
+      "mo_ta": "Sau khi rút lui: ngồi bậc đá trong sân Thất Huyền Môn, đệ tử khiêng xác qua (d14c).",
+      "tags": [
+        "Sau",
+        "khi",
+        "rút",
+        "lui:",
+        "ngồi",
+        "bậc",
+        "đá",
+        "trong"
+      ],
+      "dung_o": [
+        "c1_d14c"
+      ],
+      "chua_co_anh": true
     }
   }
 }
