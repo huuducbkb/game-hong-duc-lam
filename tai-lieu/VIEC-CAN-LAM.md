@@ -2,9 +2,23 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-11-17** (xưởng ảnh: khối chống nét vỡ)
+> Cập nhật lần cuối: **2026-11-17** (chương 2 có bản thảo)
 
 ---
+
+## ✅ XONG 2026-11-17 (tiếp 22) — Chương 2 có bản thảo + sơ đồ đủ đoạn
+
+- [x] **`doan_dau` theo chương**: `export_ban_thao.py` đọc `doan_dau_theo_nhom` của
+      từng chương thay vì chỉ `xuat_than.json` (chỉ có chương 1) → hết 166 đoạn mồ côi.
+- [x] **Liên kết trận đánh**: lựa chọn vào trận **không có `den`** mà rẽ theo
+      `tran_dau.thang` / `.thua`. Gom cả 3 nơi duyệt liên kết về một hàm
+      `so_do_nhanh.dich_cua()`. Sơ đồ chương 2: **85→87** và **77→79** đoạn.
+- [x] Nhãn sơ đồ ghi rõ `→ thắng` / `→ thua` cho nhánh trận.
+- [x] Xuất bản thảo chương 2: `chuong2-tan-tu` (87) + `chuong2-mon-phai` (79), HTML + MD.
+- [x] Mục lục bản thảo hiện đủ **4 nhánh** của 2 chương.
+- [x] **+12 test** chặn hồi quy trong `game/_test_api.py`. Tổng **579 đạt**, 1 hỏng
+      là chốt bàn giao (chính mục này).
+- [ ] **Dàn ý chương** — việc kế tiếp.
 
 ## ✅ XONG 2026-11-17 (tiếp 21) — Xưởng ảnh: khối chống nét vỡ vào mọi prompt
 

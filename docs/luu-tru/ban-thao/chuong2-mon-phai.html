@@ -1,0 +1,1186 @@
+<!DOCTYPE html><html lang='vi'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Bản thảo Chương 2 — Đệ tử môn phái</title>
+<link href='https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap' rel='stylesheet'>
+<style>
+:root{--ink:#1b1915;--ink-soft:#3a342b;--ink-faint:#6d6454;--seal:#a8352a;--edge:rgba(40,34,26,.15)}
+*{box-sizing:border-box}
+body{margin:0;background:#e7dcc4;color:var(--ink);
+  font-family:"Noto Serif","Times New Roman",serif;font-size:17px;line-height:1.75}
+.wrap{max-width:720px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:27px;margin:0 0 6px;line-height:1.25}
+h2{font-size:19px;margin:38px 0 14px;padding-bottom:7px;border-bottom:2px solid var(--seal);
+  color:var(--seal);letter-spacing:.5px}
+h3{font-size:16px;margin:26px 0 8px;color:var(--ink-soft)}
+.tom{background:rgba(255,253,246,.75);border-left:4px solid var(--seal);padding:12px 16px;
+  border-radius:8px;font-size:15px;color:var(--ink-soft);margin:16px 0}
+.meta{font-size:13px;color:var(--ink-faint);letter-spacing:.5px;margin-bottom:22px}
+.id{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ink-faint);
+  background:rgba(255,253,246,.6);padding:2px 7px;border-radius:5px}
+.tags{font-size:12.5px;color:var(--ink-faint);margin:4px 0 12px}
+p{margin:0 0 15px;text-align:justify}
+.choice{margin:18px 0 0;padding:14px 16px;background:rgba(255,253,246,.72);
+  border:1px solid var(--edge);border-radius:10px}
+.choice h4{margin:0 0 10px;font-size:13px;letter-spacing:1.5px;color:var(--seal);
+  text-transform:uppercase}
+.choice ol{margin:0;padding-left:22px}
+.choice li{margin-bottom:11px;line-height:1.55}
+.to{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ink-faint)}
+.hu{font-size:13.5px;color:var(--seal);margin-top:3px}
+.khoa{font-size:13px;color:#8a7d63;font-style:italic}
+.noi-tam{font-style:italic;color:#5b5443}
+.het{text-align:center;color:var(--seal);letter-spacing:4px;margin:30px 0;font-size:15px}
+hr{border:0;border-top:1px dashed var(--edge);margin:30px 0}
+a{color:var(--seal)}
+.back{display:inline-block;margin-bottom:20px;font-size:14px}
+
+/* Nút nổi: bản thảo dài 22-34 màn hình iPad, phải có đường về nhanh. */
+.nav-noi{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  z-index:50;display:flex;flex-direction:column;gap:9px;
+  opacity:0;visibility:hidden;transform:translateY(8px);
+  transition:opacity .22s ease,transform .22s ease,visibility .22s}
+.nav-noi.hien{opacity:1;visibility:visible;transform:none}
+.nav-noi a{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;text-decoration:none;font-size:19px;line-height:1;
+  color:var(--seal);background:rgba(255,253,246,.94);
+  border:1px solid rgba(168,53,42,.34);box-shadow:0 2px 10px rgba(40,34,26,.18);
+  -webkit-tap-highlight-color:transparent}
+.nav-noi a:active{background:rgba(168,53,42,.14)}
+.nav-noi a .chu{font-size:9px;letter-spacing:.3px;font-weight:600}
+.nav-noi .len{flex-direction:column;gap:1px;font-size:16px}
+@media (prefers-reduced-motion:reduce){.nav-noi{transition:none}}
+/* Chừa chỗ cho hai nút nổi ở cuối trang, kể cả trên iPhone hẹp. */
+.wrap{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+
+.sd{margin:18px 0 26px;padding:14px;background:rgba(255,253,246,.72);
+  border:1px solid rgba(40,34,26,.15);border-radius:12px}
+.sd-dau h4{margin:0 0 6px;font-size:14px;letter-spacing:1.2px;color:#a8352a;
+  text-transform:uppercase}
+.sd-phu{margin:0 0 10px;font-size:13px;color:#6d6454;line-height:1.55}
+.sd-congcu{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.sd-congcu button{font-family:inherit;font-size:12.5px;padding:5px 10px;border-radius:7px;
+  border:1px solid rgba(168,53,42,.3);background:rgba(168,53,42,.08);color:#a8352a;
+  cursor:pointer;font-weight:600}
+.sd-congcu button:active{background:rgba(168,53,42,.2)}
+.sd-loc{font-size:12.5px;color:#3a342b;display:flex;gap:5px;align-items:center;
+  margin-left:auto;background:rgba(40,34,26,.05);padding:5px 9px;border-radius:7px}
+.sd-dem{font-size:12px;color:#6d6454;width:100%}
+.sd-khung{overflow:auto;max-height:460px;border:1px solid rgba(40,34,26,.12);
+  border-radius:9px;background:rgba(255,255,255,.5);-webkit-overflow-scrolling:touch}
+.sd-ve{transform-origin:0 0}
+.sd-ve svg{display:block;transform-origin:0 0}
+.sd-o{cursor:pointer}
+.sd-o rect{fill:#fffdf6;stroke:rgba(40,34,26,.28);stroke-width:1.2}
+.sd-o:hover rect{stroke:#a8352a;stroke-width:2}
+.sd-o.di rect{fill:#fdf0ec;stroke:#a8352a;stroke-width:2.4}
+.sd-o.dang rect{fill:#a8352a;stroke:#5c1a14}
+.sd-o text{font-family:"Noto Serif",serif;font-size:10.5px;fill:#3a342b;
+  pointer-events:none}
+.sd-o .s-so{font-size:9.5px;font-weight:700;fill:#a8352a;
+  font-family:ui-monospace,Menlo,monospace}
+.sd-o.dang .s-so,.sd-o.dang text{fill:#fff8ef}
+.sd-o .s-het{font-size:9.5px;fill:#7a6a52}
+.sd-c{fill:none;stroke:rgba(40,34,26,.26);stroke-width:1.3}
+.sd-c.di{stroke:#a8352a;stroke-width:2.6}
+.sd-duong{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(40,34,26,.18)}
+.sd-nhan{font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;
+  color:#a8352a;font-weight:700;margin-bottom:7px}
+.sd-vet{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:9px}
+.sd-vet button{font-family:inherit;font-size:11.5px;padding:3px 8px;border-radius:99px;
+  border:1px solid rgba(168,53,42,.3);background:rgba(168,53,42,.1);color:#7c2a20;
+  cursor:pointer}
+.sd-chon{display:flex;flex-direction:column;gap:6px}
+.sd-chon button{font-family:inherit;font-size:13.5px;text-align:left;padding:10px 12px;
+  border-radius:9px;border:1px solid rgba(40,34,26,.16);background:#fffdf6;
+  color:#1b1915;cursor:pointer;line-height:1.45}
+.sd-chon button:active{background:rgba(168,53,42,.1)}
+.sd-chon button.khoa{opacity:.55;cursor:not-allowed;border-style:dashed}
+.sd-chon .nhan-co{display:inline-block;font-size:10.5px;font-weight:700;
+  color:#fff;background:#3f7d4e;border-radius:99px;padding:1px 7px;margin-left:6px;
+  vertical-align:1px}
+.sd-chon .nhan-khoa{display:inline-block;font-size:10.5px;color:#8a5a12;
+  background:rgba(200,150,40,.18);border-radius:99px;padding:1px 7px;margin-left:6px}
+.sd-chon .sd-het{text-align:center;color:#a8352a;letter-spacing:3px;font-size:13px;
+  padding:10px;font-weight:600}
+.sd-co{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.sd-co span{font-size:11px;font-family:ui-monospace,Menlo,monospace;
+  background:rgba(63,125,78,.14);color:#2f6b45;border:1px solid rgba(63,125,78,.3);
+  border-radius:99px;padding:2px 8px}
+.doan-an{display:none !important}
+.doan-nhay{animation:sd-nhay 1.6s ease}
+@keyframes sd-nhay{0%,100%{background:transparent}30%{background:rgba(168,53,42,.12)}}
+</style></head><body><div class='wrap'>
+<a class='back' href='index.html'>← Mục lục bản thảo</a>
+<h1>Chương 2 — Tiểu hội Thái Nam Sơn Cốc</h1>
+<div class='tom'><b>Nhánh:</b> Đệ tử môn phái</div>
+<div class='meta'>Nhánh này gồm 79 đoạn · bản thảo để duyệt</div>
+<div class="sd" id="sd-goc"><div class="sd-dau"><h4>Sơ đồ nhánh — Đệ tử môn phái</h4><p class="sd-phu">Bấm một ô để nhảy tới đoạn đó. Bấm lựa chọn ở khung <b>Đường đang đi</b> để đi theo nhánh như đang chơi — sơ đồ tô đỏ đường vừa chọn, cờ nhận được hiện thành nhãn.</p></div><div class="sd-congcu"><button type="button" data-sd="thu">−</button><button type="button" data-sd="phong">+</button><button type="button" data-sd="vua">Vừa khung</button><button type="button" data-sd="dau">Về bước đầu</button><label class="sd-loc"><input type="checkbox" id="sd-loc-bai"> Chỉ hiện đoạn trên đường này</label><span class="sd-dem" id="sd-dem"></span></div><div class="sd-khung" id="sd-khung"><div class="sd-ve" id="sd-ve"><svg id="sd-svg"></svg></div></div><div class="sd-duong"><div class="sd-nhan">Đường đang đi <span id="sd-buoc"></span></div><div class="sd-vet" id="sd-vet"></div><div class="sd-chon" id="sd-chon"></div><div class="sd-co" id="sd-co"></div></div></div><script type="application/json" id="sd-data">{"nut": [{"id": "c2_p01", "so": 1, "ten": "Tân xá — sáng, sau trận", "hoi": "Mở", "tat": "Ta tỉnh dậy trên tấm phản gỗ quen thuộc, người đau như bị ai đánh một trận. Có lẽ đúng là vậy.", "x": 0, "y": 0, "lc": [{"chu": "Đứng dậy, ra ngoài xem tình hình", "den": "c2_p02", "co": [], "khoa": []}, {"chu": "Ngồi lại, hỏi Tuyết Cơ cho rõ", "den": "c2_p01b", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p01b", "so": 2, "ten": "Tân xá — trong phòng", "hoi": "Thân", "tat": "Ta ngồi lại trên phản, hai tay ôm lấy đầu gối.", "x": 0, "y": 80, "lc": [{"chu": "Ra ngoài", "den": "c2_p02", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p02", "so": 3, "ten": "Sân tập — trưa, sau trận", "hoi": "Thân", "tat": "Sân tập giờ là một bãi đất lộn xộn. Một nửa mái che đã sập, cột cờ gãy làm đôi, và ở góc sân…", "x": 0, "y": 160, "lc": [{"chu": "“Vì ngươi cần một người biết.”", "den": "c2_p03_0", "co": ["han_lap_ke_truong_xuan"], "khoa": []}, {"chu": "Im lặng, chỉ đứng cạnh hắn", "den": "c2_p03_1", "co": ["han_lap_ke_truong_xuan"], "khoa": []}, {"chu": "“Vì ta cũng từng mất một người thầy.”", "den": "c2_p03_2", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p03", "so": 4, "ten": "Sân tập — chiều muộn", "hoi": "Thân", "tat": "Hàn Lập ngồi xuống bậc đá, ta ngồi cạnh.", "x": 0, "y": 320, "lc": [{"chu": "“Ta đi cùng ngươi.”", "den": "c2_p04di", "co": ["hua_di_cung_han_lap"], "khoa": []}, {"chu": "“Ngươi đi trước đi. Ta còn phải thu xếp.”", "den": "c2_p04_1", "co": ["de_han_lap_di_truoc"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p03_0", "so": 5, "ten": "Sân tập — trưa, sau trận", "hoi": "Thân", "tat": "“Vì ngươi cần một người biết.”", "x": 0, "y": 240, "lc": [{"chu": "Nghe hắn kể tiếp", "den": "c2_p03", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p03_1", "so": 6, "ten": "Sân tập — trưa, sau trận", "hoi": "Thân", "tat": "Ta không nói gì. Ta chỉ đứng cạnh hắn.", "x": 158, "y": 240, "lc": [{"chu": "Nghe hắn kể tiếp", "den": "c2_p03", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p03_2", "so": 7, "ten": "Sân tập — trưa, sau trận", "hoi": "Thân", "tat": "“Vì ta cũng từng mất một người thầy.”", "x": 316, "y": 240, "lc": [{"chu": "Nghe hắn kể tiếp", "den": "c2_p03", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p04", "so": 8, "ten": "Cổng môn — sáng hôm sau", "hoi": "Thân", "tat": "Hàn Lập đi từ lúc trời chưa sáng.", "x": 0, "y": 480, "lc": [{"chu": "Xuống núi", "den": "c2_p05", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p04_1", "so": 9, "ten": "Sân tập — chiều muộn", "hoi": "Thân", "tat": "“Ngươi đi trước đi. Ta còn phải thu xếp.”", "x": 0, "y": 400, "lc": [{"chu": "Sáng hôm sau", "den": "c2_p04", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p04di", "so": 10, "ten": "Cổng môn — trước khi trời sáng", "hoi": "Thân", "tat": "Chúng ta ra khỏi cổng môn khi trời còn tối.", "x": 158, "y": 480, "lc": [{"chu": "Xuống núi", "den": "c2_p05", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p05", "so": 11, "ten": "Quán nước bên đường — trưa", "hoi": "Thân", "tat": "Ta đi bộ hai ngày, ngủ nhờ trong những cái miếu ven đường. Đến trưa ngày thứ ba thì ghé quán…", "x": 0, "y": 560, "lc": [{"chu": "Hỏi thăm đường lên Thái Nam", "den": "c2_p06", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p06", "so": 12, "ten": "Chân núi Thái Nam — chiều ngày thứ tư", "hoi": "Thân", "tat": "Đến chiều ngày thứ tư mới tới chân núi Thái Nam. Hai ngày đường, một ngày nghỉ vì trời mưa, và…", "x": 0, "y": 640, "lc": [{"chu": "Xuống thung lũng", "den": "c2_p07", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p07", "so": 13, "ten": "Thái Nam Sơn Cốc — mép thung lũng", "hoi": "Mở", "tat": "Ta đứng ở mép thung lũng, và lần đầu tiên trong đời, ta thấy người ta bay.", "x": 0, "y": 720, "lc": [{"chu": "Xuống chợ", "den": "c2_p08", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p08", "so": 14, "ten": "Chợ trong thung lũng — chiều", "hoi": "Thân", "tat": "Cái chợ này không giống bất kỳ cái chợ nào ta từng biết.", "x": 0, "y": 800, "lc": [{"chu": "Hỏi nàng về linh thạch", "den": "c2_p09", "co": [], "khoa": []}, {"chu": "Đi thẳng vào dãy hàng phía đông", "den": "c2_p10", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p09", "so": 15, "ten": "Chợ trong thung lũng — chiều", "hoi": "Thân", "tat": "“Linh thạch là gì?”", "x": 0, "y": 880, "lc": [{"chu": "Ghi nhớ từng lời", "den": "c2_p10", "co": [], "khoa": []}, {"chu": "Hỏi thêm về khối ngọc", "den": "c2_p09b", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p09b", "so": 16, "ten": "Chợ trong thung lũng — chiều", "hoi": "Thân", "tat": "“Khối ngọc này là gì?” — ta hỏi. — “Nàng chưa từng nói hết.”", "x": 0, "y": 960, "lc": [{"chu": "Đi vào dãy hàng phía đông", "den": "c2_p10", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p10", "so": 17, "ten": "Dãy hàng phía đông — chạng vạng", "hoi": "Thân", "tat": "Ta thấy Hàn Lập trước khi hắn thấy ta.", "x": 0, "y": 1040, "lc": [{"chu": "Bước vào, phá ngang", "den": "c2_p11a", "co": [], "khoa": []}, {"chu": "Đứng nhìn, để hắn tự quyết", "den": "c2_p11b", "co": [], "khoa": []}, {"chu": "Nghe lời Tuyết Cơ, quay đi", "den": "c2_p11c", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p11a", "so": 18, "ten": "Dãy hàng phía đông", "hoi": "Thân", "tat": "Ta bước tới, đứng chắn giữa gã áo gấm và tấm vải.", "x": 0, "y": 1200, "lc": [{"chu": "Ngồi xuống cạnh hắn", "den": "c2_p12", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p11b", "so": 19, "ten": "Dãy hàng phía đông", "hoi": "Thân", "tat": "Ta đứng nhìn.", "x": 0, "y": 1120, "lc": [{"chu": "Đi theo hắn", "den": "c2_p12_0", "co": [], "khoa": []}, {"chu": "Đứng lại, để hắn đi", "den": "c2_p12_1", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p11c", "so": 20, "ten": "Dãy hàng phía đông — chạng vạng", "hoi": "Thân", "tat": "Ta quay đi.", "x": 158, "y": 1200, "lc": [{"chu": "Đi tiếp vào chợ", "den": "c2_p12", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p12", "so": 21, "ten": "Góc chợ — tối", "hoi": "Thân", "tat": "Đèn lồng trong thung lũng thắp lên cùng một lúc, và cái chợ đổi hẳn màu.", "x": 0, "y": 1280, "lc": [{"chu": "Nói cho hắn biết sách viết gì", "den": "c2_p13a", "co": ["noi_sach_cho_han_lap"], "khoa": []}, {"chu": "Giấu, chưa nói", "den": "c2_p13b", "co": ["giu_kin_chuyen_sach"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p12_0", "so": 22, "ten": "Dãy hàng phía đông", "hoi": "Thân", "tat": "Ta đi theo hắn.", "x": 316, "y": 1200, "lc": [{"chu": "Vào chợ đêm", "den": "c2_p12", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p12_1", "so": 23, "ten": "Dãy hàng phía đông", "hoi": "Thân", "tat": "Ta đứng lại.", "x": 474, "y": 1200, "lc": [{"chu": "Vào chợ đêm", "den": "c2_p12", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p13a", "so": 24, "ten": "Góc chợ — tối", "hoi": "Thân", "tat": "“Sổ tay của Mạc Đại Phu,” — ta nói. — “Chữ lạ. Không phải chữ người phàm.”", "x": 0, "y": 1360, "lc": [{"chu": "Hỏi hắn về Mạc Đại Phu", "den": "c2_p14_0", "co": [], "khoa": []}, {"chu": "Không hỏi gì, ngồi im", "den": "c2_p14_1", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p13b", "so": 25, "ten": "Góc chợ — tối", "hoi": "Thân", "tat": "Ta im.", "x": 0, "y": 1440, "lc": [{"chu": "Đi theo hắn", "den": "c2_p14", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p14", "so": 26, "ten": "Rìa thung lũng — đêm", "hoi": "Thân", "tat": "Đêm ấy ta ngủ ngoài trời, dưới một gờ đá.", "x": 0, "y": 1520, "lc": [{"chu": "Học cách nén khí tức", "den": "c2_p15_0", "co": ["hoc_nen_khi_tuc"], "khoa": []}, {"chu": "Học cách hấp thu nhanh", "den": "c2_p15_1", "co": ["hoc_hap_thu_nhanh"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p14_0", "so": 27, "ten": "Góc chợ — tối", "hoi": "Thân", "tat": "“Mạc Đại Phu là ai?”", "x": 158, "y": 1440, "lc": [{"chu": "Về chỗ nghỉ", "den": "c2_p14", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p14_1", "so": 28, "ten": "Góc chợ — tối", "hoi": "Thân", "tat": "Ta không hỏi. Ta ngồi im và để hắn giữ im lặng của hắn.", "x": 316, "y": 1440, "lc": [{"chu": "Về chỗ nghỉ", "den": "c2_p14", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p15", "so": 29, "ten": "Giữa thung lũng — sáng sớm", "hoi": "Thân", "tat": "Sáng hôm sau, giữa thung lũng có một đám đông tụ lại.", "x": 0, "y": 1680, "lc": [{"chu": "Bước lên, đặt một viên linh thạch", "den": "c2_p16", "co": [], "khoa": []}, {"chu": "Đứng ngoài nghe", "den": "c2_p16b", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p15_0", "so": 30, "ten": "Rìa thung lũng — đêm", "hoi": "Thân", "tat": "Ta học cách nén.", "x": 0, "y": 1600, "lc": [{"chu": "Để sáng mai tính", "den": "c2_p15", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p15_1", "so": 31, "ten": "Rìa thung lũng — đêm", "hoi": "Thân", "tat": "Ta học cách hấp thu nhanh.", "x": 158, "y": 1600, "lc": [{"chu": "Để sáng mai tính", "den": "c2_p15", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p16", "so": 32, "ten": "Bục đá — sáng", "hoi": "Thân", "tat": "Ta đặt mấy nén bạc cuối cùng của mình xuống.", "x": 0, "y": 1760, "lc": [{"chu": "Hỏi: kẻ nào đang giữ?", "den": "c2_p17_0", "co": ["biet_ba_tam_lenh"], "khoa": []}, {"chu": "Cúi đầu, rời đi", "den": "c2_p17_1", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p16b", "so": 33, "ten": "Rìa đám đông — sáng", "hoi": "Thân", "tat": "Ta đứng ngoài nghe, và học được nhiều hơn một viên linh thạch đáng giá.", "x": 0, "y": 1840, "lc": [{"chu": "Đi tìm Hàn Lập", "den": "c2_p17", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p17", "so": 34, "ten": "Dãy hàng phía bắc — trưa", "hoi": "Thân", "tat": "Ta tìm thấy Hàn Lập ở dãy hàng phía bắc, trước một quầy bán đan dược.", "x": 0, "y": 1920, "lc": [{"chu": "“Vì ta cũng cần một người hiểu ta.”", "den": "c2_p18_0", "co": [], "khoa": []}, {"chu": "“Vì ta ghét bị trả giá.”", "den": "c2_p18_1", "co": [], "khoa": []}, {"chu": "Đứng nhìn, để hắn tự trả giá", "den": "c2_p18_2", "co": [], "khoa": []}, {"chu": "“Vì ngươi có thứ ta cần.”", "den": "c2_p18_3", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p17_0", "so": 35, "ten": "Bục đá — sáng", "hoi": "Thân", "tat": "“Kẻ nào đang giữ?”", "x": 158, "y": 1840, "lc": [{"chu": "Rời bục đá", "den": "c2_p17", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p17_1", "so": 36, "ten": "Bục đá — sáng", "hoi": "Thân", "tat": "Ta cúi đầu và rời đi.", "x": 316, "y": 1840, "lc": [{"chu": "Rời bục đá", "den": "c2_p17", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p18", "so": 37, "ten": "Rìa thung lũng — chiều ngày thứ ba", "hoi": "Thân", "tat": "Ba ngày trôi qua.", "x": 0, "y": 2080, "lc": [{"chu": "“Đêm nay ta ngủ chỗ ngươi.”", "den": "c2_p19", "co": ["ngu_cung_han_lap"], "khoa": []}, {"chu": "“Ta tự lo được.”", "den": "c2_p19b", "co": ["tu_lo_mot_minh"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p18_0", "so": 38, "ten": "Dãy hàng phía bắc — trưa", "hoi": "Thân", "tat": "“Vì ta cũng cần một người hiểu ta.”", "x": 0, "y": 2000, "lc": [{"chu": "Ba ngày sau", "den": "c2_p18", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p18_1", "so": 39, "ten": "Dãy hàng phía bắc — trưa", "hoi": "Thân", "tat": "“Vì ta ghét bị trả giá.”", "x": 158, "y": 2000, "lc": [{"chu": "Ba ngày sau", "den": "c2_p18", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p18_2", "so": 40, "ten": "Dãy hàng phía bắc — trưa", "hoi": "Thân", "tat": "Ta đứng nhìn. Ta không nói.", "x": 316, "y": 2000, "lc": [{"chu": "Ba ngày sau", "den": "c2_p18", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p18_3", "so": 41, "ten": "Dãy hàng phía bắc — trưa", "hoi": "Thân", "tat": "“Vì ngươi có thứ ta cần.”", "x": 474, "y": 2000, "lc": [{"chu": "Ba ngày sau", "den": "c2_p18", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p19", "so": 42, "ten": "Khe đá — đêm", "hoi": "Thân", "tat": "Khe đá đủ cho hai người, không hơn.", "x": 0, "y": 2320, "lc": [{"chu": "“Vậy thì cùng nhau ra khỏi đây.”", "den": "c2_p20_0", "co": [], "khoa": []}, {"chu": "“Ta không cần ngươi hiểu ta.”", "den": "c2_p20_1", "co": [], "khoa": []}, {"chu": "“Ta sẽ không để ngươi chết một mình.”", "den": "c2_p20_2", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p19b", "so": 43, "ten": "Gờ đá — đêm", "hoi": "Thân", "tat": "“Ta tự lo được,” — ta nói.", "x": 0, "y": 2160, "lc": [{"chu": "Đứng dậy, vận quyền", "den": "c2_p19c_0", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p19c_0", "so": 44, "ten": "Gờ đá — canh ba", "hoi": "Thân", "tat": "Ta mở mắt trước khi chúng tới.", "x": 0, "y": 2240, "lc": [{"chu": "Đánh vào đầu gối tên thứ ba rồi phá ra", "den": "c2_p19c_1", "co": ["danh_dem_ba_ke"], "khoa": []}, {"chu": "Nén khí tới cùng, chịu một đòn, không phát ra tiếng", "den": "c2_p19c_2", "co": ["danh_dem_ba_ke"], "khoa": []}, {"chu": "Bật dậy, lao qua khoảng trống giữa tên một và tên hai", "den": "c2_p19c_3", "co": ["danh_dem_ba_ke"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p19c_1", "so": 45, "ten": "Gờ đá — canh ba", "hoi": "Thân", "tat": "Quyền Thất Huyền không phải thứ để đánh người mạnh hơn. Ta biết điều ấy từ buổi đầu, khi sư…", "x": 158, "y": 2320, "lc": [{"chu": "Đi tìm Hàn Lập", "den": "c2_p20b", "co": [], "khoa": []}, {"chu": "Không tìm. Đi đường của mình.", "den": "c2_p20c", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p19c_2", "so": 46, "ten": "Gờ đá — canh ba", "hoi": "Thân", "tat": "Ta nén khí tức tới cùng.", "x": 316, "y": 2320, "lc": [{"chu": "Đi tìm Hàn Lập", "den": "c2_p20b", "co": [], "khoa": []}, {"chu": "Không tìm. Đi đường của mình.", "den": "c2_p20c", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p19c_3", "so": 47, "ten": "Gờ đá — canh ba", "hoi": "Thân", "tat": "Ta bật dậy và lao qua khoảng trống giữa tên thứ nhất và tên thứ hai.", "x": 474, "y": 2320, "lc": [{"chu": "Đi tìm Hàn Lập", "den": "c2_p20b", "co": [], "khoa": []}, {"chu": "Không tìm. Đi đường của mình.", "den": "c2_p20c", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p20", "so": 48, "ten": "Khe đá — gần sáng", "hoi": "Thân", "tat": "“Vì ngươi không giống những kẻ khác ở đây.” — Cuối cùng hắn nói. — “Những kẻ khác tới cái chợ…", "x": 0, "y": 2480, "lc": [{"chu": "Ra khỏi khe đá", "den": "c2_p21b", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p20_0", "so": 49, "ten": "Khe đá — đêm", "hoi": "Thân", "tat": "“Vậy thì cùng nhau ra khỏi đây.”", "x": 0, "y": 2400, "lc": [{"chu": "Nghe hắn nói", "den": "c2_p20", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p20_1", "so": 50, "ten": "Khe đá — đêm", "hoi": "Thân", "tat": "“Ta không cần ngươi hiểu ta.”", "x": 158, "y": 2400, "lc": [{"chu": "Nghe hắn nói", "den": "c2_p20", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p20_2", "so": 51, "ten": "Khe đá — đêm", "hoi": "Thân", "tat": "“Ta sẽ không để ngươi chết một mình.”", "x": 316, "y": 2400, "lc": [{"chu": "Nghe hắn nói", "den": "c2_p20", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p20b", "so": 52, "ten": "Thung lũng — sáng ngày thứ tư", "hoi": "Thân", "tat": "Trời sáng, và chỗ Hàn Lập nghỉ đã trống. Hắn đi lúc nào ta không biết. Hắn không để lại gì —…", "x": 474, "y": 2400, "lc": [{"chu": "Bỏ đi, không hỏi", "den": "c2_p21b_0", "co": ["thay_han_lap_giao_dich"], "khoa": []}, {"chu": "Bước tới, hỏi thẳng", "den": "c2_p21b_1", "co": ["hoi_thang_han_lap"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p20c", "so": 53, "ten": "Rìa thung lũng — chiều ngày thứ tư", "hoi": "Thân", "tat": "Trời sáng, và chỗ Hàn Lập nghỉ đã trống. Hắn đi lúc nào ta không biết. Hắn không để lại gì —…", "x": 158, "y": 2480, "lc": [{"chu": "Cúi đầu cảm ơn, đi", "den": "c2_p21b", "co": ["biet_thien_linh_can"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p21b", "so": 54, "ten": "Giữa thung lũng — sáng ngày cuối", "hoi": "Thân", "tat": "Sáng ngày cuối, cái chợ đổi tính.", "x": 0, "y": 2560, "lc": [{"chu": "Đi tìm Hàn Lập", "den": "c2_p22c_0", "co": [], "khoa": []}, {"chu": "Tự tìm chỗ nấp", "den": "c2_p22b", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p21b_0", "so": 55, "ten": "Thung lũng — sáng ngày thứ tư", "hoi": "Thân", "tat": "Ta bỏ đi.", "x": 474, "y": 2480, "lc": [{"chu": "Đi tiếp, không nhìn lại", "den": "c2_p21b", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p21b_1", "so": 56, "ten": "Thung lũng — sáng ngày thứ tư", "hoi": "Thân", "tat": "Ta bước tới.", "x": 316, "y": 2480, "lc": [{"chu": "Nói nốt rồi đi", "den": "c2_p21b", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p22", "so": 57, "ten": "Khe đá — chạng vạng", "hoi": "Thân", "tat": "Ta tìm thấy Hàn Lập trước khi chúng tìm thấy hắn.", "x": 0, "y": 2800, "lc": [{"chu": "“Giấu nó đi. Đừng cho ai thấy.”", "den": "c2_p23_0", "co": ["khuyen_giau_binh", "thay_chuong_thien_binh"], "khoa": []}, {"chu": "“Ta không đọc được vật.”", "den": "c2_p23_1", "co": [], "khoa": []}, {"chu": "“Đưa nó cho ta giữ.”", "den": "c2_p23giu", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p22b", "so": 58, "ten": "Hốc đá phía tây — chạng vạng", "hoi": "Thân", "tat": "Ta tự tìm chỗ nấp.", "x": 0, "y": 2880, "lc": [{"chu": "Bò ra, đi về phía bắc", "den": "c2_p24b", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p22c_0", "so": 59, "ten": "Miệng khe phía bắc — chiều ngày cuối", "hoi": "Thân", "tat": "Ta đi về phía bắc, men theo vách đá, và ta thấy hắn trước khi hắn thấy ta.", "x": 0, "y": 2640, "lc": [{"chu": "Lao vào trước khi hắn kịp ném phù", "den": "c2_p22c_1", "co": ["ha_ta_tu_bi_thuong"], "khoa": []}, {"chu": "Nấp sau vách, chờ hắn ném phù rồi mới ra", "den": "c2_p22c_2", "co": ["ha_ta_tu_bi_thuong"], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p22c_1", "so": 60, "ten": "Miệng khe phía bắc — chiều ngày cuối", "hoi": "Thân", "tat": "Bốn bước.", "x": 0, "y": 2720, "lc": [{"chu": "Đi tiếp", "den": "c2_p22", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p22c_2", "so": 61, "ten": "Sau vách đá — chiều ngày cuối", "hoi": "Thân", "tat": "Ta nấp sau vách và chờ.", "x": 158, "y": 2720, "lc": [{"chu": "Đi tiếp", "den": "c2_p22", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p23", "so": 62, "ten": "Khe đá — đêm ngày cuối", "hoi": "Thân", "tat": "Cái bình đã được cất đi, rất chậm, rồi hắn gật đầu.", "x": 158, "y": 2960, "lc": [{"chu": "“Ngươi vừa giết người.”", "den": "c2_p24_0", "co": [], "khoa": []}, {"chu": "Đứng nhìn, không nói gì", "den": "c2_p24_1", "co": [], "khoa": []}, {"chu": "“Vậy thì ta đi cùng ngươi.”", "den": "c2_p24_2", "co": [], "khoa": []}, {"chu": "“Ngươi là kẻ giết người.”", "den": "c2_p24_3", "co": [], "khoa": []}, {"chu": "Đi về phía đông, chỗ có tiếng đánh nhau", "den": "c2_p23c_0", "co": [], "khoa": []}], "het": false, "tu_luyen": true}, {"id": "c2_p23_0", "so": 63, "ten": "Khe đá — chạng vạng", "hoi": "Thân", "tat": "“Giấu nó đi. Đừng cho ai thấy.”", "x": 158, "y": 2880, "lc": [{"chu": "Đêm xuống", "den": "c2_p23", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p23_1", "so": 64, "ten": "Khe đá — chạng vạng", "hoi": "Thân", "tat": "“Ta không đọc được vật.”", "x": 316, "y": 2880, "lc": [{"chu": "Đêm xuống", "den": "c2_p23", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p23c_0", "so": 65, "ten": "Sườn đông — đêm ngày cuối", "hoi": "Thân", "tat": "Ta đi về phía đông, chỗ có tiếng đánh nhau.", "x": 158, "y": 3040, "lc": [{"chu": "Bóc tráo phù trong túi, ném vào chân hắn rồi chạy", "den": "c2_p23c_1", "co": [], "khoa": []}, {"chu": "Chỉ tay về phía bắc, nói hắn đi hướng ấy", "den": "c2_p23c_2", "co": ["chi_sai_duong"], "khoa": []}, {"chu": "Ném đá lệch hướng rồi chạy", "den": "c2_p23c_3", "co": [], "khoa": []}, {"chu": "Vận quyền Thất Huyền. Đánh tới cùng. → thắng", "den": "c2_p23c_thang", "co": [], "khoa": []}, {"chu": "Vận quyền Thất Huyền. Đánh tới cùng. → thua", "den": "c2_p23c_thua", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p23c_1", "so": 66, "ten": "Sườn đông — đêm ngày cuối", "hoi": "Thân", "tat": "Ta bóc tráo phù bằng răng, vì tay ta đang siết lại.", "x": 158, "y": 3120, "lc": [{"chu": "Đi tiếp", "den": "c2_p24", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p23c_2", "so": 67, "ten": "Sườn đông — đêm ngày cuối", "hoi": "Thân", "tat": "Ta chỉ tay về phía bắc.", "x": 0, "y": 3120, "lc": [{"chu": "Đi tiếp", "den": "c2_p24", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p23c_3", "so": 68, "ten": "Sườn đông — đêm ngày cuối", "hoi": "Thân", "tat": "Ta ném đá.", "x": 316, "y": 3120, "lc": [{"chu": "Đi tiếp", "den": "c2_p24", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p23c_thang", "so": 69, "ten": "Sườn đông — đêm ngày cuối", "hoi": "Thân", "tat": "Hắn lao tới trước. Ta đỡ, và tay ta tê đi.", "x": 474, "y": 3120, "lc": [{"chu": "Đi tiếp.", "den": "c2_p24", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p23c_thua", "so": 70, "ten": "Sườn đông — đêm ngày cuối", "hoi": "Thân", "tat": "Ta vận quyền Thất Huyền.", "x": 158, "y": 3280, "lc": [], "het": true, "tu_luyen": false}, {"id": "c2_p23giu", "so": 71, "ten": "Khe đá — đêm ngày cuối", "hoi": "Thân", "tat": "Cái bình nằm trong túi áo ta, lạnh như một viên đá sông.", "x": 632, "y": 3120, "lc": [{"chu": "Nhìn kỹ", "den": "c2_p24", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p24", "so": 72, "ten": "Rìa thung lũng — đêm ngày cuối", "hoi": "Thân", "tat": "Chúng ta ra khỏi cốc khi trời đã tối hẳn.", "x": 158, "y": 3200, "lc": [{"chu": "“Vậy thì đừng chết.”", "den": "c2_p25", "co": [], "khoa": []}, {"chu": "“Đi đi. Đừng quay lại.”", "den": "c2_p25x", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p24_0", "so": 73, "ten": "Khe đá — đêm ngày cuối", "hoi": "Thân", "tat": "“Ngươi vừa giết người.”", "x": 790, "y": 3120, "lc": [{"chu": "Rời thung lũng", "den": "c2_p24", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p24_1", "so": 74, "ten": "Khe đá — đêm ngày cuối", "hoi": "Thân", "tat": "Ta đứng nhìn. Ta không nói gì.", "x": 948, "y": 3120, "lc": [{"chu": "Rời thung lũng", "den": "c2_p24", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p24_2", "so": 75, "ten": "Khe đá — đêm ngày cuối", "hoi": "Thân", "tat": "“Vậy thì ta đi cùng ngươi.”", "x": 1106, "y": 3120, "lc": [{"chu": "Rời thung lũng", "den": "c2_p24", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p24_3", "so": 76, "ten": "Khe đá — đêm ngày cuối", "hoi": "Thân", "tat": "“Ngươi là kẻ giết người.”", "x": 1264, "y": 3120, "lc": [{"chu": "Rời thung lũng", "den": "c2_p24", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p24b", "so": 77, "ten": "Chân núi phía bắc — gần sáng", "hoi": "Thân", "tat": "Ta ra khỏi thung lũng bằng con đường mòn phía bắc, một mình.", "x": 0, "y": 2960, "lc": [{"chu": "Quay lại tìm hắn", "den": "c2_p23c_0", "co": [], "khoa": []}], "het": false, "tu_luyen": false}, {"id": "c2_p25", "so": 78, "ten": "Chân núi — gần sáng", "hoi": "Thân", "tat": "Trời sáng khi chúng ta ra tới chân núi.", "x": 0, "y": 3280, "lc": [], "het": false, "tu_luyen": false}, {"id": "c2_p25x", "so": 79, "ten": "Chân núi — gần sáng", "hoi": "Thân", "tat": "“Đi đi,” — ta nói. — “Đừng quay lại.”", "x": 316, "y": 3280, "lc": [], "het": false, "tu_luyen": false}], "canh": [{"tu": "c2_p01", "den": "c2_p02"}, {"tu": "c2_p01", "den": "c2_p01b"}, {"tu": "c2_p01b", "den": "c2_p02"}, {"tu": "c2_p02", "den": "c2_p03_0"}, {"tu": "c2_p02", "den": "c2_p03_1"}, {"tu": "c2_p02", "den": "c2_p03_2"}, {"tu": "c2_p03", "den": "c2_p04di"}, {"tu": "c2_p03", "den": "c2_p04_1"}, {"tu": "c2_p03_0", "den": "c2_p03"}, {"tu": "c2_p03_1", "den": "c2_p03"}, {"tu": "c2_p03_2", "den": "c2_p03"}, {"tu": "c2_p04", "den": "c2_p05"}, {"tu": "c2_p04_1", "den": "c2_p04"}, {"tu": "c2_p04di", "den": "c2_p05"}, {"tu": "c2_p05", "den": "c2_p06"}, {"tu": "c2_p06", "den": "c2_p07"}, {"tu": "c2_p07", "den": "c2_p08"}, {"tu": "c2_p08", "den": "c2_p09"}, {"tu": "c2_p08", "den": "c2_p10"}, {"tu": "c2_p09", "den": "c2_p10"}, {"tu": "c2_p09", "den": "c2_p09b"}, {"tu": "c2_p09b", "den": "c2_p10"}, {"tu": "c2_p10", "den": "c2_p11a"}, {"tu": "c2_p10", "den": "c2_p11b"}, {"tu": "c2_p10", "den": "c2_p11c"}, {"tu": "c2_p11a", "den": "c2_p12"}, {"tu": "c2_p11b", "den": "c2_p12_0"}, {"tu": "c2_p11b", "den": "c2_p12_1"}, {"tu": "c2_p11c", "den": "c2_p12"}, {"tu": "c2_p12", "den": "c2_p13a"}, {"tu": "c2_p12", "den": "c2_p13b"}, {"tu": "c2_p12_0", "den": "c2_p12"}, {"tu": "c2_p12_1", "den": "c2_p12"}, {"tu": "c2_p13a", "den": "c2_p14_0"}, {"tu": "c2_p13a", "den": "c2_p14_1"}, {"tu": "c2_p13b", "den": "c2_p14"}, {"tu": "c2_p14", "den": "c2_p15_0"}, {"tu": "c2_p14", "den": "c2_p15_1"}, {"tu": "c2_p14_0", "den": "c2_p14"}, {"tu": "c2_p14_1", "den": "c2_p14"}, {"tu": "c2_p15", "den": "c2_p16"}, {"tu": "c2_p15", "den": "c2_p16b"}, {"tu": "c2_p15_0", "den": "c2_p15"}, {"tu": "c2_p15_1", "den": "c2_p15"}, {"tu": "c2_p16", "den": "c2_p17_0"}, {"tu": "c2_p16", "den": "c2_p17_1"}, {"tu": "c2_p16b", "den": "c2_p17"}, {"tu": "c2_p17", "den": "c2_p18_0"}, {"tu": "c2_p17", "den": "c2_p18_1"}, {"tu": "c2_p17", "den": "c2_p18_2"}, {"tu": "c2_p17", "den": "c2_p18_3"}, {"tu": "c2_p17_0", "den": "c2_p17"}, {"tu": "c2_p17_1", "den": "c2_p17"}, {"tu": "c2_p18", "den": "c2_p19"}, {"tu": "c2_p18", "den": "c2_p19b"}, {"tu": "c2_p18_0", "den": "c2_p18"}, {"tu": "c2_p18_1", "den": "c2_p18"}, {"tu": "c2_p18_2", "den": "c2_p18"}, {"tu": "c2_p18_3", "den": "c2_p18"}, {"tu": "c2_p19", "den": "c2_p20_0"}, {"tu": "c2_p19", "den": "c2_p20_1"}, {"tu": "c2_p19", "den": "c2_p20_2"}, {"tu": "c2_p19b", "den": "c2_p19c_0"}, {"tu": "c2_p19c_0", "den": "c2_p19c_1"}, {"tu": "c2_p19c_0", "den": "c2_p19c_2"}, {"tu": "c2_p19c_0", "den": "c2_p19c_3"}, {"tu": "c2_p19c_1", "den": "c2_p20b"}, {"tu": "c2_p19c_1", "den": "c2_p20c"}, {"tu": "c2_p19c_2", "den": "c2_p20b"}, {"tu": "c2_p19c_2", "den": "c2_p20c"}, {"tu": "c2_p19c_3", "den": "c2_p20b"}, {"tu": "c2_p19c_3", "den": "c2_p20c"}, {"tu": "c2_p20", "den": "c2_p21b"}, {"tu": "c2_p20_0", "den": "c2_p20"}, {"tu": "c2_p20_1", "den": "c2_p20"}, {"tu": "c2_p20_2", "den": "c2_p20"}, {"tu": "c2_p20b", "den": "c2_p21b_0"}, {"tu": "c2_p20b", "den": "c2_p21b_1"}, {"tu": "c2_p20c", "den": "c2_p21b"}, {"tu": "c2_p21b", "den": "c2_p22c_0"}, {"tu": "c2_p21b", "den": "c2_p22b"}, {"tu": "c2_p21b_0", "den": "c2_p21b"}, {"tu": "c2_p21b_1", "den": "c2_p21b"}, {"tu": "c2_p22", "den": "c2_p23_0"}, {"tu": "c2_p22", "den": "c2_p23_1"}, {"tu": "c2_p22", "den": "c2_p23giu"}, {"tu": "c2_p22b", "den": "c2_p24b"}, {"tu": "c2_p22c_0", "den": "c2_p22c_1"}, {"tu": "c2_p22c_0", "den": "c2_p22c_2"}, {"tu": "c2_p22c_1", "den": "c2_p22"}, {"tu": "c2_p22c_2", "den": "c2_p22"}, {"tu": "c2_p23", "den": "c2_p24_0"}, {"tu": "c2_p23", "den": "c2_p24_1"}, {"tu": "c2_p23", "den": "c2_p24_2"}, {"tu": "c2_p23", "den": "c2_p24_3"}, {"tu": "c2_p23", "den": "c2_p23c_0"}, {"tu": "c2_p23_0", "den": "c2_p23"}, {"tu": "c2_p23_1", "den": "c2_p23"}, {"tu": "c2_p23c_0", "den": "c2_p23c_1"}, {"tu": "c2_p23c_0", "den": "c2_p23c_2"}, {"tu": "c2_p23c_0", "den": "c2_p23c_3"}, {"tu": "c2_p23c_0", "den": "c2_p23c_thang"}, {"tu": "c2_p23c_0", "den": "c2_p23c_thua"}, {"tu": "c2_p23c_1", "den": "c2_p24"}, {"tu": "c2_p23c_2", "den": "c2_p24"}, {"tu": "c2_p23c_3", "den": "c2_p24"}, {"tu": "c2_p23c_thang", "den": "c2_p24"}, {"tu": "c2_p23giu", "den": "c2_p24"}, {"tu": "c2_p24", "den": "c2_p25"}, {"tu": "c2_p24", "den": "c2_p25x"}, {"tu": "c2_p24_0", "den": "c2_p24"}, {"tu": "c2_p24_1", "den": "c2_p24"}, {"tu": "c2_p24_2", "den": "c2_p24"}, {"tu": "c2_p24_3", "den": "c2_p24"}, {"tu": "c2_p24b", "den": "c2_p23c_0"}], "dau": "c2_p01", "rong": 1396, "cao": 3342}</script><script>
+(function(){
+  var D = JSON.parse(document.getElementById('sd-data').textContent);
+  var theo = {}, thuTu = [];
+  D.nut.forEach(function(n){ theo[n.id] = n; thuTu.push(n.id); });
+  if (!D.dau) return;
+
+  var svg = document.getElementById('sd-svg');
+  var ve = document.getElementById('sd-ve');
+  var NS = 'http://www.w3.org/2000/svg';
+  var R = 132, C = 62;
+  var duong = [D.dau];
+  var thuPhong = 1;
+
+  function el(t, a){
+    var e = document.createElementNS(NS, t);
+    for (var k in a) e.setAttribute(k, a[k]);
+    return e;
+  }
+
+  function veSoDo(){
+    svg.setAttribute('width', D.rong + 4);
+    svg.setAttribute('height', D.cao + 4);
+    svg.innerHTML = '';
+    D.canh.forEach(function(c){
+      var a = theo[c.tu], b = theo[c.den];
+      if (!a || !b) return;
+      var x1 = a.x + R/2, y1 = a.y + C, x2 = b.x + R/2, y2 = b.y;
+      var giua = Math.max(14, (y2 - y1)/2);
+      svg.appendChild(el('path', {
+        d: 'M' + x1 + ',' + y1 + ' C' + x1 + ',' + (y1+giua) + ' ' +
+           x2 + ',' + (y2-giua) + ' ' + x2 + ',' + y2,
+        'class': 'sd-c', 'data-tu': c.tu, 'data-den': c.den
+      }));
+    });
+    D.nut.forEach(function(n){
+      var g = el('g', {'class': 'sd-o', 'data-id': n.id});
+      g.appendChild(el('rect', {x: n.x, y: n.y, width: R, height: C}));
+      var t1 = el('text', {x: n.x + 7, y: n.y + 13, 'class': 's-so'});
+      t1.textContent = n.so + (n.het ? ' · HẾT' : '');
+      g.appendChild(t1);
+      var ten = n.ten.length > 26 ? n.ten.slice(0, 25) + '…' : n.ten;
+      var t2 = el('text', {x: n.x + 7, y: n.y + 27});
+      t2.textContent = ten;
+      g.appendChild(t2);
+      var t3 = el('text', {x: n.x + 7, y: n.y + 41, 'class': 's-het'});
+      t3.textContent = n.lc.length ? (n.lc.length + ' lựa chọn')
+                                   : (n.het ? 'kết chương' : 'hết nhánh');
+      g.appendChild(t3);
+      var t4 = el('text', {x: n.x + 7, y: n.y + 53, 'class': 's-het'});
+      t4.textContent = n.id;
+      g.appendChild(t4);
+      g.addEventListener('click', function(){ nhayToi(n.id); });
+      svg.appendChild(g);
+    });
+    toSang();
+  }
+
+  function toSang(){
+    var tren = {}, canhDi = {};
+    duong.forEach(function(id){ tren[id] = 1; });
+    for (var i = 0; i + 1 < duong.length; i++) canhDi[duong[i] + '>' + duong[i+1]] = 1;
+    Array.prototype.forEach.call(svg.querySelectorAll('.sd-c'), function(p){
+      var k = p.getAttribute('data-tu') + '>' + p.getAttribute('data-den');
+      p.setAttribute('class', 'sd-c' + (canhDi[k] ? ' di' : ''));
+    });
+    Array.prototype.forEach.call(svg.querySelectorAll('.sd-o'), function(g){
+      var id = g.getAttribute('data-id');
+      var lop = 'sd-o';
+      if (tren[id]) lop += ' di';
+      if (id === duong[duong.length - 1]) lop += ' dang';
+      g.setAttribute('class', lop);
+    });
+  }
+
+  function coDangCo(){
+    var co = {};
+    for (var i = 0; i + 1 < duong.length; i++){
+      var a = theo[duong[i]];
+      (a.lc || []).forEach(function(lc){
+        if (lc.den === duong[i+1]) (lc.co || []).forEach(function(c){ co[c] = 1; });
+      });
+    }
+    return co;
+  }
+
+  function veDuong(){
+    var cuoi = theo[duong[duong.length - 1]];
+    var vet = document.getElementById('sd-vet');
+    vet.innerHTML = '';
+    duong.forEach(function(id, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = (i + 1) + '. ' + (theo[id] ? theo[id].ten : id);
+      b.title = 'Cắt về bước này';
+      b.addEventListener('click', function(){ duong = duong.slice(0, i + 1); capNhat(); });
+      vet.appendChild(b);
+    });
+    document.getElementById('sd-buoc').textContent =
+      '(bước ' + duong.length + ' · ' + cuoi.id + ')';
+
+    var co = coDangCo();
+    var chon = document.getElementById('sd-chon');
+    chon.innerHTML = '';
+    if (!cuoi.lc.length){
+      var h = document.createElement('div');
+      h.className = 'sd-het';
+      h.textContent = cuoi.het ? '— HẾT CHƯƠNG —' : '— HẾT NHÁNH —';
+      chon.appendChild(h);
+    }
+    cuoi.lc.forEach(function(lc){
+      var thieu = (lc.khoa || []).filter(function(k){ return !co[k]; });
+      var b = document.createElement('button');
+      b.type = 'button';
+      var ten = document.createElement('span');
+      ten.textContent = lc.chu;
+      b.appendChild(ten);
+      (lc.co || []).forEach(function(c){
+        var s = document.createElement('span');
+        s.className = 'nhan-co';
+        s.textContent = '✦ ' + c;
+        b.appendChild(s);
+      });
+      if (thieu.length){
+        b.className = 'khoa';
+        var s2 = document.createElement('span');
+        s2.className = 'nhan-khoa';
+        s2.textContent = '🔒 cần cờ: ' + thieu.join(', ');
+        b.appendChild(s2);
+      } else {
+        b.addEventListener('click', function(){ duong.push(lc.den); capNhat(); });
+      }
+      chon.appendChild(b);
+    });
+
+    var hop = document.getElementById('sd-co');
+    hop.innerHTML = '';
+    Object.keys(co).forEach(function(c){
+      var s = document.createElement('span');
+      s.textContent = c;
+      hop.appendChild(s);
+    });
+  }
+
+  function locBai(){
+    var bat = document.getElementById('sd-loc-bai').checked;
+    var tren = {}, tong = 0, hien = 0;
+    duong.forEach(function(id){ tren[id] = 1; });
+    Array.prototype.forEach.call(document.querySelectorAll('.doan'), function(s){
+      tong++;
+      var an = bat && !tren[s.getAttribute('data-id')];
+      s.classList.toggle('doan-an', an);
+      if (!an) hien++;
+    });
+    var dem = document.getElementById('sd-dem');
+    dem.textContent = D.nut.length + ' đoạn · ' + D.canh.length + ' nhánh nối · ' +
+      D.nut.filter(function(n){ return n.lc.length > 1; }).length + ' điểm rẽ' +
+      (bat ? ' · đang hiện ' + hien + '/' + tong + ' đoạn' : '');
+  }
+
+  function capNhat(){
+    toSang();
+    veDuong();
+    locBai();
+    try { history.replaceState(null, '', '#duong=' + duong.join(',')); } catch (e) {}
+  }
+
+  function nhayToi(id){
+    var d = document.getElementById('doan-' + id);
+    if (!d) return;
+    document.getElementById('sd-loc-bai').checked = false;
+    locBai();
+    d.scrollIntoView({behavior: 'smooth', block: 'start'});
+    d.classList.remove('doan-nhay');
+    void d.offsetWidth;
+    d.classList.add('doan-nhay');
+  }
+
+  function datPhong(p){
+    thuPhong = Math.min(1.6, Math.max(0.35, p));
+    ve.style.width = (D.rong * thuPhong) + 'px';
+    ve.style.height = (D.cao * thuPhong) + 'px';
+    svg.style.transform = 'scale(' + thuPhong + ')';
+  }
+
+  function vuaKhung(){
+    var k = document.getElementById('sd-khung');
+    datPhong(Math.min(1, (k.clientWidth - 14) / D.rong));
+  }
+
+  Array.prototype.forEach.call(
+    document.querySelectorAll('.sd-congcu button'), function(b){
+      b.addEventListener('click', function(){
+        var v = b.getAttribute('data-sd');
+        if (v === 'thu') datPhong(thuPhong - 0.15);
+        else if (v === 'phong') datPhong(thuPhong + 0.15);
+        else if (v === 'vua') vuaKhung();
+        else if (v === 'dau'){ duong = [D.dau]; capNhat(); }
+      });
+    });
+  document.getElementById('sd-loc-bai').addEventListener('change', locBai);
+
+  var m = /#duong=([^&]+)/.exec(location.hash);
+  if (m){
+    var ds = m[1].split(',').filter(function(x){ return theo[x]; });
+    if (ds.length && ds[0] === D.dau){
+      var hop = [ds[0]];
+      for (var i = 1; i < ds.length; i++){
+        var a = theo[hop[hop.length - 1]];
+        if (!(a.lc || []).some(function(l){ return l.den === ds[i]; })) break;
+        hop.push(ds[i]);
+      }
+      duong = hop;
+    }
+  }
+
+  veSoDo();
+  veDuong();
+  locBai();
+  vuaKhung();
+})();
+</script>
+<h2>Hồi Mở</h2>
+<section class='doan' id='doan-c2_p01' data-id='c2_p01'>
+<h3>Tân xá — sáng, sau trận <span class='id'>c2_p01</span></h3>
+<div class='tags'>Ảnh: tân xá, sáng, tỉnh dậy</div>
+<p>Ta tỉnh dậy trên tấm phản gỗ quen thuộc, người đau như bị ai đánh một trận. Có lẽ đúng là vậy.</p><p>Ánh sáng lọt qua khe cửa sổ rách, rơi thành một vệt dài trên nền đất. Bên ngoài, tiếng người vẫn ồn — tiếng khiêng gỗ, tiếng gọi nhau dọn dẹp, tiếng ai đó khóc rất khẽ rồi nín.</p><p>Trong vạt áo, khối ngọc cốt ấm lên.</p><p>“Tỉnh rồi,” — Tuyết Cơ nói, giọng đã đỡ yếu hơn đêm qua — “Ngươi ngủ hai ngày.”</p><p>“Hai ngày?”</p><p>“Đêm ấy ngươi dùng quá nhiều linh lực.” — Nàng ngừng một chút. — “Và có chuyện ngươi cần biết. Mạc Đại Phu đã mất.”</p><p>Ta ngồi bật dậy, đầu choáng váng.</p><p>“Mất?”</p><p>“Trúng một chưởng ở cổng đông. Lão cố cầm cự tới sáng, rồi đi.” — Giọng nàng chậm lại. — “Nhưng trước khi đi, lão có nói một câu. Người ta kể lại rằng lão bảo đệ tử mình: đừng ở lại đây. Đi về phía nam.”</p><p>👁️‍🗨️ 【Hệ thống】“Tin buồn: Mạc Đại Phu đã mất.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Đứng dậy, ra ngoài xem tình hình<div class='to'>→ c2_p02</div>
+</li>
+<li>Ngồi lại, hỏi Tuyết Cơ cho rõ<div class='to'>→ c2_p01b</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<h2>Hồi Thân</h2>
+<section class='doan' id='doan-c2_p01b' data-id='c2_p01b'>
+<h3>Tân xá — trong phòng <span style='color:#a8352a;font-size:13px'>· ĐƯỜNG ②</span> <span class='id'>c2_p01b</span></h3>
+<div class='tags'>Ảnh: tân xá, trong phòng</div>
+<p>Ta ngồi lại trên phản, hai tay ôm lấy đầu gối.</p><p>“Mạc Đại Phu là ai?”</p><p>“Một lang y.” — Tuyết Cơ im một lúc. — “Hoặc không phải. Ta chỉ là một phân thân bị nhốt trong ngọc, ta không nhìn thấy mọi thứ. Nhưng đêm ấy, khi lão đi ngang qua ngươi, ta ngửi thấy một mùi rất lạ.”</p><p>“Mùi gì?”</p><p>“Mùi của người đã từng hút linh khí.” — Nàng nói chậm. — “Không nhiều. Nhưng đủ. Lão không phải người thường, dù lão sống như người thường suốt ba mươi năm.”</p><p>Ta nhớ lại vườn thuốc, ông lão áo xám ngồi bó thuốc, đôi mắt già nua mà sáng lạ thường. <em class='noi-tam'>Ta đã đứng cạnh một người như thế mà không biết.</em></p><p>“Vậy là trên đời này không chỉ có mình ta giấu chuyện.”</p><p>“Không chỉ mình ngươi.” — Giọng nàng có chút gì đó gần như dịu lại. — “Và đó là lý do ngươi nên ra ngoài. Ở chốn này, ai giấu mình cũng có lý do. Ngươi cần biết lý do của họ trước khi họ biết lý do của ngươi.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Ra ngoài<div class='to'>→ c2_p02</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p02' data-id='c2_p02'>
+<h3>Sân tập — trưa, sau trận <span class='id'>c2_p02</span></h3>
+<div class='tags'>Ảnh: sân tập, sau trận, Hàn Lập</div>
+<p>Sân tập giờ là một bãi đất lộn xộn. Một nửa mái che đã sập, cột cờ gãy làm đôi, và ở góc sân người ta đang dựng một dãy giường tre để kê người bị thương.</p><p>Các đệ tử đi lại như những cái bóng. Không ai nói to. Không ai cười.</p><p>Ta thấy Hàn Lập đứng ở rìa sân, bên cạnh một cái cáng phủ vải trắng. Hắn không khóc. Hắn chỉ đứng đó, hai tay buông thõng, nhìn xuống.</p><p>Ta tới gần. Hắn không quay lại, nhưng biết ta ở đó.</p><p>“Sư phụ ta,” — hắn nói, giọng đều đến lạ — “Người ta bảo ông ấy là lang y. Nhưng ta biết ông ấy không phải.”</p><p>Ta không đáp.</p><p>“Ông ấy dạy ta một bộ công pháp,” — hắn nói tiếp, rất khẽ — “Trường Xuân Công. Ông bảo đừng nói với ai. Ta giữ kín ba năm. Giờ ông ấy chết rồi, mà ta vẫn chưa dám nói với ai.”</p><p>Hắn quay sang ta. Đôi mắt ấy sắc, và ướt.</p><p>“Vì sao ta lại nói với ngươi?”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>“Vì ngươi cần một người biết.”<div class='to'>→ c2_p03_0</div>
+<div class='hu'>✦ mở cờ: han_lap_ke_truong_xuan</div>
+</li>
+<li>Im lặng, chỉ đứng cạnh hắn<div class='to'>→ c2_p03_1</div>
+<div class='hu'>✦ mở cờ: han_lap_ke_truong_xuan</div>
+</li>
+<li>“Vì ta cũng từng mất một người thầy.”<div class='to'>→ c2_p03_2</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p03' data-id='c2_p03'>
+<h3>Sân tập — chiều muộn <span class='id'>c2_p03</span></h3>
+<div class='tags'>Ảnh: sân sau, ánh sáng, sách</div>
+<p>Hàn Lập ngồi xuống bậc đá, ta ngồi cạnh.</p><p>“Trước khi mất, ông ấy dặn ta một câu,” — hắn nói — “Đừng ở lại đây. Đi về phía nam. Tới Thái Nam sơn.”</p><p>“Thái Nam sơn là chỗ nào?”</p><p>“Ta không biết.” — Hắn lắc đầu. — “Ông ấy chỉ nói: ở đó có một cuộc họp của người tu hành. Tiểu hội Thái Nam Sơn Cốc. Và ông bảo ta mang theo cuốn sách ông để lại.”</p><p>Hắn mở túi vải, lấy ra một cuốn sách mỏng đã ố vàng, bìa không có chữ.</p><p>“Trường Xuân Công?”</p><p>“Không phải.” — Hắn lật vài trang. — “Cuốn kia ta đã học thuộc rồi. Cuốn này… ta không đọc được. Chữ lạ.”</p><p>Ta nhìn vào trang giấy. Những nét chữ mảnh, đều, xa lạ — không phải chữ của người phàm.</p><p>“Ta đọc được,” — Tuyết Cơ bỗng nói trong đầu ta, giọng căng thẳng — “Và ngươi nên biết: cuốn sách này không phải của một lang y. Đây là sổ tay của một kẻ đã từng giết người vì nó.”</p><p>👁️‍🗨️ 【Hệ thống】“Vật phẩm mới: Sổ tay Mạc Đại Phu (chưa đọc).”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>“Ta đi cùng ngươi.”<div class='to'>→ c2_p04di</div>
+<div class='hu'>✦ mở cờ: hua_di_cung_han_lap</div>
+</li>
+<li>“Ngươi đi trước đi. Ta còn phải thu xếp.”<div class='to'>→ c2_p04_1</div>
+<div class='hu'>✦ mở cờ: de_han_lap_di_truoc</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p03_0' data-id='c2_p03_0'>
+<h3>Sân tập — trưa, sau trận <span class='id'>c2_p03_0</span></h3>
+<div class='tags'>Ảnh: sân sau, ánh sáng, sách</div>
+<p>“Vì ngươi cần một người biết.”</p><p>Hắn nhìn ta. Đôi mắt ướt ấy không chớp.</p><p>“Ta biết ba năm rồi,” — hắn nói. — “Ba năm ta không nói với ai. Không phải vì ta không muốn. Mà vì ta không biết nói với ai thì họ sẽ không chết.”</p><p>“Ta thì sao?”</p><p>“Ngươi thì khác.” — Hắn nói, và giọng hắn lúc ấy không đều nữa. — “Ta không biết vì sao. Nhưng ngươi thì khác.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Nghe hắn kể tiếp<div class='to'>→ c2_p03</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p03_1' data-id='c2_p03_1'>
+<h3>Sân tập — trưa, sau trận <span class='id'>c2_p03_1</span></h3>
+<div class='tags'>Ảnh: sân sau, ánh sáng, sách</div>
+<p>Ta không nói gì. Ta chỉ đứng cạnh hắn.</p><p>Hắn đứng đó, hai tay buông thõng, nhìn xuống cái cáng phủ vải trắng. Ta đứng bên cạnh, cách nửa bước, không chạm vào hắn.</p><p>Một lúc lâu. Người trong sân đi qua đi lại, không ai tới gần.</p><p>Rồi vai hắn khẽ run — một lần, rồi thôi. Hắn không khóc thành tiếng. Hắn chỉ đứng, và run, và ta đứng đó cùng hắn cho đến khi hắn thôi run.</p><p>“Đi thôi,” — cuối cùng hắn nói, giọng khàn.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Nghe hắn kể tiếp<div class='to'>→ c2_p03</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p03_2' data-id='c2_p03_2'>
+<h3>Sân tập — trưa, sau trận <span class='id'>c2_p03_2</span></h3>
+<div class='tags'>Ảnh: sân sau, ánh sáng, sách</div>
+<p>“Vì ta cũng từng mất một người thầy.”</p><p>Hắn quay lại nhìn ta.</p><p>“Ta không nhớ mặt ông ấy,” — ta nói. — “Ta chỉ nhớ có một người từng dạy ta cách sống qua một mùa đông. Rồi ông ấy chết, và ta không biết chôn ông ấy ở đâu vì ta không biết tên ông ấy.”</p><p>Đó là điều ta chưa nói với ai. Ta không hiểu vì sao ta nói với hắn.</p><p>Hắn im lặng. Rồi hắn nói: “Vậy thì chúng ta giống nhau.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Nghe hắn kể tiếp<div class='to'>→ c2_p03</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p04' data-id='c2_p04'>
+<h3>Cổng môn — sáng hôm sau <span class='id'>c2_p04</span></h3>
+<div class='tags'>Ảnh: cổng môn, sáng, đường</div>
+<p>Hàn Lập đi từ lúc trời chưa sáng.</p><p>Ta ra tới cổng môn thì chỉ còn cái bóng áo xám nhỏ dần trên đường mòn phía nam, sau lưng là cái hòm gỗ.</p><p>“Hắn không đợi ngươi,” — Tuyết Cơ nói.</p><p>“Ta biết.”</p><p>“Ngươi có giận không?”</p><p>Ta nghĩ một lúc. “Không. Hắn quen đi một mình rồi.”</p><p>Ta đứng ở cổng môn, nhìn bóng ấy khuất sau khúc quanh. Rồi ta quay vào, thu xếp túi áo — mấy nén bạc, khối ngọc cốt, và một tấm bản đồ cũ ta mượn được ở phòng quản sự.</p><p>Ta cũng đi về phía nam. Nhưng ta đi đường khác.</p><p><em class='noi-tam'>Nếu hắn đã quen đi một mình,</em> ta nghĩ, <em class='noi-tam'>thì ta sẽ tới đó trước hắn.</em></p><p>👁️‍🗨️ 【Hệ thống】“Hành trình mới: Thái Nam sơn.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Xuống núi<div class='to'>→ c2_p05</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p04_1' data-id='c2_p04_1'>
+<h3>Sân tập — chiều muộn <span class='id'>c2_p04_1</span></h3>
+<div class='tags'>Ảnh: cổng môn, sáng, đường</div>
+<p>“Ngươi đi trước đi. Ta còn phải thu xếp.”</p><p>Hắn nhìn ta một lúc.</p><p>“Được.” — Hắn nói, và ta nghe trong đó một chút gì như thất vọng, dù hắn không nói ra.</p><p>Hắn cất cuốn sách vào túi vải, đứng dậy, và đi về phía cổng. Ta đứng lại.</p><p>Đêm ấy ta thu xếp đồ của mình rất chậm. Ta không có nhiều thứ để thu xếp. Ta chỉ không muốn nghĩ tới việc sáng mai hắn sẽ đi mà không có ta.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Sáng hôm sau<div class='to'>→ c2_p04</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p04di' data-id='c2_p04di'>
+<h3>Cổng môn — trước khi trời sáng <span class='id'>c2_p04di</span></h3>
+<p>Chúng ta ra khỏi cổng môn khi trời còn tối.</p><p>Hàn Lập đi trước, bước nhanh và không ngoái lại. Ta đi sau nửa bước, cái hòm gỗ trên lưng hắn, còn ta thì mang túi áo nhẹ — mấy nén bạc, khối ngọc cốt, và không có gì khác.</p><p>“Ngươi đi chậm quá,” — hắn nói, không quay đầu.</p><p>“Ta đi vừa sức ta.”</p><p>“Vậy thì ta đi chậm lại.” — Và hắn chậm lại thật.</p><p>Chúng ta đi về phía nam, và trên đường ấy, hắn không hỏi ta một câu nào về việc ta là ai. Ta biết hắn đang chờ ta tự nói.</p><p>Sáng hôm sau, hắn đi trước. Ta biết hắn muốn đi một mình.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Xuống núi<div class='to'>→ c2_p05</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p05' data-id='c2_p05'>
+<h3>Quán nước bên đường — trưa <span class='id'>c2_p05</span></h3>
+<div class='tags'>Ảnh: quán nước, trưa, tin đồn</div>
+<p>Ta đi bộ hai ngày, ngủ nhờ trong những cái miếu ven đường. Đến trưa ngày thứ ba thì ghé quán nước.</p><p>Quán đông hơn ta tưởng. Một bàn có ba gã đàn ông ăn mặc khá giả, nói chuyện to. Ta ngồi bàn góc, gọi bát nước, nghe lỏm.</p><p>“Tháng này hội mở sớm hơn mọi năm,” — một gã nói — “Nghe đâu có chuyện lớn.”</p><p>“Chuyện gì?”</p><p>“Không rõ. Nhưng mấy nhà buôn trong thành đang gom hàng. Có người bỏ cả gia sản ra mua một viên thuốc nhỏ xíu.”</p><p>Gã thứ ba hạ giọng: “Nghe nói hội này có cả người của tông môn lớn tới. Không phải hạng lang băm đâu.”</p><p>Ta cúi xuống bát nước. <em class='noi-tam'>Tông môn.</em> Chữ ấy ta nghe mỗi ngày — từ miệng quản sự, từ bảng treo trước sân tập Thất Huyền Môn. Chỉ là ở đó, nó nghĩa là một sân võ, một đám người phàm luyện quyền.</p><p>Còn ở đây, nó được nói bằng một giọng khác. Như thể nói tới một thứ đứng trên tất cả những gì ta từng biết.</p><p>“Ngươi đang nghĩ đúng đấy,” — Tuyết Cơ nói. — “Thái Nam sơn. Đó là chỗ ta từng nghe tên, rất lâu rồi.”</p><p>“Nơi đó có gì?”</p><p>“Một cái chợ.” — Nàng ngừng. — “Và những thứ mà người phàm không được nhìn thấy.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Hỏi thăm đường lên Thái Nam<div class='to'>→ c2_p06</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p06' data-id='c2_p06'>
+<h3>Chân núi Thái Nam — chiều ngày thứ tư <span class='id'>c2_p06</span></h3>
+<div class='tags'>Ảnh: chân núi, linh khí, chiều</div>
+<p>Đến chiều ngày thứ tư mới tới chân núi Thái Nam. Hai ngày đường, một ngày nghỉ vì trời mưa, và một buổi sáng lạc đường trong rừng thông.</p><p>Chân núi Thái Nam khác hẳn chân núi Thất Huyền.</p><p>Đất ở đây ấm. Không phải ấm vì nắng — trời đang râm — mà ấm từ dưới lên, như có ai đốt lửa trong lòng đất. Cây cối thì lạ: lá óng ánh như phủ sương mỏng không tan, và có những vệt sáng nhỏ bay lơ lửng trong không khí như đom đóm ban ngày.</p><p>Ta đưa tay ra. Một vệt sáng chạm vào đầu ngón tay, rồi tan.</p><p>“Linh khí,” — Tuyết Cơ nói, giọng có chút gì đó gần như xúc động — “Ta chưa thấy linh khí đậm thế này từ khi còn sống.”</p><p>“Đậm là tốt hay xấu?”</p><p>“Với ngươi thì tốt. Ngươi hấp thu linh khí nhanh gấp mấy lần người thường.” — Nàng ngừng. — “Nhưng cũng có nghĩa là ở đây có nhiều kẻ mạnh hơn ngươi rất nhiều. Đi cẩn thận.”</p><p>Trước mặt ta, con đường mòn tách ra làm hai. Một nhánh đi lên theo sườn núi, một nhánh vòng xuống thung lũng.</p><p>Ta chọn nhánh vòng xuống. Và khi qua khúc quanh, ta thấy nó.</p><p>Một thung lũng đầy lều trại, đèn lồng treo khắp nơi, người đi lại như mắc cửi.</p><p>👁️‍🗨️ 【Hệ thống】“Đã tới: Thái Nam Sơn Cốc.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Xuống thung lũng<div class='to'>→ c2_p07</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p07' data-id='c2_p07'>
+<h3>Thái Nam Sơn Cốc — mép thung lũng <span class='id'>c2_p07</span></h3>
+<p>Ta đứng ở mép thung lũng, và lần đầu tiên trong đời, ta thấy người ta bay.</p><p>Không phải nhảy cao. Không phải đu dây. Bay. Một người áo trắng đứng trên một thanh kiếm mảnh, lơ lửng cách mặt đất chừng ba trượng, rồi hạ xuống nhẹ như lá rụng.</p><p>Trong vạt áo ta, khối ngọc cốt nóng ran.</p><p>“Đứng yên,” — Tuyết Cơ nói, giọng căng như dây đàn. — “Đừng để linh khí trong người ngươi động. Kẻ kia là Trúc Cơ. Hắn cảm được ngươi từ trên cao.”</p><p>“Trúc Cơ?”</p><p>“Trên Luyện Khí một bậc. Một bậc thôi, nhưng khoảng cách giữa hai bậc ấy là khoảng cách giữa người biết bơi và người biết đi trên nước.” — Nàng ngừng. — “Ta từng ở bậc đó. Rất lâu rồi.”</p><p>Ta nín thở. Người áo trắng đứng trên kiếm nhìn về phía thung lũng, không nhìn xuống ta.</p><p>Rồi hắn bay đi.</p><p>“Xuống dưới kia,” — Tuyết Cơ nói, giọng đã dịu lại. — “Đây là lần đầu ngươi được thấy giới tu hành thật. Nhìn cho kỹ, nhưng đừng tỏ ra ngươi hiểu gì. Người hiểu nhiều ở đây thường chết sớm.”</p><p>Phía dưới, thung lũng trải ra như một cái chợ khổng lồ: hàng trăm lều trại dựng san sát, đèn lồng treo thành dãy, và ở giữa là một khoảng trống lớn nơi người ta bày hàng trên những tấm vải trải đất.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Xuống chợ<div class='to'>→ c2_p08</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p08' data-id='c2_p08'>
+<h3>Chợ trong thung lũng — chiều <span class='id'>c2_p08</span></h3>
+<p>Cái chợ này không giống bất kỳ cái chợ nào ta từng biết.</p><p>Không ai rao. Không ai mặc cả to tiếng. Người ta ngồi sau tấm vải, hàng hoá bày trước mặt, và khi có khách thì nói rất khẽ.</p><p>“Đừng nhìn hàng,” — Tuyết Cơ nói. — “Nhìn tay người bán.”</p><p>“Vì sao?”</p><p>“Vì hàng thì ai cũng bày được. Tay mới nói thật.” — Nàng chậm lại. — “Kẻ bán đan dược thật thì ngón tay có vết chai ở đầu ngón giữa, vì phải nghiền thuốc. Kẻ bán pháp khí thật thì tay áo bên phải sờn hơn bên trái, vì phải lau khí mỗi ngày. Kẻ không có gì trong tay thì nói to nhất.”</p><p>Ta nhìn lại cái chợ bằng con mắt khác.</p><p>Và ta thấy nàng nói đúng. Người đàn bà bán đan ở dãy thứ hai có vết chai ở ngón giữa. Gã bán pháp khí ở dãy thứ tư có tay áo phải sờn. Còn gã đứng giữa chợ, nói to nhất, tay áo phẳng lì, thì trước mặt chỉ có một tấm vải trống.</p><p>“Nàng dạy ta những thứ này từ bao giờ?” — ta hỏi khẽ.</p><p>“Từ lúc ngươi ký khế ước.” — Giọng nàng có gì đó gần như cười. — “Ngươi là chủ, ta là tớ. Chủ mà bị lừa sạch tiền ngay giữa chợ thì tớ này mất mặt. Ta không muốn mất mặt.”</p><p>Rồi nàng nói thêm, nhỏ hơn, giọng bớt đùa: “Nhưng ta dạy ngươi kỹ thế này không phải vì khế ước. Khế ước chỉ buộc ta dạy. Ta dạy kỹ vì ta muốn ngươi học được.”</p><p>“Học được gì?”</p><p>“Nhìn tay người bán, biết ai thật ai giả.” — Nàng ngừng một nhịp. — “Cái chợ này là chỗ dễ bị lừa nhất, cũng là chỗ dạy người ta nhìn người nhanh nhất. Ngươi nhìn được tay kẻ bán hàng thì sau này nhìn được tay kẻ đang tính lừa ngươi. Đó là thứ ta muốn ngươi mang theo, không phải mấy đồng bạc.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Hỏi nàng về linh thạch<div class='to'>→ c2_p09</div>
+</li>
+<li>Đi thẳng vào dãy hàng phía đông<div class='to'>→ c2_p10</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p09' data-id='c2_p09'>
+<h3>Chợ trong thung lũng — chiều <span class='id'>c2_p09</span></h3>
+<p>“Linh thạch là gì?”</p><p>“Là máu của đất.” — Nàng nói ngay, không cần nghĩ. — “Linh khí tụ lại trong đá, nén lại qua trăm năm, thành thứ cầm được. Người tu hành không ăn cơm, họ ăn cái này. Hoặc họ dùng nó để mua thứ khác ăn được.”</p><p>“Bốn phẩm?”</p><p>Nàng im một nhịp, như đang cân nhắc nên nói bao nhiêu.</p><p>“Bốn. Hạ, trung, thượng, cực phẩm. Một viên trung phẩm bằng mười hạ phẩm. Một viên thượng phẩm bằng mười trung. Cực phẩm thì không ai đổi — người có nó không cần đổi.” — Nàng ngừng. — “Và ngươi đang nghèo.”</p><p>“Ta biết.”</p><p>“Ngươi chưa biết.” — Giọng nàng nghiêm lại. — “Ngươi có một khối ngọc cốt trong ngực. Khối ấy, nếu ai biết, đáng giá hơn cả cái chợ này. Đó là lý do ngươi phải học giá trước khi học võ. Kẻ không biết giá sẽ bán mình mà tưởng mình đang mua.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Ghi nhớ từng lời<div class='to'>→ c2_p10</div>
+<div class='hu'>✦ tu vi +10</div>
+</li>
+<li>Hỏi thêm về khối ngọc<div class='to'>→ c2_p09b</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p09b' data-id='c2_p09b'>
+<h3>Chợ trong thung lũng — chiều <span class='id'>c2_p09b</span></h3>
+<p>“Khối ngọc này là gì?” — ta hỏi. — “Nàng chưa từng nói hết.”</p><p>Tuyết Cơ im rất lâu. Lâu đến mức ta tưởng nàng đã ngủ.</p><p>“Là chỗ ta bị nhốt.” — Cuối cùng nàng nói, giọng nhẹ như không. — “Và cũng là chỗ ngươi hấp thu linh khí. Hai chuyện đó là một. Ngươi càng dùng nó, ta càng tỉnh. Ngươi càng mạnh, ta càng gần được ra.”</p><p>“Vậy là ta đang giúp nàng.”</p><p>“Ngươi đang giúp chính ngươi.” — Nàng sửa lại, và giọng nàng lạnh đi một chút. — “Đừng nhầm. Ta không phải người tốt. Ta bị nhốt ở đây vì có lý do. Khi ta ra được, ngươi sẽ biết lý do đó.”</p><p>“Vậy sao ta phải tin nàng?”</p><p>“Vì ta chưa từng nói dối ngươi.” — Nàng ngừng. — “Và vì ngươi không còn lựa chọn nào khác. Đó là hai lý do khác nhau. Ngươi tự chọn lấy một.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Đi vào dãy hàng phía đông<div class='to'>→ c2_p10</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p10' data-id='c2_p10'>
+<h3>Dãy hàng phía đông — chạng vạng <span class='id'>c2_p10</span></h3>
+<p>Ta thấy Hàn Lập trước khi hắn thấy ta.</p><p>Hắn ngồi sau một tấm vải nhỏ, trước mặt bày mấy thứ: một cuốn sách ố, mấy lọ thuốc, và một mảnh ngọc trắng đục. Di vật của Mạc Đại Phu.</p><p>Một gã áo gấm đứng trước tấm vải, cầm mảnh ngọc lên, xoay dưới đèn, rồi đặt xuống với vẻ chán chường.</p><p>“Ngọc vụn,” — gã nói. — “Ba viên hạ phẩm, ta lấy cả.”</p><p>Ta biết giá. Tuyết Cơ vừa dạy ta cách nhìn tay người bán — và cách nhìn tay kẻ mua. Gã áo gấm này có tay áo phẳng, không chai, không sờn. Gã không phải người làm nghề này. Gã là kẻ đi săn đồ rẻ ở chợ người mới.</p><p>“Đừng xen vào,” — Tuyết Cơ nói, rất khẽ. — “Đây không phải chuyện của ngươi.”</p><p>“Hắn là người ta quen.”</p><p>“Ngươi quen hắn ở đâu?”</p><p>Ta không trả lời. Hàn Lập không nói gì. Hắn chỉ nhìn mảnh ngọc trong tay gã áo gấm, mặt không đổi sắc.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Bước vào, phá ngang<div class='to'>→ c2_p11a</div>
+</li>
+<li>Đứng nhìn, để hắn tự quyết<div class='to'>→ c2_p11b</div>
+</li>
+<li>Nghe lời Tuyết Cơ, quay đi<div class='to'>→ c2_p11c</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p11a' data-id='c2_p11a'>
+<h3>Dãy hàng phía đông <span class='id'>c2_p11a</span></h3>
+<p>Ta bước tới, đứng chắn giữa gã áo gấm và tấm vải.</p><p>“Mảnh ngọc ấy không phải ngọc thường,” — ta nói. — “Ngươi thử cầm nó dưới nắng xem.”</p><p>Gã áo gấm nhíu mày, nhưng vẫn xoay mảnh ngọc. Ánh chiều xuyên qua, và trong lòng ngọc hiện lên một sợi chỉ sáng mảnh như tơ.</p><p>Mặt gã đổi hẳn.</p><p>“Ngươi là ai?” — gã hỏi, giọng đã khác.</p><p>“Kẻ vừa nói cho ngươi biết ngươi đang định mua hớ.” — Ta nghiêng đầu. — “Hoặc ngươi trả đúng giá, hoặc ngươi trả bằng danh dự.”</p><p>Gã áo gấm nhìn ta một lúc, rồi cười — không vui — đặt mảnh ngọc xuống, rút ra một túi nhỏ, đếm ra mười viên linh thạch, rồi bỏ đi.</p><p>Hàn Lập nhìn túi linh thạch, rồi nhìn ta.</p><p>“Ngươi mặc áo đệ tử Thất Huyền Môn.” — Hắn nói, không phải hỏi. — “Sao ngươi biết giá ở chợ tu hành?”</p><p>“Ta có một người dạy.”</p><p>“Ai?”</p><p>Ta không trả lời. Trong vạt áo, khối ngọc cốt khẽ ấm.</p><p>Hàn Lập nhìn ta lâu hơn mọi lần trước. Rồi hắn gật đầu, rất nhẹ, và không hỏi nữa.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Ngồi xuống cạnh hắn<div class='to'>→ c2_p12</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p11b' data-id='c2_p11b'>
+<h3>Dãy hàng phía đông <span class='id'>c2_p11b</span></h3>
+<p>Ta đứng nhìn.</p><p>Gã áo gấm trả ba viên linh thạch. Hàn Lập nhận, không nói một lời, gói mảnh ngọc lại bằng vải cũ rồi cất vào trong áo — cất rất nhanh, rất kín.</p><p>Gã áo gấm đi. Ta bước tới.</p><p>“Mảnh ngọc ấy đáng giá hơn ba viên.”</p><p>Hàn Lập ngẩng lên. Trong mắt hắn không có gì — không giận, không tiếc, không cả trách ta đã đứng nhìn.</p><p>“Ta biết,” — hắn nói.</p><p>“Vậy sao ngươi bán?”</p><p>“Vì ta cần tiền hôm nay.” — Hắn đứng dậy, phủi vải. — “Ngươi mặc áo Thất Huyền Môn. Ngươi tới đây bằng đường khác ta. Vậy mà ngươi vẫn tới.”</p><p>Hắn không nói thêm. Nhưng câu đó ở lại với ta lâu hơn ta muốn.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Đi theo hắn<div class='to'>→ c2_p12_0</div>
+</li>
+<li>Đứng lại, để hắn đi<div class='to'>→ c2_p12_1</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p11c' data-id='c2_p11c'>
+<h3>Dãy hàng phía đông — chạng vạng <span class='id'>c2_p11c</span></h3>
+<p>Ta quay đi.</p><p>Tuyết Cơ nói đúng — đây không phải chuyện của ta. Ta tới đây để học, không để xen vào việc của người khác.</p><p>Nhưng khi ta đi được mười bước, ta nghe phía sau có tiếng gã áo gấm cười, và tiếng Hàn Lập nói rất khẽ: “Được. Ba viên.”</p><p>Ta không quay lại.</p><p>“Ngươi vừa làm đúng,” — Tuyết Cơ nói. — “Nhưng ngươi cũng vừa để hắn thấy ngươi.”</p><p>“Thấy gì?”</p><p>“Thấy một kẻ đứng nhìn rồi quay đi. Hàn Lập không quên những chuyện như thế.” — Nàng ngừng. — “Hắn bán rẻ thứ đáng gấp mười. Hắn biết mình bị hớ — nhưng hắn cần tiền hôm nay hơn cần đúng giá. Ngươi cũng biết. Chỉ có điều ngươi chọn không nói.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Đi tiếp vào chợ<div class='to'>→ c2_p12</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p12' data-id='c2_p12'>
+<h3>Góc chợ — tối <span class='id'>c2_p12</span></h3>
+<p>Đèn lồng trong thung lũng thắp lên cùng một lúc, và cái chợ đổi hẳn màu.</p><p>Ta ngồi trên một tảng đá, giữa hai dãy hàng đã bắt đầu dọn. Không xa, Hàn Lập ngồi một mình, trong tay là cuốn sách ố lấy ra từ túi vải.</p><p>“Ta đọc được vài chữ,” — hắn nói, và giọng hắn có gì đó ta chưa từng nghe — như thể hắn đang tự nói với mình.</p><p>Tuyết Cơ trong vạt áo ta khẽ nói:</p><p>“Chữ này không phải chữ của người phàm. Và cuốn sách này chưa mở hết.”</p><p>Nàng không nói thêm. Nàng đã nói câu ấy một lần rồi — ở sân tập, khi cuốn sách còn trong túi vải.</p><p>Ta biết một thứ mà Hàn Lập không biết ta biết.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Nói cho hắn biết sách viết gì<div class='to'>→ c2_p13a</div>
+<div class='hu'>✦ mở cờ: noi_sach_cho_han_lap</div>
+</li>
+<li>Giấu, chưa nói<div class='to'>→ c2_p13b</div>
+<div class='hu'>✦ mở cờ: giu_kin_chuyen_sach</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p12_0' data-id='c2_p12_0'>
+<h3>Dãy hàng phía đông <span class='id'>c2_p12_0</span></h3>
+<p>Ta đi theo hắn.</p><p>Ta không hỏi vì sao hắn bán rẻ. Ta đi sau hắn nửa bước, và ta để khoảng cách ấy nguyên vẹn — đủ gần để hắn biết ta còn đó, đủ xa để hắn không phải quay lại.</p><p>“Ngươi mặc áo Thất Huyền Môn,” — hắn nói, không quay lại. — “Vậy mà ngươi đi bộ tới đây.”</p><p>“Ta mặc nó. Nhưng ta không phải người của họ.”</p><p>Hắn khựng lại nửa bước. Rồi hắn đi tiếp, và ta nghe hắn thở ra một tiếng rất khẽ — gần như một tiếng cười.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Vào chợ đêm<div class='to'>→ c2_p12</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p12_1' data-id='c2_p12_1'>
+<h3>Dãy hàng phía đông <span class='id'>c2_p12_1</span></h3>
+<p>Ta đứng lại.</p><p>Hắn đi vào đám đông và mất hút giữa những tấm vải và lồng đèn. Ta đứng đó, áo Thất Huyền Môn trên vai, và ta biết mình vừa để một cơ hội đi qua.</p><p>“Ngươi để hắn đi,” — Tuyết Cơ nói trong ngực ta.</p><p>“Hắn không cần ta.”</p><p>“Hắn cần.” — Nàng cười, giọng như rót mật. — “Nhưng ngươi chưa đủ giá để hắn quay lại. Đó là hai chuyện khác nhau.”</p><p>Ta không đáp. Ta ghét việc nàng nói đúng.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Vào chợ đêm<div class='to'>→ c2_p12</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p13a' data-id='c2_p13a'>
+<h3>Góc chợ — tối <span class='id'>c2_p13a</span></h3>
+<p>“Sổ tay của Mạc Đại Phu,” — ta nói. — “Chữ lạ. Không phải chữ người phàm.”</p><p>Hàn Lập ngẩng lên rất nhanh. Mắt hắn sắc lại, và lần đầu tiên ta thấy hắn nhìn ta như nhìn một người chứ không phải một cái bóng.</p><p>“Ngươi đọc được chữ này?”</p><p>“Không phải ta.” — Ta ngừng một nhịp, chọn lời. — “Ta có một thứ giúp ta đọc. Ta chưa thể nói là gì. Nhưng ta không muốn ngươi bán rẻ thứ này cho gã áo gấm nào nữa.”</p><p>Hắn im lâu. Rồi hắn gật đầu, chậm.</p><p>“Vậy thì ta nợ ngươi một lần.”</p><p>“Ngươi nợ ta một lần.” — Ta ngừng. — “Lần này.”</p><p>“Ta nhớ.” — Hắn cất sách vào áo. — “Ta nhớ hết.”</p><p><em class='noi-tam'>Hắn nhớ hết.</em> Ta tin câu đó. Ta không biết vì sao, nhưng ta tin.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Hỏi hắn về Mạc Đại Phu<div class='to'>→ c2_p14_0</div>
+</li>
+<li>Không hỏi gì, ngồi im<div class='to'>→ c2_p14_1</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p13b' data-id='c2_p13b'>
+<h3>Góc chợ — tối <span class='id'>c2_p13b</span></h3>
+<p>Ta im.</p><p>Hàn Lập đọc thêm mấy dòng, rồi gấp sách lại. Hắn không hỏi ta có đọc được không. Hắn không hỏi gì cả.</p><p>Nhưng khi hắn đứng dậy, hắn nói một câu, không quay đầu:</p><p>“Ngươi im lâu quá.”</p><p>“Sao?”</p><p>“Không sao.” — Hắn bước đi. — “Chỉ là ta để ý.”</p><p>Tuyết Cơ trong vạt áo khẽ nói, giọng khô:</p><p>“Ngươi vừa giữ được một bí mật nhỏ và mất một thứ lớn hơn. Cân đi. Nhưng đừng cân lâu quá — ở cái chợ này, người ta không cho ngươi cân lại lần hai.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Đi theo hắn<div class='to'>→ c2_p14</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p14' data-id='c2_p14'>
+<h3>Rìa thung lũng — đêm <span class='id'>c2_p14</span></h3>
+<p>Đêm ấy ta ngủ ngoài trời, dưới một gờ đá.</p><p>Thung lũng ban đêm khác hẳn ban ngày. Đèn lồng tắt dần, và những vệt linh khí trở nên rõ hơn — chúng bay chậm, như đom đóm mệt.</p><p>“Ngồi dậy,” — Tuyết Cơ nói. — “Ta dạy ngươi thứ đầu tiên.”</p><p>Ta ngồi. Khối ngọc cốt trong ngực ấm ran.</p><p>“Người khác phải mất ba năm mới cảm nhận được linh khí. Ngươi có ngọc cốt — linh khí sẽ tự tìm tới ngươi. Nhưng đó là lý do ngươi phải cẩn thận hơn người khác, không phải ít hơn.”</p><p>“Vì sao?”</p><p>“Vì ở đây có kẻ cảm được linh khí của người khác.” — Giọng nàng nghiêm lại. — “Nếu ngươi hấp thu quá nhanh, ngươi sẽ sáng như đèn trong đêm. Và kẻ mạnh nhất trong cái cốc này sẽ tới hỏi ngươi đang giấu gì.”</p><p>Nàng ngừng.</p><p>“Cho nên đêm nay ngươi không học cách hấp thu. Ngươi học cách giấu.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Học cách nén khí tức<div class='to'>→ c2_p15_0</div>
+<div class='hu'>✦ tu vi +25; mở cờ: hoc_nen_khi_tuc</div>
+</li>
+<li>Học cách hấp thu nhanh<div class='to'>→ c2_p15_1</div>
+<div class='hu'>✦ tu vi +45; mở cờ: hoc_hap_thu_nhanh</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p14_0' data-id='c2_p14_0'>
+<h3>Góc chợ — tối <span class='id'>c2_p14_0</span></h3>
+<p>“Mạc Đại Phu là ai?”</p><p>Hàn Lập nhìn ta rất lâu trước khi trả lời.</p><p>“Ta không biết hết.” — Hắn nói. — “Ông ấy nuôi ta từ nhỏ. Ông ấy dạy ta bốc thuốc. Và ông ấy chết mà không nói cho ta biết ông ấy là ai.”</p><p>“Ngươi không hỏi?”</p><p>“Ta hỏi.” — Hắn cúi xuống nhìn cuốn sách. — “Ông ấy nói: biết sớm thì chết sớm.”</p><p>Tuyết Cơ khẽ nói trong ngực ta: “Hắn nói đúng. Nhưng ngươi đã biết rồi, phải không?”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Về chỗ nghỉ<div class='to'>→ c2_p14</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p14_1' data-id='c2_p14_1'>
+<h3>Góc chợ — tối <span class='id'>c2_p14_1</span></h3>
+<p>Ta không hỏi. Ta ngồi im và để hắn giữ im lặng của hắn.</p><p>Hắn cất cuốn sách vào áo. Rồi hắn nói, không nhìn ta: “Ngươi không hỏi.”</p><p>“Ngươi không muốn nói.”</p><p>“Ta không muốn nói,” — hắn nhắc lại, chậm — “nhưng ta đã mong ngươi hỏi.”</p><p>Hắn đứng dậy và đi. Ta ngồi thêm một lúc. Tuyết Cơ nói: “Ngươi vừa bỏ một cơ hội. Nhưng cũng vừa cho hắn thấy ngươi biết giữ lời.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Về chỗ nghỉ<div class='to'>→ c2_p14</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p15' data-id='c2_p15'>
+<h3>Giữa thung lũng — sáng sớm <span class='id'>c2_p15</span></h3>
+<p>Sáng hôm sau, giữa thung lũng có một đám đông tụ lại.</p><p>Ta tới gần. Ở giữa đám đông là một cái bục đá thấp, và trên bục là một ông lão mặc áo the dài, tóc bạc buộc gọn, tay chống một cây gậy gỗ trơn nhẵn.</p><p>“Linh thạch hạ phẩm đổi một câu hỏi,” — ông nói, giọng không to nhưng ai cũng nghe. — “Trung phẩm đổi một lần chỉ. Thượng phẩm thì ta không dám nhận.”</p><p>“Vạn Tiểu Sơn,” — Tuyết Cơ nói. — “Tán tu. Luyện Khí tầng tám. Lão kiêu ngạo tới mức cả cái cốc này phải nể, vì lão là người duy nhất ở đây dám nói thẳng giá của từng thứ.”</p><p>“Lão nói thật?”</p><p>“Lão nói giá. Giá và thật là hai chuyện khác nhau. Nhưng ở đây, biết giá đã là sống.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Bước lên, đặt một viên linh thạch<div class='to'>→ c2_p16</div>
+</li>
+<li>Đứng ngoài nghe<div class='to'>→ c2_p16b</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p15_0' data-id='c2_p15_0'>
+<h3>Rìa thung lũng — đêm <span class='id'>c2_p15_0</span></h3>
+<p>Ta học cách nén.</p><p>Khối ngọc cốt trong ngực ta ấm ran, và Tuyết Cơ dẫn ta từng nhịp: hít vào, giữ, ép xuống, thả ra thật chậm — như người ta ép nước ra khỏi vải.</p><p>Lần đầu, ta ép mạnh quá và cả người ta nóng ran. Nàng cười.</p><p>“Không phải ép cho mất. Ép cho phẳng.”</p><p>Ta làm lại. Đến lần thứ bảy thì ta thấy nó — một lớp mỏng, như tấm vải, phủ lên khí tức của ta.</p><p>“Đó,” — nàng nói. — “Giữ nó nguyên vẹn. Cả đêm nay. Và mỗi đêm sau đó.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Để sáng mai tính<div class='to'>→ c2_p15</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p15_1' data-id='c2_p15_1'>
+<h3>Rìa thung lũng — đêm <span class='id'>c2_p15_1</span></h3>
+<p>Ta học cách hấp thu nhanh.</p><p>Khối ngọc cốt trong ngực ta mở ra như một cái miệng, và linh khí trong thung lũng ùa vào — nhanh đến mức ta thấy lạnh.</p><p>“Đủ rồi,” — Tuyết Cơ nói.</p><p>Ta không dừng. Ta muốn thấy giới hạn của mình ở đâu.</p><p>Rồi ta thấy. Khí tức của ta sáng lên, và ở đâu đó trong thung lũng, một luồng thần thức khác khẽ động — rất xa, rất mơ hồ, nhưng nó vừa quay về phía ta.</p><p>“Ngươi vừa tự đánh dấu mình,” — nàng nói, giọng không còn cười.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Để sáng mai tính<div class='to'>→ c2_p15</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p16' data-id='c2_p16'>
+<h3>Bục đá — sáng <span class='id'>c2_p16</span></h3>
+<p>Ta đặt mấy nén bạc cuối cùng của mình xuống.</p><p>Vạn Tiểu Sơn nhìn viên thạch, rồi nhìn ta — nhìn rất lâu, từ đầu tới chân, không vội. Rồi lão nhìn xuống vạt áo ta, chỗ khối ngọc cốt.</p><p>“Hỏi đi.”</p><p>“Thăng Tiên Lệnh là gì?”</p><p>Đám đông im bặt. Vạn Tiểu Sơn chậm rãi nhấc cây gậy lên, gõ xuống bục một tiếng.</p><p>“Câu hỏi của kẻ không biết mình đang hỏi gì.” — Lão cười, không có vẻ gì là chế giễu. — “Thăng Tiên Lệnh là tấm lệnh cho phép ngươi bái nhập trực tiếp một trong Thất Đại Môn Phái. Không khảo hạch. Không xét linh căn. Kèm một viên Trúc Cơ Đan.”</p><p>Lão cúi xuống, gần ta hơn.</p><p>“Và cả cái Thái Nam Cốc này, mấy trăm con người, chỉ có ba tấm. Ba. Ngươi hiểu chưa?”</p><p>Ta hiểu. Ta hiểu vì sao đám đông im.</p><p>“Còn ai có?” — ta hỏi.</p><p>“Một kẻ đã có.” — Lão đứng thẳng. — “Một kẻ đang giữ. Và một kẻ sẽ chết vì nó trong mấy ngày tới.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Hỏi: kẻ nào đang giữ?<div class='to'>→ c2_p17_0</div>
+<div class='hu'>✦ mở cờ: biet_ba_tam_lenh</div>
+</li>
+<li>Cúi đầu, rời đi<div class='to'>→ c2_p17_1</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p16b' data-id='c2_p16b'>
+<h3>Rìa đám đông — sáng <span class='id'>c2_p16b</span></h3>
+<p>Ta đứng ngoài nghe, và học được nhiều hơn một viên linh thạch đáng giá.</p><p>Vạn Tiểu Sơn trả lời mười bảy câu hỏi trong buổi sáng ấy. Ta nhớ cả mười bảy.</p><p>Linh thạch có bốn phẩm. Pháp khí chia theo cấp. Đan dược hỗ trợ tu luyện thì chia theo công dụng, không chia theo giá. Và thứ đắt nhất ở cái chợ này không phải pháp khí — mà là tin tức.</p><p>“Ngươi nghe giỏi hơn ngươi nói,” — Tuyết Cơ nhận xét. — “Đó là một đức tính. Đừng bỏ.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Đi tìm Hàn Lập<div class='to'>→ c2_p17</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p17' data-id='c2_p17'>
+<h3>Dãy hàng phía bắc — trưa <span class='id'>c2_p17</span></h3>
+<p>Ta tìm thấy Hàn Lập ở dãy hàng phía bắc, trước một quầy bán đan dược.</p><p>Hắn đang nói chuyện với một người đàn bà trung niên, mặt lạnh, tay cầm một cái cân nhỏ. Trước mặt họ là mấy lọ thuốc của Mạc Đại Phu.</p><p>“Ba viên,” — bà ta nói. — “Không hơn.”</p><p>“Năm.” — Hàn Lập không nhấc mắt. — “Thuốc này ta tự tay pha. Bà biết nó đáng bao nhiêu.”</p><p>“Ta biết ngươi đang cần tiền.” — Bà ta cười. — “Đó là lý do ngươi chỉ được ba.”</p><p>Hàn Lập im. Ta thấy vai hắn hơi siết.</p><p>Rồi hắn quay sang ta, và lần đầu trong ngày hắn nhìn thẳng: “Ngươi đứng đó nãy giờ. Bà ta bớt giá vì có người nhìn. Ta biết, ta không nói.”</p><p>Hắn trả tiền, cất thuốc.</p><p>“Vì sao ngươi đi theo ta?” — hắn hỏi. — “Nói thật thì ta nói thật lại. Ta không có nhiều thời gian, nhưng ta có đủ cho một câu.”</p><p>Câu hỏi ấy không dành cho bà bán đan.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>“Vì ta cũng cần một người hiểu ta.”<div class='to'>→ c2_p18_0</div>
+</li>
+<li>“Vì ta ghét bị trả giá.”<div class='to'>→ c2_p18_1</div>
+</li>
+<li>Đứng nhìn, để hắn tự trả giá<div class='to'>→ c2_p18_2</div>
+</li>
+<li>“Vì ngươi có thứ ta cần.”<div class='to'>→ c2_p18_3</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p17_0' data-id='c2_p17_0'>
+<h3>Bục đá — sáng <span class='id'>c2_p17_0</span></h3>
+<p>“Kẻ nào đang giữ?”</p><p>Đám đông sau lưng ta im đến mức ta nghe được tiếng gió qua mái lều.</p><p>Vạn Tiểu Sơn nhìn ta, rồi lão nhìn xuống vạt áo ta — chỗ khối ngọc cốt. Ánh mắt lão dừng lại ở đó lâu hơn một nhịp.</p><p>“Ngươi hỏi thẳng,” — lão nói. — “Nhưng ngươi mang theo thứ ngươi không hiểu. Kẻ như ngươi thường chết vì câu hỏi đầu tiên.”</p><p>“Vậy kẻ nào đang giữ?”</p><p>Lão gõ gậy xuống bục. “Kẻ đang giữ đứng trong đám đông này. Lão ta nghe hết. Và lão ta biết ta đang nói về lão.”</p><p>Đám đông khẽ nhích. Ở rìa, một bóng áo xám quay đi.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Rời bục đá<div class='to'>→ c2_p17</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p17_1' data-id='c2_p17_1'>
+<h3>Bục đá — sáng <span class='id'>c2_p17_1</span></h3>
+<p>Ta cúi đầu và rời đi.</p><p>Không phải vì ta sợ. Vì ta biết cái giá của việc hỏi sai người, sai lúc — ta đã trả cái giá ấy một lần, ở một nơi rất xa, và ta vẫn còn nhớ nó.</p><p>Ta lùi ra khỏi đám đông. Đi được mấy bước, ta nghe Vạn Tiểu Sơn nói sau lưng: “Kẻ này biết giữ miệng. Kẻ biết giữ miệng thường sống lâu hơn kẻ hỏi giỏi.”</p><p>Tuyết Cơ khẽ nói: “Lão ta đang thử ngươi. Lão đã biết ngươi là ai.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Rời bục đá<div class='to'>→ c2_p17</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p18' data-id='c2_p18'>
+<h3>Rìa thung lũng — chiều ngày thứ ba <span class='id'>c2_p18</span></h3>
+<p>Ba ngày trôi qua.</p><p>Ta học được nhiều thứ đến mức đầu ta đau. Rằng linh thạch có bốn phẩm. Rằng pháp khí chia theo cấp. Rằng có những kẻ ở đây đã tu hành cả trăm năm mà trông vẫn như thanh niên hai mươi.</p><p>Và ta học được một thứ nữa, không ai dạy: rằng Hàn Lập không bao giờ hỏi thẳng một câu hai lần. Nếu hắn đã hỏi, hắn đã ghi câu trả lời vào đâu đó trong đầu.</p><p>“Đêm nay ngươi ngủ đâu?” — hắn hỏi.</p><p>“Ngoài gờ đá.”</p><p>“Có người để ý ngươi rồi.” — Hắn nói, giọng đều. — “Ba kẻ. Áo xám, không pháp khí — cùng bọn đã bám ngươi từ dãy đông tới giờ.”</p><p>Ta không quay lại. Tuyết Cơ trong vạt áo khẽ nói: “Hắn nói đúng. Ta thấy chúng từ trưa.”</p><p>“Vậy làm gì?” — ta hỏi.</p><p>Hàn Lập nhìn ta. Lần này hắn nhìn lâu hơn mọi lần trước.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>“Đêm nay ta ngủ chỗ ngươi.”<div class='to'>→ c2_p19</div>
+<div class='hu'>✦ mở cờ: ngu_cung_han_lap</div>
+</li>
+<li>“Ta tự lo được.”<div class='to'>→ c2_p19b</div>
+<div class='hu'>✦ mở cờ: tu_lo_mot_minh</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p18_0' data-id='c2_p18_0'>
+<h3>Dãy hàng phía bắc — trưa <span class='id'>c2_p18_0</span></h3>
+<p>“Vì ta cũng cần một người hiểu ta.”</p><p>Hàn Lập không quay lại, nhưng ta thấy bàn tay hắn dừng trên mấy lọ thuốc.</p><p>“Ngươi nói câu ấy với ai chưa?”</p><p>“Chưa.”</p><p>“Vậy thì đừng nói với ai nữa.” — Hắn quay sang bà bán đan. — “Năm viên.”</p><p>Bà ta trả năm viên. Hắn nhận tiền, và khi đi ngang ta, hắn nói khẽ: “Ta không hiểu ngươi. Nhưng ta sẽ thử.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Ba ngày sau<div class='to'>→ c2_p18</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p18_1' data-id='c2_p18_1'>
+<h3>Dãy hàng phía bắc — trưa <span class='id'>c2_p18_1</span></h3>
+<p>“Vì ta ghét bị trả giá.”</p><p>Hàn Lập quay lại hẳn, và lần đầu ta thấy hắn nhìn ta không phải để đọc mặt ta.</p><p>“Vậy thì ngươi đứng đây,” — hắn nói. — “Đứng đây và học cách người ta trả giá.”</p><p>Hắn mặc cả thêm ba câu nữa, rồi nhận năm viên. Khi đi, hắn nói: “Ngươi thấy gì?”</p><p>“Ta thấy bà ta không cần thuốc. Bà ta cần biết ngươi cần tiền.”</p><p>Hắn gật đầu. “Vậy là ngươi học được rồi.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Ba ngày sau<div class='to'>→ c2_p18</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p18_2' data-id='c2_p18_2'>
+<h3>Dãy hàng phía bắc — trưa <span class='id'>c2_p18_2</span></h3>
+<p>Ta đứng nhìn. Ta không nói.</p><p>Ta đứng đó và ta học. Ta học cách bà ta không nhìn vào thuốc mà nhìn vào tay hắn. Ta học cách hắn không nhìn bà ta mà nhìn cái cân.</p><p>Hắn nhận ba viên. Hắn gói thuốc, cất đi, và đi.</p><p>Đi ngang ta, hắn nói: “Ngươi đứng nhìn giỏi hơn ta tưởng.”</p><p>“Ta không có gì để nói.”</p><p>“Không.” — Hắn đi trước. — “Ngươi có. Ngươi chỉ biết nói lúc nào thì được giá.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Ba ngày sau<div class='to'>→ c2_p18</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p18_3' data-id='c2_p18_3'>
+<h3>Dãy hàng phía bắc — trưa <span class='id'>c2_p18_3</span></h3>
+<p>“Vì ngươi có thứ ta cần.”</p><p>Hàn Lập dừng tay.</p><p>“Thứ gì?”</p><p>“Ngươi biết đường ra khỏi đây. Ta thì không.”</p><p>Hắn quay lại nhìn ta. Bà bán đan khẽ nhếch mép — bà ta đã nghe câu này nhiều lần từ nhiều kẻ.</p><p>“Ngươi thành thật,” — hắn nói. — “Ta thích kẻ thành thật. Họ dễ đoán hơn.”</p><p>Hắn nhận ba viên và đi. Ta đi theo. Tuyết Cơ nói trong ngực ta: “Ngươi vừa nói dối một nửa. Nhưng nửa còn lại thì thật. Đó là cách tốt nhất.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Ba ngày sau<div class='to'>→ c2_p18</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p19' data-id='c2_p19'>
+<h3>Khe đá — đêm <span class='id'>c2_p19</span></h3>
+<p>Khe đá đủ cho hai người, không hơn.</p><p>Chúng ta ép sát vào vách. Bên ngoài, cách chỗ ta chừng mười bước, có tiếng chân người chạy qua — rồi tiếng một vật nặng đổ, rồi im.</p><p>Hàn Lập đặt tay lên vai ta. Hắn không nói. Nhưng bàn tay ấy nặng và ấm, và nó ở đó suốt một canh giờ.</p><p>Khi tiếng chân đã xa hẳn, hắn mới rút tay về.</p><p>“Vì sao ngươi giúp ta?” — ta hỏi. — “Ngươi mới biết ta mấy ngày.”</p><p>Hắn im lâu đến mức ta tưởng hắn không trả lời.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>“Vậy thì cùng nhau ra khỏi đây.”<div class='to'>→ c2_p20_0</div>
+</li>
+<li>“Ta không cần ngươi hiểu ta.”<div class='to'>→ c2_p20_1</div>
+</li>
+<li>“Ta sẽ không để ngươi chết một mình.”<div class='to'>→ c2_p20_2</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p19b' data-id='c2_p19b'>
+<h3>Gờ đá — đêm <span class='id'>c2_p19b</span></h3>
+<p>“Ta tự lo được,” — ta nói.</p><p>Hàn Lập nhìn ta một lúc. Rồi hắn gật đầu, rất nhẹ, và quay đi.</p><p>“Vậy thì tự lo.”</p><p>Đêm ấy ta ngồi một mình dưới gờ đá, khối ngọc cốt trong ngực ấm ran.</p><p>Ta không gọi ai. Tuyết Cơ nói một câu duy nhất, rất khẽ:</p><p>“Đánh thì đánh, nhưng nhớ: ngươi mới <em class='noi-tam'>[cảnh giới của người chơi]</em>. Ba kẻ đó, kẻ mạnh nhất <em class='noi-tam'>[khoảng cách cảnh giới]</em>. Ngươi chỉ cần chạy nhanh hơn chúng.”</p><p>Rồi nàng im. Và ta nghe tiếng sỏi rơi ở phía không ai đáng phải đi.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Đứng dậy, vận quyền<div class='to'>→ c2_p19c_0</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p19c_0' data-id='c2_p19c_0'>
+<h3>Gờ đá — canh ba <span class='id'>c2_p19c_0</span></h3>
+<p>Ta mở mắt trước khi chúng tới.</p><p>Khối ngọc cốt trong ngực ấm ran, và Tuyết Cơ đã nói trước: ba kẻ. Một tầng bốn, hai tầng ba. Chúng không đi thành hàng — một tên vòng ra sau gờ đá, ta nghe tiếng sỏi rơi ở chỗ không ai đáng phải đi.</p><p>“Nén khí tức,” — nàng nói. — “Ta dạy ngươi rồi. Đừng đánh. Đánh là chết.”</p><p>Ta nén. Khí tức ta chìm xuống như đá chìm xuống nước.</p><p>Tên thứ nhất đi qua chỗ ta nấp, cách hai bước, và hắn không thấy ta. Hắn đi tiếp.</p><p>Nhưng tên thứ ba thì dừng lại.</p><p>“Có người,” — hắn nói.</p><p>Và hắn quay đầu về phía ta.</p><p>Ta không còn đường nén nữa. Ta chỉ còn đôi tay, và bộ quyền Thất Huyền đã học trong cái sân tập đầy máu ấy.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Đánh vào đầu gối tên thứ ba rồi phá ra<div class='to'>→ c2_p19c_1</div>
+<div class='hu'>✦ sinh lực -9; mở cờ: danh_dem_ba_ke</div>
+</li>
+<li>Nén khí tới cùng, chịu một đòn, không phát ra tiếng<div class='to'>→ c2_p19c_2</div>
+<div class='hu'>✦ sinh lực -7; mở cờ: danh_dem_ba_ke</div>
+</li>
+<li>Bật dậy, lao qua khoảng trống giữa tên một và tên hai<div class='to'>→ c2_p19c_3</div>
+<div class='hu'>✦ sinh lực -5; mở cờ: danh_dem_ba_ke</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p19c_1' data-id='c2_p19c_1'>
+<h3>Gờ đá — canh ba <span class='id'>c2_p19c_1</span></h3>
+<p>Quyền Thất Huyền không phải thứ để đánh người mạnh hơn. Ta biết điều ấy từ buổi đầu, khi sư huynh dạy ta và nói: “Bộ này để giữ mạng, không phải để thắng.”</p><p>Ta đánh vào đầu gối hắn — chỗ khớp, chỗ không có giáp, chỗ một cú đấm đúng lực làm người ta phải quỳ.</p><p>Hắn quỳ. Đòn trả của hắn vẫn tới — một cái tát vào vai ta, và vai ta tê tới cổ.</p><p>Ta không đánh nữa. Ta chạy.</p><p>Tên thứ nhất đuổi. Ta nghe hắn sau lưng, rồi ta nghe tiếng hắn ngã — hắn vấp vào chính tên vừa quỳ dưới đá.</p><p>Ta chạy tới khi hết dốc. Ta ngồi xuống và ta nôn, và ta nhận ra tay ta đang run.</p><p>“Lần đầu,” — Tuyết Cơ nói, giọng nàng nhẹ hơn ta từng nghe. — “Ai cũng nôn lần đầu. Đừng xấu hổ.”</p><p>“Ta không sợ.”</p><p>“Ta không nói ngươi sợ. Ta nói ngươi nôn.” — Nàng ngừng. — “Ngươi còn sống. Đó là tất cả những gì cần đêm nay.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Đi tìm Hàn Lập<div class='to'>→ c2_p20b</div>
+</li>
+<li>Không tìm. Đi đường của mình.<div class='to'>→ c2_p20c</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p19c_2' data-id='c2_p19c_2'>
+<h3>Gờ đá — canh ba <span class='id'>c2_p19c_2</span></h3>
+<p>Ta nén khí tức tới cùng.</p><p>Đó là việc khó nhất ta từng làm. Nén khí tức thì người ta phải thả lỏng, mà thả lỏng thì không đỡ được đòn. Ta chọn không đỡ.</p><p>Tên thứ ba đá vào sườn ta, một lần, để chắc. Ta không kêu. Ta để hơi thở mình đứt, rồi ta thở lại, rất chậm, rất nhẹ.</p><p>“Không có ai,” — hắn nói với hai tên kia. — “Con thỏ.”</p><p>Chúng đi.</p><p>Ta nằm im thêm rất lâu, lâu hơn cần thiết, vì ta không chắc chân mình còn đứng được.</p><p>“Ngươi vừa làm một việc mà ta không dạy,” — Tuyết Cơ nói.</p><p>“Nén tới cùng?”</p><p>“Chịu đòn mà không đánh trả.” — Nàng im. — “Ta đã sống ngàn năm và ta chưa từng làm được việc ấy. Ta luôn đánh trả.”</p><p>Ta ngồi dậy. Sườn ta đau tới mức ta phải thở bằng nửa ngực.</p><p>“Ngươi học được từ đâu?” — nàng hỏi.</p><p>“Từ cái sân tập,” — ta nói. — “Đứng nhìn người khác chết.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Đi tìm Hàn Lập<div class='to'>→ c2_p20b</div>
+</li>
+<li>Không tìm. Đi đường của mình.<div class='to'>→ c2_p20c</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p19c_3' data-id='c2_p19c_3'>
+<h3>Gờ đá — canh ba <span class='id'>c2_p19c_3</span></h3>
+<p>Ta bật dậy và lao qua khoảng trống giữa tên thứ nhất và tên thứ hai.</p><p>Khoảng trống ấy rộng chừng hai bước. Ta đã nhìn nó từ lúc chúng vào, và ta đã chờ đúng lúc cả hai cùng quay về phía tên thứ ba đang nói.</p><p>Tên thứ hai chộp được vai ta. Ta xoay, để vai tuột khỏi tay hắn, và ta đánh một cú vào hông hắn bằng cùi chỏ — cú duy nhất ta đủ chỗ để đánh.</p><p>Hắn gập người. Ta bước qua.</p><p>Ta chạy vào bóng tối, và bóng tối ở đây dày hơn ta tưởng — ta đâm vào một bụi gai, ta ngã, ta đứng dậy, và ta chạy tiếp.</p><p>Sau lưng, tiếng chân đã thôi.</p><p>“Ngươi chọn chỗ đánh tốt,” — Tuyết Cơ nói.</p><p>“Ta chọn chỗ chạy.”</p><p>“Đó là cùng một việc.” — Nàng ngừng. — “Ngươi biết không: kẻ mạnh chọn chỗ đánh. Kẻ sống chọn chỗ chạy. Ngàn năm nay ta gặp rất ít kẻ làm được việc thứ hai.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Đi tìm Hàn Lập<div class='to'>→ c2_p20b</div>
+</li>
+<li>Không tìm. Đi đường của mình.<div class='to'>→ c2_p20c</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p20' data-id='c2_p20'>
+<h3>Khe đá — gần sáng <span class='id'>c2_p20</span></h3>
+<p>“Vì ngươi không giống những kẻ khác ở đây.” — Cuối cùng hắn nói. — “Những kẻ khác tới cái chợ này để lấy thứ gì đó. Ngươi tới để hiểu. Ta thấy được điều đó từ hôm đầu, khi ngươi đứng chắn trước tấm vải của ta.”</p><p>“Ta tưởng ngươi không để ý.”</p><p>“Ta để ý mọi thứ.” — Hắn nói, giọng đều. — “Đó là cách ta sống được tới giờ.”</p><p>Bên ngoài, trời bắt đầu xám. Khối ngọc cốt trong ngực ta khẽ ấm, và Tuyết Cơ nói, chỉ cho ta nghe:</p><p>“Ngươi vừa có một thứ mà ta không dạy được. Giữ nó.”</p><p>“Thứ gì?”</p><p>“Một người.” — Nàng ngừng. — “Ta đã sống ngàn năm và ta chưa từng thấy ai giữ được thứ đó lâu. Nhưng ngươi thử đi.”</p><p>Trời sáng. Ngày cuối của hội bắt đầu.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Ra khỏi khe đá<div class='to'>→ c2_p21b</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p20_0' data-id='c2_p20_0'>
+<h3>Khe đá — đêm <span class='id'>c2_p20_0</span></h3>
+<p>“Vậy thì cùng nhau ra khỏi đây.”</p><p>Hắn im rất lâu. Bên ngoài khe đá, tiếng chân đã xa, và thung lũng chìm vào thứ im lặng nặng như nước.</p><p>“Ngươi nói câu ấy dễ quá,” — cuối cùng hắn nói.</p><p>“Ta không nói dễ. Ta nói cùng nhau.”</p><p>Hắn quay sang. Trong bóng tối ta chỉ thấy nửa mặt hắn, và nửa mặt ấy không đọc được.</p><p>“Được,” — hắn nói. — “Nhưng nếu tới lúc phải chọn, ngươi đi trước.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Nghe hắn nói<div class='to'>→ c2_p20</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p20_1' data-id='c2_p20_1'>
+<h3>Khe đá — đêm <span class='id'>c2_p20_1</span></h3>
+<p>“Ta không cần ngươi hiểu ta.”</p><p>Hàn Lập không đáp ngay. Rồi hắn nói, giọng bình thản đến lạ: “Tốt. Người hiểu ta thường chết.”</p><p>Câu ấy làm ta lạnh hơn cả đêm trong khe đá.</p><p>“Ngươi nói thế là có ý gì?”</p><p>“Là nói thật.” — Hắn tựa lưng vào vách. — “Sư phụ ta hiểu ta. Ông ấy chết. Người duy nhất ta kể chuyện Trường Xuân Công cũng chết.”</p><p>Ta im. Ta không biết phải nói gì với một người tin rằng hiểu biết giết người.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Nghe hắn nói<div class='to'>→ c2_p20</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p20_2' data-id='c2_p20_2'>
+<h3>Khe đá — đêm <span class='id'>c2_p20_2</span></h3>
+<p>“Ta sẽ không để ngươi chết một mình.”</p><p>Hắn quay hẳn sang. “Ngươi không có quyền chọn cái đó.”</p><p>“Ta biết.” — Ta nói. — “Nhưng ta vẫn chọn.”</p><p>Hắn nhìn ta rất lâu. Rồi hắn cười — tiếng cười ngắn, khô, như tiếng đá lăn.</p><p>“Ngươi là kẻ ngốc nhất ta gặp trong cái cốc này.”</p><p>“Ta biết.”</p><p>“Và ngươi biết ta sẽ không đuổi ngươi đi.”</p><p>“Ta biết.” — Ta nói. — “Vì ngươi cũng không muốn chết một mình.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Nghe hắn nói<div class='to'>→ c2_p20</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p20b' data-id='c2_p20b'>
+<h3>Thung lũng — sáng ngày thứ tư <span class='id'>c2_p20b</span></h3>
+<p>Trời sáng, và chỗ Hàn Lập nghỉ đã trống. Hắn đi lúc nào ta không biết. Hắn không để lại gì — không một lời, không một dấu.</p><p><em class='noi-tam'>Hắn không đợi ta.</em></p><p>Ta tìm hắn suốt buổi sáng. Ta tìm thấy hắn ở dãy hàng phía bắc, và ta thấy hắn trước khi hắn thấy ta.</p><p>Hắn đang nói chuyện với một kẻ áo xám. Không phải ba kẻ đêm qua. Kẻ này khác — áo xám nhưng có thêu chỉ bạc ở cổ tay, và đứng thẳng như người có chức phận.</p><p>Hàn Lập đưa cho hắn một thứ. Ta không thấy rõ. Nhưng kẻ áo xám nhận, gật đầu, rồi đi về phía đông.</p><p>Tuyết Cơ nói, rất khẽ: “Ngươi vừa thấy một cuộc giao dịch. Đừng hỏi hắn về nó. Hỏi là mất.”</p><p>Ta đứng lại. Ta không bước tới.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Bỏ đi, không hỏi<div class='to'>→ c2_p21b_0</div>
+<div class='hu'>✦ mở cờ: thay_han_lap_giao_dich</div>
+</li>
+<li>Bước tới, hỏi thẳng<div class='to'>→ c2_p21b_1</div>
+<div class='hu'>✦ mở cờ: hoi_thang_han_lap</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p20c' data-id='c2_p20c'>
+<h3>Rìa thung lũng — chiều ngày thứ tư <span class='id'>c2_p20c</span></h3>
+<p>Trời sáng, và chỗ Hàn Lập nghỉ đã trống. Hắn đi lúc nào ta không biết. Hắn không để lại gì — không một lời, không một dấu.</p><p><em class='noi-tam'>Hắn không đợi ta.</em></p><p>Ta ngồi đó tới trưa. Rồi ta đứng dậy.</p><p>Ta không tìm.</p><p>Ta đi về phía đông, tới chỗ bà lão đo linh căn, và ta trả mấy nén bạc cuối cùng để biết mình là thứ gì.</p><p>Viên đá sáng lên — một sợi chỉ sáng mảnh như tơ, chạy dọc từ trong ra ngoài, không chen với màu nào khác.</p><p>Bà lão nhìn rất lâu. Rồi bà cất viên đá đi, rất nhanh.</p><p>“Thiên linh căn,” — bà nói, và giọng bà đổi hẳn. — “Một loại.”</p><p>“Nghĩa là tốt?”</p><p>“Nghĩa là ngươi không được để ai biết.” — Bà nhìn quanh. — “Nghe cho kỹ. Ta đo linh căn bốn mươi năm. Tứ linh căn, ngũ hành linh căn — đám ấy vứt đi. Tam linh căn, song linh căn — còn dùng được. Còn một loại thì cả năm ta chưa thấy một lần. Thiên linh căn. Chân truyền đệ tử. Thiên tài của một tông môn.”</p><p>Bà ngừng.</p><p>“Và là thứ mà cả cái cốc này sẽ giết để có.”</p><p>Tuyết Cơ trong vạt áo nói, rất khẽ: “Nàng ta nói đúng. Và ta sẽ nói thêm một điều nàng ta không dám nói: ngươi không cần Thăng Tiên Lệnh. Ngươi có thứ quý hơn.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Cúi đầu cảm ơn, đi<div class='to'>→ c2_p21b</div>
+<div class='hu'>✦ mở cờ: biet_thien_linh_can</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p21b' data-id='c2_p21b'>
+<h3>Giữa thung lũng — sáng ngày cuối <span class='id'>c2_p21b</span></h3>
+<p>Sáng ngày cuối, cái chợ đổi tính.</p><p>Người ta dọn hàng nhanh hơn. Những tấm vải cuốn lại, lều hạ xuống, và ai cũng đi thành nhóm ba bốn người, không đi một mình.</p><p>“Sao vậy?” — ta hỏi gã bán bánh khô.</p><p>“Tà tu,” — gã nói, không ngẩng lên. — “Chúng phong toả cốc từ đêm qua. Không cho ai ra. Bắt người làm lô đỉnh. Ngươi muốn sống thì tìm chỗ nấp, đừng tìm đường ra.”</p><p>Khối ngọc cốt trong ngực ta khẽ rung.</p><p>“Đây là lúc ta nói thật với ngươi,” — Tuyết Cơ nói, giọng lạnh hơn mọi khi. — “Ngươi mới <em class='noi-tam'>[cảnh giới của người chơi]</em>. Một tên tà tu thấp nhất ở đây cũng tầng năm — hắn <em class='noi-tam'>[khoảng cách cảnh giới]</em>. <em class='noi-tam'>[lời khuyên theo tỉ lệ thắng]</em>”</p><p>“Còn nàng?”</p><p>“Ta đang ngủ dở.” — Nàng ngừng. — “Ta chỉ tỉnh được nửa canh giờ nữa. Sau đó ngọc cốt sẽ tối. Ngươi phải chọn trước khi ta ngủ lại.”</p><p>Ta chờ nàng nói tiếp, và nàng nói — giọng đã khác, không còn cái lạnh của lần đầu gặp: “Nửa canh giờ. Ta đã tiêu gần hết phần dương khí ngươi cho ta để giữ mình tỉnh tới đây. Đừng để ta tỉnh lại và thấy ngươi đã chọn sai.”</p><p>Phía đông, khói bắt đầu bốc lên.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Đi tìm Hàn Lập<div class='to'>→ c2_p22c_0</div>
+</li>
+<li>Tự tìm chỗ nấp<div class='to'>→ c2_p22b</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p21b_0' data-id='c2_p21b_0'>
+<h3>Thung lũng — sáng ngày thứ tư <span class='id'>c2_p21b_0</span></h3>
+<p>Ta bỏ đi.</p><p>Ta quay lưng và đi về phía dãy hàng phía nam, và ta không nhìn lại. Ta đã học được một điều trong cái cốc này: có những cuộc giao dịch ngươi thấy mà không được biết.</p><p>Tuyết Cơ nói: “Ngươi chọn đúng.”</p><p>“Ta biết.”</p><p>“Nhưng ngươi sẽ nhớ nó.” — Nàng ngừng. — “Và cái nhớ ấy sẽ thành một cái gai. Gai thì có ích. Gai nhắc ngươi đừng ngủ quên.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Đi tiếp, không nhìn lại<div class='to'>→ c2_p21b</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p21b_1' data-id='c2_p21b_1'>
+<h3>Thung lũng — sáng ngày thứ tư <span class='id'>c2_p21b_1</span></h3>
+<p>Ta bước tới.</p><p>“Ngươi đưa hắn cái gì?”</p><p>Hàn Lập quay lại, và lần đầu tiên ta thấy hắn sợ. Không sợ ta — sợ việc ta đã thấy.</p><p>“Ngươi không nên thấy cái đó.”</p><p>“Ta đã thấy rồi.”</p><p>Hắn im. Kẻ áo xám đã đi xa. Rồi hắn nói, rất thấp: “Ta đổi một tấm lệnh lấy một con đường ra khỏi đây. Ngươi có muốn tố cáo ta không?”</p><p>“Ta không có ai để tố cáo.”</p><p>“Vậy thì đừng hỏi nữa.” — Hắn nhìn thẳng. — “Và đừng kể cho ai.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Nói nốt rồi đi<div class='to'>→ c2_p21b</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p22' data-id='c2_p22'>
+<h3>Khe đá — chạng vạng <span class='id'>c2_p22</span></h3>
+<p>Ta tìm thấy Hàn Lập trước khi chúng tìm thấy hắn.</p><p>Hắn ngồi trong khe đá, cái hòm gỗ dựng bên cạnh, và trước mặt hắn là một cái bình nhỏ màu xanh — cao chừng hai đốt ngón tay, men đã sứt một miếng.</p><p>“Cái này,” — hắn nói, đặt nó xuống tảng đá — “ta nhặt được ở Thất Huyền Môn. Trong đám đổ nát, sau trận.”</p><p>“Là gì?”</p><p>“Ta không biết.” — Hắn xoay cái bình. — “Ta đã thử đựng nước. Nước không đổi. Ta đã thử chôn nó. Nó lại nằm trên mặt đất sáng hôm sau. Ta đã thử bỏ nó. Nó quay lại trong túi ta.”</p><p>Tuyết Cơ trong ngực ta bỗng nói, giọng đổi hẳn — không lạnh, mà như có gì bị nén lại:</p><p>“Cất nó đi. Đừng cho ai thấy. Đừng nói với ai — kể cả ta, sau này.”</p><p>“Nó là gì?” — ta hỏi khẽ.</p><p>“Là thứ mà nếu người ta biết hắn có, thì cái cốc này sẽ không còn đủ chỗ cho xác hắn.” — Nàng ngừng. — “Ta không đọc được hết. Nhưng ta biết một điều: nó không thuộc về hắn. Nó đang chờ một người.”</p><p>Hàn Lập nhìn ta. Hắn không biết ta vừa nghe gì.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>“Giấu nó đi. Đừng cho ai thấy.”<div class='to'>→ c2_p23_0</div>
+<div class='hu'>✦ mở cờ: khuyen_giau_binh, thay_chuong_thien_binh</div>
+</li>
+<li>“Ta không đọc được vật.”<div class='to'>→ c2_p23_1</div>
+</li>
+<li>“Đưa nó cho ta giữ.”<div class='to'>→ c2_p23giu</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p22b' data-id='c2_p22b'>
+<h3>Hốc đá phía tây — chạng vạng <span class='id'>c2_p22b</span></h3>
+<p>Ta tự tìm chỗ nấp.</p><p>Hốc đá phía tây hẹp, tối, và có một khe hở nhìn ra thung lũng. Ta nằm im, khối ngọc cốt tối dần trên ngực.</p><p>“Ta ngủ đây,” — Tuyết Cơ nói, giọng đã yếu. — “Nửa canh giờ nữa ngọc cốt sẽ tối hẳn. Từ đó tới sáng, ngươi chỉ có chính mình.”</p><p>“Nàng ngủ đi.”</p><p>“Ngươi không sợ?”</p><p>“Sợ.” — Ta nói thật. — “Nhưng nàng đã dạy ta cách giấu khí tức. Ta sẽ dùng nó.”</p><p>Nàng im một lúc. Rồi nàng nói câu cuối, rất khẽ:</p><p>“Ngươi khác ta hồi đó. Ta hồi đó sẽ không nói thật là mình sợ.”</p><p>Rồi khối ngọc tối hẳn.</p><p>Bên ngoài, tiếng đánh nhau tới gần rồi xa. Có tiếng ai đó hét lên một tiếng, rồi im hẳn. Rồi ta nghe một giọng người trẻ, lạnh, nói rất nhanh: “Lệnh bài đâu?” — và một giọng khác, khàn hơn, đáp: “Ngươi… ngươi là ai…” Rồi im.</p><p>Ta nằm im rất lâu. Đến khi trời tối hẳn, ta mới bò ra.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Bò ra, đi về phía bắc<div class='to'>→ c2_p24b</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p22c_0' data-id='c2_p22c_0'>
+<h3>Miệng khe phía bắc — chiều ngày cuối <span class='id'>c2_p22c_0</span></h3>
+<p>Ta đi về phía bắc, men theo vách đá, và ta thấy hắn trước khi hắn thấy ta.</p><p>Hắn ngồi dựa vách, một tay ép vào hông, máu chảy qua kẽ tay. Áo xám, thêu chỉ bạc ở cổ tay — kẻ này khác ba kẻ đêm trước. Kẻ này có chức phận.</p><p>Khối ngọc cốt trong ngực ta đã tối dần từ sáng. Tuyết Cơ ngủ. Ta một mình.</p><p>Hắn ngẩng lên khi nghe đá dưới chân ta.</p><p>“<em class='noi-tam'>[cảnh giới của người chơi]</em>.” — Hắn cười, và cái cười làm máu chảy nhanh hơn. — “Đêm nay ta gặp vận may.”</p><p>Hắn không đứng dậy được. Nhưng hắn còn tay, và trong tay hắn có một tấm phù đã bóc khỏi bao.</p><p>Ta đứng cách hắn bốn bước. Bốn bước ấy là khoảng cách giữa một kẻ sắp chết và một kẻ có thể chết cùng hắn.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Lao vào trước khi hắn kịp ném phù<div class='to'>→ c2_p22c_1</div>
+<div class='hu'>✦ sinh lực -12; mở cờ: ha_ta_tu_bi_thuong</div>
+</li>
+<li>Nấp sau vách, chờ hắn ném phù rồi mới ra<div class='to'>→ c2_p22c_2</div>
+<div class='hu'>✦ sinh lực -5; mở cờ: ha_ta_tu_bi_thuong</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p22c_1' data-id='c2_p22c_1'>
+<h3>Miệng khe phía bắc — chiều ngày cuối <span class='id'>c2_p22c_1</span></h3>
+<p>Bốn bước.</p><p>Ta lao vào trong ba bước, và tấm phù bùng sáng đúng lúc ta tới — hắn không kịp ném, nhưng nó vẫn nổ. Một luồng nóng quất ngang vai ta, và ta nghe tiếng da mình cháy.</p><p>Ta vẫn tới được. Cùi chỏ ta vào đúng chỗ ta nhắm: dưới xương sườn, chỗ hắn đang ép tay. Rồi ta đánh lần thứ hai, và lần thứ ba.</p><p>Hắn không kêu. Hắn nhìn ta, ngạc nhiên — như nhìn một thứ không đáng phải ngạc nhiên. Rồi hắn đổ sang bên.</p><p>Ta ngồi xuống cạnh hắn, và ta ngồi đó rất lâu.</p><p><em class='noi-tam'>Ta vừa giết người bằng tay không.</em></p><p>Ta đã thấy người chết. Ta đã thấy Mạc Đại Phu chết ở cổng đông. Nhưng lần ấy ta đứng nhìn. Lần này ta là người làm ra nó.</p><p>Ta lục áo hắn. Ta không muốn, nhưng ở chỗ này kẻ chết không cần gì nữa.</p><p>Trong túi hắn có ba viên linh thạch và một tấm tráo phù chưa dùng.</p><p>Khi trời tối hẳn, khối ngọc trong ngực ta ấm lại một chút. Giọng Tuyết Cơ, rất yếu:</p><p>“Ngươi làm gì ta cũng biết.” — Nàng ngừng. — “Ta không nói ngươi sai. Ta chỉ nói: đừng để nó dễ.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Đi tiếp<div class='to'>→ c2_p22</div>
+<div class='hu'>✦ nhận: Tráo phù chưa dùng</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p22c_2' data-id='c2_p22c_2'>
+<h3>Sau vách đá — chiều ngày cuối <span class='id'>c2_p22c_2</span></h3>
+<p>Ta nấp sau vách và chờ.</p><p>Đó là việc khó nhất ta từng làm. Hắn đang chảy máu. Hắn sẽ chết nếu ta không làm gì, và nếu ta ra thì hắn sẽ ném tấm phù, và hắn sẽ không chết một mình.</p><p>Hắn gọi ta hai lần. Lần thứ hai: “Ta biết ngươi ở đó. Ta nghe ngươi thở.”</p><p>Ta không đáp.</p><p>Rồi hắn ném tấm phù về phía tiếng thở. Nó nổ vào vách, đá văng vào mặt ta, và ta nghe hắn nguyền — hắn vừa ném mất thứ cuối cùng hắn có.</p><p>Ta đứng dậy, đi ra, và ta không chạy.</p><p>Hắn nhìn ta tới gần. Trong tay hắn không còn gì.</p><p>“Giết ta đi,” — hắn nói.</p><p>“Không.”</p><p>Ta lấy túi hắn rồi đi. Ta nghe hắn thở phía sau, chậm dần, và ta không quay lại. Ta không giết hắn. Ta chỉ không cứu hắn.</p><p>Ta đi tiếp rất lâu trong im lặng, và cái im lặng ấy nặng hơn tiếng hắn gọi.</p><p><em class='noi-tam'>Ta không giết. Nhưng ta cũng không cứu. Ở chỗ này, hai việc ấy có khác nhau không?</em></p><p>Trong túi hắn có ba viên linh thạch và một mảnh phù — mảnh phù ấy đã nổ hết, chỉ còn cái vỏ.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Đi tiếp<div class='to'>→ c2_p22</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p23' data-id='c2_p23'>
+<h3>Khe đá — đêm ngày cuối <span class='id'>c2_p23</span></h3>
+<p>Cái bình đã được cất đi, rất chậm, rồi hắn gật đầu.</p><p>“Vậy thì ta giữ.”</p><p>Bên ngoài, khói đã dày đặc. Tiếng chân người chạy qua khe đá, rồi tiếng một vật nặng đổ.</p><p>“Ra ngoài xem,” — Hàn Lập nói, đứng dậy.</p><p>Ta theo hắn ra.</p><p>Xác người nằm sấp trên đá. Áo trắng — không, áo xám đã bạc màu, và một vùng sẫm loang từ vai xuống hông.</p><p>Hàn Lập quỳ xuống. Hắn không run. Đó là điều làm ta sợ nhất.</p><p>Hắn luồn tay dưới người chết, luồn rất nhanh, rất thành thạo như một kẻ đã làm quen với việc này từ nhỏ. Khi hắn rút tay ra, trong tay hắn là một cái túi vải nhỏ màu xám — một túi trữ vật.</p><p>“Đi,” — hắn nói, đứng dậy.</p><p>“Khoan.” — Ta nắm vai hắn. — “Hắn là ai?”</p><p>“Kim Quang Thượng Nhân.” — Hàn Lập nhìn xuống. — “Luyện Khí tầng chín. Hắn có một tấm Thăng Tiên Lệnh. Và hắn vừa định giết ta để lấy tấm thứ hai.”</p><p>Hắn mở túi. Bên trong: một tấm lệnh bài, một mảnh kim quang lấp lánh, và vài viên linh thạch.</p><p>“Hắn chết vì hắn chậm hơn ta một nhịp,” — Hàn Lập nói, giọng không có gì. — “Không có gì khác.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>“Ngươi vừa giết người.”<div class='to'>→ c2_p24_0</div>
+</li>
+<li>Đứng nhìn, không nói gì<div class='to'>→ c2_p24_1</div>
+</li>
+<li>“Vậy thì ta đi cùng ngươi.”<div class='to'>→ c2_p24_2</div>
+</li>
+<li>“Ngươi là kẻ giết người.”<div class='to'>→ c2_p24_3</div>
+</li>
+<li>Đi về phía đông, chỗ có tiếng đánh nhau<div class='to'>→ c2_p23c_0</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p23_0' data-id='c2_p23_0'>
+<h3>Khe đá — chạng vạng <span class='id'>c2_p23_0</span></h3>
+<p>“Giấu nó đi. Đừng cho ai thấy.”</p><p>Hàn Lập nhìn ta. Hắn không biết ta vừa nghe Tuyết Cơ nói gì, nhưng hắn biết ta vừa nghe một thứ gì đó.</p><p>“Ngươi nói câu ấy nhanh quá.”</p><p>“Vì ta vừa biết một điều ta không muốn biết.”</p><p>Hắn gói cái bình vào vải, rất chậm. “Ngươi có nói cho ta biết không?”</p><p>“Không.” — Ta nói. — “Và ngươi đừng hỏi. Đây là lần đầu ta giữ một bí mật khỏi ngươi. Ta không thích nó.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Đêm xuống<div class='to'>→ c2_p23</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p23_1' data-id='c2_p23_1'>
+<h3>Khe đá — chạng vạng <span class='id'>c2_p23_1</span></h3>
+<p>“Ta không đọc được vật.”</p><p>Hàn Lập gật đầu. “Vậy thì ta giữ.”</p><p>Hắn cầm cái bình lên, xoay một vòng dưới ánh lửa, rồi cất vào áo.</p><p>“Ngươi không sợ nó?” — ta hỏi.</p><p>“Sợ.” — Hắn nói. — “Nhưng nó chọn ta. Ta đã thử bỏ nó ba lần. Thứ gì chọn ngươi ba lần thì ngươi phải nhận.”</p><p>Tuyết Cơ khẽ nói trong ngực ta: “Hắn không biết hắn vừa nói đúng đến mức nào.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Đêm xuống<div class='to'>→ c2_p23</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p23c_0' data-id='c2_p23c_0'>
+<h3>Sườn đông — đêm ngày cuối <span class='id'>c2_p23c_0</span></h3>
+<p>Ta đi về phía đông, chỗ có tiếng đánh nhau.</p><p>Ta tìm thấy hắn giữa hai tảng đá: một kẻ áo xám đứng, một xác người dưới chân hắn. Hắn đang lục túi cái xác ấy, chậm và kỹ, như người không sợ bị ai thấy.</p><p>Rồi hắn ngẩng lên.</p><p>“<em class='noi-tam'>[cảnh giới của người chơi]</em>.” — Hắn nói, không ngạc nhiên. — “Đêm nay ta gặp nhiều vận may.”</p><p>Hắn đứng thẳng. Hắn không vội. Đó là điều làm ta sợ nhất — kẻ không vội là kẻ biết mình thắng.</p><p>Khối ngọc trong ngực ta tối hẳn. Tuyết Cơ ngủ. Không có ai nói cho ta biết phải làm gì.</p><p>“Cái túi của Hàn Lập,” — hắn nói. — “Ngươi biết hắn ở đâu.”</p><p>“Không.”</p><p>“Ngươi nói dối dở lắm.” — Hắn bước một bước. — “Ta không cần ngươi nói. Ta chỉ cần ngươi dẫn đường.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Bóc tráo phù trong túi, ném vào chân hắn rồi chạy<div class='to'>→ c2_p23c_1</div>
+<div class='khoa'>điều kiện: {&quot;co_vat&quot;: &quot;Tráo phù chưa dùng&quot;} — Trong túi không có phù nào</div>
+<div class='hu'>✦ sinh lực -10</div>
+</li>
+<li>Chỉ tay về phía bắc, nói hắn đi hướng ấy<div class='to'>→ c2_p23c_2</div>
+<div class='hu'>✦ sinh lực -2; mở cờ: chi_sai_duong</div>
+</li>
+<li>Ném đá lệch hướng rồi chạy<div class='to'>→ c2_p23c_3</div>
+<div class='hu'>✦ sinh lực -14</div>
+</li>
+<li>Vận quyền Thất Huyền. Đánh tới cùng.<div class='to'>→ None</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p23c_1' data-id='c2_p23c_1'>
+<h3>Sườn đông — đêm ngày cuối <span class='id'>c2_p23c_1</span></h3>
+<p>Ta bóc tráo phù bằng răng, vì tay ta đang siết lại.</p><p>Ta ném vào chân hắn, không ném vào người — tráo này nổ thành một vòng, và ta đã học đêm trước rằng cái vòng ấy không giết ai. Nó chỉ làm người ta quỳ xuống.</p><p>Hắn quỳ. Hắn không kêu, nhưng hắn quỳ.</p><p>Ta chạy. Ta chạy vòng qua tảng đá, và ta nghe hắn nguyền phía sau — nguyền chứ không đuổi, vì kẻ vừa bị tráo nổ vào chân phải mất một lúc mới đứng dậy nổi.</p><p>“Ngươi vừa dùng thứ cuối cùng ngươi có,” — ta nói với khối ngọc đang ngủ. Nàng không trả lời.</p><p>Ta chạy tới khi trông thấy Hàn Lập, ngồi trong khe đá, cái hòm gỗ dựng bên cạnh. Ta ngồi xuống cạnh hắn và ta không nói gì về chuyện vừa xảy ra. Hắn cũng không hỏi.</p><p><em class='noi-tam'>Ở chỗ này, người ta không hỏi nhau những câu như thế.</em></p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Đi tiếp<div class='to'>→ c2_p24</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p23c_2' data-id='c2_p23c_2'>
+<h3>Sườn đông — đêm ngày cuối <span class='id'>c2_p23c_2</span></h3>
+<p>Ta chỉ tay về phía bắc.</p><p>“Hắn đi hướng ấy. Có một mình. Ta thấy hắn đi lúc trời còn sáng.”</p><p>Đó là một câu nói dối dở. Ta biết nó dở. Hắn cũng biết.</p><p>Hắn nhìn ta một lúc lâu, rồi hắn cười.</p><p>“Ngươi không giỏi nói dối.” — Hắn hạ tay xuống. — “Nhưng ngươi giỏi chọn. Kẻ biết chỉ sai đường thì biết mình đang ở đâu trong câu chuyện này.”</p><p>Hắn đi về phía bắc.</p><p>Ta đứng lại rất lâu sau khi hắn khuất. Rồi ta ngồi xuống, và ta nhận ra hai chân ta đã mềm từ lúc nào.</p><p><em class='noi-tam'>Ta vừa chỉ đường cho một kẻ đi giết người. Ta không tự tay làm gì. Nhưng ta cũng không ngăn.</em></p><p>Khối ngọc trong ngực ta im. Nàng ngủ, và ta mừng vì nàng ngủ — vì nếu nàng tỉnh, nàng sẽ hỏi ta một câu mà ta không muốn trả lời.</p><p><em class='noi-tam'>Đó là lần đầu ta thấy mình mừng vì có người không ở đó để nhìn.</em></p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Đi tiếp<div class='to'>→ c2_p24</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p23c_3' data-id='c2_p23c_3'>
+<h3>Sườn đông — đêm ngày cuối <span class='id'>c2_p23c_3</span></h3>
+<p>Ta ném đá.</p><p>Không ném vào hắn — ném vào vách đá phía sau hắn, chỗ có một hốc tối. Tiếng đá rơi ở đó, và hắn quay đầu.</p><p>Hắn quay đầu chỉ nửa nhịp. Nhưng nửa nhịp ấy đủ để ta bước vào bóng tối giữa hai tảng đá và không còn ở chỗ hắn đang nhìn.</p><p>“Ngươi nghĩ trò ấy hiệu quả?” — hắn nói, vẫn không vội.</p><p>“Không.” — Ta nói thật. — “Nhưng ta chỉ cần hơn ngươi một nhịp.”</p><p>Khối ngọc trong ngực ta tối hẳn, và không có ai nói cho ta biết phải làm gì. Ta đứng im trong bóng tối, nén khí tức — việc duy nhất ta học được trong hai ngày qua mà không cần ai dạy lại.</p><p>Hắn bước tới, rồi hắn quay người, và ta chạy vòng theo vách về phía con đường mòn phía bắc.</p><p>Hắn đuổi rất lâu. Ta nghe tiếng hắn cho tới khi tiếng ấy lẫn vào tiếng lửa.</p><p>Khi trời gần sáng, khối ngọc khẽ ấm. Giọng Tuyết Cơ, rất yếu: “Ngươi chạy.”</p><p>“Ừ.”</p><p>“Hai lần trong một đêm.” — Nàng im. — “Ta hồi đó sẽ đánh. Ta đánh trả mọi thứ, và ta đã thua mọi thứ. Ngươi làm được việc ta không làm được.”</p><p>“Ta chỉ sợ.”</p><p>“Sợ cũng là một cách khôn.” — Nàng ngừng. — “Đừng để ai dạy ngươi khác.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Đi tiếp<div class='to'>→ c2_p24</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p23c_thang' data-id='c2_p23c_thang'>
+<h3>Sườn đông — đêm ngày cuối <span class='id'>c2_p23c_thang</span></h3>
+<p>Hắn lao tới trước. Ta đỡ, và tay ta tê đi.</p><p>Nhưng ta không lùi. Ta tìm được khoảng trống giữa hai nhịp thở của hắn — một khoảng nhỏ, đủ cho một nhát.</p><p>Hắn nhìn xuống ngực mình, ngạc nhiên hơn là đau.</p><p>“Tầng năm,” — hắn nói, giọng vẫn đều. — “Ngươi giấu nghề.”</p><p>Rồi hắn ngã.</p><p>Trong tay áo hắn có hai tấm phù lục còn nguyên và một túi linh thạch nhỏ.</p><p>Ta không ở lại lâu. Phía đông, khói đã lên cao hơn.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Đi tiếp.<div class='to'>→ c2_p24</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p23c_thua' data-id='c2_p23c_thua'>
+<h3>Sườn đông — đêm ngày cuối <span class='id'>c2_p23c_thua</span></h3>
+<p>Ta vận quyền Thất Huyền.</p><p>Bộ quyền ấy dạy ta giữ mạng, không dạy ta thắng kẻ tầng năm. Ta biết điều đó. Nhưng ta không còn gì khác — khối ngọc đã tối, và không có ai nói cho ta biết phải làm gì.</p><p>Hắn không rút vũ khí. Hắn chờ ta tới.</p><p>Đòn đầu ta đỡ được. Đòn thứ hai ta đỡ được. Đòn thứ ba thì không — ta không kịp thấy nó, ta chỉ thấy trời nghiêng, và đá dưới lưng ta lạnh.</p><p>Ta nằm ngửa, nhìn lên. Hắn đứng trên ta, và hắn không vội.</p><p>“Quyền pháp cũng được,” — hắn nói, giọng như đang nhận xét một món hàng. — “Nhưng ngươi đánh như kẻ muốn thắng.”</p><p><em class='noi-tam'>Đánh như kẻ muốn thắng.</em></p><p>Ta muốn nói với hắn rằng ta đã được dạy khác, rằng ta biết, rằng ta đã nghe câu ấy một lần trong bóng tối khe đá. Nhưng ta không nói được. Máu trong miệng ta nhiều hơn không khí.</p><p>Hắn cúi xuống, lấy túi ta và cái bọc trong ngực áo ta.</p><p>Rồi hắn khựng lại.</p><p>“Khối ngọc này…” — Hắn nhìn nó rất lâu. Rồi hắn nhìn ta, và lần này mắt hắn khác hẳn. — “Ngươi biết trong này có gì không?”</p><p>Ta không trả lời được.</p><p>“Không sao.” — Hắn cất khối ngọc vào áo. — “Ta sẽ tự hỏi nó.”</p><p>Rồi hắn đi.</p><p><em class='noi-tam'>Ta nằm trên đá. Khối ngọc trong ngực hắn lạnh dần, và ta biết ta vừa trao cho người ta thứ mà cả giới tu tiên giết nhau để có.</em></p><p><em class='noi-tam'>Ta còn sống. Nhưng Tuyết Cơ đã nằm trong tay hắn. Đó mới là chỗ ta chết.</em></p><p><em class='noi-tam'>Và nó còn tệ hơn.</em></p>
+<div class='het'>— HẾT CHƯƠNG —</div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p23giu' data-id='c2_p23giu'>
+<h3>Khe đá — đêm ngày cuối <span class='id'>c2_p23giu</span></h3>
+<p>Cái bình nằm trong túi áo ta, lạnh như một viên đá sông.</p><p>Hàn Lập không hỏi thêm. Nhưng trước khi quay đi, hắn nói: “Nếu ngươi đổi ý, cứ đưa lại. Ta không giận.”</p><p>Bên ngoài, khói đã dày đặc. Tiếng chân người chạy qua khe đá, rồi tiếng một vật nặng đổ.</p><p>“Ra ngoài xem,” — Hàn Lập nói, đứng dậy.</p><p>Ta theo hắn ra. Tay ta vẫn đặt trên túi áo, chỗ cái bình.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Nhìn kỹ<div class='to'>→ c2_p24</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p24' data-id='c2_p24'>
+<h3>Rìa thung lũng — đêm ngày cuối <span class='id'>c2_p24</span></h3>
+<p>Chúng ta ra khỏi cốc khi trời đã tối hẳn.</p><p>Phía sau, Thái Nam Cốc vẫn còn cháy. Không phải cháy lớn — chỉ là mấy đám lửa nhỏ ở rìa, chỗ những lều bị đốt. Đủ để thấy đường mà đi.</p><p>Hàn Lập dừng lại ở miệng một khe núi, quay đầu nhìn lần cuối.</p><p>“Hai tấm lệnh,” — hắn nói. — “Ta có hai tấm. Cả cái cốc này có ba tấm.”</p><p>“Vậy ngươi sẽ đi đâu?”</p><p>“Hoàng Phong Cốc.” — Hắn nói, không do dự. — “Một trong Thất Đại Môn Phái. Ở đó có người dạy ta cách dùng thứ này.”</p><p>Hắn nhìn ta. Rồi hắn rút ra một tấm lệnh, đưa về phía ta.</p><p>“Cầm.”</p><p>“Ta không cần.” — Ta nói, và ta thấy mặt hắn đổi.</p><p>“Không cần?”</p><p>“Ta có thứ khác.” — Ta đặt tay lên ngực, chỗ khối ngọc cốt. — “Ta có một thứ mà ngươi không có. Và ta chưa muốn nói nó là gì.”</p><p>Hàn Lập nhìn ta rất lâu.</p><p>“Ngươi giấu được.” — Hắn nói, và trong giọng hắn có gì đó ta không đọc được. — “Ở cái cốc này, giấu được là sống.”</p><p>“Ta biết.”</p><p>“Và ngươi vẫn đứng đây nói chuyện với ta.”</p><p>“Vì ngươi đã nói cho ta biết ngươi có Trường Xuân Công.” — Ta nhún vai. — “Ta nợ ngươi một lần. Giờ trả xong.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>“Vậy thì đừng chết.”<div class='to'>→ c2_p25</div>
+</li>
+<li>“Đi đi. Đừng quay lại.”<div class='to'>→ c2_p25x</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p24_0' data-id='c2_p24_0'>
+<h3>Khe đá — đêm ngày cuối <span class='id'>c2_p24_0</span></h3>
+<p>“Ngươi vừa giết người.”</p><p>Hàn Lập không ngẩng lên khỏi cái xác.</p><p>“Ta biết.”</p><p>“Ngươi không run.”</p><p>“Ta run ở trong.” — Hắn đứng dậy. — “Ta run từ lúc ta thấy hắn rút kiếm. Ta chỉ không để nó ra ngoài.”</p><p>Hắn cầm túi vải. Hắn nhìn ta.</p><p>“Ngươi sẽ đi cùng ta chứ?”</p><p>Ta không trả lời ngay. Ta nhìn cái xác, rồi nhìn hắn. Rồi ta gật đầu.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Rời thung lũng<div class='to'>→ c2_p24</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p24_1' data-id='c2_p24_1'>
+<h3>Khe đá — đêm ngày cuối <span class='id'>c2_p24_1</span></h3>
+<p>Ta đứng nhìn. Ta không nói gì.</p><p>Hắn lục túi người chết rất nhanh, rất thành thạo, và ta đứng đó nhìn từng động tác ấy. Ta không phán xét. Ta đang học.</p><p>“Ngươi nhìn kỹ quá,” — hắn nói, không ngẩng lên.</p><p>“Ta đang học.”</p><p>Hắn dừng tay một nhịp. Rồi hắn tiếp tục, và giọng hắn khác đi: “Đừng học cái này.”</p><p>“Vì sao?”</p><p>“Vì ta học nó lúc ta bảy tuổi. Và ta không muốn ngươi học nó.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Rời thung lũng<div class='to'>→ c2_p24</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p24_2' data-id='c2_p24_2'>
+<h3>Khe đá — đêm ngày cuối <span class='id'>c2_p24_2</span></h3>
+<p>“Vậy thì ta đi cùng ngươi.”</p><p>Hàn Lập đứng dậy khỏi cái xác. Trong tay hắn là túi vải xám.</p><p>“Ngươi vừa thấy ta làm gì.”</p><p>“Ta thấy.”</p><p>“Và ngươi vẫn đi cùng ta.”</p><p>“Ta đi cùng người đã đặt tay lên vai ta suốt một canh giờ,” — ta nói — “không phải đi cùng kẻ vừa giết một người định giết mình.”</p><p>Hắn nhìn ta. Rồi hắn nói, rất khẽ: “Ngươi sẽ hối hận.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Rời thung lũng<div class='to'>→ c2_p24</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p24_3' data-id='c2_p24_3'>
+<h3>Khe đá — đêm ngày cuối <span class='id'>c2_p24_3</span></h3>
+<p>“Ngươi là kẻ giết người.”</p><p>Hàn Lập cất túi vải vào áo. Hắn không phản bác.</p><p>“Ừ.”</p><p>“Chỉ thế thôi?”</p><p>“Ngươi muốn ta nói gì?” — Hắn nhìn ta, và lần đầu tiên ta thấy hắn giận. — “Ta nói ta xin lỗi thì hắn sống lại à? Ta nói ta không cố ý thì ngươi thấy dễ chịu hơn à?”</p><p>Hắn quay đi. Ta đứng lại một lúc, rồi ta đi theo — vì ta không biết đi đâu khác, và vì ta biết hắn nói đúng.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Rời thung lũng<div class='to'>→ c2_p24</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p24b' data-id='c2_p24b'>
+<h3>Chân núi phía bắc — gần sáng <span class='id'>c2_p24b</span></h3>
+<p>Ta ra khỏi thung lũng bằng con đường mòn phía bắc, một mình.</p><p>Khối ngọc cốt trong ngực đã tối từ đêm qua. Tuyết Cơ vẫn ngủ.</p><p>Phía sau, Thái Nam Cốc cháy tới sáng.</p><p>Ta không biết Hàn Lập có ra được không. Ta không hỏi. Ta cũng không quay lại.</p><p>Khi trời sáng hẳn, khối ngọc khẽ ấm. Giọng nàng yếu ớt:</p><p>“Ngươi ra được.”</p><p>“Ừ.”</p><p>“Còn kẻ kia?”</p><p>“Ta không biết.”</p><p>Nàng im rất lâu. Rồi nàng nói, và lần này giọng nàng không lạnh:</p><p>“Ta đã sống ngàn năm và ta học được một điều: người ta không tiếc thứ mình bỏ đi. Họ chỉ tiếc thứ họ bỏ đi mà không biết mình đã bỏ.”</p><p>Ta đi về phía bắc. Trời sáng dần. Và trong lòng ta có một chỗ trống mà ta biết sẽ không lấp được bằng tu vi hay linh thạch.</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Khép lại Chương 2<div class='to'>→ __ket_thuc__</div>
+</li>
+<li>Quay lại tìm hắn<div class='to'>→ c2_p23c_0</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p25' data-id='c2_p25'>
+<h3>Chân núi — gần sáng <span class='id'>c2_p25</span></h3>
+<p>Trời sáng khi chúng ta ra tới chân núi.</p><p>Thái Nam Cốc ở phía sau, im. Không còn tiếng, không còn lửa, không còn ai. Một cái chợ của mấy trăm người, và trong một đêm nó thành một cái thung lũng trống.</p><p>Hàn Lập đứng bên ta, nhìn về phía nam.</p><p>“Ta đi Hoàng Phong Cốc,” — hắn nói. — “Ngươi đi đâu?”</p><p>Ta nhìn khối ngọc cốt trong tay. Nó tối — Tuyết Cơ vẫn đang ngủ. Nhưng ta biết nàng sẽ tỉnh.</p><p>“Ta đi tìm một tông môn,” — ta nói. — “Không phải để được nhận. Để xem họ có dám nhận không.”</p><p>Hàn Lập gật đầu. Hắn không giận.</p><p>“Vậy thì đừng chết.”</p><p>“Ngươi cũng vậy.”</p><p>Chúng ta chia tay ở chân núi, mỗi người một hướng. Ta không biết có gặp lại không.</p><p>Nhưng ta biết một điều: hắn sẽ là người quan trọng nhất trong đời ta. Tuyết Cơ đã nói thế từ đêm đầu. Và nàng chưa bao giờ nói sai.</p><p>Khi mặt trời lên khỏi núi, khối ngọc trong tay ta khẽ ấm.</p><p>“Tỉnh rồi,” — giọng nàng yếu, nhưng có ý cười. — “Ngươi vẫn còn sống.”</p><p>“Vẫn còn.”</p><p>“Tốt.” — Nàng ngừng. — “Vậy thì đi tiếp.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Khép lại Chương 2<div class='to'>→ __ket_thuc__</div>
+</li>
+</ol></div>
+</section>
+<hr>
+<section class='doan' id='doan-c2_p25x' data-id='c2_p25x'>
+<h3>Chân núi — gần sáng <span class='id'>c2_p25x</span></h3>
+<p>“Đi đi,” — ta nói. — “Đừng quay lại.”</p><p>Hàn Lập đứng im. Trong tay hắn vẫn là tấm lệnh chưa kịp đưa.</p><p>“Vì sao?”</p><p>“Vì ngươi là thứ ta không muốn trở thành.” — Ta nói, và ta nghe giọng mình lạnh hơn ta tưởng. — “Ngươi giết người rồi lấy túi của họ. Ngươi gọi đó là sống. Ta gọi đó là chết dần.”</p><p>Hàn Lập cất tấm lệnh vào áo. Rất chậm.</p><p>“Ngươi có thứ mà cả cái cốc này thèm,” — hắn nói. — “Ngươi sẽ vào được cửa. Rồi ngươi sẽ học được rằng cái cửa đó không mở cho người sạch.”</p><p>“Vậy thì ta sẽ đứng ngoài.”</p><p>“Ngươi sẽ đổi ý.” — Hắn quay đi. — “Và lúc đó, đừng tìm ta.”</p><p>Hắn đi về phía nam. Ta đứng lại.</p><p>Khối ngọc cốt trong ngực ta khẽ ấm. Tuyết Cơ nói, giọng yếu nhưng rõ:</p><p>“Ta không nói ngươi sai. Nhưng ta nói cho ngươi biết: ta đã thấy ngàn năm người ta tự tay đốt những cây cầu họ sẽ cần. Ngươi vừa làm thế.”</p><p>“Ta biết.”</p><p>“Ngươi có hối không?”</p><p>Ta nghĩ rất lâu.</p><p>“Không.”</p><p>“Vậy thì giữ câu đó.” — Nàng ngừng. — “Ngươi sẽ cần nó.”</p>
+<div class='choice'><h4>Lựa chọn</h4><ol>
+<li>Khép lại Chương 2<div class='to'>→ __ket_thuc__</div>
+</li>
+</ol></div>
+</section>
+<hr>
+
+<div class="nav-noi" id="nav-noi">
+  <a class="len" href="#top" id="nav-len" aria-label="Về đầu trang">↑<span class="chu">đầu</span></a>
+  <a href="index.html" aria-label="Về mục lục bản thảo">☰<span class="chu">mục lục</span></a>
+</div>
+<script>
+(function(){
+  var hop = document.getElementById('nav-noi');
+  var nut = document.getElementById('nav-len');
+  function cap(){
+    hop.classList.toggle('hien', window.scrollY > 600);
+  }
+  window.addEventListener('scroll', cap, {passive: true});
+  nut.addEventListener('click', function(e){
+    e.preventDefault();
+    var muot = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top: 0, behavior: muot ? 'smooth' : 'auto'});
+  });
+  cap();
+})();
+</script>
+
+</div></body></html>

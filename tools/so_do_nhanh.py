@@ -37,6 +37,43 @@ def _cau_dau(ke: str, dai: int = 96) -> str:
     return cat + "…"
 
 
+def _chu_cua_lua_chon(lc: dict, ket: str | None = None) -> str:
+    """Nhãn hiện trên sơ đồ.
+
+    Lựa chọn vào trận đánh rẽ theo KẾT QUẢ trận chứ không theo ý người chọn, nên
+    phải ghi rõ "→ thắng" / "→ thua"; để trơn thì người đọc tưởng đó là hai lựa
+    chọn khác nhau.
+    """
+    chu = lc.get("chu") or ""
+    return f"{chu} → {ket}" if ket else chu
+
+
+def nhan_cua_canh(d: dict, dich: str) -> str:
+    """Nhãn của lối đi từ đoạn `d` tới đoạn `dich` (dùng cho dòng sơ đồ dạng chữ)."""
+    for lc in d.get("lua_chon", []):
+        if lc.get("den") == dich:
+            return _chu_cua_lua_chon(lc)
+        for khoa in ("thang", "thua"):
+            if (lc.get("tran_dau") or {}).get(khoa) == dich:
+                return _chu_cua_lua_chon(lc, "thắng" if khoa == "thang" else "thua")
+    return dich
+
+
+def _lc_cua_doan(d: dict, trong: set) -> list[dict]:
+    """Danh sách lối đi hiện trên ô sơ đồ (gồm cả nhánh thắng/thua của trận đánh)."""
+    ra = []
+    for lc in d.get("lua_chon", []):
+        common = {"co": _co_cua_lua_chon(lc), "khoa": _khoa_cua_lua_chon(lc)}
+        if lc.get("den") and lc["den"] in trong:
+            ra.append({"chu": _chu_cua_lua_chon(lc), "den": lc["den"], **common})
+        for khoa in ("thang", "thua"):
+            dich = (lc.get("tran_dau") or {}).get(khoa)
+            if dich and dich in trong:
+                ra.append({"chu": _chu_cua_lua_chon(lc, "thắng" if khoa == "thang" else "thua"),
+                           "den": dich, **common})
+    return ra
+
+
 def _co_cua_lua_chon(lc: dict) -> list[str]:
     return list((lc.get("hieu_ung") or {}).get("co_su_kien") or [])
 
@@ -47,9 +84,26 @@ def _khoa_cua_lua_chon(lc: dict) -> list[str]:
 
 def _co_canh(a: str, b: str, theo: dict) -> list[str]:
     for lc in theo[a].get("lua_chon", []):
-        if lc["den"] == b:
+        dich = [lc.get("den")] + [(lc.get("tran_dau") or {}).get(k) for k in ("thang", "thua")]
+        if b in dich:
             return _co_cua_lua_chon(lc)
-    return []
+
+
+def dich_cua(theo: dict, i: str) -> list[str]:
+    """Mọi đoạn đi tới được từ đoạn `i`.
+
+    Lựa chọn thường đi tới `den`. Lựa chọn vào trận đánh KHÔNG có `den` mà rẽ theo
+    kết quả trận (`tran_dau.thang` / `tran_dau.thua`) — bỏ sót vế này thì sơ đồ
+    mất 4 đoạn kết trận của chương 2.
+    """
+    ra = []
+    for lc in theo[i].get("lua_chon", []):
+        if lc.get("den"):
+            ra.append(lc["den"])
+        for khoa in ("thang", "thua"):
+            if (lc.get("tran_dau") or {}).get(khoa):
+                ra.append(lc["tran_dau"][khoa])
+    return ra
 
 
 def tai_du_lieu(ch: dict, doan_dau: str) -> dict:
@@ -65,12 +119,11 @@ def tai_du_lieu(ch: dict, doan_dau: str) -> dict:
         if i in trong or i not in theo:
             continue
         trong.add(i)
-        for lc in theo[i].get("lua_chon", []):
-            cho.append(lc["den"])
+        for dich in dich_cua(theo, i):
+            cho.append(dich)
 
     thu_tu = [d["id"] for d in ch["doan"] if d["id"] in trong]
-    canh = [(i, lc["den"]) for i in thu_tu for lc in theo[i].get("lua_chon", [])
-            if lc["den"] in trong]
+    canh = [(i, j) for i in thu_tu for j in dich_cua(theo, i) if j in trong]
 
     # Tầng = đường dài nhất từ gốc, để mũi tên không bao giờ đi ngược lên.
     sau: dict[str, int] = {}
@@ -81,7 +134,7 @@ def tai_du_lieu(ch: dict, doan_dau: str) -> dict:
         if i in dang:
             return 0
         dang.add(i)
-        con = [lc["den"] for lc in theo[i].get("lua_chon", []) if lc["den"] in trong]
+        con = [j for j in dich_cua(theo, i) if j in trong]
         sau[i] = 0 if not con else 1 + max(_sau(j, dang) for j in con)
         dang.discard(i)
         return sau[i]
@@ -119,12 +172,7 @@ def tai_du_lieu(ch: dict, doan_dau: str) -> dict:
             "tat": _cau_dau(d.get("ke") or ""),
             "x": hang[i] * (O_RONG + CACH_NGANG),
             "y": tang[i] * (O_CAO + CACH_DOC),
-            "lc": [{
-                "chu": lc["chu"],
-                "den": lc["den"],
-                "co": _co_cua_lua_chon(lc),
-                "khoa": _khoa_cua_lua_chon(lc),
-            } for lc in d.get("lua_chon", []) if lc["den"] in trong],
+            "lc": _lc_cua_doan(d, trong),
             "het": bool(d.get("ket_thuc")),
             "tu_luyen": bool(d.get("mo_tu_luyen")),
         })

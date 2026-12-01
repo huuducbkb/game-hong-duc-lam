@@ -50,6 +50,24 @@ def slug(ma: str) -> str:
     return ma.replace("_", "-")
 
 
+def doan_dau_cua(ch: dict, n: dict) -> str | None:
+    """Đoạn mở đầu của một nhánh TRONG chương đang xét.
+
+    Mỗi chương tự khai `doan_dau_theo_nhom` (chương 1 bắt đầu ở chợ, chương 2 ở
+    Thái Nam Cốc). Trước đây hàm gọi chỉ đọc `doan_dau` của `xuat_than.json` —
+    khoá đó chỉ đúng cho chương 1, nên toàn bộ 166 đoạn chương 2 bị báo "mồ côi"
+    và không có bản thảo.
+    """
+    dau = (ch.get("doan_dau_theo_nhom") or {}).get(n["ma"])
+    if dau:
+        return dau
+    # Dự phòng: `doan_dau` chỉ dùng được khi nó thật sự nằm trong chương này.
+    cu = n.get("doan_dau")
+    if cu and any(d["id"] == cu for d in ch["doan"]):
+        return cu
+    return None
+
+
 def doan_theo_nhanh(ch: dict, doan_dau: str) -> list[dict]:
     """Các đoạn thuộc một nhánh: đi theo liên kết từ đoạn mở đầu.
 
@@ -66,7 +84,14 @@ def doan_theo_nhanh(ch: dict, doan_dau: str) -> list[dict]:
             continue
         tham.add(i)
         for lc in theo_id[i].get("lua_chon", []):
-            cho.append(lc["den"])
+            # Lựa chọn thường đi tới `den`; lựa chọn vào trận đánh KHÔNG có `den`
+            # mà rẽ theo kết quả trận (`tran_dau.thang` / `tran_dau.thua`). Bỏ sót
+            # vế này thì 4 đoạn kết trận của chương 2 bị coi là mồ côi.
+            if lc.get("den"):
+                cho.append(lc["den"])
+            for khoa in ("thang", "thua"):
+                if (lc.get("tran_dau") or {}).get(khoa):
+                    cho.append(lc["tran_dau"][khoa])
     return [d for d in ch["doan"] if d["id"] in tham]
 
 
@@ -74,8 +99,9 @@ def doan_mo_coi(ch: dict, nhom: list[dict]) -> list[dict]:
     """Đoạn không thuộc nhánh nào (liên kết đứt / rác) — để cảnh báo."""
     thuoc = set()
     for n in nhom:
-        if n.get("doan_dau"):
-            thuoc |= {d["id"] for d in doan_theo_nhanh(ch, n["doan_dau"])}
+        dau = doan_dau_cua(ch, n)
+        if dau:
+            thuoc |= {d["id"] for d in doan_theo_nhanh(ch, dau)}
     return [d for d in ch["doan"] if d["id"] not in thuoc]
 
 
@@ -149,12 +175,12 @@ def phan_tich_nhanh(ch: dict, doan: list[dict], doan_dau: str | None):
     duong = [doan_dau]
     cur = doan_dau
     while True:
-        lcs = [l["den"] for l in theo[cur].get("lua_chon", []) if l["den"] in trong]
+        lcs = [j for j in SDN.dich_cua(theo, cur) if j in trong]
         if len(lcs) != 1:
             break
         cur = lcs[0]
         duong.append(cur)
-    lcs_re = [l for l in theo[cur].get("lua_chon", []) if l["den"] in trong]
+    lcs_re = [j for j in SDN.dich_cua(theo, cur) if j in trong]
     if len(lcs_re) < 2:
         return doan, {}, None
 
@@ -165,11 +191,10 @@ def phan_tich_nhanh(ch: dict, doan: list[dict], doan_dau: str | None):
             if i in tham or i not in trong:
                 continue
             tham.add(i)
-            for l in theo[i].get("lua_chon", []):
-                cho.append(l["den"])
+            cho.extend(SDN.dich_cua(theo, i))
         return tham
 
-    tap = [reach(l["den"]) for l in lcs_re]
+    tap = [reach(j) for j in lcs_re]
     nhanh: dict[str, int | None] = {}
     for idx, r in enumerate(tap):
         for i in r:
@@ -183,9 +208,9 @@ def phan_tich_nhanh(ch: dict, doan: list[dict], doan_dau: str | None):
         for d in doan:
             if d["id"] not in tap_ids:
                 continue
-            for l in theo[d["id"]].get("lua_chon", []):
-                if l["den"] in tap_ids:
-                    ch.setdefault(l["den"], set()).add(d["id"])
+            for j in SDN.dich_cua(theo, d["id"]):
+                if j in tap_ids:
+                    ch.setdefault(j, set()).add(d["id"])
         return ch
 
     def gom_song_song(ids):
@@ -211,11 +236,11 @@ def phan_tich_nhanh(ch: dict, doan: list[dict], doan_dau: str | None):
     nhan = {i: v for i, v in nhanh.items() if v is not None}
 
     sd = ["  ".join(duong) + f"   ← rẽ {len(tap)} hướng"]
-    for idx, l in enumerate(lcs_re):
+    for idx, j in enumerate(lcs_re):
         ma = chr(0x2460 + idx)
         nhanh_ids = [d["id"] for d in doan if nhanh.get(d["id"]) == idx]
         goc = "└─" if idx == len(tap) - 1 else "├─"
-        sd.append(f"  {goc} {ma} {l['chu']}")
+        sd.append(f"  {goc} {ma} {SDN.nhan_cua_canh(theo[cur], j)}")
         if nhanh_ids:
             sd.append(f"  │     " + gom_song_song(nhanh_ids))
         else:
@@ -446,9 +471,10 @@ def xuat_index(chuongs: list[dict], nhom: list[dict]) -> str:
     for ch in chuongs:
         H.append(f"<h2>Chương {ch['chuong']} — {html.escape(ch['ten'])}</h2>")
         for n in nhom:
-            if not n.get("doan_dau"):
+            dau = doan_dau_cua(ch, n)
+            if not dau:
                 continue
-            doan = doan_theo_nhanh(ch, n["doan_dau"])
+            doan = doan_theo_nhanh(ch, dau)
             if not doan:
                 continue
             s = slug(n["ma"])
@@ -487,15 +513,20 @@ def main():
         ch = json.load(open(os.path.join(CH_DIR, f), encoding="utf-8"))
         chuongs.append(ch)
         for n in nhom:
-            doan = doan_theo_nhanh(ch, n["doan_dau"])
+            dau = doan_dau_cua(ch, n)
+            if not dau:
+                print(f"  ⚠ Chương {ch['chuong']}: nhánh '{n['ten']}' không khai "
+                      f"điểm mở đầu — bỏ qua")
+                continue
+            doan = doan_theo_nhanh(ch, dau)
             if not doan:
                 continue
             s = slug(n["ma"])
-            md = xuat_md(ch, doan, n["ten"], n["doan_dau"])
+            md = xuat_md(ch, doan, n["ten"], dau)
             open(os.path.join(OUT_DIR, f"chuong{ch['chuong']}-{s}.md"), "w",
                  encoding="utf-8").write(md)
             open(os.path.join(OUT_DIR, f"chuong{ch['chuong']}-{s}.html"), "w",
-                 encoding="utf-8").write(xuat_html(ch, doan, n["ten"], n["doan_dau"]))
+                 encoding="utf-8").write(xuat_html(ch, doan, n["ten"], dau))
             print(f"Chương {ch['chuong']} · nhánh {n['ten']}: {len(doan)} đoạn "
                   f"→ chuong{ch['chuong']}-{s}.md / .html")
         mo_coi = doan_mo_coi(ch, doc_nhom())

@@ -8,6 +8,64 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Chương 2 có bản thảo + sơ đồ nhánh đủ 87/79 đoạn
+
+Sếp: *"bạn hãy đẩy lên github trước để tôi kiểm tra xong rồi hãy tới dàn ý chương"*.
+Bài cũ treo ở `VIEC-CAN-LAM.md`: *"Chương 2 chưa có bản thảo — 166 đoạn không thuộc
+nhánh nào"*. Nay xong.
+
+### Nguyên nhân (đo trước khi sửa)
+
+`tools/export_ban_thao.py` chỉ đọc `doan_dau` của `xuat_than.json` — mà tệp đó chỉ khai
+điểm mở đầu **chương 1**. Cả **166 đoạn** `c2_*` vì thế bị coi là mồ côi. Điểm mở đầu
+đúng đã nằm sẵn trong `chuong1.json` / `chuong2.json` ở khoá `doan_dau_theo_nhom`
+(chương 2: `{"tan_tu": "c2_d01", "mon_phai": "c2_p01"}`) nhưng không ai đọc.
+
+### Lỗi thứ hai, chỉ lộ ra sau khi sửa lỗi đầu
+
+Sau khi nối được nhánh, 4 đoạn vẫn mồ côi: `c2_d27c_thang`, `c2_d27c_thua`,
+`c2_p23c_thang`, `c2_p23c_thua`. Chúng vào bằng **kết quả trận đánh**
+(`lua_chon[].tran_dau.thang` / `.thua`) — loại lựa chọn này **không có `den`**, nên
+mọi chỗ duyệt `lua_chon[].den` đều bỏ sót.
+
+Sửa ở **ba** nơi, không chỉ một:
+
+| Nơi | Trước | Sau |
+|---|---|---|
+| `export_ban_thao.py` · `doan_theo_nhanh` | chỉ `lua_chon.den` | thêm `tran_dau.thang/thua` |
+| `so_do_nhanh.py` · dựng sơ đồ | chỉ `lua_chon.den` | hàm chung `dich_cua()` |
+| `export_ban_thao.py` · `phan_tich_nhanh` | chỉ `lua_chon.den` | dùng lại `dich_cua()` |
+
+Gom về **một** hàm `so_do_nhanh.dich_cua()` để lần sau thêm kiểu liên kết mới chỉ phải
+sửa một chỗ. Kèm `nhan_cua_canh()` để dòng sơ đồ chữ ghi đúng nhãn của nhánh trận.
+
+### Số đo (trước → sau)
+
+| Việc | Trước | Sau |
+|---|---|---|
+| Chương 2 có bản thảo | **không có tệp** | 2 tệp HTML + 2 tệp MD |
+| Đoạn chương 2 trong sơ đồ (tán tu) | 85 | **87** |
+| Đoạn chương 2 trong sơ đồ (môn phái) | 77 | **79** |
+| Điểm rẽ chương 2 | 27 / 26 | 27 / 26 (không đổi) |
+| Cạnh nối chương 2 | 121 / 112 | **124 / 115** |
+| Cảnh báo "mồ côi" khi export | 166 đoạn | **0** |
+
+Lựa chọn vào trận đánh giờ hiện **hai** lối trên sơ đồ, ghi rõ `→ thắng` / `→ thua`
+— trước đây để trơn thì người đọc tưởng đó là hai lựa chọn khác nhau.
+
+### Kiểm chứng
+
+- `python3 tools/export_ban_thao.py` → 34 · 44 · **87** · **79** đoạn, 0 cảnh báo.
+- `grep -c "<section class='doan'"`: chương 2 = **87** / **79**, khớp số nút sơ đồ.
+- Mục lục `docs/luu-tru/ban-thao/index.html` hiện **cả 4** nhánh (trước chỉ 2 nhánh chương 1).
+- `game/_test_api.py`: **579 đạt**, 1 hỏng duy nhất là chốt bàn giao (chính mục này).
+  Thêm **12 test** chặn hồi quy: chương 2 phải có tệp, đủ 27/26 điểm rẽ, mỗi đoạn có
+  `<section>` + id, và **phải có** đoạn kết thua `c2_d27c_thua` / `c2_p23c_thua`.
+
+### Chưa làm
+
+- **Dàn ý chương** — việc kế tiếp sếp dặn.
+
 ## 2026-11-17 · Xưởng ảnh: thêm khối chống nét vỡ (brushwork) vào mọi prompt
 
 Sếp: *"prompt trong xưởng ảnh hiện tại khi vẽ nó không mượt, tôi bổ sung thêm prompt …"*

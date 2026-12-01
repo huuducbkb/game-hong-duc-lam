@@ -2214,24 +2214,38 @@ check("bản lưu cũ: bạc giữ nguyên, linh thạch về 0",
 import re as _re, json as _json2
 _BT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                     "docs", "luu-tru", "ban-thao")
-for _ten, _dau, _so_re in (("tan-tu", "c1_d01", 9), ("mon-phai", "c1_p01", 13)):
-    _f = _os.path.join(_BT, f"chuong1-{_ten}.html")
+# Chương 2 từng KHÔNG có bản thảo: `xuat_than.json` chỉ khai `doan_dau` cho chương 1
+# nên cả 166 đoạn `c2_*` bị coi là mồ côi. Nay điểm mở đầu lấy theo
+# `doan_dau_theo_nhom` của từng chương. Test chặn cả chương 2 biến mất lần nữa.
+_BAN_THAO = [("chuong1", "tan-tu", "c1_d01", 9), ("chuong1", "mon-phai", "c1_p01", 13),
+             ("chuong2", "tan-tu", "c2_d01", 27), ("chuong2", "mon-phai", "c2_p01", 26)]
+for _ch, _ten, _dau, _so_re in _BAN_THAO:
+    _f = _os.path.join(_BT, f"{_ch}-{_ten}.html")
     if not _os.path.exists(_f):
-        check(f"bản thảo {_ten}: có tệp HTML", False, True)
+        check(f"bản thảo {_ch}-{_ten}: có tệp HTML", False, True)
         continue
     _s = open(_f, encoding="utf-8").read()
     _m = _re.search(r'id="sd-data">(.*?)</script>', _s, _re.S)
-    check(f"bản thảo {_ten}: nhúng dữ liệu sơ đồ", bool(_m), True)
+    check(f"bản thảo {_ch}-{_ten}: nhúng dữ liệu sơ đồ", bool(_m), True)
     if not _m:
         continue
     _d = _json2.loads(_m.group(1).replace("<\\/", "</"))
     _re_nut = [n["id"] for n in _d["nut"] if len(n["lc"]) > 1]
-    check(f"bản thảo {_ten}: vẽ đủ {_so_re} điểm rẽ", len(_re_nut), _so_re)
-    check(f"bản thảo {_ten}: bắt đầu đúng đoạn nhánh", _d["dau"], _dau)
-    check(f"bản thảo {_ten}: mỗi đoạn có <section> để nhảy tới",
+    check(f"bản thảo {_ch}-{_ten}: vẽ đủ {_so_re} điểm rẽ", len(_re_nut), _so_re)
+    check(f"bản thảo {_ch}-{_ten}: bắt đầu đúng đoạn nhánh", _d["dau"], _dau)
+    check(f"bản thảo {_ch}-{_ten}: mỗi đoạn có <section> để nhảy tới",
           _s.count("<section class='doan'"), len(_d["nut"]))
-    check(f"bản thảo {_ten}: mọi đoạn đều có id",
+    check(f"bản thảo {_ch}-{_ten}: mọi đoạn đều có id",
           len(_re.findall(r"id='doan-", _s)), len(_d["nut"]))
+
+# Đoạn kết trận vào bằng `tran_dau.thang` / `tran_dau.thua`, KHÔNG có `den`.
+# Bỏ sót vế này thì 4 đoạn kết trận chương 2 rơi khỏi bản thảo.
+for _ch, _ten in (("chuong2", "tan-tu"), ("chuong2", "mon-phai")):
+    _s = open(_os.path.join(_BT, f"{_ch}-{_ten}.html"), encoding="utf-8").read()
+    _m2 = _re.search(r'id="sd-data">(.*?)</script>', _s, _re.S)
+    _ids = {n["id"] for n in _json2.loads(_m2.group(1).replace("<\\/", "</"))["nut"]}
+    _thua = {"tan-tu": "c2_d27c_thua", "mon-phai": "c2_p23c_thua"}[_ten]
+    check(f"bản thảo {_ch}-{_ten}: có đoạn kết thua {_thua}", _thua in _ids, True)
 
 # ---- Bản thảo: nút nổi về đầu trang + link bản thảo trong danh sách bàn giao.
 # Bản thảo dài 22-34 màn hình iPad; thiếu nút là người dùng phải vuốt hàng chục
