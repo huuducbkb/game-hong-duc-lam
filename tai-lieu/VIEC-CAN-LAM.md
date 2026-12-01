@@ -18,6 +18,9 @@
 - [x] Xưởng âm: 2 cảnh `tran_lua_2_hoi` (353 ký tự), `tran_lua_3_hoi` (321) — sếp tự gắn.
 - [x] Đăng ký 2 tên ảnh trong `docs/assets/library/index.json` (cờ `chua_co_anh`).
 - [x] Test: Python **540/541** (chỉ chốt bàn giao), JS **400/400**.
+- [x] **Sửa lỗi sau khi đẩy**: 2 cảnh mới bị **mồ côi** — thêm vào `ASSETS` nhưng
+      quên khai trong `NHOM_CANH`, nên trang Xưởng ảnh **không hiện** (`grep` → 0).
+      Đã gắn vào nhóm `d-tran-lua` + dựng lại trang (`grep` → 9, mồ côi → 0).
 - [ ] **CHƯA có file ảnh/tiếng thật** cho 2 cảnh mới — sếp làm sau.
 
 ## ✅ XONG 2026-11-17 (tiếp 17) — Bỏ hảo cảm số, thay bằng quan hệ + tính cách

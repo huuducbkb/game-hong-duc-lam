@@ -64,6 +64,20 @@ Thêm **2 cảnh mới**, sếp tự gắn ảnh/tiếng sau:
 - Đã đăng ký 2 tên trong `docs/assets/library/index.json` với cờ `chua_co_anh: true`
   để test ảnh đúng và Xưởng biết còn thiếu. **Chưa có file ảnh/tiếng thật.**
 
+### 5. Lỗi phát hiện SAU khi đẩy: 2 cảnh mới vắng mặt trên trang Xưởng ảnh
+
+Thêm vào `ASSETS` là **chưa đủ**. Trang Xưởng ảnh dựng theo `NHOM_CANH` (nhóm cảnh),
+không dựng theo `ASSETS`. Hai cảnh mới không thuộc nhóm nào → **mồ côi**, không hiện.
+
+Đo được: `grep bc_tran_lua_2_hoi docs/xuong/index.html` → **0**; sau khi sửa → **9**.
+Kiểm mồ côi (`asset not in NHOM_CANH`, bỏ `_mau`) → còn **2**; sau khi sửa → **0**.
+
+Sửa: gắn 2 khoá vào nhóm `d-tran-lua`, dựng lại `docs/xuong/index.html`.
+
+Lỗi này do em gây ra: đã đẩy `e5d065b` rồi mới kiểm trang sống, nên bản đầu lên web
+thiếu 2 cảnh. Bài học: thêm asset xong **phải kiểm trang đã dựng**, không chỉ kiểm
+danh sách `ASSETS`.
+
 ### Sửa ở đâu
 
 - `game/chapters/chuong1.json` + `docs/game/du-lieu/chuong1.json` — **76 → 78 đoạn**,
