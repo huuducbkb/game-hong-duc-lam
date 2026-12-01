@@ -6,17 +6,18 @@ Chạy TRƯỚC khi báo xong cho người dùng:
     python3 tools/ban_giao.py --tu HEAD~3     # gộp 3 commit gần nhất
     python3 tools/ban_giao.py --khong-kiem    # in link, không gọi mạng
 
-Người dùng muốn một danh sách **cố định năm link**, không phải link trang đã
-đổi — họ mở đúng năm chỗ đó để làm việc. Script in đúng năm, theo thứ tự:
+Người dùng muốn một danh sách **cố định sáu link**, không phải link trang đã
+đổi — họ mở đúng sáu chỗ đó để làm việc. Script in đúng sáu, theo thứ tự:
 
   1. Xưởng âm thanh
   2. Xưởng ảnh
   3. Xưởng video
   4. Game để chơi
   5. Sơ đồ cốt truyện
+  6. Bản thảo (mục lục, chọn nhánh Tán tu / Môn phái)
 
 Việc script làm:
-1. Dựng URL của năm chỗ đó.
+1. Dựng URL của sáu chỗ đó.
 2. Gọi thử từng URL và báo mã trả về — không gửi link chết cho người dùng.
 3. In link commit của khoảng đang báo.
 4. Nhắc nếu nhật ký / sổ việc chưa được commit cùng phiên.
@@ -61,14 +62,17 @@ def commit_trong_khoang(tu: str | None) -> list[tuple[str, str]]:
     return ra
 
 
-# Năm chỗ người dùng mở để làm việc. Đây là danh sách gửi cuối phiên, không
-# phải "mọi trang vừa đổi" — người dùng đã nói rõ như vậy.
+# Sáu chỗ người dùng mở để làm việc. Đây là danh sách gửi cuối phiên, không
+# phải "mọi trang vừa đổi" — người dùng đã nói rõ như vậy. Mục 6 (bản thảo)
+# thêm 2026-11-17 theo yêu cầu: "sau này ngoài gửi các link tôi yêu cầu thì
+# bổ sung thêm link bản thảo này".
 NAM_LINK = [
     ("Xưởng âm thanh", "xuong-am/"),
     ("Xưởng ảnh", "xuong/"),
     ("Xưởng video", "xuong-video/"),
     ("Game để chơi", "game/"),
     ("Sơ đồ cốt truyện", "nhap/so-do-cot-truyen.html"),
+    ("Bản thảo", "luu-tru/ban-thao/"),
 ]
 
 

@@ -8,6 +8,54 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Bản thảo: nút nổi về đầu trang + link bản thảo thành link thứ 6
+
+Sếp yêu cầu hai việc, và dặn **hỏi trước khi làm**. Em hỏi 4 câu, sếp chốt
+**1A, 2A, 2 nút, 4A** rồi mới sửa.
+
+### Lý do (đo trước khi sửa)
+
+| Trang | Chiều cao | Quy ra iPad dọc |
+|---|---|---|
+| Bản thảo Tán tu | 25.455 px | **21,6 màn hình** |
+| Bản thảo Môn phái | 39.603 px | **33,6 màn hình** |
+
+Trang chỉ có link "← Mục lục bản thảo" ở **trên cùng**. Đang đọc ở đoạn 30 mà muốn về
+đầu thì phải vuốt hơn 30 màn hình → nút nổi là bắt buộc, không phải trang trí.
+
+### Đã làm
+
+| Việc | Chi tiết |
+|---|---|
+| Nút nổi `↑ đầu` + `☰ mục lục` | góc phải dưới, `bottom` có `env(safe-area-inset-bottom)` |
+| Chỉ hiện khi đã cuộn | ngưỡng **600px**; ở đầu trang thì ẩn hẳn (`visibility:hidden`) |
+| Chừa chỗ cuối trang | `.wrap` `padding-bottom: 140px` để nút không đè chữ cuối |
+| Tôn trọng giảm chuyển động | `prefers-reduced-motion` → cuộn tức thì, không mượt |
+| Link thứ 6 trong bàn giao | `NAM_LINK` thêm `("Bản thảo", "luu-tru/ban-thao/")` |
+| Luật trong `AGENTS.md` | đổi **năm → sáu link**, 10 câu đếm số + bảng + khối mẫu |
+
+Chọn **mục lục** `luu-tru/ban-thao/` thay vì thẳng nhánh Tán tu: một link vào được cả
+hai nhánh (phương án 4A sếp chốt).
+
+### Kiểm chứng
+
+- Playwright + chromium, **iPhone dọc 390×844** và **iPad dọc 820×1180**:
+  - mở trang: nút **ẩn**; cuộn 3000: nút **hiện** ✅
+  - bấm `↑` → `scrollY = 0` sau 1,5s, nút tự **ẩn** lại ✅
+  - vị trí: cách mép phải **14px**, cách đáy **14px**, rộng 46px ✅
+  - cuộn hết trang: chữ cuối **nằm trên** nút ở **cả hai** cỡ màn hình (không bị che) ✅
+  - `elementFromPoint` tại tâm nút trả về `nav-len` — nút nằm trên cùng, bấm được ✅
+  - **không lỗi JS**
+- `game/_test_api.py`: **+13 test** (5 nút × 2 trang + 3 link bàn giao).
+  Tổng **563 đạt**, 1 hỏng là test bàn giao (đã xử lý ngay sau đó).
+- `game/_test_engine.js`: **400 đạt, 0 hỏng**.
+- `python3 tools/ban_giao.py --khong-kiem` → in đúng **6 link**, mục Bản thảo ở cuối.
+
+### Chưa làm
+
+- **Chương 2 vẫn chưa có bản thảo** — chờ sếp chốt cách khai `doan_dau` theo chương.
+- **Dàn ý chương** — chưa làm, đúng thứ tự sếp dặn.
+
 ## 2026-11-17 · Bản thảo: sơ đồ nhánh bấm được (thay sơ đồ chỉ vẽ 1 điểm rẽ)
 
 Sếp: *"cái link mục bản thảo đó bạn thiết kế sơ đồ nhánh chi tiết hơn, chọn cách nhánh

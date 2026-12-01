@@ -2,9 +2,31 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-11-17** (bản thảo: sơ đồ nhánh bấm được)
+> Cập nhật lần cuối: **2026-11-17** (bản thảo: nút nổi + link thứ 6)
 
 ---
+
+## ✅ XONG 2026-11-17 (tiếp 20) — Bản thảo: nút nổi + link bản thảo thành link thứ 6
+
+Sếp yêu cầu, dặn **hỏi trước**; em hỏi 4 câu, sếp chốt **1A, 2A, 2 nút, 4A**.
+
+- [x] **Nút nổi** `↑ đầu` + `☰ mục lục` ở góc phải dưới, 2 trang bản thảo.
+      Chỉ hiện khi đã cuộn **> 600px**; chừa `padding-bottom: 140px` để không đè chữ cuối.
+      Tôn trọng `prefers-reduced-motion`.
+- [x] **`tools/ban_giao.py`**: `NAM_LINK` thêm mục 6 `("Bản thảo", "luu-tru/ban-thao/")`.
+      Chú thích đổi **năm → sáu**.
+- [x] **`AGENTS.md`**: bảng link thêm dòng 6, khối mẫu thêm 1 dòng, 10 câu đếm số
+      đổi năm → sáu, kèm ghi chú nguồn gốc để phiên sau không xoá mất.
+- [x] Đo trước khi sửa: bản thảo Tán tu **25.455px (21,6 màn hình)**, Môn phái
+      **39.603px (33,6 màn hình)** — lý do nút nổi là bắt buộc.
+- [x] Kiểm bằng Playwright ở **iPhone 390×844** và **iPad 820×1180**: nút ẩn lúc đầu,
+      hiện khi cuộn, bấm về `scrollY=0`, chữ cuối không bị che, không lỗi JS.
+- [x] Test chặn: **+13 test**. Python **563 đạt**, JS **400 đạt**.
+- [ ] **Chương 2 chưa có bản thảo** — `game/xuat_than.json` chỉ khai `doan_dau` cho
+      chương 1 nên 166 đoạn `c2_*` bị báo "không thuộc nhánh nào". **Chờ sếp chốt**:
+      (A) thêm khoá `doan_dau_theo_chuong` vào `xuat_than.json` — *em nghiêng A*;
+      hay (B) tách mỗi chương một tệp `xuat_than_chuongN.json`.
+- [ ] **Dàn ý chương** — chưa làm, đúng thứ tự sếp dặn.
 
 ## ✅ XONG 2026-11-17 (tiếp 19) — Bản thảo: sơ đồ nhánh bấm được
 

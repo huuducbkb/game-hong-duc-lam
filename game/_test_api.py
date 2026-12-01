@@ -2218,5 +2218,26 @@ for _ten, _dau, _so_re in (("tan-tu", "c1_d01", 9), ("mon-phai", "c1_p01", 13)):
     check(f"bản thảo {_ten}: mọi đoạn đều có id",
           len(_re.findall(r"id='doan-", _s)), len(_d["nut"]))
 
+# ---- Bản thảo: nút nổi về đầu trang + link bản thảo trong danh sách bàn giao.
+# Bản thảo dài 22-34 màn hình iPad; thiếu nút là người dùng phải vuốt hàng chục
+# màn hình mới về được đầu. Test chặn cả hai việc sếp yêu cầu 2026-11-17.
+for _ten in ("tan-tu", "mon-phai"):
+    _s = open(os.path.join(_BT, f"chuong1-{_ten}.html"), encoding="utf-8").read()
+    check(f"bản thảo {_ten}: có nút nổi", 'id="nav-noi"' in _s, True)
+    check(f"bản thảo {_ten}: có nút về đầu trang", 'id="nav-len"' in _s, True)
+    check(f"bản thảo {_ten}: nút mục lục trỏ về index",
+          "href=\"index.html\" aria-label=\"Về mục lục bản thảo\"" in _s, True)
+    check(f"bản thảo {_ten}: nút chỉ hiện khi đã cuộn", "scrollY > 600" in _s, True)
+    check(f"bản thảo {_ten}: chừa chỗ cuối trang cho nút",
+          "padding-bottom:calc(140px" in _s, True)
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from tools.ban_giao import NAM_LINK as _NL
+check("bàn giao: danh sách có 6 link", len(_NL), 6)
+check("bàn giao: link bản thảo nằm cuối",
+      [t for t, _ in _NL][-1], "Bản thảo")
+check("bàn giao: link bản thảo trỏ về mục lục",
+      [d for _, d in _NL][-1], "luu-tru/ban-thao/")
+
 print(f"\n{'='*46}\nKẾT QUẢ: {ok} đạt, {fail} hỏng")
 sys.exit(1 if fail else 0)

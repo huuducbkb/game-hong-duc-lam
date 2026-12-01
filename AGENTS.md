@@ -8,7 +8,7 @@ Người dùng chỉ có **Safari (iPad/iPhone), KHÔNG có terminal** → mọi
 ## 0️⃣ TRƯỚC KHI BÁO XONG — chạy ba bước, không bỏ bước nào
 
 Đây là mục **đầu tiên** vì đây là chỗ hay hỏng nhất: tôi đã quên gửi danh sách
-năm link **hai lần** (2026-11-27 và 2026-11-28), dù luật đã nằm trong file này.
+sáu link **hai lần** (2026-11-27 và 2026-11-28), dù luật đã nằm trong file này.
 Bước cuối mà chỉ dựa vào trí nhớ thì sẽ quên lại.
 
 **Việc chính xong KHÔNG phải là xong phiên.** Còn đúng ba bước, theo thứ tự:
@@ -18,10 +18,10 @@ Bước cuối mà chỉ dựa vào trí nhớ thì sẽ quên lại.
 # 2. Cập nhật:    tai-lieu/VIEC-CAN-LAM.md  (việc mới + lệnh kiểm)
 # 3. Kiểm rồi mới báo xong:
 python3 tools/kiem_ban_giao.py --cay    # thiếu bàn giao → exit 1, chưa được báo
-python3 tools/ban_giao.py --tu HEAD~N   # in NĂM LINK, gọi thử từng cái
+python3 tools/ban_giao.py --tu HEAD~N   # in SÁU LINK, gọi thử từng cái
 ```
 
-Rồi **gửi nguyên năm link** trong câu trả lời cuối. Chi tiết + mẫu khối link:
+Rồi **gửi nguyên sáu link** trong câu trả lời cuối. Chi tiết + mẫu khối link:
 xem mục **🔁 BÀN GIAO** ở dưới.
 
 **Ba chốt chặn đã có, đừng tháo:**
@@ -30,7 +30,7 @@ xem mục **🔁 BÀN GIAO** ở dưới.
 |---|---|
 | `tools/kiem_ban_giao.py` | Kiểm cây làm việc **và** commit có kèm `NHAT-KY.md` + `VIEC-CAN-LAM.md` |
 | `game/_test_api.py` khối **BG** | `python3 game/_test_api.py` **hỏng** nếu quên bàn giao — chặn trước khi báo xong |
-| `.githooks/post-commit` | Sau mỗi commit tự in khối năm link. Bật một lần mỗi máy: `git config core.hooksPath .githooks` |
+| `.githooks/post-commit` | Sau mỗi commit tự in khối sáu link. Bật một lần mỗi máy: `git config core.hooksPath .githooks` |
 
 ## 📓 ĐỌC TRƯỚC KHI LÀM GÌ: `tai-lieu/NHAT-KY.md`
 
@@ -90,7 +90,7 @@ kèm **lệnh đo được** để phiên sau biết khi nào xong.
 **3. Chạy `python3 tools/ban_giao.py --tu HEAD~N`** rồi **gửi nguyên danh sách link
 cho người dùng trong câu trả lời cuối**. Đây là bước hay bị quên nhất.
 
-Danh sách là **năm link cố định**, đúng thứ tự này, không phải "mọi trang vừa đổi":
+Danh sách là **sáu link cố định**, đúng thứ tự này, không phải "mọi trang vừa đổi":
 
 | # | Tên | Đường dẫn |
 |---|---|---|
@@ -99,15 +99,20 @@ Danh sách là **năm link cố định**, đúng thứ tự này, không phải
 | 3 | Xưởng video | `xuong-video/` |
 | 4 | Game để chơi | `game/` |
 | 5 | Sơ đồ cốt truyện | `nhap/so-do-cot-truyen.html` |
+| 6 | Bản thảo | `luu-tru/ban-thao/` |
 
-Người dùng đã nói rõ: họ mở đúng năm chỗ đó để làm việc, nên gửi link trang khác
-là trả lời sai câu hỏi. Script đã in sẵn năm link kèm mã HTTP.
+Người dùng đã nói rõ: họ mở đúng sáu chỗ đó để làm việc, nên gửi link trang khác
+là trả lời sai câu hỏi. Script đã in sẵn sáu link kèm mã HTTP.
+
+> Mục **6 · Bản thảo** thêm ngày 2026-11-17 theo yêu cầu trực tiếp: *"sau này ngoài
+> gửi các link tôi yêu cầu thì bổ sung thêm link bản thảo này"*. Trước đó danh sách
+> có năm link. Đừng bỏ mục 6 khi dọn lại file này.
 
 ```bash
 python3 tools/ban_giao.py --tu HEAD~3   # N = số commit của phiên này
 ```
 
-Script in ra: **năm link cố định** (gọi thử từng cái), link commit trên GitHub, và
+Script in ra: **sáu link cố định** (gọi thử từng cái), link commit trên GitHub, và
 cảnh báo nếu nhật ký / sổ việc chưa được commit. Script thoát mã 1 khi còn cảnh báo
 — nghĩa là **bàn giao chưa xong**. Link nào trả mã khác 200 thì in kèm ⚠, đừng gửi
 link đó như thể nó sống.
@@ -115,7 +120,7 @@ link đó như thể nó sống.
 ### Gửi link là bắt buộc, không phải tuỳ chọn
 
 Người dùng không mở được terminal để tự tìm trang. Không gửi link nghĩa là họ không
-kiểm chứng được gì. Cuối mỗi phiên, câu trả lời **phải** có đủ năm link, dạng:
+kiểm chứng được gì. Cuối mỗi phiên, câu trả lời **phải** có đủ sáu link, dạng:
 
 ```
 **Xưởng âm thanh** — https://huuducbkb.github.io/game-hong-duc-lam/xuong-am/
@@ -123,9 +128,10 @@ kiểm chứng được gì. Cuối mỗi phiên, câu trả lời **phải** c�
 **Xưởng video** — https://huuducbkb.github.io/game-hong-duc-lam/xuong-video/
 **Game để chơi** — https://huuducbkb.github.io/game-hong-duc-lam/game/
 **Sơ đồ cốt truyện** — https://huuducbkb.github.io/game-hong-duc-lam/nhap/so-do-cot-truyen.html
+**Bản thảo** — https://huuducbkb.github.io/game-hong-duc-lam/luu-tru/ban-thao/
 ```
 
-Đừng gửi link chưa gọi thử. Gửi đủ năm, kể cả phiên chỉ sửa một chỗ — người dùng
+Đừng gửi link chưa gọi thử. Gửi đủ sáu, kể cả phiên chỉ sửa một chỗ — người dùng
 dùng danh sách này như bảng điều khiển, không phải như báo cáo thay đổi.
 
 ### Đừng dựa vào ngày để kiểm bàn giao

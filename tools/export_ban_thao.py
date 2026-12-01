@@ -328,7 +328,49 @@ p{margin:0 0 15px;text-align:justify}
 hr{border:0;border-top:1px dashed var(--edge);margin:30px 0}
 a{color:var(--seal)}
 .back{display:inline-block;margin-bottom:20px;font-size:14px}
+
+/* Nút nổi: bản thảo dài 22-34 màn hình iPad, phải có đường về nhanh. */
+.nav-noi{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  z-index:50;display:flex;flex-direction:column;gap:9px;
+  opacity:0;visibility:hidden;transform:translateY(8px);
+  transition:opacity .22s ease,transform .22s ease,visibility .22s}
+.nav-noi.hien{opacity:1;visibility:visible;transform:none}
+.nav-noi a{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;text-decoration:none;font-size:19px;line-height:1;
+  color:var(--seal);background:rgba(255,253,246,.94);
+  border:1px solid rgba(168,53,42,.34);box-shadow:0 2px 10px rgba(40,34,26,.18);
+  -webkit-tap-highlight-color:transparent}
+.nav-noi a:active{background:rgba(168,53,42,.14)}
+.nav-noi a .chu{font-size:9px;letter-spacing:.3px;font-weight:600}
+.nav-noi .len{flex-direction:column;gap:1px;font-size:16px}
+@media (prefers-reduced-motion:reduce){.nav-noi{transition:none}}
+/* Chừa chỗ cho hai nút nổi ở cuối trang, kể cả trên iPhone hẹp. */
+.wrap{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
 """ + SDN.CSS_SD
+
+
+NAV_NOI = """
+<div class="nav-noi" id="nav-noi">
+  <a class="len" href="#top" id="nav-len" aria-label="Về đầu trang">↑<span class="chu">đầu</span></a>
+  <a href="index.html" aria-label="Về mục lục bản thảo">☰<span class="chu">mục lục</span></a>
+</div>
+<script>
+(function(){
+  var hop = document.getElementById('nav-noi');
+  var nut = document.getElementById('nav-len');
+  function cap(){
+    hop.classList.toggle('hien', window.scrollY > 600);
+  }
+  window.addEventListener('scroll', cap, {passive: true});
+  nut.addEventListener('click', function(e){
+    e.preventDefault();
+    var muot = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top: 0, behavior: muot ? 'smooth' : 'auto'});
+  });
+  cap();
+})();
+</script>
+"""
 
 
 def xuat_html(ch: dict, doan: list[dict], ten_nhanh: str | None = None,
@@ -387,6 +429,7 @@ def xuat_html(ch: dict, doan: list[dict], ten_nhanh: str | None = None,
             H.append("<div class='het'>— HẾT CHƯƠNG —</div>")
         H.append("</section>")
         H.append("<hr>")
+    H.append(NAV_NOI)
     H.append("</div></body></html>")
     return "\n".join(H)
 
