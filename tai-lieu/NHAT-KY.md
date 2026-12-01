@@ -8,6 +8,73 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Chương 1 `c1_d16` — sếp bắt lỗi đoạn thoại Hàn Lập
+
+Sếp dán nguyên đoạn và hỏi 3 điều. Em tra ra đoạn là **`c1_d16`** (Chương 1, nhánh tán tu,
+"Đối thoại với Hàn Lập").
+
+### Đoạn có **6 `bien_the` phủ hết 6 mức hảo cảm** → `ke` gốc là **mã chết**
+
+Sếp đọc bản `người dưng` (hảo cảm 0–10, vì Chương 1 chỉ tặng tối đa **+10** → không bao giờ
+lên tới `thân thiết`/`tri kỷ`). Nguyên văn sếp dán khớp **100%** bản `người dưng`.
+
+### ✅ Lỗi A (câu gãy ngữ pháp) — ĐÃ SỬA
+
+`"một kẻ lang thang **nơi** ta"` → `"một kẻ lang thang **như** ta"` — **6/6 bản**.
+
+Lỗi này **đợt 2 đã biết** (commit `7635985`, mục N6: *"d16 câu gãy: một kẻ lang thang nơi
+ta"*) nhưng **chỉ sửa `ke` gốc** — mà `ke` gốc là mã chết. Y hệt cái bẫy `c2_p24` đợt 3.
+Đây là **lần thứ hai** cùng một kiểu lỗi. Bài học: **đoạn có đủ 6 `bien_the` thì sửa `ke`
+gốc là vô nghĩa.**
+
+Kiểm: `'lang thang nơi ta'` còn **0** · `'lang thang như ta'` = **7** (6 biến thể + 1 gốc)
+
+### ⏳ Lỗi B ("cứu" ↔ "giữ") — CHƯA SỬA, đang chờ sếp chốt
+
+Sếp đề nghị `"cứu được mạng mình"` → `"giữ được mạng mình"`. Em **đồng ý sếp đúng**, và
+tìm được **hai** lý do (mạnh hơn lý do sếp nêu):
+
+1. **"Cứu" là từ của người chơi, không phải của Hàn Lập.** Ở `c1_d12` chính người chơi
+   *"cứu được vài mạng người"*. Hàn Lập chưa hề thấy việc đó — hắn đứng sau hậu sơn
+   (`c1_d15`). Hắn không thể biết để khen.
+2. **Trong cảnh này chẳng ai cứu ai.** Không có đánh nhau, không có ai gặp nạn. "Cứu được
+   mạng mình" là câu rỗng — đúng như sếp cảm.
+
+Đề xuất: `"Đêm nay, ngươi **giữ** được mạng mình"` — nghĩa "sống sót qua đêm nay", khớp
+đúng cảnh, và **giữ nguyên** được vế sau *"Đừng lấy đó làm quen"*.
+
+Phạm vi nếu sửa: **7 chỗ** (`ke` gốc + 6 `bien_the`).
+
+### ⏳ Lỗi C — em phát hiện thêm, CHƯA SỬA, chờ sếp chốt
+
+`bt[thân thiết]` có câu: *"**Ngươi cứu ta** một lần, ta không hỏi thêm."* — **đảo ngược
+hoàn toàn** so với 6 bản còn lại (người chơi cứu Hàn Lập). Trong cả Chương 1 nhánh `d`,
+**không có đoạn nào** người chơi cứu Hàn Lập. Đây là mâu thuẫn thật.
+
+Nhưng: Chương 1 chỉ tặng tối đa **+10** hảo cảm → `thân thiết` (cần 50–79) **không bao giờ
+tới được**. Nên câu này hiện là **mã chết**. Sửa hay không là quyết định của sếp.
+
+### Hai câu thoại sếp nói "đọc không hiểu"
+
+**Câu 1:** *"Người ở đây chỉ nhìn thấy một kẻ lang thang như ta… Còn ngươi… nhìn thấy gì
+khác."* — Lỗi **A** đã làm câu gãy. Sửa xong đọc được. Nhưng còn một chỗ **lệch mạch**:
+câu này là **câu hỏi**, mà ngay sau đó *"Hắn không hỏi thêm"* — phải là **"Hắn không nói
+thêm"** (chính hắn vừa hỏi, không phải người chơi). **Chờ sếp chốt.**
+
+**Câu 2:** *"Ngươi cứu được mạng mình"* — Lỗi **B**.
+
+### Đã đổi file
+
+- `game/chapters/chuong1.json` + `docs/game/du-lieu/chuong1.json` — **md5 khớp**
+  (`89276b44e098a533182731c4178d1396`)
+- Chương 1 **không có máy sinh** trong `tools/` → chỉ sửa JSON.
+
+### Số đo
+
+- **Python 523/523**, **JS 396/396**
+- `c1_d16`: 6 `bien_the` + `ke` gốc = **7 bản**, `nơi ta` → `như ta` **6/6**
+- Chương 1 không có đoạn tương ứng ở nhánh tông môn (chỉ `c1_d16`)
+
 ## 2026-11-17 · Đợt 4 — rà soát Chương 2 nhánh tán tu (`c2_d*`)
 
 Sếp duyệt **lỗi 1 = có**, **lỗi 2 = phương án (c)**.
