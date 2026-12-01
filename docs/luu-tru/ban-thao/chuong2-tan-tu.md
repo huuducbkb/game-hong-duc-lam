@@ -1392,7 +1392,7 @@ Ta chạy tới khi hết dốc, rồi ta ngồi xuống và nôn. Hai tay ta ru
 
 Ta lùi vào chỗ hẹp nhất của khe.
 
-Đó là việc duy nhất một kẻ tầng hai làm được trước ba kẻ tầng ba: chọn đất đánh. Trong khe, chúng không vây được ta. Chúng chỉ vào được một người một lúc.
+Đó là việc duy nhất một kẻ *[cảnh giới của người chơi]* làm được trước ba kẻ mạnh hơn: chọn đất đánh. Trong khe, chúng không vây được ta. Chúng chỉ vào được một người một lúc.
 
 Tên thứ nhất chui vào. Hắn phải cúi. Hắn phải bỏ thanh đao dài lại phía ngoài — trong khe ấy, đao dài là của ta.
 

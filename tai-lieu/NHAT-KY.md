@@ -8,6 +8,69 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Tiêu chí #21 + bảng canon thế giới + công cụ quét câu tuyệt đối
+
+Sếp ra lệnh **"cả a b c"** sau khi chốt câu *"linh khí đậm thế này từ khi còn sống"* là
+lỗi **MỚI**, không khớp 20 tiêu chí cũ.
+
+### (a) Tiêu chí #21 — `tai-lieu/20-TIEU-CHI.md`
+
+> **#21. Nhân vật khẳng định một sự thật của thế giới trái/không có căn cứ trong canon.**
+
+Giữ nguyên tên file `20-TIEU-CHI.md` để không gãy đường dẫn; header đã đổi thành
+"21 tiêu chí". Bước 3 của quy trình trước đây gọi `kiem_chuong.py` — **file không tồn
+tại** — nay thay bằng `tools/kiem_tuyet_doi.py`.
+
+### (b) Bảng thiết lập thế giới — `tai-lieu/CANON-THE-GIOI.md`
+
+Gom về một chỗ: tầng cảnh giới theo chương/nhánh, độ đậm linh khí từng vùng, giá
+linh thạch, danh sách yêu thú. Mọi câu tuyệt đối rủi ro CAO phải truy về **một dòng**
+trong file này.
+
+**Agent viết sai một dòng rồi tự bắt được:** ghi trần nhánh `mon_phai` là *tầng ba*,
+nhưng nguyên văn `c1_p12` là **"Luyện Khí tầng hai"**. Đã sửa. Đây đúng là lỗi #21 do
+chính agent gây ra — bằng chứng tiêu chí này cần thiết.
+
+### (c) Công cụ quét — `tools/kiem_tuyet_doi.py`
+
+Quét chương 1–2: **74 câu tuyệt đối** (CAO 4 · VỪA 12 · THẤP 58). Lần chạy đầu **không
+bắt được** câu lỗi cũ; đã vá regex, nay bắt cả `chưa …`, `từ khi còn sống` (câu cũ) và
+`hơn … từng` (câu mới). Thoát mã 1 khi còn câu CAO thiếu dẫn chứng — đã kiểm bằng
+cách xoá thử một mục: đỏ đúng như mong đợi.
+
+Dẫn chứng điền vào `tai-lieu/tuyet-doi-da-duyet.json`: 4/4 câu CAO đã có, mỗi câu ghi
+`ly_do` + dòng canon chống lưng.
+
+### Lỗi thật thứ hai, lộ ra khi chạy #21
+
+`c2_d22c_2` viết cứng **"một kẻ tầng hai … trước ba kẻ tầng ba"**. Nhưng người chơi
+nhánh `tan_tu` **vào chương 2 ở tầng 3** (đột phá ở `c1_d10`, cày thêm 30 ngày) — mô
+phỏng 30 ván: **25 ván tầng 3, 5 ván tầng 2**. Tức câu này sai với **5/6 người chơi**,
+và sai cả logic (ba kẻ tầng ba không còn "mạnh hơn" một kẻ tầng ba).
+
+| | Câu |
+|---|---|
+| Cũ | "việc duy nhất một kẻ **tầng hai** làm được trước ba kẻ **tầng ba**…" |
+| Mới | "việc duy nhất một kẻ **{canh_gioi}** làm được trước ba kẻ **mạnh hơn**…" |
+
+Đã port **cả hai** bản (`game/chapters/` + `docs/game/du-lieu/`), md5 khớp
+`fa430d9e42a0667851268f4b7892d56d`. Kiểm render ở tầng 2/3/6: cả ba đều đúng.
+
+**Test:** Python **579 đạt / 0 hỏng**, JS **400 đạt / 0 hỏng**. Dựng lại 4 đầu ra.
+`kiem_tuyet_doi.py` thoát 0.
+
+### Tự thú: một dòng canon do agent viết sai rồi tự bắt được
+
+`CANON-THE-GIOI.md` từng khen `c2_d22c_2` là *"đã làm đúng"* — trong khi chính đoạn
+ấy đang viết cứng *"kẻ tầng hai"* và là chỗ có lỗi. Đã sửa lời ghi chú, giữ nguyên
+vết để phiên sau thấy. Bài học: **không dẫn chứng canon bằng một đoạn chưa kiểm**.
+
+### Còn treo (chưa sửa, chờ sếp)
+
+`c2_d24b`: tà tu *"thấp nhất cũng tầng năm"*. `c2_d22c_0`: ba kẻ đi bắt là *"một
+tầng bốn, hai tầng ba"*. Cùng một cốc, cùng bắt lô đỉnh → mâu thuẫn. Hai cách xử:
+ba kẻ đêm đó **không phải** Hắc Sát Giáo, hoặc hạ mốc "thấp nhất tầng năm".
+
 ## 2026-11-17 · Sửa canon `c2_p06`: Thái Nam Cốc là linh khí loãng, không phải đậm
 
 Sếp bắt lỗi: *"chổ tuyết cơ cảm thấy linh khí nồng đậm dù lúc nàng còn sống thì vô lý"*

@@ -1,0 +1,29 @@
+{
+  "ghi_chu": "Dẫn chứng cho câu tuyệt đối — xem tools/kiem_tuyet_doi.py và tiêu chí #21. Mỗi mục: 'doan' = mã đoạn, 'trich' = đoạn trích phải nằm nguyên trong câu thật, 'ly_do' = vì sao câu đúng, 'canon' = dòng trong CANON-THE-GIOI.md chống lưng.",
+  "cau": [
+    {
+      "doan": "c2_d11",
+      "trich": "Cái chợ đó là hồng trần đậm nhất ngươi từng gặp.",
+      "ly_do": "'Hồng trần' là chuyện người, không phải độ đậm linh khí. Hội chợ tán tu là chỗ đông người phàm nhất trong cả truyện — câu này nói về mật độ người, không mâu thuẫn với việc linh khí ở đây loãng.",
+      "canon": "CANON-THE-GIOI §1 — Thái Nam Sơn Cốc: linh khí Loãng, tán tu Luyện Khí kỳ tụ về đông"
+    },
+    {
+      "doan": "c2_d18",
+      "trich": "người duy nhất ở đây dám nói thẳng giá của từng thứ",
+      "ly_do": "Vạn Tiểu Sơn là tán tu lớn tuổi, kiêu ngạo, Luyện Khí tầng 8 — mạnh nhất trong đám tán tu Luyện Khí thấp ở hội chợ. 'Duy nhất dám nói thẳng giá' là nói về tính cách, không phải về cảnh giới hay linh khí.",
+      "canon": "CANON-THE-GIOI §2 — Vạn Tiểu Sơn: Luyện Khí tầng 8, kiêu ngạo"
+    },
+    {
+      "doan": "c2_p06",
+      "trich": "Loãng hơn động phủ ta từng ở rất nhiều.",
+      "ly_do": "Tuyết Cơ từng sống ở Hợp Hoan Tông — tông môn lớn có linh mạch. Thái Nam Cốc là hội chợ tán tu Luyện Khí kỳ nên linh khí loãng hơn. Câu này ĐÚNG và chính là câu đã sửa từ 'đậm thế này' (lỗi cũ).",
+      "canon": "CANON-THE-GIOI §1 — tông môn lớn: Đậm; Thái Nam sơn: Loãng, kém xa tông môn"
+    },
+    {
+      "doan": "c2_p15",
+      "trich": "người duy nhất ở đây dám nói thẳng giá của từng thứ",
+      "ly_do": "Cùng một câu với c2_d18, bản nhánh môn phái. Cùng dẫn chứng.",
+      "canon": "CANON-THE-GIOI §2 — Vạn Tiểu Sơn: Luyện Khí tầng 8, kiêu ngạo"
+    }
+  ]
+}

@@ -2,9 +2,37 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-11-17** (sửa canon linh khí Thái Nam Cốc)
+> Cập nhật lần cuối: **2026-11-17** (tiêu chí #21 + canon thế giới + quét câu tuyệt đối)
 
 ---
+
+## ✅ XONG 2026-11-17 (tiếp 24) — Tiêu chí #21, canon thế giới, quét câu tuyệt đối
+
+Sếp ra lệnh **"cả a b c"** sau khi chốt câu *"linh khí đậm thế này từ khi còn sống"*
+là lỗi **MỚI** (không khớp 20 tiêu chí cũ).
+
+- [x] **(a)** `tai-lieu/20-TIEU-CHI.md`: thêm **#21 — nhân vật khẳng định một sự thật
+      của thế giới trái/không có căn cứ trong canon**. Header → "21 tiêu chí". Giữ tên
+      file cũ để không gãy đường dẫn. Bước 3 quy trình bỏ `kiem_chuong.py` (**không tồn
+      tại**) → `tools/kiem_tuyet_doi.py`.
+- [x] **(b)** `tai-lieu/CANON-THE-GIOI.md`: bảng thiết lập thế giới (tầng theo
+      chương/nhánh, độ đậm linh khí từng vùng, giá linh thạch, danh sách yêu thú).
+      **Đã sửa lỗi canon do agent tự viết**: trần `mon_phai` là **tầng hai** (nguyên văn
+      `c1_p12`), không phải tầng ba.
+- [x] **(c)** `tools/kiem_tuyet_doi.py`: quét chương 1–2 ra **74 câu tuyệt đối**
+      (CAO 4 · VỪA 12 · THẤP 58). Regex đã vá để bắt cả câu lỗi cũ. Thoát mã 1 khi
+      thiếu dẫn chứng — đã kiểm bằng cách xoá thử.
+- [x] `tai-lieu/tuyet-doi-da-duyet.json`: dẫn chứng **4/4 câu CAO**, mỗi câu có
+      `ly_do` + dòng canon.
+- [x] **Lỗi thật #2**: `c2_d22c_2` viết cứng "kẻ tầng hai … ba kẻ tầng ba", nhưng nhánh
+      `tan_tu` vào chương 2 ở **tầng 3** (25/30 ván). Đổi sang `{canh_gioi}` + "ba kẻ
+      mạnh hơn". Port **cả hai** bản, md5 khớp.
+- [x] Test: Python **579/0**, JS **400/0**. Dựng lại 4 đầu ra.
+- [ ] **CÒN TREO — cần sếp quyết**: `c2_d24b` nói tà tu *"thấp nhất cũng tầng
+      năm"*, nhưng ba kẻ bắt người ở `c2_d22c_0` là *"một tầng bốn, hai tầng ba"*.
+      Hai cách: (i) chốt ba kẻ đêm đó **không phải** Hắc Sát Giáo, hoặc (ii) hạ mốc
+      "thấp nhất tầng năm" xuống. **Chưa sửa gì.**
+- [ ] **Dàn ý chương** — việc kế tiếp.
 
 ## ✅ XONG 2026-11-17 (tiếp 23) — Sửa canon linh khí Thái Nam Cốc
 
