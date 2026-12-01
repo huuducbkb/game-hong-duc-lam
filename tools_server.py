@@ -27,23 +27,38 @@ UI_DIR = f"{ROOT}/assets/ui"
 SCENE_DIR = f"{ROOT}/assets/scene"
 FIELDS = ["OPENROUTER_API_KEY", "geminikey", "geminikey1", "geminikey2", "geminikey3"]
 
+# Khối chống nét vỡ — dùng CHUNG cho mọi prompt xưởng ảnh (cả mực đen lẫn điểm màu).
+# Đặt ngay sau câu mở đầu, không để cuối prompt: một số máy vẽ cắt bớt đuôi prompt dài
+# và sẽ bỏ mất đoạn này nếu nó nằm cuối.
+NET_CO = (
+    "CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, "
+    "organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó "
+    "paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered "
+    "strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, "
+    "no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — "
+    "nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, "
+    "well-defined edges. "
+)
+
 STYLE_GOC = (
-    "Traditional East Asian ink wash painting (shui-mo / thủy mặc) on smooth handmade mulberry (dó) paper. "
-    "Monochrome black ink with subtle warm cream and pale sepia paper tones, clean controlled brushwork, "
-    "generous empty negative space (liubai), "
-    "minimal and elegant ancient Chinese hanging-scroll aesthetic, muted and calm. "
+    "Traditional East Asian ink wash painting (shui-mo / thủy mặc) on smooth handmade mulberry (dó) "
+    "paper: monochrome black ink with subtle warm cream and pale sepia paper tones, in the style of "
+    "an ancient hanging scroll with generous empty negative space (liubai), minimal and elegant, "
+    "muted and calm. " + NET_CO
 )
 # 彩墨 (cǎi-mò) — thủy mặc ĐIỂM MÀU: vẫn chủ đạo mực đen trên giấy dó, chỉ phủ thêm
 # vài mảng màu trầm. Dùng cho ảnh truyện/nhân vật (không dùng cho ảnh giao diện).
 MAU_GOC = (
     "Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: "
-    "an ink-wash picture still dominated by black ink and bare pale dó paper, with only a few restrained, "
-    "muted washes of soft colour laid over the ink. Keep the brushwork clean and controlled with crisp, "
-    "well-defined edges, and the generous empty negative space (liubai) of an ancient "
-    "hanging scroll. Use a small desaturated palette — soft indigo and slate blue for sky and water, jade "
-    "and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for "
-    "cloth, and a single restrained accent of vermilion or ember orange for fire and lamps. Never bright, "
-    "never saturated, never a full-colour painting: most of the image must remain black ink and bare paper. "
+    "an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, "
+    "muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with "
+    "generous empty negative space (liubai). " + NET_CO +
+    "Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive "
+    "green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, "
+    "and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood "
+    "spatter. Never bright, "
+    "never saturated, never a full-colour painting: most of the image must remain black ink and bare "
+    "paper. "
 )
 NO_TEXT = (
     "IMPORTANT: absolutely no text, no letters, no numbers, no calligraphy, no signature, "

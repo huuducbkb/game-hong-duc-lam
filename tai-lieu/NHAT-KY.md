@@ -8,6 +8,49 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Xưởng ảnh: thêm khối chống nét vỡ (brushwork) vào mọi prompt
+
+Sếp: *"prompt trong xưởng ảnh hiện tại khi vẽ nó không mượt, tôi bổ sung thêm prompt …"*
+rồi chốt: *"bạn chỉ sửa prompt trong xưởng ảnh thôi là được"*.
+
+### Lỗi tìm được (đo trước khi sửa)
+
+Khối phong cách chung chỉ có `clean controlled brushwork` và `crisp, well-defined edges`.
+Quét từng cụm chống lỗi: **thiếu cả 9 cụm** — `continuous`, `organic`, `tapered`,
+`no jagged`, `sawtooth`, `stair-step`, `dither`, `no speckles`, `hand-painted`.
+Hai câu cũ quá yếu, AI không hiểu là "cấm nét răng cưa" → vẽ ra mảng vỡ khối.
+
+### Đã làm
+
+| Việc | Chi tiết |
+|---|---|
+| Khối mới `NET_CO` | 568 ký tự, đúng đoạn sếp bổ sung |
+| Nối vào **cả hai** khối | `STYLE_GOC` (8 ảnh giao diện) **và** `MAU_GOC` (141 ảnh truyện/NV) |
+| Bỏ 2 câu yếu cũ | `clean controlled brushwork` trùng ý với câu mạnh mới |
+| Đặt **trước** mô tả cảnh | vị trí 326 so với 1402 — máy vẽ cắt đuôi prompt dài không bỏ mất |
+| Palette vermilion nới ra | `only for fire, lamps, the candle flame and blood spatter` — nếu chỉ để "máu và nến" thì cảnh **trấn cháy** mất màu lửa |
+| **Không** đụng xưởng video | `tools/xuong_video.py` dùng `STYLE_VIDEO` riêng — kiểm: không lây |
+
+`MAU_GOC` 781 → **1.280** ký tự; `STYLE_GOC` 320 → **866**.
+
+### Kiểm chứng
+
+- **149/149** prompt xưởng ảnh có `CRITICAL brushwork`; thiếu **0**.
+- Môn phái 36/36, chương 2 70/70 — mọi module nối `STYLE_MAU` đều nhận khối mới.
+- Trang xưởng dựng lại: **198/198** `<textarea>` chứa khối mới, thiếu **0**.
+- Prompt gộp cả nhóm chỉ chứa khối **1 lần** (không lặp 7 lần), dài 5.831 ký tự.
+- `python3 tools/kiem_prompt_anh.py` → **SACH**.
+- `game/_test_api.py`: **+4 test** chặn (2 khối đều có, mọi prompt có, đứng trước mô tả
+  cảnh). Tổng **567 đạt**; 1 hỏng duy nhất là test bàn giao, đã xử lý ngay sau.
+- `game/_test_engine.js`: **400 đạt, 0 hỏng**.
+
+### Chưa làm — quan trọng
+
+- **70 ảnh đã vẽ vẫn là ảnh cũ.** Sửa prompt **không chữa được ảnh đã ra lò**; muốn thấy
+  nét mượt phải **vẽ lại**. 79 ảnh còn lại sẽ tự dùng prompt mới.
+- **Chương 2 vẫn chưa có bản thảo** — chờ sếp chốt cách khai `doan_dau` theo chương.
+- **Dàn ý chương** — chưa làm, đúng thứ tự sếp dặn.
+
 ## 2026-11-17 · Bản thảo: nút nổi về đầu trang + link bản thảo thành link thứ 6
 
 Sếp yêu cầu hai việc, và dặn **hỏi trước khi làm**. Em hỏi 4 câu, sếp chốt

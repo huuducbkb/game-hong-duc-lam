@@ -2,9 +2,31 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-11-17** (bản thảo: nút nổi + link thứ 6)
+> Cập nhật lần cuối: **2026-11-17** (xưởng ảnh: khối chống nét vỡ)
 
 ---
+
+## ✅ XONG 2026-11-17 (tiếp 21) — Xưởng ảnh: khối chống nét vỡ vào mọi prompt
+
+Sếp: *"prompt trong xưởng ảnh hiện tại khi vẽ nó không mượt"* → chốt **chỉ sửa xưởng ảnh**.
+
+- [x] **`tools_server.py`**: thêm `NET_CO` (568 ký tự) — nét liền, tự nhiên, vuốt nhọn;
+      cấm vỡ khối / dither / dot matrix / pixel / răng cưa / bậc thang / đốm / loang.
+- [x] Nối vào **cả** `STYLE_GOC` (8 ảnh giao diện) **và** `MAU_GOC` (141 ảnh truyện/NV).
+      Bỏ 2 câu yếu cũ (`clean controlled brushwork`) vì trùng ý và làm loãng câu mạnh.
+- [x] Đặt khối **trước** mô tả cảnh (vị trí 326 < 1402) — máy vẽ cắt đuôi prompt dài
+      không bỏ mất.
+- [x] Palette vermilion nới: `fire, lamps, candle flame and blood spatter` — giữ màu lửa
+      cho cảnh trấn cháy.
+- [x] **Không** đụng `tools/xuong_video.py` (dùng `STYLE_VIDEO` riêng — đã kiểm không lây).
+- [x] Dựng lại `docs/xuong/index.html`: **198/198** khối prompt có khối mới.
+- [x] Test chặn **+4**; Python **567 đạt**, JS **400 đạt**; `kiem_prompt_anh.py` → **SACH**.
+- [ ] **70 ảnh đã vẽ vẫn là ảnh cũ** — sửa prompt không chữa được ảnh đã ra lò. Muốn thấy
+      nét mượt phải **vẽ lại**. 79 ảnh còn lại tự dùng prompt mới. *Chờ sếp quyết có vẽ
+      lại 70 ảnh cũ hay không.*
+- [ ] **Chương 2 chưa có bản thảo** — chờ sếp chốt: (A) thêm `doan_dau_theo_chuong` vào
+      `xuat_than.json` *em nghiêng A*; hay (B) tách tệp `xuat_than_chuongN.json`.
+- [ ] **Dàn ý chương** — chưa làm, đúng thứ tự sếp dặn.
 
 ## ✅ XONG 2026-11-17 (tiếp 20) — Bản thảo: nút nổi + link bản thảo thành link thứ 6
 

@@ -690,6 +690,21 @@ check("không prompt ảnh nào chứa từ gây loang", {k: v for k, v in _xau.
 # Hướng đã chọn là thủy mặc shui-mo / 彩墨, không phải line-art.
 check("khối phong cách vẫn là thủy mặc",
       ("shui-mo" in _TS.STYLE_GOC, "cǎi-mò" in _TS.MAU_GOC), (True, True))
+
+# Khối chống nét vỡ phải có trong MỌI prompt xưởng ảnh (yêu cầu sếp 2026-11-17).
+# Thiếu nó thì AI vẽ ra mảng vỡ khối, viền răng cưa — đúng lỗi sếp phàn nàn.
+_NET = ("continuous", "organic", "tapered", "no jagged", "sawtooth", "stair-step",
+        "dither", "no speckles", "hand-painted")
+check("khối chống nét vỡ có trong khối màu",
+      [c for c in _NET if c not in _TS.MAU_GOC], [])
+check("khối chống nét vỡ có trong khối mực đen",
+      [c for c in _NET if c not in _TS.STYLE_GOC], [])
+check("mọi prompt đều mang khối chống nét vỡ",
+      [a["key"] for a in _TS.ASSETS if "CRITICAL brushwork" not in a["prompt"]], [])
+# Đặt trước phần mô tả cảnh: máy vẽ cắt đuôi prompt dài sẽ bỏ mất nếu nằm cuối.
+_bc = [a for a in _TS.ASSETS if a["key"] == "bc_doat_hop"][0]["prompt"]
+check("khối chống nét vỡ đứng trước mô tả cảnh",
+      _bc.index("CRITICAL brushwork") < _bc.index("A violent struggle"), True)
 check("mọi prompt ảnh đều cấm chữ",
       [a["key"] for a in _TS.ASSETS
        if a["key"] != "seal" and "no text" not in a["prompt"].lower()], [])
