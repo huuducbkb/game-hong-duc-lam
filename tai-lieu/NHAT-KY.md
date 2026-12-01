@@ -8,6 +8,52 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · `c2_p06`: viết lại ba lượt thoại linh khí đậm/loãng (cách A)
+
+Sếp chốt **cách A** và hai điều chỉnh sau khi em trình ba chỗ gãy.
+
+### Ba chỗ gãy (em trình, sếp duyệt)
+
+1. **Hỏi lệch**: Tuyết Cơ vừa nói *"Loãng"*, người chơi hỏi lại *"Đậm là tốt hay xấu?"*.
+2. **Đáp lạc đề**: hỏi về độ **đậm**, nàng đáp về **ngọc cốt**. Câu ấy là bản chép gần
+   nguyên văn từ `c1_p09b` — cảnh ký khế ước — bị bê sang ngữ cảnh khác.
+3. **Sai canon (#21)**: *"Nhưng cũng có nghĩa là ở đây có nhiều kẻ mạnh hơn ngươi"* —
+   chữ "cũng có nghĩa là" phải nối vào *linh khí đậm*, mà nàng vừa nói **loãng**.
+   Sự thật là cốc này đông kẻ mạnh vì **tụ tán tu bốn phương**, không vì đất tốt.
+
+### Đã sửa
+
+| | Câu |
+|---|---|
+| Cũ | "Đậm là tốt hay xấu?" / "Với ngươi thì tốt. Ngươi hấp thu linh khí nhanh gấp mấy lần người thường." … "Nhưng cũng có nghĩa là ở đây có nhiều kẻ mạnh hơn ngươi rất nhiều." |
+| Mới | "Loãng là tốt hay xấu?" / "Với người thường thì xấu. Tu chậm." — Giọng nàng đổi. — "Với ngươi thì khác. **Ta đã nói với ngươi rồi** — ngọc cốt hấp thu linh khí nhanh gấp mấy lần người thường." / "Vậy ở đây ta không thiệt." / "Đừng mừng." — Nàng nói. — "Đáng lo không phải chỗ đất. Là người. Cái cốc này **tụ tán tu bốn phương**, kẻ mạnh nhiều hơn ngươi tưởng. Đi cẩn thận." |
+
+Hai điều chỉnh sếp chốt:
+- **Giữ** câu "hấp thu nhanh gấp mấy lần" nhưng thêm *"Ta đã nói với ngươi rồi"* → thành
+  cố ý nhắc lại, hết bị coi là chép lặp. **Đã kiểm**: câu gốc nằm ở `c1_p09b`, cùng
+  nhánh `p_*`, nên nhánh môn phái **thật sự đã nghe** — câu nhắc lại đứng được.
+- **Đổi** *"gần như xúc động"* → *"gần như thất vọng"* (nàng từng ở tông môn, thấy chỗ
+  loãng phải thất vọng, không xúc động).
+
+### Một chỗ em tự siết thêm để không mắc #19
+
+Lần viết đầu em để *"Đáng lo không phải **linh khí**"* — đoạn thành 3 lần "linh khí"
+trong 5 câu, chạm tiêu chí #19. Đã đổi thành *"không phải **chỗ đất**"*. Còn "người"
+4 lần nhưng rải trên 16 câu, dưới ngưỡng.
+
+### Thêm một chỗ em thấy nhưng CHƯA sửa
+
+`c2_p06` kết bằng *"Ta chọn nhánh vòng xuống… thấy thung lũng đầy lều trại"*. Đoạn sau
+`c2_p07` lại **tả lại** đúng cảnh ấy: *"thung lũng trải ra như một cái chợ khổng lồ:
+hàng trăm lều trại dựng san sát, đèn lồng treo thành dãy"*. Hai đoạn liền tả cùng một
+cảnh hai lần → chạm **#12**. Em **không tự sửa** vì phải chọn cắt bên nào; chờ sếp.
+Ngoài ra `c2_p05` và `c2_p06` đều có *"Nàng ngừng. — 'Và…'"* cùng kiểu → **#13**
+("Nàng ngừng" xuất hiện **20 lần** trong chương 2).
+
+**Kiểm:** port **cả hai** bản, md5 khớp `05b7ac985e40b552f501d1b8bcaf6736`. Đối chiếu
+máy: #21 ✓ · #11 ✓ · #15 ✓ (mở đầu bằng bác bỏ: "Đừng mừng") · #1 ✓ · #19 dưới ngưỡng.
+Test Python **580/0**, JS **400/0**, `kiem_tuyet_doi.py` exit 0. Dựng lại 4 đầu ra.
+
 ## 2026-11-17 · Tiêu chí #21 + bảng canon thế giới + công cụ quét câu tuyệt đối
 
 Sếp ra lệnh **"cả a b c"** sau khi chốt câu *"linh khí đậm thế này từ khi còn sống"* là

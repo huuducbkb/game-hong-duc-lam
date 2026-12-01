@@ -422,11 +422,15 @@ Chân núi Thái Nam khác hẳn chân núi Thất Huyền.
 
 Ta đưa tay ra. Một vệt sáng chạm vào đầu ngón tay, rồi tan.
 
-“Linh khí,” — Tuyết Cơ nói, giọng có chút gì đó gần như xúc động — “Loãng. Loãng hơn động phủ ta từng ở rất nhiều.” — Nàng ngừng. — “Nhưng vẫn là linh khí.”
+“Linh khí,” — Tuyết Cơ nói, giọng có chút gì đó gần như thất vọng — “Loãng. Loãng hơn động phủ ta từng ở rất nhiều.” — Nàng ngừng. — “Nhưng vẫn là linh khí.”
 
-“Đậm là tốt hay xấu?”
+“Loãng là tốt hay xấu?”
 
-“Với ngươi thì tốt. Ngươi hấp thu linh khí nhanh gấp mấy lần người thường.” — Nàng ngừng. — “Nhưng cũng có nghĩa là ở đây có nhiều kẻ mạnh hơn ngươi rất nhiều. Đi cẩn thận.”
+“Với người thường thì xấu. Tu chậm.” — Giọng nàng đổi. — “Với ngươi thì khác. Ta đã nói với ngươi rồi — ngọc cốt hấp thu linh khí nhanh gấp mấy lần người thường.”
+
+“Vậy ở đây ta không thiệt.”
+
+“Đừng mừng.” — Nàng nói. — “Đáng lo không phải chỗ đất. Là người. Cái cốc này tụ tán tu bốn phương, kẻ mạnh nhiều hơn ngươi tưởng. Đi cẩn thận.”
 
 Trước mặt ta, con đường mòn tách ra làm hai. Một nhánh đi lên theo sườn núi, một nhánh vòng xuống thung lũng.
 

@@ -2,9 +2,36 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-11-17** (tiêu chí #21 + canon thế giới + quét câu tuyệt đối)
+> Cập nhật lần cuối: **2026-11-17** (viết lại thoại linh khí `c2_p06`)
 
 ---
+
+## ✅ XONG 2026-11-17 (tiếp 25) — Viết lại ba lượt thoại linh khí ở `c2_p06`
+
+Sếp chốt **cách A** + 2 điều chỉnh. Sửa **cả hai** bản, md5 `05b7ac98`.
+
+- [x] Đổi **"Đậm là tốt hay xấu?"** → **"Loãng là tốt hay xấu?"** (câu hỏi trước đó
+      hỏi về *đậm* ngay sau khi nàng nói *loãng*).
+- [x] Câu đáp **trả lời đúng câu hỏi**: *"Với người thường thì xấu. Tu chậm."* rồi mới
+      nói tới ngọc cốt. Trước đây hỏi độ đậm mà đáp về ngọc cốt — câu là bản chép từ
+      `c1_p09b`.
+- [x] Thêm **"Ta đã nói với ngươi rồi"** để câu "hấp thu nhanh gấp mấy lần" thành nhắc
+      lại có chủ ý. **Đã kiểm**: câu gốc ở `c1_p09b`, cùng nhánh `p_*` → nhánh môn phái
+      thật sự đã nghe.
+- [x] Sửa **sai canon**: *"cũng có nghĩa là ở đây có nhiều kẻ mạnh"* → lý do đúng là
+      **"tụ tán tu bốn phương"**, không phải đất tốt. Hết mâu thuẫn với câu "Loãng".
+- [x] Đổi *"gần như xúc động"* → *"gần như thất vọng"*.
+- [x] Tự siết #19: *"không phải linh khí"* → *"không phải chỗ đất"* (đoạn đã có 3 lần
+      "linh khí" trong 5 câu).
+- [x] Test Python **580/0**, JS **400/0**, `kiem_tuyet_doi.py` exit 0. Dựng lại 4 đầu ra.
+- [ ] **MỚI — chờ sếp**: `c2_p06` và `c2_p07` **tả cùng một cảnh thung lũng hai lần**
+      (#12). Phải chọn cắt bên nào.
+- [ ] **MỚI — chờ sếp**: *"Nàng ngừng"* xuất hiện **20 lần** trong chương 2 (#13).
+- [ ] **CÒN TREO — cần sếp quyết**: `c2_d24b` nói tà tu *"thấp nhất cũng tầng
+      năm"*, nhưng ba kẻ bắt người ở `c2_d22c_0` là *"một tầng bốn, hai tầng ba"*.
+      Hai cách: (i) chốt ba kẻ đêm đó **không phải** Hắc Sát Giáo, hoặc (ii) hạ mốc
+      "thấp nhất tầng năm" xuống. **Chưa sửa gì.**
+- [ ] **Dàn ý chương** — việc kế tiếp.
 
 ## ✅ XONG 2026-11-17 (tiếp 24) — Tiêu chí #21, canon thế giới, quét câu tuyệt đối
 
