@@ -4015,8 +4015,8 @@ bước vào… không phải con đường võ lâm.”
 
                         Ta lùi vào chỗ hẹp nhất của khe.
 
-                        Đó là việc duy nhất một kẻ tầng hai làm được trước ba kẻ tầng ba: chọn đất
-                        đánh. Trong khe, chúng không vây được ta. Chúng chỉ vào được một người một
+                        Đó là việc duy nhất một kẻ {canh_gioi} làm được trước ba kẻ mạnh hơn: chọn
+                        đất đánh. Trong khe, chúng không vây được ta. Chúng chỉ vào được một người một
                         lúc.
 
                         Tên thứ nhất chui vào. Hắn phải cúi. Hắn phải bỏ thanh đao dài lại phía ngoài
