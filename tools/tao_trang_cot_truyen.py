@@ -195,16 +195,24 @@ def sinh():
             break
 
     o.append('<h2>Hai lối vào</h2>')
-    o.append('<p>Chương 2 có hai lối vào khác nhau tuỳ xuất thân. Đọc lối vào của '
-             'mình, rồi đọc tiếp phần <b>mạch chung</b> bên dưới — từ Thái Nam sơn '
-             'trở đi hai nhánh nhập làm một.</p>')
+    if diem_gap:
+        o.append('<p>Chương 2 có hai lối vào khác nhau tuỳ xuất thân. Đọc lối vào của '
+                 'mình, rồi đọc tiếp phần <b>mạch chung</b> bên dưới — từ Thái Nam sơn '
+                 'trở đi hai nhánh nhập làm một.</p>')
+    else:
+        # Hai nhánh tách hẳn tới hết chương: không có mạch chung, mỗi bên đọc trọn.
+        o.append('<p>Chương 2 có hai lối vào khác nhau tuỳ xuất thân, và lần này hai '
+                 'nhánh <b>không nhập lại</b> — mỗi bên đi trọn chương theo đường của '
+                 'mình. Đọc đúng nhánh của bạn.</p>')
     o.append('<div class="nut-nhanh">'
              '<a href="#tan-tu">Tán tu</a>'
              '<a href="#mon-phai">Môn phái</a></div>')
 
-    # Mạch chung: phần cả hai nhánh cùng đi, tính từ đoạn gặp nhau
-    mach_chung = [ma for ma in machs["tan_tu"][machs["tan_tu"].index(diem_gap):]
-                  if ma in chung]
+    # Mạch chung: phần cả hai nhánh cùng đi, tính từ đoạn gặp nhau. Chương 2 hiện
+    # KHÔNG có đoạn gặp nhau (nhánh `d` và `p` tách tới hết chương), khi đó danh
+    # sách rỗng và mỗi nhánh in trọn.
+    mach_chung = ([ma for ma in machs["tan_tu"][machs["tan_tu"].index(diem_gap):]
+                   if ma in chung] if diem_gap else [])
 
     da_in = set(mach_chung)
     for m in machs.values():
@@ -212,16 +220,18 @@ def sinh():
 
     for nhom in ("tan_tu", "mon_phai"):
         mach = machs[nhom]
-        rieng = mach[:mach.index(diem_gap)]
+        rieng = mach[:mach.index(diem_gap)] if diem_gap else mach
+        phu = f"({len(rieng)} đoạn, rồi nhập mạch chung)" if diem_gap else f"({len(rieng)} đoạn, trọn chương)"
         o.append(f'<h2 id="{nhom.replace("_", "-")}">'
                  f'Lối vào — {TEN_NHOM[nhom]} '
-                 f'<span class="ghi">({len(rieng)} đoạn, rồi nhập mạch chung)</span></h2>')
+                 f'<span class="ghi">{phu}</span></h2>')
         o.append(the_mach(D, rieng, da_in))
 
-    o.append('<h2 id="mach-chung">Mạch chung</h2>')
-    o.append('<p class="ghi">Từ đây hai nhánh đi cùng một đường: tới Thái Nam sơn, '
-             'xuống hội chợ, rồi tới ngày cuối.</p>')
-    o.append(the_mach(D, mach_chung, da_in))
+    if mach_chung:
+        o.append('<h2 id="mach-chung">Mạch chung</h2>')
+        o.append('<p class="ghi">Từ đây hai nhánh đi cùng một đường: tới Thái Nam sơn, '
+                 'xuống hội chợ, rồi tới ngày cuối.</p>')
+        o.append(the_mach(D, mach_chung, da_in))
 
     # Lời kết
     o.append('<h2>Lời kết chương</h2>')

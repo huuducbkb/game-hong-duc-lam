@@ -422,7 +422,7 @@ Chân núi Thái Nam khác hẳn chân núi Thất Huyền.
 
 Ta đưa tay ra. Một vệt sáng chạm vào đầu ngón tay, rồi tan.
 
-“Linh khí,” — Tuyết Cơ nói, giọng có chút gì đó gần như xúc động — “Ta chưa thấy linh khí đậm thế này từ khi còn sống.”
+“Linh khí,” — Tuyết Cơ nói, giọng có chút gì đó gần như xúc động — “Loãng. Loãng hơn động phủ ta từng ở rất nhiều.” — Nàng ngừng. — “Nhưng vẫn là linh khí.”
 
 “Đậm là tốt hay xấu?”
 

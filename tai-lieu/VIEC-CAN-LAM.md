@@ -2,9 +2,18 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-11-17** (chương 2 có bản thảo)
+> Cập nhật lần cuối: **2026-11-17** (sửa canon linh khí Thái Nam Cốc)
 
 ---
+
+## ✅ XONG 2026-11-17 (tiếp 23) — Sửa canon linh khí Thái Nam Cốc
+
+- [x] `c2_p06`: Tuyết Cơ nói linh khí **loãng** (hội chợ Luyện Khí kỳ), không phải "đậm
+      thế này từ khi còn sống". Sửa **cả hai** bản JSON, md5 khớp.
+- [x] Sửa `tools/tao_trang_cot_truyen.py`: chương 2 **không có mạch chung** → nhánh
+      không-nhập in trọn, hết `ValueError: None is not in list`.
+- [x] Dựng lại 4 đầu ra: bản thảo, `cot-truyen-chuong2.html` (166 đoạn), sơ đồ, xưởng âm.
+- [ ] **Dàn ý chương** — việc kế tiếp.
 
 ## ✅ XONG 2026-11-17 (tiếp 22) — Chương 2 có bản thảo + sơ đồ đủ đoạn
 

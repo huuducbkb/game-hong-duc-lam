@@ -8,6 +8,45 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Sửa canon `c2_p06`: Thái Nam Cốc là linh khí loãng, không phải đậm
+
+Sếp bắt lỗi: *"chổ tuyết cơ cảm thấy linh khí nồng đậm dù lúc nàng còn sống thì vô lý"*
+— và chốt: *"cả đoạn truyện tôi gửi em đều hợp lý duy chỉ có chổ ... thôi"*.
+
+### Sai ở đâu
+
+Thái Nam Tiểu Hội là hội chợ của **tán tu Luyện Khí kỳ**. Linh khí ở đó chỉ **loãng**,
+hơn chỗ phàm nhân một chút. Câu cũ cho Tuyết Cơ — người bị phong ấn **ngàn năm**, từng
+sống ở **Hợp Hoan Tông** — nói *"chưa thấy linh khí đậm thế này từ khi còn sống"* là
+nói ngược: một chỗ loãng như thế mà lại hơn cả tông môn của nàng.
+
+### Sửa (đúng một câu, không đụng gì khác)
+
+| | Câu |
+|---|---|
+| Cũ | "Ta chưa thấy linh khí **đậm** thế này từ khi còn sống." |
+| Mới | "**Loãng.** Loãng hơn động phủ ta từng ở rất nhiều." — Nàng ngừng. — "Nhưng vẫn là linh khí." |
+
+Giữ nguyên: đất ấm, lá óng ánh, vệt sáng như đom đóm, câu hỏi *"Đậm là tốt hay xấu?"*,
+và câu *"ở đây có nhiều kẻ mạnh hơn ngươi rất nhiều"* — sếp xác nhận phần đó hợp lý.
+
+### Lỗi thứ hai lộ ra khi dựng lại trang
+
+`tools/tao_trang_cot_truyen.py` giả định hai nhánh chương 2 **có mạch chung**
+(`machs["tan_tu"].index(diem_gap)`) và **vỡ** `ValueError: None is not in list`. Hai nhánh
+`d_*` / `p_*` thực tế tách hẳn tới hết chương — giao của hai mạch là **rỗng**. Script còn
+chưa từng chạy được trên chương 2 (trước đây chỉ xuất chương 1). Đã cho nhánh không-nhập:
+mỗi bên in trọn kèm nhãn *"(N đoạn, trọn chương)"*, bỏ mục "Mạch chung".
+
+### Kiểm chứng
+
+- Sửa **cả hai** bản: `game/chapters/chuong2.json` + `docs/game/du-lieu/chuong2.json`,
+  md5 khớp (`ab10cc84…`).
+- Dựng lại 4 đầu ra: bản thảo (87/79), `cot-truyen-chuong2.html` (**166 đoạn, 243 lựa
+  chọn**), `so-do-cot-truyen.html`, `xuong-am/index.html` (406 KB).
+- Câu mới có mặt ở **4/4** nơi, câu cũ **0** chỗ còn sót (`grep -rc`).
+- Python **579 đạt** (1 hỏng là chốt bàn giao), JS **400 đạt**.
+
 ## 2026-11-17 · Chương 2 có bản thảo + sơ đồ nhánh đủ 87/79 đoạn
 
 Sếp: *"bạn hãy đẩy lên github trước để tôi kiểm tra xong rồi hãy tới dàn ý chương"*.
