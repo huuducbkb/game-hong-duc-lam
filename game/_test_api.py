@@ -235,7 +235,7 @@ for _ in range(20):
         break
 check("kết riêng nhánh môn phái", r["doan_id"], "c1_p19")
 st = call(o8, "/api/state")["trang_thai"]
-check("gặp Hàn Lập, có hảo cảm", st["npc"].get("Hàn Lập", {}).get("hao_cam", 0) > 0, True)
+check("gặp Hàn Lập, có trong sổ NPC", "Hàn Lập" in st["npc"], True)
 
 # đường "chôn trả lại rồi đào lại" (đường ②)
 o9 = mk()
@@ -476,9 +476,9 @@ check("d09 → d10 (đột phá)", r["doan_id"], "c1_d10")
 st = call(o25, "/api/state")["trang_thai"]
 check("học Hồng Trần kiếm khí", "Hồng Trần kiếm khí" in st["ky_nang"], True)
 
-# 4 nhánh gặp Hàn Lập của tán tu (hảo cảm theo dữ liệu: 10 / 0 / 5 / 8)
-for cs, ten, coco, hc in [(0, "thành thật", "noi_that_han_lap", 10), (1, "cười trừ", None, 0),
-                          (2, "hỏi ngược", None, 5), (3, "bầu nước", None, 8)]:
+# 4 nhánh gặp Hàn Lập của tán tu
+for cs, ten, coco in [(0, "thành thật", "noi_that_han_lap"), (1, "cười trừ", None),
+                      (2, "hỏi ngược", None), (3, "bầu nước", None)]:
     ot = mk()
     call(ot, "/api/new", {"ten": "TT7", "nhom": "tan_tu"})
     r = toi(ot, "c1_d15")
@@ -488,11 +488,12 @@ for cs, ten, coco, hc in [(0, "thành thật", "noi_that_han_lap", 10), (1, "cư
     check(f"d15 {ten} → cảnh riêng", r["doan_id"], f"c1_d16_{cs}")
     check(f"  {ten}: cảnh riêng đủ dài", len(r.get("ke") or "") >= 300, True)
     st = call(ot, "/api/state")["trang_thai"]
-    check(f"  {ten}: hảo cảm Hàn Lập = {hc}", st["npc"].get("Hàn Lập", {}).get("hao_cam", 0), hc)
     if coco:
         check(f"  {ten}: cờ {coco}", coco in st["co_su_kien"], True)
     r = call(ot, "/api/chon", {"chi_so": 0})
     check(f"  {ten} → d16", r["doan_id"], "c1_d16")
+    st = call(ot, "/api/state")["trang_thai"]
+    check(f"  {ten}: Hàn Lập vào sổ NPC khi tới d16", "Hàn Lập" in st["npc"], True)
     r = call(ot, "/api/chon", {"chi_so": 0})
     check(f"  {ten} → cảnh riêng d17", r["doan_id"], "c1_d17_0")
     r = call(ot, "/api/chon", {"chi_so": 0})
@@ -729,106 +730,98 @@ check("không prompt nào vượt 450 ký tự", _qua, {})
 check("prompt cảnh nghỉ đêm đều có câu tiếng Hoa",
       all("「" in v for k, v in _PA.PROMPT.items() if k.endswith("_nghi_dem")), True)
 
-print("\n=== J. Hảo cảm đổi giọng kể, không đổi sự việc ===")
+print("\n=== J. Lời kể cố định: bỏ thang hảo cảm, giữ nguyên văn đã chọn ===")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import engine as _E2
 
 _ch2b = _E2.load_chuong(2)
 _ds2 = {x["id"]: x for x in _ch2b["doan"]}
+_ch1b = _E2.load_chuong(1)
+_ds1 = {x["id"]: x for x in _ch1b["doan"]}
 
-def _ke(did, diem):
-    st = {"npc": {"Hàn Lập": {"hao_cam": diem, "thai_do": _E2.muc_hao_cam(diem)}}}
-    return _E2._ke_theo_hao_cam(_ds2[did], st)
+# Dữ liệu không còn thang điểm: một đoạn chỉ có MỘT lời kể, không đổi theo điểm.
+check("dữ liệu không còn bien_the",
+      [x["id"] for c in (_ch1b, _ch2b) for x in c["doan"] if x.get("bien_the")], [])
+check("dữ liệu không còn điều kiện hao_cam",
+      [x["id"] for c in (_ch1b, _ch2b) for x in c["doan"]
+       for lc in (x.get("lua_chon") or [])
+       if "hao_cam" in (lc.get("dieu_kien") or {}) or "hao_cam_max" in (lc.get("dieu_kien") or {})], [])
+check("engine không còn bảng 6 mức hảo cảm", hasattr(_E2, "MUC_HAO_CAM"), False)
+check("engine không còn hàm chọn biến thể theo điểm",
+      hasattr(_E2, "_ke_theo_hao_cam"), False)
 
-# Đoạn có bien_the phải ra văn bản KHÁC nhau ở các mức hảo cảm khác nhau.
-# Chương 2 tách hai nhánh riêng: mỗi nhánh có đoạn cảm xúc riêng để thử giọng kể.
-_co_bt = [x["id"] for x in _ch2b["doan"] if x.get("bien_the")]
-check("chương 2 còn đoạn có bien_the để đổi giọng", len(_co_bt) >= 1, True)
-_did_bt = _co_bt[0]
-_c18 = [_ke(_did_bt, d) for d in (-80, -30, 0, 30)]
-check(f"{_did_bt} đổi giọng theo 4 mức hảo cảm", len(set(_c18)), 4)
-# Nhưng sự việc gốc phải giữ: cùng một cảnh, chỉ khác giọng kể.
-check("mọi biến thể vẫn giữ nguyên sự việc gốc",
-      all(_ds2[_did_bt]["boi_canh"] is not None for t in _c18), True)
+# Cùng một đoạn, hai trạng thái NPC khác nhau → cùng một lời kể.
+_d_kem = "c2_d06"
+_k1 = _E2._ke_theo_su_kien(_ds2[_d_kem], {"co_su_kien": []}, _ds2[_d_kem]["ke"])
+check(f"{_d_kem}: lời kể chỉ còn bản gốc, không phụ thuộc điểm",
+      _k1, _ds2[_d_kem]["ke"])
 
-# Không có bien_the -> luôn trả `ke` gốc, không phụ thuộc hảo cảm.
-_khong_bt = [x["id"] for x in _ch2b["doan"] if not x.get("bien_the")][0]
-check("đoạn không có bien_the thì không đổi theo hảo cảm",
-      len({_ke(_khong_bt, d) for d in (-80, 0, 95)}), 1)
+# Đoạn cũ từng có biến thể giờ phải giữ đúng bản đã chọn tay, và phải còn
+# placeholder động (bản biến thể viết cứng cảnh giới nên sẽ sai khi vượt mốc).
+for _f, _ds, _ph in (("chuong1", _ds1, ("c1_p13",)), ("chuong2", _ds2, ("c2_d24b", "c2_p21b"))):
+    for _did in _ph:
+        check(f"{_f} {_did}: giữ placeholder cảnh giới động",
+              "{" in _ds[_did]["ke"], True)
 
-# Bậc thấp hơn gần nhất: chỉ khai báo "quen biết" thì mức "tri kỷ" vẫn dùng nó,
-# thay vì rơi về giọng trung tính của `ke`.
-_x = {"ke": "GỐC", "bien_the": [
-    {"npc": "Hàn Lập", "muc": "quen biết", "ke": "QB"},
-    {"npc": "Hàn Lập", "muc": "tử địch", "ke": "TD"}]}
-check("hảo cảm cao hơn biến thể cao nhất → dùng biến thể cao nhất",
-      _E2._ke_theo_hao_cam(_x, {"npc": {"Hàn Lập": {"hao_cam": 95}}}), "QB")
-check("hảo cảm thấp hơn biến thể thấp nhất → dùng biến thể thấp nhất",
-      _E2._ke_theo_hao_cam(_x, {"npc": {"Hàn Lập": {"hao_cam": -95}}}), "TD")
-check("mức giữa hai biến thể → lấy bậc thấp hơn gần nhất",
-      _E2._ke_theo_hao_cam(_x, {"npc": {"Hàn Lập": {"hao_cam": 30}}}), "QB")
+# Hai bạn đồng hành đã khế ước phải có lời kể kiểu tri kỷ (câu thật lòng).
+check("c1_d11: kiếm linh nói câu tri kỷ",
+      "năm mươi bảy người cầm cặp kiếm này" in _ds1["c1_d11"]["ke"], True)
+check("c2_d12: kiếm linh nói câu tri kỷ",
+      "Ta từng đứng trong cái chợ này" in _ds2["c2_d12"]["ke"], True)
+check("c1_p13: Tuyết Cơ nói câu tri kỷ",
+      "không phải vì khế ước" in _ds1["c1_p13"]["ke"], True)
+check("c2_p08: Tuyết Cơ dạy kỹ vì muốn người học được",
+      "Ta dạy kỹ vì ta muốn ngươi học được" in _ds2["c2_p08"]["ke"], True)
 
-# NPC chưa gặp thì biến thể của NPC đó không được chọn.
-check("biến thể của NPC chưa gặp không được dùng",
-      _E2._ke_theo_hao_cam(_x, {"npc": {}}), "GỐC")
-
-print("\n=== K. Hảo cảm vào được tới prompt kể chuyện ===")
+print("\n=== K. Tính cách NPC vào được tới prompt kể chuyện ===")
 import ai as _AI
-_p = _AI._phan_thai_do([{"ten": "Hàn Lập", "hao_cam": -75, "thai_do": "tử địch"},
-                        {"ten": "Tuyết Cơ", "hao_cam": 90, "thai_do": "tri kỷ"}])
-check("prompt nêu tên và thái độ từng NPC", ("Hàn Lập" in _p, "Tuyết Cơ" in _p), (True, True))
-check("prompt nói rõ giọng theo thái độ", "tử địch" in _p and "tri kỷ" in _p, True)
-check("NPC không có mặt thì không vào prompt", _AI._phan_thai_do([]), "")
-# Giọng kể đổi được, sự kiện thì không — phải nói rõ trong prompt.
-check("prompt cấm đổi sự việc", "không" in _p.lower() and "sự việc" in _p.lower(), True)
+_hl = _E2.tinh_cach_cua("Hàn Lập")
+_tc = _AI._phan_tinh_cach([{"ten": "Hàn Lập", "tinh_cach": _hl["tinh_cach"],
+                            "cach_noi": _hl["cach_noi"], "quan_he": ""},
+                           {"ten": "Tuyết Cơ",
+                            "tinh_cach": _E2.tinh_cach_cua("Tuyết Cơ")["tinh_cach"],
+                            "cach_noi": [], "quan_he": "tri kỷ"}])
+check("prompt nêu tên từng NPC", ("Hàn Lập" in _tc, "Tuyết Cơ" in _tc), (True, True))
+check("prompt nêu tính cách Hàn Lập", "đường lui" in _tc, True)
+check("prompt nêu quan hệ tri kỷ", "tri kỷ" in _tc, True)
+check("NPC không có mặt thì không vào prompt", _AI._phan_tinh_cach([]), "")
+check("prompt cấm đổi sự việc", "sự việc" in _tc.lower(), True)
+check("NPC đã chết không vào prompt",
+      _AI._phan_tinh_cach([{"ten": "Mạc Đại Phu", "tinh_cach": ["x"], "da_chet": True}]), "")
 
-# Cache phải tách theo NPC: cùng đoạn, khác thái độ → không được dùng chung kết quả.
-check("khoá cache tách theo NPC",
-      _AI._khoa_cache("ke", "", (("Hàn Lập", -80),)) !=
-      _AI._khoa_cache("ke", "", (("Hàn Lập", 90),)), True)
+# Khoá cache phải tách theo quan hệ: cùng đoạn, khác quan hệ → bản khác.
+check("khoá cache tách theo quan hệ",
+      _AI._khoa_cache("ke", "", (("Hàn Lập", "thù"),)) !=
+      _AI._khoa_cache("ke", "", (("Hàn Lập", "tri kỷ"),)), True)
 check("khoá cache không có NPC vẫn ổn định",
       _AI._khoa_cache("ke", "", ()) == _AI._khoa_cache("ke", "", ()), True)
 
-print("\n=== L. Mỗi nhánh có đủ hai hướng: bạn và thù ===")
-# Duyệt đồ thị theo cặp (đoạn, hảo cảm) đã thăm. Không có tập đã thăm thì số
-# đường đi tăng theo cấp số nhân mỗi lần thêm cảnh — bộ test sẽ treo, không hỏng.
-def _hai_cuc(dau):
-    lo, hi = {}, {}
-    tham = set()
-    hang = [(dau, 0)]
-    while hang:
-        sid, aff = hang.pop()
-        if sid not in _ds2 or (sid, aff) in tham:
-            continue
-        tham.add((sid, aff))
-        lo[sid] = min(lo.get(sid, 9e9), aff)
-        hi[sid] = max(hi.get(sid, -9e9), aff)
-        for lc in (_ds2[sid].get("lua_chon") or []):
-            a = aff + (((lc.get("hieu_ung") or {}).get("hao_cam") or {}).get("Hàn Lập", 0))
-            den = lc.get("den")
-            if den and den != "__ket_thuc__":
-                hang.append((den, a))
-    return lo, hi
+# Hồ sơ tính cách phải có đủ bốn nhân vật trong truyện, và đủ trường bắt buộc.
+_ho_so = {n["ten"]: n for n in _E2.load_tinh_cach()["nhan_vat"]}
+check("hồ sơ tính cách có đủ 4 NPC", sorted(_ho_so), ["Hàn Lập", "Hồng Trần", "Mạc Đại Phu", "Tuyết Cơ"])
+check("mỗi hồ sơ có tính cách và cách nói",
+      [t for t, n in _ho_so.items() if not n.get("tinh_cach") or not n.get("cach_noi")], [])
+check("hai bạn đồng hành có giọng tri kỷ riêng",
+      [t for t in ("Tuyết Cơ", "Hồng Trần") if not _ho_so[t].get("theo_quan_he", {}).get("tri kỷ")], [])
 
-# Mỗi nhánh phải chạm được cả hai cực — không chỉ một hướng.
-for _dau in _ch2b["doan_dau_theo_nhom"].values():
-    _l2, _h2 = _hai_cuc(_dau)
-    check(f"nhánh {_dau}: xuống được mức thù địch", min(_l2.values()) <= -40, True)
-    check(f"nhánh {_dau}: lên được mức thân thiết", max(_h2.values()) >= 50, True)
+print("\n=== L. Giữ lối rẽ bạn và thù, nhưng mở bằng LỰA CHỌN ===")
+# Sếp chốt: hai kết cục bạn/thù vẫn giữ, nhưng không còn khoá theo điểm số —
+# người chơi chọn. Kiểm bằng cách chơi thật, không bằng cách cộng điểm.
+for _nhom, _doan, _cap in (("tan_tu", "c2_d28", ("c2_d29_0", "c2_d29_1", "c2_d29x")),
+                           ("mon_phai", "c2_p24", ("c2_p25", "c2_p25x"))):
+    _st_l = _E2.trang_thai_moi("T", "", _nhom)
+    _st_l["chuong"] = 2
+    _st_l["doan_hien_tai"] = _doan
+    _lc_l = _E2._goi_y(_st_l)["lua_chon"]
+    check(f"{_nhom} {_doan}: mọi lựa chọn mở sẵn cho người chơi",
+          [x["khoa"] for x in _lc_l], [False] * len(_lc_l))
+    check(f"{_nhom} {_doan}: có cả lối bạn và lối thù",
+          sorted({lc["den"] for lc in _ds2[_doan]["lua_chon"]}) == sorted(_cap), True)
 
-# Lựa chọn khoá theo hảo cảm phải thật sự chặn được.
-_khoa = [x["id"] for x in _ch2b["doan"]
-         for lc in (x.get("lua_chon") or [])
-         if "hao_cam" in ((lc.get("dieu_kien") or {}))]
-check("có lựa chọn mở khi hảo cảm cao", len(_khoa) >= 3, True)
-_khoa_thap = [x["id"] for x in _ch2b["doan"]
-              for lc in (x.get("lua_chon") or [])
-              if "hao_cam_max" in ((lc.get("dieu_kien") or {}))]
-check("có lựa chọn chỉ mở khi hảo cảm thấp", len(_khoa_thap) >= 2, True)
-
-# Kết bạn và kết thù phải là hai đoạn KHÁC NHAU, không chỉ khác lời kể.
+# Hai kết cục phải là hai đoạn KHÁC NHAU, không chỉ khác lời kể.
 for _cap in (("c2_d29", "c2_d29x"), ("c2_p25", "c2_p25x")):
-    check(f"có cặp kết bạn/kết thù riêng {_cap}", [x["id"] for x in _ch2b["doan"] if x["id"] in _cap], list(_cap))
+    check(f"có cặp kết bạn/kết thù riêng {_cap}",
+          [x["id"] for x in _ch2b["doan"] if x["id"] in _cap], list(_cap))
 
 print("\n=== M. Dữ liệu deploy và ảnh ===")
 # Bản chạy thật đọc docs/game/du-lieu/ — quên đồng bộ là sửa mà không lên mạng.
@@ -874,15 +867,12 @@ def _duong(dau, dich, nhom="tan_tu", cho_khoa=False):
                 q.append((den, path + [i]))
     return None if cho_khoa else _duong(dau, dich, nhom, cho_khoa=True)
 
-def _choi(dich, nhom="tan_tu", hao_cam=None):
+def _choi(dich, nhom="tan_tu"):
     st = _E2.trang_thai_moi("T", "", nhom)
     st["chuong"] = 2
     _E2.bat_dau(st)
     for i in _duong(st["doan_hien_tai"], dich, nhom):
         r = _E2.chon(st, i)
-    # Đường ngắn nhất có thể không đủ hảo cảm; đoạn kết cần mức cao thì đặt trước.
-    if hao_cam is not None and "Hàn Lập" in st["npc"]:
-        st["npc"]["Hàn Lập"]["hao_cam"] = hao_cam
     return st, r
 
 def _tui(st):
@@ -894,8 +884,8 @@ _t = _tui(_st)
 check("  không có hai dòng cùng tên trong túi",
       len([v["ten"] for v in _st["tui_do"]]) - len(set(v["ten"] for v in _st["tui_do"])), 0)
 
-# Nhận lệnh bài ở kết bạn: hảo cảm đủ cao mới mở, và phải vào túi thật.
-_st2, _ = _choi("c2_d28", "tan_tu", hao_cam=100)
+# Nhận lệnh bài ở kết bạn: người chơi chọn, và phải vào túi thật.
+_st2, _ = _choi("c2_d28", "tan_tu")
 _E2.chon(_st2, 0)   # "Nhận tấm lệnh"
 check("nhận Thăng Tiên Lệnh ở kết bạn tán tu",
       _tui(_st2).get("Thăng Tiên Lệnh"), 1)
@@ -916,22 +906,25 @@ for x in _ch2b["doan"]:
             _thieu.append(x["id"])
 check("đoạn báo “Nhận:” thì phải thật sự thêm vật phẩm", _thieu, [])
 
-print("\n=== O. Kết bạn và kết thù là hai lối rẽ thật ===")
-def _goi_y_khoa(diem, nhom="tan_tu"):
-    st = _E2.trang_thai_moi("T", "", nhom)
-    st["chuong"] = 2
-    st["doan_hien_tai"] = "c2_d28" if nhom == "tan_tu" else "c2_p24"
-    st["npc"] = {"Hàn Lập": {"hao_cam": diem, "thai_do": _E2.muc_hao_cam(diem)}}
-    return _E2._goi_y(st)["lua_chon"]
+print("\n=== O. Kết bạn và kết thù là hai lối rẽ thật, mở cho mọi người chơi ===")
+for _nhom_o, _doan_o in (("tan_tu", "c2_d28"), ("mon_phai", "c2_p24")):
+    _st_o = _E2.trang_thai_moi("T", "", _nhom_o)
+    _st_o["chuong"] = 2
+    _st_o["doan_hien_tai"] = _doan_o
+    _lc_o = _E2._goi_y(_st_o)["lua_chon"]
+    check(f"{_nhom_o}: không lựa chọn nào bị khoá",
+          [x["khoa"] for x in _lc_o], [False] * len(_lc_o))
+    check(f"{_nhom_o}: lựa chọn nào cũng bấm được",
+          [x["chi_so"] for x in _lc_o], list(range(len(_lc_o))))
 
-check("hảo cảm cao mở lựa chọn nhận lệnh bài",
-      [lc["khoa"] for lc in _goi_y_khoa(75) if lc["chu"].startswith("Nhận tấm lệnh")], [False])
-check("hảo cảm thấp khoá lựa chọn nhận lệnh bài",
-      [lc["khoa"] for lc in _goi_y_khoa(-45) if lc["chu"].startswith("Nhận tấm lệnh")], [True])
-check("hảo cảm thấp mở lựa chọn cắt đứt",
-      [lc["khoa"] for lc in _goi_y_khoa(-45) if "tự có đường" in lc["chu"]], [False])
-check("hảo cảm cao khoá lựa chọn cắt đứt",
-      [lc["khoa"] for lc in _goi_y_khoa(75) if "tự có đường" in lc["chu"]], [True])
+# Kết bạn thật sự dẫn tới đoạn có thưởng lệnh bài; kết thù thì không.
+check("kết bạn tán tu có lệnh bài trong túi",
+      _tui(_st2).get("Thăng Tiên Lệnh"), 1)
+_stx, _ = _choi("c2_d28", "tan_tu")
+_E2.chon(_stx, [i for i, lc in enumerate(_ds2["c2_d28"]["lua_chon"])
+                if lc["den"] == "c2_d29x"][0])
+check("chọn lối thù thì KHÔNG có lệnh bài", _tui(_stx).get("Thăng Tiên Lệnh"), None)
+check("chọn lối thù thì ra đoạn thù", _E2._doan(_stx)["id"], "c2_d29x")
 
 print("\n=== P. Chương gộp nhánh không được làm chết người chơi ===")
 # Chương 3 trở đi gộp hai nhánh: không khai doan_dau_theo_nhom cho từng nhóm nữa.
@@ -955,17 +948,22 @@ try:
 finally:
     _E2.load_chuong = _load_goc
 
-print("\n=== Q. Khế ước Tuyết Cơ thì hảo cảm phải là 100 ===")
+print("\n=== Q. Khế ước Tuyết Cơ thì ghi quan hệ tri kỷ ===")
 _st4 = _E2.trang_thai_moi("T", "", "mon_phai")
 _E2.bat_dau(_st4)
 _st4["doan_hien_tai"] = "c1_p09c"
 _lc_ky = [lc for lc in _E2._goi_y(_st4)["lua_chon"] if lc["chu"].startswith("“Ta ký")][0]
 _E2.chon(_st4, _lc_ky["chi_so"])
-check("ký khế ước → hảo cảm Tuyết Cơ = 100",
-      _st4["npc"].get("Tuyết Cơ", {}).get("hao_cam"), 100)
-check("  và thái độ là tri kỷ",
-      _st4["npc"].get("Tuyết Cơ", {}).get("thai_do"), "tri kỷ")
+check("ký khế ước → sổ NPC có Tuyết Cơ",
+      "Tuyết Cơ" in _st4["npc"], True)
+check("  và quan hệ là tri kỷ",
+      _st4["npc"].get("Tuyết Cơ", {}).get("quan_he"), "tri kỷ")
+check("  và không còn trường điểm hảo cảm",
+      [k for k in _st4["npc"].get("Tuyết Cơ", {}) if k in ("hao_cam", "thai_do")], [])
 check("  và có cờ sự kiện khế ước", "tuyet_co_khe_uoc" in _st4["co_su_kien"], True)
+check("  tính cách Tuyết Cơ vào được prompt",
+      "Tuyết Cơ" in _AI._phan_tinh_cach(_E2._npc_trong_canh(
+          {"npc": ["Tuyết Cơ"]}, _st4)), True)
 
 print("\n=== R. Bạn đồng hành phải có mặt ngay khi mở đoạn đầu Chương 2 ===")
 for _nhom_r, _doan_r, _ten_r in (("tan_tu", "c2_d01", "Hồng Trần"),
@@ -976,13 +974,16 @@ for _nhom_r, _doan_r, _ten_r in (("tan_tu", "c2_d01", "Hồng Trần"),
     _kq5 = _E2.bat_dau(_st5)
     check(f"{_nhom_r}: mở đoạn {_doan_r}", _kq5["doan_id"], _doan_r)
     check(f"  {_ten_r} đã vào sổ NPC ngay, không cần bấm gì",
-          _st5["npc"].get(_ten_r, {}).get("hao_cam"), 100)
-    check(f"  thái độ với {_ten_r}", _st5["npc"].get(_ten_r, {}).get("thai_do"), "tri kỷ")
-    # Mở lại đoạn đó nhiều lần không được cộng dồn hảo cảm.
+          _ten_r in _st5["npc"], True)
+    check(f"  quan hệ với {_ten_r}", _st5["npc"].get(_ten_r, {}).get("quan_he"), "tri kỷ")
+    check(f"  {_ten_r} có hồ sơ tính cách",
+          _E2.tinh_cach_cua(_ten_r) is not None, True)
+    # Mở lại đoạn đó nhiều lần không được ghi đè gì thêm.
+    _truoc = dict(_st5["npc"].get(_ten_r) or {})
     _E2.goi_y_hien_tai(_st5)
     _E2.goi_y_hien_tai(_st5)
-    check(f"  mở lại đoạn không cộng dồn hảo cảm {_ten_r}",
-          _st5["npc"].get(_ten_r, {}).get("hao_cam"), 100)
+    check(f"  mở lại đoạn không đổi sổ NPC {_ten_r}",
+          _st5["npc"].get(_ten_r), _truoc)
 check("hai nhánh không dùng chung bạn đồng hành",
       "Tuyết Cơ" in _E2.trang_thai_moi("T", "", "tan_tu")["npc"], False)
 
@@ -1046,7 +1047,7 @@ for _so in (1, 2):
             _st = _E2.trang_thai_moi("T", "", "tan_tu")
             _st["chuong"] = _so
             _st["doan_hien_tai"] = _d["id"]
-            _st["npc"] = {"Hàn Lập": {"hao_cam": 100, "thai_do": _E2.muc_hao_cam(100)}}
+            _st["npc"] = {"Hàn Lập": {"quan_he": "bạn"}}
             _kq = _E2.chon(_st, _i)
             if _kq.get("loi"):
                 continue

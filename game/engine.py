@@ -30,22 +30,24 @@ CANH_GIOI = [
     "Luyện Khí tầng 13", "Trúc Cơ", "Kết Đan", "Nguyên Anh", "Hóa Thần",
 ]
 
-# 6 mức hảo cảm (thấp → cao)
-MUC_HAO_CAM = [
-    (-100, -60, "tử địch"),
-    (-59, -20, "thù địch"),
-    (-19, 19, "người dưng"),
-    (20, 49, "quen biết"),
-    (50, 79, "thân thiết"),
-    (80, 100, "tri kỷ"),
-]
+TINH_CACH_PATH = os.path.join(ROOT, "game", "tinh_cach.json")
+_tinh_cach_cache: dict | None = None
 
 
-def muc_hao_cam(diem: int) -> str:
-    for lo, hi, ten in MUC_HAO_CAM:
-        if lo <= diem <= hi:
-            return ten
-    return "người dưng"
+def load_tinh_cach() -> dict:
+    """Nạp hồ sơ tính cách NPC (thay cho thang hảo cảm đã bỏ)."""
+    global _tinh_cach_cache
+    if _tinh_cach_cache is None:
+        with open(TINH_CACH_PATH, encoding="utf-8") as f:
+            _tinh_cach_cache = json.load(f)
+    return _tinh_cach_cache
+
+
+def tinh_cach_cua(ten: str) -> dict | None:
+    for n in load_tinh_cach()["nhan_vat"]:
+        if n["ten"] == ten:
+            return n
+    return None
 
 
 
@@ -2243,14 +2245,6 @@ def _dieu_kien_hop(state: dict, dk: dict | None) -> bool:
         co = {v["ten"] for v in state["tui_do"] if v.get("so", 0) > 0}
         if dk["co_vat"] not in co:
             return False
-    if "hao_cam" in dk:
-        for ten, toi_thieu in dk["hao_cam"].items():
-            if state["npc"].get(ten, {}).get("hao_cam", 0) < toi_thieu:
-                return False
-    if "hao_cam_max" in dk:
-        for ten, toi_da in dk["hao_cam_max"].items():
-            if state["npc"].get(ten, {}).get("hao_cam", 0) > toi_da:
-                return False
     if "canh_gioi" in dk:
         # Cổng boss: chỉ mở đường "đánh thẳng" khi đã đủ cảnh giới. So theo bậc
         # trong CANH_GIOI chứ không so chuỗi, để "tầng 10" không bị coi là thấp.
@@ -2270,44 +2264,18 @@ def _dieu_kien_hop(state: dict, dk: dict | None) -> bool:
 
 
 def _gap_npc(state: dict, ten: str, info: dict | None = None) -> None:
-    """Ghi nhận đã gặp NPC; chỉ lưu chỉ số lần đầu, KHÔNG ghi đè hảo cảm đã có.
-
-    NPC đã chết thì gặp lại cũng không đổi hảo cảm — người chết không đổi ý.
-    """
-    moi = ten not in state["npc"]
-    if moi:
-        state["npc"][ten] = {"hao_cam": 0, "thai_do": "người dưng"}
+    """Ghi nhận đã gặp NPC. Chỉ số lưu lần đầu, không ghi đè lần gặp sau."""
+    if ten not in state["npc"]:
+        state["npc"][ten] = {}
     if info:
         for k, v in info.items():
-            if k == "hao_cam":
-                if moi:
-                    state["npc"][ten]["hao_cam"] = max(-100, min(100, v))
-            else:
-                state["npc"][ten][k] = v
-    if state["npc"][ten].get("da_chet"):
-        return
-    state["npc"][ten]["thai_do"] = muc_hao_cam(state["npc"][ten]["hao_cam"])
+            state["npc"][ten][k] = v
 
 
 def _npc_chet(state: dict, ten: str) -> None:
     """Đánh dấu NPC đã chết. Giữ lại trong sổ để người chơi còn nhớ đã gặp ai."""
     _gap_npc(state, ten)
     state["npc"][ten]["da_chet"] = True
-    state["npc"][ten]["thai_do"] = "đã chết"
-
-
-def _doi_hao_cam(state: dict, ten: str, delta: int) -> str:
-    """Thay đổi hảo cảm với một NPC, trả về thông báo."""
-    if ten not in state["npc"]:
-        state["npc"][ten] = {"hao_cam": 0, "thai_do": "người dưng"}
-    if state["npc"][ten].get("da_chet"):
-        return f"{ten} đã chết — hảo cảm không đổi"
-    cu = state["npc"][ten]["hao_cam"]
-    moi = max(-100, min(100, cu + delta))
-    state["npc"][ten]["hao_cam"] = moi
-    state["npc"][ten]["thai_do"] = muc_hao_cam(moi)
-    dau = "+" if delta > 0 else ""
-    return f"Hảo cảm {ten} {dau}{delta} ({muc_hao_cam(moi)})"
 
 
 def _ap_hieu_ung(state: dict, hu: dict | None) -> list[str]:
@@ -2345,9 +2313,6 @@ def _ap_hieu_ung(state: dict, hu: dict | None) -> list[str]:
         for ten in hu["npc_chet"]:
             _npc_chet(state, ten)
             tb.append(f"{ten} đã chết")
-    if "hao_cam" in hu:
-        for ten, delta in hu["hao_cam"].items():
-            tb.append(_doi_hao_cam(state, ten, delta))
     if "them_vat" in hu:
         for v in hu["them_vat"]:
             _nhan_vat(state, v)
@@ -2502,45 +2467,6 @@ def _ke_theo_su_kien(d: dict, state: dict, ke_goc: str) -> str:
     return ke_goc
 
 
-def _ke_theo_hao_cam(d: dict, state: dict) -> str:
-    """Chọn biến thể đoạn kể theo mức hảo cảm hiện tại với NPC của đoạn.
-
-    Đoạn có thể khai báo `bien_the`: danh sách {npc, muc, ke}. Chọn biến thể
-    có `muc` khớp (hoặc thấp hơn gần nhất) mức hảo cảm hiện tại của NPC đó.
-    Không có biến thể nào khớp thì trả về `ke` gốc.
-    """
-    bts = d.get("bien_the") or []
-    if not bts:
-        return d.get("ke", "")
-    thu_tu = [m[2] for m in MUC_HAO_CAM]  # tử địch … tri kỷ
-    tot_nhat = None
-    hang_tot_nhat = -99
-    for bt in bts:
-        npc = bt.get("npc")
-        if npc and npc not in state["npc"]:
-            continue
-        diem = state["npc"].get(npc, {}).get("hao_cam", 0) if npc else 0
-        muc_hien = muc_hao_cam(diem)
-        if bt.get("muc") not in thu_tu:
-            continue
-        hang = thu_tu.index(bt["muc"])
-        # Khớp đúng thì luôn thắng; không có khớp đúng thì lấy bậc thấp hơn gần
-        # nhất — nhờ vậy một đoạn chỉ cần vài biến thể, không cần đủ sáu bậc.
-        if hang <= thu_tu.index(muc_hien) and hang > hang_tot_nhat:
-            hang_tot_nhat = hang
-            tot_nhat = bt
-    if tot_nhat is None:
-        # NPC không có mặt trong cảnh (chưa từng gặp) thì dùng văn bản gốc; chỉ
-        # khi NPC CÓ mặt mà hảo cảm còn thấp hơn biến thể thấp nhất mới lấy biến
-        # thể thấp nhất.
-        thu = [bt for bt in bts
-               if (not bt.get("npc") or bt["npc"] in state["npc"])
-               and bt.get("muc") in thu_tu]
-        if thu:
-            tot_nhat = min(thu, key=lambda bt: thu_tu.index(bt["muc"]))
-    return tot_nhat["ke"] if tot_nhat else d.get("ke", "")
-
-
 def _man_ket_chuong(state: dict) -> dict:
     """Màn hình khi đã khép chương (thay vì tra đoạn không tồn tại).
 
@@ -2572,7 +2498,7 @@ def _man_ket_chuong(state: dict) -> dict:
 def sang_chuong(state: dict, so: int | None = None) -> dict:
     """Mang nguyên nhân vật sang chương sau, đứng ở đoạn mở đầu của nhóm mình.
 
-    Chỉ đổi `chuong` + `doan_hien_tai`; cảnh giới, bạc, túi đồ, hảo cảm, cờ sự kiện
+    Chỉ đổi `chuong` + `doan_hien_tai`; cảnh giới, bạc, túi đồ, sổ NPC, cờ sự kiện
     giữ nguyên. `da_qua` cũng giữ nguyên vì mã đoạn có tiền tố chương nên không đụng nhau.
     """
     # Chuyển chương là chuyện của CỐT TRUYỆN, không phải của ngày tu luyện. Trước
@@ -2606,29 +2532,22 @@ def sang_chuong(state: dict, so: int | None = None) -> dict:
 
 
 def _npc_trong_canh(d: dict, state: dict) -> list[dict]:
-    """NPC của đoạn kèm mức hảo cảm hiện tại.
+    """NPC của đoạn kèm hồ sơ tính cách, để AI kể đúng giọng.
 
-    Nguồn: `npc` khai báo ở đoạn, cộng mọi NPC mà `bien_the` nhắm tới — đoạn có
-    biến thể giọng mà quên khai `npc` vẫn phải báo đúng thái độ cho AI kể.
+    Chỉ báo NPC người chơi đã thật sự gặp — chưa gặp thì chưa biết tính ai.
     """
-    ten = []
-    for t in d.get("npc") or []:
-        if t not in ten:
-            ten.append(t)
-    for bt in d.get("bien_the") or []:
-        t = bt.get("npc")
-        if t and t not in ten:
-            ten.append(t)
     ra = []
-    for t in ten:
+    for t in d.get("npc") or []:
         info = state["npc"].get(t)
         if info is None:
-            # Chưa gặp thì chưa có thái độ — đừng bịa mức "người dưng".
             continue
+        ho_so = tinh_cach_cua(t) or {}
         ra.append({
             "ten": t,
-            "hao_cam": info.get("hao_cam", 0),
-            "thai_do": info.get("thai_do") or muc_hao_cam(info.get("hao_cam", 0)),
+            "tinh_cach": ho_so.get("tinh_cach") or [],
+            "cach_noi": ho_so.get("cach_noi") or [],
+            "quan_he": info.get("quan_he") or "",
+            "da_chet": bool(info.get("da_chet")),
         })
     return ra
 
@@ -2679,6 +2598,9 @@ def _goi_y(state: dict) -> dict:
             return _man_ket_thua(state, d_thua)
         return _man_ket_chuong(state)
     d = _doan(state)
+    # Đoạn khai `npc` nghĩa là người đó có mặt trong cảnh — người chơi đã gặp.
+    for ten in d.get("npc") or []:
+        _gap_npc(state, ten)
     if d.get("thua") and d.get("ket_thuc"):
         # Đặt cờ để bản lưu và payload khớp nhau; `_doan_thua` dựa vào cờ này.
         state["ket_thuc"] = True
@@ -2699,7 +2621,7 @@ def _goi_y(state: dict) -> dict:
         "boi_canh": d.get("boi_canh"),
         "chuong": state["chuong"],
         "ten_chuong": load_chuong(state["chuong"])["ten"],
-        "ke": _dien_loi_ke(_ke_theo_su_kien(d, state, _ke_theo_hao_cam(d, state)), state, d),
+        "ke": _dien_loi_ke(_ke_theo_su_kien(d, state, d.get("ke", "")), state, d),
         "npc_trong_canh": _npc_trong_canh(d, state),
         "hinh_anh": d.get("hinh_anh"),
         "video": d.get("video"),
@@ -2786,7 +2708,9 @@ def _boi_canh(state: dict) -> str:
     if state.get("ket_thuc"):
         return "Chương đã khép lại."
     d = _doan(state)
-    npc = ", ".join(f"{ten} (hảo cảm {v['hao_cam']})" for ten, v in state["npc"].items())
+    npc = ", ".join(
+        f"{ten} ({'đã chết' if v.get('da_chet') else (v.get('quan_he') or 'đã gặp')})"
+        for ten, v in state["npc"].items())
     return (
         f"Xuất thân người chơi: {state.get('xuat_than', '')}. "
         f"Đoạn: {d.get('boi_canh', '')}. Cảnh giới: {state['canh_gioi']}. "
@@ -2813,16 +2737,6 @@ def _loc_y_dinh(state: dict, y: dict) -> dict:
         n = _so_nguyen(y.get(khoa))
         if n is not None:
             hu[khoa] = max(lo, min(hi, n))
-    hc = {}
-    hc_in = y.get("hao_cam")
-    if not isinstance(hc_in, dict):
-        hc_in = {}
-    for ten, delta in hc_in.items():
-        n = _so_nguyen(delta)
-        if n is not None and ten in state["npc"]:  # chỉ đổi hảo cảm với NPC đã gặp
-            hc[ten] = max(-10, min(10, n))
-    if hc:
-        hu["hao_cam"] = hc
     return hu
 
 
@@ -2831,7 +2745,7 @@ def hanh_dong_tu_do(state: dict, van_ban: str, AI=None) -> dict:
 
     Chế độ không AI: trả về đoạn kể chung và GIỮ NGUYÊN đoạn hiện tại (không lạc truyện).
     Chế độ có AI: AI đọc hành động → áp thay đổi chỉ số NHỎ (đã lọc), rồi kể lại đoạn.
-    Đoạn truyện KHÔNG đổi — chỉ chỉ số/hảo cảm thay đổi.
+    Đoạn truyện KHÔNG đổi — chỉ chỉ số thay đổi.
     """
     van_ban = van_ban.strip() if isinstance(van_ban, str) else ""
     if not van_ban:
@@ -2947,7 +2861,8 @@ def tom_tat(state: dict) -> str:
         return f"Chương {state['chuong']} đã khép lại."
     d = _doan(state)
     npcs = ", ".join(
-        f"{ten} ({v.get('hao_cam', 0):+d})" for ten, v in state["npc"].items()
+        f"{ten} ({'đã chết' if v.get('da_chet') else (v.get('quan_he') or 'đã gặp')})"
+        for ten, v in state["npc"].items()
     ) or "chưa gặp ai"
     return (
         f"Chương {state['chuong']}: {load_chuong(state['chuong'])['ten']}. "

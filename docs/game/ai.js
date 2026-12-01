@@ -119,16 +119,6 @@
     "Hùng Bá", "Hợp Hoan Tông", "tân xá", "ngọc cốt", "hậu sơn",
     "hắc quáng động"];
 
-  // Giọng kể phải đổi theo thái độ, nhưng sự kiện thì không được đổi — nếu không,
-  // người chơi hảo cảm thấp sẽ đọc một cốt truyện khác hẳn.
-  const GIONG_THEO_THAI_DO = {
-    "tử địch": "căm thù, dè chừng, muốn tránh xa",
-    "thù địch": "lạnh nhạt, cộc, không giải thích, không đùa",
-    "người dưng": "dè dặt, lịch sự nhưng xa cách",
-    "quen biết": "thoải mái vừa phải, đã bớt cảnh giác",
-    "thân thiết": "ấm áp, tin nhau, nói thẳng",
-    "tri kỷ": "thân tình, hiểu nhau không cần nói hết",
-  };
   const _cache_ke = new Map();
   const CACHE_TOI_DA = 500;
 
@@ -230,18 +220,34 @@
     return dung ? moi : "";
   }
 
-  function _phan_thai_do(npc) {
+  // Giọng điệu bám hồ sơ tính cách của NPC, không bám điểm số: Hàn Lập lạnh vì
+  // hắn là người tính đường lui, Tuyết Cơ dạy bằng sự thật phũ phàng, kiếm linh
+  // nói câu châm chọc rồi im. Quan hệ (bạn / thù / tri kỷ) chỉ đổi mức thân mật.
+  function _phan_tinh_cach(npc) {
     if (!npc || !npc.length) return "";
-    const dong = npc.map((n) => {
-      const thai_do = n.thai_do || "người dưng";
-      const giong = GIONG_THEO_THAI_DO[thai_do] || GIONG_THEO_THAI_DO["người dưng"];
-      return `- ${n.ten || ""}: thái độ với người kể là “${thai_do}” → ${giong} ` +
-             `(hảo cảm ${n.hao_cam || 0})`;
-    });
+    const dong = [];
+    for (const n of npc) {
+      if (n.da_chet) continue;
+      const tc = n.tinh_cach || [];
+      const cn = n.cach_noi || [];
+      if (!tc.length && !cn.length) continue;
+      dong.push(`- ${n.ten || ""}:`);
+      if (tc.length) dong.push("  + Tính cách: " + tc.join("; ") + ".");
+      if (cn.length) dong.push("  + Cách nói: " + cn.join("; ") + ".");
+      if (n.quan_he === "tri kỷ") {
+        dong.push("  + Quan hệ với người kể: đã khế ước, coi nhau là tri kỷ — " +
+                  "được nói những câu thật lòng mà bình thường giữ lại.");
+      } else if (n.quan_he === "bạn") {
+        dong.push("  + Quan hệ với người kể: bạn — đã bớt dè chừng nhưng vẫn giữ tính cách.");
+      } else if (n.quan_he === "thù") {
+        dong.push("  + Quan hệ với người kể: thù — nói ngắn hơn, không chừa lời.");
+      }
+    }
+    if (!dong.length) return "";
     return (
-      "\nTHÁI ĐỘ NHÂN VẬT TRONG CẢNH (bắt buộc đổi giọng theo):\n" +
+      "\nTÍNH CÁCH NHÂN VẬT TRONG CẢNH (bắt buộc giữ đúng):\n" +
       dong.join("\n") + "\n" +
-      "- Đổi CÁCH NÓI của nhân vật đó và cách người kể nhìn họ cho khớp thái độ.\n" +
+      "- Lời thoại và cách người kể nhìn nhân vật phải khớp tính cách và cách nói ở trên.\n" +
       "- TUYỆT ĐỐI không đổi sự việc: cùng hành động, cùng ai làm gì, cùng kết quả.\n" +
       "- Không thêm lời thoại mới, không bớt lời thoại cũ; chỉ đổi sắc thái câu chữ.\n"
     );
@@ -253,7 +259,8 @@
     npc = npc || [];
     boi_canh = boi_canh || "";
     hanh_dong = hanh_dong || "";
-    const khoa_npc = npc.map((n) => (n.ten || "") + "\u0001" + (n.thai_do || ""))
+    const khoa_npc = npc.map((n) => (n.ten || "") + "\u0001" + (n.quan_he || "") +
+      "\u0001" + (n.tinh_cach || []).join(";") + "\u0001" + (n.cach_noi || []).join(";"))
       .sort().join("\u0002");
     const khoa = doan_ke + "\u0000" + hanh_dong + "\u0000" + khoa_npc;
     if (_cache_ke.has(khoa)) return _cache_ke.get(khoa);
@@ -276,7 +283,7 @@
       "'phương tri', 'nhất lũ'. Đúng: 'im lặng', 'mùi lạ', 'mũi', 'hiểu ra', " +
       "'trăng lên', 'theo nàng mà tới', 'chưa từng', 'mới biết', 'một'.\n" +
       "- 'mai táng' chỉ dùng cho chôn người chết. Chôn đồ vật thì dùng 'chôn', 'vùi', 'lấp đất'.\n" +
-      _phan_thai_do(npc) +
+      _phan_tinh_cach(npc) +
       "\nViết trọn câu, kết thúc bằng dấu chấm. Chỉ trả về đoạn kể, không giải thích.\n\n" +
       `ĐOẠN GỐC:\n${doan_ke}${phan_boi_canh}${phan_hanh_dong}`;
     let ket_qua;
@@ -308,7 +315,6 @@
     tu_vi: [0, 8],
     bac: [-10, 10],
     than_niem: [0, 2],
-    hao_cam: [-10, 10],
   };
 
   function _tach_json(txt) {
@@ -341,7 +347,6 @@
       ' "tu_vi": <0..8>,\n' +
       ' "bac": <-10..10>,\n' +
       ' "than_niem": <0..2>,\n' +
-      ' "hao_cam": {"<tên NPC đã gặp>": <-10..10>},\n' +
       ' "nhan_xet": "<một câu tiếng Việt ngắn>"}\n' +
       "Quy tắc: thay đổi phải NHỎ; chỉ dùng NPC đã liệt kê trong bối cảnh; " +
       "KHÔNG bịa sự kiện, KHÔNG đổi đoạn truyện. Chỉ trả JSON, không giải thích.";
@@ -366,18 +371,6 @@
         const [lo, hi] = GIOI_HAN[k];
         y[k] = Math.max(lo, Math.min(hi, n));
       }
-    }
-    const hc = d.hao_cam;
-    if (typeof hc === "object" && hc !== null && !Array.isArray(hc)) {
-      const loc = {};
-      for (const [ten, v] of Object.entries(hc)) {
-        const n = _so_nguyen(v);
-        if (typeof ten === "string" && n !== null && n !== 0) {
-          const [lo, hi] = GIOI_HAN.hao_cam;
-          loc[ten] = Math.max(lo, Math.min(hi, n));
-        }
-      }
-      if (Object.keys(loc).length) y.hao_cam = loc;
     }
     if (typeof d.nhan_xet === "string") y.nhan_xet = d.nhan_xet.trim().slice(0, 160);
     return y;

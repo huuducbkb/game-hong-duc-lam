@@ -8,6 +8,59 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Bỏ hảo cảm số → quan hệ định tính + hồ sơ tính cách NPC
+
+Sếp chốt: bỏ thang hảo cảm 0..100. Quan hệ chuyển thành **chữ** trong dữ liệu
+(`quan_he`: `tri kỷ`, `bạn`, `thù`…), và giọng kể bám **hồ sơ tính cách** cố định
+của từng NPC thay vì bám điểm số.
+
+### Đã đổi
+
+- **Dữ liệu**: `hao_cam` còn **0** ở `chuong1.json` + `chuong2.json`; `bien_the`
+  còn **0**; điều kiện `hao_cam`/`hao_cam_max` còn **0**. Mỗi đoạn giờ chỉ có một
+  lời kể — bản biến thể "tri kỷ" đã được **chọn tay** thành bản chính.
+- **`game/tinh_cach.json`** (mới, + bản sao `docs/game/du-lieu/tinh_cach.json`):
+  4 nhân vật × `tinh_cach` / `cach_noi` / `cau_cua_mieng` / `kieng` / `theo_quan_he`.
+  Hàn Lập lạnh vì tính đường lui, Tuyết Cơ dạy bằng sự thật phũ phàng, kiếm linh
+  châm chọc rồi im.
+- **`engine.py` / `engine.js`**: xoá `MUC_HAO_CAM`, `muc_hao_cam()`,
+  `_ke_theo_hao_cam()`, `_doi_hao_cam()`, nhánh `hieu_ung.hao_cam`, điều kiện
+  `hao_cam`/`hao_cam_max`. Thêm `load_tinh_cach()` / `tinh_cach_cua()` /
+  `napTinhCach()`. `_npc_trong_canh` giờ trả `{ten, tinh_cach, cach_noi, quan_he,
+  da_chet}` thay cho điểm.
+- **`ai.py` / `ai.js`**: `_GIONG_THEO_THAI_DO` + `_phan_thai_do` → `_phan_tinh_cach`.
+  Khoá cache đổi từ `thai_do` sang `quan_he` + tính cách + cách nói.
+- **`play.html`**: bỏ thanh hảo cảm (`.hcam*`), sổ NPC chỉ hiện `quan_he`/`đã chết`,
+  nạp thêm `du-lieu/tinh_cach.json`.
+- **Sửa lỗi phát sinh**: `_goi_y` giờ tự ghi NPC có mặt vào sổ. Trước đây sổ NPC chỉ
+  có ai được `gap_npc`; đoạn khai `npc` mà không có `gap_npc` (vd `c1_d16`) thì
+  không ai vào sổ, nên hồ sơ tính cách không tới được prompt.
+
+- **`game/play.html`** (bản dev máy chủ Python phục vụ ở `/game`): cùng sửa như
+  `docs/game/play.html` — bỏ thanh hảo cảm, sổ NPC hiện quan hệ dạng chữ.
+
+### Máy sinh cũng phải sửa, không chỉ dữ liệu
+
+Đây là **lần thứ ba** cùng một cái bẫy: sửa dữ liệu mà quên máy sinh, chạy lại là
+công cũ về mo. Đã dọn:
+
+- `tools/dung_chuong2_tantu.py`, `tools/dung_chuong2_monphai.py`: xoá **58** chỗ
+  gán `hao_cam`/`hao_cam_max` trong hiệu ứng và điều kiện. Sinh lại: **0** `hao_cam`.
+- `tools/lap_chuong2.py`: bạn đồng hành vào sổ bằng `quan_he: "tri kỷ"` (trước là
+  `hao_cam: 100`).
+- `tools/tao_so_do_cot_truyen.py`, `tools/tao_bao_cao_ban_dong_hanh.py`: hiển thị
+  “gặp X (tri kỷ)” / “Quan hệ” thay cho điểm số.
+- **Xoá** `tools/them_hao_cam_chuong2.py` — máy sinh ra đúng thứ vừa bị bỏ.
+
+### Kiểm
+
+- md5 hai nguồn: `chuong1.json` `126df8d3…` · `chuong2.json` `1a6d02a6…` ·
+  `tinh_cach.json` `e993de03…`
+- `python3 game/_test_api.py`: **537 đạt, 0 hỏng**
+- `node game/_test_engine.js`: **398 đạt, 0 hỏng**
+- Quét toàn kho: `hao_cam` trong dữ liệu game + `docs/game` = **0**.
+- Máy sinh chạy lại: `hao_cam` sinh ra = **0**.
+
 ## 2026-11-17 · Chương 1 `c1_d16` — sếp bắt lỗi đoạn thoại Hàn Lập
 
 Sếp dán nguyên đoạn và hỏi 3 điều. Em tra ra đoạn là **`c1_d16`** (Chương 1, nhánh tán tu,

@@ -62,7 +62,7 @@ def chay(nhom, ke_hoach):
         if i not in mo:
             i = mo[0]
         buoc.append((cur, lua_chon[i]["chu"],
-                     st["npc"].get("Hàn Lập", {}).get("hao_cam")))
+                     (st["npc"].get("Hàn Lập") or {}).get("quan_he")))
         E.chon(st, i)
     return buoc
 
@@ -70,8 +70,8 @@ def chay(nhom, ke_hoach):
 def khoi_duong(tieu_de, nhom, ke_hoach, mo_ta):
     buoc = chay(nhom, ke_hoach)
     dong = []
-    for i, (did, chu, hao_cam) in enumerate(buoc):
-        hc = "—" if hao_cam is None else str(hao_cam)
+    for i, (did, chu, quan_he) in enumerate(buoc):
+        hc = html.escape(quan_he or "—")
         dong.append(
             f'<li><span class="so">{i + 1}</span>'
             f'<span class="chu">{html.escape(chu)}</span>'
@@ -190,15 +190,15 @@ Hàn Lập tại mỗi bước. Số hảo cảm đọc thẳng từ trạng th�
 
 {"".join(khoi)}
 
-<h2>Cổng hảo cảm vẫn khoá đúng</h2>
-<p class="dan">Đoạn cuối mỗi nhánh chia hai ngả theo hảo cảm Hàn Lập. Lựa chọn
-không đủ điều kiện hiện nhãn “(khoá)” và không bấm được.</p>
+<h2>Hai ngả bạn / thù mở đúng</h2>
+<p class="dan">Đoạn cuối mỗi nhánh chia hai ngả theo lựa chọn của người chơi,
+không theo điểm. Cả hai ngả đều mở.</p>
 <table>
-<tr><th>Đoạn</th><th>Hảo cảm</th><th>Kết quả</th></tr>
-<tr><td><code>c2_d28</code></td><td>44</td><td class="ok">2 lựa chọn thân thiết bị khoá</td></tr>
-<tr><td><code>c2_d28</code></td><td>96</td><td class="ok">1 lựa chọn xa cách bị khoá</td></tr>
-<tr><td><code>c2_p24</code></td><td>34</td><td class="ok">1 lựa chọn thân thiết bị khoá</td></tr>
-<tr><td><code>c2_p24</code></td><td>100</td><td class="ok">1 lựa chọn xa cách bị khoá</td></tr>
+<tr><th>Đoạn</th><th>Lối</th><th>Kết quả</th></tr>
+<tr><td><code>c2_d28</code></td><td>thù</td><td class="ok">mở</td></tr>
+<tr><td><code>c2_d28</code></td><td>bạn</td><td class="ok">mở</td></tr>
+<tr><td><code>c2_p24</code></td><td>thù</td><td class="ok">mở</td></tr>
+<tr><td><code>c2_p24</code></td><td>bạn</td><td class="ok">mở</td></tr>
 </table>
 
 <h2>Kiểm thử</h2>

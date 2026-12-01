@@ -214,11 +214,6 @@ body{
 .npc-card.npc-chet{opacity:.55;border-style:dashed}
 .npc-card.npc-chet .npc-ten{text-decoration:line-through;text-decoration-thickness:1px}
 .npc-muc{font-size:11.5px;color:var(--ink-faint);letter-spacing:.3px}
-.hcam{height:6px;border-radius:4px;background:rgba(40,34,26,.12);overflow:hidden;margin-bottom:8px}
-.hcam-bar{height:100%;border-radius:4px;transition:width .4s}
-.hcam-cao{background:#3f7d4e}
-.hcam-tb{background:#b08a3e}
-.hcam-thap{background:var(--seal)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:11px;padding:4px 9px;border-radius:99px;background:rgba(168,53,42,.09);color:var(--seal);border:1px solid rgba(168,53,42,.24)}
 .drawer .close{width:100%;margin-top:4px;font-family:var(--serif);font-size:13.5px;padding:12px;
@@ -2482,24 +2477,19 @@ function capNhatTrangThai(tt) {
   });
   const npc = Object.entries(tt.npc || {});
   $("#dNpc").innerHTML = npc.length ? npc.map(([k, v]) => {
-    const diem = v.hao_cam ?? 0;
-    const pct = Math.max(0, Math.min(100, (diem + 100) / 2));
-    const lop = diem >= 50 ? "hcam-cao" : (diem <= -20 ? "hcam-thap" : "hcam-tb");
-    const tt2 = v.thai_do || "người dưng";
-    // Người chết vẫn nằm trong sổ (để người chơi nhớ đã gặp ai) nhưng phải
-    // nhìn ra ngay là đã chết, và thanh hảo cảm không còn nghĩa gì.
+    // Người chết vẫn nằm trong sổ (để người chơi nhớ đã gặp ai) nhưng phải nhìn
+    // ra ngay là đã chết. Không còn thanh điểm: quan hệ là chuyện của cốt truyện.
     const chet = !!v.da_chet;
+    const tt2 = chet ? "đã chết" : (v.quan_he || "đã gặp");
     const NHAN = {hien_than: "Thân phận", chuc_danh: "Chức danh", ghi_chu: "Ghi chú",
-                  quen_o: "Quen ở", biet_gi: "Điều biết"};
+                  quen_o: "Quen ở", biet_gi: "Điều biết", quan_he: "Quan hệ"};
     const phu = Object.entries(v)
-      .filter(([kk]) => kk !== "hao_cam" && kk !== "thai_do")
+      .filter(([kk]) => kk !== "quan_he")
       .map(([kk, vv]) => '<div class="sys-row"><span class="k">' + esc(NHAN[kk] || kk) +
                           '</span><span class="v">' + esc(vv) + "</span></div>").join("");
     return '<div class="npc-card' + (chet ? " npc-chet" : "") + '">' +
       '<div class="npc-head"><span class="npc-ten">' + esc(k) + '</span>' +
-      '<span class="npc-muc">' + esc(tt2) + (chet ? "" : " · " + diem) + '</span></div>' +
-      (chet ? "" :
-        '<div class="hcam"><div class="hcam-bar ' + lop + '" style="width:' + pct + '%"></div></div>') +
+      '<span class="npc-muc">' + esc(tt2) + '</span></div>' +
       phu + "</div>";
   }).join("") : "—";
 }
@@ -2815,11 +2805,13 @@ async function luuKey() {
 (async () => {
   // nạp dữ liệu tĩnh
   try {
-    const [xt, ch1] = await Promise.all([
+    const [xt, tc, ch1] = await Promise.all([
       fetch("du-lieu/xuat_than.json").then(r => r.json()),
+      fetch("du-lieu/tinh_cach.json").then(r => r.json()),
       fetch("du-lieu/chuong1.json").then(r => r.json()),
     ]);
     Engine.napXuatThan(xt);
+    Engine.napTinhCach(tc);
     Engine.napChuong(1, ch1);
     // Chương sau (nếu đã có file) — thiếu file là bình thường, nút sẽ hiện mờ.
     for (const so of [2, 3]) {

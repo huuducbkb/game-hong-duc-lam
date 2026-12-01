@@ -2,9 +2,33 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-11-17** (đang chờ sếp chốt `c1_d16` B/C/D)
+> Cập nhật lần cuối: **2026-11-17** (bỏ hảo cảm số xong; chờ sếp chốt `c1_d16` B/C/D)
 
 ---
+
+## ✅ XONG 2026-11-17 (tiếp 17) — Bỏ hảo cảm số, thay bằng quan hệ + tính cách
+
+- [x] `hao_cam` → **0** ở `chuong1.json`, `chuong2.json` (cả hai nguồn, md5 khớp)
+- [x] `bien_the` → **0**; điều kiện `hao_cam`/`hao_cam_max` → **0**
+- [x] `game/tinh_cach.json` mới: 4 NPC × tính cách / cách nói / câu cửa miệng
+- [x] `engine.py` + `engine.js`: bỏ `MUC_HAO_CAM`, `muc_hao_cam`, `_ke_theo_hao_cam`,
+      `_doi_hao_cam`, nhánh hiệu ứng `hao_cam`, điều kiện `hao_cam[_max]`
+- [x] `ai.py` + `ai.js`: `_phan_thai_do` → `_phan_tinh_cach`, cache theo quan hệ
+- [x] `play.html`: bỏ thanh hảo cảm, sổ NPC hiện quan hệ dạng chữ
+- [x] Sửa: `_goi_y` tự ghi NPC có mặt vào sổ (trước đây đoạn khai `npc` mà thiếu
+      `gap_npc` thì hồ sơ không tới được prompt)
+- [x] Test: bỏ toàn bộ kiểm theo điểm, thay bằng kiểm tính cách + lựa chọn mở
+- [x] **Máy sinh dọn theo** (bẫy lần 3 — sửa dữ liệu mà quên máy sinh):
+      `dung_chuong2_tantu.py` + `dung_chuong2_monphai.py` xoá 58 chỗ gán
+      `hao_cam`; `lap_chuong2.py` ghi `quan_he: "tri kỷ"`; sơ đồ + báo cáo bạn
+      đồng hành hiện chữ thay điểm; **xoá** `tools/them_hao_cam_chuong2.py`
+- [x] `game/play.html` (bản dev) port cùng `docs/game/play.html`
+- [x] Chốt lần cuối: Python **537/537** · JS **398/398** · md5 **4/4 cặp khớp**
+- [x] Dọn 2 tệp save lạ ở gốc kho (`hong-duc-*.json`, không thuộc mã nguồn)
+- [ ] **Nợ kỹ thuật**: `tools/lap_chuong2.py` hỏng sẵn từ `HEAD` — assert
+      “đích trỏ vào hư không” ở `c2_d06→c2_d07_0`, `c2_p02→c2_p03_0`… (các mã
+      `_0/_1/_2` đã bị gộp, máy sinh chưa cập nhật). Không chặn game, chỉ chặn
+      đường sinh lại Chương 2.
 
 ## 🔴 ĐANG CHỜ SẾP CHỐT — Chương 1 `c1_d16` (đoạn thoại Hàn Lập)
 

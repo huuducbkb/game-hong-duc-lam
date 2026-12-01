@@ -33,11 +33,12 @@ def main():
     theo_id = {x["id"]: x for x in goc["doan"]}
     giu = {i: theo_id[i] for i in GIU}
 
-    # Bạn đồng hành phải có mặt trong sổ NPC với hảo cảm 100 ngay khi mở đoạn
-    # đầu mỗi nhánh — gắn vào đoạn (hieu_ung_vao) chứ không vào lựa chọn, vì
-    # người chơi vào thẳng Chương 2 sẽ không đi qua bước nào của Chương 1.
+    # Bạn đồng hành phải có mặt trong sổ NPC ngay khi mở đoạn đầu mỗi nhánh —
+    # gắn vào đoạn (hieu_ung_vao) chứ không vào lựa chọn, vì người chơi vào
+    # thẳng Chương 2 sẽ không đi qua bước nào của Chương 1. Đã khế ước ở Chương
+    # 1 nên quan hệ ghi thẳng là tri kỷ.
     for did, ten in (("c2_d01", "Hồng Trần"), ("c2_p01", "Tuyết Cơ")):
-        giu[did]["hieu_ung_vao"] = {"gap_npc": {ten: {"hao_cam": 100}}}
+        giu[did]["hieu_ung_vao"] = {"gap_npc": {ten: {"quan_he": "tri kỷ"}}}
 
 
     for did, (moi, _) in NOI.items():

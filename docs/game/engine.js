@@ -17,15 +17,6 @@
     "Luyện Khí tầng 13", "Trúc Cơ", "Kết Đan", "Nguyên Anh", "Hóa Thần",
   ];
 
-  const MUC_HAO_CAM = [
-    [-100, -60, "tử địch"],
-    [-59, -20, "thù địch"],
-    [-19, 19, "người dưng"],
-    [20, 49, "quen biết"],
-    [50, 79, "thân thiết"],
-    [80, 100, "tri kỷ"],
-  ];
-
   const KHOA_LUU = "hdttl_save_";
 
   // ---------------------------------------------------------------- tu luyện
@@ -1636,13 +1627,6 @@
   }
 
 
-  function muc_hao_cam(diem) {
-    for (const [lo, hi, ten] of MUC_HAO_CAM) {
-      if (lo <= diem && diem <= hi) return ten;
-    }
-    return "người dưng";
-  }
-
   function _zero_he() {
     const o = {};
     for (const h of HE_PHAP) o[h] = 0;
@@ -1671,6 +1655,24 @@
 
   function napXuatThan(o) {
     _xt = o;
+  }
+
+  let _tinh_cach = null;
+
+  function napTinhCach(o) {
+    _tinh_cach = o;
+  }
+
+  function load_tinh_cach() {
+    if (!_tinh_cach) throw new Error("Chưa nạp tinh_cach.json (gọi napTinhCach trước)");
+    return _tinh_cach;
+  }
+
+  function tinh_cach_cua(ten) {
+    for (const n of load_tinh_cach().nhan_vat) {
+      if (n.ten === ten) return n;
+    }
+    return null;
   }
 
   function napChuong(so, o) {
@@ -1896,18 +1898,6 @@
       const co = new Set(state.tui_do.filter((v) => (v.so || 0) > 0).map((v) => v.ten));
       if (!co.has(dk.co_vat)) return false;
     }
-    if ("hao_cam" in dk) {
-      for (const [ten, toi_thieu] of Object.entries(dk.hao_cam)) {
-        const hc = (state.npc[ten] || {}).hao_cam || 0;
-        if (hc < toi_thieu) return false;
-      }
-    }
-    if ("hao_cam_max" in dk) {
-      for (const [ten, toi_da] of Object.entries(dk.hao_cam_max)) {
-        const hc = (state.npc[ten] || {}).hao_cam || 0;
-        if (hc > toi_da) return false;
-      }
-    }
     if ("canh_gioi" in dk) {
       // Cổng boss: so theo bậc trong CANH_GIOI, không so chuỗi.
       const can = dk.canh_gioi;
@@ -1924,21 +1914,11 @@
     return true;
   }
 
+  // Ghi nhận đã gặp NPC. Chỉ số lưu lần đầu, không ghi đè lần gặp sau.
   function _gap_npc(state, ten, info) {
-    const moi = !(ten in state.npc);
-    if (moi) state.npc[ten] = { hao_cam: 0, thai_do: "người dưng" };
+    if (!(ten in state.npc)) state.npc[ten] = {};
     if (info) {
-      for (const [k, v] of Object.entries(info)) {
-        if (k === "hao_cam") {
-          if (moi) state.npc[ten].hao_cam = Math.max(-100, Math.min(100, v));
-        } else {
-          state.npc[ten][k] = v;
-        }
-      }
-    }
-    // Người chết không đổi ý: giữ nhãn "đã chết" thay vì tính lại theo hảo cảm.
-    if (!state.npc[ten].da_chet) {
-      state.npc[ten].thai_do = muc_hao_cam(state.npc[ten].hao_cam);
+      for (const [k, v] of Object.entries(info)) state.npc[ten][k] = v;
     }
   }
 
@@ -1946,18 +1926,6 @@
   function _npc_chet(state, ten) {
     _gap_npc(state, ten);
     state.npc[ten].da_chet = true;
-    state.npc[ten].thai_do = "đã chết";
-  }
-
-  function _doi_hao_cam(state, ten, delta) {
-    if (!(ten in state.npc)) state.npc[ten] = { hao_cam: 0, thai_do: "người dưng" };
-    if (state.npc[ten].da_chet) return `${ten} đã chết — hảo cảm không đổi`;
-    const cu = state.npc[ten].hao_cam;
-    const moi = Math.max(-100, Math.min(100, cu + delta));
-    state.npc[ten].hao_cam = moi;
-    state.npc[ten].thai_do = muc_hao_cam(moi);
-    const dau = delta > 0 ? "+" : "";
-    return `Hảo cảm ${ten} ${dau}${delta} (${muc_hao_cam(moi)})`;
   }
 
   function _ap_hieu_ung(state, hu) {
@@ -2001,11 +1969,6 @@
       for (const ten of hu.npc_chet) {
         _npc_chet(state, ten);
         tb.push(`${ten} đã chết`);
-      }
-    }
-    if ("hao_cam" in hu) {
-      for (const [ten, delta] of Object.entries(hu.hao_cam)) {
-        tb.push(_doi_hao_cam(state, ten, delta));
       }
     }
     if ("them_vat" in hu) {
@@ -2144,40 +2107,6 @@
     return ke_goc;
   }
 
-  // Chọn biến thể đoạn kể theo mức hảo cảm. Khớp đúng thì thắng; không có khớp
-  // đúng thì lấy bậc thấp hơn gần nhất, nhờ vậy một đoạn chỉ cần vài biến thể.
-  function _ke_theo_hao_cam(d, state) {
-    const bts = d.bien_the || [];
-    if (!bts.length) return d.ke || "";
-    const thu_tu = MUC_HAO_CAM.map((m) => m[2]);
-    let tot_nhat = null;
-    let hang_tot_nhat = -99;
-    for (const bt of bts) {
-      const npc = bt.npc;
-      if (npc && !(npc in state.npc)) continue;
-      if (!thu_tu.includes(bt.muc)) continue;
-      const diem = npc ? (state.npc[npc] || {}).hao_cam || 0 : 0;
-      const muc_hien = muc_hao_cam(diem);
-      const hang = thu_tu.indexOf(bt.muc);
-      if (hang <= thu_tu.indexOf(muc_hien) && hang > hang_tot_nhat) {
-        hang_tot_nhat = hang;
-        tot_nhat = bt;
-      }
-    }
-    if (!tot_nhat) {
-      // NPC không có mặt trong cảnh (chưa từng gặp) thì dùng văn bản gốc; chỉ khi
-      // NPC CÓ mặt mà hảo cảm còn thấp hơn biến thể thấp nhất mới lấy biến thể
-      // thấp nhất.
-      const thu = bts.filter((bt) => (!bt.npc || bt.npc in state.npc)
-                                   && thu_tu.includes(bt.muc));
-      if (thu.length) {
-        tot_nhat = thu.reduce((a, b) =>
-          thu_tu.indexOf(a.muc) <= thu_tu.indexOf(b.muc) ? a : b);
-      }
-    }
-    return tot_nhat ? tot_nhat.ke : d.ke || "";
-  }
-
   function _man_ket_chuong(state) {
     // Lời kết nằm trong chính file chương (`ket`), không viết cứng ở đây — nếu không,
     // sang chương 2 sẽ vẫn hiện lời kết của chương 1.
@@ -2205,7 +2134,7 @@
 
   function sang_chuong(state, so) {
     // Mang nguyên nhân vật sang chương sau: chỉ đổi `chuong` + `doan_hien_tai`.
-    // Cảnh giới, bạc, túi đồ, hảo cảm, cờ sự kiện giữ nguyên.
+    // Cảnh giới, bạc, túi đồ, sổ NPC, cờ sự kiện giữ nguyên.
     // Chuyển chương là chuyện của CỐT TRUYỆN, không phải của ngày tu luyện. Trước
     // đây không kiểm `ket_thuc` nên nút "Sang chương" trong động phủ đưa người chơi
     // đang ở giữa truyện sang chương sau, bỏ lại phần lớn cốt truyện và không có
@@ -2236,24 +2165,20 @@
     return kq;
   }
 
-  // NPC của đoạn kèm mức hảo cảm hiện tại. Nguồn: `npc` khai báo ở đoạn, cộng mọi
-  // NPC mà `bien_the` nhắm tới — đoạn có biến thể giọng mà quên khai `npc` vẫn phải
-  // báo đúng thái độ cho AI kể.
+  // NPC của đoạn kèm hồ sơ tính cách, để AI kể đúng giọng. Chỉ báo NPC người chơi
+  // đã thật sự gặp — chưa gặp thì chưa biết tính ai.
   function _npc_trong_canh(d, state) {
-    const ten = [];
-    (d.npc || []).forEach((t) => { if (!ten.includes(t)) ten.push(t); });
-    (d.bien_the || []).forEach((bt) => {
-      if (bt.npc && !ten.includes(bt.npc)) ten.push(bt.npc);
-    });
     const ra = [];
-    for (const t of ten) {
+    for (const t of d.npc || []) {
       const info = state.npc[t];
-      // Chưa gặp thì chưa có thái độ — đừng bịa mức "người dưng".
       if (!info) continue;
+      const ho_so = tinh_cach_cua(t) || {};
       ra.push({
         ten: t,
-        hao_cam: info.hao_cam || 0,
-        thai_do: info.thai_do || muc_hao_cam(info.hao_cam || 0),
+        tinh_cach: ho_so.tinh_cach || [],
+        cach_noi: ho_so.cach_noi || [],
+        quan_he: info.quan_he || "",
+        da_chet: !!info.da_chet,
       });
     }
     return ra;
@@ -2297,6 +2222,8 @@
       return _man_ket_chuong(state);
     }
     const d = _doan(state);
+    // Đoạn khai `npc` nghĩa là người đó có mặt trong cảnh — người chơi đã gặp.
+    for (const ten of d.npc || []) _gap_npc(state, ten);
     if (d.thua && d.ket_thuc) {
       // Đặt cờ để bản lưu và payload khớp nhau; `_doan_thua` dựa vào cờ này.
       state.ket_thuc = true;
@@ -2325,7 +2252,7 @@
       boi_canh: d.boi_canh,
       chuong: state.chuong,
       ten_chuong: load_chuong(state.chuong).ten,
-      ke: _dien_loi_ke(_ke_theo_su_kien(d, state, _ke_theo_hao_cam(d, state)), state, d),
+      ke: _dien_loi_ke(_ke_theo_su_kien(d, state, d.ke || ""), state, d),
       npc_trong_canh: _npc_trong_canh(d, state),
       hinh_anh: d.hinh_anh,
       video: d.video,
@@ -2401,7 +2328,7 @@
     if (state.ket_thuc) return "Chương đã khép lại.";
     const d = _doan(state);
     const npc = Object.entries(state.npc)
-      .map(([ten, v]) => `${ten} (hảo cảm ${v.hao_cam})`)
+      .map(([ten, v]) => `${ten} (${v.da_chet ? "đã chết" : (v.quan_he || "đã gặp")})`)
       .join(", ");
     return (
       `Xuất thân người chơi: ${state.xuat_than || ""}. ` +
@@ -2424,14 +2351,6 @@
       const n = _so_nguyen(y[khoa]);
       if (n !== null) hu[khoa] = Math.max(lo, Math.min(hi, n));
     }
-    const hc = {};
-    let hc_in = y.hao_cam;
-    if (typeof hc_in !== "object" || hc_in === null || Array.isArray(hc_in)) hc_in = {};
-    for (const [ten, delta] of Object.entries(hc_in)) {
-      const n = _so_nguyen(delta);
-      if (n !== null && ten in state.npc) hc[ten] = Math.max(-10, Math.min(10, n));
-    }
-    if (Object.keys(hc).length) hu.hao_cam = hc;
     return hu;
   }
 
@@ -2555,7 +2474,7 @@
     if (state.ket_thuc) return `Chương ${state.chuong} đã khép lại.`;
     const d = _doan(state);
     const npcs = Object.entries(state.npc)
-      .map(([ten, v]) => `${ten} (${v.hao_cam >= 0 ? "+" : ""}${v.hao_cam || 0})`)
+      .map(([ten, v]) => `${ten} (${v.da_chet ? "đã chết" : (v.quan_he || "đã gặp")})`)
       .join(", ") || "chưa gặp ai";
     return (
       `Chương ${state.chuong}: ${load_chuong(state.chuong).ten}. ` +
@@ -2568,8 +2487,8 @@
   }
 
   const Engine = {
-    HE_PHAP, CANH_GIOI, MUC_HAO_CAM,
-    muc_hao_cam, _zero_he, canh_gioi_chu,
+    HE_PHAP, CANH_GIOI,
+    napTinhCach, load_tinh_cach, tinh_cach_cua, _zero_he, canh_gioi_chu,
     napXuatThan, napChuong,
     load_xuat_than, ds_xuat_than, nhan_dien_xuat_than, doan_dau_cua, chi_so_dau_cua,
     trang_thai_moi, load_chuong,

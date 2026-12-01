@@ -19,7 +19,7 @@ def chon(chu, den, hieu_ung=None, dieu_kien=None):
     return o
 
 
-GAP_KIEM_LINH = {"gap_npc": {"Hồng Trần": {"hao_cam": 100}}}
+GAP_KIEM_LINH = {"gap_npc": {"Hồng Trần": {"quan_he": "tri kỷ"}}}
 NPC = ["Hồng Trần"]
 
 
@@ -83,10 +83,8 @@ def dung():
         "“Đừng xen vào,” — kiếm linh nói, rất khẽ. — “Đây là chợ của người tu. Một kẻ ăn mày mở miệng ở đây "
         "thì mất mạng, không mất tiền.”\n\n"
         "Hàn Lập không nói gì. Hắn chỉ nhìn mảnh ngọc trong tay gã áo gấm, mặt không đổi sắc.",
-        [chon("Bước vào, phá ngang", "c2_d14a",
-              {"hao_cam": {"Hàn Lập": 12}}),
-         chon("Đứng nhìn, để hắn tự quyết", "c2_d14b",
-              {"hao_cam": {"Hàn Lập": -6}})]))
+        [chon("Bước vào, phá ngang", "c2_d14a"),
+         chon("Đứng nhìn, để hắn tự quyết", "c2_d14b")]))
 
     d.append(doan(
         "c2_d14a", "Dãy hàng phía đông",
@@ -106,8 +104,7 @@ def dung():
         "“Ta mới học.”\n\n"
         "“Học ở đâu?”\n\n"
         "Ta không trả lời. Kiếm linh trong vạt áo khẽ rung, như cười.",
-        [chon("Ngồi xuống cạnh hắn", "c2_d15",
-              {"hao_cam": {"Hàn Lập": 6}})]))
+        [chon("Ngồi xuống cạnh hắn", "c2_d15")]))
 
     d.append(doan(
         "c2_d14b", "Dãy hàng phía đông",
@@ -123,10 +120,8 @@ def dung():
         "“Vì ta cần tiền hôm nay, không cần giá đúng vào tháng sau.” — Hắn đứng dậy, phủi vải. — "
         "“Ngươi đứng đó từ đầu. Ta thấy ngươi.”\n\n"
         "Hắn không nói thêm. Nhưng câu đó ở lại với ta lâu hơn ta muốn.",
-        [chon("Đi theo hắn", "c2_d15",
-              {"hao_cam": {"Hàn Lập": 4}}),
-         chon("Đứng lại, để hắn đi", "c2_d15",
-              {"hao_cam": {"Hàn Lập": -8}})]))
+        [chon("Đi theo hắn", "c2_d15"),
+         chon("Đứng lại, để hắn đi", "c2_d15")]))
 
     d.append(doan(
         "c2_d15", "Góc chợ — tối",
@@ -138,9 +133,9 @@ def dung():
         "“Trường Xuân Công. Tầng bốn tới tầng sáu. Thứ này ở chợ phàm không có.”\n\n"
         "Ta biết một thứ mà Hàn Lập không biết ta biết.",
         [chon("Nói cho hắn biết sách viết gì", "c2_d16a",
-              {"hao_cam": {"Hàn Lập": 15}, "co_su_kien": ["noi_sach_cho_han_lap"]}),
+              {"co_su_kien": ["noi_sach_cho_han_lap"]}),
          chon("Giấu, chưa nói", "c2_d16b",
-              {"hao_cam": {"Hàn Lập": -10}, "co_su_kien": ["giu_kin_chuyen_sach"]})]))
+              {"co_su_kien": ["giu_kin_chuyen_sach"]})]))
 
     d.append(doan(
         "c2_d16a", "Góc chợ — tối",
@@ -155,8 +150,7 @@ def dung():
         "“Ngươi nợ ta hai lần.” — Ta cười. — “Lần trước là mảnh ngọc.”\n\n"
         "“Ta nhớ.” — Hắn cất sách vào áo. — “Ta nhớ hết.”\n\n"
         "*Hắn nhớ hết.* Ta tin câu đó. Ta không biết vì sao, nhưng ta tin.",
-        [chon("Hỏi hắn về Mạc Đại Phu", "c2_d17",
-              {"hao_cam": {"Hàn Lập": 8}}),
+        [chon("Hỏi hắn về Mạc Đại Phu", "c2_d17"),
          chon("Không hỏi gì, ngồi im", "c2_d17")]))
 
     d.append(doan(
@@ -170,8 +164,7 @@ def dung():
         "Kiếm linh trong vạt áo khẽ nói, giọng khô:\n\n"
         "“Ngươi vừa giữ được một bí mật nhỏ và mất một thứ lớn hơn. Cân đi. Nhưng đừng cân lâu quá — "
         "ở cái chợ này, người ta không cho ngươi cân lại lần hai.”",
-        [chon("Đi theo hắn", "c2_d17",
-              {"hao_cam": {"Hàn Lập": -4}})]))
+        [chon("Đi theo hắn", "c2_d17")]))
 
     d.append(doan(
         "c2_d17", "Rìa thung lũng — đêm",
@@ -249,14 +242,10 @@ def dung():
         "Hàn Lập im. Ta thấy vai hắn hơi siết.\n\n"
         "“Vì sao ngươi đi với ta?” — hắn hỏi bất ngờ, không quay lại.\n\n"
         "Câu hỏi ấy không dành cho bà bán đan.",
-        [chon("“Vì ta cũng cần một người hiểu ta.”", "c2_d21",
-              {"hao_cam": {"Hàn Lập": 10}}),
-         chon("“Vì ta ghét bị trả giá.”", "c2_d21",
-              {"hao_cam": {"Hàn Lập": 6}}),
-         chon("Đứng nhìn, để hắn tự trả giá", "c2_d21",
-              {"hao_cam": {"Hàn Lập": -10}}),
-         chon("“Vì ngươi có thứ ta cần.”", "c2_d21",
-              {"hao_cam": {"Hàn Lập": -15}})]))
+        [chon("“Vì ta cũng cần một người hiểu ta.”", "c2_d21"),
+         chon("“Vì ta ghét bị trả giá.”", "c2_d21"),
+         chon("Đứng nhìn, để hắn tự trả giá", "c2_d21"),
+         chon("“Vì ngươi có thứ ta cần.”", "c2_d21")]))
 
     d.append(doan(
         "c2_d21", "Rìa thung lũng — chiều ngày thứ ba",
@@ -273,9 +262,9 @@ def dung():
         "“Vậy làm gì?” — ta hỏi.\n\n"
         "Hàn Lập nhìn ta. Lần này hắn nhìn lâu hơn mọi lần trước.",
         [chon("“Đêm nay ta ngủ chỗ ngươi.”", "c2_d22",
-              {"hao_cam": {"Hàn Lập": 8}, "co_su_kien": ["ngu_cung_han_lap"]}),
+              {"co_su_kien": ["ngu_cung_han_lap"]}),
          chon("“Ta tự lo được.”", "c2_d22b",
-              {"hao_cam": {"Hàn Lập": -12}, "co_su_kien": ["tu_lo_mot_minh"]})]))
+              {"co_su_kien": ["tu_lo_mot_minh"]})]))
 
     d.append(doan(
         "c2_d22", "Khe đá — đêm",
@@ -302,8 +291,7 @@ def dung():
         "“Một người.” — Nó ngừng. — “Ta đã sống lâu hơn ngươi tưởng, và ta chưa từng thấy ai giữ được thứ đó lâu. "
         "Nhưng ngươi thử đi.”\n\n"
         "Trời sáng. Ngày cuối của hội bắt đầu.",
-        [chon("Ra khỏi khe đá", "c2_d24b",
-              {"hao_cam": {"Hàn Lập": 5}})]))
+        [chon("Ra khỏi khe đá", "c2_d24b")]))
     # --- nhánh hảo cảm thấp: Hàn Lập bỏ đi, người chơi tự lo ---
     d.append(doan(
         "c2_d22b", "Gờ đá — đêm",
@@ -330,7 +318,7 @@ def dung():
         [chon("Bỏ đi, không hỏi", "c2_d24b",
               {"co_su_kien": ["thay_han_lap_giao_dich"]}),
          chon("Bước tới, hỏi thẳng", "c2_d24b",
-              {"hao_cam": {"Hàn Lập": -10}, "co_su_kien": ["hoi_thang_han_lap"]})]))
+              {"co_su_kien": ["hoi_thang_han_lap"]})]))
 
     d.append(doan(
         "c2_d23c", "Rìa thung lũng — chiều ngày thứ tư",
@@ -377,11 +365,10 @@ def dung():
         "Hắn nhìn ta.\n\n"
         "“Ngươi có thứ giúp ngươi đọc sách. Thứ đó có đọc được cái này không?”",
         [chon("Nhờ kiếm linh xem giúp", "c2_d26",
-              {"co_su_kien": ["thay_chuong_thien_binh"], "hao_cam": {"Hàn Lập": 10}}),
-         chon("“Ta không đọc được vật.”", "c2_d26",
-              {"hao_cam": {"Hàn Lập": -5}}),
+              {"co_su_kien": ["thay_chuong_thien_binh"]}),
+         chon("“Ta không đọc được vật.”", "c2_d26"),
          chon("“Giấu nó đi. Đừng cho ai thấy.”", "c2_d26",
-              {"hao_cam": {"Hàn Lập": 15}, "co_su_kien": ["khuyen_giau_binh"]})]))
+              {"co_su_kien": ["khuyen_giau_binh"]})]))
 
     d.append(doan(
         "c2_d25b", "Hốc đá phía tây — chạng vạng",
@@ -424,13 +411,10 @@ def dung():
         "Và hắn vừa định giết ta để lấy tấm thứ hai.”\n\n"
         "Hắn mở túi. Bên trong: một tấm lệnh bài, một mảnh kim quang lấp lánh, và vài viên linh thạch.\n\n"
         "“Hắn chết vì hắn chậm hơn ta một nhịp,” — Hàn Lập nói, giọng không có gì. — “Không có gì khác.”",
-        [chon("“Ngươi vừa giết người.”", "c2_d28",
-              {"hao_cam": {"Hàn Lập": 5}}),
+        [chon("“Ngươi vừa giết người.”", "c2_d28"),
          chon("Đứng nhìn, không nói gì", "c2_d28"),
-         chon("“Vậy thì ta đi cùng ngươi.”", "c2_d28",
-              {"hao_cam": {"Hàn Lập": 12}}),
-         chon("“Ngươi là kẻ giết người.”", "c2_d28",
-              {"hao_cam": {"Hàn Lập": -20}})]))
+         chon("“Vậy thì ta đi cùng ngươi.”", "c2_d28"),
+         chon("“Ngươi là kẻ giết người.”", "c2_d28")]))
 
     d.append(doan(
         "c2_d28", "Rìa thung lũng — đêm ngày cuối",
@@ -448,15 +432,9 @@ def dung():
         "Ngươi đã nói cho ta biết cuốn sách viết gì. Ta không quên.”",
         [chon("Nhận tấm lệnh", "c2_d29",
               {"them_vat": [{"ten": "Thăng Tiên Lệnh", "so": 1,
-                             "mo_ta": "Lệnh bài Hàn Lập đưa. Bái nhập trực tiếp một trong Thất Đại Môn Phái."}],
-               "hao_cam": {"Hàn Lập": 20}},
-              {"hao_cam": {"Hàn Lập": 50}}),
-         chon("Không nhận, bảo hắn giữ đủ ba tấm", "c2_d29",
-              {"hao_cam": {"Hàn Lập": 25}},
-              {"hao_cam": {"Hàn Lập": 50}}),
-         chon("“Ngươi giữ đi. Ta tự có đường.”", "c2_d29x",
-              {"hao_cam": {"Hàn Lập": -15}},
-              {"hao_cam_max": {"Hàn Lập": 49}})]))
+                             "mo_ta": "Lệnh bài Hàn Lập đưa. Bái nhập trực tiếp một trong Thất Đại Môn Phái."}]}),
+         chon("Không nhận, bảo hắn giữ đủ ba tấm", "c2_d29"),
+         chon("“Ngươi giữ đi. Ta tự có đường.”", "c2_d29x")]))
 
     d.append(doan(
         "c2_d29", "Chân núi — gần sáng",

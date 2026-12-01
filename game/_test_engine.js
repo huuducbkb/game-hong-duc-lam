@@ -23,6 +23,7 @@ globalThis.localStorage = {
 
 const GOC = path.join(GAME_DIR, "du-lieu");
 Engine.napXuatThan(JSON.parse(fs.readFileSync(path.join(GOC, "xuat_than.json"), "utf8")));
+Engine.napTinhCach(JSON.parse(fs.readFileSync(path.join(GOC, "tinh_cach.json"), "utf8")));
 Engine.napChuong(1, JSON.parse(fs.readFileSync(path.join(GOC, "chuong1.json"), "utf8")));
 
 let ok = 0, fail = 0;
@@ -160,8 +161,8 @@ check("d09 → d10 (đột phá)", Engine.chon(o, 0).doan_id, "c1_d10");
 check("học Hồng Trần kiếm khí", o.ky_nang.includes("Hồng Trần kiếm khí"), true);
 
 console.log("\n=== G. Nhánh TÁN TU — 4 cách gặp Hàn Lập ===");
-for (const [cs, ten, coco, hc] of [[0, "thành thật", "noi_that_han_lap", 10],
-  [1, "cười trừ", null, 0], [2, "hỏi ngược", null, 5], [3, "bầu nước", null, 8]]) {
+for (const [cs, ten, coco] of [[0, "thành thật", "noi_that_han_lap"],
+  [1, "cười trừ", null], [2, "hỏi ngược", null], [3, "bầu nước", null]]) {
   const ot = mk("HL", "tan_tu");
   Engine.bat_dau(ot);
   const rr = toi(ot, "c1_d15");
@@ -170,9 +171,9 @@ for (const [cs, ten, coco, hc] of [[0, "thành thật", "noi_that_han_lap", 10],
   const canh = Engine.chon(ot, cs);
   check(`d15 ${ten} → cảnh riêng c1_d16_${cs}`, canh.doan_id, `c1_d16_${cs}`);
   check(`  ${ten}: cảnh riêng dài, khác đoạn chung`, canh.ke.length >= 300, true);
-  check(`  ${ten}: hảo cảm = ${hc}`, (ot.npc["Hàn Lập"] || {}).hao_cam || 0, hc);
   if (coco) check(`  ${ten}: cờ ${coco}`, ot.co_su_kien.includes(coco), true);
   check(`  ${ten} → d16`, Engine.chon(ot, 0).doan_id, "c1_d16");
+  check(`  ${ten}: Hàn Lập vào sổ NPC khi tới d16`, "Hàn Lập" in ot.npc, true);
   check(`  ${ten} → cảnh riêng c1_d17_0`, Engine.chon(ot, 0).doan_id, "c1_d17_0");
   check(`  ${ten} → d17`, Engine.chon(ot, 0).doan_id, "c1_d17");
   check(`  ${ten} → kết chương`, Engine.chon(ot, 0).ket_thuc, true);
@@ -312,7 +313,7 @@ const doan_truoc = o.doan_hien_tai;
   o9.bac = 77;
   o9.canh_gioi = "Luyện Khí tầng 4";
   o9.co_su_kien = ["gap_han_lap"];
-  o9.npc = { "Hàn Lập": { hao_cam: 35, thai_do: "quen biết" } };
+  o9.npc = { "Hàn Lập": { quan_he: "quen biết" } };
   const tuiTruoc = o9.tui_do.length;
   const kyNangTruoc = o9.ky_nang.length;
 
@@ -323,7 +324,7 @@ const doan_truoc = o.doan_hien_tai;
   check("GIỮ bạc", o9.bac, 77);
   check("GIỮ cảnh giới", o9.canh_gioi, "Luyện Khí tầng 4");
   check("GIỮ cờ sự kiện", o9.co_su_kien, ["gap_han_lap"]);
-  check("GIỮ hảo cảm NPC", o9.npc["Hàn Lập"].hao_cam, 35);
+  check("GIỮ quan hệ NPC", o9.npc["Hàn Lập"].quan_he, "quen biết");
   check("GIỮ túi đồ", o9.tui_do.length, tuiTruoc);
   check("GIỮ kỹ năng", o9.ky_nang.length, kyNangTruoc);
   check("có thông báo tên chương mới",
@@ -477,77 +478,71 @@ const doan_truoc = o.doan_hien_tai;
         (ch2kt.ket?.ke || "").includes("Chương sau") &&
         (chung.at(-1)?.ke || "").includes("Chương sau"), false);
 
-  // -------------------------------------------------- N3. Hảo cảm đổi giọng kể
+  // ------------------------------------- N3. Bỏ thang hảo cảm: lời kể cố định
   {
     Engine.napChuong(2, JSON.parse(fs.readFileSync(path.join(GOC, "chuong2.json"), "utf8")));
     const ch2h = Engine.load_chuong(2);
     const theoId = {};
     for (const d of ch2h.doan) theoId[d.id] = d;
 
-    // goi_y_hien_tai đọc hảo cảm từ state, nên dựng state trỏ thẳng vào đoạn cần xem.
-    const xem = (did, diem) => {
+    // Dữ liệu không còn thang điểm: một đoạn chỉ có MỘT lời kể.
+    check("chương 2 không còn bien_the",
+          ch2h.doan.filter((d) => d.bien_the).map((d) => d.id), []);
+    check("chương 2 không còn điều kiện hao_cam",
+          ch2h.doan.flatMap((d) => (d.lua_chon || [])
+            .filter((lc) => lc.dieu_kien && (lc.dieu_kien.hao_cam || lc.dieu_kien.hao_cam_max))
+            .map(() => d.id)), []);
+    check("engine không còn bảng 6 mức hảo cảm", "MUC_HAO_CAM" in Engine, false);
+    check("engine không còn hàm chọn biến thể",
+          typeof Engine._ke_theo_hao_cam, "undefined");
+
+    // Cùng một đoạn dù sổ NPC thế nào cũng ra cùng lời kể.
+    const xem = (did, npc) => {
       const st = Engine.trang_thai_moi("T", "", "tan_tu");
       st.chuong = 2;
       st.doan_hien_tai = did;
-      st.npc = { "Hàn Lập": { hao_cam: diem, thai_do: Engine.muc_hao_cam(diem) } };
+      st.npc = npc;
       return Engine.goi_y_hien_tai(st);
     };
+    const k1 = xem("c2_d06", { "Hàn Lập": { quan_he: "bạn" } }).ke;
+    const k2 = xem("c2_d06", { "Hàn Lập": { quan_he: "thù" } }).ke;
+    check("c2_d06: lời kể không đổi theo quan hệ", k1, k2);
+    check("c2_d06: vẫn giữ nguyên sự việc gốc",
+          k1.includes("Mang di vật của sư phụ về"), true);
 
-    // c2_d06 là đoạn còn bien_the sau khi hai nhánh tách riêng (c2_c18 đã bỏ).
-    const c18 = [-80, -30, 0, 30].map((d) => xem("c2_d06", d).ke);
-    check("c2_d06 đổi giọng theo 4 mức hảo cảm", 4, new Set(c18).size);
-    // Giọng đổi được, sự việc thì không.
-    check("mọi biến thể vẫn giữ nguyên sự việc gốc",
-          true, c18.every((t) => t.includes("Mang di vật của sư phụ về")));
+    // NPC trong cảnh phải được báo cho AI kể, kèm hồ sơ tính cách.
+    const kq18 = xem("c2_d06", { "Hàn Lập": { quan_he: "thù" } });
+    check("cảnh báo đúng NPC cho AI", ["Hàn Lập"],
+          (kq18.npc_trong_canh || []).map((n) => n.ten));
+    check("  kèm đúng quan hệ", "thù", (kq18.npc_trong_canh || [{}])[0].quan_he);
+    check("  kèm tính cách", true,
+          ((kq18.npc_trong_canh || [{}])[0].tinh_cach || []).length > 0);
+    check("  không còn trường điểm hảo cảm", undefined,
+          (kq18.npc_trong_canh || [{}])[0].hao_cam);
 
-    // Cùng một mức hảo cảm phải ra cùng một câu (không phụ thuộc thứ tự gọi).
-    check("cùng mức hảo cảm → cùng câu kể",
-          xem("c2_d06", -80).ke, xem("c2_d06", -80).ke);
+    // Đoạn khai `npc` là người đó có mặt: tự vào sổ, tự có mặt trong danh sách.
+    check("đoạn khai npc thì NPC tự vào sổ", ["Hàn Lập"],
+          Object.keys(Engine.goi_y_hien_tai(Object.assign(
+            Engine.trang_thai_moi("T", "", "tan_tu"),
+            { chuong: 2, doan_hien_tai: "c2_d06", npc: {} })).trang_thai.npc));
+    // Đoạn không khai npc và sổ rỗng thì không bịa ai ra.
+    const doanKhongNpc = ch2h.doan.find((d) => !(d.npc || []).length);
+    check("đoạn không có npc thì danh sách rỗng", [],
+          Engine.goi_y_hien_tai(Object.assign(Engine.trang_thai_moi("T", "", "tan_tu"),
+            { chuong: 2, doan_hien_tai: doanKhongNpc.id, npc: {} })).npc_trong_canh);
 
-    // Đoạn không có bien_the thì không đổi.
-    const khongBt = ch2h.doan.find((d) => !d.bien_the);
-    check("đoạn không có bien_the thì không đổi theo hảo cảm",
-          1, new Set([-80, 0, 95].map((d) => xem(khongBt.id, d).ke)).size);
-
-    // NPC phải được báo cho AI kể, kèm thái độ hiện tại.
-    const kq18 = xem("c2_d06", -75);
-    check("cảnh báo đúng NPC cho AI", ["Hàn Lập"], (kq18.npc_trong_canh || []).map((n) => n.ten));
-    check("  kèm đúng thái độ", "tử địch", (kq18.npc_trong_canh || [{}])[0].thai_do);
-    check("  kèm đúng điểm hảo cảm", -75, (kq18.npc_trong_canh || [{}])[0].hao_cam);
-
-    // Chưa gặp NPC thì không bịa ra thái độ.
-    const stTrong = Engine.trang_thai_moi("T", "", "tan_tu");
-    stTrong.chuong = 2;
-    stTrong.doan_hien_tai = "c2_d06";
-    stTrong.npc = {};
-    check("NPC chưa gặp thì không có trong danh sách",
-          [], Engine.goi_y_hien_tai(stTrong).npc_trong_canh);
-
-    // Hảo cảm thấp phải với tới được, và phải dẫn tới đoạn kết khác.
-    const lo = {}, hi = {};
-    const di = (sid, aff, sau) => {
-      if (sau > 60 || !theoId[sid]) return;
-      lo[sid] = Math.min(lo[sid] ?? 9e9, aff);
-      hi[sid] = Math.max(hi[sid] ?? -9e9, aff);
-      for (const lc of theoId[sid].lua_chon || []) {
-        const a = aff + (((lc.hieu_ung || {}).hao_cam || {})["Hàn Lập"] || 0);
-        if (lc.den && lc.den !== "__ket_thuc__") di(lc.den, a, sau + 1);
-      }
-    };
-    for (const dau of Object.values(ch2h.doan_dau_theo_nhom)) di(dau, 0, 0);
-    // Hai nhánh tách riêng nên mỗi nhánh có đoạn chốt riêng.
-    for (const chot of ["c2_d28", "c2_p24"]) {
-      check(`${chot}: đi được xuống mức thù địch`, true, lo[chot] <= -20);
-      check(`${chot}:   và lên được mức thân thiết`, true, hi[chot] >= 50);
+    // Hai kết cục bạn/thù vẫn còn, nhưng mở bằng lựa chọn, không bằng điểm.
+    for (const did of ["c2_d28", "c2_p24"]) {
+      const lc = xem(did, {}).lua_chon;
+      check(`${did}: không lựa chọn nào bị khoá`,
+            lc.map((x) => !!x.khoa), lc.map(() => false));
     }
-
-    const khoa = ch2h.doan.flatMap((d) => (d.lua_chon || [])
-      .filter((lc) => lc.dieu_kien && lc.dieu_kien.hao_cam).map(() => d.id));
-    check("có lựa chọn bị khoá theo hảo cảm", true, khoa.length >= 3);
-    // Mỗi nhánh có kết riêng cho hảo cảm thấp, chỉ mở khi chưa đủ thân.
-    const ketThap = ["c2_d29x", "c2_p25x"];
-    check("có nhánh kết riêng cho hảo cảm thấp",
-          true, ketThap.every((id) => ch2h.doan.some((d) => d.id === id)));
+    const cap = (did) => sorted(theoId[did].lua_chon.map((lc) => lc.den));
+    function sorted(a) { return a.slice().sort(); }
+    check("c2_d28: có cả lối bạn và lối thù",
+          cap("c2_d28"), sorted(["c2_d29_0", "c2_d29_1", "c2_d29x"]));
+    check("c2_p24: có cả lối bạn và lối thù",
+          cap("c2_p24"), sorted(["c2_p25", "c2_p25x"]));
 
     // ------------------------------------------- N4. Nhận vật phẩm khớp lời kể
     const duongToi = (dau, dich) => {
@@ -579,7 +574,6 @@ const doan_truoc = o.doan_hien_tai;
 
     // Nhận lệnh ở c2_d28 thì túi có đúng một tấm; từ chối thì không có tấm nào.
     const stNhan = choi("c2_d28");
-    stNhan.npc["Hàn Lập"] = { hao_cam: 100, thai_do: Engine.muc_hao_cam(100) };
     Engine.chon(stNhan, 0);
     check("nhận lệnh → túi có 1 Thăng Tiên Lệnh",
           tui(stNhan)["Thăng Tiên Lệnh"], 1);
@@ -587,7 +581,6 @@ const doan_truoc = o.doan_hien_tai;
           stNhan.tui_do.length === new Set(stNhan.tui_do.map((v) => v.ten)).size, true);
 
     const stTuChoi = choi("c2_d28");
-    stTuChoi.npc["Hàn Lập"] = { hao_cam: 100, thai_do: Engine.muc_hao_cam(100) };
     Engine.chon(stTuChoi, theoId["c2_d28"].lua_chon
       .findIndex((lc) => lc.chu.startsWith("Không nhận")));
     check("từ chối lệnh → túi không có Thăng Tiên Lệnh",
@@ -599,23 +592,16 @@ const doan_truoc = o.doan_hien_tai;
       !d.lua_chon.some((lc) => (lc.hieu_ung || {}).them_vat)).map((d) => d.id);
     check("đoạn báo “Nhận:” thì phải thật sự thêm vật phẩm", thieuVat, []);
 
-    // --------------------------------------- N5. Kết xấu chỉ dành cho hảo cảm thấp
-    const khoaKetXau = (did, chu, diem) => {
-      const st = Engine.trang_thai_moi("T", "", "tan_tu");
-      st.chuong = 2;
-      st.doan_hien_tai = did;
-      st.npc = { "Hàn Lập": { hao_cam: diem, thai_do: Engine.muc_hao_cam(diem) } };
-      return Engine.goi_y_hien_tai(st).lua_chon
-        .filter((lc) => lc.chu.startsWith(chu)).map((lc) => !!lc.khoa);
-    };
-    check("tán tu: kết xa cách bị khoá khi hảo cảm đã cao",
-          khoaKetXau("c2_d28", "“Ngươi giữ đi", 75), [true]);
-    check("tán tu: kết xa cách mở khi hảo cảm thấp",
-          khoaKetXau("c2_d28", "“Ngươi giữ đi", 20), [false]);
-    check("môn phái: kết xa cách bị khoá khi hảo cảm đã cao",
-          khoaKetXau("c2_p24", "“Đi đi", 75), [true]);
-    check("môn phái: kết xa cách mở khi hảo cảm thấp",
-          khoaKetXau("c2_p24", "“Đi đi", 20), [false]);
+    // ---------------------------- N5. Kết bạn và kết thù mở cho mọi người chơi
+    for (const [did, chu, den] of [["c2_d28", "“Ngươi giữ đi", "c2_d29x"],
+                                   ["c2_p24", "“Đi đi", "c2_p25x"]]) {
+      const lc = Engine.goi_y_hien_tai(Object.assign(
+        Engine.trang_thai_moi("T", "", "tan_tu"), { chuong: 2, doan_hien_tai: did }))
+        .lua_chon.filter((x) => x.chu.startsWith(chu));
+      check(`${did}: lối thù luôn mở`, lc.map((x) => !!x.khoa), [false]);
+      check(`  và trỏ đúng ${den}`,
+            theoId[did].lua_chon.find((x) => x.chu.startsWith(chu)).den, den);
+    }
   }
 
   console.log("\n=== N4. Mỗi lựa chọn phải ra một cảnh riêng ===");
@@ -686,7 +672,7 @@ const doan_truoc = o.doan_hien_tai;
         const st = Engine.trang_thai_moi("T", "", "tan_tu");
         st.chuong = so;
         st.doan_hien_tai = d.id;
-        st.npc = { "Hàn Lập": { hao_cam: 100, thai_do: Engine.muc_hao_cam(100) } };
+        st.npc = { "Hàn Lập": { quan_he: "bạn" } };
         const kq = Engine.chon(st, i);
         if (kq.loi) continue;
         ra.push([i, (kq.ke || "").trim()]);

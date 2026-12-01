@@ -152,35 +152,44 @@ def _khoa_cache(doan_ke: str, hanh_dong: str, npc: tuple = ()) -> tuple:
     return (doan_ke, hanh_dong, npc)
 
 
-# Giọng kể phải đổi theo thái độ, nhưng sự kiện thì không được đổi — nếu không,
-# người chơi hảo cảm thấp sẽ đọc một cốt truyện khác hẳn.
-_GIONG_THEO_THAI_DO = {
-    "tử địch": "căm thù, dè chừng, muốn tránh xa",
-    "thù địch": "lạnh nhạt, cộc, không giải thích, không đùa",
-    "người dưng": "dè dặt, lịch sự nhưng xa cách",
-    "quen biết": "thoải mái vừa phải, đã bớt cảnh giác",
-    "thân thiết": "ấm áp, tin nhau, nói thẳng",
-    "tri kỷ": "thân tình, hiểu nhau không cần nói hết",
-}
+def _phan_tinh_cach(npc) -> str:
+    """Khối prompt mô tả tính cách cố định của NPC trong cảnh.
 
-
-def _phan_thai_do(npc) -> str:
-    """Khối prompt mô tả thái độ hiện tại của NPC trong cảnh."""
+    Giọng điệu bám hồ sơ tính cách, không bám điểm số: Hàn Lập lạnh vì hắn là
+    người tính đường lui, Tuyết Cơ dạy bằng sự thật phũ phàng, kiếm linh nói
+    câu châm chọc rồi im. Quan hệ (bạn / thù / tri kỷ) chỉ đổi mức thân mật,
+    không đổi tính cách.
+    """
     if not npc:
         return ""
     dong = []
     for n in npc:
         ten = n.get("ten") or ""
-        thai_do = n.get("thai_do") or "người dưng"
-        giong = _GIONG_THEO_THAI_DO.get(thai_do, _GIONG_THEO_THAI_DO["người dưng"])
-        dong.append(f"- {ten}: thái độ với người kể là “{thai_do}” → {giong} "
-                    f"(hảo cảm {n.get('hao_cam', 0)})")
+        if n.get("da_chet"):
+            continue
+        tc = n.get("tinh_cach") or []
+        cn = n.get("cach_noi") or []
+        if not tc and not cn:
+            continue
+        quan_he = n.get("quan_he") or ""
+        dong.append(f"- {ten}:")
+        if tc:
+            dong.append("  + Tính cách: " + "; ".join(tc) + ".")
+        if cn:
+            dong.append("  + Cách nói: " + "; ".join(cn) + ".")
+        if quan_he == "tri kỷ":
+            dong.append("  + Quan hệ với người kể: đã khế ước, coi nhau là tri kỷ — "
+                        "được nói những câu thật lòng mà bình thường giữ lại.")
+        elif quan_he == "bạn":
+            dong.append("  + Quan hệ với người kể: bạn — đã bớt dè chừng nhưng vẫn giữ tính cách.")
+        elif quan_he == "thù":
+            dong.append("  + Quan hệ với người kể: thù — nói ngắn hơn, không chừa lời.")
     if not dong:
         return ""
     return (
-        "\nTHÁI ĐỘ NHÂN VẬT TRONG CẢNH (bắt buộc đổi giọng theo):\n"
+        "\nTÍNH CÁCH NHÂN VẬT TRONG CẢNH (bắt buộc giữ đúng):\n"
         + "\n".join(dong) + "\n"
-        "- Đổi CÁCH NÓI của nhân vật đó và cách người kể nhìn họ cho khớp thái độ.\n"
+        "- Lời thoại và cách người kể nhìn nhân vật phải khớp tính cách và cách nói ở trên.\n"
         "- TUYỆT ĐỐI không đổi sự việc: cùng hành động, cùng ai làm gì, cùng kết quả.\n"
         "- Không thêm lời thoại mới, không bớt lời thoại cũ; chỉ đổi sắc thái câu chữ.\n"
     )
@@ -294,17 +303,19 @@ def ke_lai_tien_hiep(doan_ke: str, boi_canh: str = "", hanh_dong: str = "",
                      npc=None) -> str:
     """AI kể lại một đoạn cốt truyện theo văn phong tiên hiệp (GIỮ NGUYÊN sự kiện).
 
-    `npc` là danh sách {ten, hao_cam, thai_do} của cảnh: AI đổi GIỌNG lời thoại theo
-    thái độ, nhưng không được đổi sự việc. Kết quả được NHỚ theo (đoạn, hành động,
-    thái độ) — cùng đoạn với hai mức hảo cảm khác nhau phải ra hai bản khác nhau.
+    `npc` là danh sách {ten, tinh_cach, cach_noi, quan_he} của cảnh: AI đổi GIỌNG
+    lời thoại theo tính cách, nhưng không được đổi sự việc. Kết quả được NHỚ theo
+    (đoạn, hành động, tính cách + quan hệ) — khác quan hệ thì phải ra bản khác.
     Lỗi mạng/API → trả "" để nơi gọi dùng lại văn bản gốc.
     """
     doan_ke = (doan_ke or "").strip()
     if not doan_ke:
         return ""
     npc = npc or []
-    khoa_npc = tuple(sorted((n.get("ten") or "", n.get("thai_do") or "")
-                            for n in npc))
+    khoa_npc = tuple(sorted(
+        (n.get("ten") or "", n.get("quan_he") or "",
+         "|".join(n.get("tinh_cach") or []), "|".join(n.get("cach_noi") or []))
+        for n in npc))
     khoa = _khoa_cache(doan_ke, hanh_dong, khoa_npc)
     if khoa in _cache_ke:
         return _cache_ke[khoa]
@@ -327,7 +338,7 @@ def ke_lai_tien_hiep(doan_ke: str, boi_canh: str = "", hanh_dong: str = "",
         "'phương tri', 'nhất lũ'. Đúng: 'im lặng', 'mùi lạ', 'mũi', 'hiểu ra', "
         "'trăng lên', 'theo nàng mà tới', 'chưa từng', 'mới biết', 'một'.\n"
         "- 'mai táng' chỉ dùng cho chôn người chết. Chôn đồ vật thì dùng 'chôn', 'vùi', 'lấp đất'.\n"
-        + _phan_thai_do(npc) +
+        + _phan_tinh_cach(npc) +
         "\nViết trọn câu, kết thúc bằng dấu chấm. Chỉ trả về đoạn kể, không giải thích.\n\n"
         f"ĐOẠN GỐC:\n{doan_ke}{phan_boi_canh}{phan_hanh_dong}"
     )
@@ -358,7 +369,6 @@ GIOI_HAN = {
     "tu_vi": (0, 8),
     "bac": (-10, 10),
     "than_niem": (0, 2),
-    "hao_cam": (-10, 10),
 }
 
 
@@ -392,7 +402,6 @@ def nhan_dien(van_ban: str, boi_canh: str) -> dict:
         ' "tu_vi": <0..8>,\n'
         ' "bac": <-10..10>,\n'
         ' "than_niem": <0..2>,\n'
-        ' "hao_cam": {"<tên NPC đã gặp>": <-10..10>},\n'
         ' "nhan_xet": "<một câu tiếng Việt ngắn>"}\n'
         "Quy tắc: thay đổi phải NHỎ; chỉ dùng NPC đã liệt kê trong bối cảnh; "
         "KHÔNG bịa sự kiện, KHÔNG đổi đoạn truyện. Chỉ trả JSON, không giải thích."
@@ -415,16 +424,6 @@ def nhan_dien(van_ban: str, boi_canh: str) -> dict:
         if isinstance(v, (int, float)) and not isinstance(v, bool) and v != 0:
             lo, hi = GIOI_HAN[k]
             y[k] = max(lo, min(hi, int(v)))
-    hc = d.get("hao_cam")
-    if isinstance(hc, dict):
-        loc = {}
-        for ten, v in hc.items():
-            if isinstance(ten, str) and isinstance(v, (int, float)) \
-                    and not isinstance(v, bool) and v != 0:
-                lo, hi = GIOI_HAN["hao_cam"]
-                loc[ten] = max(lo, min(hi, int(v)))
-        if loc:
-            y["hao_cam"] = loc
     if isinstance(d.get("nhan_xet"), str):
         y["nhan_xet"] = d["nhan_xet"].strip()[:160]
     return y

@@ -27,7 +27,7 @@
           "hieu_ung": {
             "gap_npc": {
               "Hồng Trần": {
-                "hao_cam": 100
+                "quan_he": "tri kỷ"
               }
             }
           }
@@ -40,7 +40,7 @@
       "hieu_ung_vao": {
         "gap_npc": {
           "Hồng Trần": {
-            "hao_cam": 100
+            "quan_he": "tri kỷ"
           }
         },
         "npc_chet": [
@@ -165,9 +165,6 @@
           "chu": "Im lặng chịu đựng",
           "den": "c2_d07_0",
           "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 5
-            },
             "co_su_kien": [
               "bi_khinh_o_mac_phu"
             ]
@@ -177,9 +174,6 @@
           "chu": "Nói một câu cho hắn đỡ nhục",
           "den": "c2_d07_1",
           "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 8
-            },
             "co_su_kien": [
               "benh_han_lap_o_mac_phu"
             ]
@@ -189,36 +183,14 @@
           "chu": "Quay đi, để hắn tự chịu một mình",
           "den": "c2_d07_2",
           "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -12
-            },
             "co_su_kien": [
               "bo_mac_han_lap_o_mac_phu"
             ]
           }
         }
       ],
-      "bien_the": [
-        {
-          "npc": "Hàn Lập",
-          "muc": "tử địch",
-          "ke": "Trong sân, người ta đã dựng một gian lều tang trắng. Khói hương quyện với mùi giấy vàng cháy, mùi ấy bám vào cổ họng ta đến khó thở.\n\nBa người phụ nữ mặc đồ tang ngồi quỳ bên trong. Hai người khóc. Một người thì không.\n\nHàn Lập quỳ xuống, đặt hòm gỗ lên chiếc bàn thấp trước linh vị. Hắn không nhìn ta.\n\n“Đệ tử Hàn Lập,” — hắn nói, giọng khàn — “Mang di vật của sư phụ về.”\n\nNgười phụ nữ không khóc đứng dậy. Bà ta nhìn hắn một lúc lâu, rồi nhìn sang ta — ánh mắt sắc như dao cau.\n\n“Còn ngươi là ai?”\n\n“Bạn của hắn,” — ta đáp.\n\n“Bạn.” — Bà ta nhắc lại, giọng không giấu vẻ khinh. — “Một kẻ ăn mày làm bạn với đệ tử của phụ thân ta. Thời buổi này thật lạ.”\n\nTa cúi đầu, không đáp. Ta đã nghe câu ấy nhiều lần đến mức nó không còn làm ta đau nữa.\n\nKhi bà ta quay đi, Hàn Lập mới lên tiếng — không phải để bênh ta.\n\n“Người này đi cùng ta,” — hắn nói, mắt vẫn nhìn linh vị. — “Có gì hỏi ta.”\n\nGiọng hắn phẳng, không ấm. Như đang khai một món đồ trong túi, không phải nói về một người."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "thù địch",
-          "ke": "Trong sân, người ta đã dựng một gian lều tang trắng. Khói hương quyện với mùi giấy vàng cháy, mùi ấy bám vào cổ họng ta đến khó thở.\n\nBa người phụ nữ mặc đồ tang ngồi quỳ bên trong. Hai người khóc. Một người thì không.\n\nHàn Lập quỳ xuống, đặt hòm gỗ lên chiếc bàn thấp trước linh vị.\n\n“Đệ tử Hàn Lập,” — hắn nói, giọng khàn — “Mang di vật của sư phụ về.”\n\nNgười phụ nữ không khóc đứng dậy. Bà ta nhìn hắn một lúc lâu, rồi nhìn sang ta — ánh mắt sắc như dao cau.\n\n“Còn ngươi là ai?”\n\n“Bạn của hắn,” — ta đáp.\n\n“Bạn.” — Bà ta nhắc lại, giọng không giấu vẻ khinh. — “Một kẻ ăn mày làm bạn với đệ tử của phụ thân ta. Thời buổi này thật lạ.”\n\nTa cúi đầu, không đáp.\n\nHàn Lập không nói gì giúp ta. Hắn đứng dậy, phủi đầu gối, rồi bước ra phía cửa — và dừng lại khi ngang qua ta.\n\n“Đứng đây làm gì,” — hắn nói, rất khẽ, chỉ đủ cho ta nghe. — “Không ai giữ ngươi.”\n\nRồi hắn đi. Ta ở lại giữa sân, giữa ba người đàn bà đang khóc, và không ai nhìn ta thêm một lần nào nữa."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "người dưng",
-          "ke": "Trong sân, người ta đã dựng một gian lều tang trắng. Khói hương quyện với mùi giấy vàng cháy, mùi ấy bám vào cổ họng ta đến khó thở.\n\nBa người phụ nữ mặc đồ tang ngồi quỳ bên trong. Hai người khóc. Một người thì không.\n\nHàn Lập quỳ xuống, đặt hòm gỗ lên chiếc bàn thấp trước linh vị.\n\n“Đệ tử Hàn Lập,” — hắn nói, giọng khàn — “Mang di vật của sư phụ về.”\n\nNgười phụ nữ không khóc đứng dậy. Bà ta nhìn hắn một lúc lâu, rồi nhìn sang ta — ánh mắt sắc như dao cau.\n\n“Còn ngươi là ai?”\n\n“Bạn của hắn,” — ta đáp.\n\n“Bạn.” — Bà ta nhắc lại, giọng không giấu vẻ khinh. — “Một kẻ ăn mày làm bạn với đệ tử của phụ thân ta. Thời buổi này thật lạ.”\n\nTa cúi đầu, không đáp. Ta đã nghe câu ấy nhiều lần đến mức nó không còn làm ta đau nữa.\n\nHàn Lập đứng bên cạnh, không nhìn ta, cũng không nhìn bà ta. Hắn chỉ nói một câu, đều đều: “Xong việc rồi. Ta đi.”\n\nBà ta không giữ hắn lại. Hắn cũng không đợi ta."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "quen biết",
-          "ke": "Trong sân, người ta đã dựng một gian lều tang trắng. Khói hương quyện với mùi giấy vàng cháy, mùi ấy bám vào cổ họng ta đến khó thở.\n\nBa người phụ nữ mặc đồ tang ngồi quỳ bên trong. Hai người khóc. Một người thì không.\n\nHàn Lập quỳ xuống, đặt hòm gỗ lên chiếc bàn thấp trước linh vị.\n\n“Đệ tử Hàn Lập,” — hắn nói, giọng khàn — “Mang di vật của sư phụ về.”\n\nNgười phụ nữ không khóc đứng dậy. Bà ta nhìn hắn một lúc lâu, rồi nhìn sang ta — ánh mắt sắc như dao cau.\n\n“Còn ngươi là ai?”\n\n“Bạn của hắn,” — ta đáp.\n\n“Bạn.” — Bà ta nhắc lại, giọng không giấu vẻ khinh. — “Một kẻ ăn mày làm bạn với đệ tử của phụ thân ta. Thời buổi này thật lạ.”\n\nTa cúi đầu, không đáp. Ta đã nghe câu ấy nhiều lần đến mức nó không còn làm ta đau nữa.\n\n“Bà ấy nói quá,” — Hàn Lập nói, khi bà ta đã đi khuất. — “Không phải vì ta. Vì hôm nay là ngày chôn sư phụ ta, và bà ấy cần một người để giận.”\n\nHắn nói xong thì im, như hối đã nói nhiều hơn mình định nói."
-        }
+      "npc": [
+        "Hàn Lập"
       ]
     },
     {
@@ -461,7 +433,7 @@
       "id": "c2_d12",
       "hoi": "Thân",
       "boi_canh": "Chợ trong thung lũng — chiều",
-      "ke": "Cái chợ này không giống bất kỳ cái chợ nào ta từng biết.\n\nKhông ai rao. Không ai mặc cả to tiếng. Người ta ngồi sau tấm vải, hàng hoá bày trước mặt, và khi có khách thì nói rất khẽ — khẽ đến mức ta phải nín thở mới nghe được.\n\nTa đi qua mấy dãy hàng. Không ai nhìn ta quá một nhịp. Đó là điều lạ nhất. Ở chợ phàm, một kẻ áo rách đi vào là bị nhìn từ cổng tới cuối dãy.\n\n“Họ không thấy ngươi,” — kiếm linh nói — “vì ngươi chưa đáng để thấy. Đừng lấy làm may.”\n\nTrước mặt ta, một người đàn ông đặt lên vải một viên đá trắng đục, nhỏ bằng đầu ngón tay. Người mua trả bằng ba viên khác, cũng trắng đục, nhưng sáng hơn.\n\n“Linh thạch,” — ta nói khẽ.\n\n“Linh thạch.” — Kiếm linh lặp lại, và lần này trong giọng nó có gì đó gần như dịu lại. — “Thứ tiền của người tu hành. Một viên hạ phẩm bằng cả căn nhà ở Gia Nguyên. Ngươi ôm hai thanh kiếm trong vạt áo mà chưa biết mình đang nghèo đến mức nào. Cũng chưa biết mình đang giàu đến mức nào.”",
+      "ke": "Cái chợ này không giống bất kỳ cái chợ nào ta từng biết.\n\nKhông ai rao. Không ai mặc cả to tiếng. Người ta ngồi sau tấm vải, hàng hoá bày trước mặt, và khi có khách thì nói rất khẽ — khẽ đến mức ta phải nín thở mới nghe được.\n\nTa đi qua mấy dãy hàng. Không ai nhìn ta quá một nhịp. Đó là điều lạ nhất. Ở chợ phàm, một kẻ áo rách đi vào là bị nhìn từ cổng tới cuối dãy.\n\n“Họ không thấy ngươi,” — kiếm linh nói — “vì ngươi chưa đáng để thấy. Đừng lấy làm may.”\n\nTrước mặt ta, một người đàn ông đặt lên vải một viên đá trắng đục, nhỏ bằng đầu ngón tay. Người mua trả bằng ba viên khác, cũng trắng đục, nhưng sáng hơn.\n\n“Linh thạch,” — ta nói khẽ.\n\n“Linh thạch.” — Kiếm linh lặp lại, và lần này trong giọng nó có gì đó gần như dịu lại. — “Thứ tiền của người tu hành. Một viên hạ phẩm bằng cả căn nhà ở Gia Nguyên. Ngươi ôm hai thanh kiếm trong vạt áo mà chưa biết mình đang nghèo đến mức nào. Cũng chưa biết mình đang giàu đến mức nào.”\n\nY ngừng, rồi nói tiếp, chậm hơn — như thể câu này y đã giữ rất lâu mới chịu nói: “Ta từng đứng trong cái chợ này với người chủ trước. Y cũng hỏi ta câu đó. Ta đáp y như ta vừa đáp ngươi. Y chết ba tháng sau.” — Y ngừng. — “Ta muốn lần này ta đáp khác.”",
       "lua_chon": [
         {
           "chu": "Hỏi kiếm linh: ta giàu ở đâu?",
@@ -472,12 +444,8 @@
           "den": "c2_d13"
         }
       ],
-      "bien_the": [
-        {
-          "npc": "Hồng Trần",
-          "muc": "tri kỷ",
-          "ke": "Cái chợ này không giống bất kỳ cái chợ nào ta từng biết.\n\nKhông ai rao. Không ai mặc cả to tiếng. Người ta ngồi sau tấm vải, hàng hoá bày trước mặt, và khi có khách thì nói rất khẽ — khẽ đến mức ta phải nín thở mới nghe được.\n\nTa đi qua mấy dãy hàng. Không ai nhìn ta quá một nhịp. Đó là điều lạ nhất. Ở chợ phàm, một kẻ áo rách đi vào là bị nhìn từ cổng tới cuối dãy.\n\n“Họ không thấy ngươi,” — kiếm linh nói — “vì ngươi chưa đáng để thấy. Đừng lấy làm may.”\n\nTrước mặt ta, một người đàn ông đặt lên vải một viên đá trắng đục, nhỏ bằng đầu ngón tay. Người mua trả bằng ba viên khác, cũng trắng đục, nhưng sáng hơn.\n\n“Linh thạch,” — ta nói khẽ.\n\n“Linh thạch.” — Kiếm linh lặp lại, và lần này trong giọng nó có gì đó gần như dịu lại. — “Thứ tiền của người tu hành. Một viên hạ phẩm bằng cả căn nhà ở Gia Nguyên. Ngươi ôm hai thanh kiếm trong vạt áo mà chưa biết mình đang nghèo đến mức nào. Cũng chưa biết mình đang giàu đến mức nào.”\n\nY ngừng, rồi nói tiếp, chậm hơn — như thể câu này y đã giữ rất lâu mới chịu nói: “Ta từng đứng trong cái chợ này với người chủ trước. Y cũng hỏi ta câu đó. Ta đáp y như ta vừa đáp ngươi. Y chết ba tháng sau.” — Y ngừng. — “Ta muốn lần này ta đáp khác.”"
-        }
+      "npc": [
+        "Hồng Trần"
       ]
     },
     {
@@ -501,20 +469,12 @@
         {
           "chu": "Bước vào, phá ngang",
           "den": "c2_d14a",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 12
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "Đứng nhìn, để hắn tự quyết",
           "den": "c2_d14b",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -6
-            }
-          }
+          "hieu_ung": {}
         }
       ]
     },
@@ -527,11 +487,7 @@
         {
           "chu": "Ngồi xuống cạnh hắn",
           "den": "c2_d15",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 6
-            }
-          }
+          "hieu_ung": {}
         }
       ]
     },
@@ -544,20 +500,12 @@
         {
           "chu": "Đi theo hắn",
           "den": "c2_d15_0",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 4
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "Đứng lại, để hắn đi",
           "den": "c2_d15_1",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -8
-            }
-          }
+          "hieu_ung": {}
         }
       ]
     },
@@ -571,9 +519,6 @@
           "chu": "Nói cho hắn biết sách viết gì",
           "den": "c2_d16a",
           "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 15
-            },
             "co_su_kien": [
               "noi_sach_cho_han_lap"
             ]
@@ -583,9 +528,6 @@
           "chu": "Giấu, chưa nói",
           "den": "c2_d16b",
           "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -10
-            },
             "co_su_kien": [
               "giu_kin_chuyen_sach"
             ]
@@ -626,11 +568,7 @@
         {
           "chu": "Hỏi hắn về Mạc Đại Phu",
           "den": "c2_d17_0",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 8
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "Không hỏi gì, ngồi im",
@@ -647,11 +585,7 @@
         {
           "chu": "Đi theo hắn",
           "den": "c2_d17",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -4
-            }
-          }
+          "hieu_ung": {}
         }
       ]
     },
@@ -779,76 +713,31 @@
       "id": "c2_d20",
       "hoi": "Thân",
       "boi_canh": "Dãy hàng phía bắc — trưa",
-      "ke": "Ta tìm thấy Hàn Lập ở dãy hàng phía bắc, trước một quầy bán đan dược.\n\nHắn đang nói chuyện với một người đàn bà trung niên, mặt lạnh, tay cầm một cái cân nhỏ. Trước mặt họ là mấy lọ thuốc của Mạc Đại Phu.\n\n“Ba viên,” — bà ta nói. — “Không hơn.”\n\n“Năm.” — Hàn Lập không nhấc mắt. — “Thuốc này ta tự tay pha. Bà biết nó đáng bao nhiêu.”\n\n“Ta biết ngươi đang cần tiền.” — Bà ta cười. — “Đó là lý do ngươi chỉ được ba.”\n\nHàn Lập im. Ta thấy vai hắn hơi siết.\n\n“Vì sao ngươi đi với ta?” — hắn hỏi bất ngờ, không quay lại.\n\nCâu hỏi ấy không dành cho bà bán đan.",
+      "ke": "Ta tìm thấy Hàn Lập ở dãy hàng phía bắc, trước một quầy bán đan dược.\n\nHắn đang nói chuyện với một người đàn bà trung niên, mặt lạnh, tay cầm một cái cân nhỏ. Trước mặt họ là mấy lọ thuốc của Mạc Đại Phu.\n\n“Ba viên,” — bà ta nói. — “Không hơn.”\n\n“Năm.” — Hàn Lập không nhấc mắt. — “Thuốc này ta tự tay pha. Bà biết nó đáng bao nhiêu.”\n\n“Ta biết ngươi đang cần tiền.” — Bà ta cười. — “Đó là lý do ngươi chỉ được ba.”\n\nHàn Lập im. Ta thấy vai hắn hơi siết.\n\nRồi hắn quay sang ta, và lần đầu trong ngày hắn nhìn thẳng: “Ngươi đứng đó nãy giờ. Bà ta bớt giá vì có người nhìn. Ta biết, ta không nói.”\n\nHắn trả tiền, cất thuốc.\n\n“Vì sao ngươi đi với ta?” — hắn hỏi. — “Nói thật thì ta nói thật lại. Ta không có nhiều thời gian, nhưng ta có đủ cho một câu.”\n\nCâu hỏi ấy không dành cho bà bán đan.",
       "lua_chon": [
         {
           "chu": "“Vì ta cũng cần một người hiểu ta.”",
           "den": "c2_d21_0",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 10
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "“Vì ta ghét bị trả giá.”",
           "den": "c2_d21_1",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 6
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "Đứng nhìn, để hắn tự trả giá",
           "den": "c2_d21_2",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -10
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "“Vì ngươi có thứ ta cần.”",
           "den": "c2_d21_3",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -15
-            }
-          }
+          "hieu_ung": {}
         }
       ],
-      "bien_the": [
-        {
-          "npc": "Hàn Lập",
-          "muc": "tử địch",
-          "ke": "Ta tìm thấy Hàn Lập ở dãy hàng phía bắc, trước một quầy bán đan dược.\n\nHắn đang nói chuyện với một người đàn bà trung niên, mặt lạnh, tay cầm một cái cân nhỏ. Trước mặt họ là mấy lọ thuốc của Mạc Đại Phu.\n\n“Ba viên,” — bà ta nói. — “Không hơn.”\n\n“Năm.” — Hàn Lập không nhấc mắt. — “Thuốc này ta tự tay pha. Bà biết nó đáng bao nhiêu.”\n\n“Ta biết ngươi đang cần tiền.” — Bà ta cười. — “Đó là lý do ngươi chỉ được ba.”\n\nHàn Lập im. Ta thấy vai hắn hơi siết. Rồi hắn cất thuốc đi, chậm, và khi quay lại thì ánh mắt đã đổi — không còn là người vừa mặc cả, mà là người đang tính xem ta đã nghe được bao nhiêu.\n\n“Vì sao ngươi đi với ta?” — hắn hỏi, giọng phẳng như mặt bàn. — “Đi theo ta ba dãy rồi. Đừng nói là trùng đường.”\n\nCâu hỏi ấy không dành cho bà bán đan."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "thù địch",
-          "ke": "Ta tìm thấy Hàn Lập ở dãy hàng phía bắc, trước một quầy bán đan dược.\n\nHắn đang nói chuyện với một người đàn bà trung niên, mặt lạnh, tay cầm một cái cân nhỏ. Trước mặt họ là mấy lọ thuốc của Mạc Đại Phu.\n\n“Ba viên,” — bà ta nói. — “Không hơn.”\n\n“Năm.” — Hàn Lập không nhấc mắt. — “Thuốc này ta tự tay pha. Bà biết nó đáng bao nhiêu.”\n\n“Ta biết ngươi đang cần tiền.” — Bà ta cười. — “Đó là lý do ngươi chỉ được ba.”\n\nHàn Lập im. Ta thấy vai hắn hơi siết.\n\nHắn cất thuốc vào ngực áo rồi mới quay sang, và cái quay ấy chậm hơn cần thiết — như thể hắn muốn ta thấy rõ hắn biết ta đứng đó từ lâu.\n\n“Vì sao ngươi đi với ta?” — hắn hỏi bất ngờ, không quay lại hẳn.\n\nCâu hỏi ấy không dành cho bà bán đan. Và cái cách hắn hỏi — nửa quay, nửa không — cho thấy hắn đã chuẩn bị sẵn một câu để đáp lại nếu ta trả lời sai."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "người dưng",
-          "ke": "Ta tìm thấy Hàn Lập ở dãy hàng phía bắc, trước một quầy bán đan dược.\n\nHắn đang nói chuyện với một người đàn bà trung niên, mặt lạnh, tay cầm một cái cân nhỏ. Trước mặt họ là mấy lọ thuốc của Mạc Đại Phu.\n\n“Ba viên,” — bà ta nói. — “Không hơn.”\n\n“Năm.” — Hàn Lập không nhấc mắt. — “Thuốc này ta tự tay pha. Bà biết nó đáng bao nhiêu.”\n\n“Ta biết ngươi đang cần tiền.” — Bà ta cười. — “Đó là lý do ngươi chỉ được ba.”\n\nHàn Lập im. Ta thấy vai hắn hơi siết.\n\nHắn trả tiền, cất thuốc, rồi đi thẳng qua ta như ta là một cái cột. Được ba bước, hắn dừng.\n\n“Vì sao ngươi đi với ta?”\n\nHắn không quay lại. Hỏi xong cũng không chờ — như thể câu trả lời không quan trọng bằng việc hắn đã hỏi.\n\nCâu hỏi ấy không dành cho bà bán đan."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "quen biết",
-          "ke": "Ta tìm thấy Hàn Lập ở dãy hàng phía bắc, trước một quầy bán đan dược.\n\nHắn đang nói chuyện với một người đàn bà trung niên, mặt lạnh, tay cầm một cái cân nhỏ. Trước mặt họ là mấy lọ thuốc của Mạc Đại Phu.\n\n“Ba viên,” — bà ta nói. — “Không hơn.”\n\n“Năm.” — Hàn Lập không nhấc mắt. — “Thuốc này ta tự tay pha. Bà biết nó đáng bao nhiêu.”\n\n“Ta biết ngươi đang cần tiền.” — Bà ta cười. — “Đó là lý do ngươi chỉ được ba.”\n\nHàn Lập im. Ta thấy vai hắn hơi siết.\n\nRồi hắn quay sang ta, và lần đầu trong ngày hắn nhìn thẳng: “Ngươi đứng đó nãy giờ. Bà ta bớt giá vì có người nhìn. Ta biết, ta không nói.”\n\nHắn trả tiền, cất thuốc.\n\n“Vì sao ngươi đi với ta?” — hắn hỏi. — “Nói thật thì ta nói thật lại. Ta không có nhiều thời gian, nhưng ta có đủ cho một câu.”\n\nCâu hỏi ấy không dành cho bà bán đan."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "thân thiết",
-          "ke": "Ta tìm thấy Hàn Lập ở dãy hàng phía bắc, trước một quầy bán đan dược.\n\nHắn đang nói chuyện với một người đàn bà trung niên, mặt lạnh, tay cầm một cái cân nhỏ. Trước mặt họ là mấy lọ thuốc của Mạc Đại Phu.\n\n“Ba viên,” — bà ta nói. — “Không hơn.”\n\n“Năm.” — Hàn Lập không nhấc mắt. — “Thuốc này ta tự tay pha. Bà biết nó đáng bao nhiêu.”\n\n“Ta biết ngươi đang cần tiền.” — Bà ta cười. — “Đó là lý do ngươi chỉ được ba.”\n\nHàn Lập im. Ta thấy vai hắn hơi siết.\n\nRồi hắn làm một việc ta không ngờ: hắn đẩy một lọ về phía bà ta. “Bốn. Viên này hơi kém lửa, ta không bán năm cho bà.” Bà ta nhìn lọ thuốc, nhìn hắn, rồi trả tiền.\n\n“Vì sao ngươi đi với ta?” — hắn hỏi, khi bà ta đã khuất. — “Ta không hỏi để thử. Ta chỉ muốn biết mình nên tính ngươi vào khoản nào.”\n\nCâu hỏi ấy không dành cho bà bán đan."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "tri kỷ",
-          "ke": "Ta tìm thấy Hàn Lập ở dãy hàng phía bắc, trước một quầy bán đan dược.\n\nHắn đang nói chuyện với một người đàn bà trung niên, mặt lạnh, tay cầm một cái cân nhỏ. Trước mặt họ là mấy lọ thuốc của Mạc Đại Phu.\n\n“Ba viên,” — bà ta nói. — “Không hơn.”\n\n“Năm.” — Hàn Lập không nhấc mắt. — “Thuốc này ta tự tay pha. Bà biết nó đáng bao nhiêu.”\n\n“Ta biết ngươi đang cần tiền.” — Bà ta cười. — “Đó là lý do ngươi chỉ được ba.”\n\nHàn Lập im. Ta thấy vai hắn hơi siết.\n\nRồi hắn nói, không hề hạ giọng: “Bốn. Và ta nói cho bà biết vì sao. Viên thứ năm ta để dành cho người đứng sau lưng ta. Người đó cần hơn bà.”\n\nBà ta nhìn ta. Ta nhìn hắn. Hắn không quay lại, nhưng ta biết hắn đang chờ xem ta có phá câu đó không.\n\n“Vì sao ngươi đi với ta?” — hắn hỏi sau đó, khi chỉ còn hai người, và lần này hắn quay hẳn lại.\n\nCâu hỏi ấy không dành cho bà bán đan."
-        }
+      "npc": [
+        "Hàn Lập"
       ]
     },
     {
@@ -885,9 +774,6 @@
           "chu": "“Đêm nay ta ngủ chỗ ngươi.”",
           "den": "c2_d22",
           "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 8
-            },
             "co_su_kien": [
               "ngu_cung_han_lap"
             ]
@@ -897,9 +783,6 @@
           "chu": "“Ta tự lo được.”",
           "den": "c2_d22b",
           "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -12
-            },
             "co_su_kien": [
               "tu_lo_mot_minh"
             ]
@@ -1082,11 +965,7 @@
         {
           "chu": "Ra khỏi khe đá",
           "den": "c2_d24b",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 5
-            }
-          }
+          "hieu_ung": {}
         }
       ]
     },
@@ -1145,9 +1024,6 @@
           "chu": "Bước tới, hỏi thẳng",
           "den": "c2_d24b_1",
           "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -10
-            },
             "co_su_kien": [
               "hoi_thang_han_lap"
             ]
@@ -1176,7 +1052,7 @@
       "id": "c2_d24b",
       "hoi": "Thân",
       "boi_canh": "Giữa thung lũng — sáng ngày cuối",
-      "ke": "Sáng ngày cuối, cái chợ đổi tính.\n\nNgười ta dọn hàng nhanh hơn. Những tấm vải cuốn lại, lều hạ xuống, và ai cũng đi thành nhóm ba bốn người, không đi một mình.\n\n“Sao vậy?” — ta hỏi gã bán bánh khô.\n\n“Tà tu,” — gã nói, không ngẩng lên. — “Chúng phong toả cốc từ đêm qua. Không cho ai ra. Bắt người làm lô đỉnh. Ngươi muốn sống thì tìm chỗ nấp, đừng tìm đường ra.”\n\nKiếm linh trong vạt áo khẽ rung.\n\n“Đây là lúc ta nói thật với ngươi,” — nó nói, giọng lạnh hơn mọi khi. — “Ngươi mới {canh_gioi}. Một tên tà tu thấp nhất ở đây cũng tầng năm — hắn {hon_nguoi}. {loi_khuyen}”\n\nPhía đông, khói bắt đầu bốc lên.",
+      "ke": "Sáng ngày cuối, cái chợ đổi tính.\n\nNgười ta dọn hàng nhanh hơn. Những tấm vải cuốn lại, lều hạ xuống, và ai cũng đi thành nhóm ba bốn người, không đi một mình.\n\n“Sao vậy?” — ta hỏi gã bán bánh khô.\n\n“Tà tu,” — gã nói, không ngẩng lên. — “Chúng phong toả cốc từ đêm qua. Không cho ai ra. Bắt người làm lô đỉnh. Ngươi muốn sống thì tìm chỗ nấp, đừng tìm đường ra.”\n\nKiếm linh trong vạt áo khẽ rung.\n\n“Đây là lúc ta nói thật với ngươi,” — nó nói, giọng lạnh hơn mọi khi. — “Ngươi mới {canh_gioi}. Một tên tà tu thấp nhất ở đây cũng tầng năm — hắn {hon_nguoi}. {loi_khuyen}”\n\nRồi giọng y đổi — không lạnh nữa, mà là cái giọng của kẻ vừa quyết một việc mà y biết là dại: “Ta sẽ đánh cùng ngươi. Ta nói trước cho ngươi biết: ta đánh thì kiếm nguyên của ta cạn, và ta sẽ ngủ. Có thể một năm. Có thể không tỉnh.”\n\nY ngừng, rồi nói câu cuối, rất khẽ: “Nhưng ta đã chờ ngàn năm để gặp một người không bỏ chạy. Ta không định đứng nhìn người đó chết.”\n\nPhía đông, khói bắt đầu bốc lên.",
       "lua_chon": [
         {
           "chu": "Đi tìm Hàn Lập",
@@ -1187,14 +1063,10 @@
           "den": "c2_d25b"
         }
       ],
-      "bien_the": [
-        {
-          "npc": "Hồng Trần",
-          "muc": "tri kỷ",
-          "ke": "Sáng ngày cuối, cái chợ đổi tính.\n\nNgười ta dọn hàng nhanh hơn. Những tấm vải cuốn lại, lều hạ xuống, và ai cũng đi thành nhóm ba bốn người, không đi một mình.\n\n“Sao vậy?” — ta hỏi gã bán bánh khô.\n\n“Tà tu,” — gã nói, không ngẩng lên. — “Chúng phong toả cốc từ đêm qua. Không cho ai ra. Bắt người làm lô đỉnh. Ngươi muốn sống thì tìm chỗ nấp, đừng tìm đường ra.”\n\nKiếm linh trong vạt áo khẽ rung.\n\n“Đây là lúc ta nói thật với ngươi,” — nó nói, giọng lạnh hơn mọi khi. — “Ngươi mới Luyện Khí tầng hai. Một tên tà tu thấp nhất ở đây cũng tầng năm. Ngươi không thắng được. Ngươi chỉ có thể chọn cách sống sót.”\n\nRồi giọng y đổi — không lạnh nữa, mà là cái giọng của kẻ vừa quyết một việc mà y biết là dại: “Ta sẽ đánh cùng ngươi. Ta nói trước cho ngươi biết: ta đánh thì kiếm nguyên của ta cạn, và ta sẽ ngủ. Có thể một năm. Có thể không tỉnh.”\n\nY ngừng, rồi nói câu cuối, rất khẽ: “Nhưng ta đã chờ ngàn năm để gặp một người không bỏ chạy. Ta không định đứng nhìn người đó chết.”\n\nPhía đông, khói bắt đầu bốc lên."
-        }
-      ],
-      "canh_gioi_dich": "Luyện Khí tầng 5"
+      "canh_gioi_dich": "Luyện Khí tầng 5",
+      "npc": [
+        "Hồng Trần"
+      ]
     },
     {
       "id": "c2_d24b_0",
@@ -1232,28 +1104,18 @@
           "hieu_ung": {
             "co_su_kien": [
               "thay_chuong_thien_binh"
-            ],
-            "hao_cam": {
-              "Hàn Lập": 10
-            }
+            ]
           }
         },
         {
           "chu": "“Ta không đọc được vật.”",
           "den": "c2_d26_1",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -5
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "“Giấu nó đi. Đừng cho ai thấy.”",
           "den": "c2_d26_2",
           "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 15
-            },
             "co_su_kien": [
               "khuyen_giau_binh"
             ]
@@ -1405,11 +1267,7 @@
         {
           "chu": "“Ngươi vừa giết người.”",
           "den": "c2_d28_0",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 5
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "Đứng nhìn, không nói gì",
@@ -1418,20 +1276,12 @@
         {
           "chu": "“Vậy thì ta đi cùng ngươi.”",
           "den": "c2_d28_2",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 12
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "“Ngươi là kẻ giết người.”",
           "den": "c2_d28_3",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -20
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "Đi về phía đông, chỗ có tiếng đánh nhau",
@@ -1611,77 +1461,22 @@
                 "so": 1,
                 "mo_ta": "Lệnh bài Hàn Lập đưa. Bái nhập trực tiếp một trong Thất Đại Môn Phái."
               }
-            ],
-            "hao_cam": {
-              "Hàn Lập": 20
-            }
-          },
-          "dieu_kien": {
-            "hao_cam": {
-              "Hàn Lập": 50
-            }
+            ]
           }
         },
         {
           "chu": "Không nhận, bảo hắn giữ đủ ba tấm",
           "den": "c2_d29_1",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 25
-            }
-          },
-          "dieu_kien": {
-            "hao_cam": {
-              "Hàn Lập": 50
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "“Ngươi giữ đi. Ta tự có đường.”",
           "den": "c2_d29x",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -15
-            }
-          },
-          "dieu_kien": {
-            "hao_cam_max": {
-              "Hàn Lập": 49
-            }
-          }
+          "hieu_ung": {}
         }
       ],
-      "bien_the": [
-        {
-          "npc": "Hàn Lập",
-          "muc": "tử địch",
-          "ke": "Ta ra khỏi cốc sau hắn, giữ khoảng cách đủ xa để hắn không thấy ta là mối đe doạ — và đủ gần để hắn biết ta vẫn ở đó.\n\nPhía sau, Thái Nam Cốc vẫn còn cháy. Không phải cháy lớn — chỉ là mấy đám lửa nhỏ ở rìa, chỗ những lều bị đốt. Đủ để thấy đường mà đi.\n\nHàn Lập dừng lại ở miệng một khe núi, quay đầu nhìn lần cuối. Bàn tay hắn đặt trên túi trữ vật, không rời.\n\n“Ba tấm lệnh,” — hắn nói. — “Ta có ba tấm. Cả cái cốc này có ba tấm.”\n\n“Vậy ngươi sẽ đi đâu?”\n\n“Hoàng Phong Cốc.” — Hắn nói, không do dự. — “Một trong Thất Đại Môn Phái. Ở đó có người dạy ta cách dùng thứ này.”\n\nHắn nhìn ta, và cái nhìn ấy không phải để chia tay — mà để đo xem ta có đứng gần túi hắn quá không.\n\n“Đường ai nấy đi,” — hắn nói. — “Ta không đưa ngươi tấm nào. Ba tấm này là ba mạng, ta không chia mạng cho người ta chưa từng tin.”\n\nHắn quay lưng, bước vào khe núi, và không nhìn lại lần nào."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "thù địch",
-          "ke": "Ta ra khỏi cốc cùng lúc với hắn. Không ai nói với ai câu nào.\n\nPhía sau, Thái Nam Cốc vẫn còn cháy. Không phải cháy lớn — chỉ là mấy đám lửa nhỏ ở rìa, chỗ những lều bị đốt. Đủ để thấy đường mà đi.\n\nHàn Lập dừng lại ở miệng một khe núi, quay đầu nhìn lần cuối.\n\n“Ba tấm lệnh,” — hắn nói. — “Ta có ba tấm. Cả cái cốc này có ba tấm.”\n\n“Vậy ngươi sẽ đi đâu?”\n\n“Hoàng Phong Cốc.” — Hắn nói, không do dự. — “Một trong Thất Đại Môn Phái. Ở đó có người dạy ta cách dùng thứ này.”\n\nHắn nhìn ta. Rồi hắn cất kỹ ba tấm lệnh vào trong áo, ấn xuống, và nói như đang tự nhắc mình: “Ta đi trước. Ngươi tự lo phần ngươi.”\n\nKhông có tấm nào được rút ra. Không có lời nào nhắc tới chuyện đã qua."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "người dưng",
-          "ke": "Chúng ta ra khỏi cốc khi trời đã tối hẳn, vì không ai muốn ngủ cạnh đám cháy.\n\nPhía sau, Thái Nam Cốc vẫn còn cháy. Không phải cháy lớn — chỉ là mấy đám lửa nhỏ ở rìa, chỗ những lều bị đốt. Đủ để thấy đường mà đi.\n\nHàn Lập dừng lại ở miệng một khe núi, quay đầu nhìn lần cuối.\n\n“Ba tấm lệnh,” — hắn nói. — “Ta có ba tấm. Cả cái cốc này có ba tấm.”\n\n“Vậy ngươi sẽ đi đâu?”\n\n“Hoàng Phong Cốc.” — Hắn nói, không do dự. — “Một trong Thất Đại Môn Phái. Ở đó có người dạy ta cách dùng thứ này.”\n\nHắn nhìn ta, rồi nhìn ba tấm lệnh trong tay, rồi cất chúng đi.\n\n“Ngươi không có lệnh,” — hắn nói. Không phải câu hỏi.\n\n“Không.”\n\n“Vậy thì đường ai nấy đi.” — Hắn nói, và giọng không có gì ác ý, chỉ là sự thật. — “Ta không đủ để chia. Ta cũng không biết ngươi đủ tốt để ta chia.”\n\nHắn bước vào khe núi. Ta đứng lại, và không gọi theo."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "quen biết",
-          "ke": "Chúng ta ra khỏi cốc khi trời đã tối hẳn.\n\nPhía sau, Thái Nam Cốc vẫn còn cháy. Không phải cháy lớn — chỉ là mấy đám lửa nhỏ ở rìa, chỗ những lều bị đốt. Đủ để thấy đường mà đi.\n\nHàn Lập dừng lại ở miệng một khe núi, quay đầu nhìn lần cuối.\n\n“Ba tấm lệnh,” — hắn nói. — “Ta có ba tấm. Cả cái cốc này có ba tấm.”\n\n“Vậy ngươi sẽ đi đâu?”\n\n“Hoàng Phong Cốc.” — Hắn nói, không do dự. — “Một trong Thất Đại Môn Phái. Ở đó có người dạy ta cách dùng thứ này.”\n\nHắn nhìn ta. Rồi hắn rút ra một tấm lệnh, đưa về phía ta.\n\n“Cầm.”\n\n“Ta không có gì đổi lại.”\n\n“Ta không đổi.” — Hắn vẫn cầm tấm lệnh. — “Ngươi đã đứng chắn trước tấm vải của ta hôm đầu. Ngươi đã nói cho ta biết cuốn sách viết gì. Ta không quên.”\n\n“Ta vẫn không có gì đổi lại.”\n\n“Ta biết.” — Hắn nói, và lần này hắn đặt tấm lệnh vào tay ta thay vì chờ ta cầm. — “Nên lần sau, khi ta cần, ngươi đừng hỏi giá. Cứ làm.”\n\nHắn quay đi trước khi ta kịp nói gì."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "thân thiết",
-          "ke": "Chúng ta ra khỏi cốc khi trời đã tối hẳn.\n\nPhía sau, Thái Nam Cốc vẫn còn cháy. Không phải cháy lớn — chỉ là mấy đám lửa nhỏ ở rìa, chỗ những lều bị đốt. Đủ để thấy đường mà đi.\n\nHàn Lập dừng lại ở miệng một khe núi, quay đầu nhìn lần cuối. Rồi hắn nhìn ta lâu hơn cần thiết.\n\n“Ba tấm lệnh,” — hắn nói. — “Ta có ba tấm. Cả cái cốc này có ba tấm.”\n\n“Vậy ngươi sẽ đi đâu?”\n\n“Hoàng Phong Cốc.” — Hắn nói, không do dự. — “Một trong Thất Đại Môn Phái. Ở đó có người dạy ta cách dùng thứ này.”\n\nHắn nhìn ta. Rồi hắn làm một việc ta không ngờ: hắn rút ra một tấm lệnh, đưa về phía ta.\n\n“Cầm.”\n\n“Ta không có gì đổi lại.”\n\n“Ta không đổi.” — Hắn vẫn cầm tấm lệnh. — “Ngươi đã đứng chắn trước tấm vải của ta hôm đầu. Ngươi đã nói cho ta biết cuốn sách viết gì. Ta không quên.”\n\nHắn ngừng, rồi nói thêm, giọng thấp hẳn: “Ba tấm là ba mạng. Ta đưa ngươi một tấm, nghĩa là ta tính mạng ngươi vào loại đáng giữ. Đừng làm ta tính sai.”"
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "tri kỷ",
-          "ke": "Chúng ta ra khỏi cốc khi trời đã tối hẳn.\n\nPhía sau, Thái Nam Cốc vẫn còn cháy. Không phải cháy lớn — chỉ là mấy đám lửa nhỏ ở rìa, chỗ những lều bị đốt. Đủ để thấy đường mà đi.\n\nHàn Lập dừng lại ở miệng một khe núi, quay đầu nhìn lần cuối. Rồi hắn làm một việc hắn chưa từng làm suốt những ngày qua: hắn thở ra, và vai hắn xuống thấp một chút.\n\n“Ba tấm lệnh,” — hắn nói. — “Ta có ba tấm. Cả cái cốc này có ba tấm.”\n\n“Vậy ngươi sẽ đi đâu?”\n\n“Hoàng Phong Cốc.” — Hắn nói, không do dự. — “Một trong Thất Đại Môn Phái. Ở đó có người dạy ta cách dùng thứ này.”\n\nHắn nhìn ta. Rồi hắn rút ra một tấm lệnh, đưa về phía ta — nhưng lần này hắn không nói “Cầm” ngay. Hắn chờ.\n\n“Ta không có gì đổi lại.”\n\n“Ta không đổi.” — Hắn vẫn cầm tấm lệnh. — “Ngươi đã đứng chắn trước tấm vải của ta hôm đầu. Ngươi đã nói cho ta biết cuốn sách viết gì. Ta không quên.”\n\nHắn nhìn tấm lệnh trong tay, rồi nhìn ta, và nói câu mà sau này ta sẽ nhớ lâu hơn cả tấm lệnh: “Ta đi một mình tới giờ vì ta chưa gặp ai mà ta dám chia mạng. Ngươi là người đầu tiên. Đừng để ta hối.”"
-        }
+      "npc": [
+        "Hàn Lập"
       ]
     },
     {
@@ -1800,7 +1595,7 @@
           "hieu_ung": {
             "gap_npc": {
               "Tuyết Cơ": {
-                "hao_cam": 100
+                "quan_he": "tri kỷ"
               }
             }
           }
@@ -1813,7 +1608,7 @@
       "hieu_ung_vao": {
         "gap_npc": {
           "Tuyết Cơ": {
-            "hao_cam": 100
+            "quan_he": "tri kỷ"
           }
         },
         "npc_chet": [
@@ -1858,9 +1653,6 @@
           "chu": "“Vì ngươi cần một người biết.”",
           "den": "c2_p03_0",
           "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 10
-            },
             "co_su_kien": [
               "han_lap_ke_truong_xuan"
             ]
@@ -1870,9 +1662,6 @@
           "chu": "Im lặng, chỉ đứng cạnh hắn",
           "den": "c2_p03_1",
           "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 6
-            },
             "co_su_kien": [
               "han_lap_ke_truong_xuan"
             ]
@@ -1881,40 +1670,12 @@
         {
           "chu": "“Vì ta cũng từng mất một người thầy.”",
           "den": "c2_p03_2",
-          "dieu_kien": {
-            "hao_cam": {
-              "Hàn Lập": 20
-            }
-          },
           "ly_do_khoa": "Cần Hàn Lập ở mức quen biết trở lên mới dám nói câu này",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 6
-            }
-          }
+          "hieu_ung": {}
         }
       ],
-      "bien_the": [
-        {
-          "npc": "Hàn Lập",
-          "muc": "tử địch",
-          "ke": "Sân tập giờ là một bãi đất lộn xộn. Một nửa mái che đã sập, cột cờ gãy làm đôi, và ở góc sân người ta đang dựng một dãy giường tre để kê người bị thương.\n\nCác đệ tử đi lại như những cái bóng. Không ai nói to. Không ai cười.\n\nTa thấy Hàn Lập đứng ở rìa sân, bên cạnh một cái cáng phủ vải trắng. Hắn không khóc. Hắn chỉ đứng đó, hai tay buông thõng, nhìn xuống.\n\nTa tới gần. Hắn quay lại, thấy ta, và bước lùi nửa bước — rất nhỏ, nhưng ta thấy.\n\n“Ngươi tới đây làm gì?”\n\n“Ta—”\n\n“Sư phụ ta nằm đó.” — Hắn không cao giọng. — “Ngươi có việc thì nói. Không có thì đi.”\n\nTa đứng im. Hắn cũng đứng im, và không nói thêm một lời nào về Trường Xuân Công. Cái bí mật ấy hắn giữ kín thêm một ngày nữa — khỏi ta."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "thù địch",
-          "ke": "Sân tập giờ là một bãi đất lộn xộn. Một nửa mái che đã sập, cột cờ gãy làm đôi, và ở góc sân người ta đang dựng một dãy giường tre để kê người bị thương.\n\nCác đệ tử đi lại như những cái bóng. Không ai nói to. Không ai cười.\n\nTa thấy Hàn Lập đứng ở rìa sân, bên cạnh một cái cáng phủ vải trắng. Hắn không khóc. Hắn chỉ đứng đó, hai tay buông thõng, nhìn xuống.\n\nTa tới gần. Hắn không quay lại, nhưng biết ta ở đó.\n\n“Sư phụ ta,” — hắn nói, giọng đều đến lạ — “Người ta bảo ông ấy là lang y.”\n\nHắn dừng. Rồi hắn nói tiếp, và câu sau lạnh hơn câu trước: “Ngươi về đi. Hôm nay ta không nói chuyện với ai.”\n\n“Ta chỉ đứng đây.”\n\n“Thì đứng.” — Hắn nhìn xuống cái cáng. — “Nhưng đừng hỏi ta gì.”\n\nTa đứng đó rất lâu. Hắn không nói thêm câu nào. Bí mật Trường Xuân Công vẫn nằm trong ngực hắn, và hắn chọn không trao nó cho ta."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "người dưng",
-          "ke": "Sân tập giờ là một bãi đất lộn xộn. Một nửa mái che đã sập, cột cờ gãy làm đôi, và ở góc sân người ta đang dựng một dãy giường tre để kê người bị thương.\n\nCác đệ tử đi lại như những cái bóng. Không ai nói to. Không ai cười.\n\nTa thấy Hàn Lập đứng ở rìa sân, bên cạnh một cái cáng phủ vải trắng. Hắn không khóc. Hắn chỉ đứng đó, hai tay buông thõng, nhìn xuống.\n\nTa tới gần. Hắn không quay lại, nhưng biết ta ở đó.\n\n“Sư phụ ta,” — hắn nói, giọng đều đến lạ — “Người ta bảo ông ấy là lang y. Nhưng ta biết ông ấy không phải.”\n\nTa không đáp. Ta không biết phải đáp gì.\n\nHắn đợi một lúc, như đợi ta hỏi tiếp. Ta không hỏi. Rồi hắn nói, ngắn hơn: “Thôi. Không có gì.”\n\nBí mật ấy hắn giữ lại. Ta đứng cạnh hắn, và giữa hai người là khoảng cách của hai kẻ cùng đứng dưới một mái nhà nhưng không cùng một câu chuyện."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "quen biết",
-          "ke": "Sân tập giờ là một bãi đất lộn xộn. Một nửa mái che đã sập, cột cờ gãy làm đôi, và ở góc sân người ta đang dựng một dãy giường tre để kê người bị thương.\n\nCác đệ tử đi lại như những cái bóng. Không ai nói to. Không ai cười.\n\nTa thấy Hàn Lập đứng ở rìa sân, bên cạnh một cái cáng phủ vải trắng. Hắn không khóc. Hắn chỉ đứng đó, hai tay buông thõng, nhìn xuống.\n\nTa tới gần. Hắn không quay lại, nhưng biết ta ở đó.\n\n“Sư phụ ta,” — hắn nói, giọng đều đến lạ — “Người ta bảo ông ấy là lang y. Nhưng ta biết ông ấy không phải.”\n\nTa không đáp.\n\n“Ông ấy dạy ta một bộ công pháp,” — hắn nói tiếp, ngập ngừng — “Trường Xuân Công. Ông bảo đừng nói với ai.”\n\nHắn dừng, như tự hỏi có nên nói tiếp không. Rồi hắn thôi, và quay mặt đi. Ta hiểu: hắn đã trao cho ta một nửa, và giữ lại nửa kia."
-        }
+      "npc": [
+        "Hàn Lập"
       ]
     },
     {
@@ -2119,7 +1880,7 @@
       "id": "c2_p08",
       "hoi": "Thân",
       "boi_canh": "Chợ trong thung lũng — chiều",
-      "ke": "Cái chợ này không giống bất kỳ cái chợ nào ta từng biết.\n\nKhông ai rao. Không ai mặc cả to tiếng. Người ta ngồi sau tấm vải, hàng hoá bày trước mặt, và khi có khách thì nói rất khẽ.\n\n“Đừng nhìn hàng,” — Tuyết Cơ nói. — “Nhìn tay người bán.”\n\n“Vì sao?”\n\n“Vì hàng thì ai cũng bày được. Tay mới nói thật.” — Nàng chậm lại. — “Kẻ bán đan dược thật thì ngón tay có vết chai ở đầu ngón giữa, vì phải nghiền thuốc. Kẻ bán pháp khí thật thì tay áo bên phải sờn hơn bên trái, vì phải lau khí mỗi ngày. Kẻ không có gì trong tay thì nói to nhất.”\n\nTa nhìn lại cái chợ bằng con mắt khác.\n\nVà ta thấy nàng nói đúng. Người đàn bà bán đan ở dãy thứ hai có vết chai ở ngón giữa. Gã bán pháp khí ở dãy thứ tư có tay áo phải sờn. Còn gã đứng giữa chợ, nói to nhất, tay áo phẳng lì, thì trước mặt chỉ có một tấm vải trống.\n\n“Nàng dạy ta những thứ này từ bao giờ?” — ta hỏi khẽ.\n\n“Từ lúc ngươi ký khế ước.” — Giọng nàng có gì đó gần như cười. — “Ngươi là chủ, ta là tớ. Chủ mà bị lừa sạch tiền ngay giữa chợ thì tớ này mất mặt. Ta không muốn mất mặt.”",
+      "ke": "Cái chợ này không giống bất kỳ cái chợ nào ta từng biết.\n\nKhông ai rao. Không ai mặc cả to tiếng. Người ta ngồi sau tấm vải, hàng hoá bày trước mặt, và khi có khách thì nói rất khẽ.\n\n“Đừng nhìn hàng,” — Tuyết Cơ nói. — “Nhìn tay người bán.”\n\n“Vì sao?”\n\n“Vì hàng thì ai cũng bày được. Tay mới nói thật.” — Nàng chậm lại. — “Kẻ bán đan dược thật thì ngón tay có vết chai ở đầu ngón giữa, vì phải nghiền thuốc. Kẻ bán pháp khí thật thì tay áo bên phải sờn hơn bên trái, vì phải lau khí mỗi ngày. Kẻ không có gì trong tay thì nói to nhất.”\n\nTa nhìn lại cái chợ bằng con mắt khác.\n\nVà ta thấy nàng nói đúng. Người đàn bà bán đan ở dãy thứ hai có vết chai ở ngón giữa. Gã bán pháp khí ở dãy thứ tư có tay áo phải sờn. Còn gã đứng giữa chợ, nói to nhất, tay áo phẳng lì, thì trước mặt chỉ có một tấm vải trống.\n\n“Nàng dạy ta những thứ này từ bao giờ?” — ta hỏi khẽ.\n\n“Từ lúc ngươi ký khế ước.” — Giọng nàng có gì đó gần như cười. — “Ngươi là chủ, ta là tớ. Chủ mà bị lừa sạch tiền ngay giữa chợ thì tớ này mất mặt. Ta không muốn mất mặt.”\n\nRồi nàng nói thêm, nhỏ hơn, giọng bớt đùa: “Nhưng ta dạy ngươi kỹ thế này không phải vì khế ước. Khế ước chỉ buộc ta dạy. Ta dạy kỹ vì ta muốn ngươi học được.”\n\n“Học được gì?”\n\n“Nhìn tay người bán, biết ai thật ai giả.” — Nàng ngừng một nhịp. — “Cái chợ này là chỗ dễ bị lừa nhất, cũng là chỗ dạy người ta nhìn người nhanh nhất. Ngươi nhìn được tay kẻ bán hàng thì sau này nhìn được tay kẻ đang tính lừa ngươi. Đó là thứ ta muốn ngươi mang theo, không phải mấy đồng bạc.”",
       "lua_chon": [
         {
           "chu": "Hỏi nàng về linh thạch",
@@ -2130,12 +1891,8 @@
           "den": "c2_p10"
         }
       ],
-      "bien_the": [
-        {
-          "npc": "Tuyết Cơ",
-          "muc": "tri kỷ",
-          "ke": "Cái chợ này không giống bất kỳ cái chợ nào ta từng biết.\n\nKhông ai rao. Không ai mặc cả to tiếng. Người ta ngồi sau tấm vải, hàng hoá bày trước mặt, và khi có khách thì nói rất khẽ.\n\n“Đừng nhìn hàng,” — Tuyết Cơ nói. — “Nhìn tay người bán.”\n\n“Vì sao?”\n\n“Vì hàng thì ai cũng bày được. Tay mới nói thật.” — Nàng chậm lại. — “Kẻ bán đan dược thật thì ngón tay có vết chai ở đầu ngón giữa, vì phải nghiền thuốc. Kẻ bán pháp khí thật thì tay áo bên phải sờn hơn bên trái, vì phải lau khí mỗi ngày. Kẻ không có gì trong tay thì nói to nhất.”\n\nTa nhìn lại cái chợ bằng con mắt khác.\n\nVà ta thấy nàng nói đúng. Người đàn bà bán đan ở dãy thứ hai có vết chai ở ngón giữa. Gã bán pháp khí ở dãy thứ tư có tay áo phải sờn. Còn gã đứng giữa chợ, nói to nhất, tay áo phẳng lì, thì trước mặt chỉ có một tấm vải trống.\n\n“Nàng dạy ta những thứ này từ bao giờ?” — ta hỏi khẽ.\n\n“Từ lúc ngươi ký khế ước.” — Giọng nàng có gì đó gần như cười. — “Ngươi là chủ, ta là tớ. Chủ mà bị lừa sạch tiền ngay giữa chợ thì tớ này mất mặt. Ta không muốn mất mặt.”\n\nRồi nàng nói thêm, nhỏ hơn, giọng bớt đùa: “Nhưng ta dạy ngươi kỹ thế này không phải vì khế ước. Khế ước chỉ buộc ta dạy. Ta dạy kỹ vì ta muốn ngươi học được.”\n\n“Học được gì?”\n\n“Nhìn tay người bán, biết ai thật ai giả.” — Nàng ngừng một nhịp. — “Cái chợ này là chỗ dễ bị lừa nhất, cũng là chỗ dạy người ta nhìn người nhanh nhất. Ngươi nhìn được tay kẻ bán hàng thì sau này nhìn được tay kẻ đang tính lừa ngươi. Đó là thứ ta muốn ngươi mang theo, không phải mấy đồng bạc.”"
-        }
+      "npc": [
+        "Tuyết Cơ"
       ]
     },
     {
@@ -2178,29 +1935,17 @@
         {
           "chu": "Bước vào, phá ngang",
           "den": "c2_p11a",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 12
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "Đứng nhìn, để hắn tự quyết",
           "den": "c2_p11b",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -6
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "Nghe lời Tuyết Cơ, quay đi",
           "den": "c2_p11c",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -18
-            }
-          }
+          "hieu_ung": {}
         }
       ]
     },
@@ -2213,11 +1958,7 @@
         {
           "chu": "Ngồi xuống cạnh hắn",
           "den": "c2_p12",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 6
-            }
-          }
+          "hieu_ung": {}
         }
       ]
     },
@@ -2230,20 +1971,12 @@
         {
           "chu": "Đi theo hắn",
           "den": "c2_p12_0",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 4
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "Đứng lại, để hắn đi",
           "den": "c2_p12_1",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -8
-            }
-          }
+          "hieu_ung": {}
         }
       ]
     },
@@ -2269,9 +2002,6 @@
           "chu": "Nói cho hắn biết sách viết gì",
           "den": "c2_p13a",
           "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 15
-            },
             "co_su_kien": [
               "noi_sach_cho_han_lap"
             ]
@@ -2281,9 +2011,6 @@
           "chu": "Giấu, chưa nói",
           "den": "c2_p13b",
           "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -10
-            },
             "co_su_kien": [
               "giu_kin_chuyen_sach"
             ]
@@ -2324,11 +2051,7 @@
         {
           "chu": "Hỏi hắn về Mạc Đại Phu",
           "den": "c2_p14_0",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 8
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "Không hỏi gì, ngồi im",
@@ -2345,11 +2068,7 @@
         {
           "chu": "Đi theo hắn",
           "den": "c2_p14",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -4
-            }
-          }
+          "hieu_ung": {}
         }
       ]
     },
@@ -2482,76 +2201,31 @@
       "id": "c2_p17",
       "hoi": "Thân",
       "boi_canh": "Dãy hàng phía bắc — trưa",
-      "ke": "Ta tìm thấy Hàn Lập ở dãy hàng phía bắc, trước một quầy bán đan dược.\n\nHắn đang nói chuyện với một người đàn bà trung niên, mặt lạnh, tay cầm một cái cân nhỏ. Trước mặt họ là mấy lọ thuốc của Mạc Đại Phu.\n\n“Ba viên,” — bà ta nói. — “Không hơn.”\n\n“Năm.” — Hàn Lập không nhấc mắt. — “Thuốc này ta tự tay pha. Bà biết nó đáng bao nhiêu.”\n\n“Ta biết ngươi đang cần tiền.” — Bà ta cười. — “Đó là lý do ngươi chỉ được ba.”\n\nHàn Lập im. Ta thấy vai hắn hơi siết.\n\n“Vì sao ngươi đi theo ta?” — hắn hỏi bất ngờ, không quay lại.\n\nCâu hỏi ấy không dành cho bà bán đan.",
+      "ke": "Ta tìm thấy Hàn Lập ở dãy hàng phía bắc, trước một quầy bán đan dược.\n\nHắn đang nói chuyện với một người đàn bà trung niên, mặt lạnh, tay cầm một cái cân nhỏ. Trước mặt họ là mấy lọ thuốc của Mạc Đại Phu.\n\n“Ba viên,” — bà ta nói. — “Không hơn.”\n\n“Năm.” — Hàn Lập không nhấc mắt. — “Thuốc này ta tự tay pha. Bà biết nó đáng bao nhiêu.”\n\n“Ta biết ngươi đang cần tiền.” — Bà ta cười. — “Đó là lý do ngươi chỉ được ba.”\n\nHàn Lập im. Ta thấy vai hắn hơi siết.\n\nRồi hắn quay sang ta, và lần đầu trong ngày hắn nhìn thẳng: “Ngươi đứng đó nãy giờ. Bà ta bớt giá vì có người nhìn. Ta biết, ta không nói.”\n\nHắn trả tiền, cất thuốc.\n\n“Vì sao ngươi đi theo ta?” — hắn hỏi. — “Nói thật thì ta nói thật lại. Ta không có nhiều thời gian, nhưng ta có đủ cho một câu.”\n\nCâu hỏi ấy không dành cho bà bán đan.",
       "lua_chon": [
         {
           "chu": "“Vì ta cũng cần một người hiểu ta.”",
           "den": "c2_p18_0",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 10
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "“Vì ta ghét bị trả giá.”",
           "den": "c2_p18_1",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 6
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "Đứng nhìn, để hắn tự trả giá",
           "den": "c2_p18_2",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -10
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "“Vì ngươi có thứ ta cần.”",
           "den": "c2_p18_3",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -15
-            }
-          }
+          "hieu_ung": {}
         }
       ],
-      "bien_the": [
-        {
-          "npc": "Hàn Lập",
-          "muc": "tử địch",
-          "ke": "Ta tìm thấy Hàn Lập ở dãy hàng phía bắc, trước một quầy bán đan dược.\n\nHắn đang nói chuyện với một người đàn bà trung niên, mặt lạnh, tay cầm một cái cân nhỏ. Trước mặt họ là mấy lọ thuốc của Mạc Đại Phu.\n\n“Ba viên,” — bà ta nói. — “Không hơn.”\n\n“Năm.” — Hàn Lập không nhấc mắt. — “Thuốc này ta tự tay pha. Bà biết nó đáng bao nhiêu.”\n\n“Ta biết ngươi đang cần tiền.” — Bà ta cười. — “Đó là lý do ngươi chỉ được ba.”\n\nHàn Lập im. Ta thấy vai hắn hơi siết. Rồi hắn cất thuốc đi, chậm, và khi quay lại thì ánh mắt đã đổi — không còn là người vừa mặc cả, mà là người đang tính xem ta đã nghe được bao nhiêu.\n\n“Vì sao ngươi đi theo ta?” — hắn hỏi, giọng phẳng như mặt bàn. — “Đi theo ta ba dãy rồi. Đừng nói là trùng đường.”\n\nCâu hỏi ấy không dành cho bà bán đan."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "thù địch",
-          "ke": "Ta tìm thấy Hàn Lập ở dãy hàng phía bắc, trước một quầy bán đan dược.\n\nHắn đang nói chuyện với một người đàn bà trung niên, mặt lạnh, tay cầm một cái cân nhỏ. Trước mặt họ là mấy lọ thuốc của Mạc Đại Phu.\n\n“Ba viên,” — bà ta nói. — “Không hơn.”\n\n“Năm.” — Hàn Lập không nhấc mắt. — “Thuốc này ta tự tay pha. Bà biết nó đáng bao nhiêu.”\n\n“Ta biết ngươi đang cần tiền.” — Bà ta cười. — “Đó là lý do ngươi chỉ được ba.”\n\nHàn Lập im. Ta thấy vai hắn hơi siết.\n\nHắn cất thuốc vào ngực áo rồi mới quay sang, và cái quay ấy chậm hơn cần thiết — như thể hắn muốn ta thấy rõ hắn biết ta đứng đó từ lâu.\n\n“Vì sao ngươi đi theo ta?” — hắn hỏi bất ngờ, không quay lại hẳn.\n\nCâu hỏi ấy không dành cho bà bán đan. Và cái cách hắn hỏi — nửa quay, nửa không — cho thấy hắn đã chuẩn bị sẵn một câu để đáp lại nếu ta trả lời sai."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "người dưng",
-          "ke": "Ta tìm thấy Hàn Lập ở dãy hàng phía bắc, trước một quầy bán đan dược.\n\nHắn đang nói chuyện với một người đàn bà trung niên, mặt lạnh, tay cầm một cái cân nhỏ. Trước mặt họ là mấy lọ thuốc của Mạc Đại Phu.\n\n“Ba viên,” — bà ta nói. — “Không hơn.”\n\n“Năm.” — Hàn Lập không nhấc mắt. — “Thuốc này ta tự tay pha. Bà biết nó đáng bao nhiêu.”\n\n“Ta biết ngươi đang cần tiền.” — Bà ta cười. — “Đó là lý do ngươi chỉ được ba.”\n\nHàn Lập im. Ta thấy vai hắn hơi siết.\n\nHắn trả tiền, cất thuốc, rồi đi thẳng qua ta như ta là một cái cột. Được ba bước, hắn dừng.\n\n“Vì sao ngươi đi theo ta?”\n\nHắn không quay lại. Hỏi xong cũng không chờ — như thể câu trả lời không quan trọng bằng việc hắn đã hỏi.\n\nCâu hỏi ấy không dành cho bà bán đan."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "quen biết",
-          "ke": "Ta tìm thấy Hàn Lập ở dãy hàng phía bắc, trước một quầy bán đan dược.\n\nHắn đang nói chuyện với một người đàn bà trung niên, mặt lạnh, tay cầm một cái cân nhỏ. Trước mặt họ là mấy lọ thuốc của Mạc Đại Phu.\n\n“Ba viên,” — bà ta nói. — “Không hơn.”\n\n“Năm.” — Hàn Lập không nhấc mắt. — “Thuốc này ta tự tay pha. Bà biết nó đáng bao nhiêu.”\n\n“Ta biết ngươi đang cần tiền.” — Bà ta cười. — “Đó là lý do ngươi chỉ được ba.”\n\nHàn Lập im. Ta thấy vai hắn hơi siết.\n\nRồi hắn quay sang ta, và lần đầu trong ngày hắn nhìn thẳng: “Ngươi đứng đó nãy giờ. Bà ta bớt giá vì có người nhìn. Ta biết, ta không nói.”\n\nHắn trả tiền, cất thuốc.\n\n“Vì sao ngươi đi theo ta?” — hắn hỏi. — “Nói thật thì ta nói thật lại. Ta không có nhiều thời gian, nhưng ta có đủ cho một câu.”\n\nCâu hỏi ấy không dành cho bà bán đan."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "thân thiết",
-          "ke": "Ta tìm thấy Hàn Lập ở dãy hàng phía bắc, trước một quầy bán đan dược.\n\nHắn đang nói chuyện với một người đàn bà trung niên, mặt lạnh, tay cầm một cái cân nhỏ. Trước mặt họ là mấy lọ thuốc của Mạc Đại Phu.\n\n“Ba viên,” — bà ta nói. — “Không hơn.”\n\n“Năm.” — Hàn Lập không nhấc mắt. — “Thuốc này ta tự tay pha. Bà biết nó đáng bao nhiêu.”\n\n“Ta biết ngươi đang cần tiền.” — Bà ta cười. — “Đó là lý do ngươi chỉ được ba.”\n\nHàn Lập im. Ta thấy vai hắn hơi siết.\n\nRồi hắn làm một việc ta không ngờ: hắn đẩy một lọ về phía bà ta. “Bốn. Viên này hơi kém lửa, ta không bán năm cho bà.” Bà ta nhìn lọ thuốc, nhìn hắn, rồi trả tiền.\n\n“Vì sao ngươi đi theo ta?” — hắn hỏi, khi bà ta đã khuất. — “Ta không hỏi để thử. Ta chỉ muốn biết mình nên tính ngươi vào khoản nào.”\n\nCâu hỏi ấy không dành cho bà bán đan."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "tri kỷ",
-          "ke": "Ta tìm thấy Hàn Lập ở dãy hàng phía bắc, trước một quầy bán đan dược.\n\nHắn đang nói chuyện với một người đàn bà trung niên, mặt lạnh, tay cầm một cái cân nhỏ. Trước mặt họ là mấy lọ thuốc của Mạc Đại Phu.\n\n“Ba viên,” — bà ta nói. — “Không hơn.”\n\n“Năm.” — Hàn Lập không nhấc mắt. — “Thuốc này ta tự tay pha. Bà biết nó đáng bao nhiêu.”\n\n“Ta biết ngươi đang cần tiền.” — Bà ta cười. — “Đó là lý do ngươi chỉ được ba.”\n\nHàn Lập im. Ta thấy vai hắn hơi siết.\n\nRồi hắn nói, không hề hạ giọng: “Bốn. Và ta nói cho bà biết vì sao. Viên thứ năm ta để dành cho người đứng sau lưng ta. Người đó cần hơn bà.”\n\nBà ta nhìn ta. Ta nhìn hắn. Hắn không quay lại, nhưng ta biết hắn đang chờ xem ta có phá câu đó không.\n\n“Vì sao ngươi đi theo ta?” — hắn hỏi sau đó, khi chỉ còn hai người, và lần này hắn quay hẳn lại.\n\nCâu hỏi ấy không dành cho bà bán đan."
-        }
+      "npc": [
+        "Hàn Lập"
       ]
     },
     {
@@ -2588,9 +2262,6 @@
           "chu": "“Đêm nay ta ngủ chỗ ngươi.”",
           "den": "c2_p19",
           "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 8
-            },
             "co_su_kien": [
               "ngu_cung_han_lap"
             ]
@@ -2600,9 +2271,6 @@
           "chu": "“Ta tự lo được.”",
           "den": "c2_p19b",
           "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -12
-            },
             "co_su_kien": [
               "tu_lo_mot_minh"
             ]
@@ -2786,11 +2454,7 @@
         {
           "chu": "Ra khỏi khe đá",
           "den": "c2_p21b",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 5
-            }
-          }
+          "hieu_ung": {}
         }
       ]
     },
@@ -2849,9 +2513,6 @@
           "chu": "Bước tới, hỏi thẳng",
           "den": "c2_p21b_1",
           "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -10
-            },
             "co_su_kien": [
               "hoi_thang_han_lap"
             ]
@@ -2880,7 +2541,7 @@
       "id": "c2_p21b",
       "hoi": "Thân",
       "boi_canh": "Giữa thung lũng — sáng ngày cuối",
-      "ke": "Sáng ngày cuối, cái chợ đổi tính.\n\nNgười ta dọn hàng nhanh hơn. Những tấm vải cuốn lại, lều hạ xuống, và ai cũng đi thành nhóm ba bốn người, không đi một mình.\n\n“Sao vậy?” — ta hỏi gã bán bánh khô.\n\n“Tà tu,” — gã nói, không ngẩng lên. — “Chúng phong toả cốc từ đêm qua. Không cho ai ra. Bắt người làm lô đỉnh. Ngươi muốn sống thì tìm chỗ nấp, đừng tìm đường ra.”\n\nKhối ngọc cốt trong ngực ta khẽ rung.\n\n“Đây là lúc ta nói thật với ngươi,” — Tuyết Cơ nói, giọng lạnh hơn mọi khi. — “Ngươi mới {canh_gioi}. Một tên tà tu thấp nhất ở đây cũng tầng năm — hắn {hon_nguoi}. {loi_khuyen}”\n\n“Còn nàng?”\n\n“Ta đang ngủ dở.” — Nàng ngừng. — “Ta chỉ tỉnh được nửa canh giờ nữa. Sau đó ngọc cốt sẽ tối. Ngươi phải chọn trước khi ta ngủ lại.”\n\nPhía đông, khói bắt đầu bốc lên.",
+      "ke": "Sáng ngày cuối, cái chợ đổi tính.\n\nNgười ta dọn hàng nhanh hơn. Những tấm vải cuốn lại, lều hạ xuống, và ai cũng đi thành nhóm ba bốn người, không đi một mình.\n\n“Sao vậy?” — ta hỏi gã bán bánh khô.\n\n“Tà tu,” — gã nói, không ngẩng lên. — “Chúng phong toả cốc từ đêm qua. Không cho ai ra. Bắt người làm lô đỉnh. Ngươi muốn sống thì tìm chỗ nấp, đừng tìm đường ra.”\n\nKhối ngọc cốt trong ngực ta khẽ rung.\n\n“Đây là lúc ta nói thật với ngươi,” — Tuyết Cơ nói, giọng lạnh hơn mọi khi. — “Ngươi mới {canh_gioi}. Một tên tà tu thấp nhất ở đây cũng tầng năm — hắn {hon_nguoi}. {loi_khuyen}”\n\n“Còn nàng?”\n\n“Ta đang ngủ dở.” — Nàng ngừng. — “Ta chỉ tỉnh được nửa canh giờ nữa. Sau đó ngọc cốt sẽ tối. Ngươi phải chọn trước khi ta ngủ lại.”\n\nTa chờ nàng nói tiếp, và nàng nói — giọng đã khác, không còn cái lạnh của lần đầu gặp: “Nửa canh giờ. Ta đã tiêu gần hết phần dương khí ngươi cho ta để giữ mình tỉnh tới đây. Đừng để ta tỉnh lại và thấy ngươi đã chọn sai.”\n\nPhía đông, khói bắt đầu bốc lên.",
       "lua_chon": [
         {
           "chu": "Đi tìm Hàn Lập",
@@ -2891,14 +2552,10 @@
           "den": "c2_p22b"
         }
       ],
-      "bien_the": [
-        {
-          "npc": "Tuyết Cơ",
-          "muc": "tri kỷ",
-          "ke": "Sáng ngày cuối, cái chợ đổi tính.\n\nNgười ta dọn hàng nhanh hơn. Những tấm vải cuốn lại, lều hạ xuống, và ai cũng đi thành nhóm ba bốn người, không đi một mình.\n\n“Sao vậy?” — ta hỏi gã bán bánh khô.\n\n“Tà tu,” — gã nói, không ngẩng lên. — “Chúng phong toả cốc từ đêm qua. Không cho ai ra. Bắt người làm lô đỉnh. Ngươi muốn sống thì tìm chỗ nấp, đừng tìm đường ra.”\n\nKhối ngọc cốt trong ngực ta khẽ rung.\n\n“Đây là lúc ta nói thật với ngươi,” — Tuyết Cơ nói, giọng lạnh hơn mọi khi. — “Ngươi mới Luyện Khí tầng hai. Một tên tà tu thấp nhất ở đây cũng tầng năm. Ngươi không thắng được. Ngươi chỉ có thể chọn cách sống sót.”\n\n“Còn nàng?”\n\n“Ta đang ngủ dở.” — Nàng ngừng. — “Ta chỉ tỉnh được nửa canh giờ nữa. Sau đó ngọc cốt sẽ tối. Ngươi phải chọn trước khi ta ngủ lại.”\n\nTa chờ nàng nói tiếp, và nàng nói — giọng đã khác, không còn cái lạnh của lần đầu gặp: “Nửa canh giờ. Ta đã tiêu gần hết phần dương khí ngươi cho ta để giữ mình tỉnh tới đây. Đừng để ta tỉnh lại và thấy ngươi đã chọn sai.”\n\nPhía đông, khói bắt đầu bốc lên."
-        }
-      ],
-      "canh_gioi_dich": "Luyện Khí tầng 5"
+      "canh_gioi_dich": "Luyện Khí tầng 5",
+      "npc": [
+        "Tuyết Cơ"
+      ]
     },
     {
       "id": "c2_p21b_0",
@@ -2934,9 +2591,6 @@
           "chu": "“Giấu nó đi. Đừng cho ai thấy.”",
           "den": "c2_p23_0",
           "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 15
-            },
             "co_su_kien": [
               "khuyen_giau_binh",
               "thay_chuong_thien_binh"
@@ -2946,20 +2600,12 @@
         {
           "chu": "“Ta không đọc được vật.”",
           "den": "c2_p23_1",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -5
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "“Đưa nó cho ta giữ.”",
           "den": "c2_p23giu",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -20
-            }
-          }
+          "hieu_ung": {}
         }
       ]
     },
@@ -3063,11 +2709,7 @@
         {
           "chu": "“Ngươi vừa giết người.”",
           "den": "c2_p24_0",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 5
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "Đứng nhìn, không nói gì",
@@ -3076,20 +2718,12 @@
         {
           "chu": "“Vậy thì ta đi cùng ngươi.”",
           "den": "c2_p24_2",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 12
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "“Ngươi là kẻ giết người.”",
           "den": "c2_p24_3",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -20
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "Đi về phía đông, chỗ có tiếng đánh nhau",
@@ -3257,62 +2891,12 @@
         {
           "chu": "“Vậy thì đừng chết.”",
           "den": "c2_p25",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": 20
-            }
-          },
-          "dieu_kien": {
-            "hao_cam": {
-              "Hàn Lập": 50
-            }
-          }
+          "hieu_ung": {}
         },
         {
           "chu": "“Đi đi. Đừng quay lại.”",
           "den": "c2_p25x",
-          "hieu_ung": {
-            "hao_cam": {
-              "Hàn Lập": -15
-            }
-          },
-          "dieu_kien": {
-            "hao_cam_max": {
-              "Hàn Lập": 49
-            }
-          }
-        }
-      ],
-      "bien_the": [
-        {
-          "npc": "Hàn Lập",
-          "muc": "tử địch",
-          "ke": "Ta ra khỏi Thái Nam Cốc sau hắn nửa dặm, và ta giữ đúng khoảng cách ấy suốt đường.\n\nPhía sau, Thái Nam Cốc vẫn còn cháy. Không phải cháy lớn — chỉ là mấy đám lửa nhỏ ở rìa, chỗ những lều bị đốt. Đủ để thấy đường mà đi.\n\nHàn Lập dừng lại ở miệng khe núi. Hắn không quay đầu — hắn nghiêng người, đủ để thấy ta trong khoé mắt, và đủ để tay phải hắn vẫn đặt trên cán kiếm.\n\n“Ngươi còn đi theo ta, ta sẽ giết ngươi ở đây.” — Hắn nói. Giọng không cao, không giận. Chỉ là một câu thông báo.\n\n“Hai tấm lệnh,” — hắn nói. — “Ta có hai tấm. Cả cái cốc này có ba tấm.”\n\n“Vậy ngươi sẽ đi đâu?”\n\n“Hoàng Phong Cốc.” — Hắn nói, không do dự. — “Một trong Thất Đại Môn Phái. Ở đó có người dạy ta cách dùng thứ này.”\n\n“Ta không đưa ngươi tấm nào.” — Hắn nói. — “Và ta nói cho ngươi biết vì sao, để ngươi khỏi nghĩ ta keo. Ngươi là thứ nguy hiểm nhất trong cái cốc này. Ngươi có thiên linh căn, và ngươi biết ta có Trường Xuân Công. Hai thứ đó không được ở cùng một chỗ.”\n\nHắn rút kiếm ra khỏi vỏ, chậm, và để nó ngang hông.\n\n“Ta đã cân rồi. Giết ngươi bây giờ thì phiền. Nên ta cho ngươi một lựa chọn: ngươi rẽ trái, ta rẽ phải. Ngươi mà xuất hiện trước mặt ta lần nữa, ta không cân nữa.”\n\nHắn bước vào khe núi, và lần này hắn đi lùi ba bước đầu, mắt không rời ta."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "thù địch",
-          "ke": "Ta ra khỏi cốc cùng lúc với hắn, và không ai nói với ai một câu nào cho tới miệng khe núi.\n\nPhía sau, Thái Nam Cốc vẫn còn cháy. Không phải cháy lớn — chỉ là mấy đám lửa nhỏ ở rìa, chỗ những lều bị đốt. Đủ để thấy đường mà đi.\n\nHàn Lập dừng lại, quay đầu nhìn lần cuối. Bàn tay hắn đặt trên túi trữ vật, không rời.\n\n“Hai tấm lệnh,” — hắn nói. — “Ta có hai tấm. Cả cái cốc này có ba tấm.”\n\n“Vậy ngươi sẽ đi đâu?”\n\n“Hoàng Phong Cốc.” — Hắn nói, không do dự. — “Một trong Thất Đại Môn Phái. Ở đó có người dạy ta cách dùng thứ này.”\n\nHắn nhìn ta, và cái nhìn ấy không phải để chia tay — để đo xem ta có đứng gần túi hắn quá không.\n\n“Ta không đưa ngươi tấm nào,” — hắn nói. — “Ba tấm này là ba mạng. Ta không chia mạng cho người ta chưa từng tin.”\n\n“Ngươi còn biết ta giữ Trường Xuân Công.” — Hắn nói thêm, và giọng lạnh đi. — “Ta không biết ngươi sẽ làm gì với chuyện đó. Nên ta đi trước. Đừng theo ta quá gần.”\n\nHắn quay lưng, bước vào khe núi, và không nhìn lại lần nào."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "người dưng",
-          "ke": "Chúng ta ra khỏi cốc khi trời đã tối hẳn, vì không ai muốn ở lại chỗ cháy thêm một đêm.\n\nPhía sau, Thái Nam Cốc vẫn còn cháy. Không phải cháy lớn — chỉ là mấy đám lửa nhỏ ở rìa, chỗ những lều bị đốt. Đủ để thấy đường mà đi.\n\nHàn Lập dừng lại ở miệng một khe núi, quay đầu nhìn lần cuối.\n\n“Hai tấm lệnh,” — hắn nói. — “Ta có hai tấm. Cả cái cốc này có ba tấm.”\n\n“Vậy ngươi sẽ đi đâu?”\n\n“Hoàng Phong Cốc.” — Hắn nói, không do dự. — “Một trong Thất Đại Môn Phái. Ở đó có người dạy ta cách dùng thứ này.”\n\nHắn nhìn ta. Rồi hắn nói, giọng đều như đang đọc một điều khoản: “Đường ai nấy đi. Ta không nợ ngươi, ngươi không nợ ta.”\n\nHắn cất ba tấm lệnh vào áo, ấn xuống, và bước vào khe núi. Không đưa tấm nào. Không hỏi ta đi đâu.\n\nTa đứng lại một lúc, rồi rẽ sang con đường khác."
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "quen biết",
-          "ke": "Chúng ta ra khỏi cốc khi trời đã tối hẳn.\n\nPhía sau, Thái Nam Cốc vẫn còn cháy. Không phải cháy lớn — chỉ là mấy đám lửa nhỏ ở rìa, chỗ những lều bị đốt. Đủ để thấy đường mà đi.\n\nHàn Lập dừng lại ở miệng một khe núi, quay đầu nhìn lần cuối.\n\n“Hai tấm lệnh,” — hắn nói. — “Ta có hai tấm. Cả cái cốc này có ba tấm.”\n\n“Vậy ngươi sẽ đi đâu?”\n\n“Hoàng Phong Cốc.” — Hắn nói, không do dự. — “Một trong Thất Đại Môn Phái. Ở đó có người dạy ta cách dùng thứ này.”\n\nHắn nhìn ta. Rồi hắn rút ra một tấm lệnh, đưa về phía ta.\n\n“Cầm.”\n\n“Ta không cần.” — Ta nói, và ta thấy mặt hắn đổi.\n\n“Không cần?”\n\n“Ta có thứ khác.” — Ta đặt tay lên ngực, chỗ khối ngọc cốt. — “Ta có thiên linh căn. Ta không cần lệnh bài để được nhận. Ta chỉ cần tới đúng cửa.”\n\nHàn Lập nhìn ta rất lâu.\n\n“Thiên linh căn.” — Hắn lặp lại, và trong giọng hắn có gì đó ta không đọc được. — “Vậy thì ngươi là thứ mà cả cái cốc này giết nhau để có.”\n\n“Ta biết.”\n\n“Và ngươi vẫn nói cho ta biết.”\n\n“Vì ngươi đã nói cho ta biết ngươi có Trường Xuân Công.” — Ta nhún vai. — “Ta nợ ngươi một lần. Giờ trả xong.”\n\nHắn cầm tấm lệnh, không cất đi ngay. Rồi hắn gật đầu một cái, chậm — cái gật của người vừa ghi nhận một món nợ theo hướng ngược lại.\n\n“Đi đường nào thì tuỳ ngươi,” — hắn nói. — “Nhưng đừng kể chuyện thiên linh căn cho ai thứ ba.”"
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "thân thiết",
-          "ke": "Chúng ta ra khỏi cốc khi trời đã tối hẳn.\n\nPhía sau, Thái Nam Cốc vẫn còn cháy. Không phải cháy lớn — chỉ là mấy đám lửa nhỏ ở rìa, chỗ những lều bị đốt. Đủ để thấy đường mà đi.\n\nHàn Lập dừng lại ở miệng một khe núi, quay đầu nhìn lần cuối. Rồi hắn làm một việc ta không ngờ: hắn đặt túi trữ vật xuống đất, mở ra, và đếm ba tấm lệnh trước mặt ta.\n\n“Hai tấm lệnh,” — hắn nói. — “Ta có hai tấm. Cả cái cốc này có ba tấm.”\n\n“Vậy ngươi sẽ đi đâu?”\n\n“Hoàng Phong Cốc.” — Hắn nói, không do dự. — “Một trong Thất Đại Môn Phái. Ở đó có người dạy ta cách dùng thứ này.”\n\n“Ta có ba tấm, và ta đã nghĩ suốt đường.” — Hắn nói. — “Ngươi không cần lệnh, ta biết. Nhưng ta vẫn muốn ngươi cầm một tấm.”\n\n“Để làm gì?”\n\n“Để ta biết ngươi sẽ tới Hoàng Phong Cốc.” — Hắn nói, và không giải thích thêm. — “Ta không thích nghĩ tới chuyện ngươi chết ở một chỗ ta không biết.”\n\nHắn đặt tấm lệnh vào tay ta, gấp ngón tay ta lại quanh nó, rồi nhặt túi lên.\n\n“Đừng cảm ơn. Đi đi.”"
-        },
-        {
-          "npc": "Hàn Lập",
-          "muc": "tri kỷ",
-          "ke": "Chúng ta ra khỏi cốc khi trời đã tối hẳn.\n\nPhía sau, Thái Nam Cốc vẫn còn cháy. Không phải cháy lớn — chỉ là mấy đám lửa nhỏ ở rìa, chỗ những lều bị đốt. Đủ để thấy đường mà đi.\n\nHàn Lập dừng lại ở miệng một khe núi, quay đầu nhìn lần cuối. Rồi hắn thở ra, và vai hắn xuống thấp một chút.\n\n“Hai tấm lệnh,” — hắn nói. — “Ta có hai tấm. Cả cái cốc này có ba tấm.”\n\n“Vậy ngươi sẽ đi đâu?”\n\n“Hoàng Phong Cốc.” — Hắn nói, không do dự. — “Một trong Thất Đại Môn Phái. Ở đó có người dạy ta cách dùng thứ này.”\n\n“Ba tấm,” — hắn nói, và lần này hắn nói với chính mình. — “Ta giữ hai. Một tấm là đủ để vào cửa. Hai tấm còn lại là để ta không phải cúi đầu với ai.”\n\nHắn rút một tấm, đưa về phía ta — và hắn không nói “Cầm” ngay. Hắn chờ.\n\n“Ta không cần.” — Ta nói.\n\n“Ta biết ngươi không cần.” — Hắn nói. — “Ta đưa vì ta muốn, không phải vì ngươi cần. Lần đầu tiên trong đời ta đưa ai một thứ mà không tính lời.”\n\nHắn đặt tấm lệnh vào tay ta.\n\n“Ngươi có thiên linh căn. Ngươi sẽ vào được cửa. Nhưng vào cửa rồi thì ngươi là một mình, và trong cái môn ấy, một mình là chết.” — Hắn nói. — “Cầm tấm này. Không phải để vào cửa. Để biết ta đã ở đó trước.”\n\nHắn nhìn tấm lệnh còn lại trong tay mình rất lâu, rồi cất đi, chậm.\n\n“Ta nợ ngươi một lần,” — hắn nói — “và ngươi vừa tạo cho ta một món khác. Ta sẽ nhớ. Ta nhớ giỏi hơn ngươi tưởng.”"
+          "hieu_ung": {}
         }
       ],
       "ke_theo_su_kien": [
@@ -3322,6 +2906,9 @@
           ],
           "ke": "Chúng ta ra khỏi cốc khi trời đã tối hẳn.\n\nPhía sau, Thái Nam Cốc vẫn còn cháy. Không phải cháy lớn — chỉ là mấy đám lửa nhỏ ở rìa, chỗ những lều bị đốt. Đủ để thấy đường mà đi.\n\nHàn Lập dừng lại ở miệng một khe núi, quay đầu nhìn lần cuối.\n\n“Hai tấm lệnh,” — hắn nói. — “Ta có hai tấm. Cả cái cốc này có ba tấm.”\n\n“Vậy ngươi sẽ đi đâu?”\n\n“Hoàng Phong Cốc.” — Hắn nói, không do dự. — “Một trong Thất Đại Môn Phái. Ở đó có người dạy ta cách dùng thứ này.”\n\nHắn nhìn ta. Rồi hắn rút ra một tấm lệnh, đưa về phía ta.\n\n“Cầm.”\n\n“Ta không cần.” — Ta nói, và ta thấy mặt hắn đổi.\n\n“Không cần?”\n\n“Ta có thứ khác.” — Ta đặt tay lên ngực, chỗ khối ngọc cốt. — “Ta có thiên linh căn. Ta không cần lệnh bài để được nhận. Ta chỉ cần tới đúng cửa.”\n\nHàn Lập nhìn ta rất lâu.\n\n“Thiên linh căn.” — Hắn lặp lại, và trong giọng hắn có gì đó ta không đọc được. — “Vậy thì ngươi là thứ mà cả cái cốc này giết nhau để có.”\n\n“Ta biết.”\n\n“Và ngươi vẫn nói cho ta biết.”\n\n“Vì ngươi đã nói cho ta biết ngươi có Trường Xuân Công.” — Ta nhún vai. — “Ta nợ ngươi một lần. Giờ trả xong.”"
         }
+      ],
+      "npc": [
+        "Hàn Lập"
       ]
     },
     {

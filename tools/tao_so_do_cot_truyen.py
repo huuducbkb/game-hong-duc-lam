@@ -163,12 +163,9 @@ GHI_CHU = {
     "c1_p09": "Đây là khế ước nô lệ với Tuyết Cơ — nhánh môn phái không có kiếm linh.",
     "c1_p14": "Bốn lựa chọn, hai cái khoá sau điều kiện sự kiện.",
     "c2_c03": "Hai nhánh gặp lại nhau ở đây, sau 12–7 đoạn đi riêng.",
-    "c2_c09": "Lựa chọn thứ ba mở khi hảo cảm Hàn Lập ≥ 20.",
     "c2_c13": "Đo linh căn: quyết định người chơi có thiên linh căn hay không.",
-    "c2_c18": "Lựa chọn thứ ba mở khi hảo cảm Hàn Lập ≥ 50.",
     "c2_c23": "Ba lối rẽ lớn nhất chương — quyết định kết thúc.",
-    "c2_c24c": "Kết xấu chỉ mở khi hảo cảm ≤ 39; kết thường cần ≥ 40.",
-    "c2_c25": "Lựa chọn thứ hai cần hảo cảm ≥ 70 và còn Thăng Tiên Lệnh trong túi.",
+    "c2_c25": "Lựa chọn thứ hai cần còn Thăng Tiên Lệnh trong túi.",
 }
 
 
@@ -187,10 +184,6 @@ def _dk_chu(dk: dict | None) -> str:
     if not dk:
         return ""
     phan = []
-    for ten, muc in (dk.get("hao_cam") or {}).items():
-        phan.append(f"hảo cảm {ten} ≥ {muc}")
-    for ten, muc in (dk.get("hao_cam_max") or {}).items():
-        phan.append(f"hảo cảm {ten} ≤ {muc}")
     for sk in dk.get("co_su_kien") or []:
         phan.append(f"đã có sự kiện {sk}")
     for sk in dk.get("khong_su_kien") or []:
@@ -204,8 +197,9 @@ def _hu_chu(hu: dict | None) -> str:
     if not hu:
         return ""
     phan = []
-    for ten, muc in (hu.get("hao_cam") or {}).items():
-        phan.append(f"{ten} {'+' if muc >= 0 else ''}{muc}")
+    for ten, muc in (hu.get("gap_npc") or {}).items():
+        quan_he = (muc or {}).get("quan_he")
+        phan.append(f"gặp {ten}" + (f" ({quan_he})" if quan_he else ""))
     for vt in hu.get("them_vat") or []:
         phan.append(f"nhận {vt.get('ten')} ×{vt.get('so', 1)}")
     for sk in hu.get("su_kien") or []:
@@ -308,7 +302,7 @@ def xuat_txt(d1: dict, d2: dict) -> str:
     o.append("")
     o.append("Quy ước đọc:")
     o.append("  [mã đoạn]  là mã đoạn trong dữ liệu game")
-    o.append("  »          là giọng kể đổi theo mức hảo cảm")
+    o.append("  »          là giọng kể theo hồ sơ tính cách NPC")
     o.append("  [cần: …]   là điều kiện phải đủ mới chọn được")
     o.append("  [đổi: …]   là thay đổi khi chọn")
     o.append("")
@@ -392,10 +386,6 @@ def mo_ta_dieu_kien(dk: dict | None) -> str:
     if not dk:
         return ""
     phan = []
-    for ten, toi_thieu in (dk.get("hao_cam") or {}).items():
-        phan.append(f"hảo cảm {html.escape(ten)} ≥ {toi_thieu}")
-    for ten, toi_da in (dk.get("hao_cam_max") or {}).items():
-        phan.append(f"hảo cảm {html.escape(ten)} ≤ {toi_da}")
     for sk in dk.get("co_su_kien") or []:
         phan.append(f"đã có sự kiện <code>{html.escape(sk)}</code>")
     if dk.get("co_vat"):
@@ -407,8 +397,9 @@ def hieu_ung_ngan(hu: dict | None) -> str:
     if not hu:
         return ""
     phan = []
-    for ten, d in (hu.get("hao_cam") or {}).items():
-        phan.append(f"{html.escape(ten)} {d:+d}")
+    for ten, info in (hu.get("gap_npc") or {}).items():
+        quan_he = (info or {}).get("quan_he")
+        phan.append(f"gặp {html.escape(ten)}" + (f" ({html.escape(quan_he)})" if quan_he else ""))
     for v in hu.get("them_vat") or []:
         so = v.get("so") or 1
         phan.append(f"+{so} {html.escape(v['ten'])}")
@@ -734,7 +725,7 @@ bấm một bước để mở nguyên văn</p>
     o.append(sinh_nhanh(d2, "tan_tu", 2,
                         tieu_de="Nhánh Tán tu — trọn vẹn",
                         ghi_chu="Từ Gia Nguyên tới chân Thái Nam sơn rồi ra khỏi cốc. "
-                                "Bạn đồng hành: kiếm linh Hồng Trần, hảo cảm 100 từ đầu."))
+                                "Bạn đồng hành: kiếm linh Hồng Trần, tri kỷ từ đầu."))
     o.append(sinh_nhanh(d2, "mon_phai", 2,
                         tieu_de="Nhánh Môn phái — trọn vẹn",
                         ghi_chu="Từ Thất Huyền Môn xuống núi rồi ra khỏi cốc. "
