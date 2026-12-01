@@ -2,7 +2,7 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-11-17** (bỏ hảo cảm số xong; chờ sếp chốt `c1_d16` B/C/D)
+> Cập nhật lần cuối: **2026-11-17** (bỏ hảo cảm số xong; `c1_d16` B/C/D xong; xoá máy sinh Chương 2)
 
 ---
 
@@ -25,13 +25,11 @@
 - [x] `game/play.html` (bản dev) port cùng `docs/game/play.html`
 - [x] Chốt lần cuối: Python **537/537** · JS **398/398** · md5 **4/4 cặp khớp**
 - [x] Dọn 2 tệp save lạ ở gốc kho (`hong-duc-*.json`, không thuộc mã nguồn)
-- [ ] 🔴 **Nợ kỹ thuật — `tools/lap_chuong2.py` PHẢI SỬA TRƯỚC KHI DÙNG.**
-      Máy sinh chỉ dựng lại được **78/166** đoạn; **88 đoạn viết tay** nằm ngoài
-      tầm hiểu của nó. Nếu chỉ vá assert cho qua (thêm 10 mã `_0/_1/_2` vào `GIU`),
-      chạy máy sinh sẽ **ghi đè và xoá mất 88 đoạn** — đã thử và đúng như vậy
-      (166 → 88), phải khôi phục từ bản sao.
-      → Chỉ có hai đường: **xoá máy sinh** (file đã là nguồn chính thức), hoặc
-      dạy nó biết đủ 166 đoạn. **Không vá assert rồi chạy.**
+- [x] ✅ **ĐÃ XOÁ máy sinh Chương 2** (sếp chốt 2026-11-17): xoá 3 file
+      `tools/lap_chuong2.py`, `dung_chuong2_tantu.py`, `dung_chuong2_monphai.py`.
+      Máy chỉ dựng lại được 78/166 đoạn → giữ là giữ nút bấm xoá nửa chương.
+      Đã kiểm: không ai import, không workflow gọi, 0 đoạn mồ côi, máy xưởng ảnh
+      không phụ thuộc. `chuong2.json` từ nay là **nguồn duy nhất**.
 
 ## 🔴 ĐANG CHỜ SẾP CHỐT — Chương 1 `c1_d16` (đoạn thoại Hàn Lập)
 
@@ -39,15 +37,11 @@
       (`ke` gốc + 6 `bien_the`). Đợt 2 đã biết lỗi này nhưng **chỉ sửa `ke` gốc** — mà
       `ke` gốc là **mã chết** vì 6 `bien_the` phủ hết 6 mức. **Lần thứ hai** dính bẫy này
       (lần đầu: `c2_p24` đợt 3).
-- [ ] **Lỗi B — chờ chốt**: `"ngươi cứu được mạng mình"` → `"ngươi giữ được mạng mình"`
-      (**7 chỗ**). Lý do: (1) "cứu" là từ của người chơi ở `c1_d12`, Hàn Lập không thấy;
-      (2) cảnh này không có ai gặp nạn nên "cứu" là rỗng nghĩa.
-- [ ] **Lỗi C — chờ chốt**: `bt[thân thiết]` viết *"Ngươi cứu ta một lần"* — **đảo ngược**
-      6 bản còn lại. Nhưng `thân thiết` cần 50–79 hảo cảm, Chương 1 chỉ tặng tối đa +10
-      → hiện là **mã chết**. Sửa hay để nguyên?
-- [ ] **Lỗi D — chờ chốt**: sau câu hỏi của Hàn Lập lại viết *"Hắn không hỏi thêm"* →
-      nên là *"Hắn không nói thêm"* (chính hắn vừa hỏi).
-- [x] Kiểm: Python 523/523 · JS 396/396 · md5 2 file khớp `89276b44…`
+- [x] **Lỗi B — ĐÃ SỬA**: “ngươi **cứu được** mạng mình” → “**giữ được**” (**1 chỗ**,
+      trước là 7 — các bản `bien_the` đã xoá). Lý do: cảnh này không có ai gặp nạn.
+- [x] **Lỗi C — TỰ HẾT**: bản `thân thiết` viết ngược nằm trong `bien_the` đã xoá.
+      Kiểm: `cứu ta một lần` còn **0**.
+- [x] **Lỗi D — ĐÃ SỬA**: “Hắn **không hỏi thêm**.” → “**không nói thêm**.” (**1 chỗ**).
 - [x] Chương 1 **không có máy sinh** trong `tools/` → chỉ sửa JSON.
 
 ## ✅ XONG 2026-11-17 (tiếp 16) — Rà soát đợt 3: Chương 2 nhánh tông môn

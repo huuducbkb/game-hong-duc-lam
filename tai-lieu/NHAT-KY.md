@@ -8,6 +8,22 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · `c1_d16`: sửa lỗi B + D (sếp chốt)
+
+Đoạn Hàn Lập nói chuyện lần đầu. Hai câu sai nghĩa, mỗi câu **1 chỗ** (các bản
+giọng điệu phụ đã bị xoá khi bỏ hảo cảm, nên số chỗ giảm từ 7 → 1):
+
+| Lỗi | Trước | Sau | Vì sao |
+|---|---|---|---|
+| B | “Đêm nay, ngươi **cứu được** mạng mình” | “**giữ được**” | Cảnh này **không có ai gặp nạn** — người chơi không cứu ai. “Cứu” là từ của người chơi ở `c1_d12`, Hàn Lập không có mặt. |
+| D | “Hắn **không hỏi thêm**.” | “**không nói thêm**.” | Chính hắn **vừa hỏi** xong câu trước — không hỏi thêm là đúng, nhưng câu sau lại tả hắn cúi xuống im, nên “không nói thêm” khớp mạch hơn. |
+
+- Lỗi **C** (bản `thân thiết` viết ngược “Ngươi cứu ta một lần”): **tự hết** —
+  bản đó nằm trong `bien_the` đã xoá. Kiểm: `cứu ta một lần` còn **0**.
+- Sửa **cả hai nguồn**, md5 khớp: `chuong1.json` = `7a8fcd55…` (cả `game/chapters/`
+  và `docs/game/du-lieu/`).
+- Chương 1 **không có máy sinh** → không phải sửa máy.
+
 ## 2026-11-17 · Bỏ hảo cảm số → quan hệ định tính + hồ sơ tính cách NPC
 
 Sếp chốt: bỏ thang hảo cảm 0..100. Quan hệ chuyển thành **chữ** trong dữ liệu
@@ -61,7 +77,24 @@ công cũ về mo. Đã dọn:
 - Quét toàn kho: `hao_cam` trong dữ liệu game + `docs/game` = **0**.
 - Máy sinh chạy lại: `hao_cam` sinh ra = **0**.
 
-### ⚠️ Cảnh báo: `tools/lap_chuong2.py` là BẪY, đừng vá rồi chạy
+### Đã xoá hẳn máy sinh Chương 2 (sếp chốt)
+
+Máy sinh chỉ dựng lại được **78/166** đoạn — 88 đoạn viết tay nằm ngoài tầm hiểu.
+Giữ nó là giữ một cái nút bấm xoá nửa chương. Sếp chốt **xoá**.
+
+Đã xoá **3 file** (một bộ, không tách rời được):
+`tools/lap_chuong2.py`, `tools/dung_chuong2_tantu.py`, `tools/dung_chuong2_monphai.py`.
+
+Kiểm trước khi xoá:
+- Không file nào `import` chúng; không workflow nào gọi.
+- Mọi đoạn máy sinh biết đều **đã có** trong `chuong2.json` (0 đoạn mồ côi),
+  17 đoạn đã được sửa tay dài hơn bản máy sinh.
+- `tools/xuong_chuong2.py` + `xuong_monphai.py` (máy xưởng ảnh) **không phụ thuộc**,
+  vẫn import được sau khi xoá.
+
+`chuong2.json` từ nay là **nguồn duy nhất**, sửa tay trực tiếp.
+
+### ⚠️ Cảnh báo cũ (đã xử lý bằng cách xoá)
 
 Lần đầu đọc file này em tưởng “chỉ cần thêm 10 mã `_0/_1/_2` vào danh sách `GIU`
 là xong”. **Sai, và nguy hiểm.** Con số thật:
