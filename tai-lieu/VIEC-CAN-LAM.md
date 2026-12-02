@@ -2,7 +2,21 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-11-17** (dựng 5 lớp chống quên + bản đồ cốt truyện chương 2)
+> Cập nhật lần cuối: **2026-11-17** (engine: bảng đối thủ + Hàn Lập)
+
+---
+
+## ✅ XONG 2026-11-17 (tiếp 30) — engine có bảng đối thủ, Hàn Lập đánh được
+
+Sếp chốt: **A** (HL tầng 9 đã kiệt) · cho sửa engine · duyệt test chặn · đột phá tầng 6 **sau trận**.
+
+- [x] `TL_HAN_LAP` + bảng `TL_DOI_THU` trong **cả** `game/engine.py` và `docs/game/engine.js`.
+- [x] Thay hai dòng so sánh cứng bằng tra bảng — thêm đối thủ không còn lỗi.
+- [x] Thưởng linh thạch theo `thuong_linh_thach`: Hàn Lập chạy cùng túi → **0 viên**.
+- [x] Test chặn: mọi `doi_thu` trong JSON ch1+ch2 phải có trong bảng (PY + JS).
+- [x] **Đã thử phá**: xoá Hàn Lập khỏi bảng → cả hai bộ báo `✗ bảng đối thủ có Hàn Lập`.
+- [x] `node game/_test_engine.js` **404/0** · `python3 game/_test_api.py` **588/0**.
+- [ ] Dựng 4 lối kết + `tran_dau` với Hàn Lập trong JSON (bước tiếp theo).
 
 ---
 

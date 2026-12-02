@@ -1454,6 +1454,25 @@ const doan_truoc = o.doan_hien_tai;
         .every((x) => Engine.TL_ROI_LINH_THACH[x.ma][0] === 100), true);
     check("không còn con nào rơi 'Bạc vụn'",
       Engine.TL_YEU_THU.filter((x) => x.vat === "Bạc vụn").map((x) => x.ma), []);
+
+    // ---- Bảng đối thủ: mọi `doi_thu` trong JSON phải có trong TL_DOI_THU.
+    // Trước kia engine so với đúng một hằng số (TL_TA_TU), nên thêm đối thủ thứ
+    // hai là `tran_dau` trả lỗi "Không tìm thấy đối thủ" — không test nào bắt được.
+    const _ch2 = JSON.parse(fs.readFileSync(path.join(GOC, "chuong2.json"), "utf8"));
+    const _ch1 = JSON.parse(fs.readFileSync(path.join(GOC, "chuong1.json"), "utf8"));
+    for (const [so, ch] of [[1, _ch1], [2, _ch2]]) {
+      const can = new Set();
+      for (const d of ch.doan) {
+        for (const lc of d.lua_chon || []) {
+          if (lc.tran_dau) can.add(lc.tran_dau.doi_thu);
+        }
+      }
+      check(`chương ${so}: mọi đối thủ của tran_dau đều có trong bảng`,
+        [...can].filter((m) => !Engine.TL_DOI_THU[m]), []);
+    }
+    check("bảng đối thủ có Hàn Lập", "han_lap" in Engine.TL_DOI_THU, true);
+    check("Hàn Lập không để lại linh thạch (hắn chạy cùng túi)",
+      Engine.TL_HAN_LAP.thuong_linh_thach, 0);
   }
 
   console.log(`\n${"=".repeat(46)}\nKẾT QUẢ: ${ok} đạt, ${fail} hỏng`);

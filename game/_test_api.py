@@ -2208,6 +2208,36 @@ _os.remove(_p)
 check("bản lưu cũ: bạc giữ nguyên, linh thạch về 0",
       [_nap["bac"], _nap["linh_thach"]], [7, 0])
 
+# ---- Bảng đối thủ: mọi `doi_thu` trong JSON phải có trong TL_DOI_THU.
+# Trước kia engine so với đúng một hằng số (TL_TA_TU), nên thêm đối thủ thứ hai
+# là `tran_dau` trả lỗi "Không tìm thấy đối thủ" — mà không test nào bắt được.
+for _ch_so in (1, 2):
+    _chd = _E.load_chuong(_ch_so)
+    _can = set()
+    for _dd in _chd["doan"]:
+        for _lc in _dd.get("lua_chon", []):
+            if _lc.get("tran_dau"):
+                _can.add(_lc["tran_dau"].get("doi_thu"))
+    check(f"chương {_ch_so}: mọi đối thủ của tran_dau đều có trong bảng",
+          sorted(_can - set(_E.TL_DOI_THU)), [])
+
+check("bảng đối thủ có Hàn Lập", "han_lap" in _E.TL_DOI_THU, True)
+check("Hàn Lập không để lại linh thạch (hắn chạy cùng túi)",
+      _E.TL_HAN_LAP.get("thuong_linh_thach"), 0)
+# Hàn Lập tầng 9 nhưng phải HẠ ĐƯỢC — nếu mạnh quá thì cả 4 lối kết thành vô nghĩa.
+_hl = _E.trang_thai_moi("HL", "tán tu", "tan_tu")
+_hl["canh_gioi"] = "Luyện Khí tầng 6"
+_hl["chi_so"]["sinh_luc"] = {"hien": 76, "max": 76}
+_hl["chi_so"]["tan_cong"] = 10.5
+_hl["chi_so"]["phong_thu"] = 7
+_hl["trang_bi"] = {"phap_bao": "huyen_thiet_dao", "pham_chat": "trung"}
+_ti_le = _E._ti_le_thang(_hl, _E.TL_HAN_LAP)
+check("tầng 6 + Huyền Thiết Đao thắng được Hàn Lập (>=60%)", _ti_le >= 60, True)
+check("tay không thì không chắc thắng Hàn Lập (<60%)",
+      _E._ti_le_thang(
+          dict(_hl, trang_bi={"phap_bao": None}, chi_so=dict(
+              _hl["chi_so"], tan_cong=6.0)) , _E.TL_HAN_LAP) < 60, True)
+
 # ---- Bản thảo: sơ đồ nhánh phải vẽ ĐỦ mọi điểm rẽ, không chỉ điểm đầu.
 # Bản cũ chỉ vẽ điểm rẽ đầu tiên rồi gộp phần còn lại thành "hội tụ" — người
 # đọc mất dấu cốt truyện. Test này chặn việc quay lại lỗi đó.

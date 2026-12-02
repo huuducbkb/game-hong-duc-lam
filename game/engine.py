@@ -228,6 +228,21 @@ TL_TA_TU = {
     "vat": "Phù lục chưa dùng", "so_vat": 1, "tu_vi": 80,
 }
 
+# Hàn Lập ở trận cuối chương 2. Canon: lúc này hắn Luyện Khí tầng 9, nhưng vừa
+# đánh nhau với tà tu nên đã kiệt — đó là lý do người chơi tầng 6 hạ được hắn.
+# Hắn KHÔNG BAO GIỜ bị giết: cả bốn lối kết đều là hắn rút lui, chỉ khác cách rút.
+# `thuong_linh_thach: 0` vì hắn chạy cùng túi đồ — không lục túi được.
+TL_HAN_LAP = {
+    "ma": "han_lap", "ten": "Hàn Lập", "hang": "nguoi", "bac": 9,
+    "he": "moc", "sinh_luc": 24, "tan_cong": 18, "phong_thu": 12, "toc_do": 14,
+    "bao_kich": 45, "chi_mang": 2, "xuyen_giap": 8,
+    "vat": "Túi vải", "so_vat": 1, "tu_vi": 40, "thuong_linh_thach": 0,
+}
+
+# Mọi đối thủ của `tran_dau` phải nằm đây — trước kia chỉ so với một hằng số
+# nên thêm đối thủ thứ hai là lỗi "Không tìm thấy đối thủ".
+TL_DOI_THU = {TL_TA_TU["ma"]: TL_TA_TU, TL_HAN_LAP["ma"]: TL_HAN_LAP}
+
 # Tu vi khi THUA: cọ xát cũng ngộ đạo, nhưng ít hơn thắng nhiều. Nhờ đây mà đường
 # săn tự lên được tầng, không phải chỉ đả tọa. Xem cách tính trong tl_danh.
 TL_TU_VI_THUA = 7
@@ -1330,8 +1345,13 @@ def danh_nhan_vat(state: dict, doi_thu: dict) -> dict:
     mat = TL_SINH_LUC_SAU_TRAN * (1 - tran["hp_minh"] / mau_max)
     sl["hien"] = max(1, sl["hien"] - max(1, int(round(mat))))
     if tran["thang"] and int(state.get("chuong") or 1) >= CHUONG_CO_LINH_THACH:
-        _cong_tien(state, "linh_thach", TL_TA_TU_LINH_THACH)
-        dong.append(f"Lục túi {doi_thu['ten']}: +{TL_TA_TU_LINH_THACH} viên linh thạch")
+        # Đối thủ chạy được thì mang túi đi — `thuong_linh_thach: 0` là không lục được.
+        so_lt = doi_thu.get("thuong_linh_thach", TL_TA_TU_LINH_THACH)
+        if so_lt > 0:
+            _cong_tien(state, "linh_thach", so_lt)
+            dong.append(f"Lục túi {doi_thu['ten']}: +{so_lt} viên linh thạch")
+        else:
+            dong.append(f"{doi_thu['ten']} rút lui cùng túi đồ — không lục được gì")
     return {"ok": True, "thang": tran["thang"], "dong": dong, "hiep": tran["hiep"],
             "phu_da_dung": phu_da_dung["ten"] if phu_da_dung else None}
 
@@ -2687,7 +2707,7 @@ def chon(state: dict, chi_so: int) -> dict:
     if tran:
         # Lựa chọn dẫn vào một trận đánh thật. Thắng/thua rẽ sang hai đoạn khác
         # nhau, nên KHÔNG đi thẳng tới `den`.
-        doi_thu = TL_TA_TU if tran.get("doi_thu") == TL_TA_TU["ma"] else None
+        doi_thu = TL_DOI_THU.get(tran.get("doi_thu"))
         if doi_thu is None:
             return {"loi": f"Không tìm thấy đối thủ {tran.get('doi_thu')}"}
         kq_tran = danh_nhan_vat(state, doi_thu)

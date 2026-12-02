@@ -8,6 +8,54 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Engine: thêm bảng đối thủ + Hàn Lập làm đối thủ trận cuối chương 2
+
+Sếp chốt: **cách A** (Hàn Lập tầng 9 nhưng đã kiệt) · cho sửa engine · duyệt test chặn ·
+đột phá tầng 6 **sau trận**.
+
+### Vì sao phải sửa engine
+
+Hai dòng **viết cứng một đối thủ** — thêm đối thủ thứ hai là lỗi ngay:
+
+| File | Dòng cũ |
+|---|---|
+| `docs/game/engine.js` | `const doi_thu = (lc.tran_dau.doi_thu === TL_TA_TU.ma) ? TL_TA_TU : null;` |
+| `game/engine.py` | `doi_thu = TL_TA_TU if tran.get("doi_thu") == TL_TA_TU["ma"] else None` |
+
+### Đã sửa
+
+- Thêm `TL_HAN_LAP` (tầng 9, `sinh_luc: 24`, `tan_cong: 18`, `phong_thu: 12`,
+  `thuong_linh_thach: 0`) vào **cả hai** engine.
+- Thêm bảng `TL_DOI_THU` tra theo mã, thay hai dòng so sánh cứng.
+- Thưởng linh thạch đọc `thuong_linh_thach` của từng đối thủ: Hàn Lập chạy cùng túi
+  nên **không lục được gì** — khớp ý "hắn luôn có cách chạy trốn".
+
+### Vì sao `sinh_luc: 24`
+
+Mô phỏng 400–800 trận/tổ hợp. Tỉ lệ thắng **không có vùng trung gian** — có pháp bảo
+thì 100%, tay không thì gần 0% (pháp bảo cộng thẳng `tan_cong` + `xuyen_giap`).
+Chọn 24 để: **có Huyền Thiết Đao → thắng**, **tay không → thua**. Thắng/thua phản ánh
+việc người chơi có chuẩn bị, đúng cách A.
+
+### Số đo
+
+| Bộ test | Trước | Sau |
+|---|---|---|
+| `node game/_test_engine.js` | 400 đạt / 0 hỏng | **404 đạt / 0 hỏng** (+4) |
+| `python3 game/_test_api.py` | 583 đạt / 0 hỏng | **588 đạt / 0 hỏng** (+5) |
+
+### Đã thử phá để chắc test chặn thật
+
+Xoá Hàn Lập khỏi `TL_DOI_THU` ở cả hai engine → **cả hai bộ báo đỏ**:
+`✗ bảng đối thủ có Hàn Lập`. Khôi phục xong mới xanh lại.
+
+### Chưa làm
+
+Chưa sửa một chữ nào trong `chuong2.json` / `du-lieu/chuong2.json` (md5 vẫn `170ae5f0`).
+Chưa dựng 4 lối kết, chưa thêm `tran_dau` với Hàn Lập vào JSON.
+
+---
+
 ## 2026-11-17 · Dựng 5 lớp chống quên + bản đồ cốt truyện chương 2
 
 Sếp chốt: **câu 6 = (A)** hai nhánh KHÔNG giao nhau · **duyệt 5 lớp** · viết **nhánh D trước**.
