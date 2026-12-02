@@ -42,7 +42,32 @@ qua nhiều phiên chat và chat cũ có thể lỗi — nhật ký là thứ gi
 ngày · người dùng yêu cầu gì · đã sửa file nào · **số đo kiểm chứng** · chưa làm gì.
 Đừng ghi "đã làm đẹp hơn" — ghi cái đo được.
 
-Ghi nhật ký **trước khi** báo xong cho người dùng, để lần sau không phải dựng lại từ chat.
+## 🚧 ĐANG VIẾT LẠI CHƯƠNG 2 — đọc `tai-lieu/VIET-LAI-CHUONG2.md` trước
+
+Việc **đang dở** tính đến 2026-11-17: viết lại **toàn bộ 166 đoạn chương 2** theo
+**24 tiêu chí** (`tai-lieu/20-TIEU-CHI.md`), mỗi nhánh **4 lối kết** (thắng/thua ×
+hảo hữu/tử địch với Hàn Lập).
+
+**Trước khi sửa bất cứ đoạn nào của chương 2, phải:**
+
+1. Mở `tai-lieu/VIET-LAI-CHUONG2.md` — sổ tiến độ 166 dòng, biết đang ở đâu.
+2. Mở `tai-lieu/CO-2-CHUONG2.md` — bản đồ cốt truyện, biết đoạn đó dẫn tới đâu.
+3. Chạy `python3 tools/kiem_viet_lai.py --chi-tiet` — máy báo còn bao nhiêu đoạn.
+
+**Năm lớp chống quên (sếp duyệt 2026-11-17), đừng tháo:**
+
+| Lớp | File / tool | Tác dụng |
+|---|---|---|
+| 1 | `tai-lieu/VIET-LAI-CHUONG2.md` | Sổ tiến độ từng đoạn — cập nhật sau MỖI đoạn |
+| 2 | `tools/kiem_viet_lai.py` | So sổ với JSON thật + md5 bản gốc; bắt "xong không thật" |
+| 3 | `tai-lieu/CO-2-CHUONG2.md` | Bản đồ cốt truyện viết TRƯỚC, khỏi lạc |
+| 4 | mục này trong `AGENTS.md` | Nạp tự động mỗi phiên |
+| 5 | `game/_test_api.py` khối **VL** | Test đỏ khi sổ còn đoạn `⬜` |
+
+**Luật cứng của chương 2:** nhánh `tan_tu` (`c*_d*`) và `mon_phai` (`c*_p*`) là
+**hai dòng thời gian KHÔNG GIAO NHAU** — sếp chốt 2026-11-17, phương án **(A)**.
+Không cảnh chung, không thoại chung, không cùng rời cốc một lúc.
+Kiểm bằng `python3 tools/kiem_hai_nhanh.py`.
 
 ## 🛑 HỎI TRƯỚC KHI LÀM — luật bắt buộc, mọi phiên
 

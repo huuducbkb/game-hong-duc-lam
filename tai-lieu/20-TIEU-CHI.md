@@ -1,7 +1,7 @@
-# 21 tiêu chí kiểm lỗi cốt truyện
+# 24 tiêu chí kiểm lỗi cốt truyện
 
 > **Bắt buộc**: trước khi trình sếp bất kỳ đoạn văn mới hoặc đoạn sửa nào, phải
-> tự đối chiếu **đủ 21 tiêu chí** dưới đây và ghi rõ đã kiểm cái nào.
+> tự đối chiếu **đủ 24 tiêu chí** dưới đây và ghi rõ đã kiểm cái nào.
 >
 > Tên tệp vẫn là `20-TIEU-CHI.md` dù đã có 21 tiêu chí — đổi tên sẽ làm gãy mọi
 > chỗ đang trỏ tới đường dẫn này. Số **21** là số thật, tên tệp chỉ là nhãn cũ.
@@ -171,6 +171,60 @@ Cùng một từ 3–4 lần trong 5 câu.
 Câu chỉ để kéo dài, không thêm gì. Ví dụ "Hắn nhìn ta. Ta nhìn hắn." mà không
 có hàm ý.
 
+### 22. Câu kết đoạn là **tóm tắt trừu tượng** thay cho cảnh cụ thể
+
+Người viết **nén** cả ngữ cảnh vào một câu rồi **tóm lại** nó. Người đọc không
+được thấy cảnh, chỉ nhận được kết luận — nên không hiểu gì, và **lựa chọn ngay
+sau đó thành hai nút bấm vô nghĩa**.
+
+> **Ca thật (2026-11-17)**: `c2_p12` / `c2_d15` kết bằng
+> *"Ta biết một thứ mà Hàn Lập không biết ta biết."*
+>
+> Câu ấy **nén** toàn bộ ngữ cảnh — Hàn Lập định bán sổ tay, sổ có cơ duyên,
+> Tuyết Cơ biết còn hắn không — thành một câu trừu tượng. Người đọc **không
+> biết** "một thứ" là gì, nên hai lựa chọn *"Nói cho hắn biết"* / *"Giấu"*
+> không có gì để cân.
+
+> **Cách kiểm**: đọc **câu cuối mỗi đoạn**. Nếu nó là **lời kể** (không phải
+> thoại), ngắn, và mở bằng *"Ta biết…"*, *"Đó là…"*, *"Điều đó…"* → nghi ngờ.
+> Hỏi: *câu này có thay được một cảnh cụ thể không?* Nếu có, viết cảnh ấy ra.
+>
+> **Phân biệt với câu vô hại**: *"Ta biết."* — hai chữ, là **thoại**, đúng giọng
+> nhân vật. Không phải lỗi. Tool đã bỏ qua câu thoại.
+>
+> Chạy `python3 tools/kiem_van_phong.py` — nó liệt kê mọi câu kết nghi vấn.
+
+### 23. **Lựa chọn không đủ thông tin để cân**
+
+Nhãn lựa chọn đúng chính tả, đúng việc, nhưng người chơi **không biết mình đang
+chọn cái gì** — vì đoạn trước không nói ra nội dung, hậu quả, hay vật liên quan.
+
+> **Ca thật (2026-11-17)**: `c2_p12` cho chọn *"Nói cho hắn biết sách viết gì"*
+> / *"Giấu, chưa nói"* — trong khi đoạn chỉ nói *"cuốn sách này chưa mở hết"*.
+> Người chơi không biết sách viết gì, nên không biết nói ra thì được gì, mất gì.
+
+> **Cách kiểm**: đọc nhãn, rồi hỏi *"dựa vào đoạn này, ta có đủ để chọn không?"*
+> Nếu phải đoán → đoạn thiếu thông tin, **không phải nhãn sai** (#10 lo nhãn sai).
+>
+> Chạy `python3 tools/kiem_van_phong.py` — nó báo nhãn nhắc tới vật chưa từng
+> xuất hiện trong chương.
+
+### 24. Đoạn kể **việc không hề xảy ra** (bịa chi tiết)
+
+Người viết thêm một sự việc nghe hợp lý nhưng **trái với đoạn trước**. Khác #1
+(nhắc thứ chưa gặp) và #9 (vật từ hư không): ở đây là **một sự việc có thật
+trong lời kể, nhưng chưa từng xảy ra trong truyện**.
+
+> **Ca thật (2026-11-17)**: `c2_d15` viết *"cuốn sách ố **mua được ở quầy bên
+> kia**"*. Sai — `c2_d08` và `c2_d13` nói rõ sách là **di vật Mạc Đại Phu**,
+> Hàn Lập mang từ Mạc phủ. Cả chương **không có** cảnh mua sách.
+
+> **Cách kiểm**: mỗi sự việc trong đoạn phải truy được về một đoạn trước **có
+> kể sự việc ấy**. Không truy được → hoặc bỏ, hoặc viết đoạn gieo trước.
+>
+> Chạy `python3 tools/kiem_hai_nhanh.py` để bắt trường hợp nặng hơn: **hai nhánh
+> dùng chung một cảnh** (quy tắc phụ "Hai dòng thời gian").
+
 ---
 
 ## Quy tắc phụ (đã chốt, không nằm trong 20 nhưng phải theo)
@@ -187,9 +241,11 @@ có hàm ý.
 ## Cách dùng (quy trình bắt buộc)
 
 1. Viết / sửa đoạn văn.
-2. Chạy đối chiếu **21 tiêu chí** — ghi ra giấy nháp cái nào đã kiểm.
-3. Chạy `python3 tools/kiem_tuyet_doi.py` (câu tuyệt đối, tiêu chí #21) +
-   `python3 tools/kiem_noi_tiep.py` (nối tiếp giữa hai đoạn).
+2. Chạy đối chiếu **24 tiêu chí** — ghi ra giấy nháp cái nào đã kiểm.
+3. Chạy `python3 tools/kiem_tuyet_doi.py` (câu tuyệt đối, #21) +
+   `python3 tools/kiem_noi_tiep.py` (nối tiếp) +
+   `python3 tools/kiem_van_phong.py` (câu kết trừu tượng #22, lựa chọn thiếu
+   thông tin #23) + `python3 tools/kiem_hai_nhanh.py` (hai nhánh trùng cảnh).
 4. Chạy test Python + JS.
 5. Kiểm md5 hai nguồn.
 6. Ghi nhật ký `tai-lieu/NHAT-KY.md` (mới nhất trên cùng, **kèm số đo cụ thể**).

@@ -8,6 +8,86 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · Dựng 5 lớp chống quên + bản đồ cốt truyện chương 2
+
+Sếp chốt: **câu 6 = (A)** hai nhánh KHÔNG giao nhau · **duyệt 5 lớp** · viết **nhánh D trước**.
+Đã dựng xong **hạ tầng**, chưa sửa một chữ nội dung nào.
+
+### Sếp đã chốt (ghi lại để phiên sau không hỏi lại)
+
+| Câu | Sếp chốt |
+|---|---|
+| 1. Số lối kết | **(b) 4 lối**: thắng/thua × hảo hữu/tử địch |
+| 2. Mức "tử địch" | **(c)** cướp của nhau — nhưng **Hàn Lập không bao giờ bị giết**, hắn luôn có đường chạy |
+| 3–4. Sổ tay + cảnh trùng | Giao cho agent viết lại rồi hỏi sau |
+| 5. Nhịp | **(a)** từng đoạn một — kèm 5 lớp chống quên |
+| 6. Hai nhánh gặp nhau? | **(A)** KHÔNG giao nhau |
+
+### Năm lớp đã dựng (đo được)
+
+| Lớp | File / tool | Trạng thái |
+|---|---|---|
+| 1 | `tai-lieu/VIET-LAI-CHUONG2.md` — sổ 166 dòng | ✅ dựng, đang 166 `⬜` |
+| 2 | `tools/kiem_viet_lai.py` | ✅ **đã thử bắt lỗi**: đánh dấu ✅ cho `c2_d01` mà chưa sửa → báo `[LỖI A]` đúng |
+| 3 | `tai-lieu/CO-2-CHUONG2.md` — bản đồ cốt truyện | ✅ dựng, có ma trận 4 kết + bản đồ 87 đoạn nhánh D |
+| 4 | mục 🚧 trong `AGENTS.md` | ✅ thêm, nạp tự động mỗi phiên |
+| 5 | khối **VL** trong `game/_test_api.py` | ✅ 3 phép kiểm mới |
+
+### Số đo
+
+| Phép đo | Trước | Sau |
+|---|---|---|
+| `game/_test_api.py` | 580 đạt | **583 đạt / 0 hỏng** |
+| `kiem_viet_lai.py` | — | 166 đoạn · ⬜ 166 · **khớp** |
+| md5 hai nguồn | `170ae5f0` | `170ae5f0` (chưa đổi nội dung) |
+
+### Chưa làm
+
+Bước 1 của thứ tự thi công: dựng **4 đoạn kết** nhánh D + đoạn giao. Chờ sếp duyệt
+bản đồ cốt truyện (`CO-2-CHUONG2.md`) trước.
+
+---
+
+## 2026-11-17 · Thêm tiêu chí #22/#23/#24 + hai tool kiểm mới
+
+Sếp duyệt bổ sung 3 tiêu chí và 2 tool. Đã làm xong phần **công cụ**, chưa sửa nội dung.
+
+### Đã thêm vào `tai-lieu/20-TIEU-CHI.md` (21 → **24 tiêu chí**)
+
+| # | Nội dung |
+|---|---|
+| **22** | Câu kết đoạn là **tóm tắt trừu tượng** thay cho cảnh cụ thể |
+| **23** | **Lựa chọn không đủ thông tin để cân** |
+| **24** | Đoạn kể **việc không hề xảy ra** (bịa chi tiết) |
+
+### Hai tool mới
+
+- `tools/kiem_van_phong.py` — #22 + #23.
+- `tools/kiem_hai_nhanh.py` — quy tắc phụ "Hai dòng thời gian" (hai nhánh dùng
+  chung một cảnh).
+
+### Số đo (bằng chứng)
+
+| Phép đo | Kết quả |
+|---|---|
+| `kiem_van_phong.py` | #22 **20 chỗ** · #23 **3 chỗ** |
+| `kiem_hai_nhanh.py` chương 1 | **0 cặp** vượt 0.80 |
+| `kiem_hai_nhanh.py` chương 2 | **13 cặp** vượt 0.80 |
+| Trong đó trùng **100% byte** | `c2_p19 == c2_d22`, `c2_p23c_thang == c2_d27c_thang` |
+| `game/_test_api.py` | **579 đạt / 1 hỏng** — hỏng đúng khối BG "quên bàn giao", đã ghi mục này |
+
+### Vì sao phải có `kiem_hai_nhanh.py`
+
+Quy tắc "Hai dòng thời gian" đã có trong tài liệu từ lâu nhưng **không tool nào
+kiểm**. Chương 2 vi phạm **13 lần** mà 580 test vẫn xanh. Nay chạy tool là đỏ ngay.
+
+### Chưa làm (chờ sếp chốt)
+
+Viết lại toàn bộ chương 2 theo 24 tiêu chí, mỗi nhánh 2 lối kết (tử địch / hảo hữu
+với Hàn Lập). Đã nêu 6 câu hỏi, chờ sếp trả lời.
+
+---
+
 ## 2026-11-17 · `c2_p07`: sửa câu giảng Trúc Cơ — sai canon "một bậc", thay bằng "khác loại"
 
 Sếp thấy câu này **kỳ**:

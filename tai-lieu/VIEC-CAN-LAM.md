@@ -2,7 +2,41 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-11-17** (sửa câu giảng Trúc Cơ ở `c2_p07`)
+> Cập nhật lần cuối: **2026-11-17** (dựng 5 lớp chống quên + bản đồ cốt truyện chương 2)
+
+---
+
+## ✅ XONG 2026-11-17 (tiếp 29) — 5 lớp chống quên + bản đồ cốt truyện chương 2
+
+Sếp chốt: **4 lối kết** · Hàn Lập **không bao giờ bị giết** · hai nhánh **(A) không giao nhau** · viết **nhánh D trước**.
+
+- [x] Lớp 1: `tai-lieu/VIET-LAI-CHUONG2.md` — sổ 166 dòng (87 D · 79 P), trạng thái `⬜`.
+- [x] Lớp 2: `tools/kiem_viet_lai.py` — so sổ ↔ JSON ↔ md5 bản gốc. **Đã thử**: đánh dấu ✅
+      cho `c2_d01` mà chưa sửa → báo `[LỖI A]` đúng.
+- [x] Lớp 3: `tai-lieu/CO-2-CHUONG2.md` — ma trận 4 kết + bản đồ 87 đoạn nhánh D + hướng A
+      cho sổ tay (17 tên, 14 gạch, Mạc Đại Phu là 1 trong 14).
+- [x] Lớp 4: mục 🚧 trong `AGENTS.md` — nạp tự động mỗi phiên.
+- [x] Lớp 5: khối **VL** trong `game/_test_api.py` — 3 phép kiểm mới.
+- [x] `game/_test_api.py` **583 đạt / 0 hỏng** (tăng 3).
+- [ ] **Bước 1 thi công**: dựng 4 đoạn kết nhánh D + 1 đoạn giao thắng/thua.
+- [ ] Bước 2: viết lại `c2_d15`, `c2_d16a`, `c2_d16b` (sổ tay).
+- [ ] Bước 3: viết lại `c2_d22`, `c2_d20`, `c2_d27c_thang/thua` (bỏ trùng nhánh P).
+- [ ] Bước 4: quét 24 tiêu chí toàn nhánh D.
+- [ ] Bước 5: lập bản đồ nhánh P rồi làm như trên.
+
+---
+
+## ✅ XONG 2026-11-17 (tiếp 28) — tiêu chí #22/#23/#24 + `kiem_van_phong.py` + `kiem_hai_nhanh.py`
+
+- [x] `tai-lieu/20-TIEU-CHI.md`: **21 → 24 tiêu chí**. Thêm #22 (câu kết tóm tắt trừu
+      tượng), #23 (lựa chọn thiếu thông tin), #24 (bịa việc không hề xảy ra). Cập nhật
+      quy trình bắt buộc ở mục "Cách dùng".
+- [x] `tools/kiem_van_phong.py` — kiểm #22 + #23. Đo được **20 chỗ #22 · 3 chỗ #23**.
+- [x] `tools/kiem_hai_nhanh.py` — kiểm quy tắc phụ "Hai dòng thời gian" bằng
+      `SequenceMatcher`, ngưỡng 0.80. Đo được chương 1 **0 cặp**, chương 2 **13 cặp**.
+- [x] `game/_test_api.py` **579 đạt / 1 hỏng** (khối BG chưa ghi nhật ký → đã ghi).
+- [ ] **Viết lại toàn bộ chương 2** theo 24 tiêu chí, mỗi nhánh 2 lối kết (tử địch /
+      hảo hữu với Hàn Lập). **Chờ sếp chốt 6 câu hỏi.**
 
 ---
 

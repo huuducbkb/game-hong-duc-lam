@@ -2268,5 +2268,19 @@ check("bàn giao: link bản thảo nằm cuối",
 check("bàn giao: link bản thảo trỏ về mục lục",
       [d for _, d in _NL][-1], "luu-tru/ban-thao/")
 
+print("\n=== VL. Viết lại chương 2 — sổ tiến độ khớp JSON thật ===")
+# Lớp 5 chống quên: sổ `tai-lieu/VIET-LAI-CHUONG2.md` phải khớp với JSON.
+# Ba lỗi bị bắt: (A) ghi ✅ mà nội dung vẫn y bản gốc, (B) đoạn trong JSON
+# thiếu dòng trong sổ, (C) sổ có dòng mà JSON không có đoạn.
+try:
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    from tools.kiem_viet_lai import kiem as _kiem_vl
+    _st, _json_vl, _loi_a, _loi_b, _loi_c = _kiem_vl()
+    check("viết lại: sổ có đủ dòng cho mọi đoạn chương 2", _loi_b, [])
+    check("viết lại: sổ không có dòng thừa", _loi_c, [])
+    check("viết lại: không đoạn nào ghi xong mà nội dung y bản gốc", _loi_a, [])
+except ImportError:
+    check("nhập được tools.kiem_viet_lai", False, True)
+
 print(f"\n{'='*46}\nKẾT QUẢ: {ok} đạt, {fail} hỏng")
 sys.exit(1 if fail else 0)
