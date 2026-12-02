@@ -46,6 +46,26 @@ phải truy được về một dòng dưới đây.
 
 `Phàm nhân` → `Luyện Khí tầng 1…13` → `Trúc Cơ` → `Kết Đan` → `Nguyên Anh` → `Hóa Thần`
 
+### Mốc phân loại: Luyện Khí **vẫn là xác phàm**
+
+Đây là chỗ dễ viết sai nhất. **Luyện Khí không phải "Trúc Cơ ít hơn vài tầng"** — hai bên
+**khác loại**, không cùng một thang.
+
+| | Luyện Khí (1–13 tầng) | Trúc Cơ |
+|---|---|---|
+| Thân xác | **Xác phàm** — ăn cơm, ngủ, chết vì một nhát dao | **Thoát thai hoán cốt** |
+| Tuổi thọ | Ngang người thường (~100 năm; nguyên tác: *"与凡人无异"*) | ~200 năm |
+| Bay | **Không bay được, dù tầng 13** | Ngự kiếm |
+| Bản chất | Người biết dùng linh khí | Đã bước vào tiên đồ |
+
+**Cấm viết:** *"Trúc Cơ trên Luyện Khí một bậc"* — sai, vì Luyện Khí có 13 tầng và Trúc Cơ
+là **đổi loại**, không phải tầng 14. Cũng **cấm** dùng tuổi thọ làm thước đo khoảng cách:
+canon chỉ cho Trúc Cơ ~200 năm, tức gấp đôi — **không đủ** để nói "một lạch trời". Trục
+đúng để so là **bay được / không bay được** và **còn xác phàm / đã hoán cốt**.
+
+> Đã sửa ở `c2_p07`: bỏ *"trên Luyện Khí một bậc… người biết bơi và người biết đi trên
+> nước"*, thay bằng lối so tuổi thọ + *"Mười ba tầng cũng không bay được"*.
+
 ### Trần của lượt chơi (`TRAN_CANH_GIOI`)
 
 | Chương | Trần chung | Trần riêng theo nhánh |

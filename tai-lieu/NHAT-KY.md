@@ -8,6 +8,62 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
+## 2026-11-17 · `c2_p07`: sửa câu giảng Trúc Cơ — sai canon "một bậc", thay bằng "khác loại"
+
+Sếp thấy câu này **kỳ**:
+
+> "Trên Luyện Khí một bậc. Một bậc thôi, nhưng khoảng cách giữa hai bậc ấy là khoảng cách
+> giữa người biết bơi và người biết đi trên nước." — "Ta từng ở bậc đó. Rất lâu rồi."
+
+### Bốn lỗi
+
+1. **Sai canon.** `CANON-THE-GIOI.md`: `Luyện Khí tầng 1…13` rồi mới `Trúc Cơ`. Trúc Cơ
+   **không phải** "trên Luyện Khí một bậc" — người chơi đang tầng ba/bốn, cách 9–10 tầng.
+   Đọc ra thành *"hơn ngươi một tầng"*.
+2. **Hai vế không song song.** *"biết bơi"* (ai cũng làm) so với *"đi trên nước"* (thần
+   thông). Lại là thành ngữ Trung dịch thẳng (水上行走), tiếng Việt không có hình ảnh đó.
+3. **Câu sau phá câu trước.** Vừa nói bậc ấy xa không tưởng, rồi khoe *"Ta từng ở bậc đó"* —
+   đang báo nguy mà lại khoe, rớt hết căng thẳng.
+4. **Bỏ sót mốc canon.** `CANON-THE-GIOI.md` chưa ghi Trúc Cơ là chỗ **đổi xác**. Đã bổ sung.
+
+### Sếp sửa, rồi em sửa tiếp — ba vòng
+
+Sếp viết: *"Ngươi sống được bao lâu? … Luyện Khí Kỳ cũng chỉ 150 năm… thoát thai hoán cốt
+phàm nhân"*. **Hai chỗ sếp hay hơn em**: thêm *"nếu không đột phá"* (nhân vật có hy vọng,
+và hy vọng đó mới là thứ bị đập vỡ), và dùng đúng chữ **thoát thai hoán cốt** của Vong Ngữ.
+
+Nhưng bốn chỗ phải sửa:
+
+| Vấn đề | Sửa |
+|---|---|
+| **"150 năm"** sai canon (Luyện Khí ~100, nguyên tác *"与凡人无异"*), và **đá lại chính luận điểm** "vẫn là phàm nhân" — sống 150 năm thì đâu còn phàm | bỏ con số, dùng *"Đột phá rồi cũng chỉ đến thế"* |
+| **"Đúng vậy"** lệch logic: khen "đúng" cho câu *60–70*, rồi đưa *150* | cùng cách sửa trên |
+| *"Luyện Khí **Kỳ**"* (K hoa) · *"**150**"* (chữ số Ả-rập) | canon viết `Luyện Khí kỳ`; **cả chương 2 không có chữ số Ả-rập nào** |
+| *"thoát thai hoán cốt **phàm nhân**"* — gắn danh từ sau động từ, câu gãy | *"đã thoát thai hoán cốt"* |
+
+**Điểm cốt lõi em nhận ra sau ba vòng**: **tuổi thọ là trục yếu.** Canon chỉ cho Trúc Cơ
+~200 năm, gấp đôi Luyện Khí — **không đủ** để nói "lạch trời". Trục thật là **bay được /
+không bay được** và **còn xác phàm / đã hoán cốt**. Và người áo trắng **đang đứng trên kiếm**
+ngay đoạn trên — bằng chứng có sẵn, không cần giảng.
+
+### Bản chốt
+
+> "Trúc Cơ?"
+> "Ngươi sống được bao lâu?" — Nàng hỏi.
+> "Ta không biết. Sáu bảy chục năm, nếu không đột phá."
+> "Đột phá rồi cũng chỉ đến thế." — Nàng nói, giọng chậm lại. — "Luyện Khí vẫn là xác phàm:
+> ăn cơm, ngủ, chết vì một nhát dao. **Mười ba tầng cũng không bay được.** Còn hắn thì đã
+> thoát thai hoán cốt — hai ba trăm năm, và hắn bay. Ngươi với hắn không cùng một loại người nữa."
+
+Đã kiểm: `Nàng hỏi`, `giọng chậm lại`, `xác phàm`, `Mười ba tầng`, `không bay`, `cùng một
+loại người`, `thoát thai` — **đều 0 lần** trong chương trước khi thêm. Riêng *"trăm năm"*
+đã có 4 lần nên **không dùng**.
+
+**Chỉ `c2_p07`** có câu này; nhánh Tán tu (`c2_d11`) do kiếm linh dẫn, không có đoạn giảng
+cảnh giới → không cần port.
+
+**Kiểm:** md5 `170ae5f0`, Python **580/0**, JS **400/0**, quét tuyệt đối exit 0.
+
 ## 2026-11-17 · Ba lỗi liền: lặp cảnh thung lũng (#12), lặp "Nàng ngừng" (#13), mâu thuẫn tầng tà tu
 
 Sếp giao **"làm 2 việc luôn và cái mâu thuẫn tà tu"**.

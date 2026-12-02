@@ -459,7 +459,11 @@ Trong vạt áo ta, khối ngọc cốt nóng ran.
 
 “Trúc Cơ?”
 
-“Trên Luyện Khí một bậc. Một bậc thôi, nhưng khoảng cách giữa hai bậc ấy là khoảng cách giữa người biết bơi và người biết đi trên nước.” — Nàng nói, như nhớ lại. — “Ta từng ở bậc đó. Rất lâu rồi.”
+“Ngươi sống được bao lâu?” — Nàng hỏi.
+
+“Ta không biết. Sáu bảy chục năm, nếu không đột phá.”
+
+“Đột phá rồi cũng chỉ đến thế.” — Nàng nói, giọng chậm lại. — “Luyện Khí vẫn là xác phàm: ăn cơm, ngủ, chết vì một nhát dao. Mười ba tầng cũng không bay được. Còn hắn thì đã thoát thai hoán cốt — hai ba trăm năm, và hắn bay. Ngươi với hắn không cùng một loại người nữa.”
 
 Ta nín thở. Người áo trắng đứng trên kiếm nhìn về phía thung lũng, không nhìn xuống ta.
 

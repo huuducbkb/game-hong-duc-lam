@@ -2,9 +2,25 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-11-17** (sửa #12, #13, mâu thuẫn tầng tà tu)
+> Cập nhật lần cuối: **2026-11-17** (sửa câu giảng Trúc Cơ ở `c2_p07`)
 
 ---
+
+## ✅ XONG 2026-11-17 (tiếp 27) — `c2_p07`: câu giảng Trúc Cơ sai canon
+
+md5 `170ae5f0`. Python **580/0**, JS **400/0**, quét tuyệt đối exit 0.
+
+- [x] Bỏ *"Trúc Cơ trên Luyện Khí một bậc… người biết bơi và người biết đi trên nước"* —
+      sai canon (Luyện Khí có **13 tầng**, Trúc Cơ là **đổi loại** không phải tầng 14).
+- [x] Thay bằng lối **so tuổi thọ + mốc bay được**: *"Mười ba tầng cũng không bay được"*.
+      Giữ *"nếu không đột phá"* và *"thoát thai hoán cốt"* của sếp (hai chỗ sếp hay hơn em).
+- [x] Bỏ **"150 năm"** — sai canon (Luyện Khí ~100, nguyên tác *"与凡人无异"*) và **đá lại**
+      chính luận điểm "vẫn là phàm nhân".
+- [x] Sửa quy ước: `Luyện Khí Kỳ` → bỏ hẳn; không dùng chữ số Ả-rập (cả chương 2 không có).
+- [x] **Bổ sung canon** vào `CANON-THE-GIOI.md`: bảng "Luyện Khí vẫn là xác phàm" + mục
+      **Cấm viết** câu *"một bậc"* và cấm dùng tuổi thọ làm thước đo khoảng cách.
+- [x] Dựng lại 4 đầu ra.
+- [ ] Commit + push — **chờ sếp**.
 
 ## ✅ XONG 2026-11-17 (tiếp 26) — Ba lỗi: lặp cảnh (#12), lặp "Nàng ngừng" (#13), tà tu
 
