@@ -2,7 +2,26 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-11-17** (engine: bảng đối thủ + Hàn Lập)
+> Cập nhật lần cuối: **2026-11-17** (viết lại chương 2 — đợt 1 xong)
+
+
+## 🚧 ĐANG LÀM 2026-11-17 — Viết lại chương 2 (6 đợt, sếp duyệt đề xuất)
+
+Sếp chốt: bắt đầu viết, **viết cả hai nhánh cho xong** · duyệt đề xuất của agent.
+Duyệt luôn 2 câu còn treo: **câu 3 = Hướng A** (sổ tay Mạc Đại Phu: 17 tên,
+14 gạch, 3 trắng) · **câu 4 = viết lại phía P** cho 13 cặp trùng, giữ D làm chuẩn.
+
+- [x] **Đợt 1** — nhánh D: đoạn giao `c2_d_doi_dau` + 4 lối kết + `c2_d_bo_di`
+- [x] Đợt 1 — engine: tách `TL_HAN_LAP` thành `TL_HAN_LAP_D` / `TL_HAN_LAP_P`,
+      đổi `he: "moc"` → `""` (canon tứ linh căn). Sửa ở **cả hai** engine.
+- [ ] **Đợt 2** — nhánh D: viết lại `c2_d15`, `c2_d16a`, `c2_d16b` (sổ tay),
+      `c2_d22`, `c2_d20`, `c2_d27c_thang`, `c2_d27c_thua`
+- [ ] **Đợt 3** — nhánh D: quét 24 tiêu chí 87 đoạn còn lại
+- [ ] **Đợt 4** — nhánh P: viết lại 13 cặp trùng (`c2_p23c_thang`, `c2_p19`, …)
+- [ ] **Đợt 5** — nhánh P: đoạn giao + 4 lối kết + quét 24 tiêu chí
+- [ ] **Đợt 6** — chạy cả 5 tool kiểm + 2 bộ test
+
+---
 
 ---
 

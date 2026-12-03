@@ -12,6 +12,14 @@
 
 | ID | Trạng thái | Câu kết trừu tượng (#22) | Ghi chú |
 |---|---|---|---|
+| `c2_d_doi_dau` | ✅ | — | Mới viết đợt 1 |
+| `c2_d_thang` | ✅ | — | Mới viết đợt 1 |
+| `c2_d_thang_hao_huu` | ✅ | — | Mới viết đợt 1 |
+| `c2_d_thang_tu_dich` | ✅ | — | Mới viết đợt 1 |
+| `c2_d_thua` | ✅ | — | Mới viết đợt 1 |
+| `c2_d_thua_hao_huu` | ✅ | — | Mới viết đợt 1 |
+| `c2_d_thua_tu_dich` | ✅ | — | Mới viết đợt 1 |
+| `c2_d_bo_di` | ✅ | — | Mới viết đợt 1 |
 | `c2_d01` | ⬜ | — | |
 | `c2_d01b` | ⬜ | — | |
 | `c2_d02` | ⬜ | — | |

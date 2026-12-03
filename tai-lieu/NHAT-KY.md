@@ -6,6 +6,60 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-11-17 · Viết lại chương 2 — ĐỢT 1: đoạn giao + 4 lối kết nhánh D
+
+Sếp chốt: bắt đầu viết, **viết cả hai nhánh cho xong** (không theo nhịp từng đoạn),
+duyệt đề xuất của agent. Hai câu 3–4 trước đây còn treo thì sếp duyệt luôn:
+**câu 3 = Hướng A** (sổ tay Mạc Đại Phu, 17 tên / 14 gạch / 3 trắng),
+**câu 4 = viết lại phía P cho 13 cặp trùng**, giữ phía D làm chuẩn.
+
+### Đợt 1 đã làm (nhánh D)
+
+Thêm 8 đoạn mới: `c2_d_doi_dau` (đoạn giao) → `c2_d_thang` / `c2_d_thua` →
+4 lối kết `c2_d_thang_hao_huu`, `c2_d_thang_tu_dich`, `c2_d_thua_hao_huu`,
+`c2_d_thua_tu_dich`, cộng nhánh phụ `c2_d_bo_di` (không đánh).
+
+Nối dây: `c2_d27c_thang` → `c2_d_doi_dau` (trước đây chết ở `c2_d28`).
+
+### HAI BỘ SỐ HÀN LẬP — thay đổi engine
+
+Trước: một hằng số `TL_HAN_LAP` (`he: "moc"`, sinh_luc 24). Nay: `TL_HAN_LAP_D`
+và `TL_HAN_LAP_P`, **hệ trung tính** (`he: ""`) — canon `CANON-THE-GIOI.md` dòng 149:
+Hàn Lập **tứ linh căn**, người chơi thiên linh căn. Để `moc` là sai: hệ kim khắc mộc
+1.5×, nên ai cầm đao (kim) ăn thêm 1.5× — đó là một trong ba nguyên nhân tỉ lệ nhảy cóc.
+
+Vì sao phải hai bộ: **nhánh P mạnh hơn nhánh D ở CẢ BỐN chỉ số**
+(D: máu 336/công 18/thủ 7/tốc 9 · P: máu 384/công 22/thủ 9/tốc 11), nên với **mọi**
+đối thủ P luôn thắng ≥ D. Quét 48 ô (máu 40–120 × công 10–20) **không có ô nào**
+cho cả hai nhánh cùng 40–90%. Hai nhánh là hai dòng thời gian riêng (luật A) nên
+mỗi nhánh có lần gặp Hàn Lập riêng — hai bộ số là cách đúng, không phải mẹo.
+
+| Bộ | máu | công | thủ | bạo kích | D/P tầng 6 + Huyền Thiết Đao |
+|---|---|---|---|---|---|
+| `han_lap_d` | 44 | 16 | 16 | 45 | **58%** (mục tiêu 60%) |
+| `han_lap_p` | 50 | 20 | 16 | 10 | **70%** (mục tiêu 70%) |
+
+Tay không vẫn thua gần chắc (0% / 2%) — giữ ý "phải chuẩn bị mới thắng".
+
+### Số đo
+
+| Phép đo | Kết quả |
+|---|---|
+| `node game/_test_engine.js` | **411 đạt / 0 hỏng** (+7) |
+| `python3 game/_test_api.py` | **595 đạt / 3 hỏng** → đang sửa |
+| `tools/kiem_viet_lai.py` | 174 đoạn · 8 ✅ · 166 ⬜ · khớp |
+| `tools/kiem_noi_tiep.py` | 0 cụm lặp |
+| `tools/kiem_hai_nhanh.py` | 13 cặp (chưa đụng — đợt 4) |
+| md5 hai nguồn | `7324c9ec` (giống nhau) |
+
+### Còn lại
+
+Đợt 2–6: sửa `c2_d15`/`d16a`/`d16b`/`d22`/`d20`/`d27c_thang`/`d27c_thua`,
+quét 24 tiêu chí nhánh D, viết lại 13 cặp trùng phía P, 4 lối kết nhánh P.
+
+---
+
+
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
 ## 2026-11-17 · Engine: thêm bảng đối thủ + Hàn Lập làm đối thủ trận cuối chương 2

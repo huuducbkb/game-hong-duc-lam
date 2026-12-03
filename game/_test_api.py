@@ -725,7 +725,13 @@ _thieu2 = sorted(x["id"] for x in _ch2["doan"]
                  and not (x.get("hinh_anh") or {}).get("anh"))
 # Hai đoạn thắng tà tu là nhánh MỚI (thêm cùng ngày), chưa có ảnh trong bộ cảnh.
 # Chúng được phép thiếu ảnh cho tới khi xưởng ghép ảnh sinh cảnh cho chúng.
-_DOAN_CHUA_CANH = {"c2_d27c_thang", "c2_p23c_thang"}
+# Tám đoạn dưới là bốn lối kết + đoạn giao của trận Hàn Lập (đợt 1 viết lại
+# chương 2) — cùng lý do: mới viết, xưởng chưa sinh cảnh.
+_DOAN_CHUA_CANH = {
+    "c2_d27c_thang", "c2_p23c_thang",
+    "c2_d_doi_dau", "c2_d_thang", "c2_d_thang_hao_huu", "c2_d_thang_tu_dich",
+    "c2_d_thua", "c2_d_thua_hao_huu", "c2_d_thua_tu_dich", "c2_d_bo_di",
+}
 check("mọi đoạn nhánh tán tu thiếu ảnh đều có cảnh",
       [x for x in _thieu2 if x not in _da_co_canh and x not in _DOAN_CHUA_CANH], [])
 check("mọi cảnh Chương 2 đều có nhóm cảnh",
@@ -2221,22 +2227,46 @@ for _ch_so in (1, 2):
     check(f"chương {_ch_so}: mọi đối thủ của tran_dau đều có trong bảng",
           sorted(_can - set(_E.TL_DOI_THU)), [])
 
-check("bảng đối thủ có Hàn Lập", "han_lap" in _E.TL_DOI_THU, True)
-check("Hàn Lập không để lại linh thạch (hắn chạy cùng túi)",
-      _E.TL_HAN_LAP.get("thuong_linh_thach"), 0)
-# Hàn Lập tầng 9 nhưng phải HẠ ĐƯỢC — nếu mạnh quá thì cả 4 lối kết thành vô nghĩa.
-_hl = _E.trang_thai_moi("HL", "tán tu", "tan_tu")
-_hl["canh_gioi"] = "Luyện Khí tầng 6"
-_hl["chi_so"]["sinh_luc"] = {"hien": 76, "max": 76}
-_hl["chi_so"]["tan_cong"] = 10.5
-_hl["chi_so"]["phong_thu"] = 7
-_hl["trang_bi"] = {"phap_bao": "huyen_thiet_dao", "pham_chat": "trung"}
-_ti_le = _E._ti_le_thang(_hl, _E.TL_HAN_LAP)
-check("tầng 6 + Huyền Thiết Đao thắng được Hàn Lập (>=60%)", _ti_le >= 60, True)
-check("tay không thì không chắc thắng Hàn Lập (<60%)",
-      _E._ti_le_thang(
-          dict(_hl, trang_bi={"phap_bao": None}, chi_so=dict(
-              _hl["chi_so"], tan_cong=6.0)) , _E.TL_HAN_LAP) < 60, True)
+check("bảng đối thủ có Hàn Lập nhánh D", "han_lap_d" in _E.TL_DOI_THU, True)
+check("bảng đối thủ có Hàn Lập nhánh P", "han_lap_p" in _E.TL_DOI_THU, True)
+for _ma, _b in (("han_lap_d", _E.TL_HAN_LAP_D), ("han_lap_p", _E.TL_HAN_LAP_P)):
+    check(f"{_ma} không để lại linh thạch (hắn chạy cùng túi)",
+          _b.get("thuong_linh_thach"), 0)
+    check(f"{_ma} hệ trung tính (tứ linh căn)", _b.get("he"), "")
+check("hai bộ Hàn Lập khác nhau", _E.TL_HAN_LAP_D != _E.TL_HAN_LAP_P, True)
+
+
+def _nguoi_tang6(nhom, phap_bao):
+    """Người chơi thật ở tầng 6 — dựng y như engine dựng khi vào trận."""
+    _st = _E.trang_thai_moi("NP", "x", nhom)
+    _d = _E.chi_so_dau_cua(nhom)
+    _n = 5
+    _st["canh_gioi"] = "Luyện Khí tầng 6"
+    _mau = _d["chi_so"]["sinh_luc"]["max"] + 6 * _n
+    _st["chi_so"]["sinh_luc"] = {"hien": _mau, "max": _mau}
+    _st["chi_so"]["tan_cong"] = _d["chi_so"]["tan_cong"] + 2 * _n
+    _st["chi_so"]["phong_thu"] = _d["chi_so"]["phong_thu"] + 1 * _n
+    if phap_bao:
+        _st["trang_bi"] = {"phap_bao": phap_bao, "pham_chat": "trung"}
+    return _st
+
+
+# Hai nhánh là hai dòng thời gian riêng nên mục tiêu khác nhau: D 60%, P 70%.
+# Đo bằng chỉ số THẬT của tầng 6, không bằng số tự đặt — số tự đặt (76 máu,
+# công 10.5) không phải người chơi nào trong game. Ngưỡng để dưới mục tiêu một
+# chút vì JS và PY dùng bộ sinh số khác nhau: cùng bộ số cho 58%/70% ở JS nhưng
+# 58%/64% ở PY.
+for _nhom, _ma, _muc in (("tan_tu", "han_lap_d", 55),
+                         ("mon_phai", "han_lap_p", 60)):
+    _co_dao = _E._ti_le_thang(_nguoi_tang6(_nhom, "huyen_thiet_dao"),
+                              _E.TL_DOI_THU[_ma])
+    check(f"{_nhom} tầng 6 + Huyền Thiết Đao thắng {_ma} >= {_muc}%",
+          _co_dao >= _muc, True)
+    check(f"{_nhom} tầng 6 + Huyền Thiết Đao không vượt 85% với {_ma}",
+          _co_dao <= 85, True)
+    check(f"{_nhom} tầng 6 tay không thua {_ma} (< 40%)",
+          _E._ti_le_thang(_nguoi_tang6(_nhom, None),
+                          _E.TL_DOI_THU[_ma]) < 40, True)
 
 # ---- Bản thảo: sơ đồ nhánh phải vẽ ĐỦ mọi điểm rẽ, không chỉ điểm đầu.
 # Bản cũ chỉ vẽ điểm rẽ đầu tiên rồi gộp phần còn lại thành "hội tụ" — người

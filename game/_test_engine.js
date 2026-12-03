@@ -1470,9 +1470,20 @@ const doan_truoc = o.doan_hien_tai;
       check(`chương ${so}: mọi đối thủ của tran_dau đều có trong bảng`,
         [...can].filter((m) => !Engine.TL_DOI_THU[m]), []);
     }
-    check("bảng đối thủ có Hàn Lập", "han_lap" in Engine.TL_DOI_THU, true);
-    check("Hàn Lập không để lại linh thạch (hắn chạy cùng túi)",
-      Engine.TL_HAN_LAP.thuong_linh_thach, 0);
+    check("bảng đối thủ có Hàn Lập nhánh D", "han_lap_d" in Engine.TL_DOI_THU, true);
+    check("bảng đối thủ có Hàn Lập nhánh P", "han_lap_p" in Engine.TL_DOI_THU, true);
+    for (const [ma, hl] of [["han_lap_d", Engine.TL_HAN_LAP_D],
+                            ["han_lap_p", Engine.TL_HAN_LAP_P]]) {
+      check(`${ma} không để lại linh thạch (hắn chạy cùng túi)`,
+        hl.thuong_linh_thach, 0);
+      // Canon: tứ linh căn là trung tính, không mang hệ nào.
+      check(`${ma} hệ trung tính (tứ linh căn)`, hl.he, "");
+      check(`${ma} tầng 9`, hl.bac, 9);
+    }
+    // Hai nhánh là hai dòng thời gian riêng: hai bộ số phải KHÁC nhau, nếu không
+    // thì nhánh P thắng 100% trong khi nhánh D chỉ ~58%.
+    check("hai bộ Hàn Lập khác nhau", JSON.stringify(Engine.TL_HAN_LAP_D) !==
+      JSON.stringify(Engine.TL_HAN_LAP_P), true);
   }
 
   console.log(`\n${"=".repeat(46)}\nKẾT QUẢ: ${ok} đạt, ${fail} hỏng`);

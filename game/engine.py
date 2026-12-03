@@ -232,16 +232,40 @@ TL_TA_TU = {
 # đánh nhau với tà tu nên đã kiệt — đó là lý do người chơi tầng 6 hạ được hắn.
 # Hắn KHÔNG BAO GIỜ bị giết: cả bốn lối kết đều là hắn rút lui, chỉ khác cách rút.
 # `thuong_linh_thach: 0` vì hắn chạy cùng túi đồ — không lục túi được.
-TL_HAN_LAP = {
-    "ma": "han_lap", "ten": "Hàn Lập", "hang": "nguoi", "bac": 9,
-    "he": "moc", "sinh_luc": 24, "tan_cong": 18, "phong_thu": 12, "toc_do": 14,
+#
+# HAI BỘ SỐ, không phải một: hai nhánh là hai dòng thời gian riêng (luật A), nên
+# Hàn Lập gặp ở mỗi nhánh là một lần gặp khác — hắn đã kiệt khác nhau, và người
+# chơi đối đầu hắn với thực lực khác nhau. Dùng chung một bộ thì nhánh P thắng
+# 100% trong khi nhánh D chỉ 58%: P mạnh hơn D ở CẢ BỐN chỉ số, nên không có bộ
+# số chung nào cho ra hai tỉ lệ mong muốn.
+#
+# Số đo 3000 trận/ô, mục tiêu D 60% / P 70%:
+#   han_lap_d: D tầng 6 + Huyền Thiết Đao → 58%
+#   han_lap_p: P tầng 6 + Huyền Thiết Đao → 70%
+# Tay không vẫn thua gần chắc (0% / 2%) — giữ ý "phải chuẩn bị mới thắng".
+TL_HAN_LAP_D = {
+    "ma": "han_lap_d", "ten": "Hàn Lập", "hang": "nguoi", "bac": 9,
+    "he": "", "sinh_luc": 44, "tan_cong": 16, "phong_thu": 16, "toc_do": 14,
     "bao_kich": 45, "chi_mang": 2, "xuyen_giap": 8,
+    "vat": "Túi vải", "so_vat": 1, "tu_vi": 40, "thuong_linh_thach": 0,
+}
+
+# Nhánh P: hắn đã hồi được nhiều hơn, nhưng bạo kích thấp — P có Thất Huyền quyền
+# nên đỡ đòn tốt hơn, muốn hạ được phải đánh bền chứ không ăn may.
+TL_HAN_LAP_P = {
+    "ma": "han_lap_p", "ten": "Hàn Lập", "hang": "nguoi", "bac": 9,
+    "he": "", "sinh_luc": 50, "tan_cong": 20, "phong_thu": 16, "toc_do": 14,
+    "bao_kich": 10, "chi_mang": 2, "xuyen_giap": 8,
     "vat": "Túi vải", "so_vat": 1, "tu_vi": 40, "thuong_linh_thach": 0,
 }
 
 # Mọi đối thủ của `tran_dau` phải nằm đây — trước kia chỉ so với một hằng số
 # nên thêm đối thủ thứ hai là lỗi "Không tìm thấy đối thủ".
-TL_DOI_THU = {TL_TA_TU["ma"]: TL_TA_TU, TL_HAN_LAP["ma"]: TL_HAN_LAP}
+TL_DOI_THU = {
+    TL_TA_TU["ma"]: TL_TA_TU,
+    TL_HAN_LAP_D["ma"]: TL_HAN_LAP_D,
+    TL_HAN_LAP_P["ma"]: TL_HAN_LAP_P,
+}
 
 # Tu vi khi THUA: cọ xát cũng ngộ đạo, nhưng ít hơn thắng nhiều. Nhờ đây mà đường
 # săn tự lên được tầng, không phải chỉ đả tọa. Xem cách tính trong tl_danh.
