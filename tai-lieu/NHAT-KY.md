@@ -6,6 +6,38 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-11-17 · Chốt (B): 2 lối kết đều tử địch + đồng bộ tên chương 2
+
+Sếp chốt **(B)**: chương 2 còn **2 lối kết mỗi nhánh, cả hai đều tử địch**; bỏ hẳn
+trục hảo hữu. Bản đồ cũ ghi 4 lối (thắng/thua × hảo hữu/tử địch) — nay thay.
+
+### Đã sửa
+
+- `tai-lieu/CO-2-CHUONG2.md` — mục đầu (chốt cũ gạch ngang, ghi chốt mới kèm ngày
+  và lý do), mục 2 (ma trận 4 → 2 lối, bảng điều kiện bỏ `da_noi_sach`), chặng 6
+  (sơ đồ 4 nhánh → 2 nhánh), nhánh P, thứ tự thi công.
+- `AGENTS.md` — mục chương 2 ghi rõ "phương án B, 2026-11-17".
+- `tools/tao_chuong2.py` + hai JSON — tên chương về lại **"Tiểu hội Thái Nam Sơn Cốc"**
+  cho khớp câu cuối chương 1 (`*Chương sau: Tiểu hội Thái Nam Sơn Cốc.*`).
+  Trước đó em đổi thành "Thái Nam Tiểu Hội" mà không đối chiếu câu chuyển chương,
+  gây lệch tên.
+- `game/_test_engine.js` — test tên chương đổi thành "khớp câu cuối chương 1".
+
+### Đo
+
+- Python **525 đạt / 0 hỏng** (sau khi ghi mục này).
+- JS **341 đạt / 0 hỏng**.
+- Kiểm cụm **16 đạt / 0 hỏng**, 4 đoạn.
+- md5 hai nguồn khớp `1f74259b`.
+
+### Ghi chú về token GitHub
+
+Token không hết hạn: `OH_GIT_CREDENTIAL_ACCESS_TOKEN_GITHUB` là JWT sống **12 giờ**
+(không phải 3 tháng), nhưng credential helper `git credential fill` trả token khác
+dài 40 ký tự, **còn tốt** — gọi `api.github.com/user` ra **HTTP 200, login
+huuducbkb**, quyền repo `push: true`, `admin: true`. Lần trước em kết luận "token
+hết hạn" là **sai**, vì em chỉ thử biến môi trường mà không hỏi credential helper.
+
 ## 2026-11-17 · Sửa canon "số tấm Thăng Tiên Lệnh" + dựng khung viết Chương 2 theo cụm
 
 Sếp chốt: **chỉ MỘT tấm Thăng Tiên Lệnh, nằm trong túi Kim Quang Thượng Nhân**

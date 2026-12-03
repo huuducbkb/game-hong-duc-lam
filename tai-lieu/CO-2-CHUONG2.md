@@ -3,8 +3,13 @@
 > **Lớp 3 chống quên.** Viết TRƯỚC khi sửa bất cứ đoạn nào. Mỗi đoạn khi viết phải
 > tra ngược được về đây: *đoạn này nằm ở đâu, dẫn tới đâu, có trùng nhánh kia không.*
 >
-> Sếp chốt 2026-11-17: **4 lối kết** mỗi nhánh (thắng/thua × hảo hữu/tử địch) ·
+> Sếp chốt 2026-11-17: ~~4 lối kết~~ (đã thay, xem dòng dưới) ·
 > **hai nhánh KHÔNG GIAO NHAU** (phương án A) · viết **nhánh D trước**.
+>
+> **Sếp đổi 2026-11-17 (sau khi đọc lại): còn 2 lối kết mỗi nhánh, CẢ HAI đều
+> tử địch** (thắng-tử địch · thua-tử địch). Bỏ hẳn trục hảo hữu. Lý do: chương 2
+> là chỗ hai người trở thành đối thủ thật, không phải chỗ kết bạn; để hảo hữu thì
+> chương 3 mất thế đối đầu. Mục 2 dưới đây đã sửa theo chốt này.
 
 ---
 
@@ -19,25 +24,28 @@
 
 ---
 
-## 2. Ma trận 4 lối kết
+## 2. Ma trận 2 lối kết (chốt 2026-11-17)
 
-Trục **thắng/thua** = cuộc đối đầu cuối chương với **Hàn Lập** (giành Thăng Tiên Lệnh).
-Trục **hảo hữu/tử địch** = cách hai người chia tay.
+Trục duy nhất: **thắng/thua** trong cuộc đối đầu cuối chương với **Hàn Lập**
+(giành Thăng Tiên Lệnh). Cả hai ngả đều kết **tử địch** — không còn ngả hảo hữu.
 
-| | **Hảo hữu** | **Tử địch** |
-|---|---|---|
-| **Thắng** (hạ được hắn) | Hắn chạy, nhưng **để lại một tấm lệnh** và nói *"Ta nợ ngươi."* → chương 3 có thể gặp lại như đồng minh | Hắn chạy, **cướp mất thứ của ngươi** trên đường thoát. Hắn nhớ mặt, nhớ tên. → chương 3 hắn là mối đe |
-| **Thua** (hắn hạ được ngươi) | Hắn **không lấy đồ của ngươi**, đặt lại bên cạnh, đi. → hắn nể ngươi | Hắn **lấy hết**, để ngươi nằm đó. → hắn coi ngươi là chướng ngại |
+| | **Tử địch** (cả hai ngả) |
+|---|---|
+| **Thắng** (hạ được hắn) | Hắn chạy, **cướp mất thứ của ngươi** trên đường thoát. Hắn nhớ mặt, nhớ tên. → chương 3 hắn là mối đe |
+| **Thua** (hắn hạ được ngươi) | Hắn **lấy hết**, để ngươi nằm đó. → hắn coi ngươi là chướng ngại |
 
-**Bốn mã kết:** `thang_hao_huu` · `thang_tu_dich` · `thua_hao_huu` · `thua_tu_dich`
+**Hai mã kết:** `thang_tu_dich` · `thua_tu_dich`
 
-**Điều kiện vào 4 kết** (không phải chọn bừa ở đoạn cuối — phải gieo từ trước):
+**Điều kiện rẽ hai ngả** (không phải chọn bừa ở đoạn cuối — phải gieo từ trước):
 
 | Biến | Gieo ở đâu | Ảnh hưởng |
 |---|---|---|
-| `da_noi_sach` (nói cho hắn biết sổ tay có gì) | `c2_d15` | +hảo hữu |
-| `da_cuu_him` (đứng chắn gã áo gấm ở `c2_d13`) | `c2_d13` | +hảo hữu |
 | `da_lay_lenh` (lấy Thăng Tiên Lệnh của người chết) | cuối chương | quyết định ai đối đầu ai |
+| `da_cuu_him` (đứng chắn gã áo gấm ở `c2_d13`) | `c2_d13` | **không còn mở ngả hảo hữu** — chỉ đổi lời thoại ở kết |
+
+**Vì sao bỏ hảo hữu:** chương 2 là chỗ hai người thành đối thủ thật. Để một ngả
+hảo hữu thì chương 3 mất thế đối đầu, và người chơi có đường "kết bạn với Hàn Lập"
+trái với nguyên tác.
 
 ---
 
@@ -131,19 +139,16 @@ Ký hiệu: **GIỮ** = sửa câu theo 24 tiêu chí · **VIẾT LẠI** = đ�
 | `c2_d27c_thang` | **Đánh thắng** | **VIẾT LẠI** (trùng 100% `c2_p23c_thang`) |
 | `c2_d27c_thua` | **Đánh thua** | **VIẾT LẠI** (trùng gần hết `c2_p23c_thua`) |
 
-### Chặng 6 — BỐN LỐI KẾT (mới)
-
-Hiện chỉ có `c2_d28` → `c2_d29_0/1/x` (3 ngả, đều là "hảo hữu"). Phải dựng lại:
+### Chặng 6 — HAI LỐI KẾT (chốt 2026-11-17)
 
 ```
-                    ┌─ thắng ─┬─ hảo hữu → c2_d_ket_thang_hao_huu
-   đối đầu Hàn Lập ─┤         └─ tử địch → c2_d_ket_thang_tu_dich
-   (giành lệnh)     └─ thua  ─┬─ hảo hữu → c2_d_ket_thua_hao_huu
-                              └─ tử địch → c2_d_ket_thua_tu_dich
+                        ┌─ thắng → c2_d_ket_thang_tu_dich
+   đối đầu Hàn Lập ─────┤
+   (giành lệnh)         └─ thua  → c2_d_ket_thua_tu_dich
 ```
 
-**Đoạn mới cần viết:** 4 đoạn kết + 1 đoạn giao (`c2_d_doi_dau`) chia hai ngả thắng/thua.
-Các đoạn `c2_d28*`, `c2_d29*` **bỏ** hoặc viết lại thành một trong bốn kết.
+**Đoạn mới cần viết:** 2 đoạn kết + 1 đoạn giao (`c2_d_doi_dau`) chia hai ngả
+thắng/thua. Các đoạn `c2_d28*`, `c2_d29*` **bỏ** hoặc viết lại thành một trong hai kết.
 
 **Nhánh D không còn cảnh "cùng rời cốc với Hàn Lập"** — vì luật A: hai nhánh không giao
 nhau, và nhánh D phải tự có kết riêng. Hàn Lập rời cốc **trước hoặc sau**, không đi cùng.
@@ -158,7 +163,7 @@ Chưa lập chi tiết. Nguyên tắc khi lập:
 2. **Không bám Hàn Lập** như nhánh D. Gặp hắn **2–3 lần, từ xa**.
 3. Cuối chương: **đối đầu Hàn Lập** vì lý do **của môn phái** (ví dụ môn phái ra lệnh
    thu hồi Thăng Tiên Lệnh), không phải vì tranh mua.
-4. Bốn lối kết **giống cấu trúc** nhánh D nhưng **cảnh khác hoàn toàn**.
+4. Hai lối kết **giống cấu trúc** nhánh D nhưng **cảnh khác hoàn toàn**.
 
 ---
 
@@ -166,7 +171,7 @@ Chưa lập chi tiết. Nguyên tắc khi lập:
 
 | Bước | Việc | Kiểm bằng |
 |---|---|---|
-| 1 | Dựng 4 đoạn kết nhánh D + đoạn giao | `kiem_hai_nhanh.py` |
+| 1 | Dựng 2 đoạn kết nhánh D + đoạn giao | `kiem_hai_nhanh.py` |
 | 2 | Viết lại `c2_d15`, `c2_d16a`, `c2_d16b` (sổ tay) | `kiem_van_phong.py` |
 | 3 | Viết lại `c2_d22`, `c2_d20`, `c2_d27c_thang/thua` | `kiem_hai_nhanh.py` |
 | 4 | Quét 24 tiêu chí toàn nhánh D | `kiem_van_phong.py`, `kiem_tuyet_doi.py` |

@@ -392,7 +392,7 @@ const doan_truoc = o.doan_hien_tai;
 
     check("chương 2 nạp được, không lỗi kết cấu",
           Engine.kiem_chuong(ch2).length, 0);
-    check("tên chương đúng canon", ch2.ten, "Thái Nam Tiểu Hội");
+    check("tên chương khớp câu cuối chương 1", ch2.ten, "Tiểu hội Thái Nam Sơn Cốc");
     check("có đủ hai lối vào theo nhóm",
           !!(ch2.doan_dau_theo_nhom.tan_tu && ch2.doan_dau_theo_nhom.mon_phai), true);
     check("mã đoạn theo quy ước c2_",

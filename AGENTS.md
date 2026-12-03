@@ -45,8 +45,9 @@ ngày · người dùng yêu cầu gì · đã sửa file nào · **số đo ki�
 ## 🚧 ĐANG VIẾT LẠI CHƯƠNG 2 — viết theo cụm, đọc `tai-lieu/CO-2-CHUONG2.md` trước
 
 Việc **đang dở** tính đến 2026-11-17: viết lại chương 2 **theo cụm 4 đoạn**, mỗi
-đoạn qua **24 tiêu chí** (`tai-lieu/20-TIEU-CHI.md`). Sếp chốt **2 lối kết mỗi
-nhánh, đều tử địch** (bỏ hảo hữu).
+đoạn qua **24 tiêu chí** (`tai-lieu/20-TIEU-CHI.md`). **Sếp chốt 2026-11-17
+(phương án B): 2 lối kết mỗi nhánh, cả hai đều tử địch** — bỏ hẳn trục hảo hữu
+(trước đó bản đồ ghi 4 lối, nay thay).
 
 **Trước khi sửa bất cứ đoạn nào của chương 2, phải:**
 

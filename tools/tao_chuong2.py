@@ -64,7 +64,7 @@ def ghep() -> dict:
     co = {d["id"] for d in doan}
     return {
         "chuong": 2,
-        "ten": "Thái Nam Tiểu Hội",
+        "ten": "Tiểu hội Thái Nam Sơn Cốc",
         "tom_tat": "Hội chợ tán tu mấy năm mở một lần, và tấm Thăng Tiên Lệnh "
                    "trong túi một kẻ sắp chết.",
         "doan_dau_theo_nhom": {k: v for k, v in dau.items() if v in co},

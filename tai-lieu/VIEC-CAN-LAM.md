@@ -2,7 +2,7 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-11-17** (sửa canon số tấm lệnh + dựng khung viết Chương 2)
+> Cập nhật lần cuối: **2026-11-17** (chốt B: 2 lối kết đều tử địch · đồng bộ tên chương 2)
 
 
 ## 🚧 ĐANG LÀM 2026-11-17 — Viết Chương 2 theo cụm 4 đoạn
@@ -20,6 +20,17 @@ Sếp chốt: mỗi lượt viết **4 đoạn/nhánh**, duyệt xong mới làm
 - [x] **Cụm 1 nhánh Tán tu** `c2_d01`–`c2_d04` (`tools/chuong2/cum_d01_d04.py`):
       rời trấn, kiếm linh chỉ hướng nam, quán nước nghe chuyện Thái Nam.
       Cụm sạch **16/0**.
+- [x] **Sếp chốt (B) 2026-11-17: 2 lối kết mỗi nhánh, cả hai tử địch.** Đã sửa
+      `CO-2-CHUONG2.md` (mục đầu, ma trận, chặng 6, nhánh P, thứ tự thi công) và
+      `AGENTS.md`. Bỏ `da_noi_sach` khỏi điều kiện rẽ nhánh.
+- [x] **Đồng bộ tên chương 2** về **"Tiểu hội Thái Nam Sơn Cốc"** — khớp câu cuối
+      chương 1. Sửa `tools/tao_chuong2.py`, sinh lại hai JSON (md5 `1f74259b`),
+      test JS đổi thành "khớp câu cuối chương 1".
+- [x] **Token GitHub: KHÔNG hết hạn.** `git credential fill` trả token 40 ký tự còn
+      tốt — API trả HTTP 200, login `huuducbkb`, quyền `push`+`admin`. Kết luận
+      "hết hạn" trước đó là sai (chỉ thử biến môi trường).
+- [x] **Đã gộp nhánh**: rebase `main` lên `origin/main`, sạch, không xung đột.
+      Nhánh dự phòng `backup-truoc-gop`. **Chưa đẩy** — chờ sếp cho phép.
 - [ ] **CHỜ SẾP CHỐT**: `chuong2.json` chưa sinh được vì `engine.kiem_chuong()`
       từ chối chương có đích trỏ vào hồi chưa viết (đuôi cụm 1 trỏ `c2_d05`/`c2_d06`,
       và `doan_dau_theo_nhom` cần `c2_p01`). Hai cách:
