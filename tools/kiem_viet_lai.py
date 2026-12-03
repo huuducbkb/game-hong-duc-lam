@@ -20,6 +20,7 @@ import argparse
 import hashlib
 import io
 import json
+import os
 import re
 import subprocess
 import sys
@@ -31,6 +32,11 @@ MOC_GOC = "HEAD"
 
 def _doc_so_tay():
     """Tra ve {id: trang_thai}."""
+    if not os.path.exists(SO_TAY):
+        raise SystemExit(
+            f"Không có {SO_TAY} — sổ của bản 166 đoạn đã lưu trữ ở "
+            "tai-lieu/luu-tru/VIET-LAI-CHUONG2-cu.md.\n"
+            "Chương 2 nay viết theo cụm: dùng tools/kiem_cum_chuong2.py.")
     s = io.open(SO_TAY, encoding="utf-8").read()
     ket = {}
     for m in re.finditer(r"^\|\s*`([^`]+)`\s*\|\s*(\S+)", s, re.M):

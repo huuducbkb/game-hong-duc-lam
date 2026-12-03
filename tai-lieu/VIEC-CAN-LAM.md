@@ -2,7 +2,37 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-11-17** (gỡ Chương 2 — game chạy chỉ với Chương 1)
+> Cập nhật lần cuối: **2026-11-17** (sửa canon số tấm lệnh + dựng khung viết Chương 2)
+
+
+## 🚧 ĐANG LÀM 2026-11-17 — Viết Chương 2 theo cụm 4 đoạn
+
+Sếp chốt: mỗi lượt viết **4 đoạn/nhánh**, duyệt xong mới làm tiếp.
+
+- [x] **Canon: chỉ MỘT tấm Thăng Tiên Lệnh**, trong túi Kim Quang Thượng Nhân.
+      Sửa 5 chỗ đang nói sai: `CANON-THAI-NAM.md` (dòng 24/40/43/86), `AGENTS.md:551`,
+      `engine.py:741`, `engine.js:421` ("ba tấm" → "một tấm").
+- [x] Xoá `tools/viet_dot1.py` — sinh 4 lối kết **có hảo hữu**; chương 2 chỉ còn
+      **2 lối kết, đều tử địch**.
+- [x] `tools/tao_chuong2.py` — ghi **cả hai** nguồn một lần (Two-source).
+- [x] `tools/kiem_cum_chuong2.py` — 16 phép kiểm/cụm, đã chứng minh bắt được 7/7
+      lỗi cố tình cài vào.
+- [x] **Cụm 1 nhánh Tán tu** `c2_d01`–`c2_d04` (`tools/chuong2/cum_d01_d04.py`):
+      rời trấn, kiếm linh chỉ hướng nam, quán nước nghe chuyện Thái Nam.
+      Cụm sạch **16/0**.
+- [ ] **CHỜ SẾP CHỐT**: `chuong2.json` chưa sinh được vì `engine.kiem_chuong()`
+      từ chối chương có đích trỏ vào hồi chưa viết (đuôi cụm 1 trỏ `c2_d05`/`c2_d06`,
+      và `doan_dau_theo_nhom` cần `c2_p01`). Hai cách:
+      (a) viết đủ 36 đoạn một nhánh rồi mới sinh file — an toàn, nhưng sếp không
+      duyệt được từng cụm; (b) cho đuôi cụm chưa xong trỏ `__ket_thuc__` tạm.
+- [ ] Cụm 2 nhánh D (`c2_d05`–`c2_d08`): tới Thái Nam Cốc, cổng chặn lệnh bài.
+- [ ] Cụm 3 nhánh D (`c2_d09`–`c2_d12`): **đo linh căn** (sếp chốt: để ở cụm 3),
+      Vạn Tiểu Sơn giảng linh thạch, mua **Huyền Thiết Đao** 12 linh thạch.
+- [ ] 6 cụm còn lại nhánh D + 9 cụm nhánh P.
+- [ ] Sửa 15 khối test Python + 5 khối JS đang đòi nội dung chương 2 cũ (đòi ảnh,
+      đòi 4 lối kết có hảo hữu).
+
+---
 
 
 ## ✅ XONG 2026-11-17 — Gỡ Chương 2 khỏi dự án

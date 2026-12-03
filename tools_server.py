@@ -640,12 +640,8 @@ MP = _ilu.module_from_spec(_mp_spec)
 _mp_spec.loader.exec_module(MP)
 ASSETS.extend(MP.assets(STYLE_MAU))
 
-# Chương 2 nhánh tán tu: đủ cảnh cho 57 đoạn (xem tools/xuong_chuong2.py).
-_c2_spec = _ilu.spec_from_file_location(
-    "xuong_chuong2", os.path.join(ROOT, "tools", "xuong_chuong2.py"))
-C2 = _ilu.module_from_spec(_c2_spec)
-_c2_spec.loader.exec_module(C2)
-ASSETS.extend(C2.assets(STYLE_MAU))
+# Chương 2 đang viết lại: bộ cảnh cũ (70 cảnh trỏ vào đoạn đã xoá) đã dời sang
+# tools/luu-tru/chuong2-cu/. Không nạp nữa — nạp là Xưởng ảnh hiện cảnh mồ côi.
 
 # Ảnh truyện/nhân vật dùng bản tô màu điểm (彩墨) thay cho mực đen thuần.
 for _a in ASSETS:
@@ -828,7 +824,6 @@ DOAN_CUA_ANH = {
 # ─ Nhánh môn phái: mỗi đoạn một cảnh riêng (35 cảnh mới + 6 cảnh đã có) ─
 DOAN_CUA_ANH.update(MP.doan_cua_anh())
 # ─ Chương 2 nhánh tán tu: 57 cảnh, mỗi cảnh đúng một đoạn ─
-DOAN_CUA_ANH.update(C2.doan_cua_anh())
 
 # Bố cục Xưởng: nhóm theo chương / công dụng để dễ nhìn.
 NHOM_BO_CUC = [
@@ -922,7 +917,7 @@ NHOM_CANH = [
     {"ma": "d-ket", "phan": "c1-tan-tu", "ten": "Kết chương — bình minh",
      "mota": "Bình minh đầu tiên rọi lên vai áo rách.",
      "keys": ["bc_binh_minh"], "mau": []},
-] + MP.NHOM_CANH + C2.NHOM_CANH
+] + MP.NHOM_CANH
 
 # key -> mã nhóm cảnh (suy từ NHOM_CANH)
 NHOM_CANH_CUA = {k: n["ma"] for n in NHOM_CANH for k in n["keys"]}

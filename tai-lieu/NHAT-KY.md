@@ -6,6 +6,80 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-11-17 · Sửa canon "số tấm Thăng Tiên Lệnh" + dựng khung viết Chương 2 theo cụm
+
+Sếp chốt: **chỉ MỘT tấm Thăng Tiên Lệnh, nằm trong túi Kim Quang Thượng Nhân**
+(không phải Hàn Lập mang theo, không phải ba tấm).
+
+### Vì sao phải sửa — tài liệu tự mâu thuẫn
+
+Cùng tệp `tai-lieu/CANON-THAI-NAM.md` nói ba lần ba kiểu:
+
+| Dòng (trước khi sửa) | Câu | Hàm ý |
+|---|---|---|
+| 24 | "Vật mang theo: **Thăng Tiên Lệnh**…" | Hàn Lập có sẵn 1 tấm |
+| 40 | "Kim Quang… giữ một Thăng Tiên Lệnh **khác**" | có tấm thứ 2 |
+| 43 | "đoạt túi: **thêm một** Thăng Tiên Lệnh" | cộng vào → tổng 3 |
+
+`game/engine.py:741` + `docs/game/engine.js:421` lại ghi "chỉ có **ba tấm**".
+
+### Đã sửa 5 chỗ
+
+- `tai-lieu/CANON-THAI-NAM.md` dòng 24, 40, 43, 86 — Hàn Lập **không** mang lệnh;
+  Kim Quang giữ **tấm duy nhất**; đoạt túi là **được** tấm ấy, không phải "thêm".
+- `AGENTS.md` dòng 551 — cùng nội dung.
+- `game/engine.py:741` + `docs/game/engine.js:421` — "ba tấm" → "một tấm, trong túi
+  Kim Quang Thượng Nhân".
+
+### Dựng khung viết theo cụm (4 đoạn/lượt, sếp duyệt mới làm tiếp)
+
+- `tools/tao_chuong2.py` — gộp các cụm trong `tools/chuong2/` rồi ghi **cả hai**
+  nguồn (`game/chapters/` + `docs/game/du-lieu/`), nên Two-source không thể lệch.
+- `tools/kiem_cum_chuong2.py` — 16 phép kiểm/cụm: mã đoạn, độ dài ≥300, **không
+  gán ảnh**, đích có thật, hai lựa chọn không cùng đích, đoạn cụt, **từ cấm canon**,
+  NPC phải có hồ sơ tính cách, khoá hiệu ứng phải là khoá engine hiểu.
+- `tools/chuong2/cum_d01_d04.py` — **4 đoạn đầu nhánh Tán tu** (`c2_d01`→`c2_d04`).
+- Xoá `tools/viet_dot1.py` — tệp sinh 4 lối kết **có hảo hữu**; sếp chốt chương 2
+  **chỉ còn 2 lối kết, đều tử địch**.
+
+### Đo — máy kiểm có thật sự bắt lỗi?
+
+Cố tình cài 7 lỗi vào cụm 1, chạy `kiem_cum_chuong2.py` sau từng lỗi:
+
+| Lỗi cài vào | Máy kiểm |
+|---|---|
+| gán `hinh_anh` cho một đoạn | **bắt** |
+| hai lựa chọn cùng đích | **bắt** |
+| đoạn ngắn <300 ký tự | **bắt** |
+| chèn "ba tấm" (phạm canon) | **bắt** |
+| đích trỏ `c2_d99` (không có) | **bắt** |
+| NPC "Người Bí Ẩn" (không hồ sơ) | **bắt** |
+| khoá hiệu ứng `gap_npc_sai` | **bắt** |
+
+7/7 bắt được. Cụm 1 sạch: **16 đạt / 0 hỏng**.
+
+### Chưa ghi `chuong2.json` ra đĩa — và vì sao
+
+`engine.kiem_chuong()` **từ chối nạp** chương có đích trỏ vào hư không:
+
+```
+ValueError: chuong2.json hỏng: c2_d04 → 'c2_d05' không có đoạn này;
+            doan_dau_theo_nhom[mon_phai] → 'c2_p01' không có đoạn này
+```
+
+Viết 4 đoạn/lượt thì đuôi cụm luôn trỏ vào cụm sau **chưa viết** → ghi ra là
+`load_chuong(2)` ném lỗi, cả web lẫn test gãy. Nên 4 đoạn nằm trong
+`tools/chuong2/cum_d01_d04.py`, `chuong2.json` **chưa sinh**. Cần sếp chốt cách
+(ví dụ: viết đủ 36 đoạn một nhánh rồi mới sinh file, hoặc cho phép "cụm chưa xong"
+làm đuôi tạm).
+
+### Đo
+
+`node game/_test_engine.js` **333/0** · `python3 game/_test_api.py` **516/1**
+(1 hỏng là khối BG đòi cập nhật nhật ký + sổ việc — chính là mục này).
+
+---
+
 ## 2026-11-17 · Gỡ Chương 2 khỏi dự án (xoá dữ liệu + nội dung, game chạy chỉ với Chương 1)
 
 Sếp yêu cầu gỡ Chương 2. Đã xoá **9 tệp** và sửa 5 tệp để game + test không gãy.

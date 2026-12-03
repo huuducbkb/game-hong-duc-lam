@@ -42,27 +42,38 @@ qua nhiều phiên chat và chat cũ có thể lỗi — nhật ký là thứ gi
 ngày · người dùng yêu cầu gì · đã sửa file nào · **số đo kiểm chứng** · chưa làm gì.
 Đừng ghi "đã làm đẹp hơn" — ghi cái đo được.
 
-## 🚧 ĐANG VIẾT LẠI CHƯƠNG 2 — đọc `tai-lieu/VIET-LAI-CHUONG2.md` trước
+## 🚧 ĐANG VIẾT LẠI CHƯƠNG 2 — viết theo cụm, đọc `tai-lieu/CO-2-CHUONG2.md` trước
 
-Việc **đang dở** tính đến 2026-11-17: viết lại **toàn bộ 166 đoạn chương 2** theo
-**24 tiêu chí** (`tai-lieu/20-TIEU-CHI.md`), mỗi nhánh **4 lối kết** (thắng/thua ×
-hảo hữu/tử địch với Hàn Lập).
+Việc **đang dở** tính đến 2026-11-17: viết lại chương 2 **theo cụm 4 đoạn**, mỗi
+đoạn qua **24 tiêu chí** (`tai-lieu/20-TIEU-CHI.md`). Sếp chốt **2 lối kết mỗi
+nhánh, đều tử địch** (bỏ hảo hữu).
 
 **Trước khi sửa bất cứ đoạn nào của chương 2, phải:**
 
-1. Mở `tai-lieu/VIET-LAI-CHUONG2.md` — sổ tiến độ 166 dòng, biết đang ở đâu.
-2. Mở `tai-lieu/CO-2-CHUONG2.md` — bản đồ cốt truyện, biết đoạn đó dẫn tới đâu.
-3. Chạy `python3 tools/kiem_viet_lai.py --chi-tiet` — máy báo còn bao nhiêu đoạn.
+1. Mở `tai-lieu/CO-2-CHUONG2.md` — bản đồ cốt truyện, biết đoạn đó dẫn tới đâu.
+2. Mở cụm đang viết trong `tools/chuong2/` — mỗi cụm một tệp, khai `DOAN`.
+3. Chạy `python3 tools/kiem_cum_chuong2.py` — máy kiểm 16 tiêu chí mỗi cụm.
 
-**Năm lớp chống quên (sếp duyệt 2026-11-17), đừng tháo:**
+**Cách viết một cụm:**
+
+- Viết đoạn trong `tools/chuong2/cum_<mã>.py` (không sửa JSON tay).
+- Thêm tệp cụm vào `CUM` của `tools/tao_chuong2.py`.
+- Chạy `python3 tools/tao_chuong2.py` — sinh **cả hai nguồn** `game/chapters/` và
+  `docs/game/du-lieu/`, md5 phải khớp.
+- Chạy `python3 tools/kiem_cum_chuong2.py` rồi `python3 game/_test_api.py`.
+
+**Sổ tiến độ cũ `tai-lieu/VIET-LAI-CHUONG2.md` đã lưu trữ** (của bản 166 đoạn đã
+xoá) — xem `tai-lieu/luu-tru/VIET-LAI-CHUONG2-cu.md`, đừng dùng để đối chiếu nữa.
+
+**Lớp chống quên còn hiệu lực:**
 
 | Lớp | File / tool | Tác dụng |
 |---|---|---|
-| 1 | `tai-lieu/VIET-LAI-CHUONG2.md` | Sổ tiến độ từng đoạn — cập nhật sau MỖI đoạn |
-| 2 | `tools/kiem_viet_lai.py` | So sổ với JSON thật + md5 bản gốc; bắt "xong không thật" |
+| 1 | `tools/kiem_cum_chuong2.py` | 16 tiêu chí mỗi cụm — chạy trước khi ghép |
+| 2 | `tools/tao_chuong2.py` | Sinh cả hai nguồn, chặn lệch md5 |
 | 3 | `tai-lieu/CO-2-CHUONG2.md` | Bản đồ cốt truyện viết TRƯỚC, khỏi lạc |
 | 4 | mục này trong `AGENTS.md` | Nạp tự động mỗi phiên |
-| 5 | `game/_test_api.py` khối **VL** | Test đỏ khi sổ còn đoạn `⬜` |
+| 5 | `game/_test_api.py` khối **S** | Test đỏ khi cảnh trỏ đoạn không có thật |
 
 **Luật cứng của chương 2:** nhánh `tan_tu` (`c*_d*`) và `mon_phai` (`c*_p*`) là
 **hai dòng thời gian KHÔNG GIAO NHAU** — sếp chốt 2026-11-17, phương án **(A)**.
@@ -548,7 +559,7 @@ tuyển đệ tử". **Sai hoàn toàn.**
 | Vạn Tiểu Sơn | Tán tu **lớn tuổi**, **Luyện Khí tầng 8**, tính **kiêu ngạo** — KHÔNG phải "gã thanh niên cười tươi" |
 | Thăng Tiên Lệnh | Lệnh bài **bái nhập trực tiếp** một trong Thất Đại Môn Phái của Việt Quốc, không qua khảo hạch, kèm **Trúc Cơ Đan**. Là động cơ chính của Hàn Lập |
 | Chưởng Thiên Bình | Bình nhỏ màu xanh, **thúc chín linh thảo**. Hàn Lập mua **hạt giống rẻ** → bán **một lượng nhỏ** thảo dược lâu năm. Tuyệt đối giữ bí mật |
-| Cao trào | **Tà tu phong toả Thái Nam Cốc** cướp tài vật, bắt tu sĩ làm **lô đỉnh**. Hàn Lập hạ sát **Kim Quang Thượng Nhân**, đoạt túi trữ vật (thêm một Thăng Tiên Lệnh + Kim Quang Chuyên) |
+| Cao trào | **Tà tu phong toả Thái Nam Cốc** cướp tài vật, bắt tu sĩ làm **lô đỉnh**. Hàn Lập hạ sát **Kim Quang Thượng Nhân**, đoạt túi trữ vật (**Thăng Tiên Lệnh** duy nhất trong cốc + Kim Quang Chuyên) |
 | Sau hội | Vào **Hoàng Phong Cốc** nhờ Thăng Tiên Lệnh |
 | Tu vi Hàn Lập lúc này | **Luyện Khí kỳ trung kỳ**, Trường Xuân Công **tầng 6–7** |
 

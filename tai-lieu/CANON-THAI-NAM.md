@@ -21,8 +21,8 @@
 
 - Hàn Lập đang ở **tầng 6–7 Trường Xuân Công** (Luyện Khí kỳ trung kỳ).
 - Hắn **vừa giết Mạc Đại Phu**.
-- Vật mang theo: **Thăng Tiên Lệnh** + vài món tu tiên đầu tiên + **Chưởng Thiên Bình**
-  (bình nhỏ màu xanh, thúc chín linh thảo).
+- Vật mang theo: vài món tu tiên đầu tiên + **Chưởng Thiên Bình** (bình nhỏ màu xanh,
+  thúc chín linh thảo). **KHÔNG có Thăng Tiên Lệnh** — hắn tới đây để TÌM một tấm.
 - Mục đích: **mù tịt kiến thức tu luyện** → tới để học quy tắc giới tu tiên, mua sách
   (Trường Xuân Công các tầng sau, sách về đan dược/pháp khí), tìm đường vào đại môn phái.
 
@@ -37,10 +37,10 @@
    Giúp Hàn Lập hiểu sự tàn khốc giới tu tiên và giá trị **Thăng Tiên Lệnh**.
 4. **Biến cố Tà Tu (cao trào):** nhóm hắc y (Hắc Sát Giáo / tà tu săn tán tu) **phong toả
    Thái Nam Cốc** để cướp tài vật và bắt tu sĩ làm **lô đỉnh** / nguyên liệu luyện công.
-   Một tu sĩ Luyện Khí tầng cao (**Kim Quang Thượng Nhân**, giữ một Thăng Tiên Lệnh khác)
-   bị truy sát / giao chiến ác liệt gần chỗ Hàn Lập.
+   Một tu sĩ Luyện Khí tầng cao (**Kim Quang Thượng Nhân**, giữ **tấm Thăng Tiên Lệnh DUY
+   NHẤT** trong cốc) bị truy sát / giao chiến ác liệt gần chỗ Hàn Lập.
    Nhờ cẩn trọng + ẩn nấp + đánh lén (phù lục + kiếm thuật thế tục), Hàn Lập **hạ sát Kim
-   Quang Thượng Nhân**, đoạt túi trữ vật: **thêm một Thăng Tiên Lệnh** + **Kim Quang Chuyên**.
+   Quang Thượng Nhân**, đoạt túi trữ vật: **Thăng Tiên Lệnh** + **Kim Quang Chuyên**.
 
 ## 4. Ý nghĩa
 
@@ -83,7 +83,7 @@ công dụng**. Chương 2 chỉ gieo mầm: hắn khoe/để lộ ra, hoặc ng
 
 ### Cao trào tà tu: chọn (a) — ĐƯA NGUYÊN CẢNH
 Có chết chóc. Tà tu phong toả Thái Nam Cốc, cướp tài vật, bắt tu sĩ làm lô đỉnh.
-Hàn Lập hạ sát Kim Quang Thượng Nhân, đoạt túi trữ vật (thêm Thăng Tiên Lệnh + Kim
+Hàn Lập hạ sát Kim Quang Thượng Nhân, đoạt túi trữ vật (Thăng Tiên Lệnh + Kim
 Quang Chuyên). Đây là lần đầu Hàn Lập giết người trong giới tu tiên.
 
 ### Người chơi: KHÔNG có Thăng Tiên Lệnh

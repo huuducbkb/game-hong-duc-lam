@@ -418,7 +418,7 @@
         "Là chỗ Tuyết Cơ trú trong những đêm đầu — không bán, không tiêu được." },
     { ten: "Thăng Tiên Lệnh",
       cong_dung: "Lệnh bài cho phép bái nhập thẳng một trong Thất Đại Môn Phái, " +
-        "không khảo hạch, không xét linh căn. Cả Thái Nam Cốc chỉ có ba tấm." },
+        "không khảo hạch, không xét linh căn. Cả Thái Nam Cốc chỉ có một tấm, trong túi Kim Quang Thượng Nhân." },
   ];
 
   function _he_he_so(he_tc, he_pt) {

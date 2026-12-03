@@ -163,10 +163,8 @@ Rồi nàng nghiêng đầu.
 """,
      "Nghe nàng nói")
 
-# Các cụm cảnh chương 2 nằm ở tools/canh_c2_*.py
-for _ten in ("canh_c2_1", "canh_c2_2", "canh_c2_3", "canh_c2_4"):
-    _m = __import__(_ten)
-    CANH.update(_m.CANH)
+# Cảnh chương 2 cũ đã dời sang tools/luu-tru/chuong2-cu/ cùng với đoạn nó trỏ tới.
+# Chương 2 viết lại sẽ khai cảnh mới ở đây khi có.
 
 # Mở đầu c1_p08 vốn là hành động của lựa chọn [0], nên phải đổi cho trung tính.
 SUA_MO_DAU = {

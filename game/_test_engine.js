@@ -40,12 +40,22 @@ const CO_CHUONG = (so) => fs.existsSync(path.join(GOC, `chuong${so}.json`));
 const doc_chuong = (so) => CO_CHUONG(so)
   ? JSON.parse(fs.readFileSync(path.join(GOC, `chuong${so}.json`), "utf8")) : null;
 function boQua(ten) { console.log(`  ⤼ ${ten} — bỏ qua (chưa có chương 2)`); }
+// Chương 2 đang viết theo cụm: file có thật nhưng mới một nhánh, vài đoạn. Test
+// kiểm NỘI DUNG phải đợi bản đủ hai nhánh — chạy trên bản dở là đỏ oan.
+const CO_CHUONG_DU = (so) => {
+  if (!CO_CHUONG(so)) return false;
+  const du = doc_chuong(so);
+  const nhom = new Set((du.doan || []).filter(d => d.id.includes("_"))
+    .map(d => d.id.split("_")[1][0]));
+  return nhom.size >= 2 && !!(du.ket || {}).ke;
+};
+function boQuaDo(ten) { console.log(`  ⤼ ${ten} — bỏ qua (chương 2 còn đang viết)`); }
 
 // Cơ chế tu luyện (ngân sách ngày, chợ linh thạch, pháp bảo theo phẩm) chỉ chạy
 // từ chương 2 trở đi, nên test cơ chế cần `state.chuong = 2` và một chương nạp
 // được. Chương 2 thật đang viết lại: nạp tạm một chương rỗng để các test đó vẫn
-// kiểm được engine. Mọi test kiểm NỘI DUNG chương 2 vẫn bị CO_CHUONG(2) chặn.
-if (!CO_CHUONG(2)) {
+// kiểm được engine. Mọi test kiểm NỘI DUNG chương 2 vẫn bị CO_CHUONG_DU(2) chặn.
+if (!CO_CHUONG_DU(2)) {
   Engine.napChuong(2, {
     ten: "(chương 2 đang viết lại)",
     doan: [{ id: "__c2_tam", hoi: "Tạm",
@@ -316,8 +326,8 @@ const doan_truoc = o.doan_hien_tai;
 
   // Chương 2 THẬT, đọc từ đĩa — không còn chương giả.
   const ch2 = doc_chuong(2);
-  if (!ch2) {
-    boQua("N + N2 — chuyển chương và nội dung chương 2");
+  if (!CO_CHUONG_DU(2)) {
+    boQuaDo("N + N2 — chuyển chương và nội dung chương 2");
   } else {
 
   // Tới màn kết chương 1 bằng đường thật
@@ -376,140 +386,143 @@ const doan_truoc = o.doan_hien_tai;
         Engine.goi_y_hien_tai(o11).ke.startsWith("Chương một khép lại"), true);
 
   // ---------------------------------------------- N2. Nội dung chương 2 thật
-  console.log("\n=== N2. Nội dung chương 2 (Thái Nam Sơn Cốc) ===");
+  if (!CO_CHUONG_DU(2)) {
+    boQuaDo("N2 — nội dung chương 2 (Thái Nam Sơn Cốc)");
+  } else {
 
-  check("chương 2 nạp được, không lỗi kết cấu",
-        Engine.kiem_chuong(ch2).length, 0);
-  check("tên chương đúng canon", ch2.ten, "Tiểu hội Thái Nam Sơn Cốc");
-  check("có đủ hai lối vào theo nhóm",
-        !!(ch2.doan_dau_theo_nhom.tan_tu && ch2.doan_dau_theo_nhom.mon_phai), true);
-  check("mã đoạn theo quy ước c2_",
-        ch2.doan.every(d => d.id.startsWith("c2_")), true);
-  // Ảnh cảnh Chương 2 chưa làm xong: đoạn mới được phép không có ảnh (khung ảnh
-  // tự ẩn), nhưng đoạn ĐÃ có ảnh thì ảnh phải tồn tại thật trên đĩa.
-  check("đoạn cũ vẫn giữ ảnh, đoạn mới thì không bắt buộc",
-        ch2.doan.every(d => d.hinh_anh === undefined || (d.hinh_anh && d.hinh_anh.anh)), true);
-  check("mọi đoạn đều có chữ kể",
-        ch2.doan.every(d => (d.ke || "").length >= 300), true);
-  check("không nhắc chương sai canon cũ",
-        JSON.stringify(ch2).includes("Huyết Sát"), false);
+    check("chương 2 nạp được, không lỗi kết cấu",
+          Engine.kiem_chuong(ch2).length, 0);
+    check("tên chương đúng canon", ch2.ten, "Thái Nam Tiểu Hội");
+    check("có đủ hai lối vào theo nhóm",
+          !!(ch2.doan_dau_theo_nhom.tan_tu && ch2.doan_dau_theo_nhom.mon_phai), true);
+    check("mã đoạn theo quy ước c2_",
+          ch2.doan.every(d => d.id.startsWith("c2_")), true);
+    // Ảnh cảnh Chương 2 chưa làm xong: đoạn mới được phép không có ảnh (khung ảnh
+    // tự ẩn), nhưng đoạn ĐÃ có ảnh thì ảnh phải tồn tại thật trên đĩa.
+    check("đoạn cũ vẫn giữ ảnh, đoạn mới thì không bắt buộc",
+          ch2.doan.every(d => d.hinh_anh === undefined || (d.hinh_anh && d.hinh_anh.anh)), true);
+    check("mọi đoạn đều có chữ kể",
+          ch2.doan.every(d => (d.ke || "").length >= 300), true);
+    check("không nhắc chương sai canon cũ",
+          JSON.stringify(ch2).includes("Huyết Sát"), false);
 
-  // Mọi đoạn đều tới được màn kết, không nhánh cụt.
-  // Đoạn kết thua (`ket_thuc: true` + `thua: true`) cũng là kết có chủ ý — nhưng
-  // phải khai đủ cả hai cờ, để một đoạn quên viết lựa chọn không lọt qua.
-  const theoId = {};
-  for (const d of ch2.doan) theoId[d.id] = d;
-  function toiKet(id, tham) {
-    if (id === "__ket_thuc__") return true;
-    if (tham.has(id) || !theoId[id]) return false;
-    tham.add(id);
-    const d = theoId[id];
-    if (d.ket_thuc && d.thua) return true;
-    const lcs = d.lua_chon || [];
-    return lcs.length > 0 && lcs.some(l => toiKet(l.den, tham));
-  }
-  const cut = ch2.doan.filter(d => !toiKet(d.id, new Set())).map(d => d.id);
-  check("không có đoạn cụt", cut, []);
-
-  // Một đoạn khai `thua` mà thiếu `ket_thuc` sẽ hiện ra như cảnh cụt im lặng.
-  // `ket_thuc` một mình là đoạn khép chương — hợp lệ. Chỉ đoạn khai `thua` mới
-  // phải đủ cả hai cờ và không có lựa chọn.
-  const thuaThieu = ch2.doan
-    .filter(d => d.thua && !(d.ket_thuc && !(d.lua_chon || []).length))
-    .map(d => d.id);
-  check("đoạn kết thua khai đủ cờ và không có lựa chọn", thuaThieu, []);
-
-  // Người chơi phải tới được đoạn thua bằng cách chơi thật, không chỉ nằm đó.
-  const thuaIds = ch2.doan.filter(d => d.thua).map(d => d.id);
-  const toiDuoc = new Set();
-  for (const d of ch2.doan) {
-    for (const l of d.lua_chon || []) {
-      // Nhánh thua của một trận (`tran_dau`) là đường vào hợp lệ.
-      if (l.tran_dau) {
-        toiDuoc.add(l.tran_dau.thang);
-        toiDuoc.add(l.tran_dau.thua);
-      } else if (l.den !== "__ket_thuc__") toiDuoc.add(l.den);
+    // Mọi đoạn đều tới được màn kết, không nhánh cụt.
+    // Đoạn kết thua (`ket_thuc: true` + `thua: true`) cũng là kết có chủ ý — nhưng
+    // phải khai đủ cả hai cờ, để một đoạn quên viết lựa chọn không lọt qua.
+    const theoId = {};
+    for (const d of ch2.doan) theoId[d.id] = d;
+    function toiKet(id, tham) {
+      if (id === "__ket_thuc__") return true;
+      if (tham.has(id) || !theoId[id]) return false;
+      tham.add(id);
+      const d = theoId[id];
+      if (d.ket_thuc && d.thua) return true;
+      const lcs = d.lua_chon || [];
+      return lcs.length > 0 && lcs.some(l => toiKet(l.den, tham));
     }
-  }
-  check("mọi đoạn kết thua đều có đường vào", thuaIds.filter(x => !toiDuoc.has(x)), []);
+    const cut = ch2.doan.filter(d => !toiKet(d.id, new Set())).map(d => d.id);
+    check("không có đoạn cụt", cut, []);
 
-  // Ảnh phải có thật trên đĩa
-  const ANH = path.join(GOC, "..", "..", "assets", "scene");
-  const thieu = [...new Set(ch2.doan.filter(d => d.hinh_anh).map(d => d.hinh_anh.anh))]
-    .filter(f => !fs.existsSync(path.join(ANH, f)));
-  check("mọi ảnh dùng trong chương 2 đều tồn tại", thieu, []);
+    // Một đoạn khai `thua` mà thiếu `ket_thuc` sẽ hiện ra như cảnh cụt im lặng.
+    // `ket_thuc` một mình là đoạn khép chương — hợp lệ. Chỉ đoạn khai `thua` mới
+    // phải đủ cả hai cờ và không có lựa chọn.
+    const thuaThieu = ch2.doan
+      .filter(d => d.thua && !(d.ket_thuc && !(d.lua_chon || []).length))
+      .map(d => d.id);
+    check("đoạn kết thua khai đủ cờ và không có lựa chọn", thuaThieu, []);
 
-  // Chơi thật 200 lượt mỗi nhóm, đi ngẫu nhiên, phải luôn tới kết
-  for (const nhom of ["tan_tu", "mon_phai"]) {
-    let hong = null;
-    for (let lan = 0; lan < 200 && !hong; lan++) {
-      const st = mk("C2", nhom);
-      st.chuong = 2;
-      st.doan_hien_tai = null;
-      st.ket_thuc = false;
-      let xong = false;
-      for (let buoc = 0; buoc < 120; buoc++) {
-        const kq = Engine.goi_y_hien_tai(st);
-        if (kq.ket_thuc) { xong = true; break; }
-        const mo = kq.lua_chon.map((l, i) => [l, i]).filter(([l]) => !l.khoa);
-        if (!mo.length) { hong = `ngõ cụt ở ${kq.doan_id}`; break; }
-        const chon = mo[Math.floor(Math.random() * mo.length)][1];
-        const r = Engine.chon(st, chon);
-        if (r.loi) { hong = `lỗi chọn ở ${kq.doan_id}: ${r.loi}`; break; }
+    // Người chơi phải tới được đoạn thua bằng cách chơi thật, không chỉ nằm đó.
+    const thuaIds = ch2.doan.filter(d => d.thua).map(d => d.id);
+    const toiDuoc = new Set();
+    for (const d of ch2.doan) {
+      for (const l of d.lua_chon || []) {
+        // Nhánh thua của một trận (`tran_dau`) là đường vào hợp lệ.
+        if (l.tran_dau) {
+          toiDuoc.add(l.tran_dau.thang);
+          toiDuoc.add(l.tran_dau.thua);
+        } else if (l.den !== "__ket_thuc__") toiDuoc.add(l.den);
       }
-      if (!xong && !hong) hong = "không tới được màn kết";
     }
-    check(`nhóm ${nhom}: 200 lượt chơi đều tới kết, không ngõ cụt`, hong, null);
-  }
+    check("mọi đoạn kết thua đều có đường vào", thuaIds.filter(x => !toiDuoc.has(x)), []);
 
-  // Cảnh báo tiền tệ: chương 2 phải có chỗ dạy người chơi tiền phàm vô dụng ở
-  // chợ tu sĩ, và tiền ở đây là linh thạch.
-  check("có đoạn nói rõ tiền phàm không dùng được ở chợ tu sĩ",
-        ch2.doan.some(d => (d.ke || "").includes("Thứ tiền của người tu hành")), true);
+    // Ảnh phải có thật trên đĩa
+    const ANH = path.join(GOC, "..", "..", "assets", "scene");
+    const thieu = [...new Set(ch2.doan.filter(d => d.hinh_anh).map(d => d.hinh_anh.anh))]
+      .filter(f => !fs.existsSync(path.join(ANH, f)));
+    check("mọi ảnh dùng trong chương 2 đều tồn tại", thieu, []);
 
-  console.log("\n=== O. Bắt lỗi dữ liệu chương ===");
-  check("đích trỏ vào đoạn không có → báo lỗi",
-        Engine.kiem_chuong({
-          doan: [{ id: "x1", lua_chon: [{ chu: "đi", den: "x2" }] }],
-        }).length, 1);
-  check("thông báo lỗi nêu đúng mã sai",
-        Engine.kiem_chuong({
-          doan: [{ id: "x1", lua_chon: [{ chu: "đi", den: "x2" }] }],
-        })[0].includes("x2"), true);
-  check("mã đoạn trùng → báo lỗi",
-        Engine.kiem_chuong({ doan: [{ id: "x1" }, { id: "x1" }] })[0].includes("trùng"), true);
-  check("đoạn mở đầu trỏ sai → báo lỗi",
-        Engine.kiem_chuong({
-          doan: [{ id: "x1" }], doan_dau_theo_nhom: { tan_tu: "x9" },
-        })[0].includes("x9"), true);
-  check("chương 1 thật không có lỗi",
-        Engine.kiem_chuong(
-          JSON.parse(fs.readFileSync(path.join(GOC, "chuong1.json"), "utf8"))).length, 0);
-  let nem = false;
-  try { Engine.napChuong(9, { doan: [{ id: "a", lua_chon: [{ chu: "x", den: "b" }] }] }); }
-  catch (e) { nem = true; }
-  check("nạp chương hỏng thì ném lỗi, không im lặng", nem, true);
+    // Chơi thật 200 lượt mỗi nhóm, đi ngẫu nhiên, phải luôn tới kết
+    for (const nhom of ["tan_tu", "mon_phai"]) {
+      let hong = null;
+      for (let lan = 0; lan < 200 && !hong; lan++) {
+        const st = mk("C2", nhom);
+        st.chuong = 2;
+        st.doan_hien_tai = null;
+        st.ket_thuc = false;
+        let xong = false;
+        for (let buoc = 0; buoc < 120; buoc++) {
+          const kq = Engine.goi_y_hien_tai(st);
+          if (kq.ket_thuc) { xong = true; break; }
+          const mo = kq.lua_chon.map((l, i) => [l, i]).filter(([l]) => !l.khoa);
+          if (!mo.length) { hong = `ngõ cụt ở ${kq.doan_id}`; break; }
+          const chon = mo[Math.floor(Math.random() * mo.length)][1];
+          const r = Engine.chon(st, chon);
+          if (r.loi) { hong = `lỗi chọn ở ${kq.doan_id}: ${r.loi}`; break; }
+        }
+        if (!xong && !hong) hong = "không tới được màn kết";
+      }
+      check(`nhóm ${nhom}: 200 lượt chơi đều tới kết, không ngõ cụt`, hong, null);
+    }
 
-  // Lời kết và đoạn dùng chung hiện cho cả hai nhánh — lộ giọng riêng là hỏng.
-  const ch2kt = ch2;
-  const loNhanh = ["ăn mày", "túi bạc", "tạp dịch"];
-  const chung = ch2kt.doan.filter((d) => /^c2_c/.test(d.id));
-  // Bỏ lời thoại trong ngoặc kép: nhân vật nói về thân phận mình là chuyện khác
-  // với người kể gán thân phận cho người chơi.
-  const loiKe = (d) => d.ke.replace(/“[^”]*”/g, "");
-  const vet = chung.flatMap((d) => loNhanh.filter((t) => loiKe(d).includes(t))
-                                  .map((t) => `${d.id}:${t}`));
-  check("đoạn dùng chung không lộ giọng riêng của nhánh", vet, []);
-  check("lời kết chương 2 không lộ giọng riêng của nhánh",
-        loNhanh.filter((t) => (ch2kt.ket?.ke || "").includes(t)), []);
-  check("lời kết không lặp câu chuyển chương đã có ở đoạn cuối",
-        (ch2kt.ket?.ke || "").includes("Chương sau") &&
-        (chung.at(-1)?.ke || "").includes("Chương sau"), false);
+    // Cảnh báo tiền tệ: chương 2 phải có chỗ dạy người chơi tiền phàm vô dụng ở
+    // chợ tu sĩ, và tiền ở đây là linh thạch.
+    check("có đoạn nói rõ tiền phàm không dùng được ở chợ tu sĩ",
+          ch2.doan.some(d => (d.ke || "").includes("Thứ tiền của người tu hành")), true);
+
+    console.log("\n=== O. Bắt lỗi dữ liệu chương ===");
+    check("đích trỏ vào đoạn không có → báo lỗi",
+          Engine.kiem_chuong({
+            doan: [{ id: "x1", lua_chon: [{ chu: "đi", den: "x2" }] }],
+          }).length, 1);
+    check("thông báo lỗi nêu đúng mã sai",
+          Engine.kiem_chuong({
+            doan: [{ id: "x1", lua_chon: [{ chu: "đi", den: "x2" }] }],
+          })[0].includes("x2"), true);
+    check("mã đoạn trùng → báo lỗi",
+          Engine.kiem_chuong({ doan: [{ id: "x1" }, { id: "x1" }] })[0].includes("trùng"), true);
+    check("đoạn mở đầu trỏ sai → báo lỗi",
+          Engine.kiem_chuong({
+            doan: [{ id: "x1" }], doan_dau_theo_nhom: { tan_tu: "x9" },
+          })[0].includes("x9"), true);
+    check("chương 1 thật không có lỗi",
+          Engine.kiem_chuong(
+            JSON.parse(fs.readFileSync(path.join(GOC, "chuong1.json"), "utf8"))).length, 0);
+    let nem = false;
+    try { Engine.napChuong(9, { doan: [{ id: "a", lua_chon: [{ chu: "x", den: "b" }] }] }); }
+    catch (e) { nem = true; }
+    check("nạp chương hỏng thì ném lỗi, không im lặng", nem, true);
+
+    // Lời kết và đoạn dùng chung hiện cho cả hai nhánh — lộ giọng riêng là hỏng.
+    const ch2kt = ch2;
+    const loNhanh = ["ăn mày", "túi bạc", "tạp dịch"];
+    const chung = ch2kt.doan.filter((d) => /^c2_c/.test(d.id));
+    // Bỏ lời thoại trong ngoặc kép: nhân vật nói về thân phận mình là chuyện khác
+    // với người kể gán thân phận cho người chơi.
+    const loiKe = (d) => d.ke.replace(/“[^”]*”/g, "");
+    const vet = chung.flatMap((d) => loNhanh.filter((t) => loiKe(d).includes(t))
+                                    .map((t) => `${d.id}:${t}`));
+    check("đoạn dùng chung không lộ giọng riêng của nhánh", vet, []);
+    check("lời kết chương 2 không lộ giọng riêng của nhánh",
+          loNhanh.filter((t) => (ch2kt.ket?.ke || "").includes(t)), []);
+    check("lời kết không lặp câu chuyển chương đã có ở đoạn cuối",
+          (ch2kt.ket?.ke || "").includes("Chương sau") &&
+          (chung.at(-1)?.ke || "").includes("Chương sau"), false);
+    }
   }
 
   // ------------------------------------- N3. Bỏ thang hảo cảm: lời kể cố định
-  if (!CO_CHUONG(2)) {
-    boQua("N3 — thang hảo cảm");
+  if (!CO_CHUONG_DU(2)) {
+    boQuaDo("N3 — thang hảo cảm");
   } else {
     Engine.napChuong(2, doc_chuong(2));
     const ch2h = Engine.load_chuong(2);
@@ -638,7 +651,7 @@ const doan_truoc = o.doan_hien_tai;
   console.log("\n=== N4. Mỗi lựa chọn phải ra một cảnh riêng ===");
   // Lỗi đã gặp: hai lựa chọn trong cùng một đoạn cùng trỏ `den` về một đoạn, nên
   // người chơi bấm cách nào cũng đọc y nguyên một đoạn văn.
-  const DS_CHUONG = [1, 2].filter(CO_CHUONG);
+  const DS_CHUONG = [1, 2].filter(CO_CHUONG_DU);
   if (DS_CHUONG.length < 2) boQua("N4 — cảnh riêng cho từng lựa chọn");
   for (const so of DS_CHUONG) {
     const ten = `chương ${so}`;

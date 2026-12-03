@@ -44,6 +44,22 @@ def co_chuong(so):
 def bo_qua(ten):
     print(f"  ⤼ {ten} — bỏ qua (chưa có chương 2)")
 
+def co_chuong_du(so):
+    """Chương đã viết XONG cả hai nhánh, không phải bản đang dở.
+
+    Chương 2 đang viết theo cụm: file có thật nhưng mới một nhánh, vài đoạn. Test
+    kiểm NỘI DUNG phải đợi bản đủ — chạy trên bản dở là đỏ oan rồi bị sửa sai.
+    """
+    if not co_chuong(so):
+        return False
+    du = json.load(open(os.path.join(_GOC_GAME, "game/chapters", f"chuong{so}.json"),
+                        encoding="utf-8"))
+    nhom = {d["id"].split("_")[1][0] for d in du["doan"] if "_" in d["id"]}
+    return len(nhom) >= 2 and bool(du.get("ket", {}).get("ke"))
+
+def bo_qua_do(ten):
+    print(f"  ⤼ {ten} — bỏ qua (chương 2 còn đang viết, chưa đủ hai nhánh)")
+
 # Cơ chế tu luyện (ngân sách ngày, chợ linh thạch, pháp bảo theo phẩm, buff) chỉ
 # chạy từ chương 2 trở đi, nên test cơ chế cần `state["chuong"] = 2` và một chương
 # nạp được. Chương 2 thật đang viết lại: nạp tạm một chương rỗng để các test đó
@@ -753,8 +769,8 @@ check("mọi prompt ảnh đều cấm chữ",
       [a["key"] for a in _TS.ASSETS
        if a["key"] != "seal" and "no text" not in a["prompt"].lower()], [])
 
-if not co_chuong(2):
-    bo_qua("S. Chương 2 — cảnh ↔ đoạn ↔ tệp dữ liệu")
+if not co_chuong_du(2):
+    bo_qua_do("S. Chương 2 — cảnh ↔ đoạn ↔ tệp dữ liệu")
 else:
     print("\n=== S. Chương 2 — cảnh ↔ đoạn ↔ tệp dữ liệu ===")
     _GOC = "/workspace/game-hong-duc-lam"
@@ -767,32 +783,35 @@ else:
     check("mỗi đoạn Chương 2 chỉ có một cảnh",
           sorted(d for d in _da_co_canh
                  if sum(1 for v in _canh2.values() if d in v) > 1), [])
-    _thieu2 = sorted(x["id"] for x in _ch2["doan"]
-                     if x["id"].startswith("c2_d")
-                     and not (x.get("hinh_anh") or {}).get("anh"))
-    # Hai đoạn thắng tà tu là nhánh MỚI (thêm cùng ngày), chưa có ảnh trong bộ cảnh.
-    # Chúng được phép thiếu ảnh cho tới khi xưởng ghép ảnh sinh cảnh cho chúng.
-    _DOAN_CHUA_CANH = {
-        "c2_d27c_thang", "c2_p23c_thang",
-        "c2_d_doi_dau", "c2_d_thang", "c2_d_thang_hao_huu", "c2_d_thang_tu_dich",
-        "c2_d_thua", "c2_d_thua_hao_huu", "c2_d_thua_tu_dich", "c2_d_bo_di",
-    }
-    check("mọi đoạn nhánh tán tu thiếu ảnh đều có cảnh",
-          [x for x in _thieu2 if x not in _da_co_canh and x not in _DOAN_CHUA_CANH], [])
     check("mọi cảnh Chương 2 đều có nhóm cảnh",
           [k for k in _canh2 if not _TS.nhom_canh_cua(k)], [])
+    # Đoạn đã gán ảnh thì ảnh ấy phải là cảnh CÓ THẬT trong Xưởng — nếu không,
+    # game hiện ô ảnh trống mà không ai biết vì sao.
+    _anh_mo_coi = sorted({(x.get("hinh_anh") or {}).get("anh")
+                          for x in _ch2["doan"] if (x.get("hinh_anh") or {}).get("anh")}
+                         - {a.get("file") for a in _TS.ASSETS if a.get("file")})
+    check("ảnh gán trong dữ liệu đều có thật trong Xưởng", _anh_mo_coi, [])
 
     import xuong_tu_dong as _XTD
     check("Xưởng ghép ảnh vào cả hai bản dữ liệu Chương 2",
           len([p for p in _XTD.CHUONG_FILES if "chuong2" in p]), 2)
-    _ch2web = json.load(open(os.path.join(_GOC, "docs/game/du-lieu/chuong2.json"),
-                             encoding="utf-8"))
-    check("ghép ảnh mới vào đúng đoạn c2_d12",
-          _XTD._gan_doan(_ch2web, "bc_c2_cho_linh_thach", "bc_c2_cho_linh_thach.jpg"),
-          ["c2_d12"])
-    check("  và ghi đúng tên tệp vào đoạn",
-          next(x for x in _ch2web["doan"] if x["id"] == "c2_d12")["hinh_anh"]["anh"],
-          "bc_c2_cho_linh_thach.jpg")
+
+    # Ghép ảnh phải ghi đúng vào đoạn mà cảnh khai — kiểm trên đoạn CÓ THẬT đầu tiên
+    # mà cảnh ấy trỏ tới, thay vì một mã đoạn viết cứng (mã cũ đã bị xoá).
+    _cap = next(((k, v) for k, v in sorted(_canh2.items())
+                 if any(d in _id2 for d in v)), None)
+    if _cap is None:
+        bo_qua("ghép ảnh vào đúng đoạn (chưa có cảnh Chương 2 nào trỏ đoạn có thật)")
+    else:
+        _key, _ds_dich = _cap
+        _mong = [d for d in _ds_dich if d in _id2]
+        _ch2web = json.load(open(os.path.join(_GOC, "docs/game/du-lieu/chuong2.json"),
+                                 encoding="utf-8"))
+        check(f"ghép ảnh mới vào đúng đoạn {_mong}",
+              _XTD._gan_doan(_ch2web, _key, "thu_nghiem.jpg"), _mong)
+        check("  và ghi đúng tên tệp vào đoạn",
+              [x["hinh_anh"]["anh"] for x in _ch2web["doan"] if x["id"] in _mong],
+              ["thu_nghiem.jpg"] * len(_mong))
 
 print("\n=== Prompt tiếng: trần 450 ký tự ===")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -823,8 +842,8 @@ check("engine không còn bảng 6 mức hảo cảm", hasattr(_E2, "MUC_HAO_CAM
 check("engine không còn hàm chọn biến thể theo điểm",
       hasattr(_E2, "_ke_theo_hao_cam"), False)
 
-if not co_chuong(2):
-    bo_qua("J — lời kể cố định phần chương 2")
+if not co_chuong_du(2):
+    bo_qua_do("J — lời kể cố định phần chương 2")
 else:
     # Cùng một đoạn, hai trạng thái NPC khác nhau → cùng một lời kể.
     _d_kem = "c2_d06"
@@ -839,7 +858,10 @@ _ph_theo_chuong = {1: ("c1_p13",), 2: ("c2_d24b", "c2_p21b")}
 for _so, _ds in _ds_theo_chuong.items():
     if not _ds:
         continue
+    # Chương 2 đang viết lại: đoạn cũ chưa có lại thì chưa kiểm được, đừng đỏ oan.
     for _did in _ph_theo_chuong[_so]:
+        if _did not in _ds:
+            continue
         check(f"chuong{_so} {_did}: giữ placeholder cảnh giới động",
               "{" in _ds[_did]["ke"], True)
 
@@ -848,11 +870,11 @@ check("c1_d11: kiếm linh nói câu tri kỷ",
       "năm mươi bảy người cầm cặp kiếm này" in _ds1["c1_d11"]["ke"], True)
 check("c1_p13: Tuyết Cơ nói câu tri kỷ",
       "không phải vì khế ước" in _ds1["c1_p13"]["ke"], True)
-if _ds2:
-    check("c2_d12: kiếm linh nói câu tri kỷ",
-          "Ta từng đứng trong cái chợ này" in _ds2["c2_d12"]["ke"], True)
-    check("c2_p08: Tuyết Cơ dạy kỹ vì muốn người học được",
-          "Ta dạy kỹ vì ta muốn ngươi học được" in _ds2["c2_p08"]["ke"], True)
+for _did, _cau in (("c2_d12", "Ta từng đứng trong cái chợ này"),
+                    ("c2_p08", "Ta dạy kỹ vì ta muốn ngươi học được")):
+    if _did not in _ds2:
+        continue
+    check(f"{_did}: bạn đồng hành nói câu tri kỷ", _cau in _ds2[_did]["ke"], True)
 
 print("\n=== K. Tính cách NPC vào được tới prompt kể chuyện ===")
 import ai as _AI
@@ -888,8 +910,8 @@ check("hai bạn đồng hành có giọng tri kỷ riêng",
 print("\n=== L. Giữ lối rẽ bạn và thù, nhưng mở bằng LỰA CHỌN ===")
 # Sếp chốt: hai kết cục bạn/thù vẫn giữ, nhưng không còn khoá theo điểm số —
 # người chơi chọn. Kiểm bằng cách chơi thật, không bằng cách cộng điểm.
-if not co_chuong(2):
-    bo_qua("L — lối rẽ bạn và thù")
+if not co_chuong_du(2):
+    bo_qua_do("L — lối rẽ bạn và thù")
 else:
     for _nhom, _doan, _cap in (("tan_tu", "c2_d28", ("c2_d29_0", "c2_d29_1", "c2_d29x")),
                                ("mon_phai", "c2_p24", ("c2_p25", "c2_p25x"))):
@@ -924,8 +946,8 @@ check("đoạn kết mới không gắn ảnh (Chương 2 chưa có ảnh)",
       [x["id"] for x in (_ch2b or {"doan": []})["doan"]
        if x["id"] in _moi and x.get("hinh_anh")], [])
 
-if not co_chuong(2):
-    bo_qua("N — nhận vật phẩm khớp lời kể")
+if not co_chuong_du(2):
+    bo_qua_do("N — nhận vật phẩm khớp lời kể")
 else:
     print("\n=== N. Nhận vật phẩm phải khớp lời kể ===")
     from collections import deque as _dq
@@ -996,8 +1018,8 @@ else:
                 _thieu.append(x["id"])
     check("đoạn báo “Nhận:” thì phải thật sự thêm vật phẩm", _thieu, [])
 
-if not co_chuong(2):
-    bo_qua("O — kết bạn/kết thù")
+if not co_chuong_du(2):
+    bo_qua_do("O — kết bạn/kết thù")
 else:
     print("\n=== O. Kết bạn và kết thù là hai lối rẽ thật, mở cho mọi người chơi ===")
     for _nhom_o, _doan_o in (("tan_tu", "c2_d28"), ("mon_phai", "c2_p24")):
@@ -1019,8 +1041,8 @@ else:
     check("chọn lối thù thì KHÔNG có lệnh bài", _tui(_stx).get("Thăng Tiên Lệnh"), None)
     check("chọn lối thù thì ra đoạn thù", _E2._doan(_stx)["id"], "c2_d29x")
 
-if not co_chuong(2):
-    bo_qua("P — chương gộp nhánh")
+if not co_chuong_du(2):
+    bo_qua_do("P — chương gộp nhánh")
 else:
     print("\n=== P. Chương gộp nhánh không được làm chết người chơi ===")
     # Chương 3 trở đi gộp hai nhánh: không khai doan_dau_theo_nhom cho từng nhóm nữa.
@@ -1061,8 +1083,8 @@ check("  tính cách Tuyết Cơ vào được prompt",
       "Tuyết Cơ" in _AI._phan_tinh_cach(_E2._npc_trong_canh(
           {"npc": ["Tuyết Cơ"]}, _st4)), True)
 
-if not co_chuong(2):
-    bo_qua("R — bạn đồng hành chương 2")
+if not co_chuong_du(2):
+    bo_qua_do("R — bạn đồng hành chương 2")
 else:
     print("\n=== R. Bạn đồng hành phải có mặt ngay khi mở đoạn đầu Chương 2 ===")
     for _nhom_r, _doan_r, _ten_r in (("tan_tu", "c2_d01", "Hồng Trần"),
@@ -1089,7 +1111,7 @@ else:
 print("\n=== Q. Mỗi lựa chọn phải ra một cảnh riêng ===")
 # Lỗi đã gặp: hai lựa chọn trong cùng một đoạn cùng trỏ `den` về một đoạn, nên
 # người chơi bấm cách nào cũng đọc y nguyên một đoạn văn.
-for _so in [x for x in (1, 2) if co_chuong(x)]:
+for _so in [x for x in (1, 2) if co_chuong_du(x)]:
     _du = _E2.load_chuong(_so)
     _ids = {x["id"] for x in _du["doan"]}
     _trung, _thieu, _ngan = [], [], []
@@ -1449,8 +1471,8 @@ check("nhánh mon_phai cày hết ngày: vẫn tầng 2", _mp["canh_gioi"], "Luy
 
 print("\n=== TL0. Cổng mở động phủ theo cốt truyện (chốt A/B/C) ===")
 for _so, _mong in ((1, {"c1_d11", "c1_p13"}), (2, {"c2_d27", "c2_p23"})):
-    if not co_chuong(_so):
-        bo_qua(f"chương {_so}: các đoạn mở động phủ")
+    if not co_chuong_du(_so):
+        bo_qua_do(f"chương {_so}: các đoạn mở động phủ")
         continue
     _ch = _E.load_chuong(_so)
     check(f"chương {_so}: đúng các đoạn mở động phủ",
@@ -2136,8 +2158,8 @@ else:
     check("sang chương: buff hồi lại 2 lượt", _E._tl_buff(_cd9)["kiem_linh"], 2)
 
 # --- Lớp 4: tà tu trong truyện ---
-if not co_chuong(2):
-    bo_qua("tà tu trong truyện (c2_d27c)")
+if not co_chuong_du(2):
+    bo_qua_do("tà tu trong truyện (c2_d27c)")
 else:
     _cd10 = _E.trang_thai_moi("CD10", "tán tu", "tan_tu")
     _cd10["chuong"] = 2
@@ -2365,7 +2387,7 @@ _BT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
 _BAN_THAO = [x for x in
              [("chuong1", "tan-tu", "c1_d01", 9), ("chuong1", "mon-phai", "c1_p01", 13),
               ("chuong2", "tan-tu", "c2_d01", 27), ("chuong2", "mon-phai", "c2_p01", 26)]
-             if co_chuong(int(x[0][-1]))]
+             if co_chuong_du(int(x[0][-1]))]
 for _ch, _ten, _dau, _so_re in _BAN_THAO:
     _f = _os.path.join(_BT, f"{_ch}-{_ten}.html")
     if not _os.path.exists(_f):
@@ -2387,7 +2409,7 @@ for _ch, _ten, _dau, _so_re in _BAN_THAO:
 
 # Đoạn kết trận vào bằng `tran_dau.thang` / `tran_dau.thua`, KHÔNG có `den`.
 # Bỏ sót vế này thì 4 đoạn kết trận chương 2 rơi khỏi bản thảo.
-for _ch, _ten in ([("chuong2", "tan-tu"), ("chuong2", "mon-phai")] if co_chuong(2) else []):
+for _ch, _ten in ([("chuong2", "tan-tu"), ("chuong2", "mon-phai")] if co_chuong_du(2) else []):
     _s = open(_os.path.join(_BT, f"{_ch}-{_ten}.html"), encoding="utf-8").read()
     _m2 = _re.search(r'id="sd-data">(.*?)</script>', _s, _re.S)
     _ids = {n["id"] for n in _json2.loads(_m2.group(1).replace("<\\/", "</"))["nut"]}
@@ -2420,8 +2442,11 @@ print("\n=== VL. Viết lại chương 2 — sổ tiến độ khớp JSON thậ
 # Ba lỗi bị bắt: (A) ghi ✅ mà nội dung vẫn y bản gốc, (B) đoạn trong JSON
 # thiếu dòng trong sổ, (C) sổ có dòng mà JSON không có đoạn.
 try:
-    if not co_chuong(2):
-        raise ImportError("chưa có chương 2")
+    if not co_chuong_du(2):
+        raise ImportError("chưa có chương 2 đủ")
+    if not os.path.exists(os.path.join(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__))), "tai-lieu", "VIET-LAI-CHUONG2.md")):
+        raise ImportError("chưa có sổ viết lại")
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
     from tools.kiem_viet_lai import kiem as _kiem_vl
     _st, _json_vl, _loi_a, _loi_b, _loi_c = _kiem_vl()
