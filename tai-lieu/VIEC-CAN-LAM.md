@@ -2,8 +2,25 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-11-17** (viết lại chương 2 — đợt 1 xong)
+> Cập nhật lần cuối: **2026-11-17** (gỡ Chương 2 — game chạy chỉ với Chương 1)
 
+
+## ✅ XONG 2026-11-17 — Gỡ Chương 2 khỏi dự án
+
+Sếp yêu cầu gỡ Chương 2: xoá dữ liệu + nội dung, giữ game và test chạy được chỉ với Chương 1.
+
+- [x] Xoá 9 tệp: `chuong2.json` (dev + web), 4 tệp bản thảo, 3 trang nháp.
+- [x] `game/_test_api.py` + `game/_test_engine.js`: khối kiểm **nội dung** Chương 2 → bỏ qua;
+      khối kiểm **cơ chế** vẫn chạy nhờ một chương 2 rỗng nạp tạm (`__c2_tam`).
+- [x] `xuong_tu_dong.py`: `CHUONG_FILES` lọc theo tệp có thật — sửa lỗi `/luu_loat` trả 500.
+- [x] `tools/tao_so_do_cot_truyen.py`: chịu thiếu chương, sinh lại trang sơ đồ chỉ còn Chương 1.
+- [x] Đo: JS **333/0** · Python **517/0**.
+- [x] Sếp chốt **xoá** 3 trang báo cáo tĩnh cũ + `tools/tao_bao_cao_ban_dong_hanh.py`;
+      dọn 3 thẻ card chết và 1 link gãy trong `docs/nhap/index.html` (**0 link gãy**).
+- [x] `tools/tao_so_do_cot_truyen.py`: chương không có đoạn thì bỏ hẳn mục, không in
+      tiêu đề trống.
+
+---
 
 ## 🚧 ĐANG LÀM 2026-11-17 — Viết lại chương 2 (6 đợt, sếp duyệt đề xuất)
 
@@ -503,8 +520,7 @@ cốt truyện rõ hơn"*.
       trên dữ liệu thật 30 mẫu **0 lệch**.
 
 ### Còn lại
-- [ ] `docs/nhap/ban-dong-hanh.html` vẫn cũ (78 đoạn so với 166 đoạn thật) — chạy lại
-      `tools/tao_bao_cao_ban_dong_hanh.py`, commit riêng.
+- [x] ~~`docs/nhap/ban-dong-hanh.html` vẫn cũ~~ — trang **đã xoá** cùng Chương 2.
 - [ ] Chương 2 chưa có ảnh: 166 đoạn đều chưa gắn `hinh_anh`/`video`.
 
 ## ✅ XONG 2026-11-17 (tiếp 8) — Nút "Sang chương" không nhảy chương giữa truyện
@@ -529,10 +545,7 @@ Phương án **A** người dùng chốt: nút hiện luôn nhưng mờ kèm lý
 ### Còn lại
 - [ ] Chương 2 trở đi: rà xem còn đường nào khác dựng thẳng cảnh chương mà chưa
       đánh dấu `ket_thuc` (đã rà `sang_chuong`: chỉ còn 2 chỗ kể trên).
-- [ ] `docs/nhap/ban-dong-hanh.html` đã cũ: báo 78 đoạn/137 lựa chọn trong khi
-      `chuong2.json` nay có 166 đoạn/243 lựa chọn. Chạy lại
-      `tools/tao_bao_cao_ban_dong_hanh.py` rồi commit riêng, không gộp vào việc
-      sửa lỗi.
+- [x] ~~`docs/nhap/ban-dong-hanh.html` đã cũ~~ — trang **đã xoá** cùng Chương 2.
 
 ## ✅ XONG 2026-11-17 (tiếp 7) — Ba lỗi người chơi nêu: trần chợ, vật phẩm truyện, NPC chết
 
@@ -1059,9 +1072,8 @@ game · sơ đồ cốt truyện), không phải "trang vừa đổi". Đo lại
   - ⚠ Đây là **viết nội dung** → hỏi người dùng trước khi làm
   - Đo được: `python3 -c "import json;d=json.load(open('game/chapters/chuong2.json'));print(sum(1 for x in d['doan'] if x.get('bien_the')))"` → hiện **2**, mục tiêu ≥ 8
 
-- [ ] **Trang báo cáo `docs/nhap/ban-dong-hanh.html` — người dùng tự bổ sung ảnh cảnh**
-  - Trang hiện chỉ có chữ (theo yêu cầu). Mục "Ảnh cảnh" để trống chờ
-  - Sinh lại trang: `python3 tools/tao_bao_cao_ban_dong_hanh.py`
+- [x] ~~**Trang báo cáo `docs/nhap/ban-dong-hanh.html`**~~ — trang + tool sinh **đã xoá**
+      cùng Chương 2.
 
 - [~] **Phần ảnh — Xưởng TỰ ĐỘNG trên GitHub** (thay quy trình cũ)
   - [x] **Xưởng tĩnh trên Pages** ✓ — `docs/xuong/index.html`, bố cục theo từng chương,

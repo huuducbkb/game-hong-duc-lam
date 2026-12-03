@@ -170,7 +170,12 @@ GHI_CHU = {
 
 
 def doc(chuong: int) -> dict:
+    """Đọc dữ liệu một chương. Chương chưa có file trả về khung rỗng — trang
+    sinh ra chỉ in chương đang có, không gãy."""
     p = os.path.join(GOC, "game", "chapters", f"chuong{chuong}.json")
+    if not os.path.exists(p):
+        return {"ten": "", "tom_tat": "", "doan": [], "doan_dau_theo_nhom": {},
+                "ket": {}}
     with open(p, encoding="utf-8") as f:
         return json.load(f)
 
@@ -311,6 +316,8 @@ def xuat_txt(d1: dict, d2: dict) -> str:
     o.append("")
 
     for so, d in ((1, d1), (2, d2)):
+        if not d.get("doan"):
+            continue
         o.append("")
         o.append("#" * 78)
         o.append(f"# CHƯƠNG {so} — {d.get('ten', '')}")
@@ -530,11 +537,14 @@ def sinh() -> tuple[str, dict]:
                     st.append(t)
         return seen
 
-    t1 = toi_duoc(d2["doan_dau_theo_nhom"]["tan_tu"], ds2)
-    t2 = toi_duoc(d2["doan_dau_theo_nhom"]["mon_phai"], ds2)
+    _dau2 = d2.get("doan_dau_theo_nhom") or {}
+    t1 = toi_duoc(_dau2["tan_tu"], ds2) if "tan_tu" in _dau2 else set()
+    t2 = toi_duoc(_dau2["mon_phai"], ds2) if "mon_phai" in _dau2 else set()
     chung = t1 & t2
     chi_a, chi_b = t1 - chung, t2 - chung
+    co_c2 = bool(d2.get("doan"))
 
+    pham_vi = "Chương 1–2" if co_c2 else "Chương 1"
     o = ["""<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -662,7 +672,7 @@ def sinh() -> tuple[str, dict]:
 <body>
 <div class="khung"><div class="to">
 <h1>Sơ đồ cốt truyện — hai nhánh xuất thân</h1>
-<p class="phu">Tán tu &amp; Môn phái · Chương 1–2 · sinh thẳng từ dữ liệu game ·
+<p class="phu">Tán tu &amp; Môn phái · {pham_vi} · sinh thẳng từ dữ liệu game ·
 bấm một bước để mở nguyên văn</p>
 """]
 
@@ -670,13 +680,14 @@ bấm một bước để mở nguyên văn</p>
                               d1["doan_dau_theo_nhom"]["tan_tu"]))
     so_buoc1b = len(mach_chinh({x["id"]: x for x in d1["doan"]},
                                d1["doan_dau_theo_nhom"]["mon_phai"]))
-    mach_a = mach_chinh(ds2, d2["doan_dau_theo_nhom"]["tan_tu"])
-    mach_b = mach_chinh(ds2, d2["doan_dau_theo_nhom"]["mon_phai"])
+    mach_a = mach_chinh(ds2, _dau2["tan_tu"]) if "tan_tu" in _dau2 else []
+    mach_b = mach_chinh(ds2, _dau2["mon_phai"]) if "mon_phai" in _dau2 else []
     gap_a = next((i for i, m in enumerate(mach_a) if m in chung), len(mach_a))
     gap_b = next((i for i, m in enumerate(mach_b) if m in chung), len(mach_b))
     mach_chung = mach_a[gap_a:]
     so_buoc2, so_buoc2b = len(mach_a), len(mach_b)
 
+    o[0] = o[0].replace("{pham_vi}", pham_vi)
     o.append('<div class="tomtat">'
              'Mỗi thẻ là <b>một hành động</b> của người chơi. Mũi tên <b>→</b> là '
              'lựa chọn mạch chính, <b>↳</b> là nhánh rẽ. Khối nét đứt vàng là phần '
@@ -686,25 +697,27 @@ bấm một bước để mở nguyên văn</p>
     o.append('<div class="luoi">')
     o.append(f'<div><b>{so_buoc1}</b>chặng tán tu · C1</div>')
     o.append(f'<div><b>{so_buoc1b}</b>chặng môn phái · C1</div>')
-    o.append(f'<div><b>{len(t1)}</b>đoạn tán tu · C2</div>')
-    o.append(f'<div><b>{len(t2)}</b>đoạn môn phái · C2</div>')
+    if co_c2:
+        o.append(f'<div><b>{len(t1)}</b>đoạn tán tu · C2</div>')
+        o.append(f'<div><b>{len(t2)}</b>đoạn môn phái · C2</div>')
     o.append("</div>")
 
     o.append('<div class="nen"><a href="#c1">Chương 1</a>'
-             '<a class="b" href="#c2">Chương 2</a></div>')
+             + ('<a class="b" href="#c2">Chương 2</a>' if co_c2 else '') + '</div>')
     o.append('<button class="mo-het" id="mo-het">Mở tất cả nguyên văn</button>')
     o.append('<a class="mo-het tai" id="tai-txt" download '
              'href="cot-truyen-day-du.txt">⬇ Tải toàn bộ cốt truyện (.txt)</a>')
     o.append('<p class="ghi-tai">Tệp văn bản thuần, đọc offline được. Trên iPhone '
              'nếu tệp mở thành trang chữ, bấm <b>Chia sẻ → Lưu vào Tệp</b>.</p>')
 
+    _c2_thich = (' Chương 2 là <b>hai lần chơi riêng biệt</b>: mỗi bên có '
+                 'đường đi, bạn đồng hành và kết thúc của riêng mình.') if co_c2 else ''
     o.append('<div class="tomtat" style="border-left-color:#2f5d7c;'
              'background:rgba(47,93,124,.08)">'
              '<b>Khác biệt lớn nhất giữa hai nhánh:</b> hai nhánh <b>không gặp nhau</b> ở '
-             'bất kỳ đâu — không phải Chương 1, cũng không phải Chương 2. Tán tu nhận '
+             'bất kỳ đâu. Tán tu nhận '
              '<b>kiếm linh Hồng Trần</b> trong miếu hoang, môn phái nhận <b>Tuyết Cơ</b> '
-             'trong khối ngọc. Chương 2 là <b>hai lần chơi riêng biệt</b>: mỗi bên có '
-             'đường đi, bạn đồng hành và kết thúc của riêng mình.</div>')
+             'trong khối ngọc.' + _c2_thich + '</div>')
 
     # ---- Chương 1 ----
     o.append('<h2 id="c1">Chương 1 — Đại chiến Dã Lang Bang</h2>')
@@ -712,30 +725,34 @@ bấm một bước để mở nguyên văn</p>
     o.append(sinh_nhanh(d1, "tan_tu", 1))
     o.append(sinh_nhanh(d1, "mon_phai", 1))
 
-    # ---- Chương 2 ----
-    o.append('<h2 id="c2">Chương 2 — Tiểu hội Thái Nam Sơn Cốc</h2>')
-    o.append(f'<p class="phu">{html.escape(d2.get("tom_tat") or "")}</p>')
+    # ---- Chương 2 ---- (chương đang viết lại: chưa có file thì bỏ cả mục)
+    if co_c2:
+        o.append('<h2 id="c2">Chương 2 — Tiểu hội Thái Nam Sơn Cốc</h2>')
+        o.append(f'<p class="phu">{html.escape(d2.get("tom_tat") or "")}</p>')
 
-    o.append(f'<div class="tomtat">Chương 2 là <b>hai lần chơi độc lập</b>: '
-             f'<b>tán tu</b> ({len(t1)} đoạn) và <b>môn phái</b> ({len(t2)} đoạn). '
-             f'Hai bên <b>không chia sẻ một đoạn nào</b> — chơi nhánh này không mở '
-             f'khóa gì cho nhánh kia, và mỗi nhánh có kết thúc riêng.</div>')
+        o.append(f'<div class="tomtat">Chương 2 là <b>hai lần chơi độc lập</b>: '
+                 f'<b>tán tu</b> ({len(t1)} đoạn) và <b>môn phái</b> ({len(t2)} đoạn). '
+                 f'Hai bên <b>không chia sẻ một đoạn nào</b> — chơi nhánh này không mở '
+                 f'khóa gì cho nhánh kia, và mỗi nhánh có kết thúc riêng.</div>')
 
-    # Mỗi nhóm in trọn nhánh mình, không có phần chung.
-    o.append(sinh_nhanh(d2, "tan_tu", 2,
-                        tieu_de="Nhánh Tán tu — trọn vẹn",
-                        ghi_chu="Từ Gia Nguyên tới chân Thái Nam sơn rồi ra khỏi cốc. "
-                                "Bạn đồng hành: kiếm linh Hồng Trần, tri kỷ từ đầu."))
-    o.append(sinh_nhanh(d2, "mon_phai", 2,
-                        tieu_de="Nhánh Môn phái — trọn vẹn",
-                        ghi_chu="Từ Thất Huyền Môn xuống núi rồi ra khỏi cốc. "
-                                "Bạn đồng hành: Tuyết Cơ, hảo cảm 100 từ đầu."))
+        # Mỗi nhóm in trọn nhánh mình, không có phần chung.
+        o.append(sinh_nhanh(d2, "tan_tu", 2,
+                            tieu_de="Nhánh Tán tu — trọn vẹn",
+                            ghi_chu="Từ Gia Nguyên tới chân Thái Nam sơn rồi ra khỏi cốc. "
+                                    "Bạn đồng hành: kiếm linh Hồng Trần, tri kỷ từ đầu."))
+        o.append(sinh_nhanh(d2, "mon_phai", 2,
+                            tieu_de="Nhánh Môn phái — trọn vẹn",
+                            ghi_chu="Từ Thất Huyền Môn xuống núi rồi ra khỏi cốc. "
+                                    "Bạn đồng hành: Tuyết Cơ, hảo cảm 100 từ đầu."))
 
-    o.append('<p class="dai">Sinh từ <code>game/chapters/chuong1.json</code> và '
-             '<code>chuong2.json</code> bằng <code>tools/tao_so_do_cot_truyen.py</code>. '
+    _nguon = ('<code>game/chapters/chuong1.json</code> và <code>chuong2.json</code>'
+              if co_c2 else '<code>game/chapters/chuong1.json</code>')
+    o.append('<p class="dai">Sinh từ ' + _nguon + ' bằng '
+             '<code>tools/tao_so_do_cot_truyen.py</code>. '
              'Sửa truyện thì chạy lại script, đừng sửa tay trang này.<br>'
-             '<a href="cot-truyen-chuong2.html">Đọc toàn văn Chương 2</a> · '
-             '<a href="../game/play.html">Vào chơi</a></p>')
+             + ('<a href="cot-truyen-chuong2.html">Đọc toàn văn Chương 2</a> · '
+                if co_c2 else '')
+             + '<a href="../game/play.html">Vào chơi</a></p>')
     o.append("</div></div>")
     o.append("""<script>
 document.getElementById('mo-het').addEventListener('click', function(){

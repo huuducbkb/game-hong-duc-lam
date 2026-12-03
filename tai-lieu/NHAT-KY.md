@@ -6,6 +6,58 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-11-17 · Gỡ Chương 2 khỏi dự án (xoá dữ liệu + nội dung, game chạy chỉ với Chương 1)
+
+Sếp yêu cầu gỡ Chương 2. Đã xoá **9 tệp** và sửa 5 tệp để game + test không gãy.
+
+### Xoá
+
+`game/chapters/chuong2.json` · `docs/game/du-lieu/chuong2.json` ·
+`docs/luu-tru/ban-thao/chuong2-{mon-phai,tan-tu}.{html,md}` ·
+`docs/nhap/{chuong2-canon,chuong2-thai-nam,cot-truyen-chuong2}.html`
+
+### Sửa — test phải BỎ QUA chương thiếu, không được đỏ
+
+- `game/_test_api.py` + `game/_test_engine.js`: thêm `co_chuong(so)` / `CO_CHUONG(so)`;
+  mọi khối kiểm **nội dung** Chương 2 in `⤼ … bỏ qua`.
+- Khối kiểm **cơ chế** (ngân sách ngày, chợ linh thạch, pháp bảo theo phẩm, buff,
+  sang chương) vẫn chạy: nạp một **chương 2 rỗng** (`__c2_tam`) chỉ để engine có
+  chỗ đứng. Ghi rõ trong code: đó là chỗ tạm cho test, không phải nội dung.
+- Python nạp engine qua **hai đường** (`engine` và `game.engine`) → hai `_cache`
+  riêng; hàm `_cai_chuong_tam()` cài cho cả hai, và mở luôn `co_chuong` (vì
+  `sang_chuong` hỏi đĩa chứ không hỏi cache).
+
+### Sửa — lỗi thật do xoá chương
+
+- `xuong_tu_dong.py`: `CHUONG_FILES` nay **lọc theo tệp có thật**. Trước đây cứng
+  `chuong2.json`, nên `/luu_loat` (lưu ảnh Xưởng) ném `FileNotFoundError` → 500.
+  Đã thử lại: lưu 1 ảnh trả `ok: true`.
+- `tools/tao_so_do_cot_truyen.py`: đọc chương thiếu thì trả khung rỗng; trang sơ đồ
+  chỉ còn Chương 1, phạm vi ghi "Chương 1".
+
+### Đo
+
+`node game/_test_engine.js` **333 đạt / 0 hỏng** ·
+`python3 game/_test_api.py` **516 đạt / 1 hỏng** — chỗ hỏng duy nhất là chốt bàn
+giao (`thieu_trong_cay`), chính mục nhật ký này giải.
+
+### Xoá tiếp 3 trang báo cáo tĩnh cũ (sếp chốt "xoá")
+
+`docs/nhap/{ban-dong-hanh,giong-npc-theo-hao-cam,vat-pham-va-ket-xau}.html` và
+`tools/tao_bao_cao_ban_dong_hanh.py` — tool chỉ phục vụ Chương 2, chạy lại thì
+`FileNotFoundError`.
+
+Dọn theo:
+
+- `docs/nhap/index.html`: bỏ 3 thẻ card chết (`ban-dong-hanh`, `chuong2-thai-nam`,
+  `cot-truyen-chuong2`); sửa `href="xuong-am/"` → `../xuong-am/` (link gãy có sẵn).
+  Kiểm lại: **0 link gãy** trong trang.
+- `tools/tao_so_do_cot_truyen.py`: bỏ hẳn mục chương khi chương không có đoạn —
+  trước đây in tiêu đề `# CHƯƠNG 2 —` trống rỗng.
+- `tai-lieu/VIEC-CAN-LAM.md`: 3 mục treo trỏ vào trang đã xoá → gạch bỏ.
+
+Đo lại sau khi xoá: JS **333/0** · Python **517/0**.
+
 ## 2026-11-17 · Viết lại chương 2 — ĐỢT 1: đoạn giao + 4 lối kết nhánh D
 
 Sếp chốt: bắt đầu viết, **viết cả hai nhánh cho xong** (không theo nhịp từng đoạn),

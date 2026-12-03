@@ -31,11 +31,15 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "too
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
+# Mọi chương đang có dữ liệu, cả bản dev lẫn bản web. Lọc theo tệp có thật để
+# xoá/viết lại một chương không làm hỏng đường ghép ảnh.
 CHUONG_FILES = [
-    "game/chapters/chuong1.json",
-    "docs/game/du-lieu/chuong1.json",
-    "game/chapters/chuong2.json",
-    "docs/game/du-lieu/chuong2.json",
+    rel for rel in (
+        "game/chapters/chuong1.json",
+        "docs/game/du-lieu/chuong1.json",
+        "game/chapters/chuong2.json",
+        "docs/game/du-lieu/chuong2.json",
+    ) if os.path.exists(os.path.join(ROOT, rel))
 ]
 LIB_FILE = "docs/assets/library/index.json"
 

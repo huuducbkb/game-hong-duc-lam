@@ -32,6 +32,29 @@ function check(ten, dieu, thuc) {
   else { fail++; console.log(`  ✗ ${ten}\n      mong đợi: ${JSON.stringify(dieu)}\n      nhận được: ${JSON.stringify(thuc)}`); }
 }
 const mk = (ten, nhom) => Engine.trang_thai_moi(ten, "", nhom);
+
+// Chương 2 đã bị xoá theo yêu cầu (2026-11-17) để viết lại từ đầu. Test phải
+// BỎ QUA chương thiếu, không được đỏ — nếu đỏ thì lần sau ai xoá chương cũng
+// thấy một bãi lỗi giả và không biết lỗi thật nằm ở đâu.
+const CO_CHUONG = (so) => fs.existsSync(path.join(GOC, `chuong${so}.json`));
+const doc_chuong = (so) => CO_CHUONG(so)
+  ? JSON.parse(fs.readFileSync(path.join(GOC, `chuong${so}.json`), "utf8")) : null;
+function boQua(ten) { console.log(`  ⤼ ${ten} — bỏ qua (chưa có chương 2)`); }
+
+// Cơ chế tu luyện (ngân sách ngày, chợ linh thạch, pháp bảo theo phẩm) chỉ chạy
+// từ chương 2 trở đi, nên test cơ chế cần `state.chuong = 2` và một chương nạp
+// được. Chương 2 thật đang viết lại: nạp tạm một chương rỗng để các test đó vẫn
+// kiểm được engine. Mọi test kiểm NỘI DUNG chương 2 vẫn bị CO_CHUONG(2) chặn.
+if (!CO_CHUONG(2)) {
+  Engine.napChuong(2, {
+    ten: "(chương 2 đang viết lại)",
+    doan: [{ id: "__c2_tam", hoi: "Tạm",
+             ke: "Chỗ đứng tạm cho test cơ chế tu luyện.",
+             lua_chon: [{ chu: "Đi tiếp", den: "__ket_thuc__" }] }],
+    doan_dau_theo_nhom: { tan_tu: "__c2_tam", mon_phai: "__c2_tam" },
+    ket: {},
+  });
+}
 function toi(st, dich, toi_da) {
   toi_da = toi_da || 40;
   let r = {};
@@ -292,7 +315,10 @@ const doan_truoc = o.doan_hien_tai;
   console.log("\n=== N. Chuyển chương 1 → 2 ===");
 
   // Chương 2 THẬT, đọc từ đĩa — không còn chương giả.
-  const ch2 = JSON.parse(fs.readFileSync(path.join(GOC, "chuong2.json"), "utf8"));
+  const ch2 = doc_chuong(2);
+  if (!ch2) {
+    boQua("N + N2 — chuyển chương và nội dung chương 2");
+  } else {
 
   // Tới màn kết chương 1 bằng đường thật
   const o9 = mk("Chuyen", "tan_tu");
@@ -465,7 +491,7 @@ const doan_truoc = o.doan_hien_tai;
   check("nạp chương hỏng thì ném lỗi, không im lặng", nem, true);
 
   // Lời kết và đoạn dùng chung hiện cho cả hai nhánh — lộ giọng riêng là hỏng.
-  const ch2kt = JSON.parse(fs.readFileSync(path.join(GOC, "chuong2.json"), "utf8"));
+  const ch2kt = ch2;
   const loNhanh = ["ăn mày", "túi bạc", "tạp dịch"];
   const chung = ch2kt.doan.filter((d) => /^c2_c/.test(d.id));
   // Bỏ lời thoại trong ngoặc kép: nhân vật nói về thân phận mình là chuyện khác
@@ -479,10 +505,13 @@ const doan_truoc = o.doan_hien_tai;
   check("lời kết không lặp câu chuyển chương đã có ở đoạn cuối",
         (ch2kt.ket?.ke || "").includes("Chương sau") &&
         (chung.at(-1)?.ke || "").includes("Chương sau"), false);
+  }
 
   // ------------------------------------- N3. Bỏ thang hảo cảm: lời kể cố định
-  {
-    Engine.napChuong(2, JSON.parse(fs.readFileSync(path.join(GOC, "chuong2.json"), "utf8")));
+  if (!CO_CHUONG(2)) {
+    boQua("N3 — thang hảo cảm");
+  } else {
+    Engine.napChuong(2, doc_chuong(2));
     const ch2h = Engine.load_chuong(2);
     const theoId = {};
     for (const d of ch2h.doan) theoId[d.id] = d;
@@ -609,7 +638,10 @@ const doan_truoc = o.doan_hien_tai;
   console.log("\n=== N4. Mỗi lựa chọn phải ra một cảnh riêng ===");
   // Lỗi đã gặp: hai lựa chọn trong cùng một đoạn cùng trỏ `den` về một đoạn, nên
   // người chơi bấm cách nào cũng đọc y nguyên một đoạn văn.
-  for (const [so, ten] of [[1, "chương 1"], [2, "chương 2"]]) {
+  const DS_CHUONG = [1, 2].filter(CO_CHUONG);
+  if (DS_CHUONG.length < 2) boQua("N4 — cảnh riêng cho từng lựa chọn");
+  for (const so of DS_CHUONG) {
+    const ten = `chương ${so}`;
     const du = JSON.parse(fs.readFileSync(path.join(GOC, `chuong${so}.json`), "utf8"));
     const trung = [];
     for (const d of du.doan) {
@@ -662,9 +694,10 @@ const doan_truoc = o.doan_hien_tai;
 
   // Kiểm hành vi thật: chọn từng lựa chọn của mọi đoạn nhiều lựa chọn, hai lựa
   // chọn khác nhau phải cho ra văn bản khác nhau.
-  for (const [so, ten] of [[1, "chương 1"], [2, "chương 2"]]) {
-    Engine.napChuong(so, JSON.parse(fs.readFileSync(path.join(GOC, `chuong${so}.json`), "utf8")));
-    const du = JSON.parse(fs.readFileSync(path.join(GOC, `chuong${so}.json`), "utf8"));
+  for (const so of DS_CHUONG) {
+    const ten = `chương ${so}`;
+    Engine.napChuong(so, doc_chuong(so));
+    const du = doc_chuong(so);
     const giong = [];
     for (const d of du.doan) {
       const lc = d.lua_chon || [];
@@ -827,7 +860,8 @@ const doan_truoc = o.doan_hien_tai;
     while (s.tu_luyen.ngay_con >= 3) Engine.tl_da_toa(s);
     check("dùng hết ngày thì còn 0", s.tu_luyen.ngay_con, 0);
     check("hết ngày thì đả tọa bị chặn", !!Engine.tl_da_toa(s).loi, true);
-    const _c2 = JSON.parse(fs.readFileSync(path.join(GOC, "chuong2.json"), "utf8"));
+    if (CO_CHUONG(2)) {
+    const _c2 = doc_chuong(2);
     Engine.napChuong(2, _c2);
     // Hết ngày KHÔNG đủ để sang chương — phải hết cốt truyện.
     check("hết ngày giữa truyện thì KHÔNG sang được chương",
@@ -848,6 +882,10 @@ const doan_truoc = o.doan_hien_tai;
     s2.ket_thuc = true;
     check("hết chương: chi_so báo đã khép chương",
       Engine.tl_trang_thai(s2).chi_so.ket_thuc, true);
+    } else {
+      boQua("sang chương cấp lại ngày — cần chương 2");
+    }
+    // Không phụ thuộc chương 2: chương 9 không có file thì đoán chương kế.
     const s3 = stTL();
     s3.chuong = 9;
     check("save trỏ chương không có file: đoán chương kế, không ném lỗi",
@@ -1458,9 +1496,9 @@ const doan_truoc = o.doan_hien_tai;
     // ---- Bảng đối thủ: mọi `doi_thu` trong JSON phải có trong TL_DOI_THU.
     // Trước kia engine so với đúng một hằng số (TL_TA_TU), nên thêm đối thủ thứ
     // hai là `tran_dau` trả lỗi "Không tìm thấy đối thủ" — không test nào bắt được.
-    const _ch2 = JSON.parse(fs.readFileSync(path.join(GOC, "chuong2.json"), "utf8"));
+    const _ch2 = doc_chuong(2);
     const _ch1 = JSON.parse(fs.readFileSync(path.join(GOC, "chuong1.json"), "utf8"));
-    for (const [so, ch] of [[1, _ch1], [2, _ch2]]) {
+    for (const [so, ch] of [[1, _ch1], [2, _ch2]].filter(([, c]) => c)) {
       const can = new Set();
       for (const d of ch.doan) {
         for (const lc of d.lua_chon || []) {
