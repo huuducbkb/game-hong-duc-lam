@@ -109,7 +109,7 @@ TRAN_CANH_GIOI = {1: "Luyện Khí tầng 3", 2: "Luyện Khí tầng 6"}
 # phá tầng ba ở c1_d10. Trần chung tầng ba từng để nhánh `mon_phai` cày vượt mốc
 # truyện, rồi tới c1_p12 câu thoại "Luyện Khí tầng hai" hoá sai.
 TRAN_CANH_GIOI_THEO_NHOM = {
-    1: {"mon_phai": "Luyện Khí tầng 2", "tan_tu": "Luyện Khí tầng 3"},
+    1: {"mon_phai": "Luyện Khí tầng 2"},
 }
 
 
@@ -334,9 +334,7 @@ def buff_cua_minh(state: dict) -> str | None:
     nhom = state.get("nhom_xuat_than") or ""
     if nhom == "mon_phai":
         return "tuyet_co"
-    if nhom == "tan_tu":
-        return "kiem_linh"
-    return None
+    return "tuyet_co"
 
 
 def _he_he_so(he_tc: str, he_pt: str) -> float:
@@ -2048,7 +2046,7 @@ def _khong_dau(s: str) -> str:
 def nhan_dien_xuat_than(xuat_than: str) -> str:
     """Xếp xuất thân tự do vào mã nhóm (không dùng AI — chỉ dò từ khoá).
 
-    Không khớp gì → 'tan_tu'. Nhóm ẩn (Tuyết Cơ) KHÔNG bao giờ tự nhận.
+    Không khớp gì → 'mon_phai'. Nhóm ẩn (Tuyết Cơ) KHÔNG bao giờ tự nhận.
     """
     t = _khong_dau(xuat_than or "")
     for n in load_xuat_than()["nhom"]:
@@ -2057,7 +2055,7 @@ def nhan_dien_xuat_than(xuat_than: str) -> str:
         for tk in n.get("tu_khoa", []):
             if _khong_dau(tk) in t:
                 return n["ma"]
-    return "tan_tu"
+    return "mon_phai"
 
 
 def doan_dau_cua(nhom: str, so_chuong: int | None = None) -> str | None:
@@ -2125,7 +2123,7 @@ def trang_thai_moi(ten_nhan_vat: str, xuat_than: str = "", nhom: str = "") -> di
     tự xếp theo từ khoá trong `xuat_than`. Quyết định đoạn mở đầu của hành trình.
     """
     if not xuat_than.strip():
-        xuat_than = "tán tu vô danh"
+        xuat_than = "đệ tử ngoại môn Thất Huyền Môn"
     hop_le = {n["ma"] for n in ds_xuat_than()}
     if nhom not in hop_le:
         nhom = nhan_dien_xuat_than(xuat_than)
@@ -2224,7 +2222,7 @@ def _doan(state: dict) -> dict:
     ch = load_chuong(state["chuong"])
     did = state["doan_hien_tai"]
     if did is None:
-        nhom = state.get("nhom_xuat_than") or "tan_tu"
+        nhom = state.get("nhom_xuat_than") or "mon_phai"
         did = (doan_dau_cua(nhom, state["chuong"])
                or next(iter(ch["doan"]))["id"])
         if did not in ch["_theo_id"]:
