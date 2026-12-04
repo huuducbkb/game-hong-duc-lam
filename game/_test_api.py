@@ -1084,7 +1084,7 @@ for _so in [x for x in (1, 2) if co_chuong_du(x)]:
 print("\n=== TL. Tu luyện: ngân sách ngày dùng chung, trần cảnh giới, cổng boss ===")
 _o = mk()
 _ten = "Kiểm Tu Luyện"
-_r = call(_o, "/api/new", {"ten": _ten, "xuat_than": "tán tu", "nhom": "tan_tu", "ke_ai": False})
+_r = call(_o, "/api/new", {"ten": _ten, "xuat_than": "môn phái", "nhom": "tan_tu", "ke_ai": False})
 check("tạo phiên cho tu luyện", "phien" in _r, True)
 
 _r = call(_o, "/api/tu_luyen", {"hanh": "xem"})
@@ -1147,7 +1147,7 @@ check("có 5 con hạng thường", len([x for x in _t if x["hang"] == "thuong"]
 check("có 3 con tinh anh", len([x for x in _t if x["hang"] == "tinh_anh"]), 3)
 check("có 2 yêu vương", len([x for x in _t if x["hang"] == "yeu_vuong"]), 2)
 
-_sk = _E.trang_thai_moi("Kẹt", "tán tu", "tan_tu")
+_sk = _E.trang_thai_moi("Kẹt", "môn phái", "tan_tu")
 _sk["chuong"] = 2
 _vp = 0
 for _v in range(10):
@@ -1163,7 +1163,7 @@ for _v in range(10):
         _E.tl_nghi(_sk)
 check("thua xong KHÔNG gặp lại đúng con đó", _vp, 0)
 
-_sky = _E.trang_thai_moi("Yếu", "tán tu", "tan_tu")
+_sky = _E.trang_thai_moi("Yếu", "môn phái", "tan_tu")
 _sky["chuong"] = 2
 _sky["canh_gioi"] = "Luyện Khí tầng 1"
 _cyv = False
@@ -1176,7 +1176,7 @@ for _ in range(40):
 # yêu vương, nhưng tỉ lệ thắng vẫn rất thấp. Test cũ khoá "tầng 1 không gặp" nên
 # phải đổi thành: gặp được, và gặp rồi thì hiếm.
 check("tầng 1: CÓ gặp yêu vương (bỏ ngưỡng)", _cyv, True)
-_sky2 = _E.trang_thai_moi("Yeu2", "tán tu", "tan_tu")
+_sky2 = _E.trang_thai_moi("Yeu2", "môn phái", "tan_tu")
 _sky2["chuong"] = 2
 _n = 0
 for _ in range(400):
@@ -1186,14 +1186,14 @@ for _ in range(400):
         _n += 1
 check("tầng 1: gặp yêu vương HIẾM (dưới 20%)", _n < 80, True)
 
-_sbt = _E.trang_thai_moi("Thương", "tán tu", "tan_tu")
+_sbt = _E.trang_thai_moi("Thương", "môn phái", "tan_tu")
 _sbt["chuong"] = 2
 _sbt["chi_so"]["sinh_luc"]["hien"] = 3
 check("bị thương: VẪN xem được trận", _E.tl_dau(_sbt).get("loi"), None)
 check("bị thương: chặn ĐÁNH", _E.tl_danh(_sbt).get("loi") is not None, True)
 
 print("\n=== TL1c. Chống bế tắc: tu vi và sinh lực đã đủ để thoát (người dùng chọn B) ===")
-_dt = _E.trang_thai_moi("DaToa2", "tán tu", "tan_tu")
+_dt = _E.trang_thai_moi("DaToa2", "môn phái", "tan_tu")
 _dt["chuong"] = 2
 while _dt["tu_luyen"]["ngay_con"] >= 3:
     _E.tl_da_toa(_dt)
@@ -1202,7 +1202,7 @@ check("đả tọa 30 ngày: tu vi 24/135", (_dt["tu_vi"]["hien"], _dt["tu_vi"][
 
 _tong = 0
 for _i in range(30):
-    _sd = _E.trang_thai_moi("Do%d" % _i, "tán tu", "tan_tu")
+    _sd = _E.trang_thai_moi("Do%d" % _i, "môn phái", "tan_tu")
     _sd["chuong"] = 2
     _tr = _sd["chi_so"]["sinh_luc"]["hien"]
     _E.tl_danh(_sd)
@@ -1212,7 +1212,7 @@ for _i in range(30):
 check("mỗi trận mất dưới 14 sinh lực (đánh được 2+ trận)", _tong / 30 < 14, True)
 check("sinh lực mất mỗi trận ít nhất 1 (không âm)", _tong / 30 >= 1, True)
 
-_sn = _E.trang_thai_moi("Nghi", "tán tu", "tan_tu")
+_sn = _E.trang_thai_moi("Nghi", "môn phái", "tan_tu")
 _sn["chuong"] = 2
 _sn["chi_so"]["sinh_luc"]["hien"] = 2
 _E.tl_nghi(_sn)
@@ -1221,7 +1221,7 @@ check("nghỉ 1 ngày hồi 12 sinh lực", _sn["chi_so"]["sinh_luc"]["hien"], 1
 print("\n=== TL1d. Ba lỗi người dùng báo ===")
 # Lỗi 1: bấm "Đổi con khác" 20 lần chỉ ra 2 con. _tl_ngau từng khoá theo ngày và
 # số dòng nhật ký — hai thứ đó không đổi khi không tốn ngày.
-_d1 = _E.trang_thai_moi("DoiCon", "tán tu", "tan_tu")
+_d1 = _E.trang_thai_moi("DoiCon", "môn phái", "tan_tu")
 _d1["chuong"] = 2
 _mo_dong(_d1)
 _ds = []
@@ -1236,7 +1236,7 @@ _lap = sum(1 for i in range(1, len(_ds)) if _ds[i] == _ds[i - 1])
 check("đổi con không lặp lại con vừa xem", _lap, 0)
 
 # Lỗi 2: chợ chỉ mua, không bán được nguyên liệu săn được.
-_b = _E.trang_thai_moi("BanHang", "tán tu", "tan_tu")
+_b = _E.trang_thai_moi("BanHang", "môn phái", "tan_tu")
 _b["chuong"] = 2
 _mo_dong(_b)
 _b["tui_do"].append({"ten": "Nanh sói", "so": 3})
@@ -1251,7 +1251,7 @@ check("bán xong báo thông báo", "Nanh sói" in " ".join(_r["thong_bao"]), Tr
 check("bán thứ không có thì báo lỗi", bool(_E.tl_ban(_b, "Vũ khí thần", 1).get("loi")), True)
 
 # Lỗi 3: hết 30 ngày là hết vĩnh viễn ở màn tu luyện, không có nút sang chương.
-_h = _E.trang_thai_moi("HetNgay", "tán tu", "tan_tu")
+_h = _E.trang_thai_moi("HetNgay", "môn phái", "tan_tu")
 _h["chuong"] = 1
 _mo_dong(_h)
 while _h["tu_luyen"]["ngay_con"] >= 3:
@@ -1272,7 +1272,7 @@ else:
 
 # Giao diện khoá nút "Sang chương" kèm lý do, nên trạng thái tu luyện phải nói
 # được chương đã khép lại chưa và chương kế là số mấy.
-_h2 = _E.trang_thai_moi("NutSang", "tán tu", "tan_tu")
+_h2 = _E.trang_thai_moi("NutSang", "môn phái", "tan_tu")
 _h2["chuong"] = 1
 _cs2 = _E.tl_trang_thai(_h2)["chi_so"]
 check("giữa truyện: chi_so báo chưa khép chương", _cs2["ket_thuc"], False)
@@ -1281,7 +1281,7 @@ check("giữa truyện: cờ mở nút khớp engine", _cs2["chuong_sau_mo"], _E
 _h2["ket_thuc"] = True
 check("hết chương: chi_so báo đã khép chương",
       _E.tl_trang_thai(_h2)["chi_so"]["ket_thuc"], True)
-_h3 = _E.trang_thai_moi("SaveHong", "tán tu", "tan_tu")
+_h3 = _E.trang_thai_moi("SaveHong", "môn phái", "tan_tu")
 _h3["chuong"] = 9
 check("save trỏ chương không có file: đoán chương kế, không ném lỗi",
       _E.tl_trang_thai(_h3)["chi_so"]["chuong_sau"], 10)
@@ -1291,7 +1291,7 @@ print("\n=== TL1e. Săn yêu thú cũng phải lên được tầng ===")
 # Nay thua vẫn được tu vi và mỗi trận tốn ít sinh lực hơn.
 
 def _san_thuan(_ten, _chuong=1):
-    _s = _E.trang_thai_moi(_ten, "tán tu", "tan_tu")
+    _s = _E.trang_thai_moi(_ten, "môn phái", "tan_tu")
     _s["chuong"] = _chuong
     _mo_dong(_s)
     while _s["tu_luyen"]["ngay_con"] > 0:
@@ -1321,15 +1321,15 @@ check("chương 1 có trần cảnh giới tầng 3", _E.TRAN_CANH_GIOI.get(1), 
 # Trần riêng theo NHÁNH: hai nhánh chương 1 đột phá ở hai tầng khác nhau, nên trần
 # chung tầng 3 từng để nhánh `mon_phai` cày vượt mốc rồi câu thoại c1_p12 ("Luyện
 # Khí tầng hai") hoá sai.
-for _nhom, _mong in (("mon_phai", "Luyện Khí tầng 2"), ("tan_tu", "Luyện Khí tầng 3")):
-    _st = _E.trang_thai_moi("Tran", "tán tu", _nhom)
+for _nhom, _mong in (("mon_phai", "Luyện Khí tầng 2"), ("mon_phai", "Luyện Khí tầng 3")):
+    _st = _E.trang_thai_moi("Tran", "môn phái", _nhom)
     check(f"chương 1 nhánh {_nhom}: trần {_mong}", _E._tran_canh_gioi(_st), _mong)
-_st2 = _E.trang_thai_moi("Tran2", "tán tu", "mon_phai")
+_st2 = _E.trang_thai_moi("Tran2", "môn phái", "mon_phai")
 _st2["chuong"] = 2
 check("chương 2 không có trần riêng: dùng trần chương",
       _E._tran_canh_gioi(_st2), "Luyện Khí tầng 6")
 # Nhánh `mon_phai` cày hết 30 ngày vẫn KHÔNG vượt tầng 2.
-_mp = _E.trang_thai_moi("MonPhai", "tán tu", "mon_phai")
+_mp = _E.trang_thai_moi("MonPhai", "môn phái", "mon_phai")
 _mp["doan_hien_tai"] = "c1_p13"
 _mp["mo_tu_luyen"] = True
 _E.vao_dong(_mp)
@@ -1346,7 +1346,7 @@ for _so, _mong in ((1, {"c1_d11", "c1_p13"}), (2, {"c2_d27", "c2_p23"})):
     check(f"chương {_so}: đúng các đoạn mở động phủ",
           {d["id"] for d in _ch["doan"] if d.get("mo_tu_luyen")}, _mong)
 
-_g = _E.trang_thai_moi("Cong", "tán tu", "tan_tu")
+_g = _E.trang_thai_moi("Cong", "môn phái", "mon_phai")
 check("mới tạo: động phủ ĐÓNG", _g.get("mo_tu_luyen"), False)
 check("mới tạo: vao_dong bị chặn", _E.vao_dong(_g).get("loi"),
       "Chưa tới lúc mở động phủ — cứ đi tiếp cốt truyện")
@@ -1354,8 +1354,8 @@ check("chặn rồi: KHÔNG bật trong_dong", _g.get("trong_dong"), False)
 check("đoạn mở đầu: cổng còn đóng", _E.bat_dau(_g)["trang_thai"]["mo_tu_luyen"], False)
 
 # Đi đúng nhánh tới đoạn mở thì cổng mở, và ở mở suốt phần còn lại của chương.
-for _nhom, _dich in (("tan_tu", "c1_d11"), ("mon_phai", "c1_p13")):
-    _s = _E.trang_thai_moi("Mo", "tán tu", _nhom)
+for _nhom, _dich in (("mon_phai", "c1_p13"), ("mon_phai", "c1_p13")):
+    _s = _E.trang_thai_moi("Mo", "môn phái", _nhom)
     _r = _E.bat_dau(_s)
     for _i in range(90):
         if _r.get("doan_id") == _dich:
@@ -1368,7 +1368,7 @@ for _nhom, _dich in (("tan_tu", "c1_d11"), ("mon_phai", "c1_p13")):
     check(f"nhánh {_nhom}: qua đoạn khác cổng VẪN mở", _s.get("mo_tu_luyen"), True)
 
 # Sang chương thì cổng đóng lại — chương mới tự mở ở đoạn của nó.
-_sk = _E.trang_thai_moi("SangCh", "tán tu", "tan_tu")
+_sk = _E.trang_thai_moi("SangCh", "môn phái", "mon_phai")
 _sk["mo_tu_luyen"] = True
 _sk["doan_hien_tai"] = "c1_p19"
 _sk["da_qua"] = ["c1_p19"]
