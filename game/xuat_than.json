@@ -2,58 +2,6 @@
   "ghi_chu": "5 xuất thân chơi được + 1 xuất thân ẩn (chưa mở). Mỗi nhóm có đoạn mở đầu riêng.",
   "nhom": [
     {
-      "ma": "tan_tu",
-      "ten": "Tán tu / ăn mày",
-      "mo_ta": "Không tông môn, không chống lưng. Đi đường cũ của chương (chợ sớm Thất Huyền).",
-      "doan_dau": "c1_d01",
-      "mau": "tán tu nghèo, lang thang vô môn phái, ăn mày nơi đầu đường xó chợ",
-      "tu_khoa": [
-        "tán tu",
-        "ăn mày",
-        "hành khất",
-        "khất cái",
-        "lang thang",
-        "vô môn",
-        "vô danh",
-        "dân thường",
-        "nông dân",
-        "cơ hàn",
-        "cô độc",
-        "nô bộc",
-        "tiện dân",
-        "bần cùng"
-      ],
-      "chi_so_dau": {
-        "ly_do": "Ăn mày ngoài chợ: không võ công, thân thể èo uột, nhưng quen chịu đói rét nên bền sức. Trong túi chỉ vài đồng bạc lẻ (nguyên văn c1_d01: “vài đồng bạc lẻ trong túi rách”).",
-        "bac": 3,
-        "tu_vi": {
-          "hien": 12,
-          "max": 100
-        },
-        "chi_so": {
-          "sinh_luc": {
-            "hien": 26,
-            "max": 26
-          },
-          "linh_luc": {
-            "hien": 10,
-            "max": 10
-          },
-          "than_niem": 8,
-          "tan_cong": 3,
-          "phong_thu": 2,
-          "chi_mang": 2,
-          "bao_kich": 150,
-          "xuyen_giap": 0,
-          "toc_do": 9
-        },
-        "ky_nang": [
-          "Hô hấp pháp",
-          "Nhận biết linh khí"
-        ]
-      }
-    },
-    {
       "ma": "mon_phai",
       "ten": "Đệ tử môn phái",
       "mo_ta": "Đệ tử hạng bét của Thất Huyền Môn, bị quản sự Lý Hổ ép nộp cống phẩm.",
