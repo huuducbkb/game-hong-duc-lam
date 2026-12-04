@@ -69,7 +69,7 @@ _CHUONG_TAM = {
     "doan": [{"id": "__c2_tam", "hoi": "Tạm",
               "ke": "Chỗ đứng tạm cho test cơ chế tu luyện.",
               "lua_chon": [{"chu": "Đi tiếp", "den": "__ket_thuc__"}]}],
-    "doan_dau_theo_nhom": {"tan_tu": "__c2_tam", "mon_phai": "__c2_tam"},
+    "doan_dau_theo_nhom": {"mon_phai": "__c2_tam"},
     "ket": {},
 }
 _CHUONG_TAM["_theo_id"] = {d["id"]: d for d in _CHUONG_TAM["doan"]}
@@ -115,37 +115,37 @@ print("=== A. Endpoint cơ bản ===")
 o = mk()
 check("/api/xuat_than đủ 2 nhóm chơi được",
       [n["ma"] for n in call(o, "/api/xuat_than")["nhom"]],
-      ["tan_tu", "mon_phai"])
+      ["mon_phai"])
 check("/api/state chưa phiên", call(o, "/api/state"), {"co_phien": False})
 check("/api/doan chưa phiên → 400", call(o, "/api/doan").get("_http"), 400)
 
 print("\n=== B. Tạo phiên ===")
 check("thiếu tên → 400", call(o, "/api/new", {"ten": "  "}).get("_http"), 400)
-check("nhóm lạ rơi về tán tu", call(o, "/api/new", {"ten": "A", "nhom": "xyz"})["doan_id"], "c1_d01")
+check("nhóm lạ rơi về tán tu", call(o, "/api/new", {"ten": "A", "nhom": "xyz"})["doan_id"], "c1_p01")
 o2 = mk()
 check("nhóm ẩn Tuyết Cơ không kích hoạt",
-      call(o2, "/api/new", {"ten": "B", "nhom": "tuyet_co"})["doan_id"], "c1_d01")
+      call(o2, "/api/new", {"ten": "B", "nhom": "tuyet_co"})["doan_id"], "c1_p01")
 check("nhóm môn phái đúng đoạn mở", call(o2, "/api/new", {"ten": "B2", "nhom": "mon_phai"})["doan_id"], "c1_p01")
 
 print("\n=== C. Lùi hành động ===")
 o3 = mk()
-call(o3, "/api/new", {"ten": "C", "nhom": "tan_tu"})
+call(o3, "/api/new", {"ten": "C", "nhom": "mon_phai"})
 call(o3, "/api/chon", {"chi_so": 0})     # d01 → d02
 call(o3, "/api/chon", {"chi_so": 0})     # d02 → d03
 st = call(o3, "/api/state")
 check("sau 2 bước, so_lui = 2", st["so_lui"], 2)
 r = call(o3, "/api/lui", {})
-check("lùi 1 → đúng đoạn", r["doan_id"], "c1_d02")
+check("lùi 1 → đúng đoạn", r["doan_id"], "c1_p02")
 check("lùi 1 có thông báo", bool(r.get("thong_bao")), True)
 check("so_lui sau lùi = 1", call(o3, "/api/state")["so_lui"], 1)
 r = call(o3, "/api/lui", {})
-check("lùi 2 → về đầu", r["doan_id"], "c1_d01")
+check("lùi 2 → về đầu", r["doan_id"], "c1_p01")
 check("lùi khi cạn → 400", call(o3, "/api/lui", {}).get("_http"), 400)
 check("so_lui sau cạn = 0", call(o3, "/api/state")["so_lui"], 0)
 
 print("\n=== D. Nhập tự do + lỗi nhập ===")
 o4 = mk()
-call(o4, "/api/new", {"ten": "D", "nhom": "tan_tu"})
+call(o4, "/api/new", {"ten": "D", "nhom": "mon_phai"})
 r = call(o4, "/api/tu_do", {"van_ban": "nhìn quanh tìm lối thoát"})
 check("tự do trả đoạn hợp lệ", "doan_id" in r, True)
 check("nhập rỗng → báo lỗi", call(o4, "/api/tu_do", {"van_ban": "   "}).get("loi") is not None, True)
@@ -165,7 +165,7 @@ check("sau không còn phiên", call(o4, "/api/state"), {"co_phien": False})
 
 print("\n=== G. Bảo mật ===")
 o5 = mk()
-call(o5, "/api/new", {"ten": "E", "nhom": "tan_tu"})
+call(o5, "/api/new", {"ten": "E", "nhom": "mon_phai"})
 check("endpoint lạ (có phiên) → 404", call(o5, "/api/khong_ton_tai", {}).get("_http"), 404)
 check("endpoint lạ (không phiên) → 400", call(o4, "/api/khong_ton_tai", {}).get("_http"), 400)
 try:
@@ -176,7 +176,7 @@ except urllib.error.HTTPError as e:
 
 print("\n=== H. Hồi quy: các đường từng làm SẬP máy chủ ===")
 o6 = mk()
-call(o6, "/api/new", {"ten": "R", "nhom": "tan_tu"})
+call(o6, "/api/new", {"ten": "R", "nhom": "mon_phai"})
 check("chi_so='abc' → báo lỗi, không sập",
       call(o6, "/api/chon", {"chi_so": "abc"}).get("loi"), "Lựa chọn không hợp lệ")
 check("chi_so=null → báo lỗi, không sập",
@@ -189,7 +189,7 @@ check("ten=123 → 400, không sập", call(mk(), "/api/new", {"ten": 123}).get(
 
 # chạm đúp "Khép lại Chương 1" (lỗi gốc: KeyError '__ket_thuc__')
 o7 = mk()
-call(o7, "/api/new", {"ten": "R2", "nhom": "tan_tu"})
+call(o7, "/api/new", {"ten": "R2", "nhom": "mon_phai"})
 for _ in range(40):
     r = call(o7, "/api/chon", {"chi_so": 0})
     if r.get("ket_thuc"):
@@ -213,11 +213,11 @@ check("bị từ chối thì vẫn ở chương 1",
       call(o7, "/api/state")["trang_thai"]["chuong"], 1)
 
 # Lùi ở màn kết: phải về đoạn cuối chương 1, không phải nhảy sang chương 2
-check("lùi ở màn kết → về đoạn cuối", call(o7, "/api/lui", {}).get("doan_id"), "c1_d17")
+check("lùi ở màn kết → về đoạn cuối", call(o7, "/api/lui", {}).get("doan_id"), "c1_p19")
 _lui = call(o7, "/api/lui", {}).get("doan_id")
-while _lui not in ("c1_d16", None) and _lui.startswith("c1_"):
+while _lui not in ("c1_p18a", None) and _lui.startswith("c1_"):
     _lui = call(o7, "/api/lui", {}).get("doan_id")
-check("lùi tiếp → về đoạn kế trước", _lui, "c1_d16")
+check("lùi tiếp → về đoạn kế trước", _lui, "c1_p18a")
 check("lùi xong vẫn ở chương 1",
       call(o7, "/api/state")["trang_thai"]["chuong"], 1)
 check("chưa hết chương thì /api/sang_chuong từ chối",
@@ -229,19 +229,19 @@ if not co_chuong(2):
     bo_qua("sang chương 2 + lời kết chương 2")
 else:
     o7b = mk()
-    call(o7b, "/api/new", {"ten": "R2b", "nhom": "tan_tu"})
+    call(o7b, "/api/new", {"ten": "R2b", "nhom": "mon_phai"})
     for _ in range(40):
         # `ket_thuc` có thể là cờ dữ liệu của đoạn cuối; màn kết thật là __ket_thuc__
         if call(o7b, "/api/chon", {"chi_so": 0}).get("doan_id") == "__ket_thuc__":
             break
     r = call(o7b, "/api/sang_chuong", {})
-    check("sang chương 2 thật → đúng đoạn mở đầu tán tu", r.get("doan_id"), "c2_d01")
+    check("sang chương 2 thật → đúng đoạn mở đầu tán tu", r.get("doan_id"), "c2_p01")
     check("sang chương 2 → báo tên chương mới",
           any("Thái Nam" in t for t in (r.get("thong_bao") or [])), True)
     check("sang chương 2 → giữ nguyên cảnh giới đã luyện",
           call(o7b, "/api/state")["trang_thai"]["chuong"], 2)
     check("chương 2 chơi tiếp được",
-          call(o7b, "/api/chon", {"chi_so": 0}).get("doan_id"), "c2_d02")
+          call(o7b, "/api/chon", {"chi_so": 0}).get("doan_id"), "c2_p02")
 
     # Lời kết và đoạn dùng chung hiện cho cả hai nhánh — lộ giọng riêng là hỏng.
     import json as _json, re as _re
@@ -439,139 +439,7 @@ for cs, dich, ten in [(0, "c1_p18a", "thành thật"), (1, "c1_p18b", "cười t
     r = call(ox, "/api/chon", {"chi_so": 0})
     check(f"  {ten} → kết p19", r["doan_id"], "c1_p19")
 
-print("\n=== J. Nhánh TÁN TU: cơ duyên + mọi đường ===")
-def toi(o, dich, toi_da=40):
-    """Tiến (chọn chi_so=0) cho tới khi tới `dich`; trả đoạn cuối."""
-    r = {}
-    for _ in range(toi_da):
-        r = call(o, "/api/chon", {"chi_so": 0})
-        if r.get("doan_id") == dich or r.get("ket_thuc"):
-            break
-    return r
 
-# Đường 1: d02 → d03 → d04b → d04c → d04d → d05 (chạm hộp)
-o20 = mk()
-r = call(o20, "/api/new", {"ten": "TT", "nhom": "tan_tu"})
-check("tán tu mở đoạn d01", r["doan_id"], "c1_d01")
-r = call(o20, "/api/chon", {"chi_so": 0})
-check("d01 → d02", r["doan_id"], "c1_d02")
-r = call(o20, "/api/chon", {"chi_so": 0})
-check("d02 → d03 (miếu hoang)", r["doan_id"], "c1_d03")
-r = call(o20, "/api/chon", {"chi_so": 0})
-check("d03 → d04b (vào trong)", r["doan_id"], "c1_d04b")
-r = call(o20, "/api/chon", {"chi_so": 0})
-check("d04b → d04c (Đỗ Tam)", r["doan_id"], "c1_d04c")
-r = call(o20, "/api/chon", {"chi_so": 0})
-check("d04c → d04d (đoạt hộp)", r["doan_id"], "c1_d04d")
-sl_truoc = call(o20, "/api/state")["trang_thai"]["sinh_luc"]["hien"]
-r = call(o20, "/api/chon", {"chi_so": 0})   # chạm hai thanh kiếm: -12 sinh lực
-check("d04d → d05 (chạm hộp)", r["doan_id"], "c1_d05")
-st = call(o20, "/api/state")["trang_thai"]
-check("cờ thay_do_tam_chet", "thay_do_tam_chet" in st["co_su_kien"], True)
-check("sinh lực bị trừ 12", sl_truoc - st["sinh_luc"]["hien"], 12)
-
-# Đường 2: d02 → d02b (ở lại trấn) → d03 → d04 (đứng ngoài) → d04b
-o21 = mk()
-call(o21, "/api/new", {"ten": "TT2", "nhom": "tan_tu"})
-call(o21, "/api/chon", {"chi_so": 0})   # d02
-r = call(o21, "/api/chon", {"chi_so": 1})   # ở lại trấn
-check("d02 → d02b (ở lại trấn)", r["doan_id"], "c1_d02b")
-r = call(o21, "/api/chon", {"chi_so": 0})   # lên núi
-check("d02b → d03", r["doan_id"], "c1_d03")
-r = call(o21, "/api/chon", {"chi_so": 1})   # đứng ngoài quan sát
-check("d03 → d04 (quan sát)", r["doan_id"], "c1_d04")
-r = call(o21, "/api/chon", {"chi_so": 0})   # quỳ chạm nắp hộp
-check("d04 → d04b", r["doan_id"], "c1_d04b")
-
-# đường cảnh giác: d06 → d06b (thử thách) → d07
-o22 = mk()
-call(o22, "/api/new", {"ten": "TT3", "nhom": "tan_tu"})
-r = toi(o22, "c1_d06")
-check("tới d06 (kiếm linh)", r["doan_id"], "c1_d06")
-r = call(o22, "/api/chon", {"chi_so": 1})   # cảnh giác
-check("d06 → d06b (thử thách)", r["doan_id"], "c1_d06b")
-r = call(o22, "/api/chon", {"chi_so": 0})   # nghe rõ điều kiện
-check("d06b → d07", r["doan_id"], "c1_d07")
-
-# đường do dự: d07 → d07b (điều kiện) → d08
-o23 = mk()
-call(o23, "/api/new", {"ten": "TT4", "nhom": "tan_tu"})
-r = toi(o23, "c1_d07")
-check("tới d07", r["doan_id"], "c1_d07")
-r = call(o23, "/api/chon", {"chi_so": 1})   # do dự
-check("d07 → d07b (điều kiện)", r["doan_id"], "c1_d07b")
-r = call(o23, "/api/chon", {"chi_so": 0})   # đưa tay nhận chủ
-check("d07b → d08", r["doan_id"], "c1_d08")
-r = call(o23, "/api/chon", {"chi_so": 0})   # nghe dạy kiếm đạo
-check("d08 → d09", r["doan_id"], "c1_d09")
-st = call(o23, "/api/state")["trang_thai"]
-check("nhận Hồng Trần Kiếm Hạp", any(v["ten"] == "Hồng Trần Kiếm Hạp" for v in st["tui_do"]), True)
-check("cờ co_kiem_hong_tran", "co_kiem_hong_tran" in st["co_su_kien"], True)
-
-# đường chiến trận: d11 → d13 (môn phái)
-o24 = mk()
-call(o24, "/api/new", {"ten": "TT5", "nhom": "tan_tu"})
-r = toi(o24, "c1_d11")
-check("tới d11 (Dã Lang Bang tập kích)", r["doan_id"], "c1_d11")
-r = call(o24, "/api/chon", {"chi_so": 1})   # tới Thất Huyền Môn
-check("d11 → d13 (cổng vỡ)", r["doan_id"], "c1_d13")
-r = call(o24, "/api/chon", {"chi_so": 0})
-check("d13 → d14c (nhánh rút lui, có lời kể riêng)", r["doan_id"], "c1_d14c")
-check("  cờ va_cong_mon đã gắn", "va_cong_mon" in call(o24, "/api/state")["trang_thai"]["co_su_kien"], True)
-r = call(o24, "/api/chon", {"chi_so": 0})
-check("d14c → d14 (hội tụ kết chương)", r["doan_id"], "c1_d14")
-
-# đường chiến trận: d11 → d12 (cứu dân)
-o24b = mk()
-call(o24b, "/api/new", {"ten": "TT5b", "nhom": "tan_tu"})
-r = toi(o24b, "c1_d11")
-r = call(o24b, "/api/chon", {"chi_so": 0})   # xuống trấn cứu dân
-check("d11 → d12 (cứu dân)", r["doan_id"], "c1_d12")
-r = call(o24b, "/api/chon", {"chi_so": 0})
-check("d12 → d14a (nhánh cứu dân, có lời kể riêng)", r["doan_id"], "c1_d14a")
-check("  cờ cuu_dan đã gắn", "cuu_dan" in call(o24b, "/api/state")["trang_thai"]["co_su_kien"], True)
-r = call(o24b, "/api/chon", {"chi_so": 0})
-check("d14a → d14 (hội tụ kết chương)", r["doan_id"], "c1_d14")
-
-# tán tu tu luyện: d09 → d10 đột phá Luyện Khí
-o25 = mk()
-call(o25, "/api/new", {"ten": "TT6", "nhom": "tan_tu"})
-r = toi(o25, "c1_d09")
-r = call(o25, "/api/chon", {"chi_so": 0})   # tiếp tục tu luyện
-check("d09 → d10 (đột phá)", r["doan_id"], "c1_d10")
-st = call(o25, "/api/state")["trang_thai"]
-check("học Hồng Trần kiếm khí", "Hồng Trần kiếm khí" in st["ky_nang"], True)
-
-# 4 nhánh gặp Hàn Lập của tán tu
-for cs, ten, coco in [(0, "thành thật", "noi_that_han_lap"), (1, "cười trừ", None),
-                      (2, "hỏi ngược", None), (3, "bầu nước", None)]:
-    ot = mk()
-    call(ot, "/api/new", {"ten": "TT7", "nhom": "tan_tu"})
-    r = toi(ot, "c1_d15")
-    check(f"tới d15 (gặp Hàn Lập)", r["doan_id"], "c1_d15")
-    r = call(ot, "/api/chon", {"chi_so": cs})
-    # Mỗi lựa chọn đi qua một cảnh riêng rồi mới nối vào d16.
-    check(f"d15 {ten} → cảnh riêng", r["doan_id"], f"c1_d16_{cs}")
-    check(f"  {ten}: cảnh riêng đủ dài", len(r.get("ke") or "") >= 300, True)
-    st = call(ot, "/api/state")["trang_thai"]
-    if coco:
-        check(f"  {ten}: cờ {coco}", coco in st["co_su_kien"], True)
-    r = call(ot, "/api/chon", {"chi_so": 0})
-    check(f"  {ten} → d16", r["doan_id"], "c1_d16")
-    st = call(ot, "/api/state")["trang_thai"]
-    check(f"  {ten}: Hàn Lập vào sổ NPC khi tới d16", "Hàn Lập" in st["npc"], True)
-    r = call(ot, "/api/chon", {"chi_so": 0})
-    check(f"  {ten} → cảnh riêng d17", r["doan_id"], "c1_d17_0")
-    r = call(ot, "/api/chon", {"chi_so": 0})
-    check(f"  {ten} → kết d17", r["doan_id"], "c1_d17")
-
-# tán tu đi tới hết chương (màn kết)
-o26 = mk()
-call(o26, "/api/new", {"ten": "TT8", "nhom": "tan_tu"})
-r = toi(o26, "c1_d17")
-check("tán tu tới d17 (kết chương)", r["doan_id"], "c1_d17")
-r = call(o26, "/api/chon", {"chi_so": 0})
-check("d17 khép chương → kết", r.get("ket_thuc"), True)
 
 print("\n=== Z. Upload ảnh cảnh (Xưởng) ===")
 _anh_test = ["bc_test_api.jpg", "nv_test_api.jpg", "ui_test_api.jpg"]
