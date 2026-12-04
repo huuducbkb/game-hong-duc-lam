@@ -38,7 +38,7 @@ thời gian của Chương 1.
 
 Lý do: Chương 1 là **trận Đại chiến Dã Lang Bang đánh Thất Huyền Môn**, việc chỉ
 xảy ra **sau khi Hàn Lập đã ở trong môn**. Người chơi vẫn chọn **xuất thân khác
-nhau** (tán tu, đệ tử võ lâm Thất Huyền Môn, dược đồng, con nhà gia tộc, hắc đạo…),
+nhau** (đệ tử võ lâm Thất Huyền Môn, dược đồng, con nhà gia tộc, hắc đạo…),
 và **gặp Hàn Lập tại sự kiện của thế giới** khi thời cơ đến.
 
 > **Bối cảnh tầng phàm nhân (QUAN TRỌNG):** Chương 1–3 diễn ra ở **tầng giang hồ /
@@ -52,7 +52,7 @@ người chơi chạm tới đúng sự kiện canon (xem "Dòng thời gian s�
 
 ### Dòng thời gian sự kiện (mỗi sự kiện = 1 chương)
 
-> **Phạm vi hiện tại: chỉ làm Chương 1 → 3.** Từ Chương 4 trở đi sẽ **bàn lại**
+> **Phạm vi hiện tại: chỉ làm Chương 1 → 3 (chỉ còn nhánh `mon_phai`, kèm nhóm ẩn `tuyet_co` bị khóa).** Từ Chương 4 trở đi sẽ **bàn lại**
 > để chọn sự kiện bám sát nguyên tác (chưa chốt).
 
 | Chương | Sự kiện canon | Hàn Lập ở đâu | Người chơi có thể |
@@ -77,7 +77,7 @@ người chơi chạm tới đúng sự kiện canon (xem "Dòng thời gian s�
 ### Xuất thân (người chơi TỰ QUYẾT ĐỊNH — hoàn toàn tự do)
 
 Người chơi **tự nhập xuất thân** bằng chữ, không bị giới hạn trong danh sách cứng.
-Ví dụ (chỉ để gợi ý, không bắt buộc): tán tu, tạp dịch đệ tử môn phái khác,
+Ví dụ (chỉ để gợi ý, không bắt buộc): tạp dịch đệ tử môn phái khác,
 con nhà nông, đệ tử bang hội, thương nhân, thợ săn, dược đồng…
 
 Hệ thống sẽ **tự suy luận** từ mô tả xuất thân để quyết định:
@@ -86,7 +86,7 @@ Hệ thống sẽ **tự suy luận** từ mô tả xuất thân để quyết �
 - Ưu/nhược riêng
 
 > Ghi chú kỹ thuật: ô nhập xuất thân là **văn bản tự do**; AI + Hệ thống diễn giải.
-> Nếu bỏ trống, mặc định là "tán tu vô danh".
+> Nếu bỏ trống, mặc định là " tu vô danh".
 
 ---
 
