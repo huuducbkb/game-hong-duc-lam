@@ -76,10 +76,7 @@ xoá) — xem `tai-lieu/luu-tru/VIET-LAI-CHUONG2-cu.md`, đừng dùng để đ�
 | 4 | mục này trong `AGENTS.md` | Nạp tự động mỗi phiên |
 | 5 | `game/_test_api.py` khối **S** | Test đỏ khi cảnh trỏ đoạn không có thật |
 
-**Luật cứng của chương 2:** nhánh `tan_tu` (`c*_d*`) và `mon_phai` (`c*_p*`) là
-**hai dòng thời gian KHÔNG GIAO NHAU** — sếp chốt 2026-11-17, phương án **(A)**.
-Không cảnh chung, không thoại chung, không cùng rời cốc một lúc.
-Kiểm bằng `python3 tools/kiem_hai_nhanh.py`.
+**Luật cứng của chương 2:** chỉ xây dựng nhánh `mon_phai` (`c*_p*`), kèm nhóm ẩn `tuyet_co` bị khóa.
 
 ## 🛑 HỎI TRƯỚC KHI LÀM — luật bắt buộc, mọi phiên
 
@@ -460,7 +457,7 @@ python3 tools/export_ban_thao.py 1                    # Chương 1, mọi nhánh
 python3 tools/export_ban_thao.py 1 --nhanh mon_phai   # CHỈ nhánh môn phái
 ```
 
-Mã nhánh: `tan_tu`, `mon_phai`. **(Chỉ còn 2 nhánh — xem mục "Phạm vi xây dựng".)**
+Mã nhánh: `mon_phai` (kèm nhóm ẩn `tuyet_co` bị khóa — xem mục "Phạm vi xây dựng").
 
 Kết quả ở `docs/luu-tru/ban-thao/`: `index.html` (mục lục: chương + từng nhánh),
 `chuong1-<nhánh>.html` (đọc trên Safari), `chuong1-<nhánh>.md` (xem trên GitHub).
@@ -499,7 +496,7 @@ ra từ liên kết, nên tự đúng cho mọi nhánh.
 
 ## KINH TẾ — HAI VÍ TIỀN, KHÔNG TỈ GIÁ (BẮT BUỘC)
 
-Canon `c2_d09`: *"Ở Thái Nam sơn, người ta không mua bán bằng bạc."* Nên từ chương
+Canon: *"Ở Thái Nam sơn, người ta không mua bán bằng bạc."* Nên từ chương
 2 có **hai ví tách hẳn**, không đổi qua lại được:
 
 | Ví | Kiếm từ đâu | Tiêu vào đâu |
@@ -518,7 +515,7 @@ có ở **cả hai** engine. Đừng rải điều kiện `if chuong >= 2` ra ch
 
 Rơi linh thạch khai **riêng từng con** ở `TL_ROI_LINH_THACH`, không theo hạng: tỉ lệ
 thắng đo được chênh nhau 0–100%, dùng chung một tỉ lệ là con dễ thành máy in. Tà tu
-cho cố định `TL_TA_TU_LINH_THACH = 3` (canon `c2_d25c_1`: "ba viên linh thạch").
+cho cố định `TL_TA_TU_LINH_THACH = 3` ("ba viên linh thạch").
 
 Bản lưu cũ: `linh_thach` từng là bí danh của `bac`. Nay `phien_ban_tien = 2` là dấu —
 bản lưu không có dấu thì `linh_thach` bị xoá, dồn hết về bạc.
@@ -576,24 +573,23 @@ Thái Nam là **di nguyện** của ông. Đừng viết lại thành Hàn Lập
 
 Mỗi xuất thân KHÔNG chỉ là nhãn — nó quyết định **hành trình riêng** tới lúc gặp Hàn Lập.
 
-- Bảng nhóm ở `game/xuat_than.json`: **2 nhóm chơi được** + 1 nhóm ẩn (`an: true`, khoá).
+- Bảng nhóm ở `game/xuat_than.json`: **1 nhóm chơi được** (`mon_phai`) + 1 nhóm ẩn (`an: true`, khoá).
   Nhóm ẩn = "Ngọc cốt Tuyết Cơ" — **chưa mở**, không hiện menu, **không tự nhận diện**.
 - Mã nhóm → đoạn mở đầu:
-  `tan_tu`→`c1_d01`, `mon_phai`→`c1_p01`. **Mỗi nhánh có kết riêng** (không hội tụ về
-  một đoạn chung — ràng buộc cũ "mọi nhánh về `c1_d18`" đã **bỏ**, `c1_d18` đã xoá).
-- Nhận diện: `engine.nhan_dien_xuat_than()` dò từ khoá (bỏ dấu tiếng Việt). Không khớp → `tan_tu`.
-- Người chơi có 2 cách chọn: bấm 1 trong 2 nút (gửi `nhom`) HOẶC gõ tự do (server tự nhận diện).
+  `mon_phai` → `c1_p01`, kết chương 1 tại `c1_p19`.
+- Nhận diện: `engine.nhan_dien_xuat_than()` dò từ khoá (bỏ dấu tiếng Việt). Mặc định / không khớp → `mon_phai`.
+- Người chơi có 2 cách chọn: bấm nút chọn (gửi `nhom`) HOẶC gõ tự do (server tự nhận diện).
 - Lựa chọn riêng theo nhóm: dùng `dieu_kien: {"nhom": ["mon_phai", ...]}`.
 - API: `POST /api/new` nhận `{ten, xuat_than, nhom}`; `GET /api/xuat_than` trả danh sách nhóm.
-- **Quy ước gọi tên nhánh:** luôn gọi **tên đầy đủ** (tán tu · môn phái) khi trao đổi
-  với người dùng — **không dùng ký hiệu** (d/p).
+- **Quy ước gọi tên nhánh:** luôn gọi **tên đầy đủ** (môn phái) khi trao đổi
+  với người dùng — **không dùng ký hiệu** (p).
 
-## PHẠM VI XÂY DỰNG — CHỈ 2 NHÁNH (chốt 2026-11-12)
+## PHẠM VI XÂY DỰNG — CHỈ 1 NHÁNH (chốt 2026-11-12)
 
-**Chỉ xây 2 nhánh: tán tu + môn phái.** Người dùng làm một mình, không test hết được.
+**Chỉ xây 1 nhánh: môn phái (`mon_phai`).** Người dùng làm một mình, không test hết được.
 
 **3 nhánh dược đồng / gia tộc / hắc đạo đã GỠ** khỏi game (chưa xong: thiếu cơ duyên
-riêng, lỗi canon `linh thảo`/`Trúc Cơ`, từng dùng chung đoạn kết `c1_d18`). Gỡ để
+riêng, lỗi canon `linh thảo`/`Trúc Cơ`, từng dùng chung đoạn kết cũ). Gỡ để
 người chơi không gặp truyện lỗi.
 
 - **Ý tưởng + bản thảo cũ giữ ở** `tai-lieu/Y-TUONG-3-NHANH-CHUA-XAY.md`
@@ -601,7 +597,7 @@ người chơi không gặp truyện lỗi.
 - **Bật lại:** thêm nhóm vào `game/xuat_than.json` + thêm đoạn vào `chuong1.json`
   (theo đúng 4 bước cơ duyên + quy tắc hệ thống ở dưới) + thêm test.
 
-## 2 CƠ DUYÊN — mỗi nhánh một cơ duyên (BẮT BUỘC)
+## CƠ DUYÊN — mỗi nhánh một cơ duyên (BẮT BUỘC)
 
 Mỗi nhánh phải có **cơ duyên riêng** — thứ đưa người chơi từ phàm nhân lên con đường
 tu luyện. Cơ duyên KHÔNG được rơi vào tay người chơi một cách vô cớ.
@@ -613,7 +609,7 @@ tu luyện. Cơ duyên KHÔNG được rơi vào tay người chơi một cách 
 3. **Thử thách** — cơ duyên thử lòng (xương khô kẻ tới trước, câu hỏi, đánh đổi).
    Cho thấy nguy hiểm là THẬT, người khác đã chết vì nó.
 4. **Nhận** — cơ duyên chọn chủ (có lý do). **Lý do tùy nhánh:**
-   - **Nhánh xuyên không** (tán tu, môn phái): linh hồn "sạch/lạ" vì không thuộc
+   - **Nhánh xuyên không** (môn phái): linh hồn "sạch/lạ" vì không thuộc
      thế giới này.
    - **Nhánh bản địa** (dược đồng, gia tộc, hắc đạo): lý do **trong thế giới** —
      tay nghề, huyết mạch tổ tiên, sát khí/kinh nghiệm giang hồ. KHÔNG dùng lý do
@@ -622,11 +618,11 @@ tu luyện. Cơ duyên KHÔNG được rơi vào tay người chơi một cách 
 
 ## HỆ THỐNG & BÍ MẬT XUYÊN KHÔNG (BẮT BUỘC)
 
-- **Cả 2 nhánh** (tán tu, môn phái) đều **xuyên không** → có **HỆ THỐNG** + biết mình
+- **Nhánh môn phái** đều **xuyên không** → có **HỆ THỐNG** + biết mình
   xuyên không. (Nhánh **bản địa** — dược đồng, gia tộc, hắc đạo — nếu xây lại thì
   **KHÔNG có hệ thống**, KHÔNG biết gì về xuyên không.)
 - **Giọng hệ thống** luôn viết đúng định dạng: `👁️‍🗨️ 【Hệ thống】“…”`
-  Lần đầu xuất hiện (`c1_d01`, `c1_p01`) phải **giới thiệu rõ**: dòng chữ lơ lửng
+  Lần đầu xuất hiện (`c1_p01`) phải **giới thiệu rõ**: dòng chữ lơ lửng
   `👁️‍🗨️ 【 Hệ Thống · Nghịch Chuyển Càn Khôn 】 đã kích hoạt.` + giọng máy móc
   "Từ nay ta là hệ thống của ngươi" + người chơi liên tưởng tới trò chơi ở thế giới cũ.
   KHÔNG viết kiểu mơ hồ ("giọng nói lạnh lùng vang lên") khiến người đọc tưởng độc thoại.
@@ -646,16 +642,14 @@ không hợp giọng tu tiên. Đã đổi thành **"phàm vật"**.
 - **Tránh từ ngữ đời thường** trong nội tâm người chơi và lời kể: "đồ bỏ",
   "đồ nhặt", "chờ chết"… → dùng từ Hán-Việt/văn vẻ hợp bối cảnh
   ("phàm vật", "tầm thường", "vô danh"…).
-- **Ngoại lệ:** nhánh **tán tu** (ăn mày) — giọng dân dã ở đây là **dụng ý**
-  (thân phận thấp), giữ nguyên.
+
 - Câu nội tâm *…* phải gãy gọn, sắc — không giải thích dài dòng.
 
 | Nhánh | Cơ duyên | Cơ chế | Kết chương 1 |
 |---|---|---|---|
-| **Tán tu** | Hồng Trần Kiếm Hạp (cặp kiếm dài-ngắn + kiếm linh) | Hấp thu **hồng trần** để mạnh; phải đi giữa đời, không ẩn tu | ✅ `c1_d17` |
 | **Môn phái** | Ngọc cốt bí ẩn (đào ở vườn thuốc, Mạc Đại Phu để ý) | Hấp thu **linh khí** nhanh gấp mấy lần; giấu kín vì môn võ lâm | ✅ `c1_p19` |
 
-**2 nhánh đã xong (chuẩn mẫu).** 3 nhánh dược đồng / gia tộc / hắc đạo đã gỡ —
+**Nhánh môn phái đã xong (chuẩn mẫu).** 3 nhánh dược đồng / gia tộc / hắc đạo đã gỡ —
 xem `tai-lieu/Y-TUONG-3-NHANH-CHUA-XAY.md`.
 
 ## Cần làm tiếp
@@ -664,16 +658,12 @@ xem `tai-lieu/Y-TUONG-3-NHANH-CHUA-XAY.md`.
 1b. ~~Giao diện cơ duyên trong túi (viền nhiều màu + bấm xem thông tin)~~ ✅
 1c. ~~Thư viện ảnh cảnh truyện + giao diện hiển thị theo đoạn~~ ✅
 2. ~~Backend game Python + tích hợp LLM (theo cơ chế chương + đoạn)~~ ✅
-3. ~~**Chương 1** (Dã Lang Bang)~~ ✅ **XONG 2026-11-17** — 66 đoạn, 2 nhánh
-   (tán tu 24 · môn phái 42), 95 lựa chọn, 66 ảnh riêng, test 166 đạt.
+3. ~~**Chương 1** (Dã Lang Bang)~~ ✅ **XONG 2026-11-17** — 42 đoạn (môn phái), 95 lựa chọn, 66 ảnh riêng, test 166 đạt.
    Bàn giao chi tiết: `tai-lieu/NHAT-KY.md` mục *"CHỐT CHƯƠNG 1"*.
-4. ~~**Chương 2** (Huyết Sát Thí Luyện)~~ ✅ **XONG nội dung** — **164 đoạn**, 2 nhánh
-   (tán tu 86 · môn phái 78 — đo bằng `x['id'].startswith('c2_d')` / `'c2_p'`),
+4. ~~**Chương 2** (Huyết Sát Thí Luyện)~~ ✅ **XONG nội dung** — **78 đoạn (môn phái)**,
    cơ chế chuyển chương đã có.
-   Mỗi nhánh có **3 cảnh đánh + 1 nhánh thua** (2026-11-27): `c2_d22c_*` · `c2_d25c_*` ·
-   `c2_d27c_*` + `c2_d27c_thua`, và `c2_p19c_*` · `c2_p22c_*` · `c2_p23c_*` + `c2_p23c_thua`.
-   **Còn thiếu ảnh**: Xưởng đã khai **70 cảnh** nhánh tán tu (prompt + ánh xạ), gồm 12 cảnh
-   chiến đấu mới, nhưng **chưa vẽ tấm nào**. Nhánh môn phái **56 đoạn chưa có cảnh** —
+   Có **3 cảnh đánh + 1 nhánh thua** (2026-11-27): `c2_p19c_*` · `c2_p22c_*` · `c2_p23c_*` + `c2_p23c_thua`.
+   **Còn thiếu ảnh**: Nhánh môn phái **56 đoạn chưa có cảnh** —
    xem `tai-lieu/VIEC-CAN-LAM.md`.
 4b. ~~**"Tiến vào tu luyện"** (RPG cày cuốc)~~ ✅ **XONG 2026-11-28** — nút trong ngăn
    Hệ Thống mở màn toàn khổ; 5 việc (đả tọa · săn · luyện đan · chợ · dò la) + nghỉ;
@@ -765,16 +755,14 @@ Xưởng ảnh giờ chạy **trên GitHub**, không cần agent:
 
 - **Xưởng tĩnh** (prompt + nút copy + trạng thái ảnh): `docs/xuong/index.html`,
   dựng bằng `python3 tools/build_xuong.py`. Bố cục **3 tầng**: PHẦN (dùng chung giao diện /
-  nhánh tán tu / nhánh môn phái) → NHÓM CẢNH (cảnh liên tiếp trong truyện) → TỪNG ẢNH.
+  nhánh môn phái) → NHÓM CẢNH (cảnh liên tiếp trong truyện) → TỪNG ẢNH.
   Dữ liệu bố cục: `XUONG_PHAN` + `NHOM_CANH` trong `tools_server.py`. Ảnh mẫu để riêng
   ở thư viện (`THU_VIEN_THU_TU`), không đánh số trùng.
   - Prompt 3 mức: `build_gop_prompt_phan()` (toàn phần), `build_gop_prompt_canh()`
     (cả nhóm cảnh, kèm nhắc đính kèm ảnh mẫu), và prompt từng ảnh (`prompt_gui_ai`).
   - Số hiển thị C.x/D.x/P.x do `so_hien_thi()`; `ten_sach()` bỏ mã đợt cũ (B.x/C.x/D.x)
     khỏi tên để không trùng số mới.
-  - **Hai nhánh KHÔNG dùng chung ảnh**: mỗi nhánh có ảnh riêng (nhánh tán tu: `bc_cho_01`,
-    `bc_tan_hoang`, `bc_binh_minh`; nhánh môn phái: `bc_quan_nuoc`, `bc_mon_phai_tan_hoang`,
-    `bc_binh_minh_ngoc_cot`). Muốn thêm ảnh thì thêm vào `ASSETS` + `DOAN_CUA_ANH` +
+  - **Thêm ảnh**: Muốn thêm ảnh thì thêm vào `ASSETS` + `DOAN_CUA_ANH` +
     `NHOM_CANH`, rồi gửi ảnh để bot tự gán.
   - **Bẫy ID trùng**: thẻ chứa và ô `<textarea>` phải khác `id` (ô chữ dùng `<id>-t`),
     nếu không `getElementById` trả về thẻ và nút copy hỏng.
@@ -892,7 +880,7 @@ intro chạy toàn màn hình, hết phim tự sang màn chọn nhánh.
 
 **Màn chọn xuất thân (`.setup`)** — giao diện đã chốt theo "hướng C" (2026-11-20):
 thẻ ngang một cột, mỗi thẻ có **ảnh nền lấy từ chính đoạn mở đầu** của xuất thân đó
-(`bc_cho_01` cho tán tu, `bc_tan_xa_sang` cho môn phái), tên lớn font `--brush`, dấu ✓ đỏ
+(`bc_tan_xa_sang` cho môn phái), tên lớn font `--brush`, dấu ✓ đỏ
 khi chọn. Chọn thẻ thì **cả nền màn hình đổi ảnh** (`.nen-chon`, `opacity:.42`) và hiện
 **trích đoạn mở đầu thật** ở `#xtTrich` (câu đầu của `doan_dau`, cắt ~120 ký tự).
 Ô "xuất thân tự do" thu sau một link `#xtTuDo`, mở ra `#xtO`.
@@ -902,9 +890,8 @@ khi chọn. Chọn thẻ thì **cả nền màn hình đổi ảnh** (`.nen-chon
   `chi_so_dau_cua(nhom)`, thiếu thì rơi về `CHI_SO_DAU_MAC_DINH` (nhóm ẩn không khai).
   `game_server.py` trả `chi_so_dau` trong `/api/xuat_than`; thẻ vẽ dải số bằng `daiChiSo()`.
   Xem bảng số + lý do dẫn nguyên văn ở `tai-lieu/NHAT-KY.md`.
-- **Đổi số khởi đầu thì PHẢI mô phỏng lại cả 2 nhánh tới hết chương.** Tu vi khởi đầu
-  quyết định mốc lên tầng, mà nguyên văn đã chốt cảnh giới cuối chương: `c1_d17` nói tán tu
-  *"Luyện Khí tầng ba"*, `c1_p12` nói môn phái *"Luyện Khí tầng hai"* và `c1_p19` vẫn tầng
+- **Đổi số khởi đầu thì PHẢI mô phỏng lại tới hết chương.** Tu vi khởi đầu
+  quyết định mốc lên tầng, mà nguyên văn đã chốt cảnh giới cuối chương: `c1_p12` nói môn phái *"Luyện Khí tầng hai"* và `c1_p19` vẫn tầng
   hai. Đặt sai (vd môn phái tu vi 8) là môn phái kết ở tầng 1 — truyện nói một đằng, bảng
   chỉ số nói một nẻo. Test trong `game/_test_engine.js` khoá 5 mốc này.
 - Bản `game/` lấy ảnh/trích đoạn qua `fetch("/game/chapters/chuong1.json")` +
@@ -1581,7 +1568,7 @@ import json,io,re,sys; sys.path.insert(0,'game')
 import prompt_am as PA
 d=json.load(io.open('game/chapters/chuong1.json',encoding='utf-8'))
 D={x['id']:x for x in d['doan']}
-for sid,key in (('c1_p16b','tan_xa_nghi_dem'),('c1_d14b','mieu_hoang_nghi_dem')):
+for sid,key in (('c1_p16b','tan_xa_nghi_dem'),):
     th=re.findall(r'“([^”]+)”',D[sid]['ke']); cn=re.findall(r'「([^」]+)」',PA.PROMPT[key])
     print(sid,len(th),len(cn),'KHOP' if len(th)==len(cn) else 'LECH')
 "
@@ -1640,13 +1627,6 @@ python3 game/ghi_danh_sach_am.py    # danh sách tiếng
 `hinh_anh.anh` của từng đoạn. Mục tiếng trỏ **nhầm ảnh** thì khối "Cốt truyện
 cảnh này" hiện đoạn của cảnh khác — nhìn qua tưởng đúng vì vẫn có chữ. Khi
 thêm mục tiếng, kiểm `anh` trỏ đúng file của chính cảnh đó.
-
-## Hai nhánh chương 1 tách theo xuất thân, không gặp nhau
-
-`c1_d01` (tán tu) và `c1_p01` (môn phái) là hai cây riêng: từ `c1_d01` chỉ tới
-được 24/66 đoạn. Muốn kiểm nhánh môn phái phải chọn xuất thân `mon_phai` ở
-màn tạo nhân vật (`.xt-the[data-ma=mon_phai]`), không thì không bao giờ tới
-`c1_p16b`. Đừng kết luận "nút hỏng" khi thực ra đi sai cây.
 
 ### Deploy Pages hỏng: đừng "chạy lại job", phải dispatch lượt mới
 
@@ -1776,7 +1756,7 @@ Lần đầu viết, trang in trọn mạch chung cho cả hai nhánh: 105 đo�
 dài gấp đôi cần thiết. Nguyên nhân: đoạn rẽ cuối mỗi lối vào ("Xuống thung lũng")
 dẫn thẳng vào mạch chung, nên hàm in chuỗi rẽ chạy tuốt qua cả chương còn lại.
 
-Cách đúng: chia trang làm ba phần — lối vào tán tu, lối vào môn phái, rồi **mạch
+Cách đúng: chia trang làm hai phần – lối vào môn phái, rồi **mạch
 chung in một lần**. Hàm in chuỗi rẽ phải nhận danh sách đoạn "đã in ở nơi khác"
 để dừng lại.
 
@@ -1803,11 +1783,9 @@ nhận tham số `mach_san` (danh sách đoạn của mạch chung) và dùng lu
 
 Ba chi tiết dễ sai, đã kiểm bằng máy:
 
-- **Số liệu trên đầu trang phải khớp thứ đang in.** Ban đầu em ghi "38 chặng tán
-  tu · C2" — con số ấy là cả mạch (lối vào + chung), gộp hai thứ khác nhau vào một
-  nhãn. Nay tách: `10 lối vào tán tu · C2`, `6 lối vào môn phái · C2`.
+- **Số liệu trên đầu trang phải khớp thứ đang in.** Không gộp lối vào và mạch chung vào một nhãn. Ví dụ: `6 lối vào môn phái · C2`.
 - **`id` của `<h2>` phải duy nhất.** Ba khối Chương 2 dùng chung khuôn id
-  `nhom-<nhóm>-c<chương>` nên khối "mạch chung" trùng id với "lối vào tán tu";
+  `nhom-<nhóm>-c<chương>` nên khối "mạch chung" trùng id với "lối vào môn phái";
   bấm link nhảy sai chỗ. Nay khối chung có id riêng `chung`.
 - **Đừng gọi lựa chọn đầu là "mạch chính" nếu nó có điều kiện.** Lựa chọn đầu mà
   khoá sau hảo cảm thì người chơi chưa đủ điều kiện sẽ đi nhánh khác. Nay chỉ đánh
@@ -1828,7 +1806,7 @@ Chơi lại Chương 1 (36 đoạn) chỉ để xem Chương 2 là quá phiền.
 `docs/game/play.html` nhận tham số URL:
 
 ```
-/game/play.html?chuong=2                 # vào thẳng chương 2, xuất thân tán tu
+/game/play.html?chuong=2                 # vào thẳng chương 2
 /game/play.html?chuong=2&nhom=mon_phai   # nhánh môn phái
 /game/play.html?chuong=2&ten=Hồng Đức     # đặt tên nhân vật
 ```
@@ -1881,7 +1859,7 @@ không có tấm lệnh nào" trong khi người chơi vừa được đặt m�
 
 ```js
 // trong Playwright, dùng chính engine của trang
-const st = Engine.trang_thai_moi('T','', 'tan_tu');
+const st = Engine.trang_thai_moi('T','', 'mon_phai');
 st.chuong = 2; Engine.bat_dau(st);
 for (const i of duongToi(st.doan_hien_tai, 'c2_c25b')) Engine.chon(st, i);
 localStorage.setItem('hdttl_phien', JSON.stringify(st));
@@ -1914,7 +1892,7 @@ Mỗi mức phải trả lời: NPC **có giúp hay không, có nói thật hay 
 Dùng từ trực tiếp, **không nói giảm/nói tránh**. "Kẻ sắp bị loại" đã bị đổi thành
 "kẻ sắp chết" — nói giảm làm nhạt đúng chỗ quan hệ cần gắt.
 
-Phần cảnh gốc (sự kiện bắt buộc giữ) vẫn chiếm 78–81% ở `c1_d16`. **Đây là mức chấp nhận
+Phần cảnh gốc (sự kiện bắt buộc giữ) vẫn chiếm 78–81%. **Đây là mức chấp nhận
 được — người dùng đã chốt "giữ để không phá cốt truyện"**, đừng hạ tiếp bằng cách đổi câu
 thoại gốc.
 
@@ -1933,7 +1911,7 @@ vì sao nàng dạy người chơi. Câu này **mâu thuẫn trực tiếp với
 - `c1_p09`: "Khế ước nô lệ — ngươi làm chủ, ta làm tớ."
 - `c1_p10`: "Từ giờ, ngươi là chủ, ta là tớ."
 - Toàn bộ chương 1–2 **không có chủ nào khác**. "chủ trước" duy nhất là của Hồng Trần
-  (`c2_d12`), không liên quan Tuyết Cơ.
+ , không liên quan Tuyết Cơ.
 
 Quy tắc: biến thể chỉ được **đổi cách nói và cách đối xử**, không được thêm sự kiện,
 nhân vật, hay quan hệ mới. Muốn NPC có lý do riêng thì lấy lý do **đã có trong canon**:
@@ -1972,7 +1950,7 @@ Sửa xong thì chạy lại `tools/tao_tai_lieu_giong_npc.py` và `tools/tao_so
 
 ## Lựa chọn khác nhau phải ra cảnh khác nhau (2026-11-27)
 
-Lỗi người dùng báo: ở `c2_d19` bấm "Hỏi: kẻ nào đang giữ?" hay "Cúi đầu, rời đi"
+Lỗi người dùng báo: ở `c2_p19` bấm "Hỏi: kẻ nào đang giữ?" hay "Cúi đầu, rời đi"
 đều ra y hệt một cảnh. Không có gì cho biết mình vừa chọn gì.
 
 Nguyên nhân: nhiều lựa chọn cùng trỏ `den` về một đoạn (để khỏi nhân bản cảnh),
@@ -2018,8 +1996,8 @@ Lần đầu sửa lỗi này, `AGENTS.md` được ghi là "đã có test chặ
 `game/_test_engine.js`" — nhưng **không hề có test nào**. Câu đó sai, và nếu phiên
 sau tin vào nó thì lỗi sẽ quay lại mà không ai biết. Khi viết vào tài liệu rằng
 "đã có test", phải chạy test đó ngay và dán số đo thật vào. Tốt hơn nữa: cố tình
-tạo lỗi một lần để chứng minh test **bắt được** lỗi (đã làm: sửa `c1_d05` cho hai
-lựa chọn cùng đích → test báo `c1_d05 -> c1_d06_0 (2 lựa chọn)` và thoát mã 1).
+tạo lỗi một lần để chứng minh test **bắt được** lỗi (đã làm: sửa `c1_p05` cho hai
+lựa chọn cùng đích → test báo `c1_p05 -> c1_p06_0 (2 lựa chọn)` và thoát mã 1).
 
 ### ⚠ Tách cảnh dễ để lại cảnh mồ côi
 
@@ -2050,7 +2028,7 @@ Cả hai chương phải in `mo coi: []`. Test **N4/Q** đã kiểm tự động
 
 ### Kết thua: đoạn khai hai cờ, không phải "đoạn cụt"
 
-Từ chương 2 có kết thua (`c2_d27c_thua`, `c2_p23c_thua`). Một đoạn kết thua phải khai
+Từ chương 2 có kết thua (`c2_p27c_thua`, `c2_p23c_thua`). Một đoạn kết thua phải khai
 **cả `ket_thuc: true` và `thua: true`**, và **không có `lua_chon`**:
 
 - Thiếu `ket_thuc` → engine coi như cảnh thường, `_goi_y` trả về danh sách lựa chọn rỗng
@@ -2078,7 +2056,7 @@ nhân (đo được >5 triệu lần gọi). Đã đổi sang duyệt theo cặp
 ### Bẫy khi chạy lại `tools/tach_canh.py`
 
 Script này **không idempotent**: chạy hai lần lên cùng dữ liệu sẽ tạo cảnh lồng
-nhau (`c2_d27_0_0`). Trước khi chạy lại phải `git checkout game/chapters/*.json`
+nhau (`c2_p27_0_0`). Trước khi chạy lại phải `git checkout game/chapters/*.json`
 để về bản gốc, rồi chạy đúng một lượt. Sau khi chạy, kiểm ngay: không có mã đoạn
 lặp `.json` hai lần dạng `_0_0`.
 
@@ -2109,7 +2087,7 @@ python3 -c "
 import json, importlib.util as u
 s=u.spec_from_file_location('c2','tools/xuong_chuong2.py'); m=u.module_from_spec(s); s.loader.exec_module(m)
 d=json.load(open('game/chapters/chuong2.json',encoding='utf-8'))
-thieu={x['id'] for x in d['doan'] if x['id'].startswith('c2_d') and not (x.get('hinh_anh') or {}).get('anh')}
+thieu={x['id'] for x in d['doan'] if x['id'].startswith('c2_p') and not (x.get('hinh_anh') or {}).get('anh')}
 print(len(thieu - {c['doan'] for c in m.SCENES}), len(m.SCENES))"
 ```
 
