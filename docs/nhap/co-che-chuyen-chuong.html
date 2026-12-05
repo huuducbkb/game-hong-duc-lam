@@ -63,7 +63,7 @@
        dùng mã này, cả hai đều là đoạn kết:</p>
     <table>
       <tr><th>Đoạn</th><th>Nhánh</th><th>Lựa chọn</th></tr>
-      <tr><td><code>c1_d17</code></td><td>tán tu</td><td>“Khép lại Chương 1” → <code>__ket_thuc__</code></td></tr>
+
       <tr><td><code>c1_p19</code></td><td>môn phái</td><td>“Khép lại Chương 1” → <code>__ket_thuc__</code></td></tr>
     </table>
     <div class="hop">
@@ -145,10 +145,10 @@ function sang_chuong(state, so) {
               Chương 2 xong sẽ hiện sai. Phải đổi thành theo <code>state.chuong</code>.</td></tr>
       <tr><td><code>engine.py:194</code><br><code>engine.js:179</code></td>
           <td><code>_doan()</code> lấy đoạn đầu qua <code>doan_dau_cua(nhom)</code>, mà trường này trong
-              <code>xuat_than.json</code> đang trỏ <code>c1_d01</code> / <code>c1_p01</code>. Cần bảng
+              <code>xuat_than.json</code> đang trỏ <code>c1_p01</code>. Cần bảng
               <b>đoạn đầu theo từng chương</b>, đừng sửa đè lên giá trị của chương 1.</td></tr>
       <tr><td><code>xuat_than.json</code></td>
-          <td>Thêm <code>doan_dau_theo_chuong: {"2": {"tan_tu": "c2_d01", "mon_phai": "c2_p01"}}</code>.
+          <td>Thêm <code>doan_dau_theo_chuong: {"2": {"mon_phai": "c2_p01"}}</code>.
               Giữ <code>doan_dau</code> cũ để chương 1 không đổi hành vi.</td></tr>
       <tr><td><code>docs/game/play.html:2500</code></td>
           <td>Chỉ <code>fetch("du-lieu/chuong1.json")</code>. Phải nạp thêm chương 2 — và nạp <b>lười</b>
