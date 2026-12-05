@@ -2272,9 +2272,19 @@ function esc(s) {
 function dinhDang(p) {
   return esc(p).replace(/\*([^*]+)\*/g, '<em class="noi-tam">$1</em>');
 }
+function datAnhNho(img, ten, khiLoi) {
+  // Hiện bản thu nhỏ trước cho nhanh; nếu thiếu thì tự lùi về ảnh gốc.
+  const goc = "../assets/scene/" + ten;
+  img.onerror = function () {
+    img.onerror = khiLoi || null;
+    img.src = goc;
+  };
+  img.src = "../assets/scene/nho/" + ten;
+}
 function moAnhLon(nguon) {
-  const src = (nguon && nguon.src) || document.getElementById("sceneImg").src;
+  let src = (nguon && nguon.src) || document.getElementById("sceneImg").src;
   if (!src) return;
+  src = src.replace("/assets/scene/nho/", "/assets/scene/");
   document.getElementById("sceneLbImg").src = src;
   document.getElementById("sceneLb").classList.add("on");
 }
@@ -2287,9 +2297,8 @@ function hienThiAnh(kq) {
   const ha = kq.hinh_anh || {};
   const ten = ha.anh;
   if (!ten) { box.className = "scene-box"; img.removeAttribute("src"); cap.textContent = ""; return; }
-  img.onerror = () => { box.className = "scene-box"; };
+  datAnhNho(img, ten, () => { box.className = "scene-box"; });
   img.onclick = moAnhLon;
-  img.src = "../assets/scene/" + ten;
   box.className = "scene-box on";
   cap.textContent = kq.boi_canh || "";
   if (typeof doiCanhTieng === "function") doiCanhTieng(ten);
@@ -2771,7 +2780,7 @@ function moCoDuyen(v) {
   else { tt.style.display = "none"; }
   const anh = $("#cdAnh");
   if (anh) {
-    if (v.anh) { anh.src = "../assets/scene/" + v.anh; anh.style.display = "block"; anh.onclick = () => moAnhLon(anh); }
+    if (v.anh) { datAnhNho(anh, v.anh, () => { anh.style.display = "none"; }); anh.style.display = "block"; anh.onclick = () => moAnhLon(anh); }
     else { anh.removeAttribute("src"); anh.style.display = "none"; }
   }
   $("#cdMoTa").textContent = v.mo_ta || "Chưa rõ lai lịch.";

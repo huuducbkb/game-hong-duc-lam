@@ -23,8 +23,8 @@ try:
 except Exception:
     NEN = None
 ENV_PATH = f"{ROOT}/.env"
-UI_DIR = f"{ROOT}/assets/ui"
-SCENE_DIR = f"{ROOT}/assets/scene"
+UI_DIR = f"{ROOT}/docs/assets/ui"
+SCENE_DIR = f"{ROOT}/docs/assets/scene"
 FIELDS = ["OPENROUTER_API_KEY", "geminikey", "geminikey1", "geminikey2", "geminikey3"]
 
 # Khối chống nét vỡ — dùng CHUNG cho mọi prompt xưởng ảnh (cả mực đen lẫn điểm màu).
@@ -1558,10 +1558,10 @@ a{{color:#6fe0c0}}</style></head><body>
 
 
 def luu_anh(name: str, b64: str, dich_ten: str = "", key: str = "") -> str:
-    """Lưu ảnh upload (đã nén) vào assets/ và bản web docs/assets/.
+    """Lưu ảnh upload (đã nén) vào bản web docs/assets/.
 
-    - Ảnh cảnh (bc_/vt_/nv_) -> assets/scene/ + docs/assets/scene/
-    - Ảnh giao diện còn lại -> assets/ui/ + docs/assets/ui/
+    - Ảnh cảnh (bc_/vt_/nv_) -> docs/assets/scene/
+    - Ảnh giao diện còn lại -> docs/assets/ui/
     - Bản gốc (chưa nén) lưu vào assets/ui-orig/ hoặc assets/scene-orig/ (đã gitignore).
     - Nén theo game.nen_anh; thiếu Pillow thì lưu nguyên gốc.
 
@@ -1575,9 +1575,9 @@ def luu_anh(name: str, b64: str, dich_ten: str = "", key: str = "") -> str:
 
     la_canh = bool(re.match(r"^(bc_|vt_|nv_)", name))
     if la_canh:
-        dest, web, orig = SCENE_DIR, f"{ROOT}/docs/assets/scene", f"{ROOT}/assets/scene-orig"
+        dest, orig = SCENE_DIR, f"{ROOT}/assets/scene-orig"
     else:
-        dest, web, orig = UI_DIR, f"{ROOT}/docs/assets/ui", f"{ROOT}/assets/ui-orig"
+        dest, orig = UI_DIR, f"{ROOT}/assets/ui-orig"
 
     # Bản gốc để riêng (không commit), phòng khi cần nén lại.
     os.makedirs(orig, exist_ok=True)
@@ -1590,10 +1590,9 @@ def luu_anh(name: str, b64: str, dich_ten: str = "", key: str = "") -> str:
     if data is None:
         data = goc  # không nén được: vẫn lưu nguyên để không vỡ luồng
 
-    for folder in (dest, web):
-        os.makedirs(folder, exist_ok=True)
-        with open(os.path.join(folder, name), "wb") as f:
-            f.write(data)
+    os.makedirs(dest, exist_ok=True)
+    with open(os.path.join(dest, name), "wb") as f:
+        f.write(data)
     return name
 
 

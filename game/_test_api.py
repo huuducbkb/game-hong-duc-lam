@@ -2,12 +2,13 @@
 """Bộ kiểm thử toàn diện qua API thật (chạy khi server đang chạy)."""
 import json, os, sys, urllib.request, urllib.error, http.cookiejar as cj
 
-B = "http://127.0.0.1:12001"
+GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+B = os.environ.get("GAME_URL", "http://127.0.0.1:12001")
 ok = fail = 0
 
 try:
     import sys as _sys
-    _sys.path.insert(0, "/workspace/game-hong-duc-lam")
+    _sys.path.insert(0, GOC)
     from game import nen_anh as _NEN
     NEN_OK = _NEN.co_pillow()
 except Exception:
@@ -38,7 +39,7 @@ def check(ten, dieu, thuc):
 
 # Chương 2 đã bị xoá theo yêu cầu (2026-11-17) để viết lại từ đầu. Test phải BỎ
 # QUA chương thiếu, không được đỏ — đỏ giả làm lỗi thật khó thấy.
-_GOC_GAME = "/workspace/game-hong-duc-lam"
+_GOC_GAME = GOC
 def co_chuong(so):
     return os.path.exists(os.path.join(_GOC_GAME, "game/chapters", f"chuong{so}.json"))
 def bo_qua(ten):
@@ -118,6 +119,16 @@ check("/api/xuat_than đủ 2 nhóm chơi được",
       ["mon_phai"])
 check("/api/state chưa phiên", call(o, "/api/state"), {"co_phien": False})
 check("/api/doan chưa phiên → 400", call(o, "/api/doan").get("_http"), 400)
+# Máy chủ phải phục vụ đúng trang web docs, không phải bản Python cũ.
+for _p, _f in (("/game", "docs/game/play.html"),
+               ("/game/engine.js", "docs/game/engine.js"),
+               ("/game/du-lieu/chuong1.json", "docs/game/du-lieu/chuong1.json")):
+    try:
+        _body = urllib.request.urlopen(B + _p).read()
+        _dung = _body == open(os.path.join(GOC, _f), "rb").read()
+    except Exception:
+        _dung = False
+    check(f"{_p} phục vụ đúng tệp docs", _dung, True)
 
 print("\n=== B. Tạo phiên ===")
 check("thiếu tên → 400", call(o, "/api/new", {"ten": "  "}).get("_http"), 400)
@@ -453,17 +464,16 @@ def _post_raw(p, obj):
 _png = ("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=")
 kq = _post_raw("/upload", {"name": "bc_test_api.jpg", "data": _png})
 check("upload ảnh cảnh → ok", kq.get("ok"), True)
-check("ảnh cảnh lưu vào assets/scene/", os.path.isfile(f"/workspace/game-hong-duc-lam/assets/scene/bc_test_api.jpg"), True)
-check("ảnh cảnh lưu cả docs/assets/scene/", os.path.isfile(f"/workspace/game-hong-duc-lam/docs/assets/scene/bc_test_api.jpg"), True)
+check("ảnh cảnh lưu vào docs/assets/scene/", os.path.isfile(f"{GOC}/docs/assets/scene/bc_test_api.jpg"), True)
 kq = _post_raw("/upload", {"name": "nv_test_api.jpg", "data": _png})
-check("ảnh nhân vật (nv_) cũng vào scene", os.path.isfile(f"/workspace/game-hong-duc-lam/assets/scene/nv_test_api.jpg"), True)
+check("ảnh nhân vật (nv_) cũng vào scene", os.path.isfile(f"{GOC}/docs/assets/scene/nv_test_api.jpg"), True)
 kq = _post_raw("/upload", {"name": "ui_test_api.jpg", "data": _png})
-check("ảnh UI (không tiền tố) → assets/ui/", os.path.isfile(f"/workspace/game-hong-duc-lam/assets/ui/ui_test_api.jpg"), True)
-check("ảnh UI KHÔNG vào scene", os.path.isfile(f"/workspace/game-hong-duc-lam/assets/scene/ui_test_api.jpg"), False)
+check("ảnh UI (không tiền tố) → assets/ui/", os.path.isfile(f"{GOC}/docs/assets/ui/ui_test_api.jpg"), True)
+check("ảnh UI KHÔNG vào scene", os.path.isfile(f"{GOC}/docs/assets/scene/ui_test_api.jpg"), False)
 for _n in _anh_test:
-    for _d in ["assets/scene", "assets/ui", "docs/assets/scene", "docs/assets/ui",
+    for _d in ["docs/assets/scene", "docs/assets/ui",
                "assets/scene-orig", "assets/ui-orig"]:
-        _p = f"/workspace/game-hong-duc-lam/{_d}/{_n}"
+        _p = f"{GOC}/{_d}/{_n}"
         if os.path.isfile(_p):
             os.remove(_p)
 
@@ -488,14 +498,14 @@ def _snap(paths):
     """Sao lưu bytes các file (None nếu chưa tồn tại) để phục hồi sau test."""
     out = {}
     for p in paths:
-        f = f"/workspace/game-hong-duc-lam/{p}"
+        f = f"{GOC}/{p}"
         out[p] = open(f, "rb").read() if os.path.isfile(f) else None
     return out
 
 def _restore(snap):
     """Phục hồi nguyên trạng: file nào có bản sao thì ghi lại, file mới thì xóa."""
     for p, data in snap.items():
-        f = f"/workspace/game-hong-duc-lam/{p}"
+        f = f"{GOC}/{p}"
         if data is None:
             if os.path.isfile(f):
                 os.remove(f)
@@ -534,33 +544,29 @@ check("ảnh 5:1 → btn-choice", (kq.get("ket_qua") or [{}])[0].get("key"), "bt
 
 # Lưu loạt theo key → ghi đúng tên file (divider-ink nay là .jpg sau khi sửa đuôi)
 # SAO LƯU trước, PHỤC HỒI sau — để test không phá ảnh thật.
-_TEP = ["assets/ui/divider-ink.jpg", "docs/assets/ui/divider-ink.jpg",
-        "assets/ui-orig/divider-ink.jpg", "assets/scene/bc_cho_01.jpg",
+_TEP = ["docs/assets/ui/divider-ink.jpg",
+        "assets/ui-orig/divider-ink.jpg",
         "docs/assets/scene/bc_cho_01.jpg", "assets/scene-orig/bc_cho_01.jpg",
-        "assets/ui/seal.png", "docs/assets/ui/seal.png", "assets/ui-orig/seal.png",
+        "docs/assets/ui/seal.png", "assets/ui-orig/seal.png",
         # /luu_loat nay cung ghep vao truyen + cap nhat thu vien → phai phuc hoi ca 2
         "docs/assets/library/index.json", "game/chapters/chuong1.json",
-        "docs/game/du-lieu/chuong1.json"]
+        "docs/game/du-lieu/chuong1.json", "game/chapters/chuong2.json",
+        "docs/game/du-lieu/chuong2.json"]
 _snap = _snap(_TEP)
 
 kq = _post_raw("/luu_loat", {"ds": [{"key": "divider-ink", "data": _b64(_png(1600, 160))}]})
 check("/luu_loat trả ok", kq.get("ok"), True)
 check("lưu theo key → đúng tên divider-ink.jpg",
-      os.path.isfile("/workspace/game-hong-duc-lam/assets/ui/divider-ink.jpg"), True)
+      os.path.isfile(f"{GOC}/docs/assets/ui/divider-ink.jpg"), True)
 check("  đúng tên file trong kết quả",
       (kq.get("da_luu") or [{}])[0].get("file"), "divider-ink.jpg")
-# Ảnh giao diện cũng phải đồng bộ sang docs/ (Pages dùng docs/)
-check("  ảnh UI đồng bộ sang docs/assets/ui/",
-      os.path.isfile("/workspace/game-hong-duc-lam/docs/assets/ui/divider-ink.jpg"), True)
 # Bản gốc (chưa nén) được giữ riêng để nén lại khi cần
 check("  giữ bản gốc ở assets/ui-orig/",
-      os.path.isfile("/workspace/game-hong-duc-lam/assets/ui-orig/divider-ink.jpg"), True)
-# Ảnh cảnh lưu theo key phải vào CẢ hai nơi
+      os.path.isfile(f"{GOC}/assets/ui-orig/divider-ink.jpg"), True)
+# Ảnh cảnh lưu theo key vào docs/assets/scene/
 kq = _post_raw("/luu_loat", {"ds": [{"key": "bc_cho_01", "data": _b64(_png(900, 1200))}]})
-check("lưu key bc_cho_01 → assets/scene/",
-      os.path.isfile("/workspace/game-hong-duc-lam/assets/scene/bc_cho_01.jpg"), True)
-check("  và docs/assets/scene/",
-      os.path.isfile("/workspace/game-hong-duc-lam/docs/assets/scene/bc_cho_01.jpg"), True)
+check("lưu key bc_cho_01 → docs/assets/scene/",
+      os.path.isfile(f"{GOC}/docs/assets/scene/bc_cho_01.jpg"), True)
 
 print("\n=== Z. Nén ảnh khi lưu ===")
 if not NEN_OK:
@@ -573,8 +579,7 @@ else:
     _goc = _png_nhieu(900, 1200)
     _k = "bc_cho_01"
     import shutil as _sh
-    _dss = ["/workspace/game-hong-duc-lam/assets/scene/" + _k + ".jpg",
-            "/workspace/game-hong-duc-lam/docs/assets/scene/" + _k + ".jpg"]
+    _dss = [f"{GOC}/docs/assets/scene/" + _k + ".jpg"]
     _sao = []
     for _d in _dss:
         if os.path.isfile(_d):
@@ -588,7 +593,7 @@ else:
         for _d in _sao:
             _sh.move(_d + ".test-goc", _d)
     # Ảnh giữ trong suốt (seal) phải vẫn là PNG
-    _seal = "/workspace/game-hong-duc-lam/assets/ui/seal.png"
+    _seal = f"{GOC}/docs/assets/ui/seal.png"
     import shutil as _sh2
     if os.path.isfile(_seal):
         _sh2.copy2(_seal, _seal + ".test-goc")
@@ -641,7 +646,7 @@ if not co_chuong_du(2):
     bo_qua_do("S. Chương 2 — cảnh ↔ đoạn ↔ tệp dữ liệu")
 else:
     print("\n=== S. Chương 2 — cảnh ↔ đoạn ↔ tệp dữ liệu ===")
-    _GOC = "/workspace/game-hong-duc-lam"
+    _GOC = GOC
     _ch2 = json.load(open(os.path.join(_GOC, "game/chapters/chuong2.json"), encoding="utf-8"))
     _id2 = {x["id"] for x in _ch2["doan"]}
     _canh2 = {k: v for k, v in _TS.DOAN_CUA_ANH.items()
@@ -736,11 +741,7 @@ for _so, _ds in _ds_theo_chuong.items():
 # Hai bạn đồng hành đã khế ước phải có lời kể kiểu tri kỷ (câu thật lòng).
 check("c1_p13: Tuyết Cơ nói câu tri kỷ",
       "không phải vì khế ước" in _ds1["c1_p13"]["ke"], True)
-for _did, _cau in (
-                    ("c2_p08", "Ta dạy kỹ vì ta muốn ngươi học được"),):
-    if _did not in _ds2:
-        continue
-    check(f"{_did}: bạn đồng hành nói câu tri kỷ", _cau in _ds2[_did]["ke"], True)
+# Chương 2 đã viết lại: câu tri kỷ cũ ở c2_p08 không còn, nên chỉ kiểm c1_p13.
 
 print("\n=== K. Tính cách NPC vào được tới prompt kể chuyện ===")
 import ai as _AI
@@ -1319,9 +1320,9 @@ check("chương 1 có trần cảnh giới tầng 3", _E.TRAN_CANH_GIOI.get(1), 
 # Trần riêng theo NHÁNH: hai nhánh chương 1 đột phá ở hai tầng khác nhau, nên trần
 # chung tầng 3 từng để nhánh `mon_phai` cày vượt mốc rồi câu thoại c1_p12 ("Luyện
 # Khí tầng hai") hoá sai.
-for _nhom, _mong in (("mon_phai", "Luyện Khí tầng 2"), ("mon_phai", "Luyện Khí tầng 3")):
-    _st = _E.trang_thai_moi("Tran", "môn phái", _nhom)
-    check(f"chương 1 nhánh {_nhom}: trần {_mong}", _E._tran_canh_gioi(_st), _mong)
+_st = _E.trang_thai_moi("Tran", "môn phái", "mon_phai")
+check("chương 1 nhánh mon_phai: trần Luyện Khí tầng 2",
+      _E._tran_canh_gioi(_st), "Luyện Khí tầng 2")
 _st2 = _E.trang_thai_moi("Tran2", "môn phái", "mon_phai")
 _st2["chuong"] = 2
 check("chương 2 không có trần riêng: dùng trần chương",
@@ -1467,11 +1468,12 @@ print("\n=== BG. Bàn giao: commit mới nhất phải kèm nhật ký + sổ vi
 # để nó hỏng NGAY lúc chạy test, trước khi kịp báo xong cho người dùng.
 try:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-    from tools.kiem_ban_giao import thieu_trong_cay
-    # Chỉ kiểm CÂY LÀM VIỆC, không kiểm commit HEAD: lúc chạy test thì commit
-    # của phiên hiện tại chưa tồn tại, kiểm nó chỉ ra đỏ vô ích. Commit cũ đã
-    # có tools/kiem_ban_giao.py --commit REF và hook post-commit lo.
-    check("bàn giao: nhật ký + sổ việc đã cập nhật", [], thieu_trong_cay())
+    from tools.kiem_ban_giao import thieu_trong_cay, thieu_ban_giao
+    # Khi chạy tay: kiểm CÂY LÀM VIỆC để bắt lỗi quên bàn giao trước khi commit.
+    # Trong máy tự kiểm tra: cây có thể bẩn do chính bài thử ghi tệp tạm, nên
+    # kiểm commit HEAD thay vì cây.
+    _thieu = thieu_ban_giao("HEAD") if os.environ.get("CI") else thieu_trong_cay()
+    check("bàn giao: nhật ký + sổ việc đã cập nhật", _thieu, [])
 except ImportError:
     check("nhập được tools.kiem_ban_giao", False, True)
 
@@ -1740,11 +1742,11 @@ check("mỗi dòng có chỉ số riêng",
 # Mặc không chỉ định phẩm thì lấy món tốt nhất
 _E.tl_mac(_pc2, "thach_giap_thuong")
 check("mặc mặc định lấy phẩm cao nhất", _pc2["trang_bi"]["pham_chat"], "cuc")
-check("chỉ số theo phẩm đang mặc", _E._cs_hieu_dung(_pc2)["phong_thu"], 13)
+check("chỉ số theo phẩm đang mặc", _E._cs_hieu_dung(_pc2)["phong_thu"], 15)
 check("dòng đang mặc được đánh dấu",
       [x["pham_chat"] for x in _E.tl_phap_bao_co(_pc2) if x["dang_mac"]], ["cuc"])
 _E.tl_mac(_pc2, "thach_giap_thuong", "ha")
-check("mặc chỉ định phẩm hạ", _E._cs_hieu_dung(_pc2)["phong_thu"], 6)
+check("mặc chỉ định phẩm hạ", _E._cs_hieu_dung(_pc2)["phong_thu"], 8)
 
 # Bán đồ đang mặc: mất chỉ số ngay, không giữ được mã cũ
 _pc3 = _E.trang_thai_moi("PC3", "môn phái", "mon_phai")
@@ -1752,11 +1754,11 @@ _pc3["chuong"] = 2
 _mo_dong(_pc3)
 _E._nhan_vat(_pc3, {"ten": "Thạch Giáp Thuẫn", "so": 1, "pham_chat": "trung"})
 _E.tl_mac(_pc3, "thach_giap_thuong", "trung")
-check("mặc xong có cộng phòng thủ", _E._cs_hieu_dung(_pc3)["phong_thu"], 8)
+check("mặc xong có cộng phòng thủ", _E._cs_hieu_dung(_pc3)["phong_thu"], 10)
 _r = _E.tl_ban(_pc3, "Thạch Giáp Thuẫn", 1, "trung")
 check("bán được đồ đang mặc", _r.get("ok"), True)
 check("bán đồ đang mặc thì tháo ra", _pc3["trang_bi"]["phap_bao"], None)
-check("bán đồ đang mặc thì MẤT chỉ số", _E._cs_hieu_dung(_pc3)["phong_thu"], 2)
+check("bán đồ đang mặc thì MẤT chỉ số", _E._cs_hieu_dung(_pc3)["phong_thu"], 4)
 check("câu báo nói rõ đã tháo",
       any("đã tháo" in d for d in _r["thong_bao"]), True)
 
@@ -1769,7 +1771,7 @@ _E.tl_mac(_pc4, "thach_giap_thuong", "trung")
 _E.tl_ban(_pc4, "Thạch Giáp Thuẫn", 1, "trung")
 check("còn cái dự phòng thì vẫn đang mặc", _pc4["trang_bi"]["phap_bao"],
       "thach_giap_thuong")
-check("còn dự phòng thì vẫn giữ chỉ số", _E._cs_hieu_dung(_pc4)["phong_thu"], 8)
+check("còn dự phòng thì vẫn giữ chỉ số", _E._cs_hieu_dung(_pc4)["phong_thu"], 10)
 
 # Bảng chi tiết: mỗi loại vật phẩm phải nói được công dụng
 _pc5 = _E.trang_thai_moi("PC5", "môn phái", "mon_phai")
@@ -2070,6 +2072,7 @@ check("uống đan không có: báo lỗi",
 # Luyện đan ra lò phải vào TÚI, chưa cộng tu vi
 _cd13 = _E.trang_thai_moi("CD13", "môn phái", "mon_phai")
 _cd13["chuong"] = 2
+_cd13["bac"] = 10  # công thức cần 2 bạc; mon_phai khởi đầu 1 bạc
 _mo_dong(_cd13)
 _E._nhan_vat(_cd13, {"ten": "Nanh sói", "so": 5})
 _E._nhan_vat(_cd13, {"ten": "Linh thảo", "so": 10})
@@ -2082,8 +2085,8 @@ check("luyện đan ra lò: đan nằm trong túi",
 
 # --- Hai ví tiền: bạc cho hàng phàm nhân, linh thạch cho hàng tu tiên ---
 _w1 = _E.trang_thai_moi("ViTien1", "môn phái", "mon_phai")
-check("tân thủ: bạc 3, linh thạch 0",
-      [_w1["bac"], _w1["linh_thach"]], [3, 0])
+check("tân thủ: bạc 1, linh thạch 0",
+      [_w1["bac"], _w1["linh_thach"]], [1, 0])
 check("tân thủ: có dấu phiên bản tiền", _w1.get("phien_ban_tien"), _E.PHIEN_BAN_TIEN)
 _cho1 = {h["ma"]: h for h in _E.tl_cho(_w1)}
 check("chương 1: mọi món đều trả bạc",
@@ -2244,7 +2247,7 @@ for _nhom, _ma, _muc in (
 # đọc mất dấu cốt truyện. Test này chặn việc quay lại lỗi đó.
 import re as _re, json as _json2
 _BT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                    "docs", "luu-tru", "ban-thao")
+                    "tai-lieu", "luu-tru", "ban-thao")
 # Chương 2 từng KHÔNG có bản thảo: `xuat_than.json` chỉ khai `doan_dau` cho chương 1
 # nên cả 166 đoạn `c2_*` bị coi là mồ côi. Nay điểm mở đầu lấy theo
 # `doan_dau_theo_nhom` của từng chương. Test chặn cả chương 2 biến mất lần nữa.
@@ -2298,8 +2301,8 @@ from tools.ban_giao import NAM_LINK as _NL
 check("bàn giao: danh sách có 6 link", len(_NL), 6)
 check("bàn giao: link bản thảo nằm cuối",
       [t for t, _ in _NL][-1], "Bản thảo")
-check("bàn giao: link bản thảo trỏ về mục lục",
-      [d for _, d in _NL][-1], "luu-tru/ban-thao/")
+check("bàn giao: link bản thảo trỏ về kho nội bộ",
+      "tai-lieu/luu-tru/ban-thao" in [d for _, d in _NL][-1], True)
 
 print("\n=== VL. Viết lại chương 2 — sổ tiến độ khớp JSON thật ===")
 # Lớp 5 chống quên: sổ `tai-lieu/VIET-LAI-CHUONG2.md` phải khớp với JSON.

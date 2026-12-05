@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from du_lieu_am import THEO_MA, GIAY_MAC_DINH  # noqa: E402
 
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DS = ["docs/assets/am", "assets/am"]
+DS = ["docs/assets/am"]
 
 
 def bam(duong):

@@ -24,6 +24,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Đồng bộ dữ liệu chương từ game/ sang docs/
+        run: python3 tools/dong_bo_du_lieu.py
       - uses: actions/configure-pages@v5
         with:
           enablement: true
