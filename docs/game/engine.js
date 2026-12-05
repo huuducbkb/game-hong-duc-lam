@@ -28,7 +28,7 @@
 
   // Hai ví tiền tách hẳn. Chương 1 là chợ phàm nhân, chỉ biết bạc. Từ chương 2
   // người chơi bước vào Thái Nam Tiểu Hội — chợ của người tu, nơi canon nói rõ
-  // "không mua bán bằng bạc" (c2_d09): hàng phàm nhân vẫn trả bạc, còn đan dược,
+  // "không mua bán bằng bạc": hàng phàm nhân vẫn trả bạc, còn đan dược,
   // phù lục, pháp bảo và nguyên liệu trả linh thạch. Không có tỉ giá giữa hai ví —
   // linh thạch chỉ đến từ giết yêu thú, giết tà tu và bán đồ tu tiên.
   const PHIEN_BAN_TIEN = 2;
@@ -41,17 +41,17 @@
     hac_thu: [30, 1], hac_lang: [55, 2], thiet_giap: [55, 2], xich_vien: [65, 2],
     bach_lang_vuong: [100, 5], hac_xa_vuong: [100, 6],
   };
-  // Tà tu chết để lại túi — truyện đã ghi "ba viên linh thạch" (c2_d25c_1).
+  // Tà tu chết để lại túi — truyện đã ghi "ba viên linh thạch".
   const TL_TA_TU_LINH_THACH = 3;
 
   const TRAN_CANH_GIOI = { 1: "Luyện Khí tầng 3", 2: "Luyện Khí tầng 6" };
 
   // Chương 1 có hai nhánh kể chuyện, mỗi nhánh đột phá ở một tầng khác nhau:
-  // `mon_phai` đột phá tầng hai ở c1_p12 rồi khép chương ở tầng hai, `tan_tu` đột
-  // phá tầng ba ở c1_d10. Trần chung tầng ba từng để nhánh `mon_phai` cày vượt mốc
+  // `mon_phai` đột phá tầng hai ở c1_p12 rồi khép chương ở tầng hai
+  // Trần chung tầng ba từng để nhánh `mon_phai` cày vượt mốc
   // truyện, rồi tới c1_p12 câu thoại "Luyện Khí tầng hai" hoá sai.
   const TRAN_CANH_GIOI_THEO_NHOM = {
-    1: { mon_phai: "Luyện Khí tầng 2", tan_tu: "Luyện Khí tầng 3" },
+    1: { mon_phai: "Luyện Khí tầng 2" },
   };
 
   // Trần của lượt chơi: trần riêng của nhánh trước, rồi trần chương.
@@ -228,7 +228,7 @@
   const TL_SO_HIEP_TOI_DA = 30;
 
   // Người bạn đồng hành ra tay. Mỗi chương 2 lần, giết chắc một con.
-  // Tán tu → Kiếm Linh, môn phái → Tuyết Cơ (chương 2 viết hai nhánh riêng).
+  // môn phái → Tuyết Cơ (chương 2 viết hai nhánh riêng).
   const TL_BUFF_MOI_CHUONG = 2;
   const _TL_BUFF_TEN = { kiem_linh: "Kiếm Linh", tuyet_co: "Tuyết Cơ" };
 
@@ -557,7 +557,7 @@
   function buff_cua_minh(state) {
     const nhom = state.nhom_xuat_than || "";
     if (nhom === "mon_phai") return "tuyet_co";
-    if (nhom === "tan_tu") return "kiem_linh";
+    
     return null;
   }
 
@@ -1756,7 +1756,7 @@
         if (t.includes(_khong_dau(tk))) return n.ma;
       }
     }
-    return "tan_tu";
+    return "mon_phai";
   }
 
   function doan_dau_cua(nhom, so_chuong) {
@@ -1812,7 +1812,7 @@
     ten_nhan_vat = ten_nhan_vat || "";
     xuat_than = xuat_than || "";
     nhom = nhom || "";
-    if (!xuat_than.trim()) xuat_than = "tán tu vô danh";
+    if (!xuat_than.trim()) xuat_than = "đệ tử ngoại môn Thất Huyền Môn";
     const hop_le = new Set(ds_xuat_than().map((n) => n.ma));
     if (!hop_le.has(nhom)) nhom = nhan_dien_xuat_than(xuat_than);
     const dau = chi_so_dau_cua(nhom);
@@ -1893,7 +1893,7 @@
     const ch = load_chuong(state.chuong);
     let did = state.doan_hien_tai;
     if (did === null || did === undefined) {
-      const nhom = state.nhom_xuat_than || "tan_tu";
+      const nhom = state.nhom_xuat_than || "mon_phai";
       did = doan_dau_cua(nhom, state.chuong) || ch.doan[0].id;
       if (!ch._theo_id[did]) {
         // Đoán bừa sẽ ném người chơi về đoạn 1 mà không ai biết vì sao.
