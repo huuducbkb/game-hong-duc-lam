@@ -2,7 +2,7 @@
 """Máy chủ game Hồng Đức Tu Tiên Lộ.
 
 Phục vụ:
-  - /game          trang chơi (game/play.html)
+  - /game          trang chơi (docs/game/play.html)
   - /api/*         API game (tạo nhân vật, chọn, hành động tự do, lưu/nạp)
   - /              tệp tĩnh trong dự án (demo/, assets/…)
   - /keys /upload  Xưởng ảnh (dùng lại từ tools_server)
@@ -136,8 +136,13 @@ class Handler(BaseHTTPRequestHandler):
     def _xu_ly_get(self):
         path = urllib.parse.urlparse(self.path).path
 
-        if path in ("/game", "/game/"):
-            return self._serve_file("game/play.html")
+        if path == "/game":
+            # Phải có dấu / cuối, nếu không đường dẫn tương đối "du-lieu/..."
+            # sẽ trỏ sai về gốc máy chủ.
+            return self._send("", 301, "text/plain; charset=utf-8",
+                              {"Location": "/game/"})
+        if path == "/game/":
+            return self._serve_file("docs/game/play.html")
         if path.startswith("/api/state"):
             st = self._state()
             if not st:
@@ -301,8 +306,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def _serve_file(self, rel: str):
         rel = rel.split("?")[0]
+        # Máy chủ phục vụ đúng trang web trong docs/game; trang Python cũ đã bỏ.
+        if rel.startswith("game/"):
+            rel = "docs/" + rel
         # Chỉ còn một bản tài nguyên trong docs/assets; đường dẫn cũ /assets/...
-        # của bản chạy máy chủ được chuyển sang đó.
         if rel.startswith("assets/"):
             rel = "docs/" + rel
         path = os.path.normpath(os.path.join(ROOT, rel))

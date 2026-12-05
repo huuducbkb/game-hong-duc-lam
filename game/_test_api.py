@@ -119,6 +119,16 @@ check("/api/xuat_than đủ 2 nhóm chơi được",
       ["mon_phai"])
 check("/api/state chưa phiên", call(o, "/api/state"), {"co_phien": False})
 check("/api/doan chưa phiên → 400", call(o, "/api/doan").get("_http"), 400)
+# Máy chủ phải phục vụ đúng trang web docs, không phải bản Python cũ.
+for _p, _f in (("/game", "docs/game/play.html"),
+               ("/game/engine.js", "docs/game/engine.js"),
+               ("/game/du-lieu/chuong1.json", "docs/game/du-lieu/chuong1.json")):
+    try:
+        _body = urllib.request.urlopen(B + _p).read()
+        _dung = _body == open(os.path.join(GOC, _f), "rb").read()
+    except Exception:
+        _dung = False
+    check(f"{_p} phục vụ đúng tệp docs", _dung, True)
 
 print("\n=== B. Tạo phiên ===")
 check("thiếu tên → 400", call(o, "/api/new", {"ten": "  "}).get("_http"), 400)

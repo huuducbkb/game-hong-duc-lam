@@ -28,6 +28,9 @@ tính chuyện file nặng.
 - `.github/workflows/pages.yml` — chép dữ liệu chuẩn trước khi deploy.
 - `game_server.py`, `tools_server.py`, `game/ghi_danh_sach_am.py` — chỉ còn **một bản
   tài nguyên** trong `docs/assets/`; đường dẫn cũ `/assets/...` được chuyển sang đó.
+- `game_server.py` — sếp chốt **hướng B**: `/game` chuyển hướng sang `/game/` và phục
+  vụ `docs/game/play.html`; mọi đường `/game/...` lấy từ `docs/game/`. Xoá
+  `game/play.html` (bản Python cũ). Thêm 3 bài kiểm máy chủ phục vụ đúng tệp docs.
 - Xoá `assets/` (149 tệp, tất cả trùng hoàn toàn với `docs/assets/`) và 4 ảnh tạm
   `.agent_tmp/`.
 - `docs/game/play.html` — hiện ảnh thu nhỏ `scene/nho/` trước; bấm vào mới tải ảnh gốc.
@@ -50,18 +53,18 @@ tính chuyện file nặng.
   request ảnh gốc `bc_san_tap_ngay.jpg` — đúng ý.
 - Tệp đang dùng: **78,2 MB** (trước khi bỏ bản trùng khoảng 106 MB).
 - 72 ảnh cảnh có đủ 72 ảnh thu nhỏ.
-- API máy chủ: **429 đạt / 0 hỏng** sau commit.
+- API máy chủ: **432 đạt / 0 hỏng** sau commit (thêm 3 bài kiểm trang `/game`).
+- Máy chủ: `/game` trả **301** sang `/game/`; `/game/` trả đúng md5
+  `e8369a333692f613b86e3e57ce769c72` của `docs/game/play.html`; `engine.js` và
+  `du-lieu/chuong1.json` trả **200**.
+- Trình duyệt thật: mở `/game/`, bỏ qua video, thấy thẻ xuất thân; nhập tên, bấm
+  **Bắt đầu**, hiện chương 1; bấm lựa chọn **Ra sân tập**, hiện đoạn tiếp theo.
 
 ### Chưa làm
 
-- **Đồng bộ giao diện hai `play.html`**: bản `docs` có 122 id và 37 KB CSS; bản
-  `game` có 81 id và 26 KB CSS. Khác cả phần nối máy chủ, nên không thể chép nguyên.
-  Cần port từng phần, trừ nút Cài đặt key (bản Python lấy key ở `.env`).
 - **Chuyển file nặng sang kho riêng**: mới có báo cáo. Tệp lớn nhất là
   `docs/assets/video/intro.mp4` **13,6 MB**. Cách này chỉ chặn phình thêm; muốn giảm
   lịch sử cũ phải viết lại lịch sử, chưa được phép.
-- **Bộ kiểm tra máy chủ** đã chạy được, nhưng bài bàn giao chỉ đạt sau khi commit
-  (bài này đọc commit mới nhất). Máy tự chạy giờ chạy cả bộ này.
 
 ## 2026-11-17 · Chốt (B): 2 lối kết đều tử địch + đồng bộ tên chương 2
 

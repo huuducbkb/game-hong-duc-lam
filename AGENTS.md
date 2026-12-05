@@ -418,7 +418,7 @@ Máy tự chạy `.github/workflows/kiem-thu.yml` sẽ kiểm việc này mỗi 
 - `game/engine.py` — **engine game** (cơ chế chương + đoạn, chỉ số, lưu/nạp)
 - `game/chapters/chuong1.json` — **Chương 1: Đại chiến Dã Lang Bang** (44 đoạn)
 - `game/chapters/chuong2.json` — **Chương 2: Tiểu hội Thái Nam Sơn Cốc** (22 đoạn)
-- `game/play.html` — **trang chơi bản Python** (giao diện 1 cột + 4 tab, nối API thật)
+- `docs/game/play.html` — **trang chơi duy nhất** (bản web); `game_server.py` phục vụ tại `/game/`
 - `game/_test_engine.js` — test engine JS (đặt ở đây, KHÔNG trong `docs/`)
 - `game_server.py` — **máy chủ game** (API + tệp tĩnh + Xưởng ảnh), cổng 12001
 - `demo/` — 12 phương án giao diện + `hybrid-1col.html` (mẫu) + `hybrid.html` (2 cột)
@@ -920,19 +920,17 @@ Các thư mục `docs/xuong/`, `docs/xuong-video/`, `docs/luu-tru/ban-thao/` **v
 repo và vẫn truy cập được bằng URL trực tiếp, chỉ không còn liên kết từ đâu tới. Đừng xoá
 trừ khi người dùng nói rõ — họ còn dùng Xưởng video để dựng trailer.
 
-### HAI bản `play.html` phải đồng bộ giao diện
+### MỘT bản `play.html` duy nhất
 
-- `game/play.html` — bản Python (chạy `game_server.py`, KHÔNG deploy)
-- `docs/game/play.html` — bản JS (deploy lên Pages, người dùng chơi)
+Sếp chốt **hướng B ngày 2026-12-05**: bỏ bản Python, chỉ giữ bản web.
 
-Hai file khác nhau phần nối backend (`/api/*` vs `Engine.*`) nhưng **giao diện + CSS
-phải giống nhau**. Khi sửa giao diện một bản, sửa luôn bản kia. Bản Python không có
-nút Cài đặt key (key nằm ở `.env`), nên đừng bê nguyên nút đó sang.
-
-> **Hiện trạng 2026-12-05:** hai bản CHƯA đồng bộ. `docs/game/play.html` có 122 id và
-> 37 KB CSS; `game/play.html` có 81 id và 26 KB CSS. Bản `docs` mới hơn (Cài đặt key,
-> xuất file lưu, bảng vật phẩm, màn vào động phủ). Không chép nguyên sang bản Python;
-> phải port từng phần. Xem `tai-lieu/VIEC-CAN-LAM.md`.
+- `docs/game/play.html` — bản duy nhất, deploy lên Pages.
+- `game_server.py` phục vụ chính trang đó tại `/game/`; `/game` chuyển hướng sang
+  `/game/` để đường dẫn tương đối `du-lieu/...` trỏ đúng.
+- `game/play.html` **đã xoá**. Đừng tạo lại bản thứ hai; sửa giao diện chỉ sửa
+  `docs/game/play.html`.
+- Chơi bằng máy chủ giờ dùng key nhập trong trình duyệt và lưu trong trình duyệt,
+  không dùng `.env` và không lưu trên máy chủ.
 
 Lưu ý harness: iframe **phải cùng origin** với trang cần đo, nếu không sẽ dính
 `contentDocument = null`. Cách gọn: đặt file harness vào chính thư mục server phục vụ
@@ -1831,9 +1829,8 @@ Chơi lại Chương 1 (36 đoạn) chỉ để xem Chương 2 là quá phiền.
 
 Ba chi tiết dễ làm hỏng:
 
-1. **Bản mạng là `docs/game/play.html`, KHÔNG phải `game/play.html`.** Hai bản đã
-   tách nhau (bản docs có thêm Cài đặt/avatar/key, 2695 dòng so với 2549). Sửa
-   `game/play.html` rồi tưởng đã xong là mất công cả buổi.
+1. **Chỉ còn `docs/game/play.html`.** Bản `game/play.html` đã xoá ngày 2026-12-05;
+   máy chủ phục vụ chính trang docs tại `/game/`. Sửa nhầm bản cũ không còn tồn tại.
 2. **Phải gọi `window.vaoThangNhanh()`**, không chỉ ẩn `#setup`. Đường vào này
    không đi qua nút "Vào game" nên chưa có cú chạm nào mở khoá tiếng; thiếu nó
    thì cả phiên im.

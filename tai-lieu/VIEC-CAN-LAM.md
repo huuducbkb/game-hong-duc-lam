@@ -19,8 +19,9 @@
 - [x] `game/_test_api.py` — bỏ đường dẫn ghi cứng, chỉ kiểm `docs/assets/`; máy tự chạy
       giờ chạy cả bộ kiểm tra máy chủ (429 đạt / 0 hỏng sau commit).
 
-- [~] **Đồng bộ giao diện hai `play.html`** — chưa làm. Bản `docs` mới hơn (122 id,
-      37 KB CSS) so với bản `game` (81 id, 26 KB CSS). Cần port từng phần, không chép nguyên.
+- [x] **Một giao diện `play.html`** — sếp chốt **hướng B (2026-12-05)**. Máy chủ phục vụ
+      `docs/game/play.html` tại `/game/`; `/game` chuyển hướng sang `/game/`; xoá
+      `game/play.html`. Thêm 3 bài kiểm máy chủ; API **432/0**; đã chơi thử trên trình duyệt.
 - [ ] **Chuyển file nặng sang kho riêng** — mới có báo cáo. `intro.mp4` nặng 13,6 MB.
       Cách này chỉ chặn phình thêm; giảm lịch sử cũ cần viết lại lịch sử (chưa được phép).
 - [ ] **Chương 2**: JSON hiện có 22 đoạn (commit `cc4d7f03`, `3ce2892e`), test chạy qua.
