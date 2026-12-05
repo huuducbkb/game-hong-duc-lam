@@ -779,8 +779,8 @@ body{
       <div class="xt-trich" id="xtTrich"></div>
       <button class="xt-tu-do" type="button" id="xtTuDo">Hoặc tự gõ xuất thân</button>
       <div class="xt-o" id="xtO">
-        <label for="xuat">Xuất thân tự do (bỏ trống là “tán tu vô danh”)</label>
-        <textarea id="xuat" maxlength="4000" rows="3" placeholder="Ví dụ: tán tu nghèo, con nhà nông, dược đồng ở hiệu thuốc…"></textarea>
+        <label for="xuat">Xuất thân tự do (bỏ trống là “đệ tử ngoại môn Thất Huyền Môn”)</label>
+        <textarea id="xuat" maxlength="4000" rows="3" placeholder="Ví dụ: đệ tử ngoại môn Thất Huyền Môn, con nhà nông, dược đồng ở hiệu thuốc…"></textarea>
       </div>
       <div class="hint" id="setupLoi"></div>
     </div>
@@ -2853,7 +2853,7 @@ ganNutCanh();
       // Phiên đang có (nếu có) được giữ ở khoá riêng, không xoá hẳn: lỡ bấm
       // nhầm link thử chương thì vẫn lấy lại được tiến trình cũ.
       if (_cu) { try { localStorage.setItem("hdttl_phien_cu", JSON.stringify(_cu)); } catch (e) {} }
-      const _nhom = _q.get("nhom") === "mon_phai" ? "mon_phai" : "tan_tu";
+      const _nhom = _q.get("nhom") === "mon_phai" ? "mon_phai" : "mon_phai";
       st = Engine.trang_thai_moi(_q.get("ten") || "Vô Danh", "kẻ vô danh", _nhom);
       // Đây là đường thử chương: dựng thẳng cảnh chương N, không chơi chương trước.
       // `sang_chuong` đòi chương hiện tại đã khép lại nên phải đánh dấu.
