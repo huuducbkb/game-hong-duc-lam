@@ -1458,11 +1458,12 @@ print("\n=== BG. Bàn giao: commit mới nhất phải kèm nhật ký + sổ vi
 # để nó hỏng NGAY lúc chạy test, trước khi kịp báo xong cho người dùng.
 try:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-    from tools.kiem_ban_giao import thieu_trong_cay
-    # Chỉ kiểm CÂY LÀM VIỆC, không kiểm commit HEAD: lúc chạy test thì commit
-    # của phiên hiện tại chưa tồn tại, kiểm nó chỉ ra đỏ vô ích. Commit cũ đã
-    # có tools/kiem_ban_giao.py --commit REF và hook post-commit lo.
-    check("bàn giao: nhật ký + sổ việc đã cập nhật", [], thieu_trong_cay())
+    from tools.kiem_ban_giao import thieu_trong_cay, thieu_ban_giao
+    # Khi chạy tay: kiểm CÂY LÀM VIỆC để bắt lỗi quên bàn giao trước khi commit.
+    # Trong máy tự kiểm tra: cây có thể bẩn do chính bài thử ghi tệp tạm, nên
+    # kiểm commit HEAD thay vì cây.
+    _thieu = thieu_ban_giao("HEAD") if os.environ.get("CI") else thieu_trong_cay()
+    check("bàn giao: nhật ký + sổ việc đã cập nhật", _thieu, [])
 except ImportError:
     check("nhập được tools.kiem_ban_giao", False, True)
 
