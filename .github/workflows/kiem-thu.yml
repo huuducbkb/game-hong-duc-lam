@@ -38,6 +38,7 @@ jobs:
             if curl -sf http://127.0.0.1:12001/api/state > /dev/null; then break; fi
             sleep 1
           done
+          set +e
           python3 game/_test_api.py
           status=$?
           kill "$server" 2>/dev/null
