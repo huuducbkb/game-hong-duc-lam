@@ -219,7 +219,7 @@ body{
 .drawer .close{width:100%;margin-top:4px;font-family:var(--serif);font-size:13.5px;padding:12px;
   border-radius:11px;border:1px solid var(--edge);background:rgba(255,253,246,.72);color:var(--ink)}
 
-/* ---------- TIẾN VÀO TU LUYỆN: màn hình riêng toàn khổ ---------- */
+/* ---------- VÀO ĐỘNG PHỦ: màn hình riêng toàn khổ ---------- */
 .nut-tu-luyen{width:100%;margin:0 0 9px;font-family:var(--serif);font-size:14px;font-weight:600;
   padding:14px 12px;border-radius:12px;border:1.6px solid var(--seal);
   background:rgba(168,53,42,.10);color:var(--seal-dam);display:flex;
@@ -848,7 +848,7 @@ body{
   <div class="cap">Bảng điều khiển tu sĩ</div>
 
   <button class="nut-tu-luyen" id="moTuLuyen">
-    <span>🧘 Tiến vào tu luyện</span>
+    <span>🧘 Vào động phủ</span>
     <span class="ngay" id="tlNutNgay">—</span>
   </button>
 
@@ -1016,8 +1016,8 @@ body{
   </div>
 </div>
 
-<!-- MÀN TIẾN VÀO TU LUYỆN: chiếm toàn khổ, mở từ ngăn Hệ Thống -->
-<div class="tuluyen" id="tuLuyen" role="dialog" aria-modal="true" aria-label="Tiến vào tu luyện">
+<!-- MÀN VÀO ĐỘNG PHỦ: chiếm toàn khổ, mở từ ngăn Hệ Thống -->
+<div class="tuluyen" id="tuLuyen" role="dialog" aria-modal="true" aria-label="Vào động phủ">
   <div class="tl-dau">
     <div>
       <div class="ten" id="tlTen">—</div>
@@ -2418,7 +2418,7 @@ function capNhatTrangThai(tt) {
     nutMo.style.opacity = mo ? "" : ".55";
     const nhan = nutMo.querySelector("span");
     if (nhan && !nutMo._hen) {
-      nhan.textContent = mo ? "🧘 Tiến vào tu luyện" : "🔒 Chưa tới lúc tu luyện";
+      nhan.textContent = mo ? "🧘 Vào động phủ" : "🔒 Chưa mở động phủ";
     }
   }
   const pc = (a, b) => b ? Math.min(100, Math.round(a / b * 100)) : 0;
@@ -2898,7 +2898,7 @@ function gan(sel, ev, fn) {
   if (el) el[ev] = fn;
   return el;
 }
-// ---------------------------------------------------------- TIẾN VÀO TU LUYỆN
+// ---------------------------------------------------------- VÀO ĐỘNG PHỦ
 // Màn riêng chiếm toàn khổ. Mỗi nút ghi rõ GIÁ (ngày) và KẾT QUẢ trước khi bấm —
 // người chơi điện thoại không mò. Chỉ số dùng chung với truyện: xuất động là
 // tab Nhân vật thấy đổi ngay.
