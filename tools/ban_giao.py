@@ -71,12 +71,14 @@ NAM_LINK = [
     ("Xưởng ảnh", "xuong/"),
     ("Xưởng video", "xuong-video/"),
     ("Game để chơi", "game/"),
-    ("Sơ đồ cốt truyện", "nhap/so-do-cot-truyen.html"),
-    ("Bản thảo", "luu-tru/ban-thao/"),
+    ("Sơ đồ cốt truyện", f"{REPO}/blob/main/tai-lieu/nhap/so-do-cot-truyen.html"),
+    ("Bản thảo", f"{REPO}/tree/main/tai-lieu/luu-tru/ban-thao"),
 ]
 
 
 def thanh_url(duong_dan: str) -> str:
+    if duong_dan.startswith("http"):
+        return duong_dan
     return f"{PAGES}/{duong_dan}"
 
 

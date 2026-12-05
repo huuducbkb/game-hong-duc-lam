@@ -2,8 +2,29 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-11-17** (chốt B: 2 lối kết đều tử địch · đồng bộ tên chương 2)
+> Cập nhật lần cuối: **2026-12-05** (dọn kho · một nguồn dữ liệu · máy tự kiểm thử)
 
+
+## ✅ XONG 2026-12-05 — Dọn kho và chặn lỗi lặp lại
+
+- [x] Sửa 10 bài kiểm tra cũ trong `game/_test_engine.js`; JS **255/255**.
+- [x] `tools/dong_bo_du_lieu.py` + bước chép trong `pages.yml`; md5 bốn tệp dữ liệu khớp.
+- [x] `.github/workflows/kiem-thu.yml` — tự chạy khi lưu thay đổi.
+- [x] Bỏ `assets/` (149 tệp trùng) và 4 ảnh tạm `.agent_tmp/`.
+- [x] Máy chủ và xưởng ảnh chỉ ghi/đọc `docs/assets/`; đã thử `/game` và ảnh trả 200.
+- [x] Dùng 72 ảnh thu nhỏ; thêm 2 ảnh còn thiếu; bấm ảnh mới tải ảnh gốc.
+- [x] Chuyển `docs/nhap` và `docs/luu-tru/ban-thao` ra `tai-lieu/`; vẫn đủ 6 link bàn giao.
+- [x] `tools/bao_cao_dung_luong.py` — báo tệp nặng nhất.
+- [x] Ghi chú `SPEC.md` phần công nghệ đã cũ.
+
+- [~] **Đồng bộ giao diện hai `play.html`** — chưa làm. Bản `docs` mới hơn (122 id,
+      37 KB CSS) so với bản `game` (81 id, 26 KB CSS). Cần port từng phần, không chép nguyên.
+- [ ] **Chuyển file nặng sang kho riêng** — mới có báo cáo. `intro.mp4` nặng 13,6 MB.
+      Cách này chỉ chặn phình thêm; giảm lịch sử cũ cần viết lại lịch sử (chưa được phép).
+- [ ] **Bộ kiểm tra máy chủ** còn ghi cứng `/workspace/game-hong-duc-lam`; máy tự chạy
+      hiện chỉ chạy bộ kiểm tra engine, chưa chạy `_test_api.py`.
+- [ ] **Chương 2**: JSON hiện có 22 đoạn (commit `cc4d7f03`, `3ce2892e`), test chạy qua.
+      Kế hoạch cũ ghi 36+ đoạn, nên chưa coi là xong nội dung; đọc `CO-2-CHUONG2.md` trước.
 
 ## 🚧 ĐANG LÀM 2026-11-17 — Viết Chương 2 theo cụm 4 đoạn
 

@@ -301,6 +301,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def _serve_file(self, rel: str):
         rel = rel.split("?")[0]
+        # Chỉ còn một bản tài nguyên trong docs/assets; đường dẫn cũ /assets/...
+        # của bản chạy máy chủ được chuyển sang đó.
+        if rel.startswith("assets/"):
+            rel = "docs/" + rel
         path = os.path.normpath(os.path.join(ROOT, rel))
         if not path.startswith(ROOT) or not os.path.isfile(path):
             return self._send("Không tìm thấy", 404, "text/plain; charset=utf-8")

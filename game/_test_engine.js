@@ -666,7 +666,7 @@ for (const did of ["c2_p24"]) {
   {
     const s = stTL();
     const r = Engine.tl_da_toa(s);
-    check("đả tọa +12 tu vi", s.tu_vi.hien, 24);
+    check("đả tọa +12 tu vi", s.tu_vi.hien, 22); // mon_phai khởi đầu 10 + 12
     check("đả tọa báo tu vi", r.thong_bao.join(" ").includes("Tu vi +12"), true);
   }
 
@@ -834,7 +834,7 @@ for (const did of ["c2_p24"]) {
     const r = Engine.tl_da_toa(s);
     check("thiếu ngày: báo lỗi", !!r.loi, true);
     check("thiếu ngày: không trừ ngày", s.tu_luyen.ngay_con, 1);
-    check("thiếu ngày: không cộng tu vi", s.tu_vi.hien, 12);
+    check("thiếu ngày: không cộng tu vi", s.tu_vi.hien, 10); // mon_phai khởi đầu 10
   }
 
   // Trần cảnh giới: cày bao nhiêu cũng dừng ở Luyện Khí tầng 6.
@@ -981,6 +981,7 @@ for (const did of ["c2_p24"]) {
   // Đủ nguyên liệu thì trừ đúng và ra đan hoặc hỏng, cả hai đều tốn ngày.
   {
     const s = stTL();
+    s.bac = 10; // công thức cần 2 bạc; mon_phai khởi đầu chỉ 1 bạc
     s.tui_do.push({ ten: "Nanh sói", so: 2 }, { ten: "Linh thảo", so: 4 });
     const ngayTruoc = s.tu_luyen.ngay_con;
     const r = Engine.tl_luyen_dan(s, "tu_khi_dan");
@@ -1080,7 +1081,7 @@ for (const did of ["c2_p24"]) {
 
     Engine.tl_mac(st2, "thach_giap_thuong");
     check("JS mặc mặc định lấy phẩm cao nhất", st2.trang_bi.pham_chat, "cuc");
-    check("JS chỉ số theo phẩm đang mặc", Engine._cs_hieu_dung(st2).phong_thu, 13);
+    check("JS chỉ số theo phẩm đang mặc", Engine._cs_hieu_dung(st2).phong_thu, 15);
     check("JS dòng đang mặc được đánh dấu",
       Engine.tl_phap_bao_co(st2).filter((x) => x.dang_mac).map((x) => x.pham_chat), ["cuc"]);
 
@@ -1088,11 +1089,11 @@ for (const did of ["c2_p24"]) {
     st3.chuong = 2; Engine.vao_dong(st3);
     Engine._ap_hieu_ung(st3, { them_vat: [{ ten: "Thạch Giáp Thuẫn", so: 1, pham_chat: "trung" }] });
     Engine.tl_mac(st3, "thach_giap_thuong", "trung");
-    check("JS mặc xong có cộng phòng thủ", Engine._cs_hieu_dung(st3).phong_thu, 8);
+    check("JS mặc xong có cộng phòng thủ", Engine._cs_hieu_dung(st3).phong_thu, 10);
     const r = Engine.tl_ban(st3, "Thạch Giáp Thuẫn", 1, "trung");
     check("JS bán được đồ đang mặc", !!r.ok, true);
     check("JS bán đồ đang mặc thì tháo ra", st3.trang_bi.phap_bao, null);
-    check("JS bán đồ đang mặc thì MẤT chỉ số", Engine._cs_hieu_dung(st3).phong_thu, 2);
+    check("JS bán đồ đang mặc thì MẤT chỉ số", Engine._cs_hieu_dung(st3).phong_thu, 4);
 
     const st4 = mk("PC4");
     st4.chuong = 2; Engine.vao_dong(st4);
@@ -1100,7 +1101,7 @@ for (const did of ["c2_p24"]) {
     Engine.tl_mac(st4, "thach_giap_thuong", "trung");
     Engine.tl_ban(st4, "Thạch Giáp Thuẫn", 1, "trung");
     check("JS còn dự phòng thì vẫn giữ chỉ số",
-      Engine._cs_hieu_dung(st4).phong_thu, 8);
+      Engine._cs_hieu_dung(st4).phong_thu, 10);
 
     const st5 = mk("PC5");
     st5.chuong = 2; Engine.vao_dong(st5);
@@ -1320,7 +1321,7 @@ for (const did of ["c2_p24"]) {
   console.log("\n=== TL. Hai ví tiền ===");
   {
     const w1 = Engine.trang_thai_moi("ViTien1", "mon_phai", "mon_phai");
-    check("tân thủ: bạc 3, linh thạch 0", [w1.bac, w1.linh_thach], [3, 0]);
+    check("tân thủ: bạc 1, linh thạch 0", [w1.bac, w1.linh_thach], [1, 0]);
     check("chương 1: mọi món đều trả bạc",
       [...new Set(Engine.tl_cho(w1).map((h) => h.tien))], ["bac"]);
     w1.bac = 50;

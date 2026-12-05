@@ -6,6 +6,58 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-05 · Dọn kho, sửa bài kiểm tra cũ, đưa dữ liệu về một nguồn
+
+Sếp yêu cầu làm 10 việc dọn dẹp, theo thứ tự đã chốt: bản sao riêng, dữ liệu chuẩn
+`game/chapters`, giao diện chuẩn `docs/game/play.html`, dọn file trùng trước rồi mới
+tính chuyện file nặng.
+
+### Đã sửa
+
+- `game/_test_engine.js` — 10 bài hỏng đều do số cũ, không phải game hỏng. Sửa theo
+  dữ liệu thiết kế: `mon_phai` khởi đầu **10 tu vi, 1 bạc, 4 phòng thủ**; công thức
+  luyện đan cần **2 bạc** nên bài thử phải tự thêm bạc.
+- `tools/dong_bo_du_lieu.py` — chép `game/chapters/*.json`, `tinh_cach.json`,
+  `xuat_than.json` sang `docs/game/du-lieu/`; có `--check` để máy báo lệch.
+- `.github/workflows/kiem-thu.yml` — máy tự chạy khi lưu thay đổi: kiểm dữ liệu khớp,
+  kiểm cú pháp Python, chạy bộ kiểm tra engine.
+- `.github/workflows/pages.yml` — chép dữ liệu chuẩn trước khi deploy.
+- `game_server.py`, `tools_server.py`, `game/ghi_danh_sach_am.py` — chỉ còn **một bản
+  tài nguyên** trong `docs/assets/`; đường dẫn cũ `/assets/...` được chuyển sang đó.
+- Xoá `assets/` (149 tệp, tất cả trùng hoàn toàn với `docs/assets/`) và 4 ảnh tạm
+  `.agent_tmp/`.
+- `docs/game/play.html` — hiện ảnh thu nhỏ `scene/nho/` trước; bấm vào mới tải ảnh gốc.
+  Thêm 2 ảnh thu nhỏ còn thiếu (`bc_tran_lua_2_hoi.jpg`, `bc_tran_lua_3_hoi.jpg`).
+- Chuyển `docs/nhap` → `tai-lieu/nhap`; `docs/luu-tru/ban-thao` →
+  `tai-lieu/luu-tru/ban-thao`. Sửa link tương đối trong 19 tệp HTML.
+- `tools/ban_giao.py` + `game/_test_api.py` — hai link bản thảo/sơ đồ chuyển sang
+  GitHub, vẫn đủ **6 link**.
+- `tools/bao_cao_dung_luong.py` — báo tệp nặng nhất và dung lượng lịch sử.
+- `SPEC.md` — ghi chú phần công nghệ đã cũ.
+
+### Đo
+
+- JS: **255 đạt / 0 hỏng** (trước: 245/10).
+- md5 bốn tệp dữ liệu khớp từng cặp, ví dụ `chuong1.json`:
+  `ff33ebb0d74e2146b6b5148740d05748` ở cả hai nơi.
+- Máy chủ chạy lại: `/game` trả **200**; `/assets/scene/bc_cho_01.jpg` trả **200**
+  (189.786 byte); `/assets/am/cho.mp3` trả **200** (159.844 byte).
+- Trình duyệt tải **3 ảnh thu nhỏ** (`/assets/scene/nho/...`); bấm ảnh mới sinh thêm
+  request ảnh gốc `bc_san_tap_ngay.jpg` — đúng ý.
+- Tệp đang dùng: **78,2 MB** (trước khi bỏ bản trùng khoảng 106 MB).
+- 72 ảnh cảnh có đủ 72 ảnh thu nhỏ.
+
+### Chưa làm
+
+- **Đồng bộ giao diện hai `play.html`**: bản `docs` có 122 id và 37 KB CSS; bản
+  `game` có 81 id và 26 KB CSS. Khác cả phần nối máy chủ, nên không thể chép nguyên.
+  Cần port từng phần, trừ nút Cài đặt key (bản Python lấy key ở `.env`).
+- **Chuyển file nặng sang kho riêng**: mới có báo cáo. Tệp lớn nhất là
+  `docs/assets/video/intro.mp4` **13,6 MB**. Cách này chỉ chặn phình thêm; muốn giảm
+  lịch sử cũ phải viết lại lịch sử, chưa được phép.
+- **Bộ kiểm tra máy chủ** vẫn ghi cứng `/workspace/game-hong-duc-lam`, nên máy tự chạy
+  hiện chỉ chạy bộ kiểm tra engine, không chạy `_test_api.py`.
+
 ## 2026-11-17 · Chốt (B): 2 lối kết đều tử địch + đồng bộ tên chương 2
 
 Sếp chốt **(B)**: chương 2 còn **2 lối kết mỗi nhánh, cả hai đều tử địch**; bỏ hẳn

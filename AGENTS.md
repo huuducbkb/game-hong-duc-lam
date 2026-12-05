@@ -401,15 +401,28 @@ nên AI chỉ làm hỏng thêm.
 Quy ước: font `Noto Serif` + `Ma Shan Zheng`; màu mực `#1b1915`, ấn son `#a8352a`;
 `panel-character.jpg` chỉ còn dùng cho khung (nếu cần), không còn khối thân phận ở màn chính.
 
+## Một nguồn dữ liệu chương
+
+Nguồn chuẩn là `game/chapters/`, `game/tinh_cach.json`, `game/xuat_than.json`.
+Bản web `docs/game/du-lieu/` chỉ là bản chép. Sau khi sửa nguồn, chạy:
+
+```bash
+python3 tools/dong_bo_du_lieu.py          # chép sang docs
+python3 tools/dong_bo_du_lieu.py --check  # kiểm, lệch thì exit 1
+```
+
+Máy tự chạy `.github/workflows/kiem-thu.yml` sẽ kiểm việc này mỗi lần lưu thay đổi.
+
 ## Cấu trúc
 
 - `game/engine.py` — **engine game** (cơ chế chương + đoạn, chỉ số, lưu/nạp)
-- `game/chapters/chuong1.json` — **Chương 1: Đại chiến Dã Lang Bang** (23 đoạn, đường chơi ~17–18 đoạn)
+- `game/chapters/chuong1.json` — **Chương 1: Đại chiến Dã Lang Bang** (44 đoạn)
+- `game/chapters/chuong2.json` — **Chương 2: Tiểu hội Thái Nam Sơn Cốc** (22 đoạn)
 - `game/play.html` — **trang chơi bản Python** (giao diện 1 cột + 4 tab, nối API thật)
 - `game/_test_engine.js` — test engine JS (đặt ở đây, KHÔNG trong `docs/`)
 - `game_server.py` — **máy chủ game** (API + tệp tĩnh + Xưởng ảnh), cổng 12001
 - `demo/` — 12 phương án giao diện + `hybrid-1col.html` (mẫu) + `hybrid.html` (2 cột)
-- `assets/ui/` — ảnh UI đã tối ưu
+- `docs/assets/` — **bản tài nguyên duy nhất** (ảnh UI, ảnh cảnh, nhạc, video)
 - `tools_server.py` — Xưởng: prompt ảnh + upload
 - `SPEC.md` — đặc tả game
 - `tai-lieu/` — **tài liệu nội bộ** (kế hoạch, góp ý bản thảo, báo cáo). Nằm NGOÀI `docs/` nên không bị Pages phục vụ.
@@ -915,6 +928,11 @@ trừ khi người dùng nói rõ — họ còn dùng Xưởng video để dựn
 Hai file khác nhau phần nối backend (`/api/*` vs `Engine.*`) nhưng **giao diện + CSS
 phải giống nhau**. Khi sửa giao diện một bản, sửa luôn bản kia. Bản Python không có
 nút Cài đặt key (key nằm ở `.env`), nên đừng bê nguyên nút đó sang.
+
+> **Hiện trạng 2026-12-05:** hai bản CHƯA đồng bộ. `docs/game/play.html` có 122 id và
+> 37 KB CSS; `game/play.html` có 81 id và 26 KB CSS. Bản `docs` mới hơn (Cài đặt key,
+> xuất file lưu, bảng vật phẩm, màn vào động phủ). Không chép nguyên sang bản Python;
+> phải port từng phần. Xem `tai-lieu/VIEC-CAN-LAM.md`.
 
 Lưu ý harness: iframe **phải cùng origin** với trang cần đo, nếu không sẽ dính
 `contentDocument = null`. Cách gọn: đặt file harness vào chính thư mục server phục vụ

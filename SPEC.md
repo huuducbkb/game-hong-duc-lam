@@ -3,6 +3,10 @@
 > Game AI text tu tiên, thể loại **đồng nhân xuyên không** dựa trên tác phẩm
 > **"Phàm Nhân Tu Tiên" của Vong Ngữ**. Phi thương mại, mục đích học tập/cá nhân.
 
+> **Ghi chú 2026-12-05:** đây là bản đặc tả ban đầu. Phần công nghệ ở mục 12–13 đã cũ:
+> game hiện chạy **1 cột**, máy chủ Python **http.server**, ảnh **JPG** (không phải
+> FastAPI/SVG). Xem `AGENTS.md` để biết hiện trạng.
+
 ---
 
 ## 1. Tổng quan

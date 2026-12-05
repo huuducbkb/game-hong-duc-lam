@@ -2298,8 +2298,8 @@ from tools.ban_giao import NAM_LINK as _NL
 check("bàn giao: danh sách có 6 link", len(_NL), 6)
 check("bàn giao: link bản thảo nằm cuối",
       [t for t, _ in _NL][-1], "Bản thảo")
-check("bàn giao: link bản thảo trỏ về mục lục",
-      [d for _, d in _NL][-1], "luu-tru/ban-thao/")
+check("bàn giao: link bản thảo trỏ về kho nội bộ",
+      "tai-lieu/luu-tru/ban-thao" in [d for _, d in _NL][-1], True)
 
 print("\n=== VL. Viết lại chương 2 — sổ tiến độ khớp JSON thật ===")
 # Lớp 5 chống quên: sổ `tai-lieu/VIET-LAI-CHUONG2.md` phải khớp với JSON.
