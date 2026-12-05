@@ -26,3 +26,21 @@ jobs:
 
       - name: Chạy bài kiểm tra engine
         run: node game/_test_engine.js
+
+      - name: Cài Pillow cho kiểm thử ảnh
+        run: python3 -m pip install --quiet pillow
+
+      - name: Chạy máy chủ và kiểm thử API
+        run: |
+          python3 game_server.py > /tmp/game-server.log 2>&1 &
+          server=$!
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:12001/api/state > /dev/null; then break; fi
+            sleep 1
+          done
+          python3 game/_test_api.py
+          status=$?
+          kill "$server" 2>/dev/null
+          wait "$server" 2>/dev/null
+          if [ "$status" -ne 0 ]; then cat /tmp/game-server.log; fi
+          exit "$status"

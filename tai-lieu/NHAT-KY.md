@@ -17,6 +17,9 @@ tính chuyện file nặng.
 - `game/_test_engine.js` — 10 bài hỏng đều do số cũ, không phải game hỏng. Sửa theo
   dữ liệu thiết kế: `mon_phai` khởi đầu **10 tu vi, 1 bạc, 4 phòng thủ**; công thức
   luyện đan cần **2 bạc** nên bài thử phải tự thêm bạc.
+- `game/_test_api.py` — bỏ đường dẫn ghi cứng `/workspace/...`; chỉ kiểm ảnh trong
+  `docs/assets/`; thêm `chuong2.json` vào danh sách phục hồi sau khi thử; bỏ bài
+  kiểm câu tri kỷ cũ ở `c2_p08` (chương 2 đã viết lại) và bài trần tầng 3 trùng nhánh.
 - `tools/dong_bo_du_lieu.py` — chép `game/chapters/*.json`, `tinh_cach.json`,
   `xuat_than.json` sang `docs/game/du-lieu/`; có `--check` để máy báo lệch.
 - `.github/workflows/kiem-thu.yml` — máy tự chạy khi lưu thay đổi: kiểm dữ liệu khớp,
@@ -46,6 +49,7 @@ tính chuyện file nặng.
   request ảnh gốc `bc_san_tap_ngay.jpg` — đúng ý.
 - Tệp đang dùng: **78,2 MB** (trước khi bỏ bản trùng khoảng 106 MB).
 - 72 ảnh cảnh có đủ 72 ảnh thu nhỏ.
+- API máy chủ: **429 đạt / 0 hỏng** sau commit.
 
 ### Chưa làm
 
@@ -55,8 +59,8 @@ tính chuyện file nặng.
 - **Chuyển file nặng sang kho riêng**: mới có báo cáo. Tệp lớn nhất là
   `docs/assets/video/intro.mp4` **13,6 MB**. Cách này chỉ chặn phình thêm; muốn giảm
   lịch sử cũ phải viết lại lịch sử, chưa được phép.
-- **Bộ kiểm tra máy chủ** vẫn ghi cứng `/workspace/game-hong-duc-lam`, nên máy tự chạy
-  hiện chỉ chạy bộ kiểm tra engine, không chạy `_test_api.py`.
+- **Bộ kiểm tra máy chủ** đã chạy được, nhưng bài bàn giao chỉ đạt sau khi commit
+  (bài này đọc commit mới nhất). Máy tự chạy giờ chạy cả bộ này.
 
 ## 2026-11-17 · Chốt (B): 2 lối kết đều tử địch + đồng bộ tên chương 2
 
