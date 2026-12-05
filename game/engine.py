@@ -57,7 +57,7 @@ def _zero_he():
 
 # ---------------------------------------------------------------- tu luyện
 #
-# Phần "Tiến vào tu luyện": nhân vật vào động phủ, tiêu ngày để luyện/cày, rồi
+# Phần "Vào động phủ": nhân vật vào động phủ, tiêu ngày để luyện/cày, rồi
 # quay ra truyện với chỉ số đã đổi. Ngân sách ngày dùng CHUNG cho cả chương
 # (cách A): vào nhiều lần vẫn còn ngần ấy ngày, tiêu hết là hết.
 #
