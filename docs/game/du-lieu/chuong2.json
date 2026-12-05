@@ -1,0 +1,227 @@
+{
+  "chuong": 2,
+  "ten": "Tiểu hội Thái Nam Sơn Cốc",
+  "tom_tat": "Từ manh mối gói thuốc Mạc Đại Phu để lại, ta rời Thất Huyền Môn tìm tới Tiểu hội Thái Nam Sơn Cốc — nơi bước chân đầu tiên chạm ngưỡng tu tiên giới giữa giao kèo song tu với Tuyết Cơ và thế cân bằng lợi ích với Hàn Lập.",
+  "doan_dau_theo_nhom": {
+    "mon_phai": "c2_p01"
+  },
+  "doan": [
+    {
+      "id": "c2_p01",
+      "hoi": "Mở",
+      "boi_canh": "Tân xá Thất Huyền Môn – sau lễ tang",
+      "hinh_anh": {"tags": ["tân xá", "gói thuốc", "đêm", "khởi hành"]},
+      "ke": "Ba ngày sau trận Dã Lang Bang, Thất Huyền Môn vẫn còn mùi tro khét và thuốc đắng. Đám đệ tử ngoại môn sống sót hoặc bị điều đi dọn xác, hoặc lặng lẽ thu dọn hành trang xin xuống núi.\n\nTa ngồi một mình trong góc tân xá, mở lại gói thuốc phòng thân Mạc Đại Phu dúi vào tay đêm trước lúc ông mất. Giữa mấy vị thảo dược cầm máu thông thường, mũi ta bỗng nhận ra một luồng mùi thanh mát rất khẽ — thứ hương không thuộc về dược thảo phàm nhân, kèm một mẩu giấy dầu vẽ ký hiệu nửa vầng trăng chỉ về hướng dãy núi Thái Nam.\n\nKý ức tiền kiếp chợt xâu chuỗi lại: chẳng bao lâu nữa, Tiểu hội Thái Nam Sơn Cốc mười năm một lần sẽ mở. Ở lại chốn võ lâm tan hoang này, ta vĩnh viễn chỉ là phàm nhân; muốn bước vào tu tiên giới và nuôi khối ngọc cốt trước ngực, chỉ có một con đường là xuống núi ngay bây giờ.",
+      "lua_chon": [{"chu": "Thu dọn hành trang, lặng lẽ rời Thất Huyền Môn hướng về Thái Nam", "den": "c2_p02", "hieu_ung": {"co_su_kien": ["roi_that_huyen_mon"]}}]
+    },
+    {
+      "id": "c2_p02",
+      "hoi": "Mở",
+      "boi_canh": "Miếu cũ dọc đường núi – nửa đêm",
+      "hinh_anh": {"tags": ["miếu hoang", "đêm", "ngọc cốt", "tuyết cơ"]},
+      "ke": "Rời sơn môn được hai ngày đường, ta dừng chân nghỉ đêm trong một ngôi miếu đổ ven khe suối. Gió núi thổi lùa qua mái ngói vỡ, ngọn lửa trại lập lòe hắt bóng lên bức tường rêu.\n\nNửa đêm, khối ngọc cốt nơi lồng ngực bỗng nóng rực lên khác thường. Ánh sáng trắng mờ rỉ ra từ khe ngọc, hóa thành một luồng hàn khí quấn quanh cổ tay ta. Giọng Tuyết Cơ vang thẳng trong thức hải, vừa yếu ớt vừa mang theo ý cười nhạt:\n\n“Linh khí phàm trần mỏng như sương sớm, cứ dựa vào hô hấp pháp của ngươi thì mười năm nữa cũng chẳng mở nổi một tầng kinh mạch. Ta có thể chỉ ngươi cách thu liễm khí tức trước đám tu sĩ Thái Nam, nhưng thần hồn ta hao tổn quá nặng — ngươi phải dùng nguyên dương song tu cùng ta điều hòa âm dương, giúp ta khôi phục một phần tu vi.”",
+      "npc": ["Tuyết Cơ"],
+      "lua_chon": [
+        {"chu": "Chấp nhận giao kèo song tu với Tuyết Cơ để đổi lấy chỉ điểm tu tiên", "den": "c2_p02a", "hieu_ung": {"co_su_kien": ["tuyet_co_giao_keo"]}},
+        {"chu": "Cảnh giác từ chối tạm thời, tự dựa vào ký ức tiền kiếp đi trước một bước", "den": "c2_p02b", "hieu_ung": {"co_su_kien": ["tuyet_co_de_phong"]}}
+      ]
+    },
+    {
+      "id": "c2_p02a",
+      "hoi": "Mở",
+      "boi_canh": "Miếu cũ – ánh trăng và luồng khí giao hòa",
+      "hinh_anh": {"tags": ["song tu", "ánh trăng", "linh khí", "tuyết cơ"]},
+      "ke": "Ngọn lửa trại tàn dần, chỉ còn ánh trăng lạnh rọi qua khung cửa vỡ và vầng sáng dịu mờ từ khối ngọc cốt. Một bóng hình mờ ảo bước ra từ làn sương trắng, mùi băng liên thoang thoảng hòa cùng hơi thở ấm nóng phả sát bên cổ ta.\n\nKhi hai bàn tay đan chặt, dòng hàn khí tinh thuần từ Tuyết Cơ chậm rãi rót vào kinh mạch, đối lưu cùng luồng nguyên dương nóng rực từ đan điền ta. Từng đợt sóng triều ấm áp cuộn dâng rồi rút xuống theo nhịp thở hòa làm một; cơ thể rã rời như bị rút cạn khí lực, nhưng thần thức lại trở nên sáng trong lạ thường.\n\nKhi trời sắp sáng, vầng sáng ngọc cốt thu lại. Trong thức hải vang lên tiếng Tuyết Cơ khẽ khàng: “Khá lắm. Pháp quyết thu liễm khí tức ta đã khắc vào tâm ấn của ngươi — tới Thái Nam, đừng để kẻ nào nhìn thấu gốc rễ.”",
+      "npc": ["Tuyết Cơ"],
+      "lua_chon": [{"chu": "Ổn định hơi thở, tiếp tục lên đường tới Thái Nam Sơn Cốc", "den": "c2_p03"}]
+    },
+    {
+      "id": "c2_p02b",
+      "hoi": "Mở",
+      "boi_canh": "Miếu cũ – bình minh lạnh",
+      "hinh_anh": {"tags": ["bình minh", "miếu hoang", "cảnh giác"]},
+      "ke": "Ta hít sâu một hơi, đè nén nhịp tim đang đập dồn rồi lắc đầu: “Tu tiên giới không có bữa ăn miễn phí. Ta chưa rõ lai lịch của ngươi, không thể tùy tiện giao nguyên dương bản mệnh.”\n\nKhối ngọc cốt im lặng hồi lâu, rồi luồng hàn khí từ từ rút về, chỉ để lại một tiếng cười khẽ lạnh lẽo: “Cẩn trọng là tốt. Nhưng khi chạm mặt tu sĩ thật sự ở Thái Nam Sơn Cốc, ngươi sẽ tự biết một phàm nhân mới nhập môn yếu ớt đến mức nào.”\n\nTrời hửng sáng, khối ngọc nguội hẳn như đá thường. Ta thu dọn tay nải, bước ra khỏi miếu hướng về phía thung lũng Thái Nam.",
+      "npc": ["Tuyết Cơ"],
+      "lua_chon": [{"chu": "Tiếp tục hành trình tới cửa vào Thái Nam Sơn Cốc", "den": "c2_p03"}]
+    },
+    {
+      "id": "c2_p03",
+      "hoi": "Mở",
+      "boi_canh": "Cửa hẻm núi Thái Nam Sơn Cốc",
+      "hinh_anh": {"tags": ["hẻm núi", "thái nam", "hàn lập", "gặp gỡ"]},
+      "ke": "Sau bảy ngày băng rừng vượt suối, một khe núi hẹp phủ sương mù hiện ra trước mắt — lối vào Thái Nam Sơn Cốc. Ngay dưới gốc thông già bên rìa hẻm, một thiếu niên da ngăm mặc áo vải thô đang đứng chỉnh lại tay nải, ánh mắt lướt nhanh qua từng kẻ qua đường đầy cảnh giác.\n\nLà Hàn Lập.\n\nHắn cũng nhận ra ta ngay lập tức. Bước chân khựng lại nửa nhịp, ánh mắt hắn lướt từ gương mặt ta xuống vạt áo trước ngực rồi thu lại vẻ bình thản thường ngày. Dù có từng nói thật hay giữ kẽ ở hậu sơn Thất Huyền Môn, cả hai đều hiểu đối phương không đơn giản như vẻ ngoài tạp dịch đệ tử.",
+      "npc": ["Hàn Lập"],
+      "lua_chon": [
+        {"chu": "Chào ngắn gọn, giữ khoảng cách an toàn rồi tách nhau bước vào cốc", "den": "c2_p04", "hieu_ung": {"co_su_kien": ["han_lap_giu_khoang_cach"]}},
+        {"chu": "Gật đầu trao đổi nhanh vài tin tức về lệ phí và quy củ chợ phiên", "den": "c2_p04", "hieu_ung": {"co_su_kien": ["han_lap_trao_doi_tin"]}}
+      ]
+    },
+    {
+      "id": "c2_p04",
+      "hoi": "Thân",
+      "boi_canh": "Quảng trường chợ phiên Thái Nam Sơn Cốc",
+      "hinh_anh": {"tags": ["chợ phiên", "tu sĩ", "linh thạch", "thái nam"]},
+      "ke": "Bước qua lớp sương mỏng che chắn trận pháp, cả một thung lũng náo nhiệt mở ra trước mắt. Dọc hai bên lối đi đá là hàng trăm sạp vải trải thẳng xuống đất: bình ngọc đựng đan dược, lá phù vẽ chu sa, kiếm gỗ, chuông đồng, thậm chí cả xương yêu thú tỏa mùi tanh nồng.\n\nỞ đây, bạc trắng của thế tục gần như vô dụng — người ta trả giá bằng những viên đá trong suốt phát sáng nhè nhẹ gọi là linh thạch. Ta kéo thấp vành nón lá, hòa vào dòng người để tránh ánh nhìn dò xét của những tu sĩ Luyện Khí trung kỳ quanh chợ.",
+      "lua_chon": [{"chu": "Men theo dãy sạp rìa tây nghe ngóng tin tức và giá cả", "den": "c2_p05"}]
+    },
+    {
+      "id": "c2_p05",
+      "hoi": "Thân",
+      "boi_canh": "Góc trà quán rìa tây chợ phiên",
+      "hinh_anh": {"tags": ["trà quán", "tin đồn", "tu sĩ", "cơ duyên"]},
+      "ke": "Ngồi xuống một góc bàn gỗ tạm bợ bên rìa tây, ta gọi một chén trà thô và dỏng tai nghe hai gã tu sĩ lang thang bàn bên thì thầm.\n\n“Nghe nói lão họ Tôn ở dãy sạp cuối chợ sắp hết thọ nguyên rồi, hôm nay đem cả đống đồ cũ trong túi trữ vật ra bán đổ bán tháo. Trong đó có một quyển ngọc giản sứt góc lẫn với mấy món sắt vụn, chẳng ai thèm để ý.”\n\nTim ta khẽ nảy một nhịp. Theo ký ức tiền kiếp, góc sạp cuối chợ chiều nay chính là nơi có những món đồ bị nhìn nhầm giá trị — một trong số đó dính tới cơ duyên đầu tiên của Hàn Lập, nhưng bên cạnh vẫn còn một hộp gỗ phủ bụi chứa tàn thiên công pháp mà nguyên tác không hề nhắc tới.",
+      "lua_chon": [{"chu": "Rời trà quán, đi thẳng tới dãy sạp cuối chợ của lão họ Tôn", "den": "c2_p06"}]
+    },
+    {
+      "id": "c2_p06",
+      "hoi": "Thân",
+      "boi_canh": "Sạp đồ cũ cuối chợ – chạm mặt Hàn Lập",
+      "hinh_anh": {"tags": ["sạp hàng", "cổ vật", "hàn lập", "lựa chọn"]},
+      "ke": "Trước tấm vải sờn rách của lão tu sĩ áo vá, lác đác vài món pháp khí gãy và mảnh ngọc giản phủ bụi. Khi ta vừa cúi xuống, một bóng người quen thuộc cũng dừng lại ở góc bên kia sạp hàng — chính là Hàn Lập.\n\nÁnh mắt hắn đang khóa chặt vào mảnh ngọc giản sứt góc bên trái, còn tay phải ta chỉ cách hộp gỗ phủ bụi và mảnh ngọc ấy chưa đầy một thước. Nếu ra tay chớp nhoáng, ta có thể hớt tay trên món đồ hắn nhắm tới; ngược lại, nhường phần hắn cần và chỉ lấy hộp gỗ bên cạnh sẽ giữ được thế cân bằng lâu dài.",
+      "npc": ["Hàn Lập"],
+      "lua_chon": [
+        {"chu": "Ra tay nhanh hơn một nhịp, mua đứt món đồ Hàn Lập đang nhắm tới", "den": "c2_p06a", "hieu_ung": {"co_su_kien": ["han_lap_thu", "cuop_co_duyen_hl"]}},
+        {"chu": "Làm như vô tình bỏ qua mảnh ngọc giản, chỉ trả giá lấy chiếc hộp gỗ phủ bụi", "den": "c2_p06b", "hieu_ung": {"co_su_kien": ["han_lap_can_bang", "nhuong_co_duyen_hl"]}}
+      ]
+    },
+    {
+      "id": "c2_p06a",
+      "hoi": "Thân",
+      "boi_canh": "Sạp đồ cũ – ánh mắt lạnh của Hàn Lập",
+      "hinh_anh": {"tags": ["tranh đoạt", "hàn lập", "đối địch"]},
+      "ke": "Ta lập tức đặt xuống mấy mảnh bạc vụn kèm hai lá phù phòng thân cũ đổi lấy cả mảnh ngọc giản lẫn chiếc hộp gỗ bên cạnh, cất gọn vào tay áo trước khi lão họ Tôn kịp đổi ý.\n\nNgẩng đầu lên, ta chạm phải ánh mắt của Hàn Lập. Hắn không nói một lời, không nổi giận, thậm chí khóe môi vẫn bình thản — nhưng cái lạnh sâu trong đáy mắt ấy khiến sống lưng ta khẽ gai lên. Hắn quay người lẫn vào đám đông, từ khoảnh khắc này coi ta như một đối thủ nguy hiểm cần đề phòng tuyệt đối.",
+      "npc": ["Hàn Lập"],
+      "lua_chon": [{"chu": "Cảnh giác rút nhanh khỏi dãy sạp, men theo lối hẻm đá sau chợ", "den": "c2_p07"}]
+    },
+    {
+      "id": "c2_p06b",
+      "hoi": "Thân",
+      "boi_canh": "Sạp đồ cũ – thế cân bằng ngầm",
+      "hinh_anh": {"tags": ["giao dịch", "hàn lập", "cân bằng"]},
+      "ke": "Ta chỉ tay vào chiếc hộp gỗ mục bên phải, mặc cả gọn gàng với lão họ Tôn rồi cầm lên bước sang một bên, cố tình để trống khoảng sạp phía mảnh ngọc giản.\n\nHàn Lập liếc nhìn ta một cái thật nhanh, khẽ gật đầu không rõ ý nghĩa rồi cúi xuống nhặt lấy món hắn cần. Trong tu tiên giới, không chạm vào lợi ích cốt lõi của nhau chính là nền tảng duy nhất để hai kẻ đa nghi có thể tạm thời đứng chung một bờ.",
+      "npc": ["Hàn Lập"],
+      "lua_chon": [{"chu": "Cất hộp gỗ vào tay áo, men theo lối hẻm đá sau chợ", "den": "c2_p07"}]
+    },
+    {
+      "id": "c2_p07",
+      "hoi": "Thân",
+      "boi_canh": "Hẻm đá vắng sau chợ phiên",
+      "hinh_anh": {"tags": ["hẻm đá", "phục kích", "chiến đấu", "tu sĩ"]},
+      "ke": "Vừa rẽ vào con hẻm đá vắng người qua lại, hai bóng đen đã chắn ngang lối ra. Tên đi đầu mặt sẹo, tay lăm lăm thanh đoản đao gỉ sét tỏa linh quang yếu ớt: “Đạo hữu mới từ sạp lão Tôn ra, trên người chắc có món đồ tốt? Bỏ lại túi đồ, ta tha cho một mạng.”\n\nKhí tức của hắn ở Luyện Khí tầng ba, nhỉnh hơn ta hiện tại. Ở Thái Nam Sơn Cốc, ngoài khu vực cấm động thủ giữa chợ thì bên ngoài hẻm vắng chẳng có ai đứng ra giữ công đạo.",
+      "lua_chon": [
+        {"chu": "Rút đoản kiếm đánh phủ đầu vào kẻ mặt sẹo trước khi hắn kịp xuất chiêu", "den": "c2_p08", "hieu_ung": {"co_su_kien": ["thang_phuc_kich_cho"]}},
+        {"chu": "Ném gói thuốc khói gây choáng rồi tung đòn kết liễu kẻ chặn đường", "den": "c2_p08", "hieu_ung": {"co_su_kien": ["thang_phuc_kich_cho", "dung_muu_thoat_than"]}}
+      ]
+    },
+    {
+      "id": "c2_p08",
+      "hoi": "Thân",
+      "boi_canh": "Góc khuất sau hẻm đá – mở chiến lợi phẩm",
+      "hinh_anh": {"tags": ["cơ duyên", "túi trữ vật", "công pháp", "linh thạch"]},
+      "ke": "Cuộc giao đấu kết thúc chỉ trong vài hơi thở. Thanh kiếm ngắn rạch ngang yết hầu tên mặt sẹo, máu tươi phun đỏ vách đá ẩm, kẻ còn lại hoảng loạn quay đầu bỏ chạy mất dạng.\n\nTa lau sạch máu trên lưỡi kiếm, gỡ lấy túi trữ vật nhỏ bên hông xác chết rồi mở chiếc hộp gỗ mua được ở sạp hàng. Bên trong là một quyển tàn thiên dưỡng khí cùng mười mấy viên linh thạch hạ phẩm và hai lọ Tụ Khí Đan — vừa đủ làm vốn liếng đầu tiên để ta bước hẳn qua ngưỡng cửa tu luyện.",
+      "lua_chon": [{"chu": "Tìm nơi yên tĩnh hơn ở rìa sơn cốc để nghe ngóng biến động Thái Nam", "den": "c2_p09", "hieu_ung": {"co_su_kien": ["nhan_co_duyen_1_c2"]}}]
+    },
+    {
+      "id": "c2_p09",
+      "hoi": "Thân",
+      "boi_canh": "Rìa rừng thông ngoài Thái Nam Sơn Cốc",
+      "hinh_anh": {"tags": ["thăng tiên lệnh", "rừng thông", "tin đồn", "nguy hiểm"]},
+      "ke": "Chập tối ngày thứ ba của Tiểu hội, không khí trong thung lũng bỗng căng như dây đàn. Tin đồn về một tấm Thăng Tiên Lệnh xuất hiện kéo theo hàng loạt kẻ tu luyện đỏ mắt lùng sục khắp các lối mòn quanh sơn cốc.\n\nKhi ta vừa men theo sườn núi phía bắc để tránh đám đông hỗn loạn, một trận gió lạnh mang theo mùi máu tanh thoảng qua. Cách đó không xa, tiếng pháp khí va chạm vang lên dồn dập — một toán tà tu hắc y đang vây giết kẻ mang theo lệnh bài phụ và một bình linh dịch hiếm.",
+      "lua_chon": [{"chu": "Áp sát khe núi quan sát cục diện trước khi quyết định ra tay", "den": "c2_p10"}]
+    },
+    {
+      "id": "c2_p10",
+      "hoi": "Thân",
+      "boi_canh": "Khe núi tối – vòng vây tà tu",
+      "hinh_anh": {"tags": ["khe núi", "hàn lập", "hợp tác", "đối đầu"]},
+      "ke": "Vừa nép sau tảng đá lớn, một con chim ưng gỗ nhỏ lướt sượt qua tán cây khiến toán tà tu hắc y giật mình quay đầu, nhưng đồng thời hai tên trong nhóm cũng phát hiện ra hơi thở của ta bên sườn núi.\n\nỞ sườn đối diện, bóng dáng Hàn Lập thoáng hiện rồi ẩn vào bụi rậm. Trong khoảnh khắc sinh tử này, thái độ của hắn phụ thuộc hoàn toàn vào chuyện ở sạp hàng chợ phiên: hoặc tạm gác hiềm khích bắt tay đánh tan toán địch trước mặt để chia phần, hoặc mặc kệ ta tự chống đỡ vòng vây.",
+      "npc": ["Hàn Lập"],
+      "lua_chon": [
+        {"chu": "Phát tín hiệu phối hợp đánh gọng kìm, chia lợi ích với người đồng hành tạm thời", "den": "c2_p10a", "hieu_ung": {"co_su_kien": ["hop_tac_khe_nui"]}},
+        {"chu": "Không trông chờ ai, tự tung toàn lực đối đầu trực diện toán tà tu", "den": "c2_p10b", "hieu_ung": {"co_su_kien": ["doc_chien_khe_nui"]}}
+      ]
+    },
+    {
+      "id": "c2_p10a",
+      "hoi": "Thân",
+      "boi_canh": "Khe núi tối – phối hợp đánh gọng kìm",
+      "hinh_anh": {"tags": ["hợp tác", "hàn lập", "chiến đấu"]},
+      "ke": "Hàn Lập khẽ nheo mắt nhìn hướng tay ta chỉ, chỉ chậm nửa nhịp rồi lặng lẽ tung ra mấy lá Hỏa Đạn Phù từ sườn đối diện, cắt đứt đường lui của toán tà tu.\n\nKhông cần một câu trao đổi thừa, ta lao thẳng vào tên cầm đầu đang rối loạn trận hình. Trong giới tu tiên, kẻ địch hôm qua vẫn có thể là đồng đội đắc lực hôm nay — miễn là miếng bánh lợi ích trước mắt đủ lớn và đôi bên chưa đâm sau lưng nhau.",
+      "npc": ["Hàn Lập"],
+      "lua_chon": [{"chu": "Thừa thắng áp sát, tung đòn kết liễu kẻ cầm đầu", "den": "c2_p11"}]
+    },
+    {
+      "id": "c2_p10b",
+      "hoi": "Thân",
+      "boi_canh": "Khe núi tối – một mình phá vây",
+      "hinh_anh": {"tags": ["độc chiến", "ngọc cốt", "tuyết cơ"]},
+      "ke": "Bóng người ở sườn đối diện lạnh lùng rút lui vào bóng tối, không hề có ý định nhúng tay. Ta siết chặt chuôi kiếm, hai tên tà tu hắc y đã vung đao ép sát từ hai phía, kiếm khí rít lên cắt rách tay áo.\n\nĐúng lúc hiểm nguy, khối ngọc cốt trước ngực bỗng tỏa một luồng hàn khí sắc bén tràn vào kinh mạch, giọng Tuyết Cơ vang gấp gáp: “Chân khí tên bên trái tụ ở huyệt Kiên Tỉnh — đâm thẳng vào đó!”",
+      "npc": ["Tuyết Cơ"],
+      "lua_chon": [{"chu": "Nghe theo chỉ điểm của Tuyết Cơ, dồn linh lực phản công", "den": "c2_p11"}]
+    },
+    {
+      "id": "c2_p11",
+      "hoi": "Thân",
+      "boi_canh": "Khe núi tối – kết thúc giao chiến",
+      "hinh_anh": {"tags": ["chiến thắng", "máu", "ngọc cốt", "tuyết cơ"]},
+      "ke": "Mũi kiếm xuyên thẳng vào điểm yếu kinh mạch, tên cầm đầu hắc y phun ra một ngụm máu đặc rồi ngã quỵ xuống khe đá, tiếng xương rạn vang lên khô khốc. Kẻ còn lại thấy thế đại cục đã định liền vứt bỏ binh khí, lao vào màn sương đêm trốn mất.\n\nTa thở dốc ngồi tựa lưng vào vách đá. Vết thương bên sườn rỉ máu, còn khối ngọc cốt trong áo lại nóng rực đòi hỏi: Tuyết Cơ vừa tiêu hao thần hồn giúp ta xoay chuyển cục diện, nếu muốn nàng tiếp tục truyền thụ bí thuật và giữ mạng cho Chương 3, ta cần tìm một nơi kín đáo để song tu điều tức và tiêu hóa toàn bộ chiến lợi phẩm.",
+      "npc": ["Tuyết Cơ"],
+      "lua_chon": [{"chu": "Thu dọn chiến lợi phẩm, tìm hang đá kín đáo lập động phủ tạm", "den": "c2_p12", "hieu_ung": {"co_su_kien": ["nhan_co_duyen_2_c2"]}}]
+    },
+    {
+      "id": "c2_p12",
+      "hoi": "Thân",
+      "boi_canh": "Động phủ tạm ngoài rìa Thái Nam Sơn Cốc",
+      "hinh_anh": {"tags": ["động phủ", "tu luyện", "tuyết cơ", "linh thạch"]},
+      "mo_tu_luyen": true,
+      "ke": "Ẩn sâu sau bức màn dây leo bên vách núi là một hang đá khô ráo, linh khí tuy loãng nhưng đủ yên tĩnh để tránh tai mắt bên ngoài. Ta bày ra số linh thạch, đan dược và quyển tàn thiên vừa đoạt được, rồi khẽ chạm vào khối ngọc cốt.\n\nGiữa không gian tĩnh mịch, luồng hàn khí của Tuyết Cơ lại quấn lấy thân thể ta, dẫn dắt nguyên dương và linh khí luân chuyển qua từng đại chu thiên — vừa bù đắp phần tu vi hao tổn cho nàng, vừa giúp kinh mạch ta thông suốt lên một tầng mới.\n\nCửa động phủ đã mở. Trước khi rời Thái Nam Sơn Cốc, ta có thể ở lại đây đả tọa, dùng đan dược và dò la tin tức để đẩy tu vi lên cực hạn của chặng này.",
+      "npc": ["Tuyết Cơ"],
+      "lua_chon": [{"chu": "Rời động phủ, quay lại chứng kiến hồi kết của Tiểu hội Thái Nam", "den": "c2_p13"}]
+    },
+    {
+      "id": "c2_p13",
+      "hoi": "Kết",
+      "boi_canh": "Đỉnh đồi nhìn xuống Thái Nam Sơn Cốc – tảng sáng",
+      "hinh_anh": {"tags": ["thái nam", "bình minh", "hoàng phong cốc", "ngã rẽ"]},
+      "ke": "Khi sương mù trong thung lũng dần tan, Tiểu hội Thái Nam Sơn Cốc cũng bước vào ngày cuối cùng. Tiếng chuông tập hợp của các tông môn lớn vang lên từ phía đông — cờ hiệu Hoàng Phong Cốc phần phật bay trong gió sớm, những tu sĩ cầm Thăng Tiên Lệnh lần lượt bước lên phi chu rời đi.\n\nĐứng trên triền đồi nhìn xuống, ta biết cánh cửa phàm trần đã khép lại sau lưng mình. Từ đây, con đường bước vào tu tiên giới trước mắt chia làm ba ngã rẽ quyết định thân phận ở chặng kế tiếp:",
+      "lua_chon": [
+        {"chu": "Dùng cơ duyên và thực lực tích lũy xin gia nhập một Tông Môn tu tiên", "den": "c2_p14a", "hieu_ung": {"co_su_kien": ["huong_ket_c2_tong_mon"]}},
+        {"chu": "Ẩn danh bám theo đoàn người Hoàng Phong Cốc để quan sát cục diện", "den": "c2_p14b", "hieu_ung": {"co_su_kien": ["huong_ket_c2_hoang_phong_coc"]}},
+        {"chu": "Ẩn thân tự tu bên ngoài, giấu kín bí mật Tuyết Cơ chờ thời cơ mới", "den": "c2_p14c", "hieu_ung": {"co_su_kien": ["huong_ket_c2_an_than"]}}
+      ]
+    },
+    {
+      "id": "c2_p14a",
+      "hoi": "Kết",
+      "boi_canh": "Đài tiếp dẫn tông môn ngoài sơn cốc",
+      "hinh_anh": {"tags": ["tông môn", "nhập môn", "kết chương"]},
+      "ket_thuc": true,
+      "ke": "Ta chỉnh lại y phục, bước thẳng tới đài tiếp dẫn của các sư huynh tông môn đang thu nạp đệ tử ngoại vi có thực lực và linh căn đạt chuẩn. Sau vài lượt kiểm tra linh lực ngắn gọn, tên ta được ghi vào ngọc giản danh sách.\n\nTừ một đệ tử võ lâm Thất Huyền Môn, ta chính thức có danh phận bước vào tu tiên giới — dù biết rõ trong tông môn lớn, sóng ngầm còn khốc liệt gấp bội chốn giang hồ.",
+      "lua_chon": [{"chu": "Khép lại Chương 2", "den": "__ket_thuc__"}]
+    },
+    {
+      "id": "c2_p14b",
+      "hoi": "Kết",
+      "boi_canh": "Đoàn tùy tùng phía sau Hoàng Phong Cốc",
+      "hinh_anh": {"tags": ["hoàng phong cốc", "bám theo", "kết chương"]},
+      "ket_thuc": true,
+      "ke": "Không vội lộ mặt xin nhập môn, ta dùng bạc và vài lá phù đổi lấy một suất đi theo đội xe vận chuyển vật tư của đoàn người Hoàng Phong Cốc.\n\nPhía trước rất xa, giữa đám đệ tử mới nhận lệnh bài có bóng dáng quen thuộc của Hàn Lập. Ta kéo thấp vành nón, lặng lẽ bám theo dòng người rời khỏi Thái Nam Sơn Cốc, giữ trọn thế chủ động cho những biến cố sắp tới.",
+      "lua_chon": [{"chu": "Khép lại Chương 2", "den": "__ket_thuc__"}]
+    },
+    {
+      "id": "c2_p14c",
+      "hoi": "Kết",
+      "boi_canh": "Đường mòn rừng sâu rời Thái Nam",
+      "hinh_anh": {"tags": ["ẩn thân", "tự tu", "rừng sâu", "kết chương"]},
+      "ket_thuc": true,
+      "ke": "Ta quay lưng lại tiếng chuông ồn ã của các đại tông môn, men theo con đường mòn ngược hướng vào vùng rừng núi vắng. Gia nhập môn phái tuy có chỗ dựa, nhưng cũng đồng nghĩa với việc đặt mình dưới ánh mắt dò xét của cao tầng.\n\nKhối ngọc cốt trước ngực khẽ ấm lên như đồng tình. Ta siết chặt túi trữ vật, tự mình đi con đường ẩn thân ngoài vòng kiểm soát của các đại phái.",
+      "lua_chon": [{"chu": "Khép lại Chương 2", "den": "__ket_thuc__"}]
+    }
+  ],
+  "ket": {
+    "boi_canh": "Chương 2 – hết",
+    "ke": "Tiểu hội Thái Nam Sơn Cốc khép lại. Ta đã bỏ lại thế tục phàm nhân sau lưng, nắm trong tay cơ duyên đầu tiên cùng giao kèo bí mật với Tuyết Cơ.\n\nPhía trước không còn là võ lâm giang hồ nữa, mà là cơn sóng ngầm thực sự của tu tiên giới.",
+    "hinh_anh": {"tags": ["thái nam", "kết chương", "chân trời"]},
+    "chuong_sau": 3
+  }
+}
