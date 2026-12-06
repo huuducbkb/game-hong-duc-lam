@@ -22,7 +22,7 @@ Kiểm tra thì đúng: truyện đã sạch, nhưng hai Xưởng giữ danh sá
 - Xoá **78 tệp**: 27 ảnh (26 ảnh cảnh + ảnh mẫu Đỗ Tam, mỗi ảnh có bản gốc và bản nhỏ)
   và 24 tệp tiếng, gồm 26 cảnh tán tu còn file + `cho.mp3`.
 - `docs/assets/library/index.json` — 68 mục → **42 mục**, không còn đoạn `c1_d01`…`c1_d17`.
-- `docs/assets/am/danh-sach.json` — ghi lại còn **44 mục** (42 cảnh + 3 tệp nhóm).
+- `docs/assets/am/danh-sach.json` — ghi lại còn **44 mục** (41 cảnh có file + 3 tệp nhóm; cảnh `ngoc_cot` chưa có file tiếng).
 - `game/nen_anh.py`, `game/_test_api.py` — đổi ảnh thử từ `bc_cho_01` (đã xoá) sang
   `bc_tan_xa_sang`; đổi mốc kiểm prompt sang cảnh còn dùng.
 - `tools/xuong_monphai.py` — ảnh mẫu Hàn Lập đổi từ `nv_han_lap` (đã xoá) sang
