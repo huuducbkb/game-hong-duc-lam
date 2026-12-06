@@ -27,13 +27,22 @@ Kiểm tra thì đúng: truyện đã sạch, nhưng hai Xưởng giữ danh sá
   `bc_tan_xa_sang`; đổi mốc kiểm prompt sang cảnh còn dùng.
 - `tools/xuong_monphai.py` — ảnh mẫu Hàn Lập đổi từ `nv_han_lap` (đã xoá) sang
   `nv_han_lap_gap` (ảnh cảnh còn dùng).
+- `game/prompt_am.py` — xoá **26 prompt cũ** khỏi nguồn; còn **42 prompt**, khớp
+  đúng 42 cảnh tiếng hiện tại.
+- `game/du_lieu_am.py` — xoá **26 cảnh cũ** và 3 nhóm Chợ/Miếu/Tĩnh khỏi nguồn;
+  nguồn còn **42 cảnh**, **7 nhóm**.
+- `tools_server.py` — xoá **26 ảnh cũ**, 12 nhóm cảnh cũ, mục lục/hộp nhận/lưới
+  đợt 1 và prompt gộp tán tu khỏi nguồn; chỉ còn ảnh/nhóm đang dùng.
+- `tai-lieu/NHAT-KY.md`, `tai-lieu/VIEC-CAN-LAM.md` — xoá **10 mục lịch sử riêng
+  của nhánh tán tu** (7 mục nhật ký + 3 mục sổ việc, kèm mục con). Giữ các câu về
+  khái niệm tán tu trong truyện hiện tại, không xoá canon.
 
 ### Đo
 
 - `docs/xuong/index.html`: **49** thẻ, **14** nhóm, **0** chữ “tán tu”.
 - `docs/xuong-am/index.html`: **42** thẻ, **0** chữ “tán tu”; đề mục còn
   Trận chiến, Núi, Sân tập, Vườn thuốc, Đêm, Làng, Gặp gỡ.
-- `game/_test_api.py`: **438 đạt / 0 hỏng** sau khi cập nhật nhật ký + sổ việc.
+- `game/_test_api.py`: **440 đạt / 0 hỏng** sau khi thêm kiểm nguồn prompt.
 - Không còn tệp `docs/assets/scene/{bc_cho_01,bc_tran_lua,nv_kiem_linh,...}.jpg`
   hay `docs/assets/am/{cho_01,tran_lua,mieu_hoang,...}.mp3`.
 - Đã đẩy `main` và kiểm trang live: Xưởng ảnh **49 thẻ / 14 nhóm**, Xưởng âm thanh
@@ -408,7 +417,6 @@ Tay không vẫn thua gần chắc (0% / 2%) — giữ ý "phải chuẩn bị m
 quét 24 tiêu chí nhánh D, viết lại 13 cặp trùng phía P, 4 lối kết nhánh P.
 
 ---
-
 
 Nằm ở `tai-lieu/` (ngoài `docs/`) nên **không bị Pages phục vụ ra web công khai**.
 
@@ -1006,134 +1014,6 @@ tràn ngang (`trànNgang: false` ở khung 648px).
   sếp chốt cách (xem `VIEC-CAN-LAM.md`).
 - Dàn ý chương vẫn chưa làm, đúng yêu cầu "kiểm tra xong rồi hãy tới dàn ý chương".
 
-## 2026-11-17 · Chương 1 tán tu: tách lời kể 2 nhánh + sửa câu Hàn Lập + chốt 20 tiêu chí vào repo
-
-Ba việc, sếp duyệt từng phương án trước khi sửa.
-
-### 1. Tách lời kể nhánh `c1_d11` (vấn đề P1 cũ)
-
-`c1_d12` (xuống trấn, cứu dân) và `c1_d13` (ra cổng môn, không cứu ai) trước đây
-**cùng đổ vào `c1_d14`** — một bản kể duy nhất → người chơi mất ngữ cảnh nhánh mình
-chọn. Nay chèn **mỗi nhánh một đoạn riêng**, rồi mới hội tụ:
-
-```
-c1_d11 ─→ c1_d12 (cứu dân)  ─→ c1_d14a (MỚI) ─→ c1_d14 (hội tụ) ─→ …
-        ─→ c1_d13 (cổng môn) ─→ c1_d14c (MỚI) ─→ c1_d14 (hội tụ) ─→ …
-```
-
-Gắn cờ `cuu_dan` / `va_cong_mon` ở lựa chọn để Chương 3 dùng lại.
-Câu mở `c1_d14` đổi *"Trận đánh tạm lắng khi trời gần sáng. Ta ngồi bệt xuống bậc
-đá…"* → *"Trời sáng hẳn. Toàn thân ta đau nhức…"* vì "ngồi bệt xuống bậc đá" đã
-nằm ở cả hai đoạn mới (lỗi 13 — lặp cụm).
-
-### 2. Câu Hàn Lập ở `c1_d16` — phương án A
-
-Sửa lỗi 14 (sai nghề): Hàn Lập là **tạp dịch đệ tử**, không phải "kẻ lang thang".
-
-- Bỏ: *"Người ở đây chỉ nhìn thấy một kẻ lang thang như ta," — cuối cùng hắn nói —
-  "Còn ngươi… nhìn thấy gì khác."*
-- Thay: *"Người ở đây nhìn ta, chỉ thấy một kẻ tạp dịch quét sân." — cuối cùng hắn
-  nói. — "Còn ngươi… ngươi nhìn thấy gì khác."*
-
-Giữ nguyên cấu trúc "thấy / thấy khác" mà **4 lựa chọn trả lời** (`c1_d16_0`…`_3`)
-đang dựa vào.
-
-### 3. Bộ 20 tiêu chí đã vào repo
-
-`tai-lieu/20-TIEU-CHI.md` — trước đây bộ này **chỉ được nhắc tên** trong `NHAT-KY.md`
-và `VIEC-CAN-LAM.md`, **không lưu nguyên văn**. Hệ quả: phiên sau đọc repo không thấy,
-nên lỗi cũ lặp lại.
-
-Hai lỗi sếp bắt được trong bản nháp (đã sửa, ghi thành ca thật trong tài liệu):
-
-| Ca | Lỗi | Sửa |
-|---|---|---|
-| `c1_d14a` | *"cán kiếm lún vào **thứ gì đó mềm**"* — **cán kiếm** là tay cầm, không lún vào ai; và "thứ gì đó" là né tránh (tiêu chí 6) | *"cổ tay còn giữ nguyên cú nảy lên khi lưỡi kiếm gặp xương"* |
-| `c1_d14c` | *"không có ai nhớ ơn ta"* — nhánh này **không cứu ai** → than vãn về thứ chưa từng cho (tiêu chí 7) | *"đêm ấy ta không cứu một ai. Không ai biết ta đã ở đó, và cũng không ai cần biết."* |
-
-### 4. Xưởng ảnh + xưởng âm thanh
-
-Thêm **2 cảnh mới**, sếp tự gắn ảnh/tiếng sau:
-
-- Ảnh: `bc_tran_lua_2_hoi.jpg` (d14a), `bc_tran_lua_3_hoi.jpg` (d14c) — có prompt
-  trong `tools_server.py`, đã vào `docs/xuong/index.html`.
-- Tiếng: `tran_lua_2_hoi` (353 ký tự), `tran_lua_3_hoi` (321 ký tự) — dưới trần 450,
-  đã vào `docs/xuong-am/index.html`.
-- Đã đăng ký 2 tên trong `docs/assets/library/index.json` với cờ `chua_co_anh: true`
-  để test ảnh đúng và Xưởng biết còn thiếu. **Chưa có file ảnh/tiếng thật.**
-
-### 5. Lỗi phát hiện SAU khi đẩy: 2 cảnh mới vắng mặt trên trang Xưởng ảnh
-
-Thêm vào `ASSETS` là **chưa đủ**. Trang Xưởng ảnh dựng theo `NHOM_CANH` (nhóm cảnh),
-không dựng theo `ASSETS`. Hai cảnh mới không thuộc nhóm nào → **mồ côi**, không hiện.
-
-Đo được: `grep bc_tran_lua_2_hoi docs/xuong/index.html` → **0**; sau khi sửa → **9**.
-Kiểm mồ côi (`asset not in NHOM_CANH`, bỏ `_mau`) → còn **2**; sau khi sửa → **0**.
-
-Sửa: gắn 2 khoá vào nhóm `d-tran-lua`, dựng lại `docs/xuong/index.html`.
-
-Lỗi này do em gây ra: đã đẩy `e5d065b` rồi mới kiểm trang sống, nên bản đầu lên web
-thiếu 2 cảnh. Bài học: thêm asset xong **phải kiểm trang đã dựng**, không chỉ kiểm
-danh sách `ASSETS`.
-
-### 6. Lỗi thứ hai: trang bị **dựng đè** bằng dữ liệu cũ trong bộ nhớ
-
-Sau khi sửa `tools_server.py` và dựng lại trang, nội dung mới **biến mất** khỏi
-`docs/xuong/index.html` (`grep` lại về **0**). Nguyên nhân: `game_server.py` đang chạy
-giữ `tools_server` **cũ** trong bộ nhớ; test `/luu_loat` gọi `_dung_lai_xuong()`, hàm
-này dựng đè trang bằng `ASSETS` cũ (không có 2 cảnh mới).
-
-Đo được: khởi động lại server → dựng lại → `grep` = **9**, và chạy lại test xong vẫn
-giữ **9** (trước khi restart thì tụt về **0**).
-
-Bài học (đã ghi cùng bẫy ở mục 1): **sửa `tools_server.py` bắt buộc khởi động lại
-server**, nếu không mọi thao tác dựng trang sẽ ghi đè bằng dữ liệu cũ. Không chỉ
-`engine._cache` của chương — `ASSETS`/`NHOM_CANH` cũng nằm trong bộ nhớ.
-
-### Sửa ở đâu
-
-- `game/chapters/chuong1.json` + `docs/game/du-lieu/chuong1.json` — **76 → 78 đoạn**,
-  md5 khớp `eeb57c9a24fbf00f0729df2f4f50e082`.
-- `game/_test_api.py` (4 test đường đi → 8 test, thêm kiểm 2 cờ).
-- `game/_test_engine.js` (2 test → 4 test).
-- `tools_server.py` (2 asset + bản đồ ảnh→đoạn).
-- `game/du_lieu_am.py` + `game/prompt_am.py` (2 cảnh tiếng).
-- Dựng lại `docs/xuong/index.html` + `docs/xuong-am/index.html`.
-- Xuất lại bản thảo: `chuong1-tan-tu.md` **34 đoạn** (trước 32).
-- **Thêm mới** `tai-lieu/20-TIEU-CHI.md`.
-
-### Kiểm chứng
-
-- Python **540 đạt / 1 hỏng** — chỉ hỏng test bàn giao (chính mục nhật ký này).
-- JS **400 đạt / 0 hỏng**.
-- `kiem_noi_tiep`: 72 cảnh mới, **0** cụm 6 từ lặp với đoạn đích.
-- `kiem_chuong`: **0 lỗi** (không đích hư không, không mã trùng).
-- Hai tệp JSON khớp md5.
-- Đi trực tiếp: `d11 →(1) d13 → d14c → d14`, `d11 →(0) d12 → d14a → d14`, cả hai cờ
-  `va_cong_mon` / `cuu_dan` đều gắn đúng.
-
-> **Bẫy đã gặp**: `_test_api.py` chạy qua **server đang sống** ở cổng 12001.
-> `engine.load_chuong` có `_cache` theo số chương, nên sửa JSON mà không khởi động
-> lại server thì test vẫn đọc **dữ liệu cũ trong bộ nhớ** và báo "đạt" sai. Phải
-> `kill` + chạy lại `python3 game_server.py` trước khi kiểm.
-
-
-## 2026-11-17 · `c1_d16`: sửa lỗi B + D (sếp chốt)
-
-Đoạn Hàn Lập nói chuyện lần đầu. Hai câu sai nghĩa, mỗi câu **1 chỗ** (các bản
-giọng điệu phụ đã bị xoá khi bỏ hảo cảm, nên số chỗ giảm từ 7 → 1):
-
-| Lỗi | Trước | Sau | Vì sao |
-|---|---|---|---|
-| B | “Đêm nay, ngươi **cứu được** mạng mình” | “**giữ được**” | Cảnh này **không có ai gặp nạn** — người chơi không cứu ai. “Cứu” là từ của người chơi ở `c1_d12`, Hàn Lập không có mặt. |
-| D | “Hắn **không hỏi thêm**.” | “**không nói thêm**.” | Chính hắn **vừa hỏi** xong câu trước — không hỏi thêm là đúng, nhưng câu sau lại tả hắn cúi xuống im, nên “không nói thêm” khớp mạch hơn. |
-
-- Lỗi **C** (bản `thân thiết` viết ngược “Ngươi cứu ta một lần”): **tự hết** —
-  bản đó nằm trong `bien_the` đã xoá. Kiểm: `cứu ta một lần` còn **0**.
-- Sửa **cả hai nguồn**, md5 khớp: `chuong1.json` = `7a8fcd55…` (cả `game/chapters/`
-  và `docs/game/du-lieu/`).
-- Chương 1 **không có máy sinh** → không phải sửa máy.
-
 ## 2026-11-17 · Bỏ hảo cảm số → quan hệ định tính + hồ sơ tính cách NPC
 
 Sếp chốt: bỏ thang hảo cảm 0..100. Quan hệ chuyển thành **chữ** trong dữ liệu
@@ -1220,147 +1100,6 @@ khôi phục từ `/tmp/c2_goc.json`. Vì vậy `GIU` đã trả về nguyên tr
 
 Muốn dùng lại máy sinh thì phải **dạy nó biết đủ 166 đoạn** trước, không phải vá
 assert cho qua.
-
-## 2026-11-17 · Chương 1 `c1_d16` — sếp bắt lỗi đoạn thoại Hàn Lập
-
-Sếp dán nguyên đoạn và hỏi 3 điều. Em tra ra đoạn là **`c1_d16`** (Chương 1, nhánh tán tu,
-"Đối thoại với Hàn Lập").
-
-### Đoạn có **6 `bien_the` phủ hết 6 mức hảo cảm** → `ke` gốc là **mã chết**
-
-Sếp đọc bản `người dưng` (hảo cảm 0–10, vì Chương 1 chỉ tặng tối đa **+10** → không bao giờ
-lên tới `thân thiết`/`tri kỷ`). Nguyên văn sếp dán khớp **100%** bản `người dưng`.
-
-### ✅ Lỗi A (câu gãy ngữ pháp) — ĐÃ SỬA
-
-`"một kẻ lang thang **nơi** ta"` → `"một kẻ lang thang **như** ta"` — **6/6 bản**.
-
-Lỗi này **đợt 2 đã biết** (commit `7635985`, mục N6: *"d16 câu gãy: một kẻ lang thang nơi
-ta"*) nhưng **chỉ sửa `ke` gốc** — mà `ke` gốc là mã chết. Y hệt cái bẫy `c2_p24` đợt 3.
-Đây là **lần thứ hai** cùng một kiểu lỗi. Bài học: **đoạn có đủ 6 `bien_the` thì sửa `ke`
-gốc là vô nghĩa.**
-
-Kiểm: `'lang thang nơi ta'` còn **0** · `'lang thang như ta'` = **7** (6 biến thể + 1 gốc)
-
-### ⏳ Lỗi B ("cứu" ↔ "giữ") — CHƯA SỬA, đang chờ sếp chốt
-
-Sếp đề nghị `"cứu được mạng mình"` → `"giữ được mạng mình"`. Em **đồng ý sếp đúng**, và
-tìm được **hai** lý do (mạnh hơn lý do sếp nêu):
-
-1. **"Cứu" là từ của người chơi, không phải của Hàn Lập.** Ở `c1_d12` chính người chơi
-   *"cứu được vài mạng người"*. Hàn Lập chưa hề thấy việc đó — hắn đứng sau hậu sơn
-   (`c1_d15`). Hắn không thể biết để khen.
-2. **Trong cảnh này chẳng ai cứu ai.** Không có đánh nhau, không có ai gặp nạn. "Cứu được
-   mạng mình" là câu rỗng — đúng như sếp cảm.
-
-Đề xuất: `"Đêm nay, ngươi **giữ** được mạng mình"` — nghĩa "sống sót qua đêm nay", khớp
-đúng cảnh, và **giữ nguyên** được vế sau *"Đừng lấy đó làm quen"*.
-
-Phạm vi nếu sửa: **7 chỗ** (`ke` gốc + 6 `bien_the`).
-
-### ⏳ Lỗi C — em phát hiện thêm, CHƯA SỬA, chờ sếp chốt
-
-`bt[thân thiết]` có câu: *"**Ngươi cứu ta** một lần, ta không hỏi thêm."* — **đảo ngược
-hoàn toàn** so với 6 bản còn lại (người chơi cứu Hàn Lập). Trong cả Chương 1 nhánh `d`,
-**không có đoạn nào** người chơi cứu Hàn Lập. Đây là mâu thuẫn thật.
-
-Nhưng: Chương 1 chỉ tặng tối đa **+10** hảo cảm → `thân thiết` (cần 50–79) **không bao giờ
-tới được**. Nên câu này hiện là **mã chết**. Sửa hay không là quyết định của sếp.
-
-### Hai câu thoại sếp nói "đọc không hiểu"
-
-**Câu 1:** *"Người ở đây chỉ nhìn thấy một kẻ lang thang như ta… Còn ngươi… nhìn thấy gì
-khác."* — Lỗi **A** đã làm câu gãy. Sửa xong đọc được. Nhưng còn một chỗ **lệch mạch**:
-câu này là **câu hỏi**, mà ngay sau đó *"Hắn không hỏi thêm"* — phải là **"Hắn không nói
-thêm"** (chính hắn vừa hỏi, không phải người chơi). **Chờ sếp chốt.**
-
-**Câu 2:** *"Ngươi cứu được mạng mình"* — Lỗi **B**.
-
-### Đã đổi file
-
-- `game/chapters/chuong1.json` + `docs/game/du-lieu/chuong1.json` — **md5 khớp**
-  (`89276b44e098a533182731c4178d1396`)
-- Chương 1 **không có máy sinh** trong `tools/` → chỉ sửa JSON.
-
-### Số đo
-
-- **Python 523/523**, **JS 396/396**
-- `c1_d16`: 6 `bien_the` + `ke` gốc = **7 bản**, `nơi ta` → `như ta` **6/6**
-- Chương 1 không có đoạn tương ứng ở nhánh tông môn (chỉ `c1_d16`)
-
-## 2026-11-17 · Đợt 4 — rà soát Chương 2 nhánh tán tu (`c2_d*`)
-
-Sếp duyệt **lỗi 1 = có**, **lỗi 2 = phương án (c)**.
-
-### Rà 87 đoạn, 105 ngăn chứa chữ → 13 câu nghi vấn, chỉ **2 lỗi thật**
-
-Em đã định "port mù" 13 câu từ nhánh tông môn sang. **Sai.** Nhánh tán tu là dòng thời
-gian khác — 11/13 câu là **đúng** trong ngữ cảnh của nó:
-
-| Câu | Vì sao đúng ở nhánh tán tu |
-|---|---|
-| `d15` "Ta đọc được chữ này" | Là **Hàn Lập** đọc, không phải người chơi |
-| `d16a` "nợ ta hai lần… mảnh ngọc" | Đường này người chơi **thật sự giúp** ở `d14a` (bán ngọc 10 viên) |
-| `d19`, `d23c` "linh thạch cuối cùng" | Nhánh này **có** linh thạch thật — `d14a` bán ngọc được 10 viên |
-| `d18` "áo xám dài" | Là Vạn Tiểu Sơn (lão bán tin), không phải kẻ bám đuôi |
-| `d21` "không có pháp khí" | Câu rõ, có tiền ngữ đầy đủ |
-| `d22b` "đừng đánh như kẻ muốn thắng" | **Lần đầu** kiếm linh dạy; `d27c_thua` là điểm nhấn có chủ đích |
-| `d25` "trước khi chúng tìm thấy" | Có tiền ngữ: `d21` giới thiệu "ba kẻ", `d22c_*` là cảnh đánh |
-| `d25c_1/2` "mảnh phù" | Không nút khoá nào ở nhánh `d` — chỉ là lời kể |
-| `d28` "Ba tấm" | **Đúng** — xem số học dưới |
-| `d27c_thua` "Không phải ở cổ họng" | Ẩn dụ có chủ đích: chỗ thua trong tâm, không phải vết thương |
-
-### Số học "tấm lệnh" — hai nhánh KHÁC nhau, không được port
-
-```
-p (tông môn): 2 (đầu) − 1 (đổi thật ở p21b_1) + 1 (lột Kim Quang) = 2  -> "Hai tấm" ✓
-d (tán tu)  : 2 (đầu) − 0 (KHÔNG đổi)          + 1 (lột Kim Quang) = 3  -> "Ba tấm"  ✓
-```
-
-Kiểm đường đi: **cả 33 đường** `p20 → p24` **không** đi qua cảnh giao dịch `p20b`.
-Ở nhánh `d`, `d24b_1` là **nhánh phụ** — nhưng `d24b_1` **cũng** dẫn tới `d28` và `d29_1`.
-
-### Lỗi 1 — `c2_d27c_2`: lặp chữ
-
-`"Ta vừa không bán ai. Ta **chỉ chỉ** một hướng."` → `"Ta **chỉ** một hướng."`
-Sửa 1 chữ, không mất nội dung.
-
-### Lỗi 2 — `c2_d24b_1`: mâu thuẫn số tấm, sửa bằng phương án (c)
-
-Đi qua `d24b_1` thì Hàn Lập **nói** đã đổi 1 tấm → còn 2 → lột Kim Quang 1 → 3. Nhưng
-`d28` nói "ba tấm" (đúng với đường không đổi). Mâu thuẫn.
-
-Phương án (c) sếp chốt: **hắn nói dối**. Thêm 3 câu ngắn vào `c2_d24b_1`:
-
-> Nhưng khi hắn quay đi, mắt ta bắt được vạt áo hắn. Chỗ ấy phồng lên — **ba cái gờ,
-> không phải hai**. Ta đếm, rồi ta tự bảo mình đếm nhầm.
->
-> Kiếm linh: *"Hắn nói dối. Nhưng hắn nói dối để ngươi thôi hỏi, không phải để lừa ngươi.
-> Có những câu nói dối là một cách đóng cửa."*
-
-Nhờ vậy `d28` "ba tấm" **đúng cho cả hai đường**, và mâu thuẫn thành **tính cách nhân vật**.
-Không phải sửa con số nào.
-
-### Đã đổi file
-
-- `game/chapters/chuong2.json` + `docs/game/du-lieu/chuong2.json` — **md5 khớp**
-  (`bfd69028f83322ff7cc44946f3400174`)
-- `tools/canh_c2_3.py` — port 3 câu vào máy sinh `c2_d23b` lựa chọn 1 (khớp JSON: True)
-
-### Số đo kiểm chứng
-
-- **Python 523/523**, **JS 396/396**
-- Gọi **engine thật** (`_ke_theo_hao_cam` + `_ke_theo_su_kien`) cho `d28` trên **6 mức
-  hảo cảm**: 6/6 → "Ba tấm" ×1, "Hai tấm" ×0
-- `d24b_1`, `d27c_2` không có `bien_the` → `ke` gốc **luôn** hiển thị
-- Quét lại **toàn bộ 166 đoạn**: 0 lỗi lặp chữ (bỏ "đều đều" hợp lệ); "chỉ chỉ" **SẠCH**
-- Máy sinh `canh_c2_3.py` vs JSON: **khớp True**
-
-### Ghi chú kỹ thuật
-
-`tools/lap_chuong2.py` **KHÔNG dùng được** cho việc này: máy sinh chỉ có **59/166 đoạn**,
-chạy nó sẽ **xoá 107 đoạn**. Sửa thẳng JSON như các commit trước, rồi port sang máy sinh
-bằng tay.
 
 ## 2026-11-17 · Sự cố deploy Pages: rerun sinh 2 artifact cùng tên
 
@@ -1496,60 +1235,6 @@ thấy**. Sửa đúng rẻ hơn 700 lần: `c2_p22c_1` thêm `them_vat` một d
   sửa gây ra: `p19b` thành "ngươi mới ngươi mới").
 - Python **522/523** · JS chờ chạy.
 
-## 2026-11-17 · Rà soát cốt truyện đợt 2 (Chương 1, nhánh tán tu) — sửa 21 lỗi
-
-Rà 32 đoạn nhánh tán tu Chương 1 (`c1_d*`). Nhánh này dùng **kiếm linh Hồng Trần**
-và **cặp kiếm** thay cho Tuyết Cơ / ngọc cốt — **dòng thời gian riêng**, không đối
-chiếu với nhánh tông môn.
-
-### Lỗi NẶNG (6)
-
-| Mã | Đoạn | Lỗi |
-|---|---|---|
-| N1 | `c1_d04c` | "lão què từng nhắc" về Đỗ Tam — quét `c1_d02`/`c1_d02b`: chữ "Đỗ Tam" **0 lần** |
-| N2 | `c1_d05` ↔ `c1_d06_0` | `d05` nói "**không phải** trong đầu ta", `d06_0` hỏi "sao nói **trong đầu** ta" |
-| N3 | `c1_d10` | "ba ngày nữa Dã Lang Bang tới" — nhưng `d02` nói còn 3 ngày, `d11` nói đêm thứ tư |
-| N4 | `c1_d04d` | Giọng nói "từ **hai thanh kiếm**" trong khi hộp **còn đóng nguyên**, chưa ai thấy kiếm |
-| N5 | `c1_d07` | Giao kèo "mượn **thân xác**" ≠ `d07b` "**đi giữa hồng trần**" — hai giao kèo, không bao giờ nhắc lại |
-| N6 | `c1_d16` | Câu gãy chữ: "một kẻ lang thang **nơi ta**" |
-
-### Lỗi VỪA (6)
-
-V1 `d04b` vào miếu hai lần · V2 `d07` kiếm linh tự giới thiệu lần hai ·
-V3 `d16_3` bầu nước mọc từ hư không (quét 32 đoạn: chữ "bầu" chỉ có ở đây) ·
-V4 `d14b` lựa chọn hứa "nghỉ" nhưng không nghỉ + câu thoại trơ trọi không rõ ai nói ·
-V5 `d14` sai địa danh ("Thất Huyền trấn" trong khi đứng ở Thất Huyền Môn) ·
-V6 `d12` đứa bé được cứu rồi biến mất.
-
-### Lỗi NHẸ (5)
-
-L1 `d09` "cặp kiếm linh" → "cặp kiếm" · L2 `d08` "nâng cằm" → "nâng tay" ·
-L3 `d17` "Luyện Khí tầng ba" viết cứng → `{canh_gioi}` · L4 `d17` "đêm đầu tiên"
-(kỳ thực đã 4 ngày) → "đêm ấy" · L5 `d15` "siết tay áo" → "siết cán kiếm".
-
-### Sếp chọn lại 2 chỗ
-
-Đề xuất đầu của em cho N5 và V6 bị sếp bác vì **thay hình ảnh cụ thể bằng thứ trừu
-tượng** ("một chỗ đứng giữa hồng trần", "đẩy nó vào gầm nhà" — đọc không hiểu).
-Sếp chọn: **N5 = B** (kiếm linh muốn *nhìn hồng trần một lần nữa*, người chơi
-*mang y theo*) — trả lời được "kiếm linh mạnh vậy sao cần ta". **V6 = A** (trao đứa
-bé cho một người đàn bà trong hẻm).
-
-### Sót cùng loại, đã sửa
-
-`c1_d17` câu kết cũng ghi "Thất Huyền trấn tan hoang" — cùng bệnh V5, đổi theo đúng
-chữ sếp đã duyệt: "Nơi này tan hoang nhưng chưa gục."
-
-**Chỗ treo, sếp đã chốt:** `c1_d04c` có *"Ba ngày nữa Dã Lang Bang tới"* — đúng ở
-ngày 1 nhưng sai nếu người chơi đi đường quan sát (đã sang ngày 2, xác còn ấm). Sếp
-chọn **(a)**: đổi thành *"Dã Lang Bang **sắp** tới"* — đúng cho cả hai đường, không
-nêu con số. Đã sửa.
-
-**Máy sinh:** `tools/tach_canh.py` chứa 4 câu trong số này — đã sửa cả máy sinh.
-
-**Test:** Python **522 đạt / 1 hỏng** (chỉ chốt bàn giao — chính mục này), JS
-**396 đạt / 0 hỏng**. Hai tệp JSON khớp md5.
-
 ## 2026-11-17 · Rà soát cốt truyện đợt 1 (Chương 1, nhánh tông môn) — sửa 13 lỗi
 
 Sếp yêu cầu rà toàn bộ Chương 1 & 2 tìm **đoạn văn vô nghĩa**. Chốt bộ **20 tiêu chí**
@@ -1598,12 +1283,6 @@ Bản thảo cũ không dính vì còn là bản xuất tay từ trước.
 Đã thêm `_dien_cho_trong()` — thay `{canh_gioi}` / `{hon_nguoi}` / `{loi_khuyen}`
 bằng nhãn đọc được (`*[cảnh giới của người chơi]*`), áp cho cả Markdown lẫn HTML.
 Kiểm: 0 placeholder thô trong cả hai bản thảo.
-
-### Bản thảo tán tu đã cũ từ trước (phát hiện thêm)
-
-`chuong1-tan-tu.md` ghi *"23 đoạn"* trong khi dữ liệu có 32, và **lẫn cả đoạn nhánh
-môn phái** vào cuối file. Xuất lại bằng `export_ban_thao.py 1` đã sửa: đúng 32 đoạn,
-0 đoạn `c1_p*` lẫn vào.
 
 ### Sửa ở đâu
 
@@ -2063,7 +1742,6 @@ thấy Tử Điện Đao, Trúc Cơ tầng 1 ở chương 3 thì **có** — s�
 File đã đổi: `game/engine.py`, `docs/game/engine.js`, `docs/game/play.html`,
 `game/chapters/chuong2.json`, `docs/game/du-lieu/chuong2.json`,
 `game/_test_api.py`, `game/_test_engine.js`.
-
 
 ## 2026-11-17 · Chợ chia nhóm thu gọn được + đồ chia theo cảnh giới (không theo tầng)
 
@@ -2659,58 +2337,6 @@ là số đo lại, không phải số chép tay.
 - **67 đoạn nhánh môn phái chương 2 chưa khai cảnh** trong Xưởng.
 - **70 cảnh nhánh tán tu chưa vẽ** tấm nào (prompt đã có).
 - Ý tưởng RPG grind/tu luyện: người dùng hẹn thảo luận sau, đừng tự làm.
-
----
-
-## 2026-11-28 · Chương 2 nhánh tán tu: đủ 58 cảnh + sửa 2 lỗi ảnh không vào game
-
-Người dùng: *"xây dựng game: bạn vào github tôi tiếp tục công việc"* → tiếp mục còn treo
-trong sổ việc: **ảnh Chương 2** (nhánh tán tu trắng ảnh từ `c2_d11` trở đi).
-
-### Phát hiện hai lỗi thật (ảnh ch2 không bao giờ vào game)
-
-1. **Prompt Chương 2 không có ánh xạ đoạn.** `tools/xuong_chuong2.py` có 4 cảnh nhưng
-   không có `doan_cua_anh()`, và `tools_server.py` chỉ `DOAN_CUA_ANH.update(MP...)`.
-   Hệ quả: up ảnh xong **không đoạn nào nhận ảnh**.
-2. **`xuong_tu_dong.CHUONG_FILES` chỉ có `chuong1.json`.** Nên kể cả có ánh xạ, ảnh
-   Chương 2 vẫn **không được ghi vào dữ liệu chương**. Đây là lỗi nặng nhất tìm được
-   trong phiên — toàn bộ đường up ảnh của ch2 là vô dụng trước khi sửa.
-
-### Đã làm
-
-| File | Việc |
-|---|---|
-| `tools/xuong_chuong2.py` | Viết lại: **58 cảnh**, mỗi cảnh có trường `doan` (đúng 1 đoạn), 19 nhóm cảnh, `doan_cua_anh()` suy từ `doan` nên không thể lệch. Bỏ `bc_dai_tuyen` (cả ch2 không có đoạn "đài tuyển" nào → cảnh mồ côi). Sửa `use` của `bc_mac_phu_tang` (c2_d06) và `nv_do_linh_can` (c2_d23c) |
-| `tools_server.py` | `DOAN_CUA_ANH.update(C2.doan_cua_anh())`; mô tả phần Chương 2 trong Xưởng |
-| `xuong_tu_dong.py` | `CHUONG_FILES` thêm `game/chapters/chuong2.json` + `docs/game/du-lieu/chuong2.json` |
-| `tools/build_xuong.py` | Bảng danh sách ảnh: `table-layout:fixed` + `overflow-wrap:anywhere` (mã ảnh mới dài làm bảng tràn ngang 6px ở khổ 390) |
-| `game/_test_api.py` | Khối **S**: cảnh↔đoạn↔tệp dữ liệu (7 phép kiểm) |
-| `docs/xuong/index.html` | Dựng lại |
-
-### Số đo kiểm chứng
-
-- **Cảnh Chương 2**: 58 cảnh · 58 đoạn khác nhau · 0 đoạn không tồn tại · 0 đoạn hai cảnh
-- **Phủ ảnh nhánh tán tu**: 57/57 đoạn thiếu ảnh đều có cảnh (0 thiếu)
-- **Nhóm cảnh**: 58/58 cảnh có nhóm, 0 key trùng
-- **Xưởng**: 135 prompt · 131 thẻ (4 ảnh mẫu nằm ở thư viện riêng) · phần Chương 2 **58 thẻ**
-- **Trang Xưởng ở khổ 390**: `scrollWidth` 375 = `clientWidth` 375 → **không tràn ngang**,
-  0 phần tử vượt khung, 262 thẻ có `data-key`
-- **Test JS**: `node game/_test_engine.js` → **207 đạt, 0 hỏng**
-- **Test Python**: `python3 game/_test_api.py` → **258 đạt, 0 hỏng**, mã thoát 0
-- **Chứng minh chốt chặn S bắt được lỗi**: bỏ 2 dòng `chuong2` khỏi `CHUONG_FILES`
-  → `✗ Xưởng ghép ảnh vào cả hai bản dữ liệu Chương 2`, **257 đạt / 1 hỏng**, thoát mã **1**.
-  Khôi phục xong trở lại 258/0
-- **Ghép thử trên dữ liệu thật** (không ghi đĩa): `_gan_doan(chuong2, "bc_c2_cho_linh_thach", …)`
-  → `['c2_d12']`, đoạn `c2_d12` nhận `hinh_anh.anh = bc_c2_cho_linh_thach.jpg`
-- `python3 tools/kiem_prompt_anh.py` → **SACH** (0 prompt chứa cụm gây loang)
-
-### Còn treo
-
-- **Nhánh môn phái Chương 2: 56 đoạn chưa có cảnh** (`c2_p07` → `c2_p24b`). Đo được:
-  `python3 -c "import json;d=json.load(open('game/chapters/chuong2.json'));print(sum(1 for x in d['doan'] if x['id'].startswith('c2_p') and not (x.get('hinh_anh') or {}).get('anh')))"`
-  → hiện **56**, mục tiêu **0**.
-- 58 cảnh Chương 2 vẫn **chờ vẽ** (Xưởng đã có prompt + nút 📁 Up từng cảnh).
-- `bien_the` Chương 2 vẫn 2/≥8 (việc viết nội dung, phải hỏi người dùng trước).
 
 ---
 

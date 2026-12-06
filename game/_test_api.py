@@ -660,19 +660,33 @@ _old_audio = {
     "kiem_linh", "kiem_linh_thu", "kiem_linh_than", "kiem_linh_dieu",
     "kiem_hap_nhan", "han_lap", "han_lap_2",
 }
+_old_anh = {
+    "bc_cho_01", "bc_cho_02", "bc_cho_03", "bc_tran_lua", "bc_tran_lua_2",
+    "bc_tran_lua_3", "bc_tran_lua_2_hoi", "bc_tran_lua_3_hoi",
+    "bc_duong_mon_nui", "bc_mieu_hoang", "bc_mieu_trong", "bc_doat_hop",
+    "bc_tu_khiem", "bc_tan_hoang", "bc_binh_minh", "bc_mieu_hoang_nghi_dem",
+    "bc_dot_pha", "nv_do_tam_mieu", "vt_kiem_hap", "nv_kiem_linh",
+    "nv_kiem_linh_thu", "nv_kiem_linh_than", "nv_kiem_linh_dieu",
+    "vt_kiem_hap_nhan", "nv_han_lap", "nv_han_lap_2", "nv_do_tam_mau",
+}
 check("Xưởng ảnh không còn nhóm tán tu",
       [n["ma"] for n in _TS.NHOM_CANH if n["phan"] == "c1-tan-tu"], [])
 check("Xưởng ảnh không còn mã tán tu",
-      sorted({k for n in _TS.NHOM_CANH for k in n["keys"]} & _TS._ANH_BO), [])
+      sorted({k for n in _TS.NHOM_CANH for k in n["keys"]} & _old_anh), [])
 check("Xưởng ảnh chỉ còn ảnh có trong truyện",
       sorted({k for n in _TS.NHOM_CANH if n["phan"] != "chung" for k in n["keys"]}
              - _anh_truyen), [])
 check("Xưởng âm thanh không còn cảnh tán tu",
       [c["ma"] for c in _A.CANH if c["ma"] in _old_audio], [])
+import prompt_am as _P
+check("nguồn prompt tiếng không còn cảnh tán tu",
+      sorted(set(_P.PROMPT) & _old_audio), [])
+check("nguồn prompt tiếng khớp đúng cảnh hiện tại",
+      sorted(set(_P.PROMPT) ^ {c["ma"] for c in _A.CANH}), [])
 check("Xưởng âm thanh chỉ còn cảnh có ảnh trong truyện",
       [c["ma"] for c in _A.CANH if os.path.splitext(c["anh"])[0] not in _anh_truyen], [])
 _tep_cu = []
-for _k in _TS._ANH_BO:
+for _k in _old_anh:
     for _p in (f"docs/assets/scene/{_k}.jpg", f"docs/assets/scene/nho/{_k}.jpg"):
         if os.path.exists(os.path.join(GOC, _p)):
             _tep_cu.append(_p)

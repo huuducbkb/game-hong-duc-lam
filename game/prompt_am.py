@@ -9,8 +9,7 @@ Mỗi prompt làm bốn việc:
 
 CẢNH CÓ THOẠI: mọi cảnh mà đoạn truyện có lời ai đó nói đều phải có 1–2 câu tiếng
 Hoa trong ngoặc 「」, kèm tuổi, giới và chất giọng. Không chỉ 21 cảnh nhóm "gap" —
-cả cảnh nền cũng có NPC nói (Tuyết Cơ nhắc, kiếm linh nhắc, sư huynh quát, ăn mày
-lẩm bẩm…). Bảng giọng ở `game/GIONG_NPC.md`.
+cả cảnh nền cũng có NPC nói (Tuyết Cơ nhắc, sư huynh quát, ăn mày lẩm bẩm…). Bảng giọng ở `game/GIONG_NPC.md`.
 
 Lời của NHÂN VẬT CHÍNH cũng lấy — đọc bằng giọng `nvc` (nam 16, trầm ấm). Chỉ bỏ câu
 suy nghĩ trong đầu (`*...*`), vì không ai nói ra. Cảnh chỉ có nhân vật chính nói vẫn
@@ -25,82 +24,7 @@ mỗi file một lần rồi thôi, không lặp.
 
 PROMPT = {
 
-    # ------------------------------ CHỢ ------------------------------
-
-    "cho_01": (
-        "10-second dense, lively early-morning ambience in a crowded corner of a "
-        "small town market. Cart wheels creak over packed earth, clay jars knock "
-        "together, coins drop into a palm, cloth brushes past the ear. A rough "
-        "male porter's voice, around thirty-five, hoarse and impatient, barks close by in Mandarin: "
-        "「让开！让开！」 Then a flat machine-even voice inside the head, in "
-        "Mandarin: 「你已穿越。从今往后，我就是你的系统。」 Warm, human, "
-        "close-recorded market field recording."
-    ),
-
-    "cho_02": (
-        "10-second hushed, secretive night ambience at the mouth of a narrow "
-        "alley behind a market. Ten paces in, men sit around a small fire: wood "
-        "crackles, a stick pokes the embers, spit hisses. A lame old beggar, "
-        "a man around sixty, mutters low and hoarse in Mandarin: 「再过几天，野狼帮就要打过来了。」 "
-        "Their voices reach the ear softened, coming back off the close walls. "
-        "Intimate, walled-in night field recording."
-    ),
-
-    "cho_03": (
-        "10-second sparse, tired dusk ambience at the edge of a market that is "
-        "emptying. Close at the ear, a broom sweeps packed earth and cloth "
-        "shifts. Further off, a wooden stall is folded and stacked, crates "
-        "dragged a short way. Behind and to the right, slow footsteps walk "
-        "away, a cough, a long sigh. Dry wind moves loose paper over open "
-        "ground, where distant sounds thin out and die. Weary, open-air field "
-        "recording."
-    ),
-
     # --------------------------- CHÁY / TRẬN ---------------------------
-
-    "tran_lua": (
-        "10-second distant, wide night ambience from a high mountain path above "
-        "a burning town. Everything rising from the valley arrives thin and "
-        "stretched: fire roaring, timber cracking, one far shout, a horn. Close "
-        "at the ear, wind combs ridge grass. A man's voice, thirty, deep and grave, flat and icy, "
-        "speaks close in Mandarin: 「野狼帮来得比我预想的早。」 Cold, open, "
-        "cinematic mountain field recording."
-    ),
-
-    "tran_lua_2": (
-        "10-second chaotic, close night ambience inside a burning town street. "
-        "Fire roars through a wooden house beside the ear, roof beams crack, a "
-        "blade sweeps through air, steel rings on steel, boots hammer stone, "
-        "breath comes hard. A man's voice, thirty, deep and clipped, cold, cuts in "
-        "close in Mandarin: 「很好。双手配合，别停下。」 Immersive, hot, "
-        "urgent field recording."
-    ),
-
-    "tran_lua_2_hoi": (
-        "8-second near-quiet dawn ambience in a burnt town street. Distant "
-        "timber crackles and settles, ash sifts down, a woman breathes out "
-        "slowly close at the ear. A small child hiccups once, muffled against "
-        "cloth. A boy's voice, sixteen, warm and low, tired, murmurs close in "
-        "Mandarin: 「三个。也许。」 Then the same voice: 「手还记得。」 Quiet, "
-        "heavy, dawn field recording."
-    ),
-
-    "tran_lua_3_hoi": (
-        "8-second cold, empty dawn ambience in a shattered stone courtyard. "
-        "Loose timber drops somewhere close, a stretcher creaks and heavy boots "
-        "scrape past on stone, no one speaks. Ash drifts. A boy's voice, sixteen, "
-        "warm and low, flat and hushed, says close in Mandarin: 「我活下来了。」 "
-        "Cold, hollow, stone courtyard field recording."
-    ),
-
-    "tran_lua_3": (
-        "10-second frantic, enclosed night ambience at the shattered gate of a "
-        "martial sect under assault. Close by, a heavy gate splinters, hinges "
-        "tear, boots stamp broken planks, breath rasps. A man's voice, thirty, deep and icy "
-        "and level, speaks in Mandarin: 「别贪战。你撑不了多久，保命要紧。」 "
-        "Further back, bouncing off stone, many men move at once, grunts, a "
-        "hoarse shout. Brutal, enclosed stone courtyard field recording."
-    ),
 
     "cong_dong_doi_mat": (
         "10-second tense, near-silent ambience at a broken gate in the instant "
@@ -154,15 +78,6 @@ PROMPT = {
     ),
 
     # ------------------------ NÚI / KHE NÚI ------------------------
-
-    "duong_mon_nui": (
-        "10-second cold, open ambience on a narrow mountain trail at dusk. At "
-        "the ear, boots on loose gravel, dry grass brushing legs, quiet "
-        "breathing. Further out and wide, wind moves through tall grass and "
-        "crickets start up. Far below, wind turns over in the valley. Open air, "
-        "no reflection, each sound lands and dies. Cold, open, wide mountain "
-        "field recording."
-    ),
 
     "khe_nui_dem": (
         "10-second cold, narrow ambience in a rock ravine at night. Close at the "
@@ -286,42 +201,6 @@ PROMPT = {
         "travel. Still, cool, patient, close-recorded night garden ambience."
     ),
 
-    # ----------------------------- MIẾU -----------------------------
-
-    "mieu_hoang": (
-        "10-second vast, cold ambience outside a ruined shrine at night. Close "
-        "at the ear, quiet breathing and grass moving at the feet. Ahead, "
-        "inside the ruin, wind pushes through broken walls and gaps, whistling "
-        "low then dropping away, loose roof tiles shift. Further off, crickets "
-        "and a piece of wall crumbling. Broken walls break the wind into "
-        "pieces. Cold, vast, ruined-stone field recording."
-    ),
-
-    "mieu_trong": (
-        "2-second scene inside a dry stone shrine at night. An old wooden door "
-        "drags open with a creak of hinges, then two slow heavy footsteps land "
-        "on gritted stone, the second closer than the first. Short dry stone "
-        "reverb. Cold, close, enclosed stone ambience."
-    ),
-
-    "doat_hop": (
-        "10-second frantic ambience of a struggle for a box inside a stone "
-        "shrine. Close in, boots slip on stone, bodies collide, cloth tears, one "
-        "heavy impact, then weight drops to the floor. A heavy man's voice, "
-        "around forty, hoarse and gloating, in Mandarin: 「蠢货。我让你看看，有"
-        "缘人长什么样。」 Then a man's voice, thirty, deep and cold, from the "
-        "blades: 「不……配……」 Hard, resonant, enclosed stone field recording."
-    ),
-
-    "tu_khiem": (
-        "10-second precise ambience of sword practice in a shrine at night. "
-        "Close at the ear, a blade cuts air in a long clean arc, steel rings "
-        "faintly, bare feet pivot on stone. A man's voice, thirty, deep and grave, flat and icy, "
-        "instructing close in Mandarin: 「吸气。把气送到手，送到柄，送到剑尖。」 "
-        "The room answers each swing with its own reverb. Cold, sharp, clean "
-        "stone field recording."
-    ),
-
     # ---------------------------- TÂN XÁ ----------------------------
 
     "tan_xa_dem": (
@@ -337,24 +216,6 @@ PROMPT = {
         "breathing. Then a horn cuts in from the forest and everything breaks at "
         "once: fire igniting, blades, running feet, a gate slamming. A girl's voice, eighteen, sweet but sharp with alarm, in Mandarin: 「野狼帮来得比我预想的早。」 "
         "Tense, cinematic night field recording."
-    ),
-
-    "tan_hoang": (
-        "10-second heavy, empty ambience among ruins just before dawn after a "
-        "battle. Fire still smoulders: low crackling, a beam settling, ash "
-        "shifting. Wind crosses collapsed walls. Slow footsteps of men carrying "
-        "something heavy, setting it down, one long breath let go. A man's voice, "
-        "thirty, deep and grave, quiet and unusually gentle, in Mandarin: 「你做得不错。但这只是"
-        "开始。」 Cold, exhausted, ruined open-air field recording."
-    ),
-
-    "binh_minh": (
-        "10-second clean dawn ambience over a small town the morning after "
-        "trouble. Close in, birds start up one at a time, a rooster far off, "
-        "light wind moves dust and loose paper. A man's voice, thirty, deep and grave, tired but "
-        "almost smiling, in Mandarin: 「你活过了第一夜。而且已经到炼气三层。」 "
-        "Open morning air, each sound landing clean and stopping. Clean, calm, "
-        "open-air dawn field recording."
     ),
 
     "tan_xa_sang": (
@@ -406,16 +267,6 @@ PROMPT = {
         "Silence returns. Cold room field recording."
     ),
 
-    "mieu_hoang_nghi_dem": (
-        "10-second quiet abandoned shrine before dawn. Close at the ear, a tired "
-        "body lowering onto stone, a long sigh, cloth against a pillar. A few "
-        "paces off, wind through a broken roof, ash drifting on stone. A man's "
-        "voice, thirty, deep and grave, flat and icy, inside the head in "
-        "Mandarin: 「坐那干什么？」 then 「刚才那个瘦子往后山去了。他看过你。」 A boy's "
-        "voice, sixteen, low and warm in Mandarin: 「我知道了。」 Silence returns. "
-        "Cold stone room field recording."
-    ),
-
     "tan_xa_dot_pha": (
         "10-second deep, sub-heavy ambience of a closed room under pressure. A "
         "low rumble rises out of silence, holds at its peak with a faint "
@@ -443,80 +294,7 @@ PROMPT = {
         "Clean, high, open mountain field recording."
     ),
 
-    "dot_pha": (
-        "10-second heavy silence in a closed room at night. Close at the ear, "
-        "wood creaks as it cools, quiet breathing, a window shutter moves a "
-        "fraction. A man's voice, thirty, deep and measured, in Mandarin: 「你上了"
-        "台阶。」 then 「但听清楚：这是凡尘。别在人前露剑气。」 Deep, still, "
-        "enclosed room ambience."
-    ),
-
     # ---------------------- CẢNH NHÓM "GAP" ----------------------
-
-    "do_tam_mieu": (
-        "4-second scene inside a dry stone shrine at night. A heavy man's voice, "
-        "around forty, rough and hoarse, pitched low, speaks close and unhurried with a threat "
-        "resting under it, in Mandarin: 「又来一只老鼠。」 Behind him, faint wind "
-        "moves through a broken doorway. Short, dry stone reverb. Dark, close, "
-        "intimate field recording."
-    ),
-
-    "kiem_hap": (
-        "4-second scene in a cold stone shrine. A wooden box lid snaps open, dry "
-        "and sharp, then a man's voice, thirty, deep and grave, flat and icy, "
-        "disembodied, speaks close to the ear in Mandarin: 「你……和他们不一样。」 Long stone reverb "
-        "trails behind it. Cold, still, intimate field recording."
-    ),
-
-    "kiem_linh": (
-        "5-second scene in a cold stone shrine, air completely still. A man's "
-        "voice, thirty, deep and grave, flat and icy, quiet but clear, with a faint spectral edge, "
-        "speaks close in Mandarin: 「我是红尘剑灵。」 Long cold stone reverb opens "
-        "out behind the voice. Still, spectral, intimate field recording."
-    ),
-
-    "kiem_linh_thu": (
-        "3-second scene in a still stone shrine. A man's voice, thirty, deep and "
-        "grave, flat and icy, speaks close to the ear in Mandarin: 「若我想杀你，"
-        "你碰到盒子的那一刻就已经死了。」 Far off, metal rings once. Short stone "
-        "reverb. Cold, final, intimate field recording."
-    ),
-
-    "kiem_linh_than": (
-        "6-second scene in a cold stone hall, dead quiet. A man's voice, thirty, "
-        "deep and grave, even and emotionless, speaks close and clear in Mandarin: "
-        "「我是红尘剑的剑灵。」 Stone hall reverb stretches behind each phrase. "
-        "Cold, hollow, intimate field recording."
-    ),
-
-    "kiem_linh_dieu": (
-        "4-second scene in a still stone shrine. A man's voice, thirty, deep and "
-        "grave, flat and icy, speaks close to the ear in Mandarin: 「我要你走在"
-        "红尘之中。」 Very short stone reverb, nothing else in the room. Cold, "
-        "quiet, intimate field recording."
-    ),
-
-    "kiem_hap_nhan": (
-        "4-second scene in a cold stone shrine. A thin blade whispers across "
-        "skin, one small sharp metallic sound, then a man's voice, thirty, deep "
-        "and grave, satisfied and final, speaks close in Mandarin: 「成了。」 Quiet stone "
-        "sits around it. Cold, final, intimate field recording."
-    ),
-
-    "han_lap": (
-        "4-second scene on a quiet mountain path in late afternoon. A young man's "
-        "voice, eighteen, low and cold, unhurried, speaks without turning around, close to "
-        "the ear, in Mandarin: 「跟了我这么久，不累吗？」 Behind him, light wind "
-        "moves ridge grass, gravel shifts underfoot. Cool, still, intimate "
-        "mountain field recording."
-    ),
-
-    "han_lap_2": (
-        "5-second scene on a still mountain night. A young man's voice, eighteen, low and "
-        "cold, slow, weighing each phrase, speaks close in Mandarin: 「这里的人只看见"
-        "一个流浪汉。」 Very quiet night air behind it, one distant insect. Cool, "
-        "bare, intimate night field recording."
-    ),
 
     "ngoc_cot": (
         "6-second scene in a small wooden room at night, very still. Close at "
@@ -597,7 +375,6 @@ PROMPT = {
         "Cool, quiet, almost warm intimate field recording."
     ),
 }
-
 
 # Chỉ giữ prompt của cảnh tiếng còn thật trong truyện hiện tại.
 try:

@@ -4,7 +4,6 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-05** (dọn kho · chặn hộp nhận · Xưởng gửi qua Issue · xoá tán tu khỏi Xưởng)
 
-
 ## ✅ XONG 2026-12-05 — Dọn kho và chặn lỗi lặp lại
 
 - [x] Sửa 10 bài kiểm tra cũ trong `game/_test_engine.js`; JS **255/255**.
@@ -30,6 +29,9 @@
 - [x] **Xoá hẳn nhánh tán tu khỏi Xưởng ảnh + Xưởng âm thanh**: xoá 78 tệp ảnh/tiếng
       cũ; Xưởng ảnh còn 49 thẻ, Xưởng âm thanh còn 42 cảnh; thêm bộ lọc tự đọc truyện
       hiện tại để lần sau xoá nhánh truyện là Xưởng tự bỏ theo.
+      Đã xoá 26 prompt cũ khỏi `game/prompt_am.py`, 26 cảnh + 3 nhóm cũ khỏi
+      `game/du_lieu_am.py`, 26 ảnh + 12 nhóm cũ khỏi `tools_server.py`, và 10 mục
+      lịch sử riêng của nhánh khỏi hai tài liệu bàn giao.
       Đã đẩy `main`; kiểm live: 49 thẻ ảnh / 42 cảnh tiếng, không còn chữ “tán tu”.
 - [ ] **Dọn 542 MB lịch sử cũ**: chỉ làm được bằng viết lại lịch sử, cần sao lưu và
       đổi mã mọi lần lưu. Chưa làm; chờ sếp chốt.
@@ -81,7 +83,6 @@ Sếp chốt: mỗi lượt viết **4 đoạn/nhánh**, duyệt xong mới làm
       đòi 4 lối kết có hảo hữu).
 
 ---
-
 
 ## ✅ XONG 2026-11-17 — Gỡ Chương 2 khỏi dự án
 
@@ -331,7 +332,7 @@ cốt truyện rõ hơn"*.
 - [x] **`tools/so_do_nhanh.py`** (mới) — tính toạ độ cây từ `chuong*.json`, sinh SVG +
       JS tự chứa (không thư viện ngoài).
 - [x] Thay `phan_tich_nhanh()` trong `export_ban_thao.py`: bản cũ chỉ vẽ **1** điểm rẽ
-      rồi gộp phần còn lại thành "hội tụ" — thực tế tán tu có **9**, môn phái **13**.
+      rồi gộp phần còn lại thành "hội tụ" — thực tế mỗi nhánh có nhiều điểm rẽ.
 - [x] Sơ đồ **bấm được**: bấm lựa chọn đi như đang chơi, đường tô đỏ, cờ hiện thành nhãn.
 - [x] Lọc bản thảo theo đường đang đi (đo được: **3/34** đoạn khi đi 2 bước).
 - [x] Lưu đường vào `#duong=…` → mở lại đúng chỗ (đo: 19 bước khôi phục đúng `c1_p14`).
@@ -345,26 +346,6 @@ cốt truyện rõ hơn"*.
       chương 1. **Chờ sếp chốt**: thêm khoá `doan_dau_theo_chuong` vào `xuat_than.json`
       (khuyến nghị), hay tách mỗi chương một tệp `xuat_than_chuongN.json`?
 - [ ] **Dàn ý chương** — chưa làm, đúng yêu cầu "kiểm tra xong rồi hãy tới dàn ý chương".
-
-## ✅ XONG 2026-11-17 (tiếp 18) — Chương 1 tán tu: tách lời kể + câu Hàn Lập + 20 tiêu chí vào repo
-
-- [x] **`tai-lieu/20-TIEU-CHI.md`** — lưu **nguyên văn 20 tiêu chí** vào repo (trước chỉ
-      nhắc tên, không có nội dung → lỗi cũ lặp lại). Có 2 ca thật ghi kèm.
-- [x] **Tách lời kể P1**: `c1_d12 → c1_d14a`, `c1_d13 → c1_d14c`, cả hai rồi về `c1_d14`.
-      Gắn cờ `cuu_dan` / `va_cong_mon`. Chương 1: **76 → 78 đoạn**.
-- [x] Câu mở `c1_d14` đổi để không lặp "ngồi bệt xuống bậc đá".
-- [x] **Câu Hàn Lập `c1_d16` — phương án A**: "kẻ lang thang" → "kẻ tạp dịch quét sân".
-- [x] Xưởng ảnh: 2 cảnh mới `bc_tran_lua_2_hoi`, `bc_tran_lua_3_hoi` (sếp tự gắn ảnh).
-- [x] Xưởng âm: 2 cảnh `tran_lua_2_hoi` (353 ký tự), `tran_lua_3_hoi` (321) — sếp tự gắn.
-- [x] Đăng ký 2 tên ảnh trong `docs/assets/library/index.json` (cờ `chua_co_anh`).
-- [x] Test: Python **540/541** (chỉ chốt bàn giao), JS **400/400**.
-- [x] **Sửa lỗi sau khi đẩy**: 2 cảnh mới bị **mồ côi** — thêm vào `ASSETS` nhưng
-      quên khai trong `NHOM_CANH`, nên trang Xưởng ảnh **không hiện** (`grep` → 0).
-      Đã gắn vào nhóm `d-tran-lua` + dựng lại trang (`grep` → 9, mồ côi → 0).
-- [x] **Sửa lỗi thứ hai**: trang bị **dựng đè** bằng `ASSETS` cũ trong bộ nhớ server
-      (test `/luu_loat` gọi `_dung_lai_xuong()`). Phải **khởi động lại server** sau khi
-      sửa `tools_server.py`; nếu không trang tụt về 0 cảnh mới.
-- [ ] **CHƯA có file ảnh/tiếng thật** cho 2 cảnh mới — sếp làm sau.
 
 ## ✅ XONG 2026-11-17 (tiếp 17) — Bỏ hảo cảm số, thay bằng quan hệ + tính cách
 
@@ -391,19 +372,6 @@ cốt truyện rõ hơn"*.
       Đã kiểm: không ai import, không workflow gọi, 0 đoạn mồ côi, máy xưởng ảnh
       không phụ thuộc. `chuong2.json` từ nay là **nguồn duy nhất**.
 
-## 🔴 ĐANG CHỜ SẾP CHỐT — Chương 1 `c1_d16` (đoạn thoại Hàn Lập)
-
-- [x] **Lỗi A — ĐÃ SỬA**: `"kẻ lang thang nơi ta"` → `"kẻ lang thang như ta"`, **6/6 bản**
-      (`ke` gốc + 6 `bien_the`). Đợt 2 đã biết lỗi này nhưng **chỉ sửa `ke` gốc** — mà
-      `ke` gốc là **mã chết** vì 6 `bien_the` phủ hết 6 mức. **Lần thứ hai** dính bẫy này
-      (lần đầu: `c2_p24` đợt 3).
-- [x] **Lỗi B — ĐÃ SỬA**: “ngươi **cứu được** mạng mình” → “**giữ được**” (**1 chỗ**,
-      trước là 7 — các bản `bien_the` đã xoá). Lý do: cảnh này không có ai gặp nạn.
-- [x] **Lỗi C — TỰ HẾT**: bản `thân thiết` viết ngược nằm trong `bien_the` đã xoá.
-      Kiểm: `cứu ta một lần` còn **0**.
-- [x] **Lỗi D — ĐÃ SỬA**: “Hắn **không hỏi thêm**.” → “**không nói thêm**.” (**1 chỗ**).
-- [x] Chương 1 **không có máy sinh** trong `tools/` → chỉ sửa JSON.
-
 ## ✅ XONG 2026-11-17 (tiếp 16) — Rà soát đợt 3: Chương 2 nhánh tông môn
 
 - [x] **16 lỗi đã sửa**: 7 NẶNG, 4 VỪA, 4 NHẸ (+1 lỗi em tự gây ra lúc sửa, đã bắt).
@@ -428,13 +396,6 @@ cốt truyện rõ hơn"*.
 - [x] **Deploy Pages**: commit `a51a263` fail vì hạ tầng; rerun sinh 2 artifact cùng
       tên. Xử bằng `workflow_dispatch` → run `46464349355` success, LIVE đã kiểm.
       **Đừng rerun** workflow pages — phải dispatch run mới.
-- [x] **Đợt 4** — Chương 2, nhánh tán tu (87 đoạn `c2_d*`). Rà **105 ngăn chứa chữ**
-      → 13 câu nghi vấn → **11 câu KHÔNG phải lỗi** (nhánh tán tu khác dòng thời gian:
-      có kiếm linh đọc chữ, có 10 viên linh thạch từ bán ngọc, "Ba tấm" đúng 2+1=3).
-      **2 lỗi thật**: `c2_d27c_2` "chỉ chỉ" → "chỉ"; `c2_d24b_1` mâu thuẫn số tấm →
-      sếp chốt **(c)** Hàn Lập nói dối (thêm 3 câu "ba cái gờ, không phải hai").
-      Kiểm: Python 523/523 · JS 396/396 · engine thật `d28` 6/6 mức → "Ba tấm".
-      md5 khớp. Port vào `tools/canh_c2_3.py`.
 - [ ] ⚠️ **`tools/lap_chuong2.py` KHÔNG dùng được** — máy sinh chỉ có **59/166 đoạn**,
       chạy nó sẽ **xoá 107 đoạn**. Muốn dùng phải bổ sung đủ đoạn vào máy sinh trước.
 - [ ] Tạo `tai-lieu/LOI-DA-SUA.md` + mục trong `AGENTS.md`
@@ -443,32 +404,6 @@ cốt truyện rõ hơn"*.
       → còn 1 → lấy của Kim Quang 1 → 2; tổng 3 khớp `p16`). Không cần sửa gì.
 - [x] **Phát sinh**: `c2_p24` có 6 `bien_the` phủ hết mọi mức hảo cảm, nên `ke` gốc
       (đã sửa) **không bao giờ hiển thị**. Đã sửa 7 bản, kiểm bằng engine thật 6/6.
-
----
-
-## ✅ XONG 2026-11-17 (tiếp 15) — Rà soát đợt 2: Chương 1 nhánh tán tu
-
-- [x] **21 lỗi đã sửa**: 6 NẶNG, 6 VỪA, 5 NHẸ + 1 sót cùng loại (`c1_d17`).
-- [x] **NẶNG**: N1 "lão què từng nhắc" Đỗ Tam (kiểm: 0 lần) · N2 giọng nói "trong
-      đầu" vs "từ hai thanh kiếm" · N3 "ba ngày nữa" phá mốc thời gian · N4 giọng
-      nói từ hai thanh kiếm khi hộp còn đóng · N5 hai giao kèo khác nhau ·
-      N6 câu gãy "nơi ta".
-- [x] **VỪA**: V1 vào miếu hai lần · V2 kiếm linh giới thiệu lần hai · V3 bầu nước
-      từ hư không · V4 hứa nghỉ mà không nghỉ · V5 sai địa danh · V6 đứa bé bị bỏ lửng.
-- [x] **NHẸ**: L1 "cặp kiếm linh" · L2 "nâng cằm" · L3 `{canh_gioi}` (sếp chốt a) ·
-      L4 "đêm đầu tiên" · L5 "siết tay áo".
-- [x] **Sếp chọn**: N5 = B (kiếm linh muốn nhìn hồng trần, người chơi mang y theo) ·
-      V6 = A (trao đứa bé cho người đàn bà trong hẻm).
-- [x] **Sửa cả máy sinh** `tools/tach_canh.py` (4 câu).
-- [x] **Xuất lại bản thảo**, 2 tệp JSON khớp md5.
-- [x] **Test**: Python **522/523** (chỉ chốt bàn giao), JS **396/396**.
-
-- [x] **`c1_d04c`**: sếp chốt (a) — *"Ba ngày nữa Dã Lang Bang tới"* → *"Dã Lang
-      Bang **sắp** tới"*, đúng cho cả đường thẳng vào miếu và đường quan sát.
-- [x] **Đợt 3** — Chương 2, nhánh tông môn (79 đoạn) — xong 2026-11-17
-- [ ] **Đợt 4** — Chương 2, nhánh tán tu (87 đoạn)
-- [ ] Tạo `tai-lieu/LOI-DA-SUA.md` + mục trong `AGENTS.md`
-- [ ] Thêm trường `tom_tat` + ô gập trong play.html (242 đoạn)
 
 ---
 
@@ -489,9 +424,7 @@ cốt truyện rõ hơn"*.
 - [x] **Xuất lại bản thảo** bằng `tools/export_ban_thao.py 1`.
 - [x] **Test**: Python **522/523** (chỉ chốt bàn giao), JS **396/396**.
 
-- [x] **Đợt 2** — Chương 1, nhánh tán tu (32 đoạn) — xong 2026-11-17 (thêm 2 đoạn tách nhánh → 34)
 - [x] **Đợt 3** — Chương 2, nhánh tông môn (79 đoạn) — xong 2026-11-17
-- [ ] **Đợt 4** — Chương 2, nhánh tán tu (87 đoạn)
 - [ ] Tạo `tai-lieu/LOI-DA-SUA.md` + mục trong `AGENTS.md`
 - [ ] Thêm trường `tom_tat` (ô gập "▸ Tóm tắt cảnh này") cho cả 242 đoạn
 
@@ -657,8 +590,7 @@ Phương án **A** người dùng chốt: nút hiện luôn nhưng mờ kèm lý
       không đổi" và không đụng số.
 - [x] UI `docs/game/play.html`: thẻ mờ, khung đứt nét, tên gạch ngang, ẩn thanh và
       điểm hảo cảm.
-- [x] Khai `npc_chet: ["Mạc Đại Phu"]` ở **hai** đoạn mở chương 2: `c2_d01` (tán tu)
-      và `c2_p01` (môn phái) — hai nhánh vào chương bằng đoạn khác nhau.
+- [x] Khai `npc_chet: ["Mạc Đại Phu"]` ở đoạn mở chương 2 `c2_p01` (môn phái).
 - [x] Chép cùng nội dung sang `game/chapters/chuong2.json` (luật hai nguồn).
 
 ### Test
@@ -1029,16 +961,6 @@ dò la 2 ngày, 55% chỉ nghe chuyện vặt. Đây là **số đoán**, chưa 
 
 ## 🔴 ĐANG LÀM
 
-### ✅ XONG 2026-11-28 — Chương 2 nhánh tán tu: đủ 58 cảnh + ảnh vào được game
-
-- [x] `tools/xuong_chuong2.py` viết lại: **58 cảnh**, mỗi cảnh đúng **một** đoạn
-  (trường `doan`), 19 nhóm cảnh, `doan_cua_anh()` suy từ `doan` → không thể lệch.
-- [x] **Sửa lỗi 1**: prompt Chương 2 trước đây không có ánh xạ đoạn → up ảnh không ai nhận.
-- [x] **Sửa lỗi 2**: `xuong_tu_dong.CHUONG_FILES` chỉ có `chuong1.json` → ảnh Chương 2
-  không được ghi vào dữ liệu chương. Đã thêm cả 2 bản của `chuong2.json`.
-- [x] Bảng danh sách ảnh trong Xưởng hết tràn ngang ở khổ 390 (`table-layout:fixed`).
-- [x] Chốt chặn: khối **S** trong `game/_test_api.py` (7 phép kiểm).
-
 ### ✅ XONG 2026-11-27 (tiếp 3) — Cảnh chiến đấu chương 2 + nhánh "kết thua"
 
 Trước: chương 2 **không có cảnh nào người chơi thật sự đánh nhau**; cao trào chỉ là đứng
@@ -1079,20 +1001,12 @@ print(len(thieu - {c['doan'] for c in m.SCENES}), len(m.SCENES))   # -> 0 70"
 ```
 
 - [ ] **Chương 2 nhánh môn phái — 67 đoạn chờ khai cảnh** (`c2_p07` → `c2_p23c_thua`)
-  - Làm y hệt nhánh tán tu: mỗi cảnh một đoạn, khai trong `tools/xuong_chuong2.py`
+  - Làm cùng cách: mỗi cảnh một đoạn, khai trong `tools/xuong_chuong2.py`
     (hoặc module riêng `xuong_chuong2_monphai.py`), thêm nhóm cảnh, rồi dựng lại Xưởng.
   - **Chặn cứng**: khối **S** trong `game/_test_api.py` đòi mọi đoạn thiếu ảnh phải có cảnh,
     nên thêm đoạn mới mà không khai cảnh là test hỏng ngay (đã gặp 2026-11-27).
   - Đo được: `python3 -c "import json;d=json.load(open('game/chapters/chuong2.json'));print(sum(1 for x in d['doan'] if x['id'].startswith('c2_p') and not (x.get('hinh_anh') or {}).get('anh')))"`
     → hiện **67**, mục tiêu **0**
-
-- [ ] **Chương 2 — vẽ 70 cảnh nhánh tán tu** (người dùng làm, Xưởng đã có prompt)
-  - Đo được: Xưởng ghi `Chương 2 · Thái Nam Sơn Cốc` → **0/70 đã có**, mục tiêu **70/70**
-
-Xưởng ảnh: 12 cảnh chiến đấu mới **đã khai** trong `tools/xuong_chuong2.py`
-(**70 cảnh**, 23 nhóm) để khối **S** không báo hỏng — ảnh chưa vẽ, chỉ mới có prompt.
-
-Sơ đồ + txt đã xuất lại: **240 thẻ**, 10 mã cảnh mới, không tràn ngang ở 390.
 
 ### ✅ XONG 2026-11-27 — Chốt chặn "lựa chọn khác nhau phải ra cảnh khác nhau"
 
@@ -1143,7 +1057,6 @@ Tệp `docs/nhap/cot-truyen-day-du.txt` sinh tự động, 144/144 đoạn, 256.
 game · sơ đồ cốt truyện), không phải "trang vừa đổi". Đo lại:
 `python3 tools/ban_giao.py --khong-kiem` → phải ra đúng **5 dòng** link.
 
-
 - [ ] **Chương 2 — gắn lại `bien_the` (đổi giọng kể theo hảo cảm)**
   - Bản tách hai nhánh viết lại phần Thái Nam → cơ chế chỉ còn ở `c2_d06`, `c2_p02`
   - Cần gắn lại vào đoạn mới: `c2_d22`, `c2_d23`, `c2_p19`, `c2_p20` (chỗ tương ứng cảnh cũ)
@@ -1161,7 +1074,6 @@ game · sơ đồ cốt truyện), không phải "trang vừa đổi". Đo lại
   - [x] **Bản đồ ảnh → đoạn** ✓ — `DOAN_CUA_ANH` (mỗi ảnh đúng **một** đoạn)
   - [~] **→ Người dùng: cần thêm secret `GEMINI_KEY`** (1 lần) để AI nhận diện ảnh
   - **Tiến độ ảnh cảnh Chương 1: 29/64 đoạn có ảnh** (mỗi đoạn một cảnh riêng)
-    - [x] **Nhánh tán tu — 23 đoạn, đủ 23 ảnh** ✓
     - [x] **Nhánh môn phái — 6/41 đoạn có ảnh** (p05 · p07 · p08 · p11 · p16 · p19)
     - [ ] Nhánh môn phái còn **35 cảnh chờ vẽ** — prompt + nút 📁 Up đã sẵn trong Xưởng
 
@@ -1198,7 +1110,6 @@ game · sơ đồ cốt truyện), không phải "trang vừa đổi". Đo lại
   thực ra là ba cảnh khác nhau → tạo 3 ảnh riêng cho nhánh môn phái:
   `bc_quan_nuoc` (p05), `bc_mon_phai_tan_hoang` (p16), `bc_binh_minh_ngoc_cot` (p19).
 - [x] Gỡ `anh` khỏi 3 đoạn môn phái để chờ ảnh riêng (bot tự gán khi bạn gửi lên).
-  Thư viện: 3 ảnh cũ giờ chỉ còn dùng ở nhánh tán tu.
 - [x] Nhánh môn phái: **3 → 6 ảnh**; tổng Xưởng **36 ảnh cảnh**, 19 nhóm, 3 phần.
 - [x] Kiểm thử: engine 105/105 · API 161/161.
 
@@ -1306,9 +1217,7 @@ game · sơ đồ cốt truyện), không phải "trang vừa đổi". Đo lại
   - [ ] 4 ảnh mẫu cần vẽ: nhân vật chính · Mạc Đại Phu · Đỗ Tam · Hùng Bá
 - [ ] **Ảnh cảnh Chương 1 — mỗi đoạn một cảnh riêng**
   - Quy tắc: **mỗi đoạn truyện một ảnh riêng**, hai nhánh không dùng chung ảnh.
-    Nhánh tán tu đã đủ (23 đoạn = 23 ảnh). Nhánh môn phái trước đây chỉ 6 ảnh
-    gánh 41 đoạn → đã bổ sung **35 cảnh còn thiếu** vào Xưởng (`tools/xuong_monphai.py`).
-  - [x] Nhánh tán tu — 23 đoạn, 23 ảnh riêng ✓
+    Nhánh môn phái trước đây chỉ 6 ảnh gánh 41 đoạn → đã bổ sung **35 cảnh còn thiếu** vào Xưởng (`tools/xuong_monphai.py`).
   - [x] Nhánh môn phái — 41 đoạn, **41 cảnh riêng** (6 ảnh đã có + 35 prompt mới)
         · 6 đoạn đã gán ảnh (p05 · p07 · p08 · p11 · p16 · p19)
         · 35 cảnh còn lại chờ vẽ (prompt + nút 📁 Up đã sẵn trong Xưởng)
@@ -1331,16 +1240,14 @@ game · sơ đồ cốt truyện), không phải "trang vừa đổi". Đo lại
       **giữ hướng hiện tại**, không viết lại. Đã bảo tồn: khung 7 giai đoạn + chi tiết
       3 nhánh chưa xây → chuyển vào `Y-TUONG-3-NHANH-CHUA-XAY.md`
 - [x] **Sổ việc** — `tai-lieu/VIEC-CAN-LAM.md` (file này)
-- [x] Ghép 8 ảnh nhánh tán tu vào game — PR #24
 - [x] Sửa Xưởng cảnh báo ảnh chưa gán prompt — PR #25
-- [x] Ghép 4 ảnh tán tu cuối — đủ 12/12 ảnh truyện — PR #26
 
 ---
 
 ## ⏸️ ĐÃ QUYẾT — không còn là "chưa quyết"
 
 - [x] ~~Kế hoạch viết lại Chương 1~~ → **HUỶ** (người dùng chốt 2026-11-17).
-      Hướng hiện tại (2 nhánh: tán tu + môn phái) là **đúng**, tiếp tục phát triển.
+      Hướng hiện tại là nhánh môn phái; tiếp tục phát triển.
 - [ ] 3 nhánh dược đồng / gia tộc / hắc đạo — đã gỡ, xây lại sau
       (`tai-lieu/Y-TUONG-3-NHANH-CHUA-XAY.md` — đã bổ sung khung 7 giai đoạn + chi tiết cơ duyên)
 

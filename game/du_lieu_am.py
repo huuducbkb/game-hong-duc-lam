@@ -26,78 +26,13 @@ import glob
 import json
 import os
 
-
 # Độ dài mặc định cho cảnh không ghi rõ. Cảnh có thoại phải ghi `giay` riêng.
 GIAY_MAC_DINH = 10
 
 # moi: (ma, ten, nhom, anh, tim[3], mo_ta[3], mota[, giay])
 MOI = [
-    # ---------------- CHỢ ----------------
-    ("cho_01", "Chợ sớm Thất Huyền trấn", "cho", "bc_cho_01.jpg",
-     ["morning market ambience", "market opening early morning",
-      "empty market stalls setting up"],
-     ["sparse market early morning ambience", "wooden stalls being set up sound",
-      "quiet market before crowds"],
-     "Chợ lúc sạp còn đang dựng: gỗ kéo trên đất, sọt và hũ đặt xuống, bước chân "
-     "thưa, bàn tán rất khẽ. Chưa đông, chưa có tiếng rao."),
-
-    ("cho_02", "Ngõ nhỏ sau chợ — lời đồn", "cho", "bc_cho_02.jpg",
-     ["narrow alley ambience", "market back alley sound",
-      "close alleyway footsteps"],
-     ["tight alley reverb ambience", "narrow lane background voices",
-      "alley behind market ambience"],
-     "Ngõ hẹp sau chợ: tiếng vọng sát vách, bước chân gần, giọng nói nhỏ ngay sau "
-     "bức tường, đồ đạc khua trong sân. Chen chúc, kín, không thoáng."),
-
-    ("cho_03", "Góc chợ — một ngày mòn mỏi", "cho", "bc_cho_03.jpg",
-     ["late afternoon market ambience", "market winding down evening",
-      "crowd thinning ambience"],
-     ["tired market end of day ambience", "market packing up sound",
-      "evening market sparse crowd"],
-     "Chợ lúc chiều muộn, đã thưa: người dọn hàng, thùng gỗ đậy lại, bước chân "
-     "mệt, tiếng nói rời rạc. Không còn huyên náo, chỉ còn mệt."),
 
     # ---------------- TRẬN CHIẾN ----------------
-    ("tran_lua", "Dã Lang Bang tập kích", "tran", "bc_tran_lua.jpg",
-     ["raid attack ambience", "burning village attack", "chaos attack night"],
-     ["sudden attack chaos ambience", "fire and screaming distant",
-      "raid panic soundscape"],
-     "Tập kích bất ngờ: hỗn loạn bùng lên, lửa cháy, tiếng hét không rõ chữ, đồ "
-     "vật vỡ, chạy loạn. Chưa thành trận đánh — còn là hoảng loạn."),
-
-    ("tran_lua_2", "Xuống trấn — cứu dân", "tran", "bc_tran_lua_2.jpg",
-     ["rescue amid fire ambience", "burning street ambience",
-      "emergency crowd fire"],
-     ["fire rescue background sound", "burning town street ambience",
-      "people fleeing fire sound"],
-     "Chạy xuống trấn giữa lửa: cháy gần, gỗ nổ, người gọi nhau, bước chân dồn "
-     "trên đá. Chen giữa đám đông đang tháo chạy."),
-
-    ("tran_lua_3", "Thất Huyền Môn — cổng vỡ", "tran", "bc_tran_lua_3.jpg",
-     ["gate breaking battle ambience", "wooden gate smash sound",
-      "siege breach ambience"],
-     ["heavy gate crashing sound", "fortified gate breaking ambience",
-      "battle at gate soundscape"],
-     "Cổng gỗ vỡ: tiếng gỗ lớn gãy, bản lề bật, đám đông tràn qua. Nặng, chát, có "
-     "lực va đập thật."),
-
-    ("tran_lua_2_hoi", "Trấn cháy — sau khi cứu người", "tran",
-     "bc_tran_lua_2_hoi.jpg",
-     ["after fire rescue ambience", "burnt street dawn ambience",
-      "quiet smoking ruins sound"],
-     ["dawn after burning town ambience", "embers and smoke ambience",
-      "silence after rescue soundscape"],
-     "Lửa đã lụi, chỉ còn tàn: gỗ nổ lép bép xa, tro rơi, một người thở dốc, "
-     "tiếng trẻ con nấc. Im lặng nặng, không ai nói.", 10),
-
-    ("tran_lua_3_hoi", "Cổng môn vỡ — sau khi rút lui", "tran",
-     "bc_tran_lua_3_hoi.jpg",
-     ["shattered courtyard dawn ambience", "after battle courtyard sound",
-      "ash and ruin quiet ambience"],
-     ["dawn courtyard after raid ambience", "broken gate ruin soundscape",
-      "distant stretcher and ash sound"],
-     "Sân môn tan hoang lúc rạng sáng: gỗ vỡ rơi lẻ tẻ, bước chân nặng của "
-     "người khiêng cáng, tro bay. Lạnh, vắng, không tiếng ai gọi ai.", 10),
 
     ("cong_dong_doi_mat", "Cổng đông — đối mặt địch", "tran",
      "bc_cong_dong_doi_mat.jpg",
@@ -153,14 +88,6 @@ MOI = [
      "Lửa là chính, người ở phía sau."),
 
     # ---------------- NÚI ----------------
-    ("duong_mon_nui", "Đường mòn lên núi — chạng vạng", "nui",
-     "bc_duong_mon_nui.jpg",
-     ["mountain trail dusk ambience", "mountain path wind ambience",
-      "hiking trail evening sound"],
-     ["dusk mountain trail ambience", "wind on mountain path",
-      "evening mountain walk soundscape"],
-     "Đường mòn chạng vạng: gió qua đá và cỏ khô, bước chân trên sỏi, không gian "
-     "rộng. Chưa tối hẳn, còn tiếng chim xa."),
 
     ("khe_nui_dem", "Hậu sơn — khe núi đêm", "nui", "bc_khe_nui_dem.jpg",
      ["mountain ravine night ambience", "narrow canyon wind night",
@@ -274,39 +201,6 @@ MOI = [
      "Đào đất trong vườn thuốc ban đêm: đất mềm hơn sân sau, rễ cây đứt, lá bị gạt "
      "sang, thở nén. Làm lặng lẽ giữa luống thuốc."),
 
-    # ---------------- MIẾU ----------------
-    ("mieu_hoang", "Ngoài miếu — quan sát", "mieu", "bc_mieu_hoang.jpg",
-     ["ruined shrine exterior ambience", "abandoned temple outside sound",
-      "night shrine approach"],
-     ["approaching ruined shrine ambience", "abandoned building exterior sound",
-      "quiet night approach ambience"],
-     "Ngoài miếu hoang: gió lùa qua tường vỡ, côn trùng đêm, không gian trống. "
-     "Đứng ngoài quan sát, chưa vào trong."),
-
-    ("mieu_trong", "Trong miếu — xác người còn ấm", "mieu", "bc_mieu_trong.jpg",
-     ["shrine door creak stone", "slow heavy footsteps behind",
-      "stone shrine interior"],
-     ["old door creak close", "heavy footsteps approaching stone floor",
-      "empty shrine room tone"],
-     "Trong miếu đá: tiếng cửa mục kẽo kẹt rồi bước chân chậm, nặng tiến lại từ phía "
-     "sau. Ngắn — chỉ đủ để nghe ra có kẻ đang tới.", 2),
-
-    ("doat_hop", "Đoạt hộp — Đỗ Tam phản phệ", "mieu", "bc_doat_hop.jpg",
-     ["struggle inside temple ambience", "scuffle stone floor sound",
-      "sudden collapse ambience"],
-     ["struggle and impact ambience", "stone floor scuffle sound",
-      "sudden body fall ambience"],
-     "Giằng co trong miếu: chân trượt trên đá, va đập, một tiếng sụp xuống, rồi "
-     "vọng trong phòng đá. Ngắn và dữ."),
-
-    ("tu_khiem", "Tu luyện kiếm đạo — đêm đầu", "mieu", "bc_tu_khiem.jpg",
-     ["sword practice night ambience", "blade moving air sound",
-      "quiet night sword training"],
-     ["sword swishing air ambience", "metal blade night practice",
-      "quiet sword handling sound"],
-     "Luyện kiếm trong miếu đêm: lưỡi kiếm xé không khí, kim loại khẽ rít, bước "
-     "chân xoay trên đá, hơi thở đều. Sắc và lạnh."),
-
     # ---------------- ĐÊM ----------------
     ("tan_xa_dem", "Tân xá — tu luyện đêm đầu", "dem", "bc_tan_xa_dem.jpg",
      ["night room cultivation ambience", "quiet night dormitory sound",
@@ -326,22 +220,6 @@ MOI = [
      "là đêm, nửa sau là loạn."),
 
     # ---------------- LÀNG ----------------
-    ("tan_hoang", "Sau trận — giữa đống đổ nát", "lang", "bc_tan_hoang.jpg",
-     ["aftermath ruins ambience", "post battle destruction sound",
-      "burned ruins quiet"],
-     ["burnt ruins ambience", "aftermath destruction quiet sound",
-      "smouldering debris ambience"],
-     "Sau trận, giữa đống đổ nát: lửa còn âm ỉ, gỗ cháy khẽ nổ, gió qua tường sập, "
-     "không còn ai. Trống và nặng."),
-
-    ("binh_minh", "Kết chương — bình minh Thất Huyền trấn", "lang",
-     "bc_binh_minh.jpg",
-     ["dawn town ambience", "early morning village sunrise sound",
-      "quiet dawn birds"],
-     ["dawn ambience with birds", "sunrise quiet town sound",
-      "early morning calm ambience"],
-     "Bình minh trên trấn: chim sớm, gà xa, gió nhẹ, rất ít người đã dậy. Nhẹ và "
-     "sạch, sau những gì vừa xảy ra."),
 
     ("tan_xa_sang", "Tân xá Thất Huyền Môn — sáng", "lang", "bc_tan_xa_sang.jpg",
      ["dormitory morning ambience", "morning courtyard activity sound",
@@ -395,16 +273,6 @@ MOI = [
      "rất khẽ, người bị thương rên đứt quãng ở đâu đó. Một người ngồi bệt xuống "
      "bậc cửa, thở dài, rồi im.", 10),
 
-    ("mieu_hoang_nghi_dem", "Miếu hoang — một mình trong đêm", "lang",
-     "bc_mieu_hoang_nghi_dem.jpg",
-     ["abandoned shrine night ambience", "exhausted sitting alone quiet",
-      "broken roof wind through gaps"],
-     ["derelict temple night ambience", "wind through broken eaves",
-      "tired breathing quiet stone floor"],
-     "Miếu hoang sau trận, đêm chưa sáng: mái vỡ, gió lùa qua khe vách, tro bay "
-     "rất khẽ trên nền đá. Một người ngồi bệt cạnh bệ thờ, thở dài. Rồi kiếm "
-     "linh nói trong đầu — giọng trầm, phẳng — và người kia đáp lại. Im.", 10),
-
 ("tan_xa_dot_pha", "Tân xá — đột phá Luyện Khí tầng hai", "lang",
      "bc_tan_xa_dot_pha.jpg",
      ["energy surge ambience", "breakthrough moment sound",
@@ -432,81 +300,10 @@ MOI = [
      "Bình minh ở cổng môn: gió núi nhẹ, chim sớm, chuông rất xa, sân còn vắng. "
      "Sạch và cao, khác bình minh dưới trấn."),
 
-    # ---------------- TĨNH ----------------
-    ("dot_pha", "Đột phá Luyện Khí", "tinh", "bc_dot_pha.jpg",
-     ["quiet room tone ambience", "still interior room sound",
-      "silent meditation ambience"],
-     ["very quiet room tone", "silent interior ambience",
-      "stillness with low presence"],
-     "Yên ắng trong phòng kín: gỗ khẽ kêu, cửa sổ động rất nhẹ, không khí có trọng "
-     "lượng. Không phải file hỏng — là phòng cố ý im."),
-
     # ---------------- GẶP GỠ — CẢNH CÓ LỜI THOẠI ----------------
     # Ảnh nv_/vt_ là cận cảnh nhân vật hoặc vật giữa chừng. Mỗi cảnh có MỘT câu
     # thoại đầu tiên trong cốt truyện, không phải cả đoạn hội thoại: người chơi
     # đọc chữ, tiếng chỉ để nghe ra ai đang nói và không gian quanh đó.
-    ("do_tam_mieu", "Đỗ Tam — kẻ tranh giành", "gap", "nv_do_tam_mieu.jpg",
-     ["gruff male voice close", "hoarse man speaking", "shrine interior voice"],
-     ["rough male voice dry", "scarred man speaking", "close dry male voice"],
-     "Đỗ Tam chắn ngay cửa miếu: giọng đàn ông khàn, lớn, nói sát tai. Nền miếu đá "
-     "vọng nhẹ, gió lùa qua cửa. Một câu thoại rồi im.", 4),
-
-    ("kiem_hap", "Trong miếu — chạm vào hộp kiếm", "gap", "vt_kiem_hap.jpg",
-     ["ethereal male voice whisper", "disembodied voice stone room",
-      "wooden box lid opening"],
-     ["ghostly male voice close", "cold whisper in stone room",
-      "spirit voice with reverb"],
-     "Nắp hộp gỗ bật mở, rồi một giọng nam lạnh, không rõ nguồn, vọng trong miếu "
-     "đá. Không có tiếng nhạc, không có tiếng gió mạnh.", 4),
-
-    ("kiem_linh", "Kiếm linh hiện hình", "gap", "nv_kiem_linh.jpg",
-     ["cold male voice close", "sword spirit speaking", "stone shrine reverb"],
-     ["icy young male voice", "spectral male voice close", "stone room voice reverb"],
-     "Kiếm linh hiện ra: giọng nam trẻ, lạnh và ngắn, nói sát. Nền miếu đá im, chỉ "
-     "có tiếng vọng rất nhẹ của chính giọng nói.", 5),
-
-    ("kiem_linh_thu", "Kiếm linh — thử thách", "gap", "nv_kiem_linh_thu.jpg",
-     ["young male voice wary", "skeptical male voice close",
-      "sword metal ringing faint"],
-     ["guarded young male voice", "dry skeptical tone close", "faint metal ring"],
-     "Nhân vật chính cười gằn, giọng nam trẻ, cảnh giác. Nền miếu đá im lặng, xa có "
-     "một tiếng kim loại rung rất khẽ.", 3),
-
-    ("kiem_linh_than", "Kiếm linh giới thiệu thân phận", "gap",
-     "nv_kiem_linh_than.jpg",
-     ["calm male voice explanation", "spirit voice measured tone",
-      "stone hall voice reverb"],
-     ["even cold male voice", "measured spectral speech", "hall reverb on voice"],
-     "Kiếm linh nói đều đều, giọng nam trẻ, không cảm xúc. Miếu đá vọng dài phía "
-     "sau câu nói.", 6),
-
-    ("kiem_linh_dieu", "Điều kiện nhận chủ", "gap", "nv_kiem_linh_dieu.jpg",
-     ["young male voice asking", "careful male voice close",
-      "quiet stone room tone"],
-     ["cautious young male voice", "dry questioning tone", "still stone ambience"],
-     "Nhân vật chính hỏi lại, giọng nam trẻ, dè dặt. Nền miếu im, không có gì chen "
-     "vào câu nói.", 4),
-
-    ("kiem_hap_nhan", "Nhận chủ", "gap", "vt_kiem_hap_nhan.jpg",
-     ["male voice satisfied", "blade cutting skin faint",
-      "stone shrine quiet"],
-     ["low satisfied male voice", "sharp blade whisper", "quiet stone room"],
-     "Nghi lễ xong: một tiếng kim loại rạch rất mảnh, rồi giọng nam trẻ nói ngắn, "
-     "trầm. Sau đó im.", 4),
-
-    ("han_lap", "Gặp Hàn Lập — hậu sơn", "gap", "nv_han_lap.jpg",
-     ["low male voice close", "quiet mountain path wind",
-      "man speaking without turning"],
-     ["low flat male voice", "cold quiet male tone", "mountain wind at ear"],
-     "Hàn Lập đứng quay lưng, giọng trầm, đều, không cao không thấp. Nền: gió núi "
-     "nhẹ, sỏi dưới chân, vải áo khẽ động.", 4),
-
-    ("han_lap_2", "Đối thoại với Hàn Lập", "gap", "nv_han_lap_2.jpg",
-     ["low male voice measured", "quiet night mountain air",
-      "man speaking slowly"],
-     ["even low male voice", "calm cold speech", "still mountain night"],
-     "Hàn Lập nói chậm, giọng trầm, cân nhắc từng chữ. Nền: núi đêm rất tĩnh, xa có "
-     "côn trùng.", 5),
 
     ("ngoc_cot", "Tân xá — đêm, khối ngọc phát sáng", "gap", "vt_ngoc_cot.jpg",
      ["oil lamp wick crackle", "small flame ticking", "quiet night room breath"],
@@ -600,7 +397,6 @@ MOI = [
      "rất nhẹ.", 5),
 ]
 
-
 # Chỉ giữ cảnh tiếng có ảnh còn thật trong truyện hiện tại. Nhờ vậy xoá một
 # nhánh truyện là Xưởng tự bỏ cảnh tiếng của nhánh đó, không để lại thẻ mồ côi.
 def _anh_dang_dung():
@@ -617,10 +413,8 @@ def _anh_dang_dung():
                 anh.add(os.path.splitext(os.path.basename(a))[0])
     return anh
 
-
 _ANH_DANG_DUNG = _anh_dang_dung()
 MOI = [m for m in MOI if os.path.splitext(m[3])[0] in _ANH_DANG_DUNG]
-
 
 def _khoi(m):
     # Phần tử thứ 8 là độ dài riêng, có thể bỏ. Cảnh có thoại ngắn 3–6 giây;
@@ -632,24 +426,24 @@ def _khoi(m):
         "tim": tim, "mo_ta": mo_ta, "mota": mota, "giay": giay,
     }
 
-
 CANH = [_khoi(m) for m in MOI]
 THEO_MA = {c["ma"]: c for c in CANH}
 THEO_ANH = {c["anh"]: c for c in CANH}
 
 # Nhóm cũ -> tên hiển thị, dùng để chia đề mục trong trang xưởng.
 NHOM = [
-    ("cho", "Chợ"), ("tran", "Trận chiến"), ("nui", "Núi"),
-    ("san", "Sân tập"), ("vuon", "Vườn thuốc"), ("mieu", "Miếu"),
-    ("dem", "Đêm"), ("lang", "Làng"), ("tinh", "Tĩnh"),
+    ("tran", "Trận chiến"),
+    ("nui", "Núi"),
+    ("san", "Sân tập"),
+    ("vuon", "Vườn thuốc"),
+    ("dem", "Đêm"),
+    ("lang", "Làng"),
     ("gap", "Gặp gỡ — cảnh có lời thoại"),
 ]
 TEN_NHOM = dict(NHOM)
 
-
 def canh_theo_nhom(nhom):
     return [c for c in CANH if c["nhom"] == nhom]
-
 
 def ma_theo_anh(ten_anh):
     """Mã cảnh của một ảnh. Nhận cả tên trần lẫn đường dẫn đầy đủ."""

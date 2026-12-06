@@ -75,11 +75,7 @@ STYLE_CHU = STYLE_GOC + (
 
 # Ảnh truyện/nhân vật → tô màu điểm (彩墨). Ảnh giao diện (nền, khung, nút) giữ mực đen
 # để chữ trong game luôn dễ đọc.
-MAU_KEYS = [
-    "bc_cho_01", "bc_tan_xa_dem", "vt_ngoc_cot", "nv_tuyet_co",
-    "bc_duong_mon_nui", "bc_mieu_hoang", "vt_kiem_hap", "nv_kiem_linh",
-    "bc_tran_lua", "bc_tan_hoang", "nv_han_lap", "bc_binh_minh",
-]
+MAU_KEYS = ["bc_tan_xa_sang", "bc_tan_xa_dem", "vt_ngoc_cot", "nv_tuyet_co"]
 
 ASSETS = [
     {
@@ -186,20 +182,6 @@ ASSETS = [
 
     # ---- Bối cảnh truyện (Chương 1) — dùng chung 1 thư viện ảnh cho cả ảnh lẫn video ----
     {
-        "key": "bc_cho_01",
-        "name": "B.1 Chợ sớm Thất Huyền trấn",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "bc_cho_01.jpg",
-        "use": "Cảnh mở đầu — góc chợ sớm, quầy hàng, sọt rách. Dùng cho 6 đoạn (chợ, ngõ, quán nước).",
-        "prompt": STYLE + " "
-        "An early-morning market street in an ancient Chinese mountain town, seen at eye level. "
-        "Rows of humble wooden stalls with awnings, baskets of dried fish and herbs, jars, "
-        "a few distant figures in simple cloth robes drawn with solid readable shapes. "
-        "Dawn light, thin morning mist drifting between the stalls. "
-        "Composition leaves the upper third and one side calm and empty for game text. "
-        "Warm cream paper, quiet and lived-in, no dramatic action.",
-    },
-    {
         "key": "bc_tan_xa_dem",
         "name": "B.2 Tân xá — đêm (phòng tu luyện)",
         "ratio": "3:4 dọc (900×1200)",
@@ -248,145 +230,6 @@ ASSETS = [
         "Sensual, seductive, elegant, mysterious, ethereal.",
     },
 
-    # ---- NHÁNH TÁN TU (Chương 1) — mạch miếu hoang & Hồng Trần Kiếm Hạp ----
-    {
-        "key": "bc_duong_mon_nui",
-        "name": "C.1 Đường mòn lên núi — chạng vạng",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "bc_duong_mon_nui.jpg",
-        "use": "Đường mòn hẹp dẫn lên núi, cỏ dại cao quá đầu, trời nhá nhem (đoạn d03).",
-        "prompt": STYLE + " "
-        "A narrow steep mountain footpath at dusk, seen from the walker's eye level, leading up into "
-        "dark wooded hills. Tall wild grass and weeds crowd both sides of the path higher than a person, "
-        "a few bare rocks and twisted pine trunks, faint mist gathering low between the slopes. "
-        "Deep blue-grey twilight sky, a sliver of pale moon just rising, the last dim light on the horizon. "
-        "The path curves away into shadow and disappears, lonely and slightly ominous. "
-        "Composition keeps the upper part calm and empty for game text. Quiet, solitary, a little eerie.",
-    },
-    {
-        "key": "bc_mieu_hoang",
-        "name": "C.2 Miếu hoang sau núi (bối cảnh chính nhánh tán tu)",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "bc_mieu_hoang.jpg",
-        "use": "Miếu hoang — xương khô, vết cào trên vách, hộp gỗ đen (d04, d04b, d04c, d04d, d09, d10).",
-        "prompt": STYLE + " "
-        "The interior of a small abandoned wayside shrine deep in the mountains at night, seen from inside. "
-        "Broken timber walls, a fallen roof beam, torn paper offerings and cobwebs, a cracked stone altar "
-        "with a faded statue. Dry fallen leaves and dust on the floor, deep claw-mark scratches gouged "
-        "across the wooden wall, a few scattered old bones in the shadowed corner. "
-        "A cold shaft of moonlight falls through a gap in the roof onto the empty floor in the center. "
-        "A long dark wooden box rests low and undisturbed in the middle of the beam of light. "
-        "Composition keeps the center low and calm so game text can sit above. "
-        "Ruined, silent, desolate, faintly menacing.",
-    },
-    {
-        "key": "vt_kiem_hap",
-        "name": "C.3 Hồng Trần Kiếm Hạp (vật phẩm cơ duyên nhánh tán tu)",
-        "ratio": "1:1 vuông (1000×1000)",
-        "file": "vt_kiem_hap.jpg",
-        "use": "Hộp gỗ đen + cặp kiếm dài-ngắn chứa kiếm linh (d05, d08). Ảnh cho bảng Cơ duyên.",
-        "prompt": STYLE + " "
-        "A single ancient long black wooden sword box on plain empty paper, centered, still life. "
-        "The box is open, dark lacquered wood carved with faint cloud-pattern lines, and inside it rest "
-        "two swords — one long and one short — lying side by side, their sheaths plain dark with worn "
-        "brass fittings, a faint cold light glimmering along the exposed blades. "
-        "A few thin wisps of pale mist curling around the box, tiny floating light motes. "
-        "Faint reflection shadow beneath. Nothing else in the frame, generous empty space around it. "
-        "Ancient, solemn, mysterious, faintly dangerous.",
-    },
-    {
-        "key": "nv_kiem_linh",
-        "name": "C.4 Kiếm linh Hồng Trần (nhân vật)",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "nv_kiem_linh.jpg",
-        "use": "Kiếm linh — thanh niên áo trắng, mặt lạnh, mắt sáng như kiếm quang (d06, d06b, d07, d07b).",
-        "prompt": STYLE + " "
-        "Portrait of a ghostly young male sword spirit of an ancient Chinese fantasy world, upper body only, "
-        "facing the viewer at a slight angle. A pale slender young man in plain flowing white robes, "
-        "long black hair tied loosely, a cold composed face, sharp bright eyes like the gleam of a blade, "
-        "thin brows, a faintly stern unsmiling expression. He is a spirit, not fully solid — his form "
-        "shimmers faintly and fades to mist at the edges, surrounded by a thin cold glow and a few drifting "
-        "wisps of pale mist. One slender sword is half-raised behind him, catching a cold light. "
-        "Background left almost empty with soft ink wash so game text can sit beside. "
-        "Cold, ethereal, austere, dignified, a little haunting.",
-    },
-    {
-        "key": "bc_tran_lua",
-        "name": "C.5 Trấn Thất Huyền chìm trong lửa (Dã Lang Bang tập kích)",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "bc_tran_lua.jpg",
-        "use": "Trấn cháy, cướp Dã Lang Bang tấn công (d11, d12, d13 và p13, p14, p14b-e).",
-        "prompt": STYLE + " "
-        "An ancient Chinese mountain market town burning at night during a bandit raid, seen from a "
-        "distance at eye level. Rows of wooden houses and stalls engulfed in tall orange flames, thick "
-        "black smoke rolling up into the dark sky, sparks drifting in the air. Small distant silhouettes "
-        "of fleeing townsfolk and mounted raiders drawn with solid readable shapes. "
-        "A broken gate and fallen banners at the town edge, embers glowing on the ground. "
-        "Dramatic contrast of firelight against the deep night, but rendered in restrained ink-wash tones. "
-        "Composition keeps the upper part smoky and calm for game text. Chaotic, tragic, tense.",
-    },
-    {
-        "key": "bc_tan_hoang",
-        "name": "C.6 Sau trận — giữa đống đổ nát (bình minh)",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "bc_tan_hoang.jpg",
-        "use": "Thất Huyền trấn / Thất Huyền Môn tan hoang khi trời gần sáng (d14, p16).",
-        "prompt": STYLE + " "
-        "The aftermath of a battle in an ancient Chinese mountain town at first grey dawn, seen from "
-        "inside the ruins. Collapsed charred timber buildings, broken stone steps, torn banners lying in "
-        "the dust, thin smoke still curling from the wreckage, ash scattered on the ground. "
-        "A few weary distant figures quietly carrying the fallen, drawn with solid readable shapes. "
-        "Pale cold dawn light, low mist over the ruins, the sky almost empty and grey. "
-        "Composition keeps the center low and calm so game text can sit above. "
-        "Desolate, quiet, sorrowful, exhausted.",
-    },
-    {
-        "key": "bc_mieu_hoang_nghi_dem",
-        "name": "C.6b Miếu hoang — một mình trong đêm",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "bc_mieu_hoang_nghi_dem.jpg",
-        "use": "Tán tu về miếu hoang nghỉ sau trận, kiếm linh lên tiếng (d14b).",
-        "prompt": STYLE + " "
-        "The interior of a small ruined roadside shrine at night, just before dawn, seen from "
-        "inside at seated eye level. A broken roof open to a sliver of dark sky, a rotting wooden "
-        "pillar, a cracked stone altar with dust and dry leaves, thin ash drifted across the stone "
-        "floor. A narrow gap in the plank wall lets cold wind through, faint mist hanging low. "
-        "A sheathed long sword leans against the pillar, a short sword laid beside it. No people. "
-        "Cold blue-grey moonlight, deep shadow in the corners, restrained ink-wash tones. "
-        "Composition keeps the upper part dark and calm for game text. "
-        "Lonely, cold, exhausted, quiet.",
-    },
-    {
-        "key": "nv_han_lap",
-        "name": "C.7 Hàn Lập (nhân vật — crossover Phàm Nhân Tu Tiên)",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "nv_han_lap.jpg",
-        "use": "Hàn Lập — thanh niên gầy, mắt sắc như dao, áo vải thô (d15, d16 và p17, p18a-d).",
-        "prompt": STYLE + " "
-        "Portrait of a lean, ordinary-looking young man of an ancient Chinese fantasy world, upper body "
-        "only, facing the viewer at a slight angle. A thin plain-featured youth in coarse undyed cloth "
-        "robes, simple cloth belt, black hair tied in a plain topknot, no ornament of any kind. "
-        "His most striking feature is his eyes: calm, deep and sharp as a knife, watchful and unreadable, "
-        "the gaze of someone far more than he appears. His expression is composed and reserved. "
-        "He stands quietly in the shadow of a hillside at dusk, faint cold mist behind him. "
-        "Background left almost empty with soft ink wash so game text can sit beside. "
-        "Plain, quiet, sharp-eyed, quietly formidable, understated.",
-    },
-    {
-        "key": "bc_binh_minh",
-        "name": "C.8 Kết chương — bình minh Thất Huyền trấn",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "bc_binh_minh.jpg",
-        "use": "Ánh bình minh đầu tiên rọi lên vai áo rách — kết chương 1 (d17, p19).",
-        "prompt": STYLE + " "
-        "First dawn light breaking over an ancient Chinese mountain town and its hillside, seen at eye "
-        "level. Soft warm sunrise glow spreading across the sky, long pale rays through low mist, the "
-        "distant roofs and mountain ridges fading into gentle haze, a few birds in flight. "
-        "The foreground is quiet and almost empty — a worn stone path and a thin bare tree by the way. "
-        "Hopeful and calm after hardship, cool morning air. "
-        "Composition keeps the upper third soft and empty for game text. Serene, gentle, new beginning.",
-    },
-    # ── Nhánh MÔN PHÁI: ảnh riêng, không dùng chung với nhánh tán tu ──
     {
         "key": "bc_quan_nuoc",
         "name": "Quán nước đầu trấn — dò tin",
@@ -453,16 +296,6 @@ ASSETS = [
     },
 
     {
-        "key": "nv_do_tam_mau",
-        "name": "MẪU Đỗ Tam",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "nv_do_tam_mau.jpg",
-        "nhom": "mau",
-        "use": "Ảnh MẪU tham chiếu — đính kèm khi vẽ ảnh cảnh để giữ nhân vật nhất quán.",
-        "prompt": STYLE_MAU + " " + "Character reference sheet for a game: one single figure, full body, front view, neutral standing pose, centred on plain bare paper. No scenery, no props, no other objects. Clear, simple, consistent design reference with generous empty space around. " + "A burly, muscular rogue cultivator and bandit of an ancient Chinese fantasy world. Heavy build, a long scar running diagonally across his left eye, thick stubble, harsh weathered face. Wearing rough dark leather-and-cloth traveller's garb. Carrying a heavy chipped broad saber. Brutish, greedy, contemptuous expression.",
-    },
-
-    {
         "key": "nv_hung_ba_mau",
         "name": "MẪU Hùng Bá",
         "ratio": "3:4 dọc (900×1200)",
@@ -472,165 +305,6 @@ ASSETS = [
         "prompt": STYLE_MAU + " " + "Character reference sheet for a game: one single figure, full body, front view, neutral standing pose, centred on plain bare paper. No scenery, no props, no other objects. Clear, simple, consistent design reference with generous empty space around. " + "A bandit leader of an ancient Chinese fantasy world. Tall, broad-shouldered, heavy-set. Fierce face with a thick beard and hard eyes. Wearing dark bandit armour over rough cloth, with a wolf-pelt mantle over one shoulder. Carrying a heavy blade. Arrogant, cruel expression.",
     },
 
-    {
-        "key": "bc_cho_02",
-        "name": "D.2 Ngõ nhỏ sau chợ — lời đồn",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "bc_cho_02.jpg",
-        "nhom": "dot1",
-        "use": "Ngõ nhỏ sau chợ — đám ăn mày quanh đống lửa, nghe lời đồn Dã Lang Bang (d02).",
-        "prompt": STYLE_MAU + " " + "A narrow back alley behind an ancient Chinese market town at dusk, seen from inside the alley. A small fire burning in a broken clay brazier, ragged beggars huddled around it in silhouette, bundles of straw and cast-off baskets along the walls, laundry strung overhead. Warm firelight against cool blue twilight shadow. Composition keeps the center low and calm so game text can sit above. Wary, hushed, conspiratorial.",
-    },
-
-    {
-        "key": "bc_cho_03",
-        "name": "D.2b Góc chợ — một ngày mòn mỏi",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "bc_cho_03.jpg",
-        "nhom": "dot1",
-        "use": "Góc chợ — ngày dài xin ăn, mòn mỏi (d02b).",
-        "prompt": STYLE_MAU + " " + "A forgotten corner of an ancient Chinese market town in the harsh afternoon, seen at eye level. Empty wooden stalls shuttered and bare, scattered straw and broken baskets on the swept ground, a single thin stray dog lying in the shadow of a wall. Long lonely shadows, dusty pale light, no people. Composition keeps the upper part quiet and empty for game text. Weary, bleak, solitary.",
-    },
-
-    {
-        "key": "bc_mieu_trong",
-        "name": "D.4b Trong miếu — xác người còn ấm",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "bc_mieu_trong.jpg",
-        "nhom": "dot1",
-        "use": "Trong miếu — phát hiện xác người mới chết còn ấm (d04b).",
-        "prompt": STYLE_MAU + " " + "The interior of a small abandoned wayside shrine in the mountains at night, seen from inside. Broken timber walls, torn paper offerings, dust and old bones. On the floor beside ancient dry bones lies a freshly dead man in coarse cloth, one hand still gripping a dagger, a dark wound at his throat. A cold shaft of moonlight falls across the floor. Composition keeps the center low and calm so game text can sit above. Grim, hushed, ominous.",
-    },
-
-    {
-        "key": "nv_do_tam_mieu",
-        "name": "D.4c Đỗ Tam — kẻ tranh giành",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "nv_do_tam_mieu.jpg",
-        "nhom": "dot1",
-        "use": "Đỗ Tam chặn cửa miếu, đòi tranh hộp kiếm (d04c).",
-        "prompt": STYLE_MAU + " " + "A burly scarred rogue cultivator blocking the doorway of a ruined mountain shrine at night, seen from inside at eye level. A heavy-set man with a long scar across his left eye, thick stubble, rough dark leather-and-cloth garb, gripping a chipped broad saber. Behind him the dark mountain night; before him the dim shrine interior. Composition keeps the upper area quiet for game text. Threatening, brutish, greedy.",
-    },
-
-    {
-        "key": "bc_doat_hop",
-        "name": "D.4d Đoạt hộp — Đỗ Tam phản phệ",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "bc_doat_hop.jpg",
-        "nhom": "dot1",
-        "use": "Đoạt hộp kiếm — Đỗ Tam chém trúng vai, phản phệ (d04d).",
-        "prompt": STYLE_MAU + " " + "A violent struggle inside a ruined mountain shrine at night, seen at eye level. Two blurred figures grapple over a long dark wooden box — one young and ragged, one burly and scarred. A broad saber mid-swing, cloth torn, blood spattering. Overturned dust and straw, cold moonlight through the broken roof. Composition keeps the upper part dark and quiet for game text. Desperate, chaotic, brutal.",
-    },
-
-    {
-        "key": "bc_tu_khiem",
-        "name": "D.9 Tu luyện kiếm đạo — đêm đầu",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "bc_tu_khiem.jpg",
-        "nhom": "dot1",
-        "use": "Tu luyện kiếm đạo đêm đầu — dẫn khí vào lưỡi kiếm (d09).",
-        "prompt": STYLE_MAU + " " + "Inside a ruined mountain shrine at night: a ragged young man sits cross-legged on the floor in meditation, a slender sword lying across his knees, faint cold light gathering along the blade. A ghostly white-robed sword spirit stands watching him in the shadow. Dust motes drifting in a cold moonbeam. Composition keeps the center low and calm so game text can sit above. Focused, still, austere.",
-    },
-
-    {
-        "key": "bc_dot_pha",
-        "name": "D.10 Đột phá Luyện Khí",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "bc_dot_pha.jpg",
-        "nhom": "dot1",
-        "use": "Đột phá Luyện Khí tầng một — kiếm khí chảy trong kinh mạch (d10).",
-        "prompt": STYLE_MAU + " " + "Inside a ruined mountain shrine at dawn: a ragged young man sits in meditation, faint pale light and thin swirling mist rising around him as if from within, a slender sword resting before him on the floor. The first grey light seeps through the broken roof. Composition keeps the center low and calm so game text can sit above. Quiet breakthrough, solemn, uplifted.",
-    },
-
-    {
-        "key": "vt_kiem_hap_nhan",
-        "name": "D.8 Nhận chủ — máu nhỏ lên kiếm",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "vt_kiem_hap_nhan.jpg",
-        "nhom": "dot1",
-        "use": "Nhận chủ — kiếm linh rạch tay, máu nhỏ lên hai thanh kiếm (d08).",
-        "prompt": STYLE_MAU + " " + "Close still-life inside a ruined shrine at night: an open long dark wooden sword box on the floor, a slender sword raised just above it, a thin line of blood running down the blade and soaking in, the metal glowing faintly. A few wisps of pale mist. Cold moonlight from one side. Composition centred and calm with empty space for game text. Solemn, binding, mysterious.",
-    },
-
-    {
-        "key": "nv_kiem_linh_thu",
-        "name": "D.6b Kiếm linh — thử thách",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "nv_kiem_linh_thu.jpg",
-        "nhom": "dot1",
-        "use": "Kiếm linh thử thách — kiếm lơ lửng trước mặt (d06b).",
-        "prompt": STYLE_MAU + " " + "A ghostly young male sword spirit in plain flowing white robes, upper body, facing the viewer at a slight angle inside a ruined shrine at night. Cold composed face, sharp bright eyes, pale and half-translucent, edges fading to mist. A single slender sword floats upright before him, tip pointed down, held by no hand. Background left almost empty with soft ink wash for game text. Cold, testing, dignified.",
-    },
-
-    {
-        "key": "nv_kiem_linh_than",
-        "name": "D.7 Kiếm linh giới thiệu thân phận",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "nv_kiem_linh_than.jpg",
-        "nhom": "dot1",
-        "use": "Kiếm linh kể thân phận — Hồng Trần Kiếm, kiếm tu ngã xuống ngàn năm trước (d07).",
-        "prompt": STYLE_MAU + " " + "A ghostly young male sword spirit in plain flowing white robes, upper body, turned slightly aside, speaking inside a ruined shrine at night. Cold composed face, sharp bright eyes, form shimmering faintly and fading to mist at the edges. Behind him, half in shadow, a long dark sword box rests open. Background left almost empty with soft ink wash for game text. Grave, ancient, austere.",
-    },
-
-    {
-        "key": "nv_kiem_linh_dieu",
-        "name": "D.7b Điều kiện nhận chủ",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "nv_kiem_linh_dieu.jpg",
-        "nhom": "dot1",
-        "use": "Kiếm linh ra điều kiện — phải lăn lộn giữa hồng trần (d07b).",
-        "prompt": STYLE_MAU + " " + "A ghostly young male sword spirit in plain flowing white robes, upper body, facing the viewer steadily inside a ruined shrine at night, one hand lifted as if stating a condition. Cold composed face, sharp bright eyes, pale half-translucent form fading to mist at the edges. Background left almost empty with soft ink wash for game text. Stern, solemn, uncompromising.",
-    },
-
-    {
-        "key": "bc_tran_lua_2",
-        "name": "D.12 Xuống trấn — cứu dân",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "bc_tran_lua_2.jpg",
-        "nhom": "dot1",
-        "use": "Xuống trấn cứu dân — lần đầu giết người (d12).",
-        "prompt": STYLE_MAU + " " + "An ancient Chinese market town ablaze at night, seen at eye level from a street in chaos. Wooden houses burning, thick black smoke rolling up, townsfolk fleeing, mounted raiders with blades cutting through the crowd. In the foreground a ragged youth lunges forward with a drawn sword toward a raider seizing a child. Restrained ink-wash tones with a single ember-orange accent for the fire. Composition keeps the upper part smoky and calm for game text. Desperate, chaotic, tragic.",
-    },
-
-    {
-        "key": "bc_tran_lua_3",
-        "name": "D.13 Thất Huyền Môn — cổng vỡ",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "bc_tran_lua_3.jpg",
-        "nhom": "dot1",
-        "use": "Thất Huyền Môn cổng vỡ — đệ tử ngã la liệt (d13).",
-        "prompt": STYLE_MAU + " " + "The broken gate of an ancient Chinese martial sect at night during a raid, seen from outside at eye level. The gate smashed open, fallen disciples in blue robes strewn across the ground, raiders pushing through thick smoke, flames at the edges of the frame. A ragged youth with a drawn sword stands among the fallen, mid-guard. Restrained ink-wash tones with a single ember-orange accent for fire. Composition keeps the upper part smoky and calm for game text. Tragic, chaotic, defiant.",
-    },
-
-    {
-        "key": "bc_tran_lua_2_hoi",
-        "name": "D.12b Trấn cháy — sau khi cứu người",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "bc_tran_lua_2_hoi.jpg",
-        "nhom": "dot1",
-        "use": "Sau khi cứu dân: ngồi bậc đá trước nhà cháy dở, đứa bé nép sau lưng mẹ (d14a).",
-        "prompt": STYLE_MAU + " " + "A burnt street of an ancient Chinese market town at first light, seen at eye level. A ragged youth sits slumped on a stone doorstep before a half-burnt wooden house, sword resting across his knees, hands still trembling. A few paces away a small child clings behind a woman in a torn robe, who bows deeply toward the youth. Thin grey smoke drifts, embers still glow in rubble. Restrained ink-wash tones with one faint ember accent. Composition keeps the upper part hazy and calm for game text. Exhausted, quiet, humane.",
-    },
-
-    {
-        "key": "bc_tran_lua_3_hoi",
-        "name": "D.13b Cổng môn vỡ — sau khi rút lui",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "bc_tran_lua_3_hoi.jpg",
-        "nhom": "dot1",
-        "use": "Sau khi rút lui: ngồi bậc đá trong sân Thất Huyền Môn, đệ tử khiêng xác qua (d14c).",
-        "prompt": STYLE_MAU + " " + "The inner courtyard of a shattered ancient Chinese martial sect at first light, seen at eye level. A ragged youth in torn robes sits alone on a stone step, sword laid flat beside him, face unreadable, hands perfectly still. In the middle distance disciples in blue robes carry a stretcher past, none of them looking at him. Broken gate beams and scattered debris, ash in the air. Restrained ink-wash tones with one faint ember accent far off. Composition keeps the upper part hazy and calm for game text. Cold, isolated, unsettling.",
-    },
-
-    {
-        "key": "nv_han_lap_2",
-        "name": "D.16 Đối thoại với Hàn Lập",
-        "ratio": "3:4 dọc (900×1200)",
-        "file": "nv_han_lap_2.jpg",
-        "nhom": "dot1",
-        "use": "Đối thoại với Hàn Lập sau trận — hắn đã ghi nhớ ta (d16).",
-        "prompt": STYLE_MAU + " " + "Portrait of a lean, ordinary-looking young man of an ancient Chinese fantasy world, upper body, facing the viewer at a slight angle, at night on a hillside. A thin plain-featured youth in coarse undyed cloth robes, simple cloth belt, black hair in a plain topknot, no ornament. His eyes are calm, deep and sharp as a knife, watchful and unreadable. He is quietly wiping blood from his sleeve, as if the matter is settled. Background left almost empty with soft ink wash so game text can sit beside. Plain, quiet, quietly formidable.",
-    },
 ]
 
 # Nhánh môn phái: mỗi đoạn một cảnh riêng (xem tools/xuong_monphai.py).
@@ -649,7 +323,6 @@ for _a in ASSETS:
     if _a["key"] in MAU_KEYS and _a["prompt"].startswith(STYLE):
         _a["prompt"] = STYLE_MAU + _a["prompt"][len(STYLE):]
 
-
 def load_env():
     """Đọc khoá: ưu tiên biến môi trường (dùng trong GitHub Actions), rồi tới .env."""
     env = {}
@@ -667,7 +340,6 @@ def load_env():
         env["geminikey"] = os.environ["GEMINI_KEY"]
     return env
 
-
 def save_env(pairs):
     lines = [f"{k}={v}" for k, v in pairs.items() if v]
     if "GEMINI_MODEL" not in pairs:
@@ -678,7 +350,6 @@ def save_env(pairs):
         f.write("\n".join(lines) + "\n")
     os.chmod(ENV_PATH, 0o600)
 
-
 def list_files(folder):
     if not os.path.isdir(folder):
         return []
@@ -688,7 +359,6 @@ def list_files(folder):
         if os.path.isfile(p):
             out.append((fn, os.path.getsize(p)))
     return out
-
 
 def build_prompts_html():
     repo = "huuducbkb/game-hong-duc-lam"
@@ -714,7 +384,6 @@ def build_prompts_html():
 </div>""")
     return "\n".join(blocks)
 
-
 def build_received_html():
     rows = []
     for folder, label in ((UI_DIR, "Giao diện"), (SCENE_DIR, "Bối cảnh")):
@@ -731,7 +400,6 @@ def build_received_html():
         return nhac + "<p class='muted'>Chưa nhận được ảnh nào.</p>"
     return nhac + "<ul>" + "".join(rows) + "</ul>"
 
-
 def khoi_style(p: str) -> str:
     """Khối phong cách nền của một prompt."""
     if p.startswith(MAU_GOC):
@@ -739,7 +407,6 @@ def khoi_style(p: str) -> str:
     if p.startswith(STYLE_GOC):
         return "goc"
     return "khac"
-
 
 def _prompt_than(a: dict) -> str:
     """Bỏ phần phong cách chung, chỉ giữ mô tả riêng của asset."""
@@ -749,88 +416,29 @@ def _prompt_than(a: dict) -> str:
             p = p[len(phan):]
     return p.strip()
 
-
-# 8 ảnh nhánh tán tu (Chương 1) — để tạo prompt gộp riêng
-TAN_TU_KEYS = [
-    "bc_duong_mon_nui", "bc_mieu_hoang", "vt_kiem_hap", "nv_kiem_linh",
-    "bc_tran_lua", "bc_tan_hoang", "nv_han_lap", "bc_binh_minh",
-]
-# 4 ảnh truyện cũ (B.1–B.4) — đã có file, cần vẽ lại cho khớp phong cách điểm màu
-CU_KEYS = ["bc_cho_01", "bc_tan_xa_dem", "vt_ngoc_cot", "nv_tuyet_co"]
+# 4 ảnh truyện nền — đã có file, cần vẽ lại cho khớp phong cách điểm màu
+CU_KEYS = ["bc_tan_xa_sang", "bc_tan_xa_dem", "vt_ngoc_cot", "nv_tuyet_co"]
 
 # Tên tiếng Việt của ảnh mẫu — để ghi vào hướng dẫn "đính kèm ảnh mẫu nào".
 ANH_MAU_TEN = {
     "nv_chinh_mau": "Nhân vật chính",
-    "nv_do_tam_mau": "Đỗ Tam",
     "nv_hung_ba_mau": "Hùng Bá",
     "nv_mac_dai_phu_mau": "Mạc Đại Phu",
     "nv_tuyet_co": "Tuyết Cơ",
-    "nv_han_lap": "Hàn Lập",
-    "nv_kiem_linh": "Kiếm linh Hồng Trần",
     "vt_ngoc_cot": "Ngọc cốt",
-    "vt_kiem_hap": "Hồng Trần Kiếm Hạp",
 }
-
-# 14 ảnh đợt 1 chia nhóm theo nhân vật/vật xuất hiện, để mỗi nhóm chỉ cần đính kèm
-# đúng ảnh mẫu liên quan — nhờ vậy mặt/tóc/áo nhân vật giữ nguyên qua mọi cảnh.
-NHOM_DOT1 = [
-    {"ten": "Phong cảnh (không có người)",
-     "keys": ["bc_cho_02", "bc_cho_03", "bc_mieu_trong"], "mau": []},
-    {"ten": "Đồ vật — hộp kiếm",
-     "keys": ["vt_kiem_hap_nhan"], "mau": ["vt_kiem_hap"]},
-    {"ten": "Nhân vật chính",
-     "keys": ["bc_dot_pha", "bc_tran_lua_2", "bc_tran_lua_3"], "mau": ["nv_chinh_mau"]},
-    {"ten": "Kiếm linh Hồng Trần",
-     "keys": ["nv_kiem_linh_thu", "nv_kiem_linh_than", "nv_kiem_linh_dieu"], "mau": ["nv_kiem_linh"]},
-    {"ten": "Đỗ Tam (phản diện)",
-     "keys": ["nv_do_tam_mieu", "bc_doat_hop"], "mau": ["nv_do_tam_mau", "nv_chinh_mau"]},
-    {"ten": "Nhân vật chính + Kiếm linh",
-     "keys": ["bc_tu_khiem"], "mau": ["nv_chinh_mau", "nv_kiem_linh"]},
-    {"ten": "Hàn Lập",
-     "keys": ["nv_han_lap_2"], "mau": ["nv_han_lap"]},
-]
-
 
 # Đoạn truyện mà mỗi ảnh cảnh nhắm tới. Nhận được ảnh → gán thẳng vào đoạn này.
 # QUY TẮC: mỗi cảnh một ảnh riêng — không ảnh nào gánh hai đoạn.
 DOAN_CUA_ANH = {
-    # ─ Nhánh tán tu ─
-    "bc_cho_01": ["c1_d01"],
-    "bc_cho_02": ["c1_d02"],
-    "bc_cho_03": ["c1_d02b"],
-    "bc_duong_mon_nui": ["c1_d03"],
-    "bc_mieu_hoang": ["c1_d04"],
-    "bc_mieu_trong": ["c1_d04b"],
-    "nv_do_tam_mieu": ["c1_d04c"],
-    "bc_doat_hop": ["c1_d04d"],
-    "vt_kiem_hap": ["c1_d05"],
-    "nv_kiem_linh": ["c1_d06"],
-    "nv_kiem_linh_thu": ["c1_d06b"],
-    "nv_kiem_linh_than": ["c1_d07"],
-    "nv_kiem_linh_dieu": ["c1_d07b"],
-    "vt_kiem_hap_nhan": ["c1_d08"],
-    "bc_tu_khiem": ["c1_d09"],
-    "bc_dot_pha": ["c1_d10"],
-    "bc_tran_lua": ["c1_d11"],
-    "bc_tran_lua_2": ["c1_d12"],
-    "bc_tran_lua_3": ["c1_d13"],
-    "bc_tran_lua_2_hoi": ["c1_d14a"],
-    "bc_tran_lua_3_hoi": ["c1_d14c"],
-    "bc_tan_hoang": ["c1_d14"],
-    "bc_mieu_hoang_nghi_dem": ["c1_d14b"],
-    "nv_han_lap": ["c1_d15"],
-    "nv_han_lap_2": ["c1_d16"],
-    "bc_binh_minh": ["c1_d17"],
-}
+    }
 # ─ Nhánh môn phái: mỗi đoạn một cảnh riêng (35 cảnh mới + 6 cảnh đã có) ─
 DOAN_CUA_ANH.update(MP.doan_cua_anh())
-# ─ Chương 2 nhánh tán tu: 57 cảnh, mỗi cảnh đúng một đoạn ─
 
 # Bố cục Xưởng: nhóm theo chương / công dụng để dễ nhìn.
 NHOM_BO_CUC = [
     {"ma": "mau", "ten": "Ảnh mẫu tham chiếu", "mota": "Vẽ một lần, đính kèm khi vẽ ảnh cảnh."},
     {"ma": "giao-dien", "ten": "Giao diện", "mota": "Nền, khung, nút, ấn son."},
-    {"ma": "c1-tan-tu", "ten": "Chương 1 — nhánh tán tu", "mota": "Chợ, miếu hoang, hộp kiếm, trấn cháy, Hàn Lập."},
     {"ma": "c1-mon-phai", "ten": "Chương 1 — nhánh môn phái", "mota": "Sân tập, vườn thuốc, tân xá, ngọc cốt."},
 ]
 
@@ -839,33 +447,16 @@ NHOM_CUA_ANH = {
     "bg-main": "giao-dien", "panel-character": "giao-dien", "panel-story": "giao-dien",
     "avatar-ring": "giao-dien", "btn-choice": "giao-dien", "seal": "giao-dien",
     "divider-ink": "giao-dien",
-    "bc_cho_01": "c1-tan-tu", "bc_tan_xa_dem": "c1-mon-phai", "vt_ngoc_cot": "c1-mon-phai",
-    "nv_tuyet_co": "c1-mon-phai", "bc_duong_mon_nui": "c1-tan-tu", "bc_mieu_hoang": "c1-tan-tu",
-    "vt_kiem_hap": "c1-tan-tu", "nv_kiem_linh": "c1-tan-tu", "bc_tran_lua": "c1-tan-tu",
-    "bc_tan_hoang": "c1-tan-tu", "bc_mieu_hoang_nghi_dem": "c1-tan-tu",
-    "nv_han_lap": "c1-tan-tu", "bc_binh_minh": "c1-tan-tu",
-    "bc_cho_02": "c1-tan-tu", "bc_cho_03": "c1-tan-tu", "bc_mieu_trong": "c1-tan-tu",
-    "nv_do_tam_mieu": "c1-tan-tu", "bc_doat_hop": "c1-tan-tu", "bc_tu_khiem": "c1-tan-tu",
-    "bc_dot_pha": "c1-tan-tu", "vt_kiem_hap_nhan": "c1-tan-tu",
-    "nv_kiem_linh_thu": "c1-tan-tu", "nv_kiem_linh_than": "c1-tan-tu",
-    "nv_kiem_linh_dieu": "c1-tan-tu", "bc_tran_lua_2": "c1-tan-tu",
-    "bc_tran_lua_3": "c1-tan-tu", "nv_han_lap_2": "c1-tan-tu",
 }
 
-
 # ── Bố cục Xưởng ────────────────────────────────────────────────────────────
-# Ba PHẦN lớn: dùng chung → nhánh tán tu → nhánh môn phái. Trong mỗi phần là
-# các NHÓM CẢNH (cảnh liên tiếp trong truyện), mỗi nhóm có prompt gộp riêng.
+# Hai PHẦN lớn: dùng chung → nhánh môn phái. Trong mỗi phần là các NHÓM CẢNH
+# (cảnh liên tiếp trong truyện), mỗi nhóm có prompt gộp riêng.
 XUONG_PHAN = [
     {"ma": "chung", "icon": "🧰", "ten": "Dùng chung",
      "mota": "Ảnh mẫu và giao diện — vẽ một lần, dùng cho cả hai nhánh."},
-    {"ma": "c1-tan-tu", "icon": "🍂", "ten": "Chương 1 · Nhánh Tán tu",
-     "mota": "Chợ sớm, miếu hoang, hộp kiếm, kiếm linh, trấn cháy, Hàn Lập."},
     {"ma": "c1-mon-phai", "icon": "⛩️", "ten": "Chương 1 · Nhánh Môn phái",
      "mota": "Tân xá đêm, ngọc cốt, Tuyết Cơ."},
-    {"ma": "c2", "icon": "🏮", "ten": "Chương 2 · Thái Nam Sơn Cốc",
-     "mota": "70 cảnh nhánh tán tu: 69 đoạn + cảnh đầu chương dùng chung, "
-             "gồm 12 cảnh chiến đấu và kết thua mới. Nhánh môn phái làm sau."},
 ]
 
 # Nhóm cảnh theo thứ tự truyện. `keys` = ảnh của nhóm; `mau` = ảnh mẫu cần
@@ -878,50 +469,10 @@ NHOM_CANH = [
      "keys": ["bg-main", "panel-character", "panel-story", "avatar-ring",
               "btn-choice", "seal", "divider-ink"],
      "mau": []},
-    # ─ Nhánh tán tu ─
-    {"ma": "d-cho", "phan": "c1-tan-tu", "ten": "Chợ sớm Thất Huyền",
-     "mota": "Chợ sớm, ngõ nhỏ sau chợ.", "keys": ["bc_cho_01", "bc_cho_02", "bc_cho_03"],
-     "mau": []},
-    {"ma": "d-duong", "phan": "c1-tan-tu", "ten": "Đường mòn lên núi",
-     "mota": "Đường mòn lên núi — chạng vạng.", "keys": ["bc_duong_mon_nui"],
-     "mau": []},
-    {"ma": "d-mieu", "phan": "c1-tan-tu", "ten": "Miếu hoang — Đỗ Tam",
-     "mota": "Miếu hoang sau núi, xác người, Đỗ Tam tranh giành.",
-     "keys": ["bc_mieu_hoang", "bc_mieu_trong", "nv_do_tam_mieu", "bc_doat_hop"],
-     "mau": ["nv_do_tam_mau", "nv_chinh_mau"]},
-    {"ma": "d-hop", "phan": "c1-tan-tu", "ten": "Hồng Trần Kiếm Hạp",
-     "mota": "Hộp kiếm — vật phẩm cơ duyên.", "keys": ["vt_kiem_hap"],
-     "mau": []},
-    {"ma": "d-kiemlinh-1", "phan": "c1-tan-tu", "ten": "Kiếm linh — thử thách",
-     "mota": "Kiếm linh hiện ra, thử thách người chơi.",
-     "keys": ["nv_kiem_linh", "nv_kiem_linh_thu"], "mau": ["nv_kiem_linh"]},
-    {"ma": "d-kiemlinh-2", "phan": "c1-tan-tu", "ten": "Kiếm linh — thân phận & điều kiện",
-     "mota": "Kiếm linh giới thiệu thân phận, nêu điều kiện nhận chủ.",
-     "keys": ["nv_kiem_linh_than", "nv_kiem_linh_dieu"], "mau": ["nv_kiem_linh"]},
-    {"ma": "d-nhan-chu", "phan": "c1-tan-tu", "ten": "Nhận chủ — máu nhỏ lên kiếm",
-     "mota": "Máu nhỏ lên kiếm hạp, kiếm nhận chủ.",
-     "keys": ["vt_kiem_hap_nhan"], "mau": ["vt_kiem_hap", "nv_chinh_mau"]},
-    {"ma": "d-tu-khiem", "phan": "c1-tan-tu", "ten": "Tu luyện kiếm đạo",
-     "mota": "Đêm đầu tu luyện kiếm đạo.",
-     "keys": ["bc_tu_khiem"], "mau": ["nv_chinh_mau", "nv_kiem_linh"]},
-    {"ma": "d-dot-pha", "phan": "c1-tan-tu", "ten": "Đột phá Luyện Khí",
-     "mota": "Đột phá cảnh giới Luyện Khí.", "keys": ["bc_dot_pha"],
-     "mau": ["nv_chinh_mau"]},
-    {"ma": "d-tran-lua", "phan": "c1-tan-tu", "ten": "Trấn cháy — cứu dân",
-     "mota": "Thất Huyền trấn chìm trong lửa, cứu dân, cổng môn vỡ.",
-     "keys": ["bc_tran_lua", "bc_tran_lua_2", "bc_tran_lua_3", "bc_tran_lua_2_hoi",
-               "bc_tran_lua_3_hoi", "bc_tan_hoang", "bc_mieu_hoang_nghi_dem"],
-     "mau": ["nv_chinh_mau"]},
-    {"ma": "d-han-lap", "phan": "c1-tan-tu", "ten": "Hàn Lập",
-     "mota": "Chạm mặt Hàn Lập, đối thoại.",
-     "keys": ["nv_han_lap", "nv_han_lap_2"], "mau": ["nv_han_lap"]},
-    {"ma": "d-ket", "phan": "c1-tan-tu", "ten": "Kết chương — bình minh",
-     "mota": "Bình minh đầu tiên rọi lên vai áo rách.",
-     "keys": ["bc_binh_minh"], "mau": []},
-] + MP.NHOM_CANH
+    ] + MP.NHOM_CANH
 
 # Xưởng chỉ được hiện cảnh còn thật trong truyện. Truyện đổi thì Xưởng đổi theo,
-# không để lại thẻ mồ côi như nhánh tán tu đã xoá (2026-12-05).
+# không để lại thẻ mồ côi khi một nhánh truyện bị xoá.
 def _anh_va_doan_dang_dung():
     anh, doan = set(), set()
     for p in sorted(glob.glob(os.path.join(ROOT, "game", "chapters", "chuong*.json"))):
@@ -937,12 +488,9 @@ def _anh_va_doan_dang_dung():
                 anh.add(os.path.splitext(os.path.basename(a))[0])
     return anh, doan
 
-
 _ANH_DANG_DUNG, _DOAN_DANG_DUNG = _anh_va_doan_dang_dung()
-_ANH_TAN_TU_CU = {k for n in NHOM_CANH if n["phan"] == "c1-tan-tu" for k in n["keys"]}
-_ANH_MAU_CU = {"nv_do_tam_mau"}
-_ANH_BO = _ANH_TAN_TU_CU | _ANH_MAU_CU
-
+_UI_KEYS = {"bg-main", "panel-character", "panel-story", "avatar-ring",
+            "btn-choice", "seal", "divider-ink"}
 
 def _loc_nhom(n):
     if n["phan"] == "chung":
@@ -952,21 +500,14 @@ def _loc_nhom(n):
         return None
     return {**n, "keys": keys}
 
-
 NHOM_CANH = [x for n in NHOM_CANH if (x := _loc_nhom(n))]
 XUONG_PHAN = [p for p in XUONG_PHAN if p["ma"] == "chung" or p["ma"] in {n["phan"] for n in NHOM_CANH}]
-NHOM_BO_CUC = [n for n in NHOM_BO_CUC if n["ma"] != "c1-tan-tu"]
-NHOM_CUA_ANH = {k: v for k, v in NHOM_CUA_ANH.items() if k not in _ANH_BO}
+NHOM_CUA_ANH = {k: v for k, v in NHOM_CUA_ANH.items()
+                if k in _UI_KEYS or k in _ANH_DANG_DUNG}
 DOAN_CUA_ANH = {k: [d for d in v if d in _DOAN_DANG_DUNG]
-                for k, v in DOAN_CUA_ANH.items() if k not in _ANH_BO}
-ASSETS[:] = [a for a in ASSETS if a["key"] not in _ANH_BO]
-TAN_TU_KEYS = [k for k in TAN_TU_KEYS if k not in _ANH_BO]
-for _n in NHOM_DOT1:
-    _n["keys"] = [k for k in _n["keys"] if k not in _ANH_BO]
-NHOM_DOT1 = [n for n in NHOM_DOT1 if n["keys"]]
-for _k in list(ANH_MAU_TEN):
-    if _k in _ANH_BO:
-        del ANH_MAU_TEN[_k]
+                for k, v in DOAN_CUA_ANH.items() if k in _ANH_DANG_DUNG}
+ASSETS[:] = [a for a in ASSETS
+             if a["key"] in _UI_KEYS or a.get("nhom") == "mau" or a["key"] in _ANH_DANG_DUNG]
 if any(a["key"] == "nv_han_lap_gap" for a in ASSETS):
     ANH_MAU_TEN["nv_han_lap_gap"] = "Hàn Lập"
 
@@ -975,29 +516,24 @@ NHOM_CANH_CUA = {k: n["ma"] for n in NHOM_CANH for k in n["keys"]}
 # key -> mã phần (suy từ NHOM_CANH)
 PHAN_CUA = {k: n["phan"] for n in NHOM_CANH for k in n["keys"]}
 
-
 def nhom_canh_cua(key: str) -> str:
     return NHOM_CANH_CUA.get(key, "")
-
 
 def phan_cua(key: str) -> str:
     return PHAN_CUA.get(key, "")
 
-
 def nhom_canh(ma: str) -> dict:
     return next((n for n in NHOM_CANH if n["ma"] == ma), {})
 
-
 def so_hien_thi() -> dict:
     """key -> nhãn số hiển thị, đánh số tuần tự trong từng phần (C.x, D.x, P.x)."""
-    tien_to = {"chung": "C", "c1-tan-tu": "D", "c1-mon-phai": "P", "c2": "H"}
+    tien_to = {"chung": "C", "c1-mon-phai": "P"}
     dem, kq = {}, {}
     for n in NHOM_CANH:
         for k in n["keys"]:
             dem[n["phan"]] = dem.get(n["phan"], 0) + 1
             kq[k] = f"{tien_to.get(n['phan'], 'X')}.{dem[n['phan']]}"
     return kq
-
 
 def build_gop_prompt_canh(nhom: dict) -> str:
     """Prompt gộp MỘT nhóm cảnh — dán 1 lần vào AI là nó vẽ lần lượt cả nhóm."""
@@ -1007,9 +543,8 @@ def build_gop_prompt_canh(nhom: dict) -> str:
         return ""
     return _build_gop(ds, f'nhóm cảnh "{nhom["ten"]}"', mau=nhom.get("mau") or [])
 
-
 def build_gop_prompt_phan(ma_phan: str) -> str:
-    """Prompt gộp CẢ một phần (dùng chung / tán tu / môn phái)."""
+    """Prompt gộp CẢ một phần (dùng chung / môn phái)."""
     theo_key = {a["key"]: a for a in ASSETS}
     ds_nhom = [n for n in NHOM_CANH if n["phan"] == ma_phan]
     keys = [k for n in ds_nhom for k in n["keys"]]
@@ -1023,12 +558,6 @@ def build_gop_prompt_phan(ma_phan: str) -> str:
     ten = next((p["ten"] for p in XUONG_PHAN if p["ma"] == ma_phan), ma_phan)
     return _build_gop(ds, f"toàn bộ phần {ten}", mau=mau)
 
-
-def nhom_dot1_cua(key: str) -> dict:
-    """Nhóm đợt 1 (7 nhóm cũ) chứa ảnh này — giữ để tương thích."""
-    return next((n for n in NHOM_DOT1 if key in n["keys"]), {})
-
-
 def nhom_cua(key: str) -> str:
     """Mã nhóm bố cục của asset."""
     if key in NHOM_CUA_ANH:
@@ -1038,15 +567,12 @@ def nhom_cua(key: str) -> str:
             return "mau"
     return "giao-dien"
 
-
 def doan_cua(key: str) -> list:
     return DOAN_CUA_ANH.get(key, [])
-
 
 def so_thu_tu() -> dict:
     """key -> số thứ tự (1..n) theo đúng thứ tự ASSETS, để người dùng dễ đối chiếu."""
     return {a["key"]: i for i, a in enumerate(ASSETS, 1)}
-
 
 def ma_anh(a: dict) -> str:
     """Khối nhận diện của một ảnh: số thứ tự + mã + vị trí dùng.
@@ -1063,12 +589,10 @@ def ma_anh(a: dict) -> str:
             f"  · Tỷ lệ  : {a.get('ratio', '')}\n"
             f"  · Lưu là : {a['file']}")
 
-
 def ten_sach(a: dict) -> str:
     """Tên asset đã bỏ mã đợt cũ (vd 'D.4c Đỗ Tam' → 'Đỗ Tam') để tránh trùng số hiển thị."""
     import re
     return re.sub(r"^[A-Z]\.\d+[a-z]?\s+", "", a.get("name", "")).strip()
-
 
 def prompt_gui_ai(a: dict) -> str:
     """Chỉ phần prompt để dán vào AI vẽ ảnh — KHÔNG kèm khối nhận diện.
@@ -1077,7 +601,6 @@ def prompt_gui_ai(a: dict) -> str:
     vì prompt đã cấm chữ trong ảnh.
     """
     return a.get("prompt", "")
-
 
 def _build_gop(ds: list, tieu_de: str = "", dong_dau: str = "", mau: list = None) -> str:
     """Dựng prompt gộp cho một bộ ảnh: dán 1 lần vào AI chat là nó vẽ lần lượt.
@@ -1146,7 +669,6 @@ def _build_gop(ds: list, tieu_de: str = "", dong_dau: str = "", mau: list = None
         dong.append("")
     return "\n".join(dong)
 
-
 def build_gop_prompt() -> str:
     """Một prompt gộp: dán 1 lần vào AI chat là nó vẽ lần lượt cả bộ ảnh."""
     return _build_gop(ASSETS, dong_dau=(
@@ -1154,69 +676,25 @@ def build_gop_prompt() -> str:
         '"Hồng Đức Tu Tiên Lộ".'
     ))
 
-
-def build_gop_prompt_tantu() -> str:
-    """Prompt gộp riêng 8 ảnh nhánh tán tu (Chương 1)."""
-    ds = [a for a in ASSETS if a["key"] in TAN_TU_KEYS]
-    return _build_gop(ds, "nhánh tán tu, Chương 1")
-
-
 def build_gop_prompt_cu() -> str:
-    """Prompt gộp riêng 4 ảnh truyện cũ (B.1–B.4), vẽ lại theo phong cách điểm màu."""
+    """Prompt gộp riêng 4 ảnh truyện nền, vẽ lại theo phong cách điểm màu."""
     ds = [a for a in ASSETS if a["key"] in CU_KEYS]
     return _build_gop(ds, "4 ảnh truyện cũ (Chương 1), vẽ lại theo phong cách điểm màu")
-
 
 def build_gop_prompt_mau() -> str:
     """Prompt gộp 4 ảnh MẪU tham chiếu — vẽ TRƯỚC khi vẽ ảnh cảnh."""
     ds = [a for a in ASSETS if a.get("nhom") == "mau"]
     return _build_gop(ds, "4 ảnh MẪU tham chiếu — vẽ TRƯỚC, dùng đính kèm khi vẽ ảnh cảnh")
 
-
-def build_gop_prompt_dot1() -> str:
-    """Prompt gộp 14 ảnh đợt 1 (nhánh tán tu, Chương 1)."""
-    ds = [a for a in ASSETS if a.get("nhom") == "dot1"]
-    return _build_gop(ds, "đợt 1 — nhánh tán tu, Chương 1")
-
-
-def build_gop_prompt_nhom(nhom: dict) -> str:
-    """Prompt gộp cho MỘT nhóm ảnh đợt 1 (kèm hướng dẫn đính kèm ảnh mẫu)."""
-    ds = [a for a in ASSETS if a["key"] in nhom["keys"]]
-    return _build_gop(ds, f'nhóm "{nhom["ten"]}" — đợt 1, Chương 1', mau=nhom["mau"])
-
-
-def build_nhom_html() -> str:
-    """Lưới 7 nhóm ảnh đợt 1 — mỗi nhóm 1 nút copy, ghi rõ đính kèm ảnh mẫu nào."""
-    the = []
-    for i, nhom in enumerate(NHOM_DOT1, 1):
-        if nhom["mau"]:
-            ds_mau = ", ".join(ANH_MAU_TEN.get(k, k) for k in nhom["mau"])
-            nhac = f'<b>Đính kèm:</b> <span class="mau">{ds_mau}</span>'
-        else:
-            nhac = '<b>Đính kèm:</b> <span class="muted">không cần</span>'
-        so_anh = len(nhom["keys"])
-        the.append(f"""
-<div class="card nhom">
-  <div class="head"><b>{i}. {nhom['ten']}</b> <span class="ratio">{so_anh} ảnh</span></div>
-  <div class="use">{nhac}</div>
-  <textarea readonly rows="8" id="nhom{i}" onclick="this.select()">{html_lib.escape(build_gop_prompt_nhom(nhom))}</textarea>
-  <button class="cp" onclick="cpText('nhom{i}', this)">📋 Copy prompt nhóm {i}</button>
-  <button class="up" onclick="taiPromptGop('nhom{i}', 'hong-duc-nhom-{i}.txt')">⬇️ Tải .txt</button>
-</div>""")
-    return "\n".join(the)
-
-
-# Thứ tự hiển thị thư viện ảnh mẫu: nhân vật trước, đồ vật sau.
 THU_VIEN_THU_TU = [
     "nv_chinh_mau", "nv_mac_dai_phu_mau", "nv_hung_ba_mau",
     "nv_tuyet_co", "nv_han_lap_gap", "vt_ngoc_cot",
 ]
-THU_VIEN_THU_TU = [k for k in THU_VIEN_THU_TU
-                   if k in {a["key"] for a in ASSETS} and k not in _ANH_BO]
+THU_VIEN_THU_TU = [k for k in THU_VIEN_THU_TU if k in {a["key"] for a in ASSETS}]
 
 
 def build_thu_vien_html() -> str:
-    """Lưới 9 ảnh mẫu tham chiếu — xem + tải về để đính kèm khi vẽ cảnh."""
+    """Lưới 6 ảnh mẫu tham chiếu — xem + tải về để đính kèm khi vẽ cảnh."""
     theo_key = {a["key"]: a for a in ASSETS}
     the = []
     for k in THU_VIEN_THU_TU:
@@ -1240,7 +718,6 @@ def build_thu_vien_html() -> str:
 </div>""")
     return "\n".join(the)
 
-
 def page():
     env = load_env()
     keys_html = "".join(
@@ -1255,14 +732,10 @@ def page():
     ds = [{"key": a["key"], "name": a["name"]} for a in ASSETS]
     html = html.replace("__ASSET_JSON__", json.dumps(ds, ensure_ascii=False))
     html = html.replace("__GOP_PROMPT__", html_lib.escape(build_gop_prompt()))
-    html = html.replace("__GOP_PROMPT_TANTU__", html_lib.escape(build_gop_prompt_tantu()))
     html = html.replace("__GOP_PROMPT_CU__", html_lib.escape(build_gop_prompt_cu()))
     html = html.replace("__GOP_PROMPT_MAU__", html_lib.escape(build_gop_prompt_mau()))
-    html = html.replace("__GOP_PROMPT_DOT1__", html_lib.escape(build_gop_prompt_dot1()))
-    html = html.replace("__NHOM_DOT1__", build_nhom_html())
     html = html.replace("__THU_VIEN_ANH_MAU__", build_thu_vien_html())
     return html
-
 
 PAGE_TMPL = """<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1345,8 +818,8 @@ vì chữ do AI vẽ thường sai. Chữ trong game do tôi viết bằng code.
   <p class="muted">Đây là <b>bước nền</b>: vẽ 4 ảnh mẫu nhân vật <b>một lần</b>, rồi
   <b>đính kèm</b> chúng mỗi khi vẽ ảnh cảnh — nhờ vậy nhân vật giữ <b>cùng một gương mặt</b>
   qua mọi cảnh, mọi chương. Bấm <b>Copy</b> rồi dán vào Gemini chat.</p>
-  <p class="muted"><b>Lưu ý:</b> 5 nhân vật/đồ vật khác <b>đã có sẵn</b> ảnh (Tuyết Cơ, Hàn Lập,
-  Kiếm linh, Ngọc cốt, Hộp kiếm) — không cần vẽ lại, dùng luôn làm ảnh mẫu.</p>
+  <p class="muted"><b>Lưu ý:</b> 3 nhân vật/đồ vật khác <b>đã có sẵn</b> ảnh (Tuyết Cơ,
+  Hàn Lập, Ngọc cốt) — không cần vẽ lại, dùng luôn làm ảnh mẫu.</p>
   <textarea readonly rows="10" id="gopmau" onclick="this.select()">__GOP_PROMPT_MAU__</textarea>
   <button class="cp" onclick="cpText('gopmau', this)">📋 Copy prompt 4 ảnh mẫu</button>
   <button class="up" onclick="taiPromptGop('gopmau', 'hong-duc-prompt-4-anh-mau.txt')">⬇️ Tải về file .txt</button>
@@ -1354,30 +827,11 @@ vì chữ do AI vẽ thường sai. Chữ trong game do tôi viết bằng code.
 
 <h2>📚 Thư viện ảnh mẫu — tải về để đính kèm</h2>
 <div class="card">
-  <p class="muted">Đây là <b>9 ảnh mẫu</b> dùng để đính kèm khi vẽ ảnh cảnh. Khi vẽ nhóm nào,
+  <p class="muted">Đây là <b>6 ảnh mẫu</b> dùng để đính kèm khi vẽ ảnh cảnh. Khi vẽ nhóm nào,
   bấm <b>⬇️ Tải ảnh</b> của ảnh mẫu mà nhóm đó ghi, rồi đính kèm vào Gemini chat cùng prompt.
   Trên iPad: bấm giữ ảnh → <b>“Lưu vào Ảnh”</b>.</p>
   <div class="grid">__THU_VIEN_ANH_MAU__</div>
 </div>
-
-<h2>2️⃣ Vẽ 14 ảnh đợt 1 — chia 7 nhóm theo nhân vật</h2>
-<div class="card">
-  <p class="muted">Vẽ <b>từng nhóm một</b>: bấm <b>Copy</b> → dán vào Gemini chat → <b>đính kèm
-  ảnh mẫu</b> đúng như nhóm ghi → lấy ảnh. Cách này giữ <b>mặt/tóc/áo nhân vật y hệt</b>
-  giữa các cảnh. Vẽ xong nhóm nào, tải ảnh lên Xưởng ngay nhóm đó.</p>
-  <p class="muted">Muốn vẽ nhanh cả 14 ảnh một lần? Dùng nút <b>“Copy prompt 14 ảnh đợt 1”</b>
-  ở cuối trang (nhưng khi đó AI không thấy ảnh mẫu → mặt nhân vật có thể khác nhau).</p>
-</div>
-__NHOM_DOT1__
-
-<details>
-<summary>Hoặc vẽ cả 14 ảnh một lần (không đính kèm ảnh mẫu)</summary>
-<div class="card">
-  <textarea readonly rows="10" id="gopdot1" onclick="this.select()">__GOP_PROMPT_DOT1__</textarea>
-  <button class="cp" onclick="cpText('gopdot1', this)">📋 Copy prompt 14 ảnh đợt 1</button>
-  <button class="up" onclick="taiPromptGop('gopdot1', 'hong-duc-prompt-14-anh-dot1.txt')">⬇️ Tải về file .txt</button>
-</div>
-</details>
 
 <h2>🎨 Vẽ cả bộ bằng 1 prompt (đỡ copy từng cái)</h2>
 <div class="card">
@@ -1390,21 +844,10 @@ __NHOM_DOT1__
   <button class="up" onclick="taiPromptGop()">⬇️ Tải về file .txt</button>
 </div>
 
-<h2>🎨 Vẽ riêng 8 ảnh nhánh tán tu bằng 1 prompt</h2>
-<div class="card">
-  <p class="muted">Chỉ gồm <b>8 ảnh nhánh tán tu</b> (Chương 1): đường mòn, miếu hoang, hộp kiếm,
-  kiếm linh, trấn cháy, đống đổ nát, Hàn Lập, bình minh. Vẽ theo phong cách <b>thủy mặc điểm màu
-  (彩墨)</b>. Bấm <b>Copy</b> rồi dán <b>một lần</b> vào Gemini chat — hết lượt thì nhắn
-  <b>“tiếp tục”</b> để lấy ảnh còn lại.</p>
-  <textarea readonly rows="10" id="goptantu" onclick="this.select()">__GOP_PROMPT_TANTU__</textarea>
-  <button class="cp" onclick="cpText('goptantu', this)">📋 Copy prompt gộp 8 ảnh tán tu</button>
-  <button class="up" onclick="taiPromptGop('goptantu', 'hong-duc-prompt-8-anh-tan-tu.txt')">⬇️ Tải về file .txt</button>
-</div>
-
 <h2>🎨 Vẽ lại 4 ảnh truyện cũ bằng 1 prompt</h2>
 <div class="card">
-  <p class="muted">Gồm <b>4 ảnh truyện đã có</b> (B.1 Chợ sớm, B.2 Tân xá đêm, B.3 Ngọc cốt,
-  B.4 Tuyết Cơ) — vẽ lại theo phong cách <b>thủy mặc điểm màu (彩墨)</b> cho khớp các ảnh mới.
+  <p class="muted">Gồm <b>4 ảnh truyện nền</b> (Tân xá sáng, Tân xá đêm, Ngọc cốt,
+  Tuyết Cơ) — vẽ lại theo phong cách <b>thủy mặc điểm màu (彩墨)</b> cho khớp các ảnh mới.
   Ảnh mới tải lên sẽ <b>đè</b> ảnh cũ cùng tên. Bấm <b>Copy</b> rồi dán <b>một lần</b> vào
   Gemini chat — hết lượt thì nhắn <b>“tiếp tục”</b> để lấy ảnh còn lại.</p>
   <textarea readonly rows="10" id="gopcu" onclick="this.select()">__GOP_PROMPT_CU__</textarea>
@@ -1588,7 +1031,6 @@ async function luuLoat(){
 </script>
 </body></html>"""
 
-
 def keys_page(msg=""):
     env = load_env()
     keys_html = "".join(
@@ -1608,7 +1050,6 @@ a{{color:#6fe0c0}}</style></head><body>
 <form method="POST" action="/keys">{keys_html}<button type="submit">Lưu key</button></form>
 <p><a href="/">← về Xưởng</a></p>
 </body></html>"""
-
 
 def luu_anh(name: str, b64: str, dich_ten: str = "", key: str = "") -> str:
     """Lưu ảnh upload (đã nén) vào bản web docs/assets/.
@@ -1648,7 +1089,6 @@ def luu_anh(name: str, b64: str, dich_ten: str = "", key: str = "") -> str:
         f.write(data)
     return name
 
-
 def luu_theo_key(key: str, b64: str) -> str:
     """Lưu ảnh vào đúng tên file của asset (theo key). Trả tên file đã lưu."""
     for a in ASSETS:
@@ -1656,12 +1096,10 @@ def luu_theo_key(key: str, b64: str) -> str:
             return luu_anh(a["file"], b64, key=key)
     raise ValueError(f"Không có asset với key {key!r}")
 
-
 def con_thieu_anh() -> list:
     """Danh sách asset chưa có file (để nhắc người dùng vẽ gì tiếp)."""
     co = {fn for fn, _ in list_files(UI_DIR) + list_files(SCENE_DIR)}
     return [a for a in ASSETS if a["file"] not in co]
-
 
 # ------------------------------------------------------- xử lý yêu cầu (dùng chung)
 def _asset_theo_key(key: str):
@@ -1669,7 +1107,6 @@ def _asset_theo_key(key: str):
         if a["key"] == key:
             return a
     return None
-
 
 def xu_ly_nhan_dien(anh_list: list, env: dict) -> dict:
     """Nhận diện loạt ảnh. anh_list: [{name, data(base64)}].
@@ -1701,7 +1138,6 @@ def xu_ly_nhan_dien(anh_list: list, env: dict) -> dict:
         r["tu_dong"] = bool(r.get("key") and r.get("do_tin_cay", 0) >= 80)
         kq.append(r)
     return {"ket_qua": kq, "loi": ""}
-
 
 def luu_loat_va_ghep(ds: list, day: bool = False) -> dict:
     """Lưu ảnh đã xác nhận RỒI ghép vào truyện, cập nhật thư viện, dựng lại Xưởng.
@@ -1735,7 +1171,6 @@ def luu_loat_va_ghep(ds: list, day: bool = False) -> dict:
     bc["day_len"] = _day_len_github(bc.get("da_luu", [])) if day else "chưa đẩy (chưa bật)"
     return bc
 
-
 def _dung_lai_xuong() -> str:
     """Dựng lại docs/xuong/index.html để trạng thái ảnh đúng ngay."""
     try:
@@ -1744,7 +1179,6 @@ def _dung_lai_xuong() -> str:
         return "ok"
     except Exception as e:  # noqa: BLE001
         return f"lỗi: {e}"
-
 
 def _day_len_github(da_luu: list) -> str:
     """Commit + push ảnh mới để bản chơi trên web cập nhật.
@@ -1777,7 +1211,6 @@ def _day_len_github(da_luu: list) -> str:
     except Exception as e:  # noqa: BLE001
         return f"lỗi: {e}"
 
-
 def xu_ly_luu_loat(ds: list) -> dict:
     """Lưu loạt ảnh đã xác nhận. ds: [{key, data(base64)}]. Trả {da_luu, loi}."""
     da_luu = []
@@ -1791,7 +1224,6 @@ def xu_ly_luu_loat(ds: list) -> dict:
         except Exception as e:
             return {"da_luu": da_luu, "loi": str(e)}
     return {"da_luu": da_luu, "loi": ""}
-
 
 class H(BaseHTTPRequestHandler):
     def _send(self, body, code=200, ctype="text/html; charset=utf-8"):
@@ -1854,7 +1286,6 @@ class H(BaseHTTPRequestHandler):
 
     def log_message(self, *a):
         pass
-
 
 if __name__ == "__main__":
     print("Xưởng chạy tại http://0.0.0.0:12001")
