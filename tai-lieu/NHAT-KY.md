@@ -34,8 +34,8 @@ Kiểm tra thì đúng: truyện đã sạch, nhưng hai Xưởng giữ danh sá
 - `tools_server.py` — xoá **26 ảnh cũ**, 12 nhóm cảnh cũ, mục lục/hộp nhận/lưới
   đợt 1 và prompt gộp tán tu khỏi nguồn; chỉ còn ảnh/nhóm đang dùng.
 - `tai-lieu/NHAT-KY.md`, `tai-lieu/VIEC-CAN-LAM.md` — xoá **10 mục lịch sử riêng
-  của nhánh tán tu** (7 mục nhật ký + 3 mục sổ việc, kèm mục con). Giữ các câu về
-  khái niệm tán tu trong truyện hiện tại, không xoá canon.
+  của nhánh tán tu** (7 mục nhật ký + 3 mục sổ việc) cùng **2 mục con**. Giữ các câu
+  về khái niệm tán tu trong truyện hiện tại, không xoá canon.
 
 ### Đo
 

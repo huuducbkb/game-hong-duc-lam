@@ -31,7 +31,7 @@
       hiện tại để lần sau xoá nhánh truyện là Xưởng tự bỏ theo.
       Đã xoá 26 prompt cũ khỏi `game/prompt_am.py`, 26 cảnh + 3 nhóm cũ khỏi
       `game/du_lieu_am.py`, 26 ảnh + 12 nhóm cũ khỏi `tools_server.py`, và 10 mục
-      lịch sử riêng của nhánh khỏi hai tài liệu bàn giao.
+      lịch sử riêng (kèm 2 mục con) của nhánh khỏi hai tài liệu bàn giao.
       Đã đẩy `main`; kiểm live: 49 thẻ ảnh / 42 cảnh tiếng, không còn chữ “tán tu”.
 - [ ] **Dọn 542 MB lịch sử cũ**: chỉ làm được bằng viết lại lịch sử, cần sao lưu và
       đổi mã mọi lần lưu. Chưa làm; chờ sếp chốt.
