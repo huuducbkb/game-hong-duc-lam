@@ -6,6 +6,31 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-05 · Link thử Chương 2, hạn 5 ngày
+
+Sếp cần một link riêng để thử cốt truyện Chương 2 mà không phải bấm qua Chương 1;
+link chỉ dùng 5 ngày, hết hạn thì xoá để báo “không tìm thấy”.
+
+### Đã sửa
+
+- `docs/game/play.html` — thêm `moi=1`: bỏ qua ván đang lưu, mở chương từ cảnh
+  đầu và giữ ván cũ ở khoá dự phòng. Thêm `v` để tải dữ liệu chương mới, tránh
+  bản lưu tạm của trình duyệt.
+- `docs/game/thu-chuong2-7k3m9q.html` — trang thử riêng, tự mở Chương 2 với tên
+  Hồng Đức; hết hạn cuối ngày **10/12/2026** (giờ Việt Nam) thì chuyển tới địa
+  chỉ không có để báo “không tìm thấy”.
+- `.github/workflows/xoa-link-thu-ch2.yml` — lịch xoá trang thử và chính tệp lịch
+  vào **00:10 ngày 11/12/2026** (giờ Việt Nam).
+
+### Đo
+
+- Mở link thử trên trình duyệt sạch → chuyển đúng tới `play.html?chuong=2&moi=1…`,
+  hiện **“Chương 2 · Tiểu hội Thái Nam Sơn Cốc”** và đoạn `c2_p01`.
+- Bấm một lựa chọn để sang `c2_p02`, mở lại link thử → quay về `c2_p01`.
+- Sau khi mở lại, khoá `hdttl_phien_cu` vẫn giữ ván cũ ở `c2_p02`; ván mới ở
+  `hdttl_phien` là `c2_p01`.
+- Cú pháp đoạn mã trong hai trang: `node --check` **OK**; `git diff --check` sạch.
+
 ## 2026-12-05 · Chương 2: thêm thoại, mở rộng song tu và chiến đấu
 
 Sếp chốt giữ nhịp văn chương 2 hiện tại, chỉ bổ sung thoại và mở rộng các cảnh
