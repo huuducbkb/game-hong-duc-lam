@@ -4,6 +4,15 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-06** (thay đoạn `c2_p02a` · hồ sơ Hàn Lập + Tuyết Cơ · bỏ hồ sơ Mạc Đại Phu/Kiếm Linh · link thử Chương 2)
 
+## ✅ XONG 2026-12-06 — Thay lại `c2_p02a` (bản main có bản cũ)
+
+- [x] `game/chapters/chuong2.json` — thay lại `c2_p02a` bằng bản mới; giữ nguyên
+      `id`, `npc`, `lua_chon`, `hinh_anh`.
+- [x] `docs/game/du-lieu/chuong2.json` — đồng bộ lại.
+- [x] Giữ nguyên các sửa khác của sếp ở Chương 1 / Chương 2.
+- [x] Đo: bản cũ **2.303** ký tự → mới **8.221** ký tự, **38 đoạn**.
+- [x] Test: JS **255/255**, API **440/440**.
+
 ## ✅ XONG 2026-12-06 — Thay đoạn `c2_p02a`
 
 - [x] `game/chapters/chuong2.json` — thay `ke` của `c2_p02a` bằng đoạn mới; giữ nguyên

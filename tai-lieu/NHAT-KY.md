@@ -6,6 +6,26 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-06 · Thay lại `c2_p02a` sau khi bản main có bản cũ
+
+Sau commit `a2daf14`, bản `main` có thêm các sửa của sếp ở Chương 1 và Chương 2. Trong
+đó `c2_p02a` đang là **bản cũ 2.303 ký tự** (“Đống lửa trại lụi dần…”), không phải bản
+mới. Em giữ nguyên các sửa khác, chỉ thay lại đúng `c2_p02a` bằng bản mới **8.221 ký
+tự, 38 đoạn**.
+
+### Đã sửa
+
+- `game/chapters/chuong2.json` — thay `ke` của `c2_p02a`; giữ `id`, `npc`, `lua_chon`,
+  `hinh_anh`.
+- `docs/game/du-lieu/chuong2.json` — bản web, đồng bộ lại.
+- Không đụng các đoạn sếp vừa sửa ở Chương 1 / Chương 2.
+
+### Đo
+
+- Bản cũ **2.303 ký tự** → bản mới **8.221 ký tự**, **38 đoạn**.
+- `tools/dong_bo_du_lieu.py --check` báo **đã đồng bộ**; JSON hợp lệ.
+- `node game/_test_engine.js` **255/255**; `python3 game/_test_api.py` **440/440**.
+
 ## 2026-12-06 · Thay đoạn `c2_p02a`: Tuyết Cơ trêu, dẫn dụ theo hồ sơ mới
 
 Sếp đưa đoạn mới cho cảnh Tuyết Cơ chữa trị / song tu ở miếu cũ, thay hẳn đoạn cũ
