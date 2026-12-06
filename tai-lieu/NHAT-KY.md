@@ -6,6 +6,31 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-05 · Chương 2: thêm thoại, mở rộng song tu và chiến đấu
+
+Sếp chốt giữ nhịp văn chương 2 hiện tại, chỉ bổ sung thoại và mở rộng các cảnh
+song tu / chiến đấu; đồng thời giảm câu lặp.
+
+### Đã sửa
+
+- `game/chapters/chuong2.json` + `docs/game/du-lieu/chuong2.json` — **22/22 đoạn
+  có thoại**; thêm thoại người chơi ↔ NPC và NPC ↔ NPC ở chợ, sạp đồ cũ, hẻm
+  chặn đường, khe núi, đài tiếp dẫn.
+- `c2_p02a`, `c2_p12` — mở rộng cảnh song tu: thêm đối thoại về cái giá, nhịp
+  thở, hàn khí / nguyên dương, kinh mạch; giữ mức gợi cảm, không tả tục.
+- `c2_p08`, `c2_p10a`, `c2_p10b`, `c2_p11` — mở rộng chiến đấu: thế đao, đỡ đòn,
+  phối hợp với Hàn Lập, chỉ điểm của Tuyết Cơ, vết thương và nhịp thở.
+- Các cảnh còn lại — thêm thoại ngắn để cảnh có người nói, không chỉ tóm tắt.
+
+### Đo
+
+- **22 đoạn**, **4.573 từ**, **265 câu**, trung vị **11 câu/đoạn**.
+- **143 lượt thoại**, **23,8%** số từ nằm trong thoại; **0 câu trùng** nguyên văn.
+- Độ dài đoạn: **436–2.231 ký tự**, tất cả trong ngưỡng 300–3.000.
+- `tools/kiem_cum_chuong2.py`: **16 đạt / 0 hỏng** (4 đoạn mẫu).
+- `tools/kiem_van_phong.py`: không phát sinh lỗi mới; vẫn còn 2 cảnh báo cũ ở
+  Chương 1 và 1 cảnh báo #23 báo nhầm ở `c2_p06`.
+
 ## 2026-12-05 · Xoá hẳn nhánh tán tu khỏi hai Xưởng, thêm bộ lọc tự động
 
 Sếp báo đã xoá nhánh tán tu trong truyện mà Xưởng ảnh / Xưởng âm thanh vẫn còn.

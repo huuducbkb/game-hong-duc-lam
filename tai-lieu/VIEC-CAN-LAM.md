@@ -2,7 +2,7 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-05** (dọn kho · chặn hộp nhận · Xưởng gửi qua Issue · xoá tán tu khỏi Xưởng)
+> Cập nhật lần cuối: **2026-12-05** (dọn kho · chặn hộp nhận · Xưởng gửi qua Issue · xoá tán tu khỏi Xưởng · thêm thoại Chương 2)
 
 ## ✅ XONG 2026-12-05 — Dọn kho và chặn lỗi lặp lại
 
@@ -41,6 +41,9 @@
       `game/play.html`. Thêm 3 bài kiểm máy chủ; API **432/0**; đã chơi thử trên trình duyệt.
 - [ ] **Chuyển file nặng sang kho riêng** — mới có báo cáo. `intro.mp4` nặng 13,6 MB.
       Cách này chỉ chặn phình thêm; giảm lịch sử cũ cần viết lại lịch sử (chưa được phép).
+- [x] **Chương 2 — thêm thoại + mở rộng cảnh**: 22/22 đoạn có thoại; 4.573 từ,
+      265 câu, 143 lượt thoại; mở rộng song tu (`c2_p02a`, `c2_p12`) và chiến đấu
+      (`c2_p08`, `c2_p10a`, `c2_p10b`, `c2_p11`); 0 câu trùng nguyên văn.
 - [ ] **Chương 2**: JSON hiện có 22 đoạn (commit `cc4d7f03`, `3ce2892e`), test chạy qua.
       Kế hoạch cũ ghi 36+ đoạn, nên chưa coi là xong nội dung; đọc `CO-2-CHUONG2.md` trước.
 
