@@ -2,8 +2,8 @@ name: Xoá link thử Chương 2
 
 on:
   schedule:
-    # 00:10 ngày 11/12/2026 theo giờ Việt Nam (17:10 UTC ngày 10/12).
-    - cron: "10 17 10 12 *"
+    # 00:10 ngày 12/12/2026 theo giờ Việt Nam (17:10 UTC ngày 11/12).
+    - cron: "10 17 11 12 *"
   workflow_dispatch:
 
 permissions:
@@ -17,7 +17,7 @@ jobs:
 
       - name: Xoá trang thử đã hết hạn
         run: |
-          if [ "$(date -u +%Y%m%d)" -lt 20261210 ]; then
+          if [ "$(date -u +%Y%m%d)" -lt 20261211 ]; then
             echo "Chưa tới hạn."
             exit 0
           fi

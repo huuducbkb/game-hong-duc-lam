@@ -17,11 +17,11 @@ link chỉ dùng 5 ngày, hết hạn thì xoá để báo “không tìm thấy
   đầu và giữ ván cũ ở khoá dự phòng. Thêm `v` để tải dữ liệu chương mới, tránh
   bản lưu tạm của trình duyệt.
 - `docs/game/thu-chuong2-7k3m9q.html` — trang thử riêng, tự mở Chương 2 với tên
-  Hồng Đức; hết hạn cuối ngày **10/12/2026** (giờ Việt Nam) thì chuyển tới địa
+  Hồng Đức; hết hạn cuối ngày **11/12/2026** (giờ Việt Nam) thì chuyển tới địa
   chỉ không có để báo “không tìm thấy”. Mở kèm `?khoi_phuc=1` để lấy lại ván
   trước khi thử.
 - `.github/workflows/xoa-link-thu-ch2.yml` — lịch xoá trang thử và chính tệp lịch
-  vào **00:10 ngày 11/12/2026** (giờ Việt Nam).
+  vào **00:10 ngày 12/12/2026** (giờ Việt Nam).
 
 ### Đo
 
