@@ -30,6 +30,7 @@
 - [x] **Xoá hẳn nhánh tán tu khỏi Xưởng ảnh + Xưởng âm thanh**: xoá 78 tệp ảnh/tiếng
       cũ; Xưởng ảnh còn 49 thẻ, Xưởng âm thanh còn 42 cảnh; thêm bộ lọc tự đọc truyện
       hiện tại để lần sau xoá nhánh truyện là Xưởng tự bỏ theo.
+      Đã đẩy `main`; kiểm live: 49 thẻ ảnh / 42 cảnh tiếng, không còn chữ “tán tu”.
 - [ ] **Dọn 542 MB lịch sử cũ**: chỉ làm được bằng viết lại lịch sử, cần sao lưu và
       đổi mã mọi lần lưu. Chưa làm; chờ sếp chốt.
 

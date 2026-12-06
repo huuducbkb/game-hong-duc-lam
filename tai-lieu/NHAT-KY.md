@@ -36,6 +36,8 @@ Kiểm tra thì đúng: truyện đã sạch, nhưng hai Xưởng giữ danh sá
 - `game/_test_api.py`: **438 đạt / 0 hỏng** sau khi cập nhật nhật ký + sổ việc.
 - Không còn tệp `docs/assets/scene/{bc_cho_01,bc_tran_lua,nv_kiem_linh,...}.jpg`
   hay `docs/assets/am/{cho_01,tran_lua,mieu_hoang,...}.mp3`.
+- Đã đẩy `main` và kiểm trang live: Xưởng ảnh **49 thẻ / 14 nhóm**, Xưởng âm thanh
+  **42 thẻ / 7 nhóm**, cả hai **0** chữ “tán tu”.
 
 ### Vì sao trước đây vẫn còn
 
