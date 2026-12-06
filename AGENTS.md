@@ -781,6 +781,10 @@ Xưởng ảnh giờ chạy **trên GitHub**, không cần agent:
     khỏi tên để không trùng số mới.
   - **Thêm ảnh**: Muốn thêm ảnh thì thêm vào `ASSETS` + `DOAN_CUA_ANH` +
     `NHOM_CANH`, rồi gửi ảnh để bot tự gán.
+  - **Tự lọc theo truyện**: `tools_server.py` đọc ảnh + mã đoạn đang có trong
+    `game/chapters/chuong*.json`, rồi bỏ mọi nhóm/ảnh không còn xuất hiện. Nhờ vậy
+    xoá một nhánh truyện là Xưởng tự bỏ thẻ của nhánh đó. Đã áp dụng 2026-12-05:
+    Xưởng ảnh còn **49 thẻ** (7 giao diện + 42 cảnh Chương 1 nhánh môn phái).
   - **Bẫy ID trùng**: thẻ chứa và ô `<textarea>` phải khác `id` (ô chữ dùng `<id>-t`),
     nếu không `getElementById` trả về thẻ và nút copy hỏng.
 - **Người dùng làm**: copy prompt → vẽ → **bấm nút 📤 ngay trên thẻ** (ảnh) hoặc **📤 cả nhóm**.
@@ -1108,6 +1112,11 @@ người dùng yêu cầu rõ: cảnh nào chưa có tiếng thì để nguyên,
 Prompt tạo tiếng nằm ở `game/prompt_am.py`, danh sách cảnh ở `game/du_lieu_am.py`; sửa
 prompt thì sửa ở đó rồi chạy `python3 game/tao_xuong_am.py`. Mã cảnh suy ra từ tên file
 ảnh (`maCanhTuAnh`), nên mỗi cảnh cần đúng một file `<mã>.mp3`.
+
+`du_lieu_am.py` cũng **tự lọc theo truyện**: chỉ giữ cảnh tiếng có ảnh còn trong
+`game/chapters/chuong*.json`. Xoá nhánh truyện là Xưởng âm thanh tự bỏ cảnh tiếng
+của nhánh đó. Đã áp dụng 2026-12-05: còn **42 cảnh**, không còn Chợ / Miếu / Tĩnh
+của nhánh tán tu.
 
 Bốn điều đã trả giá để biết, đừng làm lại:
 

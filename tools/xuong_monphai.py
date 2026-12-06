@@ -330,7 +330,7 @@ NHOM_CANH = [
      "mota": "Chạm mặt Hàn Lập: thành thật; cười trừ; hỏi ngược; bầu nước.",
      "keys": ["nv_han_lap_gap", "nv_han_lap_that", "nv_han_lap_cuoi_tru",
               "nv_han_lap_hoi_nguoc", "nv_han_lap_bau_nuoc"],
-     "mau": ["nv_han_lap", "nv_chinh_mau"]},
+     "mau": ["nv_han_lap_gap", "nv_chinh_mau"]},
     {"ma": "p-ket", "phan": "c1-mon-phai", "ten": "Kết chương — bình minh",
      "mota": "Bình minh đầu tiên; ngọc cốt khẽ ấm trong vạt áo.",
      "keys": ["bc_binh_minh_ngoc_cot"], "mau": []},

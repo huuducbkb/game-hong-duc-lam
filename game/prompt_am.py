@@ -16,8 +16,8 @@ Lời của NHÂN VẬT CHÍNH cũng lấy — đọc bằng giọng `nvc` (nam 
 suy nghĩ trong đầu (`*...*`), vì không ai nói ra. Cảnh chỉ có nhân vật chính nói vẫn
 phải có câu của nhân vật chính; từng bỏ sót nên `vuon_thuoc_im` mất câu 「多谢前辈。」.
 
-Sáu cảnh chỉ có giọng Hệ thống (máy, vô cảm, không phải NPC) thì để nguyên không
-thoại: cho_03, duong_mon_nui, khe_nui_dem, mieu_hoang, san_sau_anh_sang, mieu_trong.
+Cảnh chỉ có giọng Hệ thống (máy, vô cảm, không phải NPC) thì để nguyên không
+thoại, ví dụ khe_nui_dem, san_sau_anh_sang.
 
 Đã bỏ lối cũ "No music, no speech, seamless loop." lặp ở cuối mọi prompt: game phát
 mỗi file một lần rồi thôi, không lặp.
@@ -597,3 +597,11 @@ PROMPT = {
         "Cool, quiet, almost warm intimate field recording."
     ),
 }
+
+
+# Chỉ giữ prompt của cảnh tiếng còn thật trong truyện hiện tại.
+try:
+    from du_lieu_am import THEO_MA as _THEO_MA
+    PROMPT = {k: v for k, v in PROMPT.items() if k in _THEO_MA}
+except Exception:
+    pass

@@ -3,6 +3,7 @@
 Chạy: python3 tools_server.py   -> mở http://<host>:12001
 Là công cụ tạm, xóa sau khi xong việc."""
 import base64
+import glob
 import html as html_lib
 import json
 import os
@@ -919,6 +920,56 @@ NHOM_CANH = [
      "keys": ["bc_binh_minh"], "mau": []},
 ] + MP.NHOM_CANH
 
+# Xưởng chỉ được hiện cảnh còn thật trong truyện. Truyện đổi thì Xưởng đổi theo,
+# không để lại thẻ mồ côi như nhánh tán tu đã xoá (2026-12-05).
+def _anh_va_doan_dang_dung():
+    anh, doan = set(), set()
+    for p in sorted(glob.glob(os.path.join(ROOT, "game", "chapters", "chuong*.json"))):
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+        except Exception:
+            continue
+        for x in d.get("doan", []):
+            if x.get("id"):
+                doan.add(x["id"])
+            a = (x.get("hinh_anh") or {}).get("anh")
+            if a:
+                anh.add(os.path.splitext(os.path.basename(a))[0])
+    return anh, doan
+
+
+_ANH_DANG_DUNG, _DOAN_DANG_DUNG = _anh_va_doan_dang_dung()
+_ANH_TAN_TU_CU = {k for n in NHOM_CANH if n["phan"] == "c1-tan-tu" for k in n["keys"]}
+_ANH_MAU_CU = {"nv_do_tam_mau"}
+_ANH_BO = _ANH_TAN_TU_CU | _ANH_MAU_CU
+
+
+def _loc_nhom(n):
+    if n["phan"] == "chung":
+        return n
+    keys = [k for k in n["keys"] if k in _ANH_DANG_DUNG]
+    if not keys:
+        return None
+    return {**n, "keys": keys}
+
+
+NHOM_CANH = [x for n in NHOM_CANH if (x := _loc_nhom(n))]
+XUONG_PHAN = [p for p in XUONG_PHAN if p["ma"] == "chung" or p["ma"] in {n["phan"] for n in NHOM_CANH}]
+NHOM_BO_CUC = [n for n in NHOM_BO_CUC if n["ma"] != "c1-tan-tu"]
+NHOM_CUA_ANH = {k: v for k, v in NHOM_CUA_ANH.items() if k not in _ANH_BO}
+DOAN_CUA_ANH = {k: [d for d in v if d in _DOAN_DANG_DUNG]
+                for k, v in DOAN_CUA_ANH.items() if k not in _ANH_BO}
+ASSETS[:] = [a for a in ASSETS if a["key"] not in _ANH_BO]
+TAN_TU_KEYS = [k for k in TAN_TU_KEYS if k not in _ANH_BO]
+for _n in NHOM_DOT1:
+    _n["keys"] = [k for k in _n["keys"] if k not in _ANH_BO]
+NHOM_DOT1 = [n for n in NHOM_DOT1 if n["keys"]]
+for _k in list(ANH_MAU_TEN):
+    if _k in _ANH_BO:
+        del ANH_MAU_TEN[_k]
+if any(a["key"] == "nv_han_lap_gap" for a in ASSETS):
+    ANH_MAU_TEN["nv_han_lap_gap"] = "Hàn Lập"
+
 # key -> mã nhóm cảnh (suy từ NHOM_CANH)
 NHOM_CANH_CUA = {k: n["ma"] for n in NHOM_CANH for k in n["keys"]}
 # key -> mã phần (suy từ NHOM_CANH)
@@ -1157,9 +1208,11 @@ def build_nhom_html() -> str:
 
 # Thứ tự hiển thị thư viện ảnh mẫu: nhân vật trước, đồ vật sau.
 THU_VIEN_THU_TU = [
-    "nv_chinh_mau", "nv_mac_dai_phu_mau", "nv_do_tam_mau", "nv_hung_ba_mau",
-    "nv_tuyet_co", "nv_han_lap", "nv_kiem_linh", "vt_ngoc_cot", "vt_kiem_hap",
+    "nv_chinh_mau", "nv_mac_dai_phu_mau", "nv_hung_ba_mau",
+    "nv_tuyet_co", "nv_han_lap_gap", "vt_ngoc_cot",
 ]
+THU_VIEN_THU_TU = [k for k in THU_VIEN_THU_TU
+                   if k in {a["key"] for a in ASSETS} and k not in _ANH_BO]
 
 
 def build_thu_vien_html() -> str:
@@ -1687,8 +1740,7 @@ def _dung_lai_xuong() -> str:
     """Dựng lại docs/xuong/index.html để trạng thái ảnh đúng ngay."""
     try:
         from tools import build_xuong as BX  # noqa: PLC0415
-        with open(BX.OUT, "w", encoding="utf-8") as f:
-            f.write(BX.build())
+        BX.build_va_ghi()
         return "ok"
     except Exception as e:  # noqa: BLE001
         return f"lỗi: {e}"

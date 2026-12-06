@@ -2,7 +2,7 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-05** (dọn kho · chặn hộp nhận · Xưởng ảnh/tiếng/video gửi qua Issue)
+> Cập nhật lần cuối: **2026-12-05** (dọn kho · chặn hộp nhận · Xưởng gửi qua Issue · xoá tán tu khỏi Xưởng)
 
 
 ## ✅ XONG 2026-12-05 — Dọn kho và chặn lỗi lặp lại
@@ -27,6 +27,9 @@
       `mã-ảnh`; video intro mở trang tạo Release, `nen-video.yml` tự nén và đưa vào
       game. Bỏ hết `input type=file`, `PUT` vào `xuong-inbox`/`xuong-video-inbox`;
       `xuong-video-inbox/` đã bị `.gitignore` chặn.
+- [x] **Xoá hẳn nhánh tán tu khỏi Xưởng ảnh + Xưởng âm thanh**: xoá 78 tệp ảnh/tiếng
+      cũ; Xưởng ảnh còn 49 thẻ, Xưởng âm thanh còn 42 cảnh; thêm bộ lọc tự đọc truyện
+      hiện tại để lần sau xoá nhánh truyện là Xưởng tự bỏ theo.
 - [ ] **Dọn 542 MB lịch sử cũ**: chỉ làm được bằng viết lại lịch sử, cần sao lưu và
       đổi mã mọi lần lưu. Chưa làm; chờ sếp chốt.
 

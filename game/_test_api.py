@@ -546,7 +546,7 @@ check("ảnh 5:1 → btn-choice", (kq.get("ket_qua") or [{}])[0].get("key"), "bt
 # SAO LƯU trước, PHỤC HỒI sau — để test không phá ảnh thật.
 _TEP = ["docs/assets/ui/divider-ink.jpg",
         "assets/ui-orig/divider-ink.jpg",
-        "docs/assets/scene/bc_cho_01.jpg", "assets/scene-orig/bc_cho_01.jpg",
+        "docs/assets/scene/bc_tan_xa_sang.jpg", "assets/scene-orig/bc_tan_xa_sang.jpg",
         "docs/assets/ui/seal.png", "assets/ui-orig/seal.png",
         # /luu_loat nay cung ghep vao truyen + cap nhat thu vien → phai phuc hoi ca 2
         "docs/assets/library/index.json", "game/chapters/chuong1.json",
@@ -564,9 +564,9 @@ check("  đúng tên file trong kết quả",
 check("  giữ bản gốc ở assets/ui-orig/",
       os.path.isfile(f"{GOC}/assets/ui-orig/divider-ink.jpg"), True)
 # Ảnh cảnh lưu theo key vào docs/assets/scene/
-kq = _post_raw("/luu_loat", {"ds": [{"key": "bc_cho_01", "data": _b64(_png(900, 1200))}]})
-check("lưu key bc_cho_01 → docs/assets/scene/",
-      os.path.isfile(f"{GOC}/docs/assets/scene/bc_cho_01.jpg"), True)
+kq = _post_raw("/luu_loat", {"ds": [{"key": "bc_tan_xa_sang", "data": _b64(_png(900, 1200))}]})
+check("lưu key bc_tan_xa_sang → docs/assets/scene/",
+      os.path.isfile(f"{GOC}/docs/assets/scene/bc_tan_xa_sang.jpg"), True)
 
 print("\n=== Z. Nén ảnh khi lưu ===")
 if not NEN_OK:
@@ -577,7 +577,7 @@ else:
     # ghi vào assets/scene/ và docs/assets/scene/. Chỉ sao lưu một nơi là bản còn
     # lại bị đè bằng ảnh nhiễu của test.
     _goc = _png_nhieu(900, 1200)
-    _k = "bc_cho_01"
+    _k = "bc_tan_xa_sang"
     import shutil as _sh
     _dss = [f"{GOC}/docs/assets/scene/" + _k + ".jpg"]
     _sao = []
@@ -635,12 +635,55 @@ check("khối chống nét vỡ có trong khối mực đen",
 check("mọi prompt đều mang khối chống nét vỡ",
       [a["key"] for a in _TS.ASSETS if "CRITICAL brushwork" not in a["prompt"]], [])
 # Đặt trước phần mô tả cảnh: máy vẽ cắt đuôi prompt dài sẽ bỏ mất nếu nằm cuối.
-_bc = [a for a in _TS.ASSETS if a["key"] == "bc_doat_hop"][0]["prompt"]
+_bc = [a for a in _TS.ASSETS if a["key"] == "bc_cong_dong_doi_mat"][0]["prompt"]
 check("khối chống nét vỡ đứng trước mô tả cảnh",
-      _bc.index("CRITICAL brushwork") < _bc.index("A violent struggle"), True)
+      _bc.index("CRITICAL brushwork") < _bc.index("The shattered eastern gate"), True)
 check("mọi prompt ảnh đều cấm chữ",
       [a["key"] for a in _TS.ASSETS
        if a["key"] != "seal" and "no text" not in a["prompt"].lower()], [])
+
+print("\n=== X. Xưởng chỉ còn cảnh còn thật trong truyện ===")
+import du_lieu_am as _A
+_anh_truyen = set()
+for _f in ("game/chapters/chuong1.json", "game/chapters/chuong2.json"):
+    _p = os.path.join(GOC, _f)
+    if os.path.exists(_p):
+        for _x in json.load(open(_p, encoding="utf-8")).get("doan", []):
+            _a = (_x.get("hinh_anh") or {}).get("anh")
+            if _a:
+                _anh_truyen.add(os.path.splitext(os.path.basename(_a))[0])
+_old_audio = {
+    "cho_01", "cho_02", "cho_03", "tran_lua", "tran_lua_2", "tran_lua_3",
+    "tran_lua_2_hoi", "tran_lua_3_hoi", "duong_mon_nui", "mieu_hoang",
+    "mieu_trong", "doat_hop", "tu_khiem", "tan_hoang", "binh_minh",
+    "mieu_hoang_nghi_dem", "dot_pha", "do_tam_mieu", "kiem_hap",
+    "kiem_linh", "kiem_linh_thu", "kiem_linh_than", "kiem_linh_dieu",
+    "kiem_hap_nhan", "han_lap", "han_lap_2",
+}
+check("Xưởng ảnh không còn nhóm tán tu",
+      [n["ma"] for n in _TS.NHOM_CANH if n["phan"] == "c1-tan-tu"], [])
+check("Xưởng ảnh không còn mã tán tu",
+      sorted({k for n in _TS.NHOM_CANH for k in n["keys"]} & _TS._ANH_BO), [])
+check("Xưởng ảnh chỉ còn ảnh có trong truyện",
+      sorted({k for n in _TS.NHOM_CANH if n["phan"] != "chung" for k in n["keys"]}
+             - _anh_truyen), [])
+check("Xưởng âm thanh không còn cảnh tán tu",
+      [c["ma"] for c in _A.CANH if c["ma"] in _old_audio], [])
+check("Xưởng âm thanh chỉ còn cảnh có ảnh trong truyện",
+      [c["ma"] for c in _A.CANH if os.path.splitext(c["anh"])[0] not in _anh_truyen], [])
+_tep_cu = []
+for _k in _TS._ANH_BO:
+    for _p in (f"docs/assets/scene/{_k}.jpg", f"docs/assets/scene/nho/{_k}.jpg"):
+        if os.path.exists(os.path.join(GOC, _p)):
+            _tep_cu.append(_p)
+for _ma in _old_audio:
+    _p = f"docs/assets/am/{_ma}.mp3"
+    if os.path.exists(os.path.join(GOC, _p)):
+        _tep_cu.append(_p)
+check("tệp ảnh/tiếng tán tu đã xoá hết", _tep_cu, [])
+for _p in ("docs/xuong/index.html", "docs/xuong-am/index.html"):
+    _txt = open(os.path.join(GOC, _p), encoding="utf-8").read().lower()
+    check(f"{_p} không còn chữ tán tu", "tán tu" in _txt, False)
 
 if not co_chuong_du(2):
     bo_qua_do("S. Chương 2 — cảnh ↔ đoạn ↔ tệp dữ liệu")

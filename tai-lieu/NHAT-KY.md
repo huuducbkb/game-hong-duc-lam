@@ -6,6 +6,44 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-05 · Xoá hẳn nhánh tán tu khỏi hai Xưởng, thêm bộ lọc tự động
+
+Sếp báo đã xoá nhánh tán tu trong truyện mà Xưởng ảnh / Xưởng âm thanh vẫn còn.
+Kiểm tra thì đúng: truyện đã sạch, nhưng hai Xưởng giữ danh sách riêng nên còn sót.
+
+### Đã sửa
+
+- `tools_server.py` — thêm bộ lọc đọc ảnh + mã đoạn đang có trong
+  `game/chapters/chuong*.json`; bỏ nhóm/ảnh không còn xuất hiện. Xưởng ảnh chỉ còn
+  **49 thẻ** (7 giao diện + 42 cảnh Chương 1 nhánh môn phái), **14 nhóm**, hai phần
+  `chung` và `c1-mon-phai`. Bỏ luôn `c1-tan-tu` khỏi mục lục, hộp nhận, thư viện mẫu.
+- `game/du_lieu_am.py` — thêm cùng kiểu lọc: chỉ giữ cảnh tiếng có ảnh còn trong
+  truyện. Xưởng âm thanh còn **42 cảnh**, **7 nhóm**; mất hẳn Chợ (3), Miếu (4), Tĩnh (1).
+- Xoá **78 tệp**: 27 ảnh (26 ảnh cảnh + ảnh mẫu Đỗ Tam, mỗi ảnh có bản gốc và bản nhỏ)
+  và 24 tệp tiếng, gồm 26 cảnh tán tu còn file + `cho.mp3`.
+- `docs/assets/library/index.json` — 68 mục → **42 mục**, không còn đoạn `c1_d01`…`c1_d17`.
+- `docs/assets/am/danh-sach.json` — ghi lại còn **44 mục** (42 cảnh + 3 tệp nhóm).
+- `game/nen_anh.py`, `game/_test_api.py` — đổi ảnh thử từ `bc_cho_01` (đã xoá) sang
+  `bc_tan_xa_sang`; đổi mốc kiểm prompt sang cảnh còn dùng.
+- `tools/xuong_monphai.py` — ảnh mẫu Hàn Lập đổi từ `nv_han_lap` (đã xoá) sang
+  `nv_han_lap_gap` (ảnh cảnh còn dùng).
+
+### Đo
+
+- `docs/xuong/index.html`: **49** thẻ, **14** nhóm, **0** chữ “tán tu”.
+- `docs/xuong-am/index.html`: **42** thẻ, **0** chữ “tán tu”; đề mục còn
+  Trận chiến, Núi, Sân tập, Vườn thuốc, Đêm, Làng, Gặp gỡ.
+- `game/_test_api.py`: **438 đạt / 0 hỏng** sau khi cập nhật nhật ký + sổ việc.
+- Không còn tệp `docs/assets/scene/{bc_cho_01,bc_tran_lua,nv_kiem_linh,...}.jpg`
+  hay `docs/assets/am/{cho_01,tran_lua,mieu_hoang,...}.mp3`.
+
+### Vì sao trước đây vẫn còn
+
+Trang Xưởng không đọc trực tiếp từ truyện. Nó đọc một danh sách chép tay riêng
+(`NHOM_CANH` trong `tools_server.py`, `MOI` trong `game/du_lieu_am.py`). Xoá truyện
+không tự xoá danh sách đó. Nay danh sách được lọc lại theo truyện mỗi lần dựng trang,
+nên lần sau xoá nhánh truyện thì Xưởng tự bỏ theo.
+
 ## 2026-12-05 · Xưởng video gửi qua Issue + Release, chặn nốt file thô
 
 Sếp chốt: chặn luôn đường tải file thô còn lại ở Xưởng video.

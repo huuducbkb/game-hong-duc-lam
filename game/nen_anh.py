@@ -33,7 +33,7 @@ QUY_TAC = {
     "divider-ink": ("jpeg", 1400),
     "avatar-ring": ("png", 512),
     "seal": ("png", 300),
-    "bc_cho_01": ("jpeg", 900),
+    "bc_tan_xa_sang": ("jpeg", 900),
     "bc_tan_xa_dem": ("jpeg", 900),
     "vt_ngoc_cot": ("jpeg", 900),
     "nv_tuyet_co": ("jpeg", 900),

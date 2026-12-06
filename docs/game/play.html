@@ -1303,8 +1303,8 @@ function capNhatNutCanh() {
 // Đọc tên ảnh -> nhóm tiếng. Trả về "" nếu không có tiếng riêng.
 function nhomCanh(ten) {
   if (!ten) return "";
-  // `ten` có thể là tên file trần ("bc_cho_01.jpg") hoặc đường dẫn đầy đủ
-  // ("../assets/scene/bc_cho_01.jpg") tuỳ chỗ gọi. Chỉ lấy phần tên file, nếu
+  // `ten` có thể là tên file trần ("bc_tan_xa_sang.jpg") hoặc đường dẫn đầy đủ
+  // ("../assets/scene/bc_tan_xa_sang.jpg") tuỳ chỗ gọi. Chỉ lấy phần tên file, nếu
   // không sẽ không khớp tiền tố "bc_" và cảnh im.
   const t = String(ten).split("/").pop().replace(/\.[a-z0-9]+$/i, "");
   if (t.startsWith("nv_") || t.startsWith("vt_")) return "diem";  // điểm nhấn ngắn
@@ -2080,7 +2080,7 @@ function catLangHaiDau(buf) {
 }
 
 // Dựng một lớp cảnh: gain chung + hạn chế đỉnh + bản nhạc hẹn giờ.
-// Mã cảnh của một ảnh: "bc_cho_02.jpg" -> "cho_02", "nv_han_lap.jpg" ->
+// Mã cảnh của một ảnh: "bc_cong_dong_doi_mat.jpg" -> "cho_02", "nv_han_lap_gap.jpg" ->
 // "han_lap". Ảnh nhân vật/vật cũng là cảnh có tiếng riêng: bỏ tiền tố đi để
 // khớp mã trong du_lieu_am.py. Trước đây hàm này trả "" cho nv_/vt_, nên 21
 // cảnh có thoại (Hàn Lập, Kiếm Linh, Đỗ Tam, Tuyết Cơ) không bao giờ phát được
@@ -2123,7 +2123,7 @@ function dungCanh() {
   canhMa = "";
 }
 
-// Phát tiếng cho cảnh vừa hiện. `ten` là tên file ảnh, ví dụ "bc_cho_01.jpg".
+// Phát tiếng cho cảnh vừa hiện. `ten` là tên file ảnh, ví dụ "bc_tan_xa_sang.jpg".
 function doiCanhTieng(ten) {
   if (!canhBat) return;
   const nhom = nhomCanh(ten);

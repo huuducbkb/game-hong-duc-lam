@@ -22,6 +22,11 @@ prompt nào cũng mở bằng "10-second" — rập khuôn, và âm mở cửa d
 không có chỗ trong khuôn đó.
 """
 
+import glob
+import json
+import os
+
+
 # Độ dài mặc định cho cảnh không ghi rõ. Cảnh có thoại phải ghi `giay` riêng.
 GIAY_MAC_DINH = 10
 
@@ -594,6 +599,27 @@ MOI = [
      "Hàn Lập nhận bầu nước, mở nắp, uống một ngụm, rồi nói khẽ. Nền: núi đêm, gió "
      "rất nhẹ.", 5),
 ]
+
+
+# Chỉ giữ cảnh tiếng có ảnh còn thật trong truyện hiện tại. Nhờ vậy xoá một
+# nhánh truyện là Xưởng tự bỏ cảnh tiếng của nhánh đó, không để lại thẻ mồ côi.
+def _anh_dang_dung():
+    goc = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    anh = set()
+    for p in sorted(glob.glob(os.path.join(goc, "game", "chapters", "chuong*.json"))):
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+        except Exception:
+            continue
+        for x in d.get("doan", []):
+            a = (x.get("hinh_anh") or {}).get("anh")
+            if a:
+                anh.add(os.path.splitext(os.path.basename(a))[0])
+    return anh
+
+
+_ANH_DANG_DUNG = _anh_dang_dung()
+MOI = [m for m in MOI if os.path.splitext(m[3])[0] in _ANH_DANG_DUNG]
 
 
 def _khoi(m):

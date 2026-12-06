@@ -723,11 +723,16 @@ khoiTaoO();
 """
 
 
-def main() -> None:
+def build_va_ghi() -> str:
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    html = "\n".join(line.rstrip() for line in build().splitlines()) + "\n"
     with open(OUT, "w", encoding="utf-8") as f:
-        f.write(build())
-    print(f"Đã dựng {OUT}")
+        f.write(html)
+    return OUT
+
+
+def main() -> None:
+    print(f"Đã dựng {build_va_ghi()}")
 
 
 if __name__ == "__main__":
