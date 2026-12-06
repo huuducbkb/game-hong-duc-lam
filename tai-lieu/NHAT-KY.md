@@ -6,6 +6,33 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-05 · Xưởng ảnh và Xưởng âm thanh gửi qua Issue
+
+Sếp yêu cầu chặn hẳn đường đưa file thô vào kho.
+
+### Đã sửa
+
+- `tools/build_xuong.py` — bỏ ô chọn ảnh và lệnh `PUT` vào `xuong-inbox`. Mỗi thẻ
+  thành link **📤 Mở Issue để gửi ảnh**, điền sẵn `mã-ảnh: <mã>`. Bảng "Gửi" cũng
+  mở Issue. Token chỉ còn để **🔄 Kiểm tra** và đổi ảnh bìa.
+- `game/tao_xuong_am.py`, `game/xuong_am.js` — nút **📤 Mở Issue để gửi** điền sẵn
+  `mã: <mã>`; bỏ `ghPutFile` và hằng `INBOX`; token chỉ còn để kiểm tra.
+- `AGENTS.md` — cập nhật quy trình mới.
+
+### Đo
+
+- `docs/xuong/index.html`: **77** nút "Mở Issue để gửi ảnh"; **0** link
+  `upload/main/xuong-inbox`.
+- `docs/xuong-am/index.html`: **73** nút "Mở Issue để gửi"; **0** chuỗi
+  `xuong-am-inbox`.
+- Bấm thử trên trình duyệt: mở Issue `title=Tiếng cảnh: cho_01`,
+  `body=mã: cho_01` — đúng mã cảnh, không gọi API ghi file.
+
+### Chưa làm
+
+- Trang Xưởng video vẫn tải ảnh cảnh vào `xuong-inbox/` và video vào
+  `xuong-video-inbox/`; chưa đổi trong đợt này.
+
 ## 2026-12-05 · Chặn hộp nhận file thô, chỉ giữ bản cuối
 
 Sếp yêu cầu: không đưa `xuong-inbox/` và `xuong-am-inbox/` vào kho; chỉ đưa bản cuối.

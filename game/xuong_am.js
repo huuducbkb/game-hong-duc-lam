@@ -50,7 +50,6 @@ const GH_REPO = '__REPO__';
 const GH_BRANCH = 'main';
 const GH_LS = 'xuong_am_gh_token';
 const AM_DIR = '__DIR__';
-const INBOX = '__INBOX__';
 
 function ghToken(){ return localStorage.getItem(GH_LS) || ''; }
 
@@ -194,27 +193,6 @@ async function ghLaySha(duong){
   return null;
 }
 
-/* Đẩy file lên xuong-am-inbox/<ma>/<file> — thư mục con = mã nhóm, nên workflow
-   gán thẳng không cần đoán. Đặt ở inbox (không phải docs/assets/am) là cố ý:
-   chỉ push vào inbox mới kích hoạt workflow nén + cập nhật trạng thái. */
-async function ghPutFile(duong, b64){
-  const body = {message:`Xưởng âm thanh: thêm ${duong.split('/').slice(-2)[0]}`,
-                 content:b64, branch:GH_BRANCH};
-  const sha = await ghLaySha(duong);
-  if(sha) body.sha = sha;
-  const r = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${duong}`, {
-    method:'PUT',
-    headers:{'Authorization':`Bearer ${ghToken()}`,'Accept':'application/vnd.github+json',
-             'Content-Type':'application/json'},
-    body:JSON.stringify(body)});
-  if(!r.ok){
-    let loi = '';
-    try{ const j = await r.json(); loi = j.message || ''; }catch(e){}
-    throw new Error(`HTTP ${r.status}${loi?' — '+loi:''}`);
-  }
-  return true;
-}
-
 // File y hệt bản đã nằm trong hộp nhận thì đừng gửi lại: GitHub nhận nhưng tạo
 // commit rỗng, không đổi file nào, workflow không chạy (lọc theo đường dẫn) và
 // trang báo xong trong khi tiếng vẫn là bản cũ. Đúng cái làm người dùng tưởng
@@ -339,68 +317,21 @@ async function theoDoi(hop, banTruoc){
     + 'Bấm 🔄 Kiểm tra để thử lại, hoặc mở tab Xem trước để biết bot chạy tới đâu.');
 }
 
+function moIssueAm(ma){
+  const q = new URLSearchParams({
+    title: `Tiếng cảnh: ${ma}`,
+    body: `mã: ${ma}\n\nKéo file tiếng vào đây rồi bấm Submit new issue.\n`,
+    labels: 'xuong-am'
+  });
+  window.open(`https://github.com/${GH_REPO}/issues/new?${q}`, '_blank', 'noopener');
+}
+
 async function guiMot(hop){
-  const file = hop.dataset.file;
   const ma = hop.dataset.ma;
-  const inp = hop.querySelector('[data-chon]');
   const tt = hop.querySelector('[data-tt]');
-  const nut = hop.querySelector('[data-gui-kt]');
-  if(!ghToken()){
-    ghHienTT(tt,'warn','⚠️ Chưa kết nối GitHub. Dán token ở mục 🔑 phía trên rồi thử lại.');
-    return;
-  }
-  if(!inp.files || !inp.files.length){
-    ghHienTT(tt,'warn','⚠️ Chưa chọn file. Bấm ô chọn file phía trên.');
-    return;
-  }
-  const f = inp.files[0];
-  nut.disabled = true;
-  let gui = f;
-  let tenGui = file;      // tên trong inbox; bot lấy mã cảnh từ tên thư mục
-  try{
-    if(laVideo(f)){
-      const mbVid = f.size / 1024 / 1024;
-      if(mbVid > TRAN_VIDEO_MB){
-        ghHienTT(tt,'warn',`⚠️ Video ${mbVid.toFixed(1)} MB, quá trần ${TRAN_VIDEO_MB} MB. `
-          + 'Cắt bớt video trên điện thoại rồi chọn lại.');
-        return;
-      }
-      ghHienTT(tt,'muted',`Đang trích tiếng từ <b>${f.name}</b>… Video không được tải lên, `
-        + 'chỉ đoạn tiếng được gửi đi.');
-      const t = await tiengTuVideo(f, GIAY_LAY);
-      gui = new File([t.blob], t.ten, {type:'audio/wav'});
-      tenGui = `${ma}.mp3`;
-      ghHienTT(tt,'muted',`Đã trích ${t.giay.toFixed(1)} giây tiếng. Đang gửi…`);
-    }
-    const mb = gui.size / 1024 / 1024;
-    if(mb > 24){
-      ghHienTT(tt,'warn',`⚠️ File ${mb.toFixed(1)} MB quá lớn để gửi thẳng (trần 24 MB). `
-        + 'Nén lại thành mp3 96 kbps rồi gửi lại — 12 giây ở mức đó chỉ khoảng 0.2 MB.');
-      return;
-    }
-    ghHienTT(tt,'muted',`Đang gửi <b>${gui.name}</b> — ${mb.toFixed(1)} MB… Đừng đóng tab.`);
-    // Chốt bản đang có TRƯỚC khi gửi. Đây là mốc duy nhất để biết bản mới đã
-    // lên trang hay chưa: không có nó thì mọi lần kiểm tra đều thấy "có file"
-    // và báo xong trong khi tiếng vẫn là bản cũ.
-    const banTruoc = await bamHienTai(hop);
-    const b64 = await blobB64(gui);
-    // Gửi lại đúng file đã nằm trong hộp nhận thì GitHub tạo commit rỗng: không
-    // có gì để bot xử lý, workflow không chạy. Báo thẳng thay vì để người dùng
-    // chờ rồi nghe vẫn ra tiếng cũ.
-    if(await tepYHetTrenGithub(`${INBOX}/${ma}/${tenGui}`, await bamTep(gui))){
-      ghHienTT(tt,'warn','⚠️ File này y hệt bản đã gửi trước đó — GitHub không tạo thay đổi nào '
-        + 'nên bot không chạy. Chọn file khác (bản thu mới) rồi gửi lại.');
-      return;
-    }
-    await ghPutFile(`${INBOX}/${ma}/${tenGui}`, b64);
-    ghHienTT(tt,'ok','📤 Đã gửi lên GitHub. Bot sẽ nén và cập nhật trong 1–2 phút — '
-      + `đang chờ bản mới${banTruoc ? ` (bản cũ ${banTruoc})` : ''}.`);
-    theoDoi(hop, banTruoc);
-  }catch(e){
-    ghHienTT(tt,'warn',`⚠️ Gửi lỗi: ${e}`);
-  }finally{
-    nut.disabled = false;
-  }
+  moIssueAm(ma);
+  ghHienTT(tt, 'ok', '📤 Đã mở Issue. Kéo file tiếng vào ô nội dung rồi bấm '
+    + 'Submit new issue. Không cần token.');
 }
 
 /* ================= nối sự kiện + kiểm lúc mở ================= */
@@ -414,7 +345,7 @@ function chonFile(hop, f){
   if(!f){
     if(nut) nut.disabled = true;
     if(vung) vung.classList.remove('co-file');
-    if(chu) chu.innerHTML = 'Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small>';
+    if(chu) chu.innerHTML = 'Chạm để chọn file nghe thử<small>không gửi lên kho</small>';
     if(thanh) thanh.hidden = true;
     return;
   }
@@ -422,17 +353,17 @@ function chonFile(hop, f){
   if(nut) nut.disabled = false;
   if(vung) vung.classList.add('co-file');
   const vid = laVideo(f);
-  if(chu) chu.innerHTML = `${f.name}<small>${mb.toFixed(1)} MB${vid ? ' — video, sẽ chỉ lấy tiếng' : ''} — bấm 📤 Gửi tiếng này</small>`;
+  if(chu) chu.innerHTML = `${f.name}<small>${mb.toFixed(1)} MB${vid ? ' — video, sẽ chỉ lấy tiếng' : ''} — bấm 📤 Mở Issue để gửi</small>`;
   if(thanh){ thanh.hidden = true; if(ruot) ruot.style.width = '0%'; }
   if(tt){
     if(vid && mb > TRAN_VIDEO_MB){
       ghHienTT(tt,'warn',`⚠️ Video ${mb.toFixed(1)} MB, quá trần ${TRAN_VIDEO_MB} MB. `
         + 'Cắt bớt video rồi chọn lại.');
     }else if(vid){
-      ghHienTT(tt,'muted',`Đã chọn video ${mb.toFixed(1)} MB. Bấm 📤 Gửi tiếng này — `
-        + `trình duyệt sẽ tự trích ${GIAY_LAY} giây tiếng, video không tải lên.`);
+      ghHienTT(tt,'muted',`Đã chọn video ${mb.toFixed(1)} MB. Bấm 📤 Mở Issue để gửi file gốc — `
+        + `bot sẽ tự trích tiếng, video gốc không vào kho.`);
     }else{
-      ghHienTT(tt,'muted','Đã chọn file. Bấm 📤 Gửi tiếng này.');
+      ghHienTT(tt,'muted','Đã chọn file để nghe thử. Bấm 📤 Mở Issue để gửi file gốc.');
     }
   }
 }

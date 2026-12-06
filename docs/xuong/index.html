@@ -94,6 +94,7 @@ button{font-family:inherit;font-size:13.5px;font-weight:600;border:0;border-radi
 .ket-noi button:hover{background:#243757}
 .gui-o{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#0e1726}
 .gui-dan{display:block;position:relative;border:2px dashed var(--line);border-radius:9px;
+  text-decoration:none;color:inherit;
   padding:22px 12px;text-align:center;cursor:pointer;color:var(--muted);font-size:13.5px;
   transition:.15s;-webkit-tap-highlight-color:transparent}
 .gui-dan:hover,.gui-dan.act{border-color:var(--jade);color:var(--jade)}
@@ -146,7 +147,7 @@ summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
 
 <h1>Xưởng ảnh</h1>
 <p class="muted">Hồng Đức Tu Tiên Lộ · đã có <b>79/79</b> ảnh, còn thiếu
-<b>0</b>. Công việc của bạn: <b>copy prompt → vẽ → chọn ảnh ngay dưới prompt</b>. Phần còn lại tự động.</p>
+<b>0</b>. Công việc của bạn: <b>copy prompt → vẽ → bấm 📤 Mở Issue để gửi ảnh</b>. Phần còn lại tự động.</p>
 
 <h2>⚡ Cách làm — 2 bước</h2>
 <div class="card">
@@ -156,22 +157,19 @@ summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
         Nhớ chọn đúng <b>tỷ lệ</b> ghi trên thẻ.</li>
     <li><b>Vẽ ảnh</b>: nếu thẻ ghi <b>đính kèm ảnh mẫu</b>, tải ảnh mẫu ở mục
         <a href="#thuvien">📚 Thư viện ảnh mẫu</a> và đính kèm để giữ mặt nhân vật.</li>
-    <li><b>Chọn ảnh ngay dưới prompt</b>: vẽ xong, <b>bấm vào ô 📷 ngay dưới prompt</b> của
-        thẻ đó → chọn ảnh trong <b>thư viện ảnh</b> (điện thoại) hoặc hộp chọn file (máy tính).
-        Trên máy tính còn có thể <b>dán Ctrl+V</b> hoặc <b>kéo thả</b> ảnh vào ô.
-        Rồi bấm <b>📤 Gửi ảnh này</b>. Ảnh được nén ngay trên máy bạn rồi tự đưa lên GitHub —
-        <b>không cần mở Issue</b>, hệ thống gán <b>đúng ảnh theo mã trên thẻ, không đoán sai</b>.
-        Trang <b>tự báo khi bot ghép xong</b> và hiện luôn ảnh trong game; muốn xem lại
-        bất cứ lúc nào thì bấm <b>🔄 Kiểm tra</b> trên thẻ — <b>không cần tải lại trang</b>.</li>
+    <li><b>Gửi ảnh</b>: bấm <b>📤 Mở Issue để gửi ảnh</b> ngay dưới prompt. GitHub mở
+        một Issue điền sẵn mã ảnh. <b>Kéo ảnh từ thư viện ảnh vào ô nội dung Issue</b> rồi
+        bấm <b>Submit new issue</b>. Không cần token. Chỉ bản cuối đi vào kho; ảnh thử
+        không đi vào lịch sử. Trang vẫn có nút <b>🔄 Kiểm tra</b> để xem ảnh đã vào game chưa.</li>
   </ol>
   <p class="muted" style="font-size:12.5px">Gửi nhiều ảnh một lúc thì dùng nút
-  <b>📤 Gửi ảnh cho CẢ NHÓM</b> ở đầu mỗi nhóm — dán ảnh <b>đúng thứ tự</b> như danh sách mã.
-  Không cần đổi tên ảnh, không cần gõ gì thêm.</p>
+  <b>📤 Gửi ảnh cho CẢ NHÓM</b> ở đầu mỗi nhóm — kéo ảnh vào Issue <b>đúng thứ tự</b>
+  như danh sách mã. Không cần đổi tên ảnh, không cần gõ gì thêm.</p>
 
   <div class="ket-noi">
-    <p class="mota" style="margin-bottom:6px"><b>🔑 Kết nối GitHub (làm 1 lần)</b> — cần để trang
-    tự đưa ảnh lên thay bạn. Dán token vào đây; token chỉ lưu trong trình duyệt này
-    (<code>localStorage</code>), không gửi đi đâu ngoài GitHub.</p>
+    <p class="mota" style="margin-bottom:6px"><b>🔑 Kết nối GitHub (không bắt buộc)</b> — chỉ
+    cần để bấm <b>🔄 Kiểm tra</b> và đổi ảnh bìa. Gửi ảnh qua Issue <b>không cần token</b>.
+    Token chỉ lưu trong trình duyệt này (<code>localStorage</code>), không gửi đi đâu ngoài GitHub.</p>
     <input id="gh-token" type="password" autocomplete="off" spellcheck="false"
            placeholder="github_pat_… hoặc ghp_… (quyền: Contents = Read and write)">
     <div class="row">
@@ -183,7 +181,7 @@ summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
     <div class="gui-tt" id="gh-tt" hidden></div>
   </div>
 
-  <a class="dl big" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?template=gui-anh-xuong.md&labels=xuong-anh&title=%E1%BA%A2nh%20m%E1%BB%9Bi" target="_blank">💬 Hoặc mở Issue trống để dán ảnh (cách cũ)</a>
+  <a class="dl big" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?template=gui-anh-xuong.md&labels=xuong-anh&title=%E1%BA%A2nh%20m%E1%BB%9Bi" target="_blank">💬 Mở Issue trống để dán nhiều ảnh</a>
 
   <div class="ket-noi" style="margin-top:14px">
     <p class="mota" style="margin-bottom:8px"><b>🖼️ Ảnh bìa trang game</b> — tấm ảnh hiện ra đầu tiên
@@ -204,10 +202,10 @@ summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
   </div>
 
   <details>
-    <summary>Cách khác: tải ảnh lên thư mục (nếu bạn thích)</summary>
-    <p class="muted" style="font-size:12.5px">Bấm nút dưới để mở trang upload của GitHub, kéo ảnh vào
-    thư mục <code>xuong-inbox/</code> rồi bấm <b>Commit changes</b>. Hệ thống cũng tự xử lý.</p>
-    <a class="dl big" href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/xuong-inbox" target="_blank">📤 Mở trang tải ảnh lên</a>
+    <summary>Cách cũ đã đóng</summary>
+    <p class="muted" style="font-size:12.5px">Không tải ảnh trực tiếp vào
+    <code>xuong-inbox/</code> nữa. Mỗi lần tải vào thư mục là một lần lưu chứa file thô;
+    xoá ở lần sau không xoá được bản trong lịch sử. Dùng nút <b>📤 Mở Issue</b> ở từng thẻ.</p>
   </details>
 </div>
 
@@ -348,14 +346,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bg-main-t', 'bg-main.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bg-main" data-file="bg-main.jpg">
-    <label class="gui-dan" data-key="bg-main" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bg-main&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bg-main%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -382,14 +377,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-panel-character-t', 'panel-character.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="panel-character" data-file="panel-character.jpg">
-    <label class="gui-dan" data-key="panel-character" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+panel-character&amp;body=m%C3%A3-%E1%BA%A3nh%3A+panel-character%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -416,14 +408,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-panel-story-t', 'panel-story.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="panel-story" data-file="panel-story.jpg">
-    <label class="gui-dan" data-key="panel-story" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+panel-story&amp;body=m%C3%A3-%E1%BA%A3nh%3A+panel-story%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -450,14 +439,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-avatar-ring-t', 'avatar-ring.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="avatar-ring" data-file="avatar-ring.png">
-    <label class="gui-dan" data-key="avatar-ring" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+avatar-ring&amp;body=m%C3%A3-%E1%BA%A3nh%3A+avatar-ring%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -484,14 +470,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-btn-choice-t', 'btn-choice.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="btn-choice" data-file="btn-choice.jpg">
-    <label class="gui-dan" data-key="btn-choice" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+btn-choice&amp;body=m%C3%A3-%E1%BA%A3nh%3A+btn-choice%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -518,14 +501,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-seal-t', 'seal.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="seal" data-file="seal.png">
-    <label class="gui-dan" data-key="seal" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+seal&amp;body=m%C3%A3-%E1%BA%A3nh%3A+seal%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -552,14 +532,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-divider-ink-t', 'divider-ink.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="divider-ink" data-file="divider-ink.jpg">
-    <label class="gui-dan" data-key="divider-ink" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+divider-ink&amp;body=m%C3%A3-%E1%BA%A3nh%3A+divider-ink%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -720,14 +697,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-cho-01-t', 'bc_cho_01.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_cho_01" data-file="bc_cho_01.jpg">
-    <label class="gui-dan" data-key="bc_cho_01" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_cho_01&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_cho_01%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -754,14 +728,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-cho-02-t', 'bc_cho_02.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_cho_02" data-file="bc_cho_02.jpg">
-    <label class="gui-dan" data-key="bc_cho_02" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_cho_02&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_cho_02%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -788,14 +759,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-cho-03-t', 'bc_cho_03.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_cho_03" data-file="bc_cho_03.jpg">
-    <label class="gui-dan" data-key="bc_cho_03" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_cho_03&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_cho_03%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -848,14 +816,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-duong-mon-nui-t', 'bc_duong_mon_nui.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_duong_mon_nui" data-file="bc_duong_mon_nui.jpg">
-    <label class="gui-dan" data-key="bc_duong_mon_nui" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_duong_mon_nui&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_duong_mon_nui%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -920,14 +885,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-mieu-hoang-t', 'bc_mieu_hoang.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_mieu_hoang" data-file="bc_mieu_hoang.jpg">
-    <label class="gui-dan" data-key="bc_mieu_hoang" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_mieu_hoang&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_mieu_hoang%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -954,14 +916,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-mieu-trong-t', 'bc_mieu_trong.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_mieu_trong" data-file="bc_mieu_trong.jpg">
-    <label class="gui-dan" data-key="bc_mieu_trong" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_mieu_trong&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_mieu_trong%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -988,14 +947,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-nv-do-tam-mieu-t', 'nv_do_tam_mieu.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="nv_do_tam_mieu" data-file="nv_do_tam_mieu.jpg">
-    <label class="gui-dan" data-key="nv_do_tam_mieu" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+nv_do_tam_mieu&amp;body=m%C3%A3-%E1%BA%A3nh%3A+nv_do_tam_mieu%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -1022,14 +978,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-doat-hop-t', 'bc_doat_hop.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_doat_hop" data-file="bc_doat_hop.jpg">
-    <label class="gui-dan" data-key="bc_doat_hop" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_doat_hop&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_doat_hop%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -1082,14 +1035,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-vt-kiem-hap-t', 'vt_kiem_hap.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="vt_kiem_hap" data-file="vt_kiem_hap.jpg">
-    <label class="gui-dan" data-key="vt_kiem_hap" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+vt_kiem_hap&amp;body=m%C3%A3-%E1%BA%A3nh%3A+vt_kiem_hap%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -1148,14 +1098,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-nv-kiem-linh-t', 'nv_kiem_linh.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="nv_kiem_linh" data-file="nv_kiem_linh.jpg">
-    <label class="gui-dan" data-key="nv_kiem_linh" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+nv_kiem_linh&amp;body=m%C3%A3-%E1%BA%A3nh%3A+nv_kiem_linh%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -1182,14 +1129,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-nv-kiem-linh-thu-t', 'nv_kiem_linh_thu.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="nv_kiem_linh_thu" data-file="nv_kiem_linh_thu.jpg">
-    <label class="gui-dan" data-key="nv_kiem_linh_thu" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+nv_kiem_linh_thu&amp;body=m%C3%A3-%E1%BA%A3nh%3A+nv_kiem_linh_thu%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -1248,14 +1192,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-nv-kiem-linh-than-t', 'nv_kiem_linh_than.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="nv_kiem_linh_than" data-file="nv_kiem_linh_than.jpg">
-    <label class="gui-dan" data-key="nv_kiem_linh_than" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+nv_kiem_linh_than&amp;body=m%C3%A3-%E1%BA%A3nh%3A+nv_kiem_linh_than%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -1282,14 +1223,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-nv-kiem-linh-dieu-t', 'nv_kiem_linh_dieu.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="nv_kiem_linh_dieu" data-file="nv_kiem_linh_dieu.jpg">
-    <label class="gui-dan" data-key="nv_kiem_linh_dieu" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+nv_kiem_linh_dieu&amp;body=m%C3%A3-%E1%BA%A3nh%3A+nv_kiem_linh_dieu%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -1345,14 +1283,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-vt-kiem-hap-nhan-t', 'vt_kiem_hap_nhan.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="vt_kiem_hap_nhan" data-file="vt_kiem_hap_nhan.jpg">
-    <label class="gui-dan" data-key="vt_kiem_hap_nhan" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+vt_kiem_hap_nhan&amp;body=m%C3%A3-%E1%BA%A3nh%3A+vt_kiem_hap_nhan%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -1408,14 +1343,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-tu-khiem-t', 'bc_tu_khiem.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_tu_khiem" data-file="bc_tu_khiem.jpg">
-    <label class="gui-dan" data-key="bc_tu_khiem" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_tu_khiem&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_tu_khiem%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -1471,14 +1403,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-dot-pha-t', 'bc_dot_pha.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_dot_pha" data-file="bc_dot_pha.jpg">
-    <label class="gui-dan" data-key="bc_dot_pha" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_dot_pha&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_dot_pha%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -1552,14 +1481,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-tran-lua-t', 'bc_tran_lua.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_tran_lua" data-file="bc_tran_lua.jpg">
-    <label class="gui-dan" data-key="bc_tran_lua" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_tran_lua&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_tran_lua%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -1586,14 +1512,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-tran-lua-2-t', 'bc_tran_lua_2.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_tran_lua_2" data-file="bc_tran_lua_2.jpg">
-    <label class="gui-dan" data-key="bc_tran_lua_2" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_tran_lua_2&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_tran_lua_2%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -1620,14 +1543,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-tran-lua-3-t', 'bc_tran_lua_3.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_tran_lua_3" data-file="bc_tran_lua_3.jpg">
-    <label class="gui-dan" data-key="bc_tran_lua_3" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_tran_lua_3&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_tran_lua_3%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -1654,14 +1574,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-tran-lua-2-hoi-t', 'bc_tran_lua_2_hoi.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_tran_lua_2_hoi" data-file="bc_tran_lua_2_hoi.jpg">
-    <label class="gui-dan" data-key="bc_tran_lua_2_hoi" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_tran_lua_2_hoi&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_tran_lua_2_hoi%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -1688,14 +1605,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-tran-lua-3-hoi-t', 'bc_tran_lua_3_hoi.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_tran_lua_3_hoi" data-file="bc_tran_lua_3_hoi.jpg">
-    <label class="gui-dan" data-key="bc_tran_lua_3_hoi" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_tran_lua_3_hoi&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_tran_lua_3_hoi%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -1722,14 +1636,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-tan-hoang-t', 'bc_tan_hoang.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_tan_hoang" data-file="bc_tan_hoang.jpg">
-    <label class="gui-dan" data-key="bc_tan_hoang" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_tan_hoang&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_tan_hoang%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -1756,14 +1667,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-mieu-hoang-nghi-dem-t', 'bc_mieu_hoang_nghi_dem.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_mieu_hoang_nghi_dem" data-file="bc_mieu_hoang_nghi_dem.jpg">
-    <label class="gui-dan" data-key="bc_mieu_hoang_nghi_dem" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_mieu_hoang_nghi_dem&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_mieu_hoang_nghi_dem%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -1822,14 +1730,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-nv-han-lap-t', 'nv_han_lap.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="nv_han_lap" data-file="nv_han_lap.jpg">
-    <label class="gui-dan" data-key="nv_han_lap" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+nv_han_lap&amp;body=m%C3%A3-%E1%BA%A3nh%3A+nv_han_lap%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -1856,14 +1761,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-nv-han-lap-2-t', 'nv_han_lap_2.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="nv_han_lap_2" data-file="nv_han_lap_2.jpg">
-    <label class="gui-dan" data-key="nv_han_lap_2" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+nv_han_lap_2&amp;body=m%C3%A3-%E1%BA%A3nh%3A+nv_han_lap_2%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -1916,14 +1818,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-binh-minh-t', 'bc_binh_minh.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_binh_minh" data-file="bc_binh_minh.jpg">
-    <label class="gui-dan" data-key="bc_binh_minh" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_binh_minh&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_binh_minh%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -2135,14 +2034,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-tan-xa-sang-t', 'bc_tan_xa_sang.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_tan_xa_sang" data-file="bc_tan_xa_sang.jpg">
-    <label class="gui-dan" data-key="bc_tan_xa_sang" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_tan_xa_sang&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_tan_xa_sang%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -2169,14 +2065,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-san-tap-ngay-t', 'bc_san_tap_ngay.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_san_tap_ngay" data-file="bc_san_tap_ngay.jpg">
-    <label class="gui-dan" data-key="bc_san_tap_ngay" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_san_tap_ngay&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_san_tap_ngay%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -2203,14 +2096,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-san-tap-chen-ep-t', 'bc_san_tap_chen_ep.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_san_tap_chen_ep" data-file="bc_san_tap_chen_ep.jpg">
-    <label class="gui-dan" data-key="bc_san_tap_chen_ep" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_san_tap_chen_ep&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_san_tap_chen_ep%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -2275,14 +2165,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-san-sau-luyen-dem-t', 'bc_san_sau_luyen_dem.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_san_sau_luyen_dem" data-file="bc_san_sau_luyen_dem.jpg">
-    <label class="gui-dan" data-key="bc_san_sau_luyen_dem" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_san_sau_luyen_dem&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_san_sau_luyen_dem%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -2309,14 +2196,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-san-tap-cai-lai-t', 'bc_san_tap_cai_lai.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_san_tap_cai_lai" data-file="bc_san_tap_cai_lai.jpg">
-    <label class="gui-dan" data-key="bc_san_tap_cai_lai" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_san_tap_cai_lai&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_san_tap_cai_lai%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -2343,14 +2227,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-san-sau-anh-sang-t', 'bc_san_sau_anh_sang.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_san_sau_anh_sang" data-file="bc_san_sau_anh_sang.jpg">
-    <label class="gui-dan" data-key="bc_san_sau_anh_sang" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_san_sau_anh_sang&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_san_sau_anh_sang%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -2377,14 +2258,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-san-sau-chon-lai-t', 'bc_san_sau_chon_lai.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_san_sau_chon_lai" data-file="bc_san_sau_chon_lai.jpg">
-    <label class="gui-dan" data-key="bc_san_sau_chon_lai" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_san_sau_chon_lai&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_san_sau_chon_lai%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -2452,14 +2330,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-vuon-thuoc-gap-t', 'bc_vuon_thuoc_gap.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_vuon_thuoc_gap" data-file="bc_vuon_thuoc_gap.jpg">
-    <label class="gui-dan" data-key="bc_vuon_thuoc_gap" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_vuon_thuoc_gap&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_vuon_thuoc_gap%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -2486,14 +2361,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-vuon-thuoc-hoi-t', 'bc_vuon_thuoc_hoi.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_vuon_thuoc_hoi" data-file="bc_vuon_thuoc_hoi.jpg">
-    <label class="gui-dan" data-key="bc_vuon_thuoc_hoi" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_vuon_thuoc_hoi&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_vuon_thuoc_hoi%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -2520,14 +2392,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-vuon-thuoc-im-t', 'bc_vuon_thuoc_im.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_vuon_thuoc_im" data-file="bc_vuon_thuoc_im.jpg">
-    <label class="gui-dan" data-key="bc_vuon_thuoc_im" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_vuon_thuoc_im&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_vuon_thuoc_im%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -2554,14 +2423,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-vuon-thuoc-ngoc-t', 'bc_vuon_thuoc_ngoc.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_vuon_thuoc_ngoc" data-file="bc_vuon_thuoc_ngoc.jpg">
-    <label class="gui-dan" data-key="bc_vuon_thuoc_ngoc" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_vuon_thuoc_ngoc&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_vuon_thuoc_ngoc%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -2588,14 +2454,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-vuon-thuoc-dem-t', 'bc_vuon_thuoc_dem.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_vuon_thuoc_dem" data-file="bc_vuon_thuoc_dem.jpg">
-    <label class="gui-dan" data-key="bc_vuon_thuoc_dem" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_vuon_thuoc_dem&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_vuon_thuoc_dem%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -2657,14 +2520,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-quan-nuoc-t', 'bc_quan_nuoc.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_quan_nuoc" data-file="bc_quan_nuoc.jpg">
-    <label class="gui-dan" data-key="bc_quan_nuoc" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_quan_nuoc&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_quan_nuoc%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -2691,14 +2551,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-khe-nui-dem-t', 'bc_khe_nui_dem.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_khe_nui_dem" data-file="bc_khe_nui_dem.jpg">
-    <label class="gui-dan" data-key="bc_khe_nui_dem" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_khe_nui_dem&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_khe_nui_dem%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -2725,14 +2582,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-khe-nui-chon-t', 'bc_khe_nui_chon.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_khe_nui_chon" data-file="bc_khe_nui_chon.jpg">
-    <label class="gui-dan" data-key="bc_khe_nui_chon" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_khe_nui_chon&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_khe_nui_chon%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -2794,14 +2648,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-vt-ngoc-cot-t', 'vt_ngoc_cot.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="vt_ngoc_cot" data-file="vt_ngoc_cot.jpg">
-    <label class="gui-dan" data-key="vt_ngoc_cot" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+vt_ngoc_cot&amp;body=m%C3%A3-%E1%BA%A3nh%3A+vt_ngoc_cot%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -2828,14 +2679,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-nv-tuyet-co-t', 'nv_tuyet_co.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="nv_tuyet_co" data-file="nv_tuyet_co.jpg">
-    <label class="gui-dan" data-key="nv_tuyet_co" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+nv_tuyet_co&amp;body=m%C3%A3-%E1%BA%A3nh%3A+nv_tuyet_co%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -2862,14 +2710,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-nv-tuyet-co-canh-giac-t', 'nv_tuyet_co_canh_giac.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="nv_tuyet_co_canh_giac" data-file="nv_tuyet_co_canh_giac.jpg">
-    <label class="gui-dan" data-key="nv_tuyet_co_canh_giac" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+nv_tuyet_co_canh_giac&amp;body=m%C3%A3-%E1%BA%A3nh%3A+nv_tuyet_co_canh_giac%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -2934,14 +2779,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-nv-tuyet-co-than-phan-t', 'nv_tuyet_co_than_phan.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="nv_tuyet_co_than_phan" data-file="nv_tuyet_co_than_phan.jpg">
-    <label class="gui-dan" data-key="nv_tuyet_co_than_phan" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+nv_tuyet_co_than_phan&amp;body=m%C3%A3-%E1%BA%A3nh%3A+nv_tuyet_co_than_phan%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -2968,14 +2810,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-nv-tuyet-co-dieu-kien-t', 'nv_tuyet_co_dieu_kien.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="nv_tuyet_co_dieu_kien" data-file="nv_tuyet_co_dieu_kien.jpg">
-    <label class="gui-dan" data-key="nv_tuyet_co_dieu_kien" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+nv_tuyet_co_dieu_kien&amp;body=m%C3%A3-%E1%BA%A3nh%3A+nv_tuyet_co_dieu_kien%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3002,14 +2841,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-nv-tuyet-co-do-du-t', 'nv_tuyet_co_do_du.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="nv_tuyet_co_do_du" data-file="nv_tuyet_co_do_du.jpg">
-    <label class="gui-dan" data-key="nv_tuyet_co_do_du" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+nv_tuyet_co_do_du&amp;body=m%C3%A3-%E1%BA%A3nh%3A+nv_tuyet_co_do_du%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3036,14 +2872,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-nv-tuyet-co-khe-uoc-t', 'nv_tuyet_co_khe_uoc.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="nv_tuyet_co_khe_uoc" data-file="nv_tuyet_co_khe_uoc.jpg">
-    <label class="gui-dan" data-key="nv_tuyet_co_khe_uoc" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+nv_tuyet_co_khe_uoc&amp;body=m%C3%A3-%E1%BA%A3nh%3A+nv_tuyet_co_khe_uoc%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3111,14 +2944,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-tan-xa-song-tu-t', 'bc_tan_xa_song_tu.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_tan_xa_song_tu" data-file="bc_tan_xa_song_tu.jpg">
-    <label class="gui-dan" data-key="bc_tan_xa_song_tu" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_tan_xa_song_tu&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_tan_xa_song_tu%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3145,14 +2975,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-tan-xa-dem-t', 'bc_tan_xa_dem.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_tan_xa_dem" data-file="bc_tan_xa_dem.jpg">
-    <label class="gui-dan" data-key="bc_tan_xa_dem" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_tan_xa_dem&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_tan_xa_dem%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3179,14 +3006,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-tan-xa-kho-tu-t', 'bc_tan_xa_kho_tu.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_tan_xa_kho_tu" data-file="bc_tan_xa_kho_tu.jpg">
-    <label class="gui-dan" data-key="bc_tan_xa_kho_tu" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_tan_xa_kho_tu&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_tan_xa_kho_tu%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3213,14 +3037,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-tan-xa-suyt-lo-t', 'bc_tan_xa_suyt_lo.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_tan_xa_suyt_lo" data-file="bc_tan_xa_suyt_lo.jpg">
-    <label class="gui-dan" data-key="bc_tan_xa_suyt_lo" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_tan_xa_suyt_lo&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_tan_xa_suyt_lo%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3247,14 +3068,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-tan-xa-dot-pha-t', 'bc_tan_xa_dot_pha.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_tan_xa_dot_pha" data-file="bc_tan_xa_dot_pha.jpg">
-    <label class="gui-dan" data-key="bc_tan_xa_dot_pha" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_tan_xa_dot_pha&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_tan_xa_dot_pha%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3310,14 +3128,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-dem-tap-kich-t', 'bc_dem_tap_kich.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_dem_tap_kich" data-file="bc_dem_tap_kich.jpg">
-    <label class="gui-dan" data-key="bc_dem_tap_kich" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_dem_tap_kich&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_dem_tap_kich%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3385,14 +3200,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-cong-dong-doi-mat-t', 'bc_cong_dong_doi_mat.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_cong_dong_doi_mat" data-file="bc_cong_dong_doi_mat.jpg">
-    <label class="gui-dan" data-key="bc_cong_dong_doi_mat" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_cong_dong_doi_mat&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_cong_dong_doi_mat%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3419,14 +3231,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-cong-dong-giau-t', 'bc_cong_dong_giau.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_cong_dong_giau" data-file="bc_cong_dong_giau.jpg">
-    <label class="gui-dan" data-key="bc_cong_dong_giau" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_cong_dong_giau&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_cong_dong_giau%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3453,14 +3262,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-cong-dong-toan-luc-t', 'bc_cong_dong_toan_luc.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_cong_dong_toan_luc" data-file="bc_cong_dong_toan_luc.jpg">
-    <label class="gui-dan" data-key="bc_cong_dong_toan_luc" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_cong_dong_toan_luc&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_cong_dong_toan_luc%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3487,14 +3293,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-cong-dong-quyen-t', 'bc_cong_dong_quyen.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_cong_dong_quyen" data-file="bc_cong_dong_quyen.jpg">
-    <label class="gui-dan" data-key="bc_cong_dong_quyen" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_cong_dong_quyen&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_cong_dong_quyen%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3521,14 +3324,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-cong-dong-hung-ba-t', 'bc_cong_dong_hung_ba.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_cong_dong_hung_ba" data-file="bc_cong_dong_hung_ba.jpg">
-    <label class="gui-dan" data-key="bc_cong_dong_hung_ba" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_cong_dong_hung_ba&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_cong_dong_hung_ba%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3584,14 +3384,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-hoa-truong-cuu-t', 'bc_hoa_truong_cuu.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_hoa_truong_cuu" data-file="bc_hoa_truong_cuu.jpg">
-    <label class="gui-dan" data-key="bc_hoa_truong_cuu" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_hoa_truong_cuu&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_hoa_truong_cuu%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3650,14 +3447,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-mon-phai-tan-hoang-t', 'bc_mon_phai_tan_hoang.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_mon_phai_tan_hoang" data-file="bc_mon_phai_tan_hoang.jpg">
-    <label class="gui-dan" data-key="bc_mon_phai_tan_hoang" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_mon_phai_tan_hoang&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_mon_phai_tan_hoang%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3684,14 +3478,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-tan-xa-nghi-dem-t', 'bc_tan_xa_nghi_dem.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_tan_xa_nghi_dem" data-file="bc_tan_xa_nghi_dem.jpg">
-    <label class="gui-dan" data-key="bc_tan_xa_nghi_dem" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_tan_xa_nghi_dem&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_tan_xa_nghi_dem%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3759,14 +3550,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-nv-han-lap-gap-t', 'nv_han_lap_gap.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="nv_han_lap_gap" data-file="nv_han_lap_gap.jpg">
-    <label class="gui-dan" data-key="nv_han_lap_gap" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+nv_han_lap_gap&amp;body=m%C3%A3-%E1%BA%A3nh%3A+nv_han_lap_gap%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3793,14 +3581,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-nv-han-lap-that-t', 'nv_han_lap_that.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="nv_han_lap_that" data-file="nv_han_lap_that.jpg">
-    <label class="gui-dan" data-key="nv_han_lap_that" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+nv_han_lap_that&amp;body=m%C3%A3-%E1%BA%A3nh%3A+nv_han_lap_that%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3827,14 +3612,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-nv-han-lap-cuoi-tru-t', 'nv_han_lap_cuoi_tru.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="nv_han_lap_cuoi_tru" data-file="nv_han_lap_cuoi_tru.jpg">
-    <label class="gui-dan" data-key="nv_han_lap_cuoi_tru" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+nv_han_lap_cuoi_tru&amp;body=m%C3%A3-%E1%BA%A3nh%3A+nv_han_lap_cuoi_tru%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3861,14 +3643,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-nv-han-lap-hoi-nguoc-t', 'nv_han_lap_hoi_nguoc.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="nv_han_lap_hoi_nguoc" data-file="nv_han_lap_hoi_nguoc.jpg">
-    <label class="gui-dan" data-key="nv_han_lap_hoi_nguoc" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+nv_han_lap_hoi_nguoc&amp;body=m%C3%A3-%E1%BA%A3nh%3A+nv_han_lap_hoi_nguoc%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3895,14 +3674,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-nv-han-lap-bau-nuoc-t', 'nv_han_lap_bau_nuoc.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="nv_han_lap_bau_nuoc" data-file="nv_han_lap_bau_nuoc.jpg">
-    <label class="gui-dan" data-key="nv_han_lap_bau_nuoc" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+nv_han_lap_bau_nuoc&amp;body=m%C3%A3-%E1%BA%A3nh%3A+nv_han_lap_bau_nuoc%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3955,14 +3731,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <button class="dl" onclick="taiTxt('p-bc-binh-minh-ngoc-cot-t', 'bc_binh_minh_ngoc_cot.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="bc_binh_minh_ngoc_cot" data-file="bc_binh_minh_ngoc_cot.jpg">
-    <label class="gui-dan" data-key="bc_binh_minh_ngoc_cot" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_binh_minh_ngoc_cot&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_binh_minh_ngoc_cot%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -3975,24 +3748,8 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
 
 <section class="phan" id="phan-c2">
   <h2>🏮 Chương 2 · Thái Nam Sơn Cốc
-    <span class="dem">0/0 đã có</span></h2>
-  <p class="mota">70 cảnh nhánh tán tu: 69 đoạn + cảnh đầu chương dùng chung, gồm 12 cảnh chiến đấu và kết thua mới. Nhánh môn phái làm sau.</p>
-  <details class="gop-phan">
-    <summary>📦 Prompt vẽ TOÀN BỘ phần này (0 ảnh) — dán 1 lần cho cả phần</summary>
-    <textarea readonly rows="10" id="phan-c2-t">TASK: Create 0 images for a Vietnamese cultivation game named &quot;Hồng Đức Tu Tiên Lộ&quot; — toàn bộ phần Chương 2 · Thái Nam Sơn Cốc.
-Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own aspect ratio.
-If you cannot finish them all in one reply, make as many as you can and then stop; I will reply &quot;tiếp tục&quot; to get the next batch.
-
-SHARED ART STYLE (apply to EVERY image): Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with generous empty negative space (liubai). CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, well-defined edges. Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood spatter. Never bright, never saturated, never a full-colour painting: most of the image must remain black ink and bare paper.
-
-TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo in ANY image.
-</textarea>
-    <div class="row">
-      <button class="cp" onclick="cpText('phan-c2-t', this)">📋 Copy prompt toàn phần</button>
-      <button class="dl" onclick="taiTxt('phan-c2-t', 'c2.txt')">⬇️ .txt</button>
-    </div>
-  </details>
-  
+    <span class="dem">đang viết lại</span></h2>
+  <p class="mota">Phần này đang được viết lại. Bộ cảnh cũ đã lưu trữ; chưa có cảnh mới để vẽ.</p>
 </section>
 
 <h2 id="thuvien">📚 Thư viện ảnh mẫu</h2>
@@ -4138,7 +3895,7 @@ async function ghLuuToken(){
       return;
     }
     localStorage.setItem(GH_LS,t);
-    ghHienTT(tt,'ok',`✅ Đã kết nối <b>${j.full_name}</b>. Từ giờ dán ảnh vào ô dưới mỗi prompt rồi bấm Gửi là xong.`);
+    ghHienTT(tt,'ok',`✅ Đã kết nối <b>${j.full_name}</b>. Từ giờ bấm 📤 Mở Issue ở mỗi thẻ, kéo ảnh vào Issue là xong.`);
   }catch(e){ ghHienTT(tt,'warn',`⚠️ Lỗi kết nối: ${e}`); }
 }
 
@@ -4258,27 +4015,6 @@ async function ghPutAnh(duong, b64, thayThe){
   inp.addEventListener('change',()=>{ if(inp.files&&inp.files[0]) gui(inp.files[0]); });
 })();
 
-/* ================= Ô chọn ảnh dưới mỗi prompt ================= */
-/* Ô là <label> bọc <input type=file> phủ toàn ô → chạm là mở thư viện ảnh
-   (điện thoại) hoặc hộp chọn file (máy tính). Kéo-thả do input tự nhận. */
-let O_DANG_CHON=null;   // ô vừa chạm (để Ctrl+V trên máy tính dán đúng ô)
-
-function datAnhVaoO(o, file){
-  if(!file || !file.type.startsWith('image/')) return;
-  const hop=o.parentElement;
-  const xem=o.querySelector('.gui-xem');
-  const nhac=o.querySelector('.gui-nhac');
-  const nut=hop.querySelector('.gui-gui');
-  const tt=hop.querySelector('.gui-tt');
-  o._file=file;
-  const url=URL.createObjectURL(file);
-  xem.src=url; xem.hidden=false;
-  if(nhac) nhac.hidden=true;
-  o.classList.add('act');
-  nut.disabled=false;
-  if(tt){ tt.hidden=true; tt.innerHTML=''; }
-}
-
 /* ---- Kiểm tra ảnh đã vào game chưa (không cần tải lại trang) ---- */
 function thuMucAnh(tenFile){
   return /^(bc_|vt_|nv_)/.test(tenFile) ? 'docs/assets/scene/' : 'docs/assets/ui/';
@@ -4334,83 +4070,11 @@ async function kiemTraAnh(hop, imLang){
   }
 }
 
-/* Sau khi gửi: tự dò vài lần, không cần bấm gì. */
-async function theoDoiAnh(hop){
-  const tt=hop.querySelector('.gui-tt');
-  for(let lan=1; lan<=10; lan++){
-    await new Promise(r=>setTimeout(r, 15000));
-    const kq=await kiemTraAnh(hop, true);
-    if(kq.co){
-      ghHienTT(tt,'ok','🎉 Bot đã ghép ảnh vào game! (xem ảnh dưới)');
-      return;
-    }
-    if(kq.co===null) return;   // lỗi mạng thì thôi, để người dùng tự bấm
-    if(lan<10) ghHienTT(tt,'muted',
-      `⏳ Bot đang xử lý… tự kiểm tra lại sau 15 giây (lần ${lan}/10). Cứ để trang mở.`);
-  }
-  ghHienTT(tt,'muted','⏳ Lâu hơn thường lệ. Bấm 🔄 Kiểm tra để thử lại.');
-}
-
 function khoiTaoO(){
-  document.querySelectorAll('.gui-dan').forEach(o=>{
-    const hop=o.parentElement;
-    const inp=o.querySelector('input[type=file]');
-    const nut=hop.querySelector('.gui-gui');
-    const kt=hop.querySelector('.gui-kt');
-    // Chạm vào ô: đánh dấu ô này để Ctrl+V dán đúng đây (máy tính).
-    o.addEventListener('click',()=>{ O_DANG_CHON=o; });
-    o.addEventListener('focus',()=>{ O_DANG_CHON=o; });
-    if(inp) inp.addEventListener('change',()=>{ if(inp.files[0]) datAnhVaoO(o,inp.files[0]); });
-    if(nut) nut.addEventListener('click',()=>guiMotAnh(o,nut));
-    if(kt) kt.addEventListener('click',()=>kiemTraAnh(hop, false));
+  document.querySelectorAll('.gui-kt').forEach(kt=>{
+    const hop=kt.closest('.gui-o');
+    if(hop) kt.addEventListener('click',()=>kiemTraAnh(hop,false));
   });
-  // Máy tính: Ctrl+V dán ảnh vào ô vừa chạm.
-  document.addEventListener('paste',e=>{
-    const it=e.clipboardData&&e.clipboardData.items;
-    if(!it) return;
-    let f=null;
-    for(const x of it){ if(x.type.startsWith('image/')){ f=x.getAsFile(); break; } }
-    if(!f) return;
-    const o=O_DANG_CHON || document.querySelector('.gui-dan.act');
-    if(!o) return;
-    e.preventDefault();
-    datAnhVaoO(o,f);
-  });
-}
-
-async function guiMotAnh(o, nut){
-  const key=o.dataset.key;
-  const tt=o.parentElement.querySelector('.gui-tt');
-  const file=o._file;
-  if(!ghToken()){
-    ghHienTT(tt,'warn','⚠️ Chưa kết nối GitHub. Dán token ở mục <b>🔑 Kết nối GitHub</b> phía trên rồi thử lại.');
-    return;
-  }
-  if(!file){ ghHienTT(tt,'warn','⚠️ Chưa có ảnh. Bấm vào ô rồi dán ảnh (Ctrl+V), hoặc kéo thả ảnh vào ô.'); return; }
-  nut.disabled=true;
-  ghHienTT(tt,'muted','Đang nén ảnh…');
-  try{
-    const {blob,duoi}=await ghNenAnh(file);
-    const b64=await blobB64(blob);
-    ghHienTT(tt,'muted',`Đang gửi ảnh (${Math.round(blob.size/1024)} KB)…`);
-    const duong=`xuong-inbox/${key}/${key}.${duoi}`;
-    await ghPutAnh(duong,b64,false);
-    ghHienTT(tt,'ok',`✅ Đã gửi <code>${key}.${duoi}</code>. Đang chờ bot ghép vào game — `+
-      `trang sẽ tự báo khi xong, không cần tải lại.`);
-    o.classList.remove('act');
-    o._file=null;
-    const xem=o.querySelector('.gui-xem'); if(xem){ xem.hidden=true; xem.removeAttribute('src'); }
-    const nhac=o.querySelector('.gui-nhac'); if(nhac) nhac.hidden=false;
-    const inp=o.parentElement.querySelector('input[type=file]'); if(inp) inp.value='';
-    O_DANG_CHON=null;
-    nut.disabled=true;
-    theoDoiAnh(o.parentElement);   // tự dò tới khi ảnh vào game
-    return;
-  }catch(e){
-    ghHienTT(tt,'warn',`⚠️ Không gửi được: ${e}`);
-    nut.disabled=false;
-    return;
-  }
 }
 
 khoiTaoO();

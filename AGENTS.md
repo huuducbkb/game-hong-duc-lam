@@ -246,34 +246,28 @@ Gemini free tier **chặn sinh ảnh** (quota 0), OpenRouter **hết credit**.
 → Quy trình: agent viết **prompt chi tiết** → người dùng gửi cho AI tạo ảnh bên ngoài
 → người dùng upload ảnh ngược lại qua Xưởng → agent ghép vào giao diện.
 
-### Dán ảnh ngay trong thẻ Xưởng tĩnh (GitHub Pages)
+### Gửi ảnh/tiếng qua Issue (từ 2026-12-05)
 
-Trang tĩnh `docs/xuong/index.html` **không có backend**, nên thay vì mở Issue nhiều bước,
-mỗi thẻ có **ô dán ảnh** gọi thẳng GitHub Contents API từ trình duyệt:
+Trang tĩnh `docs/xuong/index.html` và `docs/xuong-am/index.html` **không tự đưa file
+lên kho**. Mỗi thẻ có nút **📤 Mở Issue để gửi**:
 
-- Người dùng **dán token 1 lần** ở mục "🔑 Kết nối GitHub" (fine-grained PAT, quyền
-  **Contents: Read and write**). Token lưu ở `localStorage` khoá `xuong_gh_token`,
-  chỉ gửi tới `api.github.com` — không qua server nào của mình.
-- Mỗi thẻ: **chạm vào ô 📷** → mở **thư viện ảnh** (điện thoại) hoặc hộp chọn file (máy tính);
-  trên máy tính còn **dán Ctrl+V** / **kéo thả** được. Ô là `<label>` bọc `<input type=file>`
-  phủ toàn ô (opacity 0) — **KHÔNG dùng `input.click()` bằng JS**, vì iOS/Safari chặn
-  hộp chọn file mở từ JS khi không nằm trong luồng chạm thật. Sau khi chọn, ảnh
-  **nén trên máy** (canvas, cạnh dài ≤1600px; PNG giữ PNG, còn lại JPEG q0.9) →
-  `PUT /contents/xuong-inbox/<mã>/<mã>.<ext>` (kèm `sha` khi ghi đè) → bot GitHub Actions
-  nhận, nhận diện theo **tên thư mục = mã ảnh**, nén lại theo quy tắc game, ghép vào đoạn,
-  deploy Pages. Ô và nút Gửi phải **to** (padding ≥14px) cho ngón tay.
-- Chỉ một ô là đích cho Ctrl+V tại một thời điểm (`O_DANG_CHON`, cập nhật khi chạm ô).
-- Hàm JS: `ghLuuToken` / `ghQuenToken` / `ghLaySha` / `ghPutAnh` / `ghNenAnh` / `guiMotAnh`.
-- Nút **🔄 Kiểm tra** mỗi thẻ: `GET /repos/.../commits?path=docs/assets/<scene|ui>/<file>&per_page=1`
-  → nếu có commit thì ảnh **đã vào game**. Hiện ảnh qua `raw.githubusercontent.com/<repo>/<sha>/<path>`
-  — ghim theo **sha** nên không bị cache, luôn thấy bản mới nhất. Đổi nhãn thẻ sang "đã có".
-  Sau khi gửi ảnh, `theoDoiAnh()` tự dò mỗi **15 giây**, tối đa **10 lần**, rồi báo.
-  Thư mục suy theo tên file: `bc_`/`vt_`/`nv_` → `docs/assets/scene/`, còn lại → `docs/assets/ui/`.
-- Lưu ý khi viết JS trong chuỗi Python: `\n` trong template Python thành **xuống dòng thật**,
-  làm hỏng JS. Dùng chuỗi thô (`r"""`) hoặc tránh escape trong JS.
-- CORS: `api.github.com` trả `access-control-allow-origin: *` cho PUT/POST — nên gọi
-  thẳng từ trang Pages được, **không cần proxy**.
-- Đường lui: nút mở Issue trống. Mục "Up thẳng vào thư mục" đã đóng từ 2026-12-05.
+- Ảnh: Issue điền sẵn `mã-ảnh: <mã>`; tiếng: Issue điền sẵn `mã: <mã>`.
+- Người dùng kéo file vào ô nội dung Issue rồi bấm **Submit new issue**.
+- Tệp đính kèm Issue nằm ngoài lịch sử kho. Bot GitHub Actions tải về, xử lý, chỉ
+  lưu bản cuối vào `docs/assets/`.
+
+Token GitHub **không bắt buộc** để gửi. Token chỉ dùng cho nút **🔄 Kiểm tra**
+(`GET /commits?path=...`) và đổi ảnh bìa (`docs/assets/bia.jpg`). Trang không còn
+`PUT /contents/xuong-inbox/...` hay `xuong-am-inbox/...`; `ghPutAnh` chỉ còn dùng cho
+ảnh bìa (bản cuối).
+
+Nút **🔄 Kiểm tra** mỗi thẻ: `GET /repos/.../commits?path=docs/assets/<scene|ui>/<file>&per_page=1`
+→ nếu có commit thì ảnh **đã vào game**. Hiện ảnh qua
+`raw.githubusercontent.com/<repo>/<sha>/<path>` — ghim theo **sha** nên không bị cache.
+Thư mục suy theo tên file: `bc_`/`vt_`/`nv_` → `docs/assets/scene/`, còn lại → `docs/assets/ui/`.
+
+Trang Xưởng video vẫn có đường tải riêng cho video intro (`xuong-video-inbox/`) và
+ảnh cảnh (`xuong-inbox/`); chưa đổi trong đợt này. Cần chuyển tiếp nếu muốn chặn hẳn.
 
 ### Up ảnh là tự vào game (Xưởng studio, cổng 12001)
 

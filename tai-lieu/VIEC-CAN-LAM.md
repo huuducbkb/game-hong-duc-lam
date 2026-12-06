@@ -2,7 +2,7 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-05** (dọn kho · một nguồn dữ liệu · chặn hộp nhận file thô)
+> Cập nhật lần cuối: **2026-12-05** (dọn kho · chặn hộp nhận · Xưởng gửi qua Issue)
 
 
 ## ✅ XONG 2026-12-05 — Dọn kho và chặn lỗi lặp lại
@@ -21,6 +21,9 @@
 - [x] **Chặn hộp nhận file thô**: `.gitignore` bỏ qua `xuong-inbox/` và
       `xuong-am-inbox/`, chỉ giữ README/.gitkeep; README đóng cách tải trực tiếp,
       chỉ dùng Issue; chỉ lưu bản cuối vào `docs/assets/`.
+- [x] **Xưởng ảnh và Xưởng âm thanh gửi qua Issue**: nút gửi mở Issue điền sẵn mã;
+      không còn `PUT` vào `xuong-inbox`/`xuong-am-inbox`; token chỉ để kiểm tra.
+      Trang Xưởng video vẫn còn đường tải riêng — chưa đổi.
 - [ ] **Dọn 542 MB lịch sử cũ**: chỉ làm được bằng viết lại lịch sử, cần sao lưu và
       đổi mã mọi lần lưu. Chưa làm; chờ sếp chốt.
 

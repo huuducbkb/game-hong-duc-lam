@@ -129,7 +129,7 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
 
 <h1>Xưởng âm thanh</h1>
 <p class="muted">Tiếng nền cho từng cảnh. Chọn cảnh, copy prompt, tạo tiếng bằng công cụ anh
-   thích, rồi tải lên đây — game tự dùng bản của anh.</p>
+   thích, rồi gửi qua Issue — game tự dùng bản của anh.</p>
 
 <div class="tom-tat">
   <b>68 cảnh, mỗi cảnh một file riêng.</b> Mỗi ảnh trong game là một cảnh, có tiếng
@@ -148,13 +148,12 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
     <li>Nhìn <b>ảnh</b> bên cạnh để chắc đúng ngữ cảnh anh cần.</li>
     <li>Copy <b>prompt</b> và dán vào công cụ tạo âm thanh của anh.</li>
     <li>Tải file về máy. <b>Dài bao nhiêu cũng được</b> — 2 phút, 5 phút, không sao.</li>
-    <li>Quay lại đây, <b>chọn file dưới đúng cảnh</b>, bấm <b>📤 Gửi tiếng này</b>.</li>
+    <li>Quay lại đây, bấm <b>📤 Mở Issue để gửi</b> dưới đúng cảnh. Kéo file tiếng
+        vào ô nội dung Issue rồi bấm <b>Submit new issue</b>. Không cần token.</li>
     <li>Bot tự cắt theo <b>độ dài ghi trên cảnh</b>, chuyển mp3, cân âm lượng, rồi ghép vào game.</li>
-    <li><b>Gửi được cả video.</b> Chọn video (mp4, mov, webm…) là trình duyệt tự trích
-    tiếng, nén thành mp3 ngay trên máy anh rồi chỉ gửi đoạn mp3 đó —
-    <b>video không được tải lên</b>, nên không nằm trong repo. Video dưới <b>5 MB</b>;
-    lớn hơn thì giải mã trên điện thoại rất chậm, cắt bớt trước. Video không có tiếng
-    thì báo lỗi ngay, không gửi file rỗng.</li>
+    <li><b>Gửi được cả video.</b> Kéo video (mp4, mov, webm…) vào Issue; bot tự trích
+    tiếng rồi chỉ giữ đoạn mp3. Video gốc nằm ngoài kho. Video dưới <b>25 MB</b>
+    (giới hạn tệp của Issue); lớn hơn thì cắt bớt trước.</li>
   </ol>
 
   <div class="card" style="background:#0e1726;margin:10px 0 0;padding:12px">
@@ -167,15 +166,15 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   <p class="muted" style="margin:10px 0 0">
     Định dạng nhận: <code>mp3</code>, <code>wav</code>, <code>m4a</code>, <code>ogg</code>,
     <code>flac</code>, hoặc video <code>mp4</code>/<code>mov</code>/<code>webm</code>.
-    Gửi thẳng được tới <b>24 MB</b>; lớn hơn thì nén bớt trước. Sau khi
+    Issue nhận tệp tới <b>25 MB</b>; lớn hơn thì nén bớt trước. Sau khi
     gửi, bot tự cắt theo độ dài của cảnh, chuyển về mp3 96 kbps và cân âm lượng về −18 LUFS.
   </p>
 </div>
 
 <div class="ket-noi">
-  <p class="mota" style="margin-bottom:6px"><b>🔑 Kết nối GitHub (làm 1 lần)</b> — cần để trang
-  tự đưa tiếng lên thay anh. Dán token vào đây; token chỉ lưu trong trình duyệt này
-  (<code>localStorage</code>), không gửi đi đâu ngoài GitHub.</p>
+  <p class="mota" style="margin-bottom:6px"><b>🔑 Kết nối GitHub (không bắt buộc)</b> — chỉ
+  cần để bấm <b>🔄 Kiểm tra</b>. Gửi tiếng qua Issue <b>không cần token</b>. Token chỉ lưu
+  trong trình duyệt này (<code>localStorage</code>), không gửi đi đâu ngoài GitHub.</p>
   <input id="gh-token" type="password" autocomplete="off" spellcheck="false"
          placeholder="github_pat_… hoặc ghp_… (quyền: Contents = Read and write)">
   <div class="row">
@@ -187,9 +186,8 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
   <div class="gui-tt" id="gh-tt" hidden></div>
   <p class="muted" style="font-size:12px;margin:8px 0 0">
-    Chưa muốn dùng token? Vẫn còn
-    <a href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-am&amp;title=Ti%E1%BA%BFng%20c%E1%BA%A3nh%20m%E1%BB%9Bi"
-       target="_blank">cách mở Issue rồi kéo file vào</a> — không cần token.
+    Gửi qua Issue là cách chính, không cần token. Nút <b>📤 Mở Issue để gửi</b> có sẵn
+    dưới mỗi cảnh.
   </p>
 </div>
 
@@ -228,15 +226,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="cho_01.mp3" data-ma="cho_01">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -276,15 +268,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="cho_02.mp3" data-ma="cho_02">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -324,15 +310,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="cho_03.mp3" data-ma="cho_03">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -373,15 +353,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tran_lua.mp3" data-ma="tran_lua">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -421,15 +395,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tran_lua_2.mp3" data-ma="tran_lua_2">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -469,15 +437,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tran_lua_3.mp3" data-ma="tran_lua_3">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -517,15 +479,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tran_lua_2_hoi.mp3" data-ma="tran_lua_2_hoi">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -565,15 +521,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tran_lua_3_hoi.mp3" data-ma="tran_lua_3_hoi">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -624,15 +574,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="cong_dong_doi_mat.mp3" data-ma="cong_dong_doi_mat">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -684,15 +628,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="cong_dong_giau.mp3" data-ma="cong_dong_giau">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -744,15 +682,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="cong_dong_toan_luc.mp3" data-ma="cong_dong_toan_luc">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -803,15 +735,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="cong_dong_quyen.mp3" data-ma="cong_dong_quyen">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -863,15 +789,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="cong_dong_hung_ba.mp3" data-ma="cong_dong_hung_ba">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -925,15 +845,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="hoa_truong_cuu.mp3" data-ma="hoa_truong_cuu">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -974,15 +888,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="duong_mon_nui.mp3" data-ma="duong_mon_nui">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1036,15 +944,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="khe_nui_dem.mp3" data-ma="khe_nui_dem">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1096,15 +998,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="khe_nui_chon.mp3" data-ma="khe_nui_chon">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1160,15 +1056,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="san_tap_ngay.mp3" data-ma="san_tap_ngay">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1220,15 +1110,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="san_tap_chen_ep.mp3" data-ma="san_tap_chen_ep">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1281,15 +1165,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="san_tap_cai_lai.mp3" data-ma="san_tap_cai_lai">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1341,15 +1219,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="san_sau_luyen_dem.mp3" data-ma="san_sau_luyen_dem">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1403,15 +1275,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="san_sau_anh_sang.mp3" data-ma="san_sau_anh_sang">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1463,15 +1329,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="san_sau_chon_lai.mp3" data-ma="san_sau_chon_lai">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1526,15 +1386,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="vuon_thuoc_gap.mp3" data-ma="vuon_thuoc_gap">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1584,15 +1438,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="vuon_thuoc_hoi.mp3" data-ma="vuon_thuoc_hoi">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1642,15 +1490,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="vuon_thuoc_im.mp3" data-ma="vuon_thuoc_im">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1706,15 +1548,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="vuon_thuoc_ngoc.mp3" data-ma="vuon_thuoc_ngoc">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1766,15 +1602,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="vuon_thuoc_dem.mp3" data-ma="vuon_thuoc_dem">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1815,15 +1645,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="mieu_hoang.mp3" data-ma="mieu_hoang">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1863,15 +1687,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="mieu_trong.mp3" data-ma="mieu_trong">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1911,15 +1729,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="doat_hop.mp3" data-ma="doat_hop">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1959,15 +1771,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tu_khiem.mp3" data-ma="tu_khiem">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2023,15 +1829,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tan_xa_dem.mp3" data-ma="tan_xa_dem">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2085,15 +1885,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="dem_tap_kich.mp3" data-ma="dem_tap_kich">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2134,15 +1928,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tan_hoang.mp3" data-ma="tan_hoang">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2182,15 +1970,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="binh_minh.mp3" data-ma="binh_minh">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2249,15 +2031,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tan_xa_sang.mp3" data-ma="tan_xa_sang">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2313,15 +2089,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="quan_nuoc.mp3" data-ma="quan_nuoc">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2388,15 +2158,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tan_xa_song_tu.mp3" data-ma="tan_xa_song_tu">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2449,15 +2213,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tan_xa_kho_tu.mp3" data-ma="tan_xa_kho_tu">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2511,15 +2269,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tan_xa_suyt_lo.mp3" data-ma="tan_xa_suyt_lo">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2577,15 +2329,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tan_xa_nghi_dem.mp3" data-ma="tan_xa_nghi_dem">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2625,15 +2371,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="mieu_hoang_nghi_dem.mp3" data-ma="mieu_hoang_nghi_dem">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2690,15 +2430,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tan_xa_dot_pha.mp3" data-ma="tan_xa_dot_pha">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2755,15 +2489,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="mon_phai_tan_hoang.mp3" data-ma="mon_phai_tan_hoang">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2821,15 +2549,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="binh_minh_ngoc_cot.mp3" data-ma="binh_minh_ngoc_cot">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2870,15 +2592,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="dot_pha.mp3" data-ma="dot_pha">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2919,15 +2635,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="do_tam_mieu.mp3" data-ma="do_tam_mieu">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2967,15 +2677,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="kiem_hap.mp3" data-ma="kiem_hap">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -3015,15 +2719,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="kiem_linh.mp3" data-ma="kiem_linh">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -3063,15 +2761,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="kiem_linh_thu.mp3" data-ma="kiem_linh_thu">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -3111,15 +2803,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="kiem_linh_than.mp3" data-ma="kiem_linh_than">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -3159,15 +2845,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="kiem_linh_dieu.mp3" data-ma="kiem_linh_dieu">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -3207,15 +2887,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="kiem_hap_nhan.mp3" data-ma="kiem_hap_nhan">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -3255,15 +2929,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="han_lap.mp3" data-ma="han_lap">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -3303,15 +2971,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="han_lap_2.mp3" data-ma="han_lap_2">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -3366,15 +3028,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="ngoc_cot.mp3" data-ma="ngoc_cot">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -3435,15 +3091,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tuyet_co.mp3" data-ma="tuyet_co">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -3496,15 +3146,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tuyet_co_canh_giac.mp3" data-ma="tuyet_co_canh_giac">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -3562,15 +3206,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tuyet_co_than_phan.mp3" data-ma="tuyet_co_than_phan">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -3625,15 +3263,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tuyet_co_dieu_kien.mp3" data-ma="tuyet_co_dieu_kien">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -3686,15 +3318,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tuyet_co_do_du.mp3" data-ma="tuyet_co_do_du">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -3749,15 +3375,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tuyet_co_khe_uoc.mp3" data-ma="tuyet_co_khe_uoc">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -3811,15 +3431,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="han_lap_gap.mp3" data-ma="han_lap_gap">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -3872,15 +3486,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="han_lap_that.mp3" data-ma="han_lap_that">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -3933,15 +3541,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="han_lap_cuoi_tru.mp3" data-ma="han_lap_cuoi_tru">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -3994,15 +3596,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="han_lap_hoi_nguoc.mp3" data-ma="han_lap_hoi_nguoc">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -4055,15 +3651,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="han_lap_bau_nuoc.mp3" data-ma="han_lap_bau_nuoc">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -4148,7 +3738,6 @@ const GH_REPO = 'huuducbkb/game-hong-duc-lam';
 const GH_BRANCH = 'main';
 const GH_LS = 'xuong_am_gh_token';
 const AM_DIR = 'assets/am/';
-const INBOX = 'xuong-am-inbox';
 
 function ghToken(){ return localStorage.getItem(GH_LS) || ''; }
 
@@ -4292,27 +3881,6 @@ async function ghLaySha(duong){
   return null;
 }
 
-/* Đẩy file lên xuong-am-inbox/<ma>/<file> — thư mục con = mã nhóm, nên workflow
-   gán thẳng không cần đoán. Đặt ở inbox (không phải docs/assets/am) là cố ý:
-   chỉ push vào inbox mới kích hoạt workflow nén + cập nhật trạng thái. */
-async function ghPutFile(duong, b64){
-  const body = {message:`Xưởng âm thanh: thêm ${duong.split('/').slice(-2)[0]}`,
-                 content:b64, branch:GH_BRANCH};
-  const sha = await ghLaySha(duong);
-  if(sha) body.sha = sha;
-  const r = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${duong}`, {
-    method:'PUT',
-    headers:{'Authorization':`Bearer ${ghToken()}`,'Accept':'application/vnd.github+json',
-             'Content-Type':'application/json'},
-    body:JSON.stringify(body)});
-  if(!r.ok){
-    let loi = '';
-    try{ const j = await r.json(); loi = j.message || ''; }catch(e){}
-    throw new Error(`HTTP ${r.status}${loi?' — '+loi:''}`);
-  }
-  return true;
-}
-
 // File y hệt bản đã nằm trong hộp nhận thì đừng gửi lại: GitHub nhận nhưng tạo
 // commit rỗng, không đổi file nào, workflow không chạy (lọc theo đường dẫn) và
 // trang báo xong trong khi tiếng vẫn là bản cũ. Đúng cái làm người dùng tưởng
@@ -4437,68 +4005,21 @@ async function theoDoi(hop, banTruoc){
     + 'Bấm 🔄 Kiểm tra để thử lại, hoặc mở tab Xem trước để biết bot chạy tới đâu.');
 }
 
+function moIssueAm(ma){
+  const q = new URLSearchParams({
+    title: `Tiếng cảnh: ${ma}`,
+    body: `mã: ${ma}\n\nKéo file tiếng vào đây rồi bấm Submit new issue.\n`,
+    labels: 'xuong-am'
+  });
+  window.open(`https://github.com/${GH_REPO}/issues/new?${q}`, '_blank', 'noopener');
+}
+
 async function guiMot(hop){
-  const file = hop.dataset.file;
   const ma = hop.dataset.ma;
-  const inp = hop.querySelector('[data-chon]');
   const tt = hop.querySelector('[data-tt]');
-  const nut = hop.querySelector('[data-gui-kt]');
-  if(!ghToken()){
-    ghHienTT(tt,'warn','⚠️ Chưa kết nối GitHub. Dán token ở mục 🔑 phía trên rồi thử lại.');
-    return;
-  }
-  if(!inp.files || !inp.files.length){
-    ghHienTT(tt,'warn','⚠️ Chưa chọn file. Bấm ô chọn file phía trên.');
-    return;
-  }
-  const f = inp.files[0];
-  nut.disabled = true;
-  let gui = f;
-  let tenGui = file;      // tên trong inbox; bot lấy mã cảnh từ tên thư mục
-  try{
-    if(laVideo(f)){
-      const mbVid = f.size / 1024 / 1024;
-      if(mbVid > TRAN_VIDEO_MB){
-        ghHienTT(tt,'warn',`⚠️ Video ${mbVid.toFixed(1)} MB, quá trần ${TRAN_VIDEO_MB} MB. `
-          + 'Cắt bớt video trên điện thoại rồi chọn lại.');
-        return;
-      }
-      ghHienTT(tt,'muted',`Đang trích tiếng từ <b>${f.name}</b>… Video không được tải lên, `
-        + 'chỉ đoạn tiếng được gửi đi.');
-      const t = await tiengTuVideo(f, GIAY_LAY);
-      gui = new File([t.blob], t.ten, {type:'audio/wav'});
-      tenGui = `${ma}.mp3`;
-      ghHienTT(tt,'muted',`Đã trích ${t.giay.toFixed(1)} giây tiếng. Đang gửi…`);
-    }
-    const mb = gui.size / 1024 / 1024;
-    if(mb > 24){
-      ghHienTT(tt,'warn',`⚠️ File ${mb.toFixed(1)} MB quá lớn để gửi thẳng (trần 24 MB). `
-        + 'Nén lại thành mp3 96 kbps rồi gửi lại — 12 giây ở mức đó chỉ khoảng 0.2 MB.');
-      return;
-    }
-    ghHienTT(tt,'muted',`Đang gửi <b>${gui.name}</b> — ${mb.toFixed(1)} MB… Đừng đóng tab.`);
-    // Chốt bản đang có TRƯỚC khi gửi. Đây là mốc duy nhất để biết bản mới đã
-    // lên trang hay chưa: không có nó thì mọi lần kiểm tra đều thấy "có file"
-    // và báo xong trong khi tiếng vẫn là bản cũ.
-    const banTruoc = await bamHienTai(hop);
-    const b64 = await blobB64(gui);
-    // Gửi lại đúng file đã nằm trong hộp nhận thì GitHub tạo commit rỗng: không
-    // có gì để bot xử lý, workflow không chạy. Báo thẳng thay vì để người dùng
-    // chờ rồi nghe vẫn ra tiếng cũ.
-    if(await tepYHetTrenGithub(`${INBOX}/${ma}/${tenGui}`, await bamTep(gui))){
-      ghHienTT(tt,'warn','⚠️ File này y hệt bản đã gửi trước đó — GitHub không tạo thay đổi nào '
-        + 'nên bot không chạy. Chọn file khác (bản thu mới) rồi gửi lại.');
-      return;
-    }
-    await ghPutFile(`${INBOX}/${ma}/${tenGui}`, b64);
-    ghHienTT(tt,'ok','📤 Đã gửi lên GitHub. Bot sẽ nén và cập nhật trong 1–2 phút — '
-      + `đang chờ bản mới${banTruoc ? ` (bản cũ ${banTruoc})` : ''}.`);
-    theoDoi(hop, banTruoc);
-  }catch(e){
-    ghHienTT(tt,'warn',`⚠️ Gửi lỗi: ${e}`);
-  }finally{
-    nut.disabled = false;
-  }
+  moIssueAm(ma);
+  ghHienTT(tt, 'ok', '📤 Đã mở Issue. Kéo file tiếng vào ô nội dung rồi bấm '
+    + 'Submit new issue. Không cần token.');
 }
 
 /* ================= nối sự kiện + kiểm lúc mở ================= */
@@ -4512,7 +4033,7 @@ function chonFile(hop, f){
   if(!f){
     if(nut) nut.disabled = true;
     if(vung) vung.classList.remove('co-file');
-    if(chu) chu.innerHTML = 'Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small>';
+    if(chu) chu.innerHTML = 'Chạm để chọn file nghe thử<small>không gửi lên kho</small>';
     if(thanh) thanh.hidden = true;
     return;
   }
@@ -4520,17 +4041,17 @@ function chonFile(hop, f){
   if(nut) nut.disabled = false;
   if(vung) vung.classList.add('co-file');
   const vid = laVideo(f);
-  if(chu) chu.innerHTML = `${f.name}<small>${mb.toFixed(1)} MB${vid ? ' — video, sẽ chỉ lấy tiếng' : ''} — bấm 📤 Gửi tiếng này</small>`;
+  if(chu) chu.innerHTML = `${f.name}<small>${mb.toFixed(1)} MB${vid ? ' — video, sẽ chỉ lấy tiếng' : ''} — bấm 📤 Mở Issue để gửi</small>`;
   if(thanh){ thanh.hidden = true; if(ruot) ruot.style.width = '0%'; }
   if(tt){
     if(vid && mb > TRAN_VIDEO_MB){
       ghHienTT(tt,'warn',`⚠️ Video ${mb.toFixed(1)} MB, quá trần ${TRAN_VIDEO_MB} MB. `
         + 'Cắt bớt video rồi chọn lại.');
     }else if(vid){
-      ghHienTT(tt,'muted',`Đã chọn video ${mb.toFixed(1)} MB. Bấm 📤 Gửi tiếng này — `
-        + `trình duyệt sẽ tự trích ${GIAY_LAY} giây tiếng, video không tải lên.`);
+      ghHienTT(tt,'muted',`Đã chọn video ${mb.toFixed(1)} MB. Bấm 📤 Mở Issue để gửi file gốc — `
+        + `bot sẽ tự trích tiếng, video gốc không vào kho.`);
     }else{
-      ghHienTT(tt,'muted','Đã chọn file. Bấm 📤 Gửi tiếng này.');
+      ghHienTT(tt,'muted','Đã chọn file để nghe thử. Bấm 📤 Mở Issue để gửi file gốc.');
     }
   }
 }

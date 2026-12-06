@@ -190,15 +190,9 @@ def the_canh(n, i):
   </div>
 
   <div class="gui" data-gui data-file="{n['file']}" data-ma="{ma}">
-    <label class="tha-am" tabindex="0">
-      <input type="file" data-chon
-             accept="audio/*,video/mp4,video/quicktime,video/webm,video/x-matroska,video/3gpp,video/x-msvideo,video/*,.mp3,.wav,.m4a,.ogg,.flac,.mp4,.mov,.m4v,.webm,.mkv,.avi,.3gp">
-      <span class="tha-am-icon">🎵</span>
-      <span class="tha-am-chu">Chạm để chọn file tiếng<small>hoặc kéo file vào đây</small></span>
-    </label>
-    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
+    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi tiếng này</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -223,8 +217,7 @@ def sinh():
 
     js = io.open(JS, encoding="utf-8").read()
     js = (js.replace("__REPO__", "huuducbkb/game-hong-duc-lam")
-            .replace("__DIR__", DUONG)
-            .replace("__INBOX__", "xuong-am-inbox"))
+            .replace("__DIR__", DUONG))
     return f"""<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -356,7 +349,7 @@ footer{{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
 
 <h1>Xưởng âm thanh</h1>
 <p class="muted">Tiếng nền cho từng cảnh. Chọn cảnh, copy prompt, tạo tiếng bằng công cụ anh
-   thích, rồi tải lên đây — game tự dùng bản của anh.</p>
+   thích, rồi gửi qua Issue — game tự dùng bản của anh.</p>
 
 <div class="tom-tat">
   <b>{so} cảnh, mỗi cảnh một file riêng.</b> Mỗi ảnh trong game là một cảnh, có tiếng
@@ -375,13 +368,12 @@ footer{{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
     <li>Nhìn <b>ảnh</b> bên cạnh để chắc đúng ngữ cảnh anh cần.</li>
     <li>Copy <b>prompt</b> và dán vào công cụ tạo âm thanh của anh.</li>
     <li>Tải file về máy. <b>Dài bao nhiêu cũng được</b> — 2 phút, 5 phút, không sao.</li>
-    <li>Quay lại đây, <b>chọn file dưới đúng cảnh</b>, bấm <b>📤 Gửi tiếng này</b>.</li>
+    <li>Quay lại đây, bấm <b>📤 Mở Issue để gửi</b> dưới đúng cảnh. Kéo file tiếng
+        vào ô nội dung Issue rồi bấm <b>Submit new issue</b>. Không cần token.</li>
     <li>Bot tự cắt theo <b>độ dài ghi trên cảnh</b>, chuyển mp3, cân âm lượng, rồi ghép vào game.</li>
-    <li><b>Gửi được cả video.</b> Chọn video (mp4, mov, webm…) là trình duyệt tự trích
-    tiếng, nén thành mp3 ngay trên máy anh rồi chỉ gửi đoạn mp3 đó —
-    <b>video không được tải lên</b>, nên không nằm trong repo. Video dưới <b>5 MB</b>;
-    lớn hơn thì giải mã trên điện thoại rất chậm, cắt bớt trước. Video không có tiếng
-    thì báo lỗi ngay, không gửi file rỗng.</li>
+    <li><b>Gửi được cả video.</b> Kéo video (mp4, mov, webm…) vào Issue; bot tự trích
+    tiếng rồi chỉ giữ đoạn mp3. Video gốc nằm ngoài kho. Video dưới <b>25 MB</b>
+    (giới hạn tệp của Issue); lớn hơn thì cắt bớt trước.</li>
   </ol>
 
   <div class="card" style="background:#0e1726;margin:10px 0 0;padding:12px">
@@ -394,15 +386,15 @@ footer{{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   <p class="muted" style="margin:10px 0 0">
     Định dạng nhận: <code>mp3</code>, <code>wav</code>, <code>m4a</code>, <code>ogg</code>,
     <code>flac</code>, hoặc video <code>mp4</code>/<code>mov</code>/<code>webm</code>.
-    Gửi thẳng được tới <b>24 MB</b>; lớn hơn thì nén bớt trước. Sau khi
+    Issue nhận tệp tới <b>25 MB</b>; lớn hơn thì nén bớt trước. Sau khi
     gửi, bot tự cắt theo độ dài của cảnh, chuyển về mp3 96 kbps và cân âm lượng về −18 LUFS.
   </p>
 </div>
 
 <div class="ket-noi">
-  <p class="mota" style="margin-bottom:6px"><b>🔑 Kết nối GitHub (làm 1 lần)</b> — cần để trang
-  tự đưa tiếng lên thay anh. Dán token vào đây; token chỉ lưu trong trình duyệt này
-  (<code>localStorage</code>), không gửi đi đâu ngoài GitHub.</p>
+  <p class="mota" style="margin-bottom:6px"><b>🔑 Kết nối GitHub (không bắt buộc)</b> — chỉ
+  cần để bấm <b>🔄 Kiểm tra</b>. Gửi tiếng qua Issue <b>không cần token</b>. Token chỉ lưu
+  trong trình duyệt này (<code>localStorage</code>), không gửi đi đâu ngoài GitHub.</p>
   <input id="gh-token" type="password" autocomplete="off" spellcheck="false"
          placeholder="github_pat_… hoặc ghp_… (quyền: Contents = Read and write)">
   <div class="row">
@@ -414,9 +406,8 @@ footer{{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
   <div class="gui-tt" id="gh-tt" hidden></div>
   <p class="muted" style="font-size:12px;margin:8px 0 0">
-    Chưa muốn dùng token? Vẫn còn
-    <a href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-am&amp;title=Ti%E1%BA%BFng%20c%E1%BA%A3nh%20m%E1%BB%9Bi"
-       target="_blank">cách mở Issue rồi kéo file vào</a> — không cần token.
+    Gửi qua Issue là cách chính, không cần token. Nút <b>📤 Mở Issue để gửi</b> có sẵn
+    dưới mỗi cảnh.
   </p>
 </div>
 

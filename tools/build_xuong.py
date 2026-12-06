@@ -2,7 +2,7 @@
 """Dựng Xưởng ảnh TĨNH cho GitHub Pages: docs/xuong/index.html.
 
 Xưởng tĩnh có: prompt từng ảnh + nút copy + tải .txt, bố cục theo từng chương,
-trạng thái ảnh đã có / còn thiếu, hướng dẫn tải ảnh lên, thư viện ảnh mẫu.
+trạng thái ảnh đã có / còn thiếu, hướng dẫn gửi ảnh qua Issue, thư viện ảnh mẫu.
 
 Chạy: python3 tools/build_xuong.py
 Tự chạy lại trong GitHub Action sau mỗi lần nhận ảnh để cập nhật trạng thái.
@@ -23,7 +23,6 @@ import tools_server as TS  # noqa: E402
 
 REPO = "huuducbkb/game-hong-duc-lam"
 OUT = os.path.join(ROOT, "docs", "xuong", "index.html")
-UPLOAD_URL = f"https://github.com/{REPO}/upload/main/xuong-inbox"
 ISSUE_URL = (f"https://github.com/{REPO}/issues/new"
              "?template=gui-anh-xuong.md&labels=xuong-anh&title=%E1%BA%A2nh%20m%E1%BB%9Bi")
 
@@ -35,11 +34,8 @@ def _gui_url(body: str, tieu_de: str) -> str:
 
 
 def _folder_url(key: str) -> str:
-    """Link mở trang upload GitHub đã trỏ sẵn vào xuong-inbox/<mã>/.
-
-    Kéo ảnh vào đó rồi Commit → bot thấy thư mục con trùng mã nên gán thẳng.
-    """
-    return f"https://github.com/{REPO}/upload/main/xuong-inbox/{key}"
+    """Link mở Issue điền sẵn mã ảnh (tên cũ giữ để không phải sửa chỗ gọi)."""
+    return _gui_url(f"mã-ảnh: {key}\n", f"Ảnh {key}")
 
 
 def _body_nhom(keys: list) -> str:
@@ -66,6 +62,9 @@ def _the_anh(a: dict) -> str:
     sid = "p-" + a["key"].replace("_", "-")
     tid = sid + "-t"
     k = a["key"]
+    issue = _gui_url(
+        f"mã-ảnh: {k}\n\nKéo ảnh vào đây rồi bấm Submit new issue.\n",
+        f"Ảnh {k}")
     return f"""
 <article class="asset{' done' if co else ''}" id="{sid}">
   <header>
@@ -85,14 +84,11 @@ def _the_anh(a: dict) -> str:
     <button class="dl" onclick="taiTxt('{tid}', '{k}.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="{k}" data-file="{a['file']}">
-    <label class="gui-dan" data-key="{k}" tabindex="0"
-           title="Bấm để chọn ảnh trong thư viện ảnh (điện thoại) hoặc dán/kéo thả (máy tính)">
-      <input class="gui-file" type="file" accept="image/*">
-      <span class="gui-nhac">📷 Bấm vào đây để chọn ảnh</span>
-      <img class="gui-xem" alt="" hidden>
-    </label>
+    <a class="gui-dan" href="{H.escape(issue)}" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
     <div class="gui-hang">
-      <button class="gui-gui" type="button" disabled>📤 Gửi ảnh này</button>
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
     </div>
@@ -152,6 +148,13 @@ def _the_phan(phan: dict) -> str:
     tid = pid + "-t"
     gop = H.escape(TS.build_gop_prompt_phan(phan["ma"]))
     than = "\n".join(_the_nhom(n) for n in ds_nhom)
+    if not than.strip():
+        return f"""
+<section class="phan" id="{pid}">
+  <h2>{phan['icon']} {H.escape(phan['ten'])}
+    <span class="dem">đang viết lại</span></h2>
+  <p class="mota">Phần này đang được viết lại. Bộ cảnh cũ đã lưu trữ; chưa có cảnh mới để vẽ.</p>
+</section>"""
     return f"""
 <section class="phan" id="{pid}">
   <h2>{phan['icon']} {H.escape(phan['ten'])}
@@ -217,7 +220,7 @@ def _inbox() -> str:
             f"<td>{H.escape(ten_sach(a))}</td>"
             f"<td class='muted'>{H.escape(', '.join(TS.doan_cua(a['key'])) or '—')}</td>"
             f"<td><a class='dl tm-nho' href='{H.escape(_folder_url(a['key']))}' target='_blank'"
-            f" title='Mở GitHub trỏ sẵn vào xuong-inbox/{H.escape(a['key'])}/'>📁 Up</a></td></tr>"
+            f" title='Mở Issue điền sẵn mã ảnh'>📤 Gửi</a></td></tr>"
             for a in ds)
         khoi.append(f"""
 <div class="inbox-khoi">
@@ -238,7 +241,7 @@ def build() -> str:
         .replace("__DA_CO__", str(tong - con)) \
         .replace("__MUC_LUC__", _muc_luc()).replace("__KHOI__", khoi_html) \
         .replace("__THUVIEN__", _thu_vien()).replace("__INBOX__", _inbox()) \
-        .replace("__UPLOAD__", UPLOAD_URL).replace("__ISSUE__", ISSUE_URL)
+        .replace("__ISSUE__", ISSUE_URL)
 
 
 TEMPLATE = """<!DOCTYPE html>
@@ -337,6 +340,7 @@ button{font-family:inherit;font-size:13.5px;font-weight:600;border:0;border-radi
 .ket-noi button:hover{background:#243757}
 .gui-o{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#0e1726}
 .gui-dan{display:block;position:relative;border:2px dashed var(--line);border-radius:9px;
+  text-decoration:none;color:inherit;
   padding:22px 12px;text-align:center;cursor:pointer;color:var(--muted);font-size:13.5px;
   transition:.15s;-webkit-tap-highlight-color:transparent}
 .gui-dan:hover,.gui-dan.act{border-color:var(--jade);color:var(--jade)}
@@ -389,7 +393,7 @@ summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
 
 <h1>Xưởng ảnh</h1>
 <p class="muted">Hồng Đức Tu Tiên Lộ · đã có <b>__DA_CO__/__TONG__</b> ảnh, còn thiếu
-<b>__CON__</b>. Công việc của bạn: <b>copy prompt → vẽ → chọn ảnh ngay dưới prompt</b>. Phần còn lại tự động.</p>
+<b>__CON__</b>. Công việc của bạn: <b>copy prompt → vẽ → bấm 📤 Mở Issue để gửi ảnh</b>. Phần còn lại tự động.</p>
 
 <h2>⚡ Cách làm — 2 bước</h2>
 <div class="card">
@@ -399,22 +403,19 @@ summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
         Nhớ chọn đúng <b>tỷ lệ</b> ghi trên thẻ.</li>
     <li><b>Vẽ ảnh</b>: nếu thẻ ghi <b>đính kèm ảnh mẫu</b>, tải ảnh mẫu ở mục
         <a href="#thuvien">📚 Thư viện ảnh mẫu</a> và đính kèm để giữ mặt nhân vật.</li>
-    <li><b>Chọn ảnh ngay dưới prompt</b>: vẽ xong, <b>bấm vào ô 📷 ngay dưới prompt</b> của
-        thẻ đó → chọn ảnh trong <b>thư viện ảnh</b> (điện thoại) hoặc hộp chọn file (máy tính).
-        Trên máy tính còn có thể <b>dán Ctrl+V</b> hoặc <b>kéo thả</b> ảnh vào ô.
-        Rồi bấm <b>📤 Gửi ảnh này</b>. Ảnh được nén ngay trên máy bạn rồi tự đưa lên GitHub —
-        <b>không cần mở Issue</b>, hệ thống gán <b>đúng ảnh theo mã trên thẻ, không đoán sai</b>.
-        Trang <b>tự báo khi bot ghép xong</b> và hiện luôn ảnh trong game; muốn xem lại
-        bất cứ lúc nào thì bấm <b>🔄 Kiểm tra</b> trên thẻ — <b>không cần tải lại trang</b>.</li>
+    <li><b>Gửi ảnh</b>: bấm <b>📤 Mở Issue để gửi ảnh</b> ngay dưới prompt. GitHub mở
+        một Issue điền sẵn mã ảnh. <b>Kéo ảnh từ thư viện ảnh vào ô nội dung Issue</b> rồi
+        bấm <b>Submit new issue</b>. Không cần token. Chỉ bản cuối đi vào kho; ảnh thử
+        không đi vào lịch sử. Trang vẫn có nút <b>🔄 Kiểm tra</b> để xem ảnh đã vào game chưa.</li>
   </ol>
   <p class="muted" style="font-size:12.5px">Gửi nhiều ảnh một lúc thì dùng nút
-  <b>📤 Gửi ảnh cho CẢ NHÓM</b> ở đầu mỗi nhóm — dán ảnh <b>đúng thứ tự</b> như danh sách mã.
-  Không cần đổi tên ảnh, không cần gõ gì thêm.</p>
+  <b>📤 Gửi ảnh cho CẢ NHÓM</b> ở đầu mỗi nhóm — kéo ảnh vào Issue <b>đúng thứ tự</b>
+  như danh sách mã. Không cần đổi tên ảnh, không cần gõ gì thêm.</p>
 
   <div class="ket-noi">
-    <p class="mota" style="margin-bottom:6px"><b>🔑 Kết nối GitHub (làm 1 lần)</b> — cần để trang
-    tự đưa ảnh lên thay bạn. Dán token vào đây; token chỉ lưu trong trình duyệt này
-    (<code>localStorage</code>), không gửi đi đâu ngoài GitHub.</p>
+    <p class="mota" style="margin-bottom:6px"><b>🔑 Kết nối GitHub (không bắt buộc)</b> — chỉ
+    cần để bấm <b>🔄 Kiểm tra</b> và đổi ảnh bìa. Gửi ảnh qua Issue <b>không cần token</b>.
+    Token chỉ lưu trong trình duyệt này (<code>localStorage</code>), không gửi đi đâu ngoài GitHub.</p>
     <input id="gh-token" type="password" autocomplete="off" spellcheck="false"
            placeholder="github_pat_… hoặc ghp_… (quyền: Contents = Read and write)">
     <div class="row">
@@ -426,7 +427,7 @@ summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
     <div class="gui-tt" id="gh-tt" hidden></div>
   </div>
 
-  <a class="dl big" href="__ISSUE__" target="_blank">💬 Hoặc mở Issue trống để dán ảnh (cách cũ)</a>
+  <a class="dl big" href="__ISSUE__" target="_blank">💬 Mở Issue trống để dán nhiều ảnh</a>
 
   <div class="ket-noi" style="margin-top:14px">
     <p class="mota" style="margin-bottom:8px"><b>🖼️ Ảnh bìa trang game</b> — tấm ảnh hiện ra đầu tiên
@@ -447,10 +448,10 @@ summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
   </div>
 
   <details>
-    <summary>Cách khác: tải ảnh lên thư mục (nếu bạn thích)</summary>
-    <p class="muted" style="font-size:12.5px">Bấm nút dưới để mở trang upload của GitHub, kéo ảnh vào
-    thư mục <code>xuong-inbox/</code> rồi bấm <b>Commit changes</b>. Hệ thống cũng tự xử lý.</p>
-    <a class="dl big" href="__UPLOAD__" target="_blank">📤 Mở trang tải ảnh lên</a>
+    <summary>Cách cũ đã đóng</summary>
+    <p class="muted" style="font-size:12.5px">Không tải ảnh trực tiếp vào
+    <code>xuong-inbox/</code> nữa. Mỗi lần tải vào thư mục là một lần lưu chứa file thô;
+    xoá ở lần sau không xoá được bản trong lịch sử. Dùng nút <b>📤 Mở Issue</b> ở từng thẻ.</p>
   </details>
 </div>
 
@@ -534,7 +535,7 @@ async function ghLuuToken(){
       return;
     }
     localStorage.setItem(GH_LS,t);
-    ghHienTT(tt,'ok',`✅ Đã kết nối <b>${j.full_name}</b>. Từ giờ dán ảnh vào ô dưới mỗi prompt rồi bấm Gửi là xong.`);
+    ghHienTT(tt,'ok',`✅ Đã kết nối <b>${j.full_name}</b>. Từ giờ bấm 📤 Mở Issue ở mỗi thẻ, kéo ảnh vào Issue là xong.`);
   }catch(e){ ghHienTT(tt,'warn',`⚠️ Lỗi kết nối: ${e}`); }
 }
 
@@ -654,27 +655,6 @@ async function ghPutAnh(duong, b64, thayThe){
   inp.addEventListener('change',()=>{ if(inp.files&&inp.files[0]) gui(inp.files[0]); });
 })();
 
-/* ================= Ô chọn ảnh dưới mỗi prompt ================= */
-/* Ô là <label> bọc <input type=file> phủ toàn ô → chạm là mở thư viện ảnh
-   (điện thoại) hoặc hộp chọn file (máy tính). Kéo-thả do input tự nhận. */
-let O_DANG_CHON=null;   // ô vừa chạm (để Ctrl+V trên máy tính dán đúng ô)
-
-function datAnhVaoO(o, file){
-  if(!file || !file.type.startsWith('image/')) return;
-  const hop=o.parentElement;
-  const xem=o.querySelector('.gui-xem');
-  const nhac=o.querySelector('.gui-nhac');
-  const nut=hop.querySelector('.gui-gui');
-  const tt=hop.querySelector('.gui-tt');
-  o._file=file;
-  const url=URL.createObjectURL(file);
-  xem.src=url; xem.hidden=false;
-  if(nhac) nhac.hidden=true;
-  o.classList.add('act');
-  nut.disabled=false;
-  if(tt){ tt.hidden=true; tt.innerHTML=''; }
-}
-
 /* ---- Kiểm tra ảnh đã vào game chưa (không cần tải lại trang) ---- */
 function thuMucAnh(tenFile){
   return /^(bc_|vt_|nv_)/.test(tenFile) ? 'docs/assets/scene/' : 'docs/assets/ui/';
@@ -730,83 +710,11 @@ async function kiemTraAnh(hop, imLang){
   }
 }
 
-/* Sau khi gửi: tự dò vài lần, không cần bấm gì. */
-async function theoDoiAnh(hop){
-  const tt=hop.querySelector('.gui-tt');
-  for(let lan=1; lan<=10; lan++){
-    await new Promise(r=>setTimeout(r, 15000));
-    const kq=await kiemTraAnh(hop, true);
-    if(kq.co){
-      ghHienTT(tt,'ok','🎉 Bot đã ghép ảnh vào game! (xem ảnh dưới)');
-      return;
-    }
-    if(kq.co===null) return;   // lỗi mạng thì thôi, để người dùng tự bấm
-    if(lan<10) ghHienTT(tt,'muted',
-      `⏳ Bot đang xử lý… tự kiểm tra lại sau 15 giây (lần ${lan}/10). Cứ để trang mở.`);
-  }
-  ghHienTT(tt,'muted','⏳ Lâu hơn thường lệ. Bấm 🔄 Kiểm tra để thử lại.');
-}
-
 function khoiTaoO(){
-  document.querySelectorAll('.gui-dan').forEach(o=>{
-    const hop=o.parentElement;
-    const inp=o.querySelector('input[type=file]');
-    const nut=hop.querySelector('.gui-gui');
-    const kt=hop.querySelector('.gui-kt');
-    // Chạm vào ô: đánh dấu ô này để Ctrl+V dán đúng đây (máy tính).
-    o.addEventListener('click',()=>{ O_DANG_CHON=o; });
-    o.addEventListener('focus',()=>{ O_DANG_CHON=o; });
-    if(inp) inp.addEventListener('change',()=>{ if(inp.files[0]) datAnhVaoO(o,inp.files[0]); });
-    if(nut) nut.addEventListener('click',()=>guiMotAnh(o,nut));
-    if(kt) kt.addEventListener('click',()=>kiemTraAnh(hop, false));
+  document.querySelectorAll('.gui-kt').forEach(kt=>{
+    const hop=kt.closest('.gui-o');
+    if(hop) kt.addEventListener('click',()=>kiemTraAnh(hop,false));
   });
-  // Máy tính: Ctrl+V dán ảnh vào ô vừa chạm.
-  document.addEventListener('paste',e=>{
-    const it=e.clipboardData&&e.clipboardData.items;
-    if(!it) return;
-    let f=null;
-    for(const x of it){ if(x.type.startsWith('image/')){ f=x.getAsFile(); break; } }
-    if(!f) return;
-    const o=O_DANG_CHON || document.querySelector('.gui-dan.act');
-    if(!o) return;
-    e.preventDefault();
-    datAnhVaoO(o,f);
-  });
-}
-
-async function guiMotAnh(o, nut){
-  const key=o.dataset.key;
-  const tt=o.parentElement.querySelector('.gui-tt');
-  const file=o._file;
-  if(!ghToken()){
-    ghHienTT(tt,'warn','⚠️ Chưa kết nối GitHub. Dán token ở mục <b>🔑 Kết nối GitHub</b> phía trên rồi thử lại.');
-    return;
-  }
-  if(!file){ ghHienTT(tt,'warn','⚠️ Chưa có ảnh. Bấm vào ô rồi dán ảnh (Ctrl+V), hoặc kéo thả ảnh vào ô.'); return; }
-  nut.disabled=true;
-  ghHienTT(tt,'muted','Đang nén ảnh…');
-  try{
-    const {blob,duoi}=await ghNenAnh(file);
-    const b64=await blobB64(blob);
-    ghHienTT(tt,'muted',`Đang gửi ảnh (${Math.round(blob.size/1024)} KB)…`);
-    const duong=`xuong-inbox/${key}/${key}.${duoi}`;
-    await ghPutAnh(duong,b64,false);
-    ghHienTT(tt,'ok',`✅ Đã gửi <code>${key}.${duoi}</code>. Đang chờ bot ghép vào game — `+
-      `trang sẽ tự báo khi xong, không cần tải lại.`);
-    o.classList.remove('act');
-    o._file=null;
-    const xem=o.querySelector('.gui-xem'); if(xem){ xem.hidden=true; xem.removeAttribute('src'); }
-    const nhac=o.querySelector('.gui-nhac'); if(nhac) nhac.hidden=false;
-    const inp=o.parentElement.querySelector('input[type=file]'); if(inp) inp.value='';
-    O_DANG_CHON=null;
-    nut.disabled=true;
-    theoDoiAnh(o.parentElement);   // tự dò tới khi ảnh vào game
-    return;
-  }catch(e){
-    ghHienTT(tt,'warn',`⚠️ Không gửi được: ${e}`);
-    nut.disabled=false;
-    return;
-  }
 }
 
 khoiTaoO();
