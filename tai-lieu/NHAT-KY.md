@@ -6,6 +6,36 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-05 · Xưởng video gửi qua Issue + Release, chặn nốt file thô
+
+Sếp chốt: chặn luôn đường tải file thô còn lại ở Xưởng video.
+
+### Đã sửa
+
+- `tools/build_xuong_video.py` — bỏ ô chọn ảnh từng cảnh, ô chọn nhiều ảnh, ô thả
+  video intro và toàn bộ JS `PUT` lên `xuong-inbox/` / `xuong-video-inbox/`.
+  - Mỗi cảnh có **📤 Mở Issue để gửi ảnh**, điền sẵn `mã-ảnh: v01`…`v14`.
+  - Đầu mỗi phần có **📤 Gửi ảnh cho CẢ PHẦN**, điền nhiều dòng `mã-ảnh` đúng thứ tự.
+  - Video intro có **📤 Mở trang tạo Release để gửi video**; `nen-video.yml` tự tải,
+    nén, đưa vào game. File thô nằm trong Release, ngoài lịch sử kho.
+  - Giữ nút **🔄 Kiểm tra**; bỏ mục token vì kiểm tra công khai được.
+- `.gitignore` — chặn `xuong-video-inbox/` như hai hộp nhận kia.
+- `AGENTS.md`, `tai-lieu/VIEC-CAN-LAM.md` — cập nhật quy trình.
+
+### Đo
+
+- `docs/xuong-video/index.html`: **14** nút "Mở Issue để gửi ảnh" + **5** nút gửi cả
+  phần; **0** `input type=file`; **0** chuỗi `upload/main`, `xuong-inbox`,
+  `xuong-video-inbox`; **1** link `releases/new`.
+- 19 link Issue sinh đúng `mã-ảnh` (v01…v14), không trùng, đúng thứ tự từng phần.
+- JS cú pháp **OK**; bấm **🔄 Kiểm tra** ở cảnh v01 trả "Đã lên trang · 99d9d1a".
+- Bấm **📤 Mở Issue** mở đúng Issue `Ảnh trailer v01`, body `mã-ảnh: v01`.
+
+### Ghi chú
+
+- `ghep-video.yml` (đường cắt mảnh cũ) còn trong kho để tham khảo nhưng không còn
+  nút nào trên trang gọi tới. Đường chính thức là Release → `nen-video.yml`.
+
 ## 2026-12-05 · Xưởng ảnh và Xưởng âm thanh gửi qua Issue
 
 Sếp yêu cầu chặn hẳn đường đưa file thô vào kho.
@@ -30,8 +60,8 @@ Sếp yêu cầu chặn hẳn đường đưa file thô vào kho.
 
 ### Chưa làm
 
-- Trang Xưởng video vẫn tải ảnh cảnh vào `xuong-inbox/` và video vào
-  `xuong-video-inbox/`; chưa đổi trong đợt này.
+- ~~Trang Xưởng video vẫn tải ảnh cảnh vào `xuong-inbox/` và video vào
+  `xuong-video-inbox/`; chưa đổi trong đợt này.~~ → **đã làm ở mục trên** (Issue + Release).
 
 ## 2026-12-05 · Chặn hộp nhận file thô, chỉ giữ bản cuối
 

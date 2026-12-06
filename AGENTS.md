@@ -236,8 +236,9 @@ URL cho người dùng: `https://work-1-...` (port 12000) và `https://work-2-..
 
 ### Quy tắc hộp nhận (2026-12-05)
 
-Không đưa file thô vào kho. `xuong-inbox/` và `xuong-am-inbox/` đã bị chặn bởi
-`.gitignore`; chỉ giữ `README.md` và `.gitkeep`. Dùng **Issue** để tải ảnh/tiếng lên:
+Không đưa file thô vào kho. `xuong-inbox/`, `xuong-am-inbox/` và
+`xuong-video-inbox/` đã bị chặn bởi `.gitignore`; chỉ giữ `README.md` và `.gitkeep`.
+Dùng **Issue** để tải ảnh/tiếng lên:
 tệp đính kèm Issue nằm ngoài lịch sử kho. Chỉ bản cuối đã xử lý được lưu vào
 `docs/assets/`. Lý do: mỗi lần thả file vào thư mục tạo một lần lưu chứa file thô;
 xoá ở lần sau không xoá được bản trong lịch sử.
@@ -266,8 +267,9 @@ Nút **🔄 Kiểm tra** mỗi thẻ: `GET /repos/.../commits?path=docs/assets/<
 `raw.githubusercontent.com/<repo>/<sha>/<path>` — ghim theo **sha** nên không bị cache.
 Thư mục suy theo tên file: `bc_`/`vt_`/`nv_` → `docs/assets/scene/`, còn lại → `docs/assets/ui/`.
 
-Trang Xưởng video vẫn có đường tải riêng cho video intro (`xuong-video-inbox/`) và
-ảnh cảnh (`xuong-inbox/`); chưa đổi trong đợt này. Cần chuyển tiếp nếu muốn chặn hẳn.
+Trang Xưởng video cũng không còn ô chọn file. Ảnh trailer (`v01`…`v14`) gửi qua
+Issue điền sẵn `mã-ảnh: <mã>`; video intro gửi qua **Release** (xem mục Xưởng video).
+`xuong-video-inbox/` chỉ còn là đường cũ, đã chặn bằng `.gitignore`.
 
 ### Up ảnh là tự vào game (Xưởng studio, cổng 12001)
 
@@ -819,18 +821,14 @@ Trang `docs/xuong-video/index.html`, dựng bằng `python3 tools/build_xuong_vi
   - `GOI_Y_NHAC` là bộ ba `(mốc, ghi chú Việt cho người dùng, chỉ dẫn Anh cho AI tạo nhạc)`.
 
 **Gửi ảnh từ web (không cần terminal)** — giống Xưởng ảnh:
-- Mỗi thẻ cảnh có ô `📷 Bấm vào đây để chọn ảnh` + nút `📤 Gửi ảnh này` + `🔄 Kiểm tra`.
-  Ảnh nén ngay trên máy (canvas, cạnh dài ≤1920) rồi PUT thẳng lên GitHub qua API.
-- Mục **📤 Gửi cả loạt ảnh** cho chọn nhiều ảnh; khớp cảnh theo **tên file**
-  (`canhTheoTen()` so `CANH[i].f` trước, rồi `includes(mã)`). Ảnh không khớp bị bỏ qua kèm gợi ý.
-- Token GitHub lưu ở `localStorage` khoá `xuong_video_gh_token` (tách khỏi `xuong_gh_token`
-  của Xưởng ảnh để hai trang không giẫm chân nhau).
-- **Đích PUT là `xuong-inbox/<mã>/<mã>.jpg`, KHÔNG phải `docs/assets/video/`** — cố ý:
-  chỉ push vào `xuong-inbox/**` mới kích hoạt `xuong-anh.yml`, mà workflow đó mới là thứ
-  chạy `xuong_tu_dong.py` (resize + đệm khung) rồi dựng lại trang. Đẩy thẳng vào
-  `docs/assets/video/` thì file lên nhưng thẻ cảnh **không** đổi trạng thái.
-- `CANH` trong JS sinh từ `_canh_json()` (`key`/`file`/`ten_en`); chuỗi `</` được thoát
-  thành `<\/` để không cắt sớm khối `<script>`.
+- Mỗi thẻ cảnh có nút **📤 Mở Issue để gửi ảnh**, Issue điền sẵn `mã-ảnh: <mã>`;
+  đầu mỗi phần có nút **📤 Gửi ảnh cho CẢ PHẦN** điền nhiều dòng `mã-ảnh` theo thứ tự.
+- Người dùng kéo ảnh vào Issue rồi **Submit new issue**. `xuong-anh.yml` tải ảnh,
+  `xuong_tu_dong.py` nhận đúng cảnh trailer theo `mã-ảnh`, resize + đệm khung 1080×1920,
+  lưu vào `docs/assets/video/`, rồi dựng lại trang.
+- Không cần token. Nút **🔄 Kiểm tra** dùng `GET /commits?path=docs/assets/video/<file>`
+  không cần đăng nhập, hiện ảnh theo sha.
+- Trang không còn `input type=file`, không còn `PUT /contents/xuong-inbox/...`.
 
 **Chủ đề trailer — ĐỌC KỸ, dễ hiểu sai**: game là **đồng nhân Phàm Nhân Tu Tiên**, nhưng
 nhân vật chính là **người chơi (NV-1)**, KHÔNG phải Hàn Lập. Hàn Lập (NV-4) là **nhân vật
@@ -853,23 +851,15 @@ quota tạm thời — free tier không cấp quyền sinh ảnh), `gemini-3.8-f
 `geminikey`…`geminikey3` đều vậy. Muốn tự động sinh ảnh phải bật billing. Vì thế ảnh hiện do
 người dùng tạo bằng công cụ ngoài rồi úp qua Xưởng.
 
-**Úp video intro vào game** — một đường duy nhất, làm được trên điện thoại:
-thả file vào ô **🎬 Video intro** ở trang Xưởng. Trang cắt thành mảnh 8 MB, đẩy vào
-`xuong-video-inbox/`, rồi `ghep-video.yml` ghép → nén → đưa vào game → dọn inbox.
+**Gửi video intro vào game** — qua **Release**, làm được trên điện thoại:
+trang có nút **📤 Mở trang tạo Release để gửi video**. Người dùng tạo release mới,
+kéo file MP4/MOV/WEBM vào, bấm **Publish release**. `nen-video.yml` tải file mới nhất,
+nén xuống ~14 MB, tạo ảnh bìa, đưa vào `docs/assets/video/intro.mp4`, rồi deploy Pages.
+File thô nằm trong Release, ngoài lịch sử kho.
 
-Vì sao phải chia mảnh (đo thật, không suy đoán):
-- `api.github.com` **có** CORS (`allow-origin: *`), `uploads.github.com` (Release
-  asset) **không có** → trình duyệt không đẩy asset Release được.
-- `POST` asset qua `api.github.com` → 404, không có endpoint đó.
-- Mỗi `PUT` ở `api.github.com` bị trần ~30 MB: 29.1 MB ✅, 42.5 MB → 422 "too large",
-  61.6 MB → 504. Mảnh 8 MB (base64 ~11 MB) nằm dưới trần rất xa.
-
-`ghep-video.yml` chỉ chạy khi thấy `<lô>.json`, mà trang đẩy nó **sau** khi hết mảnh —
-nên không bao giờ ghép file còn thiếu phần. Nó kiểm tra kích thước ghép khớp khai báo,
-kiểm tra ffmpeg đọc được, và **dọn inbox cả khi nén lỗi** (không thì mẩu tin nằm lại,
-mỗi push sau lại fail lại).
-
-Đo thật end-to-end: 61.6 MB → 8 mảnh đẩy 25s → nén 13.8 MB trong 1m54s → HTTP 200.
+Đường cũ `xuong-video-inbox/` + `ghep-video.yml` (trang tự cắt mảnh 8 MB) **đã bỏ khỏi
+giao diện** và `xuong-video-inbox/` bị `.gitignore` chặn. Workflow `ghep-video.yml` còn
+trong kho để tham khảo, không còn nút nào trên trang gọi tới.
 
 
 **Ba màn vào game** — `play.html` đi theo thứ tự: `.bia` (z-index 14) → `.phim-intro` (11)

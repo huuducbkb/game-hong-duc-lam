@@ -39,3 +39,6 @@ xuong-inbox/*
 xuong-am-inbox/*
 !xuong-am-inbox/README.md
 !xuong-am-inbox/.gitkeep
+xuong-video-inbox/*
+!xuong-video-inbox/README.md
+!xuong-video-inbox/.gitkeep
