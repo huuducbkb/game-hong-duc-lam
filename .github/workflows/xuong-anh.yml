@@ -88,7 +88,7 @@ jobs:
         run: |
           git config user.name "xuong-anh-bot"
           git config user.email "xuong-anh-bot@users.noreply.github.com"
-          git add -A assets docs game xuong-inbox
+          git add -A docs game xuong-inbox
           if git diff --cached --quiet; then
             echo "Không có thay đổi để commit."
           else

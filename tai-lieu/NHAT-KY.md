@@ -27,6 +27,15 @@ Sếp yêu cầu: không đưa `xuong-inbox/` và `xuong-am-inbox/` vào kho; ch
 - `docs/assets/am`: **70 tệp**; không có bản trùng tên.
 - Tệp đang dùng khoảng **86 MB**; lịch sử kho **542 MB**.
 
+### Sự cố gặp khi kiểm
+
+- Máy tự động ảnh hỏng ở bước "Commit + đẩy lên main", mã lỗi 128:
+  `fatal: pathspec 'assets' did not match any files`. Nguyên nhân: lệnh cũ còn
+  `git add -A assets docs game xuong-inbox`, nhưng thư mục `assets/` đã bị xoá từ
+  đợt dọn trước. Đây là **lỗi cũ**, không phải cơ chế game và không phải do quy tắc
+  hộp nhận mới. Đã sửa `.github/workflows/xuong-anh.yml` thành
+  `git add -A docs game xuong-inbox`.
+
 ### Chưa làm
 
 - **Chưa xoá bản cũ trong lịch sử.** Xoá tệp đang có không làm giảm 542 MB; muốn giảm
