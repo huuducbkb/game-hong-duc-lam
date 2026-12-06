@@ -143,10 +143,11 @@ Hàn Lập là **tạp dịch đệ tử**, không phải "kẻ lang thang" (`c1
 > **Cách kiểm**: đối chiếu `game/xuat_than.json` + `game/tinh_cach.json`.
 
 ### 15. **Sai giọng nhân vật** so với hồ sơ tính cách
-Hàn Lập: câu ngắn, đều, không đùa, không mỉa, "hỏi là để cân người đối diện".
+Hàn Lập: điềm đạm, xem lợi ích thực tế là trên hết, cẩn thận, không khoe khoang,
+không cuồng sát nhưng cũng không lương thiện. Câu ngắn, đều, không đùa, không mỉa,
+"hỏi là để cân người đối diện".
 Tuyết Cơ: giọng ngọt, thở nhẹ, kéo dài cuối câu, hay trêu, lả lơi có chủ đích kiểu kỹ
-nữ dụ dỗ; khi dạy hoặc chiến đấu mới lạnh, ngắn, dứt khoát. Hồng Trần:
-"đừng tưởng thế", "đừng lấy làm may", không gọi "chủ".
+nữ dụ dỗ; khi dạy hoặc chiến đấu mới lạnh, ngắn, dứt khoát.
 
 > **Cách kiểm**: mở `game/tinh_cach.json`, so `cach_noi` + `kieng`.
 

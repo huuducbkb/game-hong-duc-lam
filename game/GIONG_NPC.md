@@ -12,7 +12,7 @@ Bảng này gồm hai loại: NPC và nhân vật chính (`nvc`). Cả hai đề
 | `tuyet_co` | Tuyết Cơ | **18** | nữ | **ngọt ngào, gợi cảm, lẳng lơ, hay trêu** — giọng thở nhẹ, kéo dài cuối câu, cười cợt như đang đùa; lả lơi có chủ đích kiểu kỹ nữ dụ dỗ, không buông thả. Khi nổi giận hoặc nghiêm túc thì ngọt mà lạnh, mất hẳn vẻ trêu đùa. | 我先问你——你是谁？ |
 | `nvc` | Nhân vật chính (người chơi) | **16** | nam | **trầm ấm, nghe dễ chịu** — không lạnh, không khoe, nói chậm vừa. Đây là giọng người chơi nghe suốt chương, phải cùng một người ở mọi cảnh. | 多谢前辈。 |
 | `kiem_linh` | Kiếm Linh (Hồng Trần) | **30** | nam | trầm, trững trạc, phẳng, băng giá, rõ, hơi vang ma quái | 若我想杀你，你碰到盒子的那一刻就已经死了。 |
-| `han_lap` | Hàn Lập | **18** | nam | trẻ nhưng lạnh lùng, trầm, đều, không vội, phẳng lì | 今晚谁都有秘密。我不问你，你也别问我。 |
+| `han_lap` | Hàn Lập | **18** | nam | điềm đạm, trầm, đều, không vội, phẳng lì, ít lộ cảm xúc | 今晚谁都有秘密。我不问你，你也别问我。 |
 | `do_tam` | Đỗ Tam | ~40 | nam | khàn, thô, lớn, chậm, có mối đe dọa dưới | 又来一只老鼠。 |
 | `mac_dai_phu` | Mạc Đại Phu | ~60 | nam | già, khàn nhẹ, chậm rãi, điềm tĩnh | 你…和他们不一样。 |
 | `he_thong` | Hệ thống | — | máy | vô cảm, đều như máy, không ngữ điệu | — |

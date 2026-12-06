@@ -6,6 +6,31 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-06 · Hàn Lập: điềm đạm, lợi ích trên hết; bỏ hồ sơ Mạc Đại Phu + Kiếm Linh
+
+Sếp chốt Hàn Lập **điềm đạm**, xem **lợi ích thực tế là trên hết**, **cẩn thận**,
+**không khoe khoang**; **không phải kẻ cuồng sát**, nhưng **cũng không phải người lương
+thiện**. Đồng thời bỏ hồ sơ tính cách của **Mạc Đại Phu** và **Kiếm Linh (Hồng Trần)**
+vì đã bỏ nhóm tán tu.
+
+### Đã sửa
+
+- `game/tinh_cach.json` — Hàn Lập: 7 tính cách, 5 cách nói, 5 câu cửa miệng; xoá hẳn
+  hồ sơ Mạc Đại Phu và Hồng Trần. Còn lại **2 hồ sơ**: Hàn Lập, Tuyết Cơ.
+- `docs/game/du-lieu/tinh_cach.json` — bản web, chép lại bằng `tools/dong_bo_du_lieu.py`.
+- `game/GIONG_NPC.md` — Hàn Lập đổi từ “lạnh lùng” sang “điềm đạm, ít lộ cảm xúc”;
+  giữ bảng giọng cũ cho Mạc Đại Phu / Kiếm Linh để không làm hỏng cảnh cũ.
+- `AGENTS.md` — thêm hồ sơ Hàn Lập và ghi chú đã bỏ hai hồ sơ kia.
+- `tai-lieu/20-TIEU-CHI.md` — tiêu chí 15 bỏ câu Hồng Trần, thêm mô tả Hàn Lập mới.
+- `game/_test_api.py` — kỳ vọng còn **2 hồ sơ**, bỏ kiểm Hồng Trần.
+
+### Đo
+
+- `python3 -m json.tool game/tinh_cach.json` **OK**; `tools/dong_bo_du_lieu.py --check`
+  báo **đã đồng bộ**.
+- `node game/_test_engine.js` **255/255**; `python3 game/_test_api.py` **440/440**.
+- Không sửa Chương 2; sếp tự sửa cốt truyện.
+
 ## 2026-12-06 · Chốt hồ sơ Tuyết Cơ: lẳng lơ, đùa giỡn, ngọt ngào ma mị
 
 Sếp chốt Tuyết Cơ là **yêu nữ Hợp Hoan Tông**, không phải cô giáo lạnh: giọng ngọt,

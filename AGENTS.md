@@ -93,6 +93,18 @@ Người dùng chốt: Tuyết Cơ là **yêu nữ Hợp Hoan Tông**, không ph
 - **Không tự sửa lại Chương 2:** người dùng tự sửa cốt truyện. Chỉ áp dụng hồ sơ này
   cho chương mới. Nếu chương mới viết Tuyết Cơ lạnh như cô giáo suốt cảnh → sai hồ sơ.
 
+## 🧠 HỒ SƠ NHÂN VẬT — HÀN LẬP (chốt 2026-12-06)
+
+Hàn Lập **điềm đạm**, xem **lợi ích thực tế là trên hết**, **cẩn thận**, **không khoe
+khoang**. Hắn **không phải kẻ cuồng sát**, nhưng **cũng không phải người lương thiện**:
+không giết vô cớ, nhưng cần thì ra tay, không thương hại kẻ đáng ngờ. Nói ngắn, đều,
+không đùa; thuyết phục bằng lợi ích và rủi ro, không bằng đạo lý.
+
+Nguồn chuẩn: `game/tinh_cach.json`. Đã xoá hồ sơ **Mạc Đại Phu** và **Kiếm Linh
+(Hồng Trần)** khỏi `tinh_cach.json` theo yêu cầu bỏ nhóm tán tu; đừng dùng lại hồ sơ cũ.
+Bảng giọng trong `game/GIONG_NPC.md` vẫn giữ cho các cảnh cũ, nhưng không cấp tính cách
+mới cho hai nhân vật này.
+
 ## 🛑 HỎI TRƯỚC KHI LÀM — luật bắt buộc, mọi phiên
 
 **Không tự quyết thiết kế thay người dùng. Thấy việc cần làm mà chưa có ý người dùng thì

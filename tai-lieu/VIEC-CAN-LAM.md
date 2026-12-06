@@ -2,7 +2,19 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-06** (chốt hồ sơ Tuyết Cơ · link thử Chương 2 hạn 5 ngày · dọn kho · thêm thoại Chương 2)
+> Cập nhật lần cuối: **2026-12-06** (chốt hồ sơ Hàn Lập + Tuyết Cơ · bỏ hồ sơ Mạc Đại Phu/Kiếm Linh · link thử Chương 2 hạn 5 ngày · dọn kho)
+
+## ✅ XONG 2026-12-06 — Hàn Lập + bỏ hồ sơ Mạc Đại Phu/Kiếm Linh
+
+- [x] `game/tinh_cach.json` — Hàn Lập: điềm đạm, lợi ích trên hết, cẩn thận, không khoe
+      khoang, không cuồng sát nhưng không lương thiện. 7 tính cách, 5 cách nói.
+- [x] Xoá hồ sơ **Mạc Đại Phu** và **Hồng Trần (Kiếm Linh)**; còn 2 hồ sơ.
+- [x] `game/GIONG_NPC.md` — Hàn Lập “điềm đạm, ít lộ cảm xúc”; giữ giọng cũ cho cảnh cũ.
+- [x] `AGENTS.md` + `tai-lieu/20-TIEU-CHI.md` — ghi hồ sơ mới, bỏ câu Hồng Trần.
+- [x] `game/_test_api.py` — kỳ vọng 2 hồ sơ, bỏ kiểm Hồng Trần.
+- [x] `docs/game/du-lieu/tinh_cach.json` — đồng bộ; `tools/dong_bo_du_lieu.py --check` OK.
+- [x] Giữ nguyên Chương 2; sếp tự sửa cốt truyện.
+- [x] Test: JS **255/255**, API **440/440**.
 
 ## ✅ XONG 2026-12-06 — Chốt hồ sơ Tuyết Cơ
 

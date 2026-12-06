@@ -823,13 +823,13 @@ check("khoá cache tách theo quan hệ",
 check("khoá cache không có NPC vẫn ổn định",
       _AI._khoa_cache("ke", "", ()) == _AI._khoa_cache("ke", "", ()), True)
 
-# Hồ sơ tính cách phải có đủ bốn nhân vật trong truyện, và đủ trường bắt buộc.
+# Hồ sơ tính cách chỉ còn hai nhân vật đang dùng; Mạc Đại Phu và Kiếm Linh đã bỏ.
 _ho_so = {n["ten"]: n for n in _E2.load_tinh_cach()["nhan_vat"]}
-check("hồ sơ tính cách có đủ 4 NPC", sorted(_ho_so), ["Hàn Lập", "Hồng Trần", "Mạc Đại Phu", "Tuyết Cơ"])
+check("hồ sơ tính cách có đủ 2 NPC", sorted(_ho_so), ["Hàn Lập", "Tuyết Cơ"])
 check("mỗi hồ sơ có tính cách và cách nói",
       [t for t, n in _ho_so.items() if not n.get("tinh_cach") or not n.get("cach_noi")], [])
-check("hai bạn đồng hành có giọng tri kỷ riêng",
-      [t for t in ("Tuyết Cơ", "Hồng Trần") if not _ho_so[t].get("theo_quan_he", {}).get("tri kỷ")], [])
+check("Tuyết Cơ có giọng tri kỷ riêng",
+      _ho_so["Tuyết Cơ"].get("theo_quan_he", {}).get("tri kỷ") is not None, True)
 
 print("\n=== L. Giữ lối rẽ bạn và thù, nhưng mở bằng LỰA CHỌN ===")
 # Sếp chốt: hai kết cục bạn/thù vẫn giữ, nhưng không còn khoá theo điểm số —
@@ -1011,8 +1011,7 @@ if not co_chuong_du(2):
     bo_qua_do("R — bạn đồng hành chương 2")
 else:
     print("\n=== R. Bạn đồng hành phải có mặt ngay khi mở đoạn đầu Chương 2 ===")
-    for _nhom_r, _doan_r, _ten_r in (("mon_phai", "c2_p01", "Hồng Trần"),
-                                      ("mon_phai", "c2_p01", "Tuyết Cơ")):
+    for _nhom_r, _doan_r, _ten_r in (("mon_phai", "c2_p01", "Tuyết Cơ"),):
         _st5 = _E2.trang_thai_moi("T", "", _nhom_r)
         _st5["ket_thuc"] = True  # dựng thẳng cảnh chương 2, không chơi chương 1
         _E2.sang_chuong(_st5, 2)
