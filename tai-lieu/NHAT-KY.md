@@ -6,6 +6,24 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-06 · Thay đoạn `c2_p11`: đòn kết liễu, thêm dư chấn
+
+Sếp đưa bản mới cho đoạn kết liễu tên cầm đầu hắc y ở khe núi. Bản mới thêm cảm giác
+vết thương, góc nhìn của kẻ trúng đòn, dư chấn sau trận và chi tiết nhìn cái xác trẻ.
+
+### Đã sửa
+
+- `game/chapters/chuong2.json` — thay `ke` của `c2_p11`; giữ `id`, `npc`, `lua_chon`,
+  `hinh_anh`.
+- `docs/game/du-lieu/chuong2.json` — bản web, đồng bộ lại.
+
+### Đo
+
+- Bản cũ **1.177 ký tự** → bản mới **3.698 ký tự**, **17 đoạn**.
+- `tools/dong_bo_du_lieu.py --check` báo **đã đồng bộ**; JSON hợp lệ.
+- Lựa chọn duy nhất `c2_p12` vẫn giữ nguyên.
+- `node game/_test_engine.js` **255/255**; `python3 game/_test_api.py` **440/440**.
+
 ## 2026-12-06 · Thay lại `c2_p02a` sau khi bản main có bản cũ
 
 Sau commit `a2daf14`, bản `main` có thêm các sửa của sếp ở Chương 1 và Chương 2. Trong
