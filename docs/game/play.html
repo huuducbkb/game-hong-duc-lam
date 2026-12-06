@@ -592,6 +592,22 @@ body{
   background:transparent;border:1px solid var(--edge);border-radius:50%;cursor:pointer}
 .caidat .x:active{background:rgba(40,34,26,.08)}
 
+/* ---------- SỬA ĐOẠN TRUYỆN ---------- */
+.sua-doan{display:flex;justify-content:flex-end;margin:-2px 0 8px}
+.sua-doan button{font-family:var(--serif);font-size:11px;letter-spacing:.55px;
+  color:var(--ink-faint);background:rgba(255,253,246,.55);border:1px solid var(--edge);
+  border-radius:99px;padding:6px 11px;min-height:28px;cursor:pointer;
+  touch-action:manipulation}
+.sua-doan button:active{background:rgba(40,34,26,.08)}
+.sua-doan button.co-sua{color:var(--seal);border-color:rgba(168,53,42,.35)}
+#suaDoan .card{max-width:760px}
+#suaDoanText{width:100%;min-height:46vh;font-family:var(--serif);font-size:14.5px;
+  line-height:1.65;color:var(--ink);background:rgba(255,255,255,.75);
+  border:1px solid var(--edge);border-radius:10px;padding:12px;resize:vertical}
+#suaDoan .hang{flex-wrap:wrap}
+#suaDoan .hang button{flex:1 1 40%}
+#suaDoan #luuSuaDoan{background:var(--seal);color:#fdf9ef;border:0}
+
 /* --- bảng thông tin cơ duyên --- */
 .coduyen{position:fixed;inset:0;z-index:12;display:none;align-items:center;justify-content:center;
   padding:20px;background:rgba(30,26,20,.55)}
@@ -986,6 +1002,24 @@ body{
       <b>Lấy key ở đâu?</b> Vào
       <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>
       → đăng nhập Google → “Create API key” → dán vào ô trên. Miễn phí.
+    </div>
+  </div>
+</div>
+
+<!-- SỬA ĐOẠN: dán đè toàn bộ đoạn đang đọc -->
+<div class="caidat" id="suaDoan" role="dialog" aria-modal="true" aria-label="Sửa đoạn">
+  <div class="card">
+    <button class="x" id="closeSuaDoan" title="Đóng" aria-label="Đóng">✕</button>
+    <h2>✎ Sửa đoạn</h2>
+    <div class="cap" id="suaDoanCap">—</div>
+    <textarea id="suaDoanText" rows="16" spellcheck="false"
+              placeholder="Dán toàn bộ đoạn văn đã chỉnh sửa vào đây…"></textarea>
+    <div class="note">Bản sửa lưu trong trình duyệt này và được ưu tiên hơn bản gốc.
+      File save xuất ra cũng mang theo các đoạn đã sửa.</div>
+    <div class="hang">
+      <button id="luuSuaDoan">Lưu đoạn</button>
+      <button id="huySuaDoan">Hủy</button>
+      <button id="xoaSuaDoan">Về bản gốc</button>
     </div>
   </div>
 </div>
@@ -2217,7 +2251,10 @@ let coAI = false;      // key Gemini nhập + gọi được
 let keAI = true;       // AI kể lại đoạn truyện; nhớ trong localStorage
 let st = null;         // trạng thái game (Engine)
 let lichSu = [];       // ngăn xếp trạng thái để lùi
+let kqGocHienTai = null; // payload gốc của đoạn đang hiện (trước bản sửa)
+let kqHienTai = null;    // payload đang hiện (đã áp bản sửa nếu có)
 const KHOA_PHIEN = "hdttl_phien";
+const KHOA_SUA_DOAN = "hdttl_sua_doan";
 const GIOI_HAN_LICH_SU = 40;
 
 const idx = ["壹","貳","叁","肆","伍","陸","柒","捌"];
@@ -2234,6 +2271,42 @@ function docPhien() {
     const raw = localStorage.getItem(KHOA_PHIEN);
     return raw ? JSON.parse(raw) : null;
   } catch (e) { return null; }
+}
+
+// ---------------------------------------------------------- bản sửa đoạn
+// Lưu theo cặp chương + id đoạn, không theo vị trí hiển thị. Nhờ vậy bản sửa
+// vẫn đúng khi người chơi quay lại đoạn cũ bằng nút Lùi hoặc mở lại save.
+function docTatCaBanSua() {
+  try {
+    const o = JSON.parse(localStorage.getItem(KHOA_SUA_DOAN) || "{}");
+    return o && typeof o === "object" && !Array.isArray(o) ? o : {};
+  } catch (e) { return {}; }
+}
+function khoaBanSua(chuong, doanId) {
+  return String(chuong) + ":" + String(doanId);
+}
+function layBanSua(chuong, doanId) {
+  if (!chuong || !doanId) return null;
+  const o = docTatCaBanSua();
+  const v = o[khoaBanSua(chuong, doanId)];
+  return typeof v === "string" ? v : null;
+}
+function ghiBanSua(chuong, doanId, text) {
+  const o = docTatCaBanSua();
+  o[khoaBanSua(chuong, doanId)] = text;
+  try {
+    localStorage.setItem(KHOA_SUA_DOAN, JSON.stringify(o));
+    return true;
+  } catch (e) { return false; }
+}
+function xoaBanSua(chuong, doanId) {
+  const o = docTatCaBanSua();
+  delete o[khoaBanSua(chuong, doanId)];
+  try { localStorage.setItem(KHOA_SUA_DOAN, JSON.stringify(o)); } catch (e) {}
+}
+function ghiTatCaBanSua(o) {
+  if (!o || typeof o !== "object" || Array.isArray(o)) return;
+  try { localStorage.setItem(KHOA_SUA_DOAN, JSON.stringify(o)); } catch (e) {}
 }
 
 // ---------------------------------------------------------- nút AI kể
@@ -2256,6 +2329,8 @@ function doiKeAI() {
 // ---------------------------------------------------------- kể lại bằng AI
 async function keBangAI(kq) {
   if (!keAI || !coAI || !kq || kq.ket_thuc || !kq.ke) return kq;
+  // Đoạn đã có bản sửa thì hiển thị đúng bản sửa, không gọi AI viết đè.
+  if (layBanSua(kq.chuong, kq.doan_id) !== null) return kq;
   try {
     const moi = await AI.ke_lai_tien_hiep(kq.ke, kq.boi_canh || "",
                                           kq.hanh_dong || "",
@@ -2303,6 +2378,49 @@ function hienThiAnh(kq) {
   cap.textContent = kq.boi_canh || "";
   if (typeof doiCanhTieng === "function") doiCanhTieng(ten);
 }
+// ---------------------------------------------------------- sửa đoạn tại chỗ
+function moSuaDoan() {
+  if (!kqHienTai || !kqHienTai.doan_id) return;
+  const hop = document.getElementById("suaDoan");
+  const o = document.getElementById("suaDoanText");
+  const cap = document.getElementById("suaDoanCap");
+  if (!hop || !o) return;
+  o.value = kqHienTai.ke || "";
+  if (cap) {
+    cap.textContent = "Chương " + kqHienTai.chuong + " · " + (kqHienTai.hoi || kqHienTai.doan_id);
+  }
+  hop.style.display = "flex";
+  setTimeout(() => o.focus(), 30);
+}
+function dongSuaDoan() {
+  const hop = document.getElementById("suaDoan");
+  if (hop) hop.style.display = "none";
+}
+function luuSuaDoanHienTai() {
+  if (!kqHienTai || !kqHienTai.doan_id) return;
+  const o = document.getElementById("suaDoanText");
+  const text = (o ? o.value : "").replace(/\r\n/g, "\n").trim();
+  if (!text) {
+    alert("Đoạn văn đang trống. Dán nội dung rồi hãy lưu.");
+    if (o) o.focus();
+    return;
+  }
+  if (!ghiBanSua(kqHienTai.chuong, kqHienTai.doan_id, text)) {
+    alert("Trình duyệt không cho lưu (có thể đang ở chế độ riêng tư hoặc hết chỗ). " +
+          "Đoạn vẫn được hiện trong phiên này nhưng sẽ mất khi tải lại.");
+    kqGocHienTai = Object.assign({}, kqGocHienTai, { ke: text, ke_ai: false });
+  }
+  dongSuaDoan();
+  if (kqGocHienTai) hienThi(kqGocHienTai);
+}
+function xoaSuaDoanHienTai() {
+  if (!kqHienTai || !kqHienTai.doan_id) return;
+  if (!confirm("Xoá bản sửa của đoạn này và quay về bản gốc?")) return;
+  xoaBanSua(kqHienTai.chuong, kqHienTai.doan_id);
+  dongSuaDoan();
+  if (kqGocHienTai) hienThi(kqGocHienTai);
+}
+
 function hienThi(kq) {
   if (typeof xoaBaoDangKe === "function") xoaBaoDangKe();
   if (kq && !kq.loi) keTieng("lat");
@@ -2318,6 +2436,12 @@ function hienThi(kq) {
     }
     return;
   }
+  kqGocHienTai = kq;
+  if (kq && kq.doan_id) {
+    const sua = layBanSua(kq.chuong, kq.doan_id);
+    if (sua !== null) kq = Object.assign({}, kq, { ke: sua, ke_ai: false });
+  }
+  kqHienTai = kq;
   const tb0 = document.getElementById("loiGiuaVan");
   if (tb0) { tb0.style.display = "none"; tb0.textContent = ""; }
   $("#setup").style.display = "none";
@@ -2328,10 +2452,17 @@ function hienThi(kq) {
   if (kq.thong_bao && kq.thong_bao.length) {
     html += '<div class="tbao">' + kq.thong_bao.map(t => "<span>" + esc(t) + "</span>").join("") + "</div>";
   }
+  const coSua = kq.doan_id && layBanSua(kq.chuong, kq.doan_id) !== null;
+  html += '<div class="sua-doan"><button type="button" id="nutSuaDoan"' +
+          (coSua ? ' class="co-sua"' : '') +
+          ' title="Sửa đoạn này — bản sửa lưu trong trình duyệt">' +
+          (coSua ? "✎ Đã sửa" : "✎ Sửa đoạn") + "</button></div>";
   if (kq.ke_ai) html += '<div class="ke-ai-nhan">✦ AI kể lại theo văn phong tiên hiệp</div>';
   const doan = (kq.ke || "").split(/\n\n+/).map(p => "<p>" + dinhDang(p) + "</p>").join("");
   hienThiAnh(kq);
   $("#storyBody").innerHTML = html + doan;
+  const nutSua = document.getElementById("nutSuaDoan");
+  if (nutSua) nutSua.onclick = moSuaDoan;
   $("#story").scrollTop = 0;
 
   const nav = $("#choices");
@@ -3530,7 +3661,12 @@ gan("#moTuLuyen", "onclick", tlMo);
 function xuatSave() {
   if (!st) return;
   try {
-    const goi = { phien_ban: 1, luc: new Date().toISOString(), st };
+    const goi = {
+      phien_ban: 1,
+      luc: new Date().toISOString(),
+      st,
+      sua_doan: docTatCaBanSua(),
+    };
     const blob = new Blob([JSON.stringify(goi, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     const ten = (st.ten_nhan_vat || "nhan-vat").replace(/[^\p{L}0-9 _-]/gu, "").trim() || "nhan-vat";
@@ -3561,6 +3697,7 @@ function nhapSaveTep(f) {
       return;
     }
     st = moi;
+    if (goi && goi.sua_doan) ghiTatCaBanSua(goi.sua_doan);
     lichSu = [];
     luuPhien();
     tlDong();
@@ -3586,6 +3723,11 @@ gan("#guiTuDo", "onclick", tuDo);
 gan("#nutKeAI", "onclick", () => { keTieng("bam"); doiKeAI(); });
 gan("#openCaiDat", "onclick", moCaiDat);
 gan("#closeCaiDat", "onclick", dongCaiDat);
+gan("#closeSuaDoan", "onclick", dongSuaDoan);
+gan("#huySuaDoan", "onclick", dongSuaDoan);
+gan("#luuSuaDoan", "onclick", luuSuaDoanHienTai);
+gan("#xoaSuaDoan", "onclick", xoaSuaDoanHienTai);
+gan("#suaDoan", "onclick", e => { if (e.target.id === "suaDoan") dongSuaDoan(); });
 gan("#closeCoDuyen", "onclick", dongCoDuyen);
 gan("#closeVatPham", "onclick", () => $("#vatPham").classList.remove("mo"));
 gan("#vatPham", "onclick", e => {
@@ -3608,7 +3750,7 @@ gan("#closeSys", "onclick", dong);
 scrim.onclick = dong;
 document.addEventListener("keydown", e => { if (e.key === "Escape") {
   if (typeof tlDangMo !== "undefined" && tlDangMo) { tlDong(); return; }
-  dong(); dongCaiDat(); dongCoDuyen(); dongAnhLon();
+  dong(); dongCaiDat(); dongSuaDoan(); dongCoDuyen(); dongAnhLon();
 } });
 
 document.querySelectorAll("#tabsBar .tab").forEach(t => t.onclick = () => {

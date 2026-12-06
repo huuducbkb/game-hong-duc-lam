@@ -2,7 +2,19 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-06** (thay đoạn `c2_p02a` · hồ sơ Hàn Lập + Tuyết Cơ · bỏ hồ sơ Mạc Đại Phu/Kiếm Linh · link thử Chương 2)
+> Cập nhật lần cuối: **2026-12-06** (nút sửa đoạn trong game · thay đoạn `c2_p11` · hồ sơ Hàn Lập + Tuyết Cơ · link thử Chương 2)
+
+## ✅ XONG 2026-12-06 — Nút sửa đoạn trong game
+
+- [x] `docs/game/play.html` — mỗi cảnh có nút nhỏ **✎ Sửa đoạn**; mở hộp thoại
+      hiện sẵn toàn bộ đoạn, dán đè rồi **Lưu đoạn**.
+- [x] Bản sửa lưu `localStorage` khoá `hdttl_sua_doan` theo `chuong:doan_id`;
+      tải lại trang vẫn còn, nút đổi thành **✎ Đã sửa**.
+- [x] `hienThi()` áp bản sửa sau AI; `keBangAI()` bỏ qua đoạn đã sửa.
+- [x] Có **Về bản gốc** để xoá bản sửa của đúng đoạn đó.
+- [x] Xuất file save mang `sua_doan`; nhập file save khôi phục lại.
+- [x] `AGENTS.md` ghi quy ước; không sửa JSON nguồn (bản sửa chỉ trên máy).
+- [x] Test: JS **255/255**, API **440/440**; thử lưu/tải lại/xoá trên trình duyệt thật.
 
 ## ✅ XONG 2026-12-06 — Thay đoạn `c2_p11`
 

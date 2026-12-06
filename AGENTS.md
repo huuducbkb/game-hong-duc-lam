@@ -1087,6 +1087,20 @@ và phải hiện trạng thái cho người dùng thấy. Đừng chỉ đọc 
 - `ghLuuToken()` dùng `|| ghToken()`: bấm Lưu khi ô trống thì kiểm tra lại token cũ,
   không báo oan "chưa dán token"
 
+### Bản sửa đoạn của người dùng — localStorage `hdttl_sua_doan`
+
+Sếp đọc game và muốn tự sửa từng đoạn, không nhờ agent mỗi lần. Nút **✎ Sửa đoạn**
+trên mỗi cảnh mở hộp dán đè toàn bộ đoạn; lưu vào `localStorage` khoá
+`hdttl_sua_doan`, dạng `{ "chuong:doan_id": "văn bản" }`.
+
+- `hienThi()` áp bản sửa **sau** AI kể, nên AI không ghi đè.
+- `keBangAI()` bỏ qua đoạn đã có bản sửa (khỏi tốn lượt gọi AI).
+- Nút đổi thành **✎ Đã sửa**; "Về bản gốc" xoá đúng một khoá.
+- Xuất file save mang theo `sua_doan`; nhập file cũ không có trường này thì giữ
+  nguyên bản sửa đang có.
+- Đây là bản sửa **trên máy người chơi**, không sửa `game/chapters/*.json`.
+  Muốn đổi cốt truyện cho mọi người thì vẫn phải sửa JSON nguồn.
+
 Đã đo 7 tình huống bằng trình duyệt thật (có chặn `api.github.com` để giả lập):
 chưa có token, vừa lưu, tải lại trang, bấm Lưu khi ô trống, token hết hạn, mất mạng,
 bấm Quên token. Cả 7 đúng.

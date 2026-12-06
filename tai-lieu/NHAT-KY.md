@@ -6,6 +6,35 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-06 · Nút sửa đoạn ngay trong game
+
+Sếp đọc game, thấy đoạn không đúng ý thì phải nhờ agent sửa, bất tiện. Thêm nút
+**✎ Sửa đoạn** trên mỗi cảnh: bấm vào, hộp thoại hiện sẵn toàn bộ đoạn đang đọc,
+sếp dán đè bản đã chỉnh rồi bấm **Lưu đoạn**. Bản sửa được ưu tiên hơn bản gốc
+và còn nguyên sau khi tải lại trang.
+
+### Đã sửa
+
+- `docs/game/play.html` — thêm nút nhỏ `✎ Sửa đoạn` / `✎ Đã sửa`, hộp thoại
+  `#suaDoan`, textarea dán đè, nút Lưu / Hủy / Về bản gốc.
+- Bản sửa lưu ở `localStorage` khoá `hdttl_sua_doan`, dạng
+  `{ "chuong:doan_id": "văn bản" }`.
+- `hienThi()` áp bản sửa **sau** AI kể; `keBangAI()` bỏ qua đoạn đã sửa để AI
+  không ghi đè và khỏi tốn lượt gọi.
+- `xuatSave()` mang thêm `sua_doan`; `nhapSaveTep()` nạp lại nếu file có trường
+  này (file cũ không có thì giữ nguyên bản sửa đang có).
+- `AGENTS.md` — ghi quy ước để phiên sau không vô tình xoá cơ chế này.
+
+### Đo
+
+- Trình duyệt thật (work-2, Chương 2): nút hiện đúng; lưu thử `TEST-EDIT`;
+  tải lại trang vẫn thấy `TEST-EDIT`, nút đổi thành **✎ Đã sửa**; bấm
+  **Về bản gốc** thì về đoạn cũ và khoá `hdttl_sua_doan` thành `{}`.
+- `node --check` phần JS trong `play.html`: **OK**.
+- `node game/_test_engine.js`: **255 đạt, 0 hỏng**.
+- `python3 game/_test_api.py`: **440 đạt, 0 hỏng**.
+- Không sửa `game/chapters/*.json`: bản sửa này chỉ nằm trên máy người chơi.
+
 ## 2026-12-06 · Thay đoạn `c2_p11`: đòn kết liễu, thêm dư chấn
 
 Sếp đưa bản mới cho đoạn kết liễu tên cầm đầu hắc y ở khe núi. Bản mới thêm cảm giác
