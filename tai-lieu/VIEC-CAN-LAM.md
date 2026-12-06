@@ -47,6 +47,7 @@
 - [x] **Link thử Chương 2 hạn 5 ngày**: `docs/game/thu-chuong2-7k3m9q.html` mở
       thẳng `c2_p01`, tên Hồng Đức, giữ ván cũ; hết hạn cuối **10/12/2026**.
       Lịch `xoa-link-thu-ch2.yml` xoá trang + chính nó lúc **00:10 11/12/2026**.
+      Mở kèm `?khoi_phuc=1` để lấy lại ván trước khi thử.
 - [ ] **Chương 2**: JSON hiện có 22 đoạn (commit `cc4d7f03`, `3ce2892e`), test chạy qua.
       Kế hoạch cũ ghi 36+ đoạn, nên chưa coi là xong nội dung; đọc `CO-2-CHUONG2.md` trước.
 

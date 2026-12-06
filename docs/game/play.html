@@ -2867,8 +2867,16 @@ ganNutCanh();
     const _daDung = !_moi && _cu && _cu.chuong === _soVao;
     if (!_daDung) {
       // Phiên đang có (nếu có) được giữ ở khoá riêng, không xoá hẳn: lỡ bấm
-      // nhầm link thử chương thì vẫn lấy lại được tiến trình cũ.
-      if (_cu) { try { localStorage.setItem("hdttl_phien_cu", JSON.stringify(_cu)); } catch (e) {} }
+      // nhầm link thử chương thì vẫn lấy lại được tiến trình cũ. Link thử
+      // (`moi=1`) chỉ ghi bản gốc một lần, không để lần thử sau ghi đè.
+      if (_cu) {
+        try {
+          const _khoa = _moi ? "hdttl_phien_truoc_thu" : "hdttl_phien_cu";
+          if (!_moi || !localStorage.getItem(_khoa)) {
+            localStorage.setItem(_khoa, JSON.stringify(_cu));
+          }
+        } catch (e) {}
+      }
       const _nhom = _q.get("nhom") === "mon_phai" ? "mon_phai" : "mon_phai";
       st = Engine.trang_thai_moi(_q.get("ten") || "Vô Danh", "kẻ vô danh", _nhom);
       // Đây là đường thử chương: dựng thẳng cảnh chương N, không chơi chương trước.

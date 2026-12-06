@@ -55,6 +55,19 @@
   const DICH = "play.html?chuong=2&moi=1&ten=H%E1%BB%93ng%20%C4%90%E1%BB%A9c&v=" + Date.now();
   const mo = document.getElementById("mo");
   mo.href = DICH;
+  const q = new URLSearchParams(location.search);
+  if (q.get("khoi_phuc") === "1") {
+    try {
+      const cu = localStorage.getItem("hdttl_phien_truoc_thu") ||
+                 localStorage.getItem("hdttl_phien_cu");
+      if (cu) {
+        localStorage.setItem("hdttl_phien", cu);
+        localStorage.removeItem("hdttl_phien_truoc_thu");
+      }
+    } catch (e) {}
+    location.replace("play.html");
+    return;
+  }
   if (Date.now() > HET_HAN) {
     location.replace("thu-chuong2-da-het-han");
     return;
