@@ -2,7 +2,19 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-05** (dọn kho · chặn hộp nhận · Xưởng gửi qua Issue · xoá tán tu khỏi Xưởng · thêm thoại Chương 2 · link thử Chương 2 hạn 5 ngày)
+> Cập nhật lần cuối: **2026-12-06** (chốt hồ sơ Tuyết Cơ · link thử Chương 2 hạn 5 ngày · dọn kho · thêm thoại Chương 2)
+
+## ✅ XONG 2026-12-06 — Chốt hồ sơ Tuyết Cơ
+
+- [x] `game/tinh_cach.json` — Tuyết Cơ: lẳng lơ, đùa giỡn, ngọt ngào ma mị kiểu kỹ nữ
+      dụ dỗ; lả lơi có chủ đích, không buông thả; khi dạy/chiến đấu mới lạnh.
+      6 tính cách, 5 cách nói, 4 câu cửa miệng.
+- [x] `game/GIONG_NPC.md` — giọng nền ngọt/trêu; thêm biến thể “dẫn dụ, thử lòng”.
+- [x] `AGENTS.md` — mục hồ sơ Tuyết Cơ để phiên sau không viết sai.
+- [x] `tai-lieu/20-TIEU-CHI.md` — sửa tiêu chí 15 còn ghi hồ sơ cũ.
+- [x] `docs/game/du-lieu/tinh_cach.json` — đồng bộ; `tools/dong_bo_du_lieu.py --check` OK.
+- [x] Giữ nguyên Chương 2; sếp tự sửa cốt truyện.
+- [x] Test: JS **255/255**, API **440/440**.
 
 ## ✅ XONG 2026-12-05 — Dọn kho và chặn lỗi lặp lại
 

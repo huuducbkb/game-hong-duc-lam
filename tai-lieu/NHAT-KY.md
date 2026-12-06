@@ -6,6 +6,30 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-06 · Chốt hồ sơ Tuyết Cơ: lẳng lơ, đùa giỡn, ngọt ngào ma mị
+
+Sếp chốt Tuyết Cơ là **yêu nữ Hợp Hoan Tông**, không phải cô giáo lạnh: giọng ngọt,
+thở nhẹ, kéo dài cuối câu, hay trêu; hành vi lẳng lơ, đùa giỡn, ngọt ngào ma mị kiểu
+kỹ nữ dụ dỗ đàn ông, nhưng là lả lơi có chủ đích, không buông thả. Khi dạy hoặc chiến
+đấu thì lạnh, ngắn, dứt khoát.
+
+### Đã sửa
+
+- `game/tinh_cach.json` — hồ sơ Tuyết Cơ: 6 tính cách, 5 cách nói, câu cửa miệng mới;
+  bỏ hồ sơ cũ “giọng lạnh, câu gọn, đùa khô, người thầy”.
+- `docs/game/du-lieu/tinh_cach.json` — bản web, chép lại bằng `tools/dong_bo_du_lieu.py`.
+- `game/GIONG_NPC.md` — giọng nền ngọt/trêu, thêm biến thể “dẫn dụ, thử lòng”; ghi rõ
+  lả lơi là vũ khí có chủ đích, khi dạy/chiến đấu mới lạnh.
+- `AGENTS.md` — thêm mục hồ sơ Tuyết Cơ để phiên sau không viết sai.
+- `tai-lieu/20-TIEU-CHI.md` — sửa tiêu chí 15 còn ghi hồ sơ cũ.
+
+### Đo
+
+- `python3 -m json.tool game/tinh_cach.json` **OK**; `tools/dong_bo_du_lieu.py --check`
+  báo **đã đồng bộ**.
+- `node game/_test_engine.js` **255/255**; `python3 game/_test_api.py` **440/440**.
+- Không sửa Chương 2; sếp tự sửa cốt truyện. Hồ sơ mới chỉ áp dụng cho chương mới.
+
 ## 2026-12-05 · Link thử Chương 2, hạn 5 ngày
 
 Sếp cần một link riêng để thử cốt truyện Chương 2 mà không phải bấm qua Chương 1;

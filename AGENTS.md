@@ -78,6 +78,21 @@ xoá) — xem `tai-lieu/luu-tru/VIET-LAI-CHUONG2-cu.md`, đừng dùng để đ�
 
 **Luật cứng của chương 2:** chỉ xây dựng nhánh `mon_phai` (`c*_p*`), kèm nhóm ẩn `tuyet_co` bị khóa.
 
+## 🧠 HỒ SƠ NHÂN VẬT — TUYẾT CƠ (chốt 2026-12-06)
+
+Người dùng chốt: Tuyết Cơ là **yêu nữ Hợp Hoan Tông**, không phải cô giáo lạnh.
+
+- **Giọng nền:** ngọt ngào, gợi cảm, thở nhẹ, kéo dài cuối câu, hay cười khẽ, hay trêu.
+- **Hành vi:** lẳng lơ, đùa giỡn, ngọt ngào ma mị kiểu kỹ nữ dụ dỗ đàn ông; biết dùng
+  ánh mắt, khoảng cách và lời nói để dẫn dụ; thích thấy người kể lúng túng.
+- **Giới hạn:** lả lơi có chủ đích, không buông thả; vẫn tính toán, tự trọng, nguy hiểm.
+- **Khi dạy hoặc chiến đấu:** bỏ hẳn vẻ trêu, giọng lạnh, ngắn, dứt khoát.
+- **Nguồn chuẩn:** `game/tinh_cach.json` cho AI kể chuyện; `game/GIONG_NPC.md` cho âm
+  thanh. Bản web `docs/game/du-lieu/tinh_cach.json` phải khớp nguồn qua
+  `python3 tools/dong_bo_du_lieu.py`.
+- **Không tự sửa lại Chương 2:** người dùng tự sửa cốt truyện. Chỉ áp dụng hồ sơ này
+  cho chương mới. Nếu chương mới viết Tuyết Cơ lạnh như cô giáo suốt cảnh → sai hồ sơ.
+
 ## 🛑 HỎI TRƯỚC KHI LÀM — luật bắt buộc, mọi phiên
 
 **Không tự quyết thiết kế thay người dùng. Thấy việc cần làm mà chưa có ý người dùng thì

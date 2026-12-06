@@ -9,7 +9,7 @@ Bảng này gồm hai loại: NPC và nhân vật chính (`nvc`). Cả hai đề
 
 | Mã | Nhân vật | Tuổi | Giới | Chất giọng | Câu tiếng Hoa |
 |---|---|---|---|---|---|
-| `tuyet_co` | Tuyết Cơ | **18** | nữ | **ngọt ngào, gợi cảm, lẳng lơ, hay trêu** — giọng thở nhẹ, kéo dài cuối câu, cười cợt như đang đùa. Khi nổi giận thì ngọt mà lạnh, mất hẳn vẻ trêu đùa. | 我先问你——你是谁？ |
+| `tuyet_co` | Tuyết Cơ | **18** | nữ | **ngọt ngào, gợi cảm, lẳng lơ, hay trêu** — giọng thở nhẹ, kéo dài cuối câu, cười cợt như đang đùa; lả lơi có chủ đích kiểu kỹ nữ dụ dỗ, không buông thả. Khi nổi giận hoặc nghiêm túc thì ngọt mà lạnh, mất hẳn vẻ trêu đùa. | 我先问你——你是谁？ |
 | `nvc` | Nhân vật chính (người chơi) | **16** | nam | **trầm ấm, nghe dễ chịu** — không lạnh, không khoe, nói chậm vừa. Đây là giọng người chơi nghe suốt chương, phải cùng một người ở mọi cảnh. | 多谢前辈。 |
 | `kiem_linh` | Kiếm Linh (Hồng Trần) | **30** | nam | trầm, trững trạc, phẳng, băng giá, rõ, hơi vang ma quái | 若我想杀你，你碰到盒子的那一刻就已经死了。 |
 | `han_lap` | Hàn Lập | **18** | nam | trẻ nhưng lạnh lùng, trầm, đều, không vội, phẳng lì | 今晚谁都有秘密。我不问你，你也别问我。 |
@@ -67,8 +67,9 @@ Người dùng chốt tuổi và chất giọng, dùng đúng một kiểu cho m
 ## Tuyết Cơ — quy tắc riêng
 
 Người dùng chốt: Tuyết Cơ là **nữ 18 tuổi, giọng ngọt ngào, gợi cảm, lẳng lơ, thích
-trêu đùa**. Đây là NPC quan trọng nhất của chương một, xuất hiện trong **20 cảnh** —
-dùng đúng một câu mô tả cho tất cả, đừng mỗi cảnh một kiểu:
+trêu đùa**; lả lơi có chủ đích kiểu kỹ nữ dụ dỗ, **không buông thả**. Đây là NPC quan
+trọng nhất của chương một, xuất hiện trong **20 cảnh** — dùng đúng một câu mô tả cho
+tất cả, đừng mỗi cảnh một kiểu:
 
 ```
 A girl's voice, eighteen, sweet and sultry, breathy, teasing, a little flirtatious
@@ -85,6 +86,11 @@ Biến thể theo tình huống, giữ nguyên "girl's voice, eighteen, sweet…
 | Mừng, ngạc nhiên | `sweet and delighted, teasing` |
 | Yếu, vừa tỉnh | `sweet and lazy, almost fond` |
 | Trong lúc song tu | `sweet and breathy, trembling, teasing` |
+| Dẫn dụ, thử lòng | `sweet and sultry, breathy, teasing, deliberately seductive` |
+
+**Lả lơi là vũ khí có chủ đích.** Khi trêu hoặc dẫn dụ: giọng ngọt, chậm, thở nhẹ, kéo
+dài cuối câu, cười khẽ. Khi dạy hoặc chiến đấu: bỏ hẳn vẻ trêu, giọng lạnh và ngắn.
+Đừng viết nàng thành cô giáo lạnh suốt cảnh, cũng đừng viết thành kẻ buông thả vô não.
 
 **Đừng dùng** `woman's voice` hay `around twenty` — người dùng đã sửa hai lần, chốt
 là **girl, eighteen**. Cũng đừng dùng `cold as ice` / `cold underneath`: chất giọng

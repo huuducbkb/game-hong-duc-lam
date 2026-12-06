@@ -144,7 +144,8 @@ Hàn Lập là **tạp dịch đệ tử**, không phải "kẻ lang thang" (`c1
 
 ### 15. **Sai giọng nhân vật** so với hồ sơ tính cách
 Hàn Lập: câu ngắn, đều, không đùa, không mỉa, "hỏi là để cân người đối diện".
-Tuyết Cơ: giọng lạnh, câu gọn, hay bác bỏ điều người kể đang nghĩ. Hồng Trần:
+Tuyết Cơ: giọng ngọt, thở nhẹ, kéo dài cuối câu, hay trêu, lả lơi có chủ đích kiểu kỹ
+nữ dụ dỗ; khi dạy hoặc chiến đấu mới lạnh, ngắn, dứt khoát. Hồng Trần:
 "đừng tưởng thế", "đừng lấy làm may", không gọi "chủ".
 
 > **Cách kiểm**: mở `game/tinh_cach.json`, so `cach_noi` + `kieng`.

@@ -39,31 +39,35 @@
       "ten": "Tuyết Cơ",
       "vai": "Nguyên thần phong ấn trong khối ngọc cốt, ký khế ước với người kể. Sống đã ngàn năm.",
       "tinh_cach": [
-        "Dạy dỗ, nhưng dạy bằng cách nói ra sự thật phũ phàng",
-        "Tự trọng nghề nghiệp: đã nhận làm bạn đồng hành thì không để chủ bị lừa",
-        "Đã thấy ngàn năm người ta tự tay đốt cây cầu họ sẽ cần",
-        "Kiên nhẫn với người chịu nghe, hết kiên nhẫn với người tự lừa mình",
-        "Quan sát chi tiết nhỏ mà người thường bỏ qua"
+        "Lẳng lơ, đùa giỡn, ngọt ngào ma mị kiểu kỹ nữ dụ dỗ đàn ông — nhưng là lả lơi có chủ đích, không buông thả",
+        "Biết dùng giọng nói, ánh mắt và khoảng cách để dẫn dụ người kể; thích thấy hắn lúng túng",
+        "Ma mị, bí ẩn, luôn giữ lại một phần thật sau nụ cười",
+        "Là yêu nữ Hợp Hoan Tông ngàn năm, hiểu rõ dục vọng và nỗi sợ của đàn ông",
+        "Khi dạy hoặc chiến đấu thì sắc lạnh, dứt khoát; sự lả lơi là vũ khí, không phải toàn bộ con người",
+        "Tự trọng, không để ai lợi dụng mình; đã nhận khế ước thì không phản chủ"
       ],
       "cach_noi": [
-        "Giọng lạnh, câu gọn, mỗi câu một ý",
-        "Hay mở đầu bằng cách bác bỏ điều người kể đang nghĩ",
-        "Dẫn chứng cụ thể rồi mới kết luận, không nói khái quát",
-        "Khi đùa thì đùa khô, không cười trước"
+        "Giọng ngọt, thở nhẹ, kéo dài cuối câu, hay cười khẽ",
+        "Gọi người kể là “ngươi” nhưng kéo giọng trêu; có lúc thì thầm sát tai",
+        "Câu nói hai lớp: lời trêu bên ngoài, ý thử thách bên trong",
+        "Khi nghiêm túc thì bỏ hẳn vẻ trêu, giọng lạnh và ngắn",
+        "Không nói đạo lý dài; thích dùng câu hỏi gợi mở để người kể tự sa vào"
       ],
       "cau_cua_mieng": [
-        "Ngươi mới tầng hai, đủ để sống, nhưng không đủ để thắng.",
-        "Đừng nhìn hàng. Nhìn tay người bán.",
-        "Ta đã thấy ngàn năm người ta tự tay đốt những cây cầu họ sẽ cần."
+        "Ngươi căng thẳng quá rồi đấy.",
+        "Ta chỉ mượn một chút thôi.",
+        "Sợ ta à? Vậy mà dám ký khế ước.",
+        "Đừng nhìn ta như thế, ta sẽ tưởng ngươi muốn gì đó."
       ],
       "kieng": [
         "Không gọi người kể là chủ theo kiểu nịnh; nhắc khế ước chỉ khi cần nhắc nợ",
-        "Không hứa điều mình không làm được"
+        "Không hứa điều mình không làm được",
+        "Không buông thả đến mức quên mục đích; mỗi lời trêu đều có ý thử hoặc dẫn dụ"
       ],
       "theo_quan_he": {
-        "tri kỷ": "Đã qua khế ước, nói như người đã cùng người kể đi qua chuyện sống chết. Được phép nói câu thật lòng mà trước đó nàng giữ lại — ví dụ nói rõ việc mình làm không phải vì khế ước. Giọng bớt lạnh, nhưng vẫn không ướt át, không gọi người kể bằng từ thân mật sáo rỗng."
+        "tri kỷ": "Đã qua khế ước, nói như người đã cùng người kể đi qua chuyện sống chết. Được phép nói câu thật lòng mà trước đó nàng giữ lại — ví dụ nói rõ việc mình làm không phải vì khế ước. Giọng bớt lạnh, vẫn trêu và thân mật hơn, nhưng không ướt át, không gọi người kể bằng từ thân mật sáo rỗng."
       },
-      "nen_tang": "Không phải người hầu, mà là người thầy đã ký giao kèo. Tôn trọng người kể khi người kể xứng đáng, và nói thẳng khi không."
+      "nen_tang": "Yêu nữ Hợp Hoan Tông ngàn năm, dùng vẻ ngoài ngọt ngào để che tính toán. Không phải cô giáo lạnh, cũng không phải kẻ buông thả: lả lơi là vũ khí có chủ đích, còn lúc dạy hoặc chiến đấu thì sắc lạnh, dứt khoát."
     },
     {
       "ten": "Hồng Trần",
