@@ -2,7 +2,16 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-06** (chốt hồ sơ Hàn Lập + Tuyết Cơ · bỏ hồ sơ Mạc Đại Phu/Kiếm Linh · link thử Chương 2 hạn 5 ngày · dọn kho)
+> Cập nhật lần cuối: **2026-12-06** (thay đoạn `c2_p02a` · hồ sơ Hàn Lập + Tuyết Cơ · bỏ hồ sơ Mạc Đại Phu/Kiếm Linh · link thử Chương 2)
+
+## ✅ XONG 2026-12-06 — Thay đoạn `c2_p02a`
+
+- [x] `game/chapters/chuong2.json` — thay `ke` của `c2_p02a` bằng đoạn mới; giữ nguyên
+      `id`, `npc`, `lua_chon`, `hinh_anh`.
+- [x] `docs/game/du-lieu/chuong2.json` — đồng bộ bằng `tools/dong_bo_du_lieu.py`.
+- [x] Đo: cũ **2.698** ký tự → mới **8.221** ký tự, **38 đoạn**; câu cũ đã hết.
+- [x] Test: JS **255/255**, API **440/440**.
+- [x] Lưu ý: `tools/chuong2/` chưa có cụm `p01–p04`; đừng chạy `tao_chuong2.py` kẻo ghi đè.
 
 ## ✅ XONG 2026-12-06 — Hàn Lập + bỏ hồ sơ Mạc Đại Phu/Kiếm Linh
 

@@ -6,6 +6,29 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-06 · Thay đoạn `c2_p02a`: Tuyết Cơ trêu, dẫn dụ theo hồ sơ mới
+
+Sếp đưa đoạn mới cho cảnh Tuyết Cơ chữa trị / song tu ở miếu cũ, thay hẳn đoạn cũ
+trong `c2_p02a`. Đoạn mới dài hơn, thêm thoại trêu, cử chỉ thân mật và lời dẫn dụ
+đúng hồ sơ Tuyết Cơ mới.
+
+### Đã sửa
+
+- `game/chapters/chuong2.json` — thay `ke` của `c2_p02a`; giữ nguyên `id`, `npc`,
+  `lua_chon`, `hinh_anh`.
+- `docs/game/du-lieu/chuong2.json` — bản web, chép lại bằng `tools/dong_bo_du_lieu.py`.
+
+### Đo
+
+- Đoạn cũ **2.698 ký tự** → đoạn mới **8.221 ký tự**, **38 đoạn**.
+- `python3 -m json.tool game/chapters/chuong2.json` **OK**; `tools/dong_bo_du_lieu.py
+  --check` báo **đã đồng bộ**.
+- Câu cũ “Tuyết Cơ cất giọng lạnh nhạt” **không còn** trong `c2_p02a`.
+- `node game/_test_engine.js` **255/255**; `python3 game/_test_api.py` **440/440**.
+
+> Đoạn này sửa trực tiếp JSON vì `tools/chuong2/` chưa có cụm `p01–p04`. Đừng chạy
+> `tools/tao_chuong2.py` khi chưa bổ sung cụm, kẻo ghi đè mất đoạn.
+
 ## 2026-12-06 · Hàn Lập: điềm đạm, lợi ích trên hết; bỏ hồ sơ Mạc Đại Phu + Kiếm Linh
 
 Sếp chốt Hàn Lập **điềm đạm**, xem **lợi ích thực tế là trên hết**, **cẩn thận**,
