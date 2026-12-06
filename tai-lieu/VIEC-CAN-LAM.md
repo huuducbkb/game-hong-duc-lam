@@ -2,7 +2,7 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-05** (dọn kho · một nguồn dữ liệu · máy tự kiểm thử)
+> Cập nhật lần cuối: **2026-12-05** (dọn kho · một nguồn dữ liệu · chặn hộp nhận file thô)
 
 
 ## ✅ XONG 2026-12-05 — Dọn kho và chặn lỗi lặp lại
@@ -17,7 +17,12 @@
 - [x] `tools/bao_cao_dung_luong.py` — báo tệp nặng nhất.
 - [x] Ghi chú `SPEC.md` phần công nghệ đã cũ.
 - [x] `game/_test_api.py` — bỏ đường dẫn ghi cứng, chỉ kiểm `docs/assets/`; máy tự chạy
-      giờ chạy cả bộ kiểm tra máy chủ (429 đạt / 0 hỏng sau commit).
+      giờ chạy cả bộ kiểm tra máy chủ (432 đạt / 0 hỏng sau commit).
+- [x] **Chặn hộp nhận file thô**: `.gitignore` bỏ qua `xuong-inbox/` và
+      `xuong-am-inbox/`, chỉ giữ README/.gitkeep; README đóng cách tải trực tiếp,
+      chỉ dùng Issue; chỉ lưu bản cuối vào `docs/assets/`.
+- [ ] **Dọn 542 MB lịch sử cũ**: chỉ làm được bằng viết lại lịch sử, cần sao lưu và
+      đổi mã mọi lần lưu. Chưa làm; chờ sếp chốt.
 
 - [x] **Một giao diện `play.html`** — sếp chốt **hướng B (2026-12-05)**. Máy chủ phục vụ
       `docs/game/play.html` tại `/game/`; `/game` chuyển hướng sang `/game/`; xoá

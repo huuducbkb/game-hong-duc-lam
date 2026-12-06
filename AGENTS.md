@@ -234,6 +234,14 @@ URL cho người dùng: `https://work-1-...` (port 12000) và `https://work-2-..
 
 ## Tài nguyên ảnh (QUAN TRỌNG)
 
+### Quy tắc hộp nhận (2026-12-05)
+
+Không đưa file thô vào kho. `xuong-inbox/` và `xuong-am-inbox/` đã bị chặn bởi
+`.gitignore`; chỉ giữ `README.md` và `.gitkeep`. Dùng **Issue** để tải ảnh/tiếng lên:
+tệp đính kèm Issue nằm ngoài lịch sử kho. Chỉ bản cuối đã xử lý được lưu vào
+`docs/assets/`. Lý do: mỗi lần thả file vào thư mục tạo một lần lưu chứa file thô;
+xoá ở lần sau không xoá được bản trong lịch sử.
+
 Gemini free tier **chặn sinh ảnh** (quota 0), OpenRouter **hết credit**.
 → Quy trình: agent viết **prompt chi tiết** → người dùng gửi cho AI tạo ảnh bên ngoài
 → người dùng upload ảnh ngược lại qua Xưởng → agent ghép vào giao diện.
@@ -265,7 +273,7 @@ mỗi thẻ có **ô dán ảnh** gọi thẳng GitHub Contents API từ trình 
   làm hỏng JS. Dùng chuỗi thô (`r"""`) hoặc tránh escape trong JS.
 - CORS: `api.github.com` trả `access-control-allow-origin: *` cho PUT/POST — nên gọi
   thẳng từ trang Pages được, **không cần proxy**.
-- Vẫn giữ đường lui: nút mở Issue trống và mục "Up thẳng vào thư mục" (không cần token).
+- Đường lui: nút mở Issue trống. Mục "Up thẳng vào thư mục" đã đóng từ 2026-12-05.
 
 ### Up ảnh là tự vào game (Xưởng studio, cổng 12001)
 
@@ -781,7 +789,7 @@ Xưởng ảnh giờ chạy **trên GitHub**, không cần agent:
     nếu không `getElementById` trả về thẻ và nút copy hỏng.
 - **Người dùng làm**: copy prompt → vẽ → **bấm nút 📤 ngay trên thẻ** (ảnh) hoặc **📤 cả nhóm**.
   Nút mở Issue **điền sẵn dòng `mã-ảnh: <key>`** (một dòng mỗi ảnh, đúng thứ tự) nên bot gán
-  thẳng theo mã, **không cần AI đoán**. Hoặc bỏ ảnh vào `xuong-inbox/<mã>/`.
+  thẳng theo mã, **không cần AI đoán**. Không bỏ ảnh vào `xuong-inbox/` nữa (đã chặn).
   - `ma_anh_trong()` trong `tools/xu_ly_inbox.py` đọc các dòng `mã-ảnh:`; `tai_tu_urls()`
     gán mã theo thứ tự URL. Thừa URL thì bot tự đoán như cũ.
 - **GitHub Action** `.github/workflows/xuong-anh.yml` tự: nhận diện → nén → lưu

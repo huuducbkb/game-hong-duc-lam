@@ -1,6 +1,8 @@
 # 🎧 Hộp nhận tiếng Xưởng âm thanh
 
-Bỏ file tiếng vào đây, hệ thống tự nén và ghép vào game.
+> **Từ 2026-12-05: KHÔNG thả file trực tiếp vào thư mục này nữa.**
+> Thư mục đã bị chặn để file thô không đi vào lịch sử kho. Dùng **Cách 1 — dán file
+> vào Issue** bên dưới. Chỉ bản cuối đã xử lý mới được lưu vào `docs/assets/am/`.
 
 ## Cách 1 — dán vào Issue (không cần token, làm trên điện thoại được)
 
@@ -16,24 +18,10 @@ Bot trả lời trong Issue khi xong.
 Mở **https://huuducbkb.github.io/game-hong-duc-lam/xuong-am/** — ở đó có prompt cho
 từng cảnh, ô nghe thử, và nút gửi.
 
-## Cách 3 — thả tay vào thư mục
+## Cách 3 — thả tay vào thư mục (ĐÃ ĐÓNG)
 
-Đặt file vào thư mục con mang **mã nhóm tiếng**:
-
-```
-xuong-am-inbox/
-  cho/    ← file gì cũng được, tên gì cũng được
-  tran/
-  nui/
-  san/
-  vuon/
-  mieu/
-  dem/
-  lang/
-  tinh/
-```
-
-Chỉ cần thư mục đúng mã. Tên file không quan trọng — hệ thống đổi thành `<mã>.mp3`.
+Không dùng nữa. Mỗi lần thả file là một lần lưu chứa file thô; xoá ở lần sau không
+xoá được bản trong lịch sử. Dùng Cách 1.
 
 ## Chín mã nhóm
 
@@ -53,9 +41,9 @@ Chỉ cần thư mục đúng mã. Tên file không quan trọng — hệ thốn
 
 1. Chuyển mọi định dạng về **mp3 96 kbps**, 44.1 kHz, stereo.
 2. Cân âm lượng về **−18 LUFS**, đỉnh dưới −2 dB.
-3. Lưu vào `docs/assets/am/<mã>.mp3` và `assets/am/<mã>.mp3`.
+3. Chỉ lưu bản cuối vào `docs/assets/am/<mã>.mp3`.
 4. Ghi lại `danh-sach.json` để game biết nhóm nào đã có bản thật.
-5. Dọn hộp nhận, commit, deploy.
+5. Dọn hộp nhận, commit bản cuối, deploy. Không lưu file thô vào kho.
 
 Nhóm nào chưa có file thì game dùng tiếng tổng hợp sẵn trong máy — **không bao giờ im**.
 

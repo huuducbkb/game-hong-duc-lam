@@ -29,3 +29,13 @@ package-lock.json
 
 # Thư mục tạm của agent
 .agent_tmp/
+
+# Hộp nhận file thử của Xưởng: KHÔNG đưa file thô vào kho.
+# Chỉ giữ README và .gitkeep để thư mục tồn tại.
+# Từ 2026-12-05: dùng Issue để tải ảnh/tiếng lên, chỉ lưu bản cuối vào docs/assets/.
+xuong-inbox/*
+!xuong-inbox/README.md
+!xuong-inbox/.gitkeep
+xuong-am-inbox/*
+!xuong-am-inbox/README.md
+!xuong-am-inbox/.gitkeep

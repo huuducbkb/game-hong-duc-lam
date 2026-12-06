@@ -6,6 +6,32 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-05 · Chặn hộp nhận file thô, chỉ giữ bản cuối
+
+Sếp yêu cầu: không đưa `xuong-inbox/` và `xuong-am-inbox/` vào kho; chỉ đưa bản cuối.
+
+### Đã sửa
+
+- `.gitignore` — chặn mọi tệp trong hai hộp nhận, chỉ chừa `README.md` và `.gitkeep`.
+- `xuong-inbox/README.md`, `xuong-am-inbox/README.md` — đóng cách tải trực tiếp vào
+  thư mục; chỉ dùng Issue để tệp thô nằm ngoài lịch sử; chỉ lưu bản cuối vào
+  `docs/assets/`.
+- `AGENTS.md` — thêm quy tắc hộp nhận.
+
+### Đo
+
+- `git ls-files xuong-inbox xuong-am-inbox` chỉ còn **4 tệp**: 2 `README.md` và
+  2 `.gitkeep`.
+- `docs/assets/scene`: **72 ảnh gốc + 72 ảnh thu nhỏ**; không có tên `_v1`, `_cu`,
+  `_old`.
+- `docs/assets/am`: **70 tệp**; không có bản trùng tên.
+- Tệp đang dùng khoảng **86 MB**; lịch sử kho **542 MB**.
+
+### Chưa làm
+
+- **Chưa xoá bản cũ trong lịch sử.** Xoá tệp đang có không làm giảm 542 MB; muốn giảm
+  phải viết lại lịch sử, cần sao lưu đầy đủ và đổi mã mọi lần lưu. Chờ sếp chốt.
+
 ## 2026-12-05 · Dọn kho, sửa bài kiểm tra cũ, đưa dữ liệu về một nguồn
 
 Sếp yêu cầu làm 10 việc dọn dẹp, theo thứ tự đã chốt: bản sao riêng, dữ liệu chuẩn
