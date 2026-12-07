@@ -77,7 +77,8 @@ người chơi chạm tới đúng sự kiện canon (xem "Dòng thời gian s�
 - **Có "Hệ Thống"** (bàn tay vàng) — khác với Hàn Lập (chỉ có Tiểu Bình).
 - **Quan hệ với Hàn Lập: do người chơi chọn** — đồng minh / đối thủ / người dưng.
 - Người chơi đặt tên nhân vật khi bắt đầu.
-
+- **Linh căn cố định: Ngũ Linh Căn** (5 hệ Kim – Mộc – Thủy – Hỏa – Thổ, tư chất tạp chất chậm nhất).
+- **Chỗ dựa riêng của người xuyên không:** tinh thần lực (thần thức) mạnh gấp 20 lần người thường (cầu đá đo linh căn không đo được).
 ### Xuất thân (người chơi TỰ QUYẾT ĐỊNH — hoàn toàn tự do)
 
 Người chơi **tự nhập xuất thân** bằng chữ, không bị giới hạn trong danh sách cứng.
