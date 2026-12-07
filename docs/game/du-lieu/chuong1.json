@@ -985,7 +985,7 @@
       "lua_chon": [
         {
           "chu": "Nấp vào bóng tối, chờ trận lắng",
-          "den": "c1_p16"
+          "den": "c1_p15e"
         }
       ],
       "npc": [
@@ -1016,7 +1016,16 @@
       ]
     },
     {
-      "id": "c1_p16",
+      "id": "c1_p15e",
+    "hoi": "Thân",
+    "boi_canh": "Nhà kho – nín thở chờ trận lắng",
+    "hinh_anh": {"tags": ["nhà kho", "bóng tối", "ẩn nấp", "tuyết cơ"]},
+    "ke": "Vừa lách được vào nhà kho tối om, ta lập tức chui tọt ra sau mấy thùng gỗ mục, co người nín chặt hơi thở. Ngoài sân, tiếng bước chân rầm rập kéo tới sát vách ván kèm ánh đuốc lập lòe hắt qua khe cửa gỗ.\n\n*“Lục kỹ quanh nhà kho! Bang chủ vừa nổi trận lôi đình, đừng để thằng ranh dám gọi thẳng tên ngài chạy thoát!”* — giọng tên đầu mục gầm lên đầy giận dữ. Lưỡi đao gõ cạch cạch vào cánh cửa kho ngay bên ngoài khiến tim ta đập thình thịch trong lồng ngực.\n\n*“Khá lắm,”* — Tuyết Cơ khẽ cười trong thức hải, giọng ngọt mà mỉa nhẹ — *“Vừa nãy còn quát lớn như anh hùng, chớp mắt đã rúc vào góc tối như chuột. Nhưng không sao — giữa đêm loạn lạc này, kẻ hèn mà sống sót mới là kẻ thắng.”*\n\nTa cắn chặt môi chịu nhục, nằm im bất động trong mùi bụi mốc suốt nửa đêm cho tới khi tiếng chém giết bên ngoài thưa dần, đám Dã Lang Bang rút khỏi cổng đông mới dám lần mò bước ra.",
+    "lua_chon": [{"chu": "Lết ra khỏi chỗ nấp lúc trời gần sáng", "den": "c1_p16"}],
+    "npc": ["Tuyết Cơ"]
+  },
+  {
+    "id": "c1_p16",
       "hoi": "Thân",
       "boi_canh": "Sau trận — giữa đống đổ nát",
       "hinh_anh": {
@@ -1027,7 +1036,7 @@
         ],
         "anh": "bc_mon_phai_tan_hoang.jpg"
       },
-      "ke": "Trận đánh tạm lắng khi trời gần sáng. Ta ngồi bệt xuống bậc đá, toàn thân đau nhức, áo quần rách bươm.\n\nThất Huyền Môn vẫn chưa gục, nhưng tổn thất nặng nề. Giữa đống đổ nát, người ta lặng lẽ khiêng xác đồng môn đi. Khói còn vương trong gió, mùi máu tanh không tan.\n\n*Ta đã sống qua đêm nay.* Nhưng trong lòng ta không có chút vui mừng nào. Ta chỉ thấy rõ hơn bao giờ hết: kẻ yếu không có chỗ đứng trong thế giới này.\n\nMạc Đại Phu lặng lẽ đi qua đám đông, tay xách hòm thuốc, cứu chữa người bị thương. Khi ngang qua ta, ông dừng lại, nhìn ta một lúc lâu. Áo ông ướt một mảng sẫm màu bên ngực trái — nhưng tay ông vẫn vững, vẫn bó thuốc, vẫn cúi xuống với người nằm dưới đất.\n\n“Ngươi sống sót… là tốt,” — ông khẽ nói. Rồi ông mở hòm thuốc, lấy ra một gói giấy nhỏ, đưa cho ta. “Cầm lấy. Thuốc phòng thân — cần thì dùng.”\n\nTa đón lấy, hơi sững người. “Vãn bối… cảm tạ.”\n\nKhi ta đưa tay đón, ánh mắt ông chợt dừng lại nơi vạt áo ta — nơi khối ngọc cốt nằm im. Rất nhanh, ông nhìn đi chỗ khác, nhưng ta kịp thấy. Ông khẽ nói, giọng chỉ đủ cho ta nghe: “Đêm nay ngươi không bị thương nặng… lạ thật.”\n\nNói xong, ông đứng dậy, bước tiếp vào đám đông, không nhìn ta thêm lần nào. Ta siết chặt gói thuốc trong tay, sống lưng lạnh buốt. *Ông ấy biết. Ông ấy biết nhiều hơn ta tưởng.*\n\nTrong đám người qua lại, một bóng dáng gầy gò lặng lẽ bước về phía hậu sơn. Dáng đi ấy không vội, cũng không chậm — như kẻ đã quen đường.\n\n*Kẻ đó… không tầm thường.*",
+      "ke": "Trận đánh tạm lắng khi trời gần sáng. Ta bước ra khỏi chỗ nấp, ngồi bệt xuống bậc đá, toàn thân đau nhức, áo quần rách bươm.\n\nThất Huyền Môn vẫn chưa gục, nhưng tổn thất nặng nề. Giữa đống đổ nát, người ta lặng lẽ khiêng xác đồng môn đi. Khói còn vương trong gió, mùi máu tanh không tan.\n\n*Ta đã sống qua đêm nay.* Nhưng trong lòng ta không có chút vui mừng nào. Ta chỉ thấy rõ hơn bao giờ hết: kẻ yếu không có chỗ đứng trong thế giới này.\n\nMạc Đại Phu lặng lẽ đi qua đám đông, tay xách hòm thuốc, cứu chữa người bị thương. Khi ngang qua ta, ông dừng lại, nhìn ta một lúc lâu. Áo ông ướt một mảng sẫm màu bên ngực trái — nhưng tay ông vẫn vững, vẫn bó thuốc, vẫn cúi xuống với người nằm dưới đất.\n\n“Ngươi sống sót… là tốt,” — ông khẽ nói. Rồi ông mở hòm thuốc, lấy ra một gói giấy nhỏ, đưa cho ta. “Cầm lấy. Thuốc phòng thân — cần thì dùng.”\n\nTa đón lấy, hơi sững người. “Vãn bối… cảm tạ.”\n\nKhi ta đưa tay đón, ánh mắt ông chợt dừng lại nơi vạt áo ta — nơi khối ngọc cốt nằm im. Rất nhanh, ông nhìn đi chỗ khác, nhưng ta kịp thấy. Ông khẽ nói, giọng chỉ đủ cho ta nghe: “Đêm nay ngươi không bị thương nặng… lạ thật.”\n\nNói xong, ông đứng dậy, bước tiếp vào đám đông, không nhìn ta thêm lần nào. Ta siết chặt gói thuốc trong tay, sống lưng lạnh buốt. *Ông ấy biết. Ông ấy biết nhiều hơn ta tưởng.*\n\nTrong đám người qua lại, một bóng dáng gầy gò lặng lẽ bước về phía hậu sơn. Dáng đi ấy không vội, cũng không chậm — như kẻ đã quen đường.\n\n*Kẻ đó… không tầm thường.*",
       "lua_chon": [
         {
           "chu": "Lặng lẽ bám theo bóng người ấy",
