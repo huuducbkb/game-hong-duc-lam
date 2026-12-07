@@ -2352,6 +2352,21 @@ for _ten in ("mon-phai",):
     check(f"bản thảo {_ten}: chừa chỗ cuối trang cho nút",
           "padding-bottom:calc(140px" in _s, True)
 
+# ---- Sửa đoạn: đăng thẳng lên GitHub, không chỉ localStorage.
+# Thiếu một trong các mảnh này thì nút "Lưu đoạn" âm thầm quay về lưu máy,
+# hoặc commit chỉ ghi một bản khiến file nguồn và file web lệch nhau.
+_s_play = open(os.path.join(GOC, "docs/game/play.html"), encoding="utf-8").read()
+for _ten, _mam in (
+        ("sửa đoạn: có hộp xem trước đăng GitHub", 'id="dangTruyen"'),
+        ("sửa đoạn: có ô token GitHub", 'id="oGhToken"'),
+        ("sửa đoạn: lưu token trong Safari", 'KHOA_GH_TOKEN = "hdttl_gh_token"'),
+        ("sửa đoạn: thay đúng chuỗi ke, giữ định dạng", "function thayKeTrongJson"),
+        ("sửa đoạn: commit ghi cả file web", '"docs/game/du-lieu/chuong" + p.chuong'),
+        ("sửa đoạn: commit ghi cả file nguồn", '"game/chapters/chuong" + p.chuong'),
+        ("sửa đoạn: chờ GitHub Pages rồi báo web đã cập nhật", "Web đã cập nhật"),
+):
+    check(_ten, _mam in _s_play, True)
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from tools.ban_giao import NAM_LINK as _NL
 check("bàn giao: danh sách có 6 link", len(_NL), 6)

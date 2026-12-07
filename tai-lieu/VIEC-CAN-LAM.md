@@ -2,7 +2,26 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-06** (nút sửa đoạn trong game · thay đoạn `c2_p11` · hồ sơ Hàn Lập + Tuyết Cơ · link thử Chương 2)
+> Cập nhật lần cuối: **2026-12-06** (đăng đoạn sửa thẳng lên GitHub · nút sửa đoạn trong game · thay đoạn `c2_p11` · hồ sơ Hàn Lập + Tuyết Cơ · link thử Chương 2)
+
+## 🔴 ĐANG LÀM — Đăng đoạn sửa thẳng lên GitHub
+
+- [x] `docs/game/play.html` — mục **Đăng truyện lên GitHub** trong ⚙️ Cài đặt:
+      ô token fine-grained, ẩn/hiện, Lưu & kiểm tra, Xoá token, trạng thái.
+- [x] Token lưu `localStorage` khoá `hdttl_gh_token`; mở lại Cài đặt thấy
+      “Đã lưu token — để trống nếu không đổi”.
+- [x] **Lưu đoạn** mở hộp xem trước: bản trên GitHub / bản mới; nút Đăng,
+      Quay lại sửa, Chỉ lưu trên máy.
+- [x] Commit qua Git Data API ghi **cả hai** file nguồn + web trong một commit;
+      thay đúng chuỗi `ke`, không định dạng lại cả file.
+- [x] Chống ghi đè: so raw JSON lúc mở trang + so `ref` trước khi PATCH.
+- [x] Chờ Pages tối đa 3 phút, báo **✅ Web đã cập nhật**; quá hạn có
+      **Kiểm tra lại**.
+- [x] Test: JS **255/255**, API **447/447**; token giả báo 401 đúng; thử commit
+      API trên nhánh tạm rồi xoá nhánh.
+- [ ] **Sếp dán token thật** vào ⚙️ Cài đặt rồi đăng thử một đoạn. Lệnh đo:
+      bấm **Lưu đoạn** → **Đăng lên GitHub** → thấy commit trên GitHub, chờ
+      **Web đã cập nhật**, tải lại game thấy đoạn mới.
 
 ## ✅ XONG 2026-12-06 — Nút sửa đoạn trong game
 

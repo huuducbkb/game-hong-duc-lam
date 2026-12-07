@@ -6,6 +6,52 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-06 · Đăng đoạn sửa thẳng lên GitHub
+
+Sếp muốn nút **✎ Sửa đoạn** không chỉ lưu trong Safari nữa: bấm Lưu là ghi thẳng
+vào repo, rồi báo **Đã cập nhật lên GitHub** và sau khi Pages deploy xong thì báo
+**Web đã cập nhật**. Token GitHub lưu trong Safari, mở lại trang không phải dán lại.
+
+### Đã sửa
+
+- `docs/game/play.html` — thêm mục **Đăng truyện lên GitHub** trong ⚙️ Cài đặt:
+  ô token (ẩn/hiện), nút Lưu & kiểm tra, Xoá token, trạng thái kết nối.
+- Token lưu `localStorage` khoá `hdttl_gh_token`; `napGhToken()` khôi phục lúc mở
+  Cài đặt (ô trống + placeholder “Đã lưu token…”), không tự gọi API mỗi lần tải.
+- Nút **Lưu đoạn** giờ mở hộp **📤 Đăng lên GitHub**: bên trái là bản đang có trên
+  GitHub, bên phải là bản mới; nút Đăng / Quay lại sửa / Chỉ lưu trên máy.
+- `thayKeTrongJson()` thay đúng chuỗi `"ke": "..."` của đoạn, **không**
+  `JSON.stringify` cả file — giữ nguyên định dạng, thứ tự và các trường khác.
+- Commit qua GitHub **Git Data API**: tạo blob + tree + commit rồi PATCH
+  `refs/heads/main`, ghi **cả hai** `game/chapters/chuongN.json` và
+  `docs/game/du-lieu/chuongN.json` trong **một** commit.
+- Chống ghi đè: lưu raw JSON lúc mở trang; trước khi đăng so lại với GitHub, khác
+  thì dừng và bảo tải lại. Trước khi PATCH còn so `ref` một lần nữa.
+- Sau commit, chờ tối đa **3 phút** bằng cách tải lại
+  `https://huuducbkb.github.io/game-hong-duc-lam/game/du-lieu/chuongN.json?v=...`
+  và so đúng đoạn; xong thì **✅ Web đã cập nhật**, quá hạn thì hiện **Kiểm tra lại**.
+- `game/_test_api.py` — thêm 7 phép kiểm canh các mảnh UI/API này.
+- `AGENTS.md`, `tai-lieu/VIEC-CAN-LAM.md` — ghi quy ước và việc còn treo.
+
+### Đo
+
+- `node --check` hai khối JS trong `play.html`: **OK**.
+- Trình duyệt thật (work-2, Chương 2):
+  - token giả → báo đúng **“Token GitHub sai hoặc đã hết hạn”**;
+  - không có token → vẫn mở xem trước, hiện đúng bản cũ trên GitHub và bản mới,
+    nút Đăng thành **“Chưa có token”**;
+  - **Chỉ lưu trên máy** → lưu `localStorage`, nút đổi **✎ Đã sửa**.
+- Thử chuỗi API commit trên **nhánh tạm** `test-gh-edit-*`: tạo blob/tree/commit,
+  PATCH ref, đọc lại thấy marker **đúng**; sau đó **đã xoá nhánh tạm**. Không ghi
+  vào `main`.
+- `node game/_test_engine.js`: **255 đạt, 0 hỏng**.
+- `python3 game/_test_api.py`: **447 đạt, 0 hỏng**.
+
+### Còn treo
+
+- Sếp cần dán token fine-grained (Contents: Read and write) vào ⚙️ Cài đặt rồi
+  đăng thử một đoạn thật. Em chưa dùng token của sếp để ghi vào `main`.
+
 ## 2026-12-06 · Nút sửa đoạn ngay trong game
 
 Sếp đọc game, thấy đoạn không đúng ý thì phải nhờ agent sửa, bất tiện. Thêm nút

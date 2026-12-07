@@ -1098,12 +1098,40 @@ trên mỗi cảnh mở hộp dán đè toàn bộ đoạn; lưu vào `localStor
 - Nút đổi thành **✎ Đã sửa**; "Về bản gốc" xoá đúng một khoá.
 - Xuất file save mang theo `sua_doan`; nhập file cũ không có trường này thì giữ
   nguyên bản sửa đang có.
-- Đây là bản sửa **trên máy người chơi**, không sửa `game/chapters/*.json`.
-  Muốn đổi cốt truyện cho mọi người thì vẫn phải sửa JSON nguồn.
+- Mặc định bản sửa **chỉ trên máy người chơi**. Khi bấm **Đăng lên GitHub**
+  (xem mục dưới) thì mới ghi `game/chapters/*.json` + bản web.
 
 Đã đo 7 tình huống bằng trình duyệt thật (có chặn `api.github.com` để giả lập):
 chưa có token, vừa lưu, tải lại trang, bấm Lưu khi ô trống, token hết hạn, mất mạng,
 bấm Quên token. Cả 7 đúng.
+
+### Đăng bản sửa đoạn thẳng lên GitHub — token trong Safari
+
+Nút **Lưu đoạn** mở hộp **📤 Đăng lên GitHub**. Đây là đường ghi thật vào repo,
+không phải localStorage. Các điểm phải giữ:
+
+- Token fine-grained, quyền **Contents: Read and write**, lưu `localStorage`
+  khoá `hdttl_gh_token`. `napGhToken()` chạy lúc mở ⚙️ Cài đặt để hiện
+  “Đã lưu token…” và **không** tự gọi API mỗi lần tải trang.
+- Không bao giờ ghi token vào file, commit, log hay link.
+- `thayKeTrongJson()` thay **đúng chuỗi** `"ke": "..."` của đoạn cần sửa.
+  **Không** `JSON.parse` rồi `JSON.stringify` cả file: file đang để object con
+  trên một dòng, stringify lại sẽ đổi toàn bộ định dạng và tạo diff khổng lồ.
+- Commit bằng **Git Data API**: blob → tree (`base_tree` của commit hiện tại) →
+  commit → PATCH `refs/heads/main`. Ghi **cả hai** file trong **một** commit:
+  `game/chapters/chuongN.json` và `docs/game/du-lieu/chuongN.json`. Dùng
+  Contents API hai lần sẽ tạo hai commit và có lúc lệch nguồn/web.
+- Chống ghi đè: lúc tải trang lưu raw JSON vào `banGocChuong[so]`; trước khi
+  đăng so raw trên GitHub với bản đã lưu, khác thì **dừng**, bảo tải lại. Trước
+  khi PATCH còn so `ref.object.sha` với lúc xem trước.
+- Sau commit, chờ tối đa **3 phút** bằng cách tải
+  `https://huuducbkb.github.io/game-hong-duc-lam/game/du-lieu/chuongN.json?v=...`
+  và so đúng đoạn. Xong báo **✅ Web đã cập nhật**; quá hạn hiện **Kiểm tra lại**.
+  Đừng báo “đã cập nhật” ngay sau commit — Pages còn phải deploy.
+- Nếu chưa có token hoặc token lỗi, vẫn phải còn nút **Chỉ lưu trên máy** để
+  không mất bài sửa.
+- Test canh trong `game/_test_api.py` (khối “Sửa đoạn: đăng thẳng lên GitHub”):
+  có hộp xem trước, ô token, `thayKeTrongJson`, và commit ghi cả hai đường dẫn.
 
 ### Âm thanh cảnh: PHẢI có cao độ, không được là nhiễu lọc
 

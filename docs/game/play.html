@@ -607,6 +607,39 @@ body{
 #suaDoan .hang{flex-wrap:wrap}
 #suaDoan .hang button{flex:1 1 40%}
 #suaDoan #luuSuaDoan{background:var(--seal);color:#fdf9ef;border:0}
+.caidat #luuGhToken{background:var(--seal);color:#fdf9ef;border:0}
+.caidat #xoaGhToken{background:rgba(255,253,246,.8);color:var(--ink)}
+
+/* ---------- ĐĂNG LÊN GITHUB ---------- */
+#dangTruyen .card{max-width:920px}
+#dangTruyen .xem-truoc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+#dangTruyen .xem-truoc > div{min-width:0}
+#dangTruyen .xem-truoc .cap{margin-bottom:6px}
+#dangTruyen .ban-xem{max-height:32vh;overflow:auto;white-space:pre-wrap;font-family:var(--serif);
+  font-size:13px;line-height:1.55;color:var(--ink-soft);background:rgba(255,255,255,.7);
+  border:1px solid var(--edge);border-radius:10px;padding:10px}
+#dangTruyen .ban-xem.moi{color:var(--ink);border-color:rgba(168,53,42,.35)}
+#dangTruyenTrangThai{min-height:1.5em}
+#dangTruyenTrangThai.loi{color:#8a2a1e}
+#dangTruyenTrangThai.xong{color:#3f7d4e}
+#dangTruyen .hang{flex-wrap:wrap}
+#dangTruyen .hang button{flex:1 1 30%}
+#dangLenGitHub{background:var(--seal);color:#fdf9ef;border:0}
+#chiLuuMay{background:rgba(255,253,246,.8);color:var(--ink)}
+@media(max-width:620px){
+  #dangTruyen .xem-truoc{grid-template-columns:1fr}
+  #dangTruyen .ban-xem{max-height:22vh}
+}
+
+/* ---------- THÔNG BÁO NHANH ---------- */
+#thongBaoNhanh{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));z-index:40;
+  max-width:min(92vw,560px);padding:10px 15px;border-radius:12px;font-family:var(--serif);
+  font-size:13px;line-height:1.45;color:#fdf9ef;background:rgba(40,34,26,.94);
+  box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;
+  transform:translateX(-50%) translateY(10px);transition:opacity .18s,transform .18s}
+#thongBaoNhanh.hien{opacity:1;transform:translateX(-50%) translateY(0)}
+#thongBaoNhanh.loi{background:rgba(138,42,30,.96)}
+#thongBaoNhanh.xong{background:rgba(45,105,62,.96)}
 
 /* --- bảng thông tin cơ duyên --- */
 .coduyen{position:fixed;inset:0;z-index:12;display:none;align-items:center;justify-content:center;
@@ -985,6 +1018,23 @@ body{
       <button id="xoaKey">Xoá key</button>
     </div>
 
+    <div class="cap" style="margin-top:18px">Đăng truyện lên GitHub</div>
+    <label for="oGhToken">Token GitHub (fine-grained)</label>
+    <input id="oGhToken" type="password" placeholder="Dán token GitHub vào đây" autocomplete="off" spellcheck="false">
+    <div class="chk"><input type="checkbox" id="hienGhToken"><label for="hienGhToken" style="margin:0">Hiện token</label></div>
+    <div class="note" id="ghTokenStatus">Chưa nhập token.</div>
+    <div class="hang">
+      <button id="luuGhToken">Lưu &amp; kiểm tra</button>
+      <button id="xoaGhToken">Xoá token</button>
+    </div>
+    <div class="note">Token chỉ lưu trong Safari của bạn. Cần quyền <b>Contents: Read and write</b>
+      trên đúng repo này. Không dùng máy chung.</div>
+    <div class="hint">
+      <b>Lấy token ở đâu?</b> Vào
+      <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>
+      → chọn repo <code>huuducbkb/game-hong-duc-lam</code> → Contents: Read and write.
+    </div>
+
     <div class="cap" style="margin-top:18px">Ảnh đại diện nhân vật</div>
     <div class="hang">
       <button id="doiAvatar">📷 Chọn ảnh</button>
@@ -1023,6 +1073,37 @@ body{
     </div>
   </div>
 </div>
+
+<!-- XEM TRƯỚC & ĐĂNG LÊN GITHUB -->
+<div class="caidat" id="dangTruyen" role="dialog" aria-modal="true" aria-label="Đăng lên GitHub">
+  <div class="card">
+    <button class="x" id="closeDangTruyen" title="Đóng" aria-label="Đóng">✕</button>
+    <h2>📤 Đăng lên GitHub</h2>
+    <div class="cap" id="dangTruyenCap">—</div>
+    <div class="xem-truoc">
+      <div>
+        <div class="cap">Bản đang có trên GitHub</div>
+        <div class="ban-xem" id="dangTruyenCu">—</div>
+      </div>
+      <div>
+        <div class="cap">Bản mới của bạn</div>
+        <div class="ban-xem moi" id="dangTruyenMoi">—</div>
+      </div>
+    </div>
+    <div class="note" id="dangTruyenTrangThai">Đang kiểm tra dữ liệu trên GitHub…</div>
+    <div class="hang">
+      <button id="dangLenGitHub" disabled>Đăng lên GitHub</button>
+      <button id="quayLaiSua">Quay lại sửa</button>
+      <button id="chiLuuMay">Chỉ lưu trên máy</button>
+      <button id="kiemTraPages" style="display:none">Kiểm tra lại</button>
+      <button id="dongDangTruyen" style="display:none">Đóng</button>
+    </div>
+    <div class="note">Một lần đăng sẽ ghi cả file gốc và file web trong cùng một commit.
+      GitHub Pages thường cập nhật sau 1–2 phút.</div>
+  </div>
+</div>
+
+<div id="thongBaoNhanh" role="status" aria-live="polite"></div>
 
 <div class="coduyen" id="coDuyen">
   <div class="card">
@@ -2255,6 +2336,16 @@ let kqGocHienTai = null; // payload gốc của đoạn đang hiện (trước b
 let kqHienTai = null;    // payload đang hiện (đã áp bản sửa nếu có)
 const KHOA_PHIEN = "hdttl_phien";
 const KHOA_SUA_DOAN = "hdttl_sua_doan";
+const KHOA_GH_TOKEN = "hdttl_gh_token";
+const GH_OWNER = "huuducbkb";
+const GH_REPO = "game-hong-duc-lam";
+const GH_BRANCH = "main";
+const GIO_CHO_PAGES = 3 * 60 * 1000;
+const banGocChuong = Object.create(null); // so chương -> raw JSON lúc mở trang
+let banSuaChoDang = null;                 // bản đang chờ xem trước/đăng
+let dangTruyen = null;                    // dữ liệu của lần đăng hiện tại
+let soLanDang = 0;
+let henThongBao = null;
 const GIOI_HAN_LICH_SU = 40;
 
 const idx = ["壹","貳","叁","肆","伍","陸","柒","捌"];
@@ -2307,6 +2398,375 @@ function xoaBanSua(chuong, doanId) {
 function ghiTatCaBanSua(o) {
   if (!o || typeof o !== "object" || Array.isArray(o)) return;
   try { localStorage.setItem(KHOA_SUA_DOAN, JSON.stringify(o)); } catch (e) {}
+}
+
+// ---------------------------------------------------------- GitHub: token + đăng truyện
+function ghToken() {
+  try { return localStorage.getItem(KHOA_GH_TOKEN) || ""; } catch (e) { return ""; }
+}
+function ghLuuToken(t) {
+  try {
+    if (t) localStorage.setItem(KHOA_GH_TOKEN, t);
+    else localStorage.removeItem(KHOA_GH_TOKEN);
+    return true;
+  } catch (e) { return false; }
+}
+function capNhatGhToken() {
+  const o = document.getElementById("ghTokenStatus");
+  if (!o) return;
+  if (ghToken()) {
+    o.textContent = "✅ Đã lưu token trong Safari. Bấm Lưu & kiểm tra để kiểm tra lại.";
+    o.style.color = "#3f7d4e";
+  } else {
+    o.textContent = "Chưa nhập token — chưa đăng truyện lên GitHub được.";
+    o.style.color = "var(--ink-faint)";
+  }
+}
+function napGhToken() {
+  const t = ghToken();
+  const o = document.getElementById("oGhToken");
+  if (o) {
+    o.value = "";
+    o.placeholder = t ? "Đã lưu token — để trống nếu không đổi" : "Dán token GitHub vào đây";
+  }
+  capNhatGhToken();
+}
+async function ghApi(path, opts) {
+  opts = opts || {};
+  const headers = Object.assign({
+    "Accept": "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+  }, opts.headers || {});
+  const token = ghToken();
+  if (token) headers.Authorization = "Bearer " + token;
+  const init = Object.assign({}, opts, { headers, cache: "no-store" });
+  if (init.body) {
+    headers["Content-Type"] = "application/json";
+    if (typeof init.body !== "string") init.body = JSON.stringify(init.body);
+  }
+  let r;
+  try { r = await fetch("https://api.github.com" + path, init); }
+  catch (e) { throw new Error("Không kết nối được GitHub. Kiểm tra mạng rồi thử lại."); }
+  const text = await r.text();
+  let data = null;
+  if (text) {
+    try { data = JSON.parse(text); } catch (e) { data = { message: text }; }
+  }
+  if (!r.ok) {
+    const err = new Error((data && data.message) || ("GitHub HTTP " + r.status));
+    err.status = r.status;
+    err.data = data;
+    throw err;
+  }
+  return data;
+}
+function loiGh(e) {
+  if (!e) return "Lỗi không rõ.";
+  if (e.status === 401) return "Token GitHub sai hoặc đã hết hạn. Tạo token mới rồi dán lại.";
+  if (e.status === 403) return "Token không có quyền ghi (cần Contents: Read and write) hoặc đã hết hạn.";
+  if (e.status === 404) return "Không thấy repo hoặc token không được cấp quyền vào repo này.";
+  if (e.status === 409 || e.status === 422) return "Dữ liệu vừa thay đổi trên GitHub. Tải lại trang rồi sửa lại.";
+  return e.message || "Không kết nối được GitHub.";
+}
+function giaiMaBase64(b64) {
+  const bin = atob(String(b64 || "").replace(/\s/g, ""));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder("utf-8").decode(bytes);
+}
+async function ghLayRaw(path) {
+  // Có token thì đọc qua API Contents: luôn là bản mới nhất, không dính cache
+  // của raw.githubusercontent (có thể còn bản cũ tới 5 phút sau khi vừa đăng).
+  if (ghToken()) {
+    const d = await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO + "/contents/" + path +
+                          "?ref=" + GH_BRANCH + "&v=" + Date.now());
+    if (!d || !d.content) throw new Error("Không đọc được " + path + " từ GitHub.");
+    return giaiMaBase64(d.content);
+  }
+  const url = "https://raw.githubusercontent.com/" + GH_OWNER + "/" + GH_REPO + "/" +
+              GH_BRANCH + "/" + path + "?v=" + Date.now();
+  const r = await fetch(url, { cache: "no-store" });
+  if (!r.ok) throw new Error("Không tải được " + path + " từ GitHub (HTTP " + r.status + ").");
+  return await r.text();
+}
+// Thay đúng chuỗi "ke" trong file JSON, giữ nguyên định dạng và thứ tự còn lại.
+function thayKeTrongJson(raw, doanId, keMoi) {
+  let d;
+  try { d = JSON.parse(raw); } catch (e) { throw new Error("File JSON trên GitHub không đọc được."); }
+  const seg = (Array.isArray(d && d.doan) ? d.doan : []).find(x => x && x.id === doanId);
+  if (!seg) throw new Error("Không tìm thấy đoạn " + doanId + " trên GitHub.");
+  const ma = JSON.stringify(seg.ke);
+  let sep = '"ke": ';
+  let needle = sep + ma;
+  let viTri = raw.indexOf(needle);
+  if (viTri < 0) {
+    sep = '"ke":';
+    needle = sep + ma;
+    viTri = raw.indexOf(needle);
+  }
+  if (viTri < 0) throw new Error("Không tìm thấy đúng chuỗi đoạn " + doanId + " trong file GitHub.");
+  if (raw.indexOf(needle, viTri + needle.length) >= 0) {
+    throw new Error("Đoạn " + doanId + " xuất hiện nhiều lần trong file GitHub.");
+  }
+  const moiRaw = raw.slice(0, viTri) + sep + JSON.stringify(keMoi) +
+                 raw.slice(viTri + needle.length);
+  let kiem;
+  try { kiem = JSON.parse(moiRaw); } catch (e) { throw new Error("Bản sửa tạo ra JSON hỏng, đã dừng."); }
+  const segMoi = (kiem.doan || []).find(x => x && x.id === doanId);
+  if (!segMoi || segMoi.ke !== keMoi) {
+    throw new Error("Bản sửa không khớp đoạn " + doanId + ", đã dừng.");
+  }
+  return { raw: moiRaw, cu: seg.ke };
+}
+async function luuGhToken() {
+  const o = document.getElementById("oGhToken");
+  const moi = o ? o.value.trim() : "";
+  const t = moi || ghToken();
+  const st = document.getElementById("ghTokenStatus");
+  if (!t) {
+    if (st) { st.textContent = "Chưa nhập token."; st.style.color = "var(--ink-faint)"; }
+    return;
+  }
+  if (moi && !ghLuuToken(moi)) {
+    if (st) { st.textContent = "✗ Trình duyệt không cho lưu token (chế độ riêng tư hoặc hết chỗ)."; st.style.color = "#8a2a1e"; }
+    return;
+  }
+  if (o) o.value = "";
+  if (st) { st.textContent = "Đang kiểm tra token…"; st.style.color = "var(--ink-faint)"; }
+  try {
+    await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO);
+    await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO + "/contents/game/chapters/chuong2.json?ref=" + GH_BRANCH);
+    if (st) { st.textContent = "✅ Đã kết nối GitHub. Có thể đăng truyện."; st.style.color = "#3f7d4e"; }
+  } catch (e) {
+    if (st) { st.textContent = "✗ " + loiGh(e); st.style.color = "#8a2a1e"; }
+  }
+}
+function xoaGhToken() {
+  ghLuuToken("");
+  const o = document.getElementById("oGhToken");
+  if (o) o.value = "";
+  capNhatGhToken();
+  const st = document.getElementById("ghTokenStatus");
+  if (st) { st.textContent = "Đã xoá token."; st.style.color = "var(--ink-faint)"; }
+}
+function datTrangThaiDang(text, loai) {
+  const el = document.getElementById("dangTruyenTrangThai");
+  if (!el) return;
+  el.textContent = text;
+  el.className = "note" + (loai ? " " + loai : "");
+}
+function baoNhanh(text, loai, giu) {
+  const el = document.getElementById("thongBaoNhanh");
+  if (!el) return;
+  clearTimeout(henThongBao);
+  el.textContent = text;
+  el.className = "hien" + (loai ? " " + loai : "");
+  if (!giu) henThongBao = setTimeout(() => { el.className = ""; }, 7000);
+}
+function dongDangTruyen() {
+  const el = document.getElementById("dangTruyen");
+  if (el) el.style.display = "none";
+}
+function moDangTruyen() {
+  if (!banSuaChoDang) return;
+  const p = banSuaChoDang;
+  const lan = ++soLanDang;
+  p.lan = lan;
+  dangTruyen = p;
+  const modal = document.getElementById("dangTruyen");
+  const cap = document.getElementById("dangTruyenCap");
+  const cu = document.getElementById("dangTruyenCu");
+  const moi = document.getElementById("dangTruyenMoi");
+  const nut = document.getElementById("dangLenGitHub");
+  const quay = document.getElementById("quayLaiSua");
+  const chi = document.getElementById("chiLuuMay");
+  const kiem = document.getElementById("kiemTraPages");
+  const dong = document.getElementById("dongDangTruyen");
+  if (cap) cap.textContent = "Chương " + p.chuong + " · " + p.doanId;
+  if (cu) cu.textContent = "Đang tải bản trên GitHub…";
+  if (moi) moi.textContent = p.text;
+  if (nut) { nut.style.display = ""; nut.disabled = true; nut.textContent = "Đang kiểm tra…"; }
+  if (quay) quay.style.display = "";
+  if (chi) chi.style.display = "";
+  if (kiem) kiem.style.display = "none";
+  if (dong) dong.style.display = "none";
+  datTrangThaiDang("Đang kiểm tra dữ liệu trên GitHub…", "");
+  if (modal) modal.style.display = "flex";
+  chuanBiDang(p, lan);
+}
+async function chuanBiDang(p, lan) {
+  try {
+    const [rawWeb, rawSrc] = await Promise.all([
+      ghLayRaw("docs/game/du-lieu/chuong" + p.chuong + ".json"),
+      ghLayRaw("game/chapters/chuong" + p.chuong + ".json"),
+    ]);
+    if (lan !== soLanDang) return;
+    if (rawSrc !== rawWeb) {
+      throw new Error("Hai bản JSON trên GitHub đang lệch nhau. Cần đồng bộ trước khi đăng.");
+    }
+    const base = banGocChuong[p.chuong];
+    if (!base) throw new Error("Chưa có bản gốc của chương này. Tải lại trang rồi sửa lại.");
+    if (rawWeb !== base) {
+      throw new Error("Dữ liệu trên GitHub đã thay đổi từ lúc mở trang. Tải lại trang rồi sửa lại.");
+    }
+    const kq = thayKeTrongJson(rawWeb, p.doanId, p.text);
+    p.rawWeb = rawWeb;
+    p.rawSrc = rawSrc;
+    p.cu = kq.cu;
+    const cuEl = document.getElementById("dangTruyenCu");
+    if (cuEl) cuEl.textContent = kq.cu || "—";
+    if (lan !== soLanDang) return;
+    if (!ghToken()) {
+      datTrangThaiDang("Chưa có token GitHub. Vào ⚙️ Cài đặt để dán token, hoặc chỉ lưu trên máy.", "loi");
+      const nut = document.getElementById("dangLenGitHub");
+      if (nut) { nut.disabled = true; nut.textContent = "Chưa có token"; }
+      return;
+    }
+    const ref = await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO + "/git/ref/heads/" + GH_BRANCH);
+    if (lan !== soLanDang) return;
+    p.refSha = ref.object.sha;
+    const nut = document.getElementById("dangLenGitHub");
+    if (nut) { nut.disabled = false; nut.textContent = "Đăng lên GitHub"; }
+    datTrangThaiDang("Sẵn sàng đăng. Commit sẽ ghi cả file gốc và file web.", "");
+  } catch (e) {
+    if (lan !== soLanDang) return;
+    datTrangThaiDang("✗ " + (e.status ? loiGh(e) : (e.message || "Không kiểm tra được.")), "loi");
+    const nut = document.getElementById("dangLenGitHub");
+    if (nut) { nut.disabled = true; nut.textContent = "Chưa đăng được"; }
+  }
+}
+function chiLuuMay() {
+  if (!banSuaChoDang) return;
+  const p = banSuaChoDang;
+  if (!ghiBanSua(p.chuong, p.doanId, p.text)) {
+    alert("Trình duyệt không cho lưu (chế độ riêng tư hoặc hết chỗ).");
+    return;
+  }
+  banSuaChoDang = null;
+  dongDangTruyen();
+  if (kqGocHienTai) hienThi(kqGocHienTai);
+  baoNhanh("Đã lưu trên máy. Chưa đăng lên GitHub.", "xong");
+}
+async function dangLenGitHub() {
+  const p = dangTruyen;
+  if (!p || p.dang || !p.rawWeb || !p.rawSrc || !p.refSha) return;
+  p.dang = true;
+  const nut = document.getElementById("dangLenGitHub");
+  if (nut) { nut.disabled = true; nut.textContent = "Đang đăng…"; }
+  datTrangThaiDang("Đang tạo commit trên GitHub…", "");
+  try {
+    if (!ghToken()) throw new Error("Chưa có token GitHub. Vào ⚙️ Cài đặt để dán token.");
+    const ref = await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO + "/git/ref/heads/" + GH_BRANCH);
+    if (ref.object.sha !== p.refSha) {
+      throw new Error("Có thay đổi mới trên GitHub từ lúc xem trước. Tải lại trang rồi sửa lại.");
+    }
+    const commitCu = await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO + "/git/commits/" + p.refSha);
+    const treeCu = commitCu.tree.sha;
+    const webMoi = thayKeTrongJson(p.rawWeb, p.doanId, p.text).raw;
+    const srcMoi = thayKeTrongJson(p.rawSrc, p.doanId, p.text).raw;
+    const blobWeb = await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO + "/git/blobs", {
+      method: "POST", body: { content: webMoi, encoding: "utf-8" },
+    });
+    const blobSrc = await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO + "/git/blobs", {
+      method: "POST", body: { content: srcMoi, encoding: "utf-8" },
+    });
+    const tree = await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO + "/git/trees", {
+      method: "POST",
+      body: {
+        base_tree: treeCu,
+        tree: [
+          { path: "docs/game/du-lieu/chuong" + p.chuong + ".json", mode: "100644", type: "blob", sha: blobWeb.sha },
+          { path: "game/chapters/chuong" + p.chuong + ".json", mode: "100644", type: "blob", sha: blobSrc.sha },
+        ],
+      },
+    });
+    const commit = await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO + "/git/commits", {
+      method: "POST",
+      body: {
+        message: "Sửa đoạn " + p.doanId + " (Chương " + p.chuong + ") từ game",
+        tree: tree.sha,
+        parents: [p.refSha],
+      },
+    });
+    await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO + "/git/refs/heads/" + GH_BRANCH, {
+      method: "PATCH", body: { sha: commit.sha, force: false },
+    });
+
+    p.daDang = true;
+    p.commitSha = commit.sha;
+    ghiBanSua(p.chuong, p.doanId, p.text);
+    banGocChuong[p.chuong] = webMoi;
+    banSuaChoDang = null;
+    if (kqGocHienTai) {
+      kqGocHienTai = Object.assign({}, kqGocHienTai, { ke: p.text, ke_ai: false });
+    }
+    if (kqGocHienTai) hienThi(kqGocHienTai);
+    datTrangThaiDang("✅ Đã gửi lên GitHub (commit " + commit.sha.slice(0, 7) +
+                     "). Đang chờ GitHub Pages cập nhật…", "xong");
+    baoNhanh("Đã gửi lên GitHub — đang chờ web cập nhật…", "", true);
+    if (nut) { nut.textContent = "Đã đăng"; nut.disabled = true; }
+    const quay = document.getElementById("quayLaiSua");
+    const chi = document.getElementById("chiLuuMay");
+    const dong = document.getElementById("dongDangTruyen");
+    if (quay) quay.style.display = "none";
+    if (chi) chi.style.display = "none";
+    if (dong) dong.style.display = "";
+    await choPagesCapNhat(p);
+  } catch (e) {
+    datTrangThaiDang("✗ " + (e.status ? loiGh(e) : (e.message || "Không đăng được.")), "loi");
+    baoNhanh("Chưa đăng được lên GitHub. Bản vẫn còn trong hộp này.", "loi");
+    if (nut) { nut.disabled = false; nut.textContent = "Thử đăng lại"; }
+  } finally {
+    p.dang = false;
+  }
+}
+async function choPagesCapNhat(p) {
+  const het = Date.now() + GIO_CHO_PAGES;
+  while (Date.now() < het) {
+    try {
+      const url = "https://" + GH_OWNER + ".github.io/" + GH_REPO +
+                  "/game/du-lieu/chuong" + p.chuong + ".json?v=" + Date.now();
+      const r = await fetch(url, { cache: "no-store" });
+      if (r.ok) {
+        const d = await r.json();
+        const seg = (d.doan || []).find(x => x && x.id === p.doanId);
+        if (seg && seg.ke === p.text) {
+          if (dangTruyen === p) {
+            datTrangThaiDang("✅ Web đã cập nhật.", "xong");
+            const kiem = document.getElementById("kiemTraPages");
+            const dong = document.getElementById("dongDangTruyen");
+            if (kiem) kiem.style.display = "none";
+            if (dong) dong.style.display = "";
+          }
+          baoNhanh("✅ Web đã cập nhật.", "xong");
+          return true;
+        }
+      }
+    } catch (e) { /* thử lại */ }
+    await new Promise(r => setTimeout(r, 5000));
+  }
+  if (dangTruyen === p) {
+    datTrangThaiDang("Đã gửi lên GitHub nhưng chưa thấy web cập nhật sau 3 phút. Bấm Kiểm tra lại.", "loi");
+    const kiem = document.getElementById("kiemTraPages");
+    const dong = document.getElementById("dongDangTruyen");
+    if (kiem) kiem.style.display = "";
+    if (dong) dong.style.display = "";
+  }
+  baoNhanh("Đã gửi lên GitHub. Web chưa cập nhật — bấm Kiểm tra lại.", "loi");
+  return false;
+}
+async function kiemTraPages() {
+  const p = dangTruyen;
+  if (!p) return;
+  const b = document.getElementById("kiemTraPages");
+  if (b) { b.disabled = true; b.textContent = "Đang kiểm tra…"; }
+  datTrangThaiDang("Đang kiểm tra lại GitHub Pages…", "");
+  const ok = await choPagesCapNhat(p);
+  if (b) {
+    b.disabled = false;
+    b.textContent = "Kiểm tra lại";
+    if (ok) b.style.display = "none";
+  }
 }
 
 // ---------------------------------------------------------- nút AI kể
@@ -2385,7 +2845,10 @@ function moSuaDoan() {
   const o = document.getElementById("suaDoanText");
   const cap = document.getElementById("suaDoanCap");
   if (!hop || !o) return;
-  o.value = kqHienTai.ke || "";
+  const dangChoDoan = banSuaChoDang &&
+    banSuaChoDang.chuong === kqHienTai.chuong &&
+    banSuaChoDang.doanId === kqHienTai.doan_id;
+  o.value = dangChoDoan ? banSuaChoDang.text : (kqHienTai.ke || "");
   if (cap) {
     cap.textContent = "Chương " + kqHienTai.chuong + " · " + (kqHienTai.hoi || kqHienTai.doan_id);
   }
@@ -2405,19 +2868,24 @@ function luuSuaDoanHienTai() {
     if (o) o.focus();
     return;
   }
-  if (!ghiBanSua(kqHienTai.chuong, kqHienTai.doan_id, text)) {
-    alert("Trình duyệt không cho lưu (có thể đang ở chế độ riêng tư hoặc hết chỗ). " +
-          "Đoạn vẫn được hiện trong phiên này nhưng sẽ mất khi tải lại.");
-    kqGocHienTai = Object.assign({}, kqGocHienTai, { ke: text, ke_ai: false });
-  }
+  banSuaChoDang = {
+    chuong: kqHienTai.chuong,
+    doanId: kqHienTai.doan_id,
+    text: text,
+  };
   dongSuaDoan();
-  if (kqGocHienTai) hienThi(kqGocHienTai);
+  moDangTruyen();
 }
 function xoaSuaDoanHienTai() {
   if (!kqHienTai || !kqHienTai.doan_id) return;
   if (!confirm("Xoá bản sửa của đoạn này và quay về bản gốc?")) return;
   xoaBanSua(kqHienTai.chuong, kqHienTai.doan_id);
+  if (banSuaChoDang && banSuaChoDang.chuong === kqHienTai.chuong &&
+      banSuaChoDang.doanId === kqHienTai.doan_id) {
+    banSuaChoDang = null;
+  }
   dongSuaDoan();
+  dongDangTruyen();
   if (kqGocHienTai) hienThi(kqGocHienTai);
 }
 
@@ -2869,6 +3337,7 @@ function moCaiDat() {
   $("#caiDat").style.display = "flex";
   $("#oKey").value = AI.lay_key();
   capNhatTrangThaiKey();
+  napGhToken();
 }
 function dongCaiDat() { $("#caiDat").style.display = "none"; }
 
@@ -2950,20 +3419,25 @@ async function luuKey() {
 
   // nạp dữ liệu tĩnh
   try {
-    const [xt, tc, ch1] = await Promise.all([
+    const _duoi = _v ? "?v=" + encodeURIComponent(_v) : "";
+    const [xt, tc, ch1Text] = await Promise.all([
       fetch("du-lieu/xuat_than.json").then(r => r.json()),
       fetch("du-lieu/tinh_cach.json").then(r => r.json()),
-      fetch("du-lieu/chuong1.json").then(r => r.json()),
+      fetch("du-lieu/chuong1.json" + _duoi).then(r => r.text()),
     ]);
     Engine.napXuatThan(xt);
     Engine.napTinhCach(tc);
-    Engine.napChuong(1, ch1);
+    Engine.napChuong(1, JSON.parse(ch1Text));
+    banGocChuong[1] = ch1Text;
     // Chương sau (nếu đã có file) — thiếu file là bình thường, nút sẽ hiện mờ.
     for (const so of [2, 3]) {
       try {
-        const _duoi = _v ? "?v=" + encodeURIComponent(_v) : "";
         const r = await fetch("du-lieu/chuong" + so + ".json" + _duoi);
-        if (r.ok) Engine.napChuong(so, await r.json());
+        if (r.ok) {
+          const text = await r.text();
+          Engine.napChuong(so, JSON.parse(text));
+          banGocChuong[so] = text;
+        }
       } catch (e) { /* chưa có chương này */ }
     }
   } catch (e) {
@@ -2974,6 +3448,7 @@ async function luuKey() {
   napNutKeAI();
   napTieng();
   napCanh();
+  napGhToken();
   // Không chờ: nếu chưa tải xong thì cảnh đầu dùng tiếng tổng hợp, xong sẽ tự
   // dùng bản ghi thật ở lần đổi cảnh sau.
   napAmThat();
@@ -3737,6 +4212,16 @@ gan("#closeSceneLb", "onclick", dongAnhLon);
 gan("#luuKey", "onclick", luuKey);
 gan("#xoaKey", "onclick", () => { $("#oKey").value = ""; luuKey(); });
 gan("#hienKey", "onchange", e => { $("#oKey").type = e.target.checked ? "text" : "password"; });
+gan("#luuGhToken", "onclick", luuGhToken);
+gan("#xoaGhToken", "onclick", xoaGhToken);
+gan("#hienGhToken", "onchange", e => { $("#oGhToken").type = e.target.checked ? "text" : "password"; });
+gan("#closeDangTruyen", "onclick", dongDangTruyen);
+gan("#dangTruyen", "onclick", e => { if (e.target.id === "dangTruyen") dongDangTruyen(); });
+gan("#quayLaiSua", "onclick", () => { dongDangTruyen(); moSuaDoan(); });
+gan("#chiLuuMay", "onclick", chiLuuMay);
+gan("#dangLenGitHub", "onclick", dangLenGitHub);
+gan("#kiemTraPages", "onclick", kiemTraPages);
+gan("#dongDangTruyen", "onclick", dongDangTruyen);
 const oTuDo = $("#tuDo");
 function coGian() { oTuDo.style.height = "auto"; oTuDo.style.height = Math.min(oTuDo.scrollHeight, 120) + "px"; }
 oTuDo.oninput = coGian;
@@ -3750,7 +4235,7 @@ gan("#closeSys", "onclick", dong);
 scrim.onclick = dong;
 document.addEventListener("keydown", e => { if (e.key === "Escape") {
   if (typeof tlDangMo !== "undefined" && tlDangMo) { tlDong(); return; }
-  dong(); dongCaiDat(); dongSuaDoan(); dongCoDuyen(); dongAnhLon();
+  dong(); dongCaiDat(); dongSuaDoan(); dongDangTruyen(); dongCoDuyen(); dongAnhLon();
 } });
 
 document.querySelectorAll("#tabsBar .tab").forEach(t => t.onclick = () => {
