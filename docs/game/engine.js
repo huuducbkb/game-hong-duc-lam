@@ -108,11 +108,10 @@
   }
 
   const TL_VIEC = {
-    da_toa: { ten: "Đả tọa", ngay: 3 },
+    da_toa: { ten: "Đả tọa", ngay: 1 },
     san: { ten: "Săn yêu thú", ngay: 2 },
     luyen_dan: { ten: "Luyện đan", ngay: 1 },
-    cho: { ten: "Đi chợ", ngay: 1 },
-    do_la: { ten: "Dò la", ngay: 2 },
+    cho: { ten: "Đi chợ", ngay: 0 },
     uong_dan: { ten: "Uống đan", ngay: 0 },
   };
 
@@ -835,15 +834,6 @@
     },
   ];
 
-  const TL_TIN = [
-    { ma: "bi_thuong", ten: "Kẻ gác cổng bị thương ở vai",
-      ke: "Nghe nói kẻ gác cổng bị thương ở vai, mỗi đêm phải ra suối rửa vết." },
-    { ma: "thoi_quen", ten: "Nó ngủ say trước giờ Dần",
-      ke: "Một lão tiều phu nói kẻ gác cổng ngủ say trước giờ Dần, gọi mãi không dậy." },
-    { ma: "so_lenh_bai", ten: "Lệnh bài cũ bán ở chợ đen",
-      ke: "Chợ đen dưới chân núi có bán lệnh bài cũ, kẻ gác cổng thấy là cho qua." },
-  ];
-
   // Hàng PHÀM NHÂN — chợ chương 1-2 là chợ của Thất Huyền trấn, phần lớn phải là
   // thứ người thường mua: lương thực, thuốc men, đồ rèn, vải vóc. Trước đây chợ
   // chỉ có đúng hai món phàm nhân chen giữa bốn chục món tu tiên.
@@ -968,7 +958,7 @@
   }
 
   function tl_moi() {
-    return { ngay_con: NGAY_MOI_CHUONG, ngay_da_dung: 0, nhat_ky: [], tin_da_biet: [] };
+    return { ngay_con: NGAY_MOI_CHUONG, ngay_da_dung: 0, nhat_ky: [] };
   }
 
   function _tl(state) {
@@ -979,7 +969,6 @@
     if (tl.ngay_con === undefined) tl.ngay_con = NGAY_MOI_CHUONG;
     if (tl.ngay_da_dung === undefined) tl.ngay_da_dung = 0;
     if (!tl.nhat_ky) tl.nhat_ky = [];
-    if (!tl.tin_da_biet) tl.tin_da_biet = [];
     return tl;
   }
 
@@ -1083,8 +1072,6 @@
       tan_cong: cs.tan_cong,
       phong_thu: cs.phong_thu,
       nhat_ky: tl.nhat_ky.slice(-8),
-      tin_da_biet: TL_TIN.filter((t) => tl.tin_da_biet.includes(t.ma))
-        .map((t) => ({ ma: t.ma, ten: t.ten })),
       con_suc: _tl_con_suc(state),
     };
   }
@@ -1107,7 +1094,6 @@
       if (ma === "san") ghi_chu = ghi_chu || "Săn yêu thú, lấy nguyên liệu";
       if (ma === "luyen_dan") ghi_chu = `${TL_CONG_THUC.length} công thức`;
       if (ma === "cho") ghi_chu = `${TL_CHO_HANG.length} món bán`;
-      if (ma === "do_la") ghi_chu = "Có thể nghe tin về kẻ gác cổng";
       if (ma === "uong_dan") {
         const co = tl_dan_uong_duoc(state).length;
         ghi_chu = co ? `${co} loại đan trong túi` : "Không có đan nào uống được";
@@ -1629,25 +1615,6 @@
     return ra;
   }
 
-  function tl_do_la(state) {
-    const loi = _tl_kiem_tra(state, "do_la");
-    if (loi) return loi;
-    _tl_ghi(state, "dò la", TL_VIEC.do_la.ngay);
-    const tl = _tl(state);
-    const con = TL_TIN.filter((t) => !tl.tin_da_biet.includes(t.ma));
-    const r = _tl_ngau(state);
-    if (r < 0.55 || con.length === 0) {
-      return {
-        ok: true, tin: null,
-        thong_bao: ["Dò la cả buổi, chỉ nghe chuyện vặt — không có gì dùng được"],
-        chi_so: _tl_chi_so(state),
-      };
-    }
-    const tin = con[Math.floor(r * 1000) % con.length];
-    tl.tin_da_biet.push(tin.ma);
-    return { ok: true, tin, thong_bao: [`Nghe được: ${tin.ke}`], chi_so: _tl_chi_so(state) };
-  }
-
   function tl_nghi(state) {
     if (!_tl_con_ngay(state, 1)) return { loi: "Không còn ngày để nghỉ" };
     _tl_ghi(state, "nghỉ cho hồi sức", 1);
@@ -1841,6 +1808,7 @@
       tu_luyen: tl_moi(),
       trong_dong: false,
       mo_tu_luyen: false,
+      da_nhac_dong_phu: false,
       chuong: 1,
       doan_hien_tai: null,
       da_qua: [],
@@ -1949,13 +1917,6 @@
       const can = dk.canh_gioi;
       if (!CANH_GIOI.includes(state.canh_gioi) || !CANH_GIOI.includes(can)) return false;
       if (CANH_GIOI.indexOf(state.canh_gioi) < CANH_GIOI.indexOf(can)) return false;
-    }
-    if ("tin" in dk) {
-      if (!_tl(state).tin_da_biet.includes(dk.tin)) return false;
-    }
-    if ("co_tin" in dk) {
-      const da = _tl(state).tin_da_biet;
-      if (!dk.co_tin.every((t) => da.includes(t))) return false;
     }
     return true;
   }
@@ -2485,6 +2446,15 @@
     if (!("mo_tu_luyen" in state)) {
       state.mo_tu_luyen = _da_qua_cong_mo(state);
     }
+    // Động phủ chỉ mở ở Chương 2. Bản lưu cũ đang mở ở Chương 1 phải đóng lại,
+    // kể cả khi người chơi đã từng vào động phủ trước đây.
+    if (Number(state.chuong || 1) === 1) {
+      state.mo_tu_luyen = false;
+      state.trong_dong = false;
+    } else if (Number(state.chuong || 1) === 2) {
+      state.mo_tu_luyen = true;
+    }
+    if (!("da_nhac_dong_phu" in state)) state.da_nhac_dong_phu = false;
     return state;
   }
 
@@ -2540,8 +2510,8 @@
     trang_thai_moi, load_chuong,
     bat_dau, goi_y_hien_tai, chon, sang_chuong, hanh_dong_tu_do,
     tl_moi, tl_trang_thai, tl_da_toa, tl_san, tl_dau, tl_danh, tl_cong_thuc,
-    tl_luyen_dan, tl_cho, tl_mua, tl_ban, tl_ban_duoc, tl_do_la, tl_nghi, vao_dong, ra_dong,
-    TL_VIEC, TL_YEU_THU, TL_CONG_THUC, TL_TIN, TL_CHO_HANG, TL_BAN_GIA, TL_TU_VI_THUA, TRAN_CANH_GIOI,
+    tl_luyen_dan, tl_cho, tl_mua, tl_ban, tl_ban_duoc, tl_nghi, vao_dong, ra_dong,
+    TL_VIEC, TL_YEU_THU, TL_CONG_THUC, TL_CHO_HANG, TL_BAN_GIA, TL_TU_VI_THUA, TRAN_CANH_GIOI,
     NGAY_MOI_CHUONG, _hat_giong, _ngau_nhien,
     PHIEN_BAN_TIEN, CHUONG_CO_LINH_THACH, TL_ROI_LINH_THACH, TL_TA_TU_LINH_THACH,
     _tien_cua, _ten_tien, _vi_ban,

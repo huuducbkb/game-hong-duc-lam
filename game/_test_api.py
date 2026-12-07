@@ -1144,38 +1144,43 @@ check("tạo phiên cho tu luyện", "phien" in _r, True)
 
 _r = call(_o, "/api/tu_luyen", {"hanh": "xem"})
 check("xem động phủ: 30 ngày", _r["chi_so"]["ngay_con"], 30)
-check("xem động phủ: đủ 5 việc", [v["ma"] for v in _r["viec"]],
-      ["da_toa", "san", "luyen_dan", "cho", "do_la"])
+check("xem động phủ: đủ 4 việc", [v["ma"] for v in _r["viec"]],
+      ["da_toa", "san", "luyen_dan", "cho"])
 
 _r = call(_o, "/api/tu_luyen", {"hanh": "vao"})
 check("chưa tới đoạn mở: động phủ ĐÓNG", _r.get("loi"),
       "Chưa tới lúc mở động phủ — cứ đi tiếp cốt truyện")
 
-# Đi hết nửa đầu chương để tới c1_p13 — đoạn truyện mở động phủ của nhánh môn phái.
+# Chương 1 không còn mở động phủ, kể cả tới c1_p13.
 toi(_o, "c1_p13")
 _r = call(_o, "/api/tu_luyen", {"hanh": "vao"})
-check("tới c1_p13: động phủ MỞ", _r.get("ok"), True)
+check("tới c1_p13: động phủ vẫn ĐÓNG", _r.get("loi"),
+      "Chưa tới lúc mở động phủ — cứ đi tiếp cốt truyện")
+
+# Đi hết Chương 1, sang Chương 2 — mở ngay từ đoạn đầu.
+toi(_o, "c1_p19")
+call(_o, "/api/chon", {"chi_so": 0})
+call(_o, "/api/sang_chuong", {})
+toi(_o, "c2_p01")
+_r = call(_o, "/api/tu_luyen", {"hanh": "vao"})
+check("tới c2_p01: động phủ MỞ", True, _r.get("ok"))
 
 _r = call(_o, "/api/tu_luyen", {"hanh": "da_toa"})
 check("đả tọa: 1 lượt xong", _r.get("ok"), True)
-check("đả tọa: còn 27 ngày", _r["chi_so"]["ngay_con"], 27)
+check("đả tọa: còn 29 ngày", _r["chi_so"]["ngay_con"], 29)
 
 # Ngân sách cách A: ra rồi vào lại, số ngày phải y nguyên.
 call(_o, "/api/tu_luyen", {"hanh": "ra"})
 call(_o, "/api/tu_luyen", {"hanh": "vao"})
 _r = call(_o, "/api/tu_luyen", {"hanh": "xem"})
-check("ra vào lại KHÔNG cấp lại ngày", _r["chi_so"]["ngay_con"], 27)
-
-_r = call(_o, "/api/tu_luyen", {"hanh": "do_la"})
-check("dò la: tốn 2 ngày", _r["chi_so"]["ngay_con"], 25)
-check("dò la: trả về tin hoặc không", "tin" in _r, True)
+check("ra vào lại KHÔNG cấp lại ngày", _r["chi_so"]["ngay_con"], 29)
 
 _r = call(_o, "/api/tu_luyen", {"hanh": "cong_thuc"})
 check("có danh sách công thức", len(_r["ds"]) >= 1, True)
 _m = call(_o, "/api/tu_luyen", {"hanh": "luyen_dan", "ma": "tu_khi_dan"})
 check("luyện đan thiếu nguyên liệu: bị chặn", "loi" in _m, True)
 check("luyện đan hỏng: KHÔNG trừ ngày", call(_o, "/api/tu_luyen",
-      {"hanh": "xem"})["chi_so"]["ngay_con"], 25)
+      {"hanh": "xem"})["chi_so"]["ngay_con"], 29)
 
 _r = call(_o, "/api/tu_luyen", {"hanh": "cho"})
 check("có danh sách hàng", len(_r["ds"]) >= 1, True)
@@ -1185,7 +1190,7 @@ check("mua món không bán: bị chặn", "loi" in _m, True)
 _r = call(_o, "/api/tu_luyen", {"hanh": "dau"})
 check("xem trận: có tỉ lệ thắng", "tran" in _r, True)
 check("xem trận: không trừ ngày", call(_o, "/api/tu_luyen",
-      {"hanh": "xem"})["chi_so"]["ngay_con"], 25)
+      {"hanh": "xem"})["chi_so"]["ngay_con"], 29)
 
 _r = call(_o, "/api/tu_luyen", {"hanh": "khong_ton_tai"})
 check("hành động lạ: bị chặn", _r.get("_http"), 400)
@@ -1250,10 +1255,10 @@ check("bị thương: chặn ĐÁNH", _E.tl_danh(_sbt).get("loi") is not None, T
 print("\n=== TL1c. Chống bế tắc: tu vi và sinh lực đã đủ để thoát (người dùng chọn B) ===")
 _dt = _E.trang_thai_moi("DaToa2", "môn phái", "mon_phai")
 _dt["chuong"] = 2
-while _dt["tu_luyen"]["ngay_con"] >= 3:
+while _dt["tu_luyen"]["ngay_con"] > 0:
     _E.tl_da_toa(_dt)
 check("đả tọa cả 30 ngày LÊN ĐƯỢC tầng", _dt["canh_gioi"] != "Luyện Khí tầng 1", True)
-check("đả tọa 30 ngày: tu vi 24/135", (_dt["tu_vi"]["hien"], _dt["tu_vi"]["max"]), (24, 135))
+check("đả tọa 30 ngày: tu vi 120/182", (_dt["tu_vi"]["hien"], _dt["tu_vi"]["max"]), (120, 182))
 
 _tong = 0
 for _i in range(30):
@@ -1299,17 +1304,24 @@ _bd = _E.tl_ban_duoc(_b)
 check("chợ thấy Nanh sói để bán", any(v["ten"] == "Nanh sói" and v["so"] == 3 for v in _bd), True)
 check("chợ KHÔNG thu bạc", any(v["ten"] == "Bạc vụn" for v in _bd), False)
 _tr = _b["linh_thach"]
+_ngay_cho = _b["tu_luyen"]["ngay_con"]
 _r = _E.tl_ban(_b, "Nanh sói", 2)
+check("bán ở chợ không tốn ngày", _b["tu_luyen"]["ngay_con"], _ngay_cho)
 check("chương 2 bán 2 nanh sói được +2 linh thạch", _b["linh_thach"] - _tr, 2)
 check("bán xong túi còn 1 nanh sói", _E._tl_co(_b, "Nanh sói"), 1)
 check("bán xong báo thông báo", "Nanh sói" in " ".join(_r["thong_bao"]), True)
+_b["bac"] = 999
+_ngay_mua = _b["tu_luyen"]["ngay_con"]
+_mua = _E.tl_mua(_b, "non_la")
+check("mua ở chợ không tốn ngày", _b["tu_luyen"]["ngay_con"], _ngay_mua)
+check("mua ở chợ thành công", bool(_mua.get("ok")), True)
 check("bán thứ không có thì báo lỗi", bool(_E.tl_ban(_b, "Vũ khí thần", 1).get("loi")), True)
 
 # Lỗi 3: hết 30 ngày là hết vĩnh viễn ở màn tu luyện, không có nút sang chương.
 _h = _E.trang_thai_moi("HetNgay", "môn phái", "mon_phai")
 _h["chuong"] = 1
 _mo_dong(_h)
-while _h["tu_luyen"]["ngay_con"] >= 3:
+while _h["tu_luyen"]["ngay_con"] > 0:
     _E.tl_da_toa(_h)
 check("dùng hết ngày thì còn 0", _h["tu_luyen"]["ngay_con"], 0)
 check("hết ngày thì đả tọa bị chặn", bool(_E.tl_da_toa(_h).get("loi")), True)
@@ -1388,58 +1400,84 @@ _mp = _E.trang_thai_moi("MonPhai", "môn phái", "mon_phai")
 _mp["doan_hien_tai"] = "c1_p13"
 _mp["mo_tu_luyen"] = True
 _E.vao_dong(_mp)
-while _mp["tu_luyen"]["ngay_con"] >= 3:
+while _mp["tu_luyen"]["ngay_con"] > 0:
     _E.tl_da_toa(_mp)
 check("nhánh mon_phai cày hết ngày: vẫn tầng 2", _mp["canh_gioi"], "Luyện Khí tầng 2")
 
-print("\n=== TL0. Cổng mở động phủ theo cốt truyện (chốt A/B/C) ===")
-for _so, _mong in ((1, {"c1_p13", "c1_p13"}), (2, {"c2_p23", "c2_p23"})):
-    if not co_chuong_du(_so):
-        bo_qua_do(f"chương {_so}: các đoạn mở động phủ")
-        continue
-    _ch = _E.load_chuong(_so)
-    check(f"chương {_so}: đúng các đoạn mở động phủ",
-          {d["id"] for d in _ch["doan"] if d.get("mo_tu_luyen")}, _mong)
+print("\n=== TL0. Cổng mở động phủ theo cốt truyện (chỉ Chương 2) ===")
+check("đả tọa tốn 1 ngày", _E.TL_VIEC["da_toa"]["ngay"], 1)
+check("đi chợ không tốn ngày", _E.TL_VIEC["cho"]["ngay"], 0)
+_ch1 = _E.load_chuong(1)
+check("Chương 1: không còn đoạn mở động phủ",
+      {d["id"] for d in _ch1["doan"] if d.get("mo_tu_luyen")}, set())
+_ch2 = _E.load_chuong(2)
+check("Chương 2: đúng đoạn mở động phủ",
+      {d["id"] for d in _ch2["doan"] if d.get("mo_tu_luyen")}, {"c2_p01"})
 
 _g = _E.trang_thai_moi("Cong", "môn phái", "mon_phai")
-check("mới tạo: động phủ ĐÓNG", _g.get("mo_tu_luyen"), False)
+check("mới tạo: động phủ ĐÓNG", False, _g.get("mo_tu_luyen"))
 check("mới tạo: vao_dong bị chặn", _E.vao_dong(_g).get("loi"),
       "Chưa tới lúc mở động phủ — cứ đi tiếp cốt truyện")
-check("chặn rồi: KHÔNG bật trong_dong", _g.get("trong_dong"), False)
-check("đoạn mở đầu: cổng còn đóng", _E.bat_dau(_g)["trang_thai"]["mo_tu_luyen"], False)
+check("chặn rồi: KHÔNG bật trong_dong", False, _g.get("trong_dong"))
+check("đoạn mở đầu: cổng còn đóng", False, _E.bat_dau(_g)["trang_thai"]["mo_tu_luyen"])
 
-# Đi đúng nhánh tới đoạn mở thì cổng mở, và ở mở suốt phần còn lại của chương.
-for _nhom, _dich in (("mon_phai", "c1_p13"), ("mon_phai", "c1_p13")):
-    _s = _E.trang_thai_moi("Mo", "môn phái", _nhom)
-    _r = _E.bat_dau(_s)
-    for _i in range(90):
-        if _r.get("doan_id") == _dich:
-            break
-        _r = _E.chon(_s, 0)
-    check(f"nhánh {_nhom} tới {_dich}: cổng MỞ", _s.get("mo_tu_luyen"), True)
-    check(f"nhánh {_nhom} tới {_dich}: vao_dong được", _E.vao_dong(_s).get("ok"), True)
-    _E.ra_dong(_s)
-    _E.chon(_s, 0)
-    check(f"nhánh {_nhom}: qua đoạn khác cổng VẪN mở", _s.get("mo_tu_luyen"), True)
+# Chương 1: tới đúng đoạn cũ c1_p13 cũng KHÔNG mở.
+_s1 = _E.trang_thai_moi("C1", "môn phái", "mon_phai")
+_s1["chuong"] = 1
+_s1["doan_hien_tai"] = "c1_p13"
+_s1["da_qua"] = ["c1_p13"]
+_E.goi_y_hien_tai(_s1)
+check("c1_p13: cổng vẫn đóng", False, _s1.get("mo_tu_luyen"))
+check("c1_p13: vao_dong bị chặn", _E.vao_dong(_s1).get("loi"),
+      "Chưa tới lúc mở động phủ — cứ đi tiếp cốt truyện")
 
-# Sang chương thì cổng đóng lại — chương mới tự mở ở đoạn của nó.
+# Chương 2: mở ngay từ đoạn đầu, không đợi c2_p12.
+_s2 = _E.trang_thai_moi("C2", "môn phái", "mon_phai")
+_s2["chuong"] = 2
+_s2["doan_hien_tai"] = "c2_p01"
+_s2["da_qua"] = ["c2_p01"]
+_E.goi_y_hien_tai(_s2)
+check("c2_p01: cổng MỞ", True, _s2.get("mo_tu_luyen"))
+check("c2_p01: vao_dong được", True, _E.vao_dong(_s2).get("ok"))
+_E.ra_dong(_s2)
+_E.chon(_s2, 0)
+check("qua đoạn khác: cổng vẫn mở", True, _s2.get("mo_tu_luyen"))
+
+# Sang Chương 2 thì cổng mở ngay ở đoạn đầu.
 _sk = _E.trang_thai_moi("SangCh", "môn phái", "mon_phai")
 _sk["mo_tu_luyen"] = True
 _sk["doan_hien_tai"] = "c1_p19"
 _sk["da_qua"] = ["c1_p19"]
 _sk["ket_thuc"] = True
 _E.sang_chuong(_sk)
-check("sang chương: cổng đóng lại", _sk.get("mo_tu_luyen"), False)
+check("sang Chương 2: cổng MỞ", True, _sk.get("mo_tu_luyen"))
 
-# Bản lưu cũ (chưa có cờ) phải suy ra từ `da_qua`, không khoá oan người đang chơi dở.
+# Bản lưu cũ Chương 1 đang mở cổng: nạp lên phải đóng, kể cả đang ở trong động.
 _cu = _E.trang_thai_moi("BanLuuCu", "môn phái", "mon_phai")
-_cu["da_qua"] = ["c1_p01", "c1_p13"]
-_cu.pop("mo_tu_luyen")
-check("bản lưu cũ đã qua đoạn mở: cổng mở", _E._da_qua_cong_mo(_cu), True)
-_cu2 = _E.trang_thai_moi("BanLuuCu2", "môn phái", "mon_phai")
-_cu2["da_qua"] = ["c1_p01", "c1_p02"]
-_cu2.pop("mo_tu_luyen")
-check("bản lưu cũ chưa qua đoạn mở: cổng đóng", _E._da_qua_cong_mo(_cu2), False)
+_cu["chuong"] = 1
+_cu["mo_tu_luyen"] = True
+_cu["trong_dong"] = True
+_cu_path = _E.luu(_cu, "kiem_cu_c1")
+_cu2 = _E.nap("kiem_cu_c1")
+check("bản lưu cũ Chương 1: cổng đóng", False, _cu2.get("mo_tu_luyen"))
+check("bản lưu cũ Chương 1: ra khỏi động phủ", False, _cu2.get("trong_dong"))
+os.remove(_cu_path)
+
+# Bản lưu cũ Chương 2: nạp lên mở cổng ngay, kể cả trước đây chưa mở.
+_c2cu = _E.trang_thai_moi("BanLuuCu2", "môn phái", "mon_phai")
+_c2cu["chuong"] = 2
+_c2cu["mo_tu_luyen"] = False
+_c2_path = _E.luu(_c2cu, "kiem_cu_c2")
+_c2cu2 = _E.nap("kiem_cu_c2")
+check("bản lưu cũ Chương 2: cổng mở", True, _c2cu2.get("mo_tu_luyen"))
+os.remove(_c2_path)
+# Bản lưu cũ Chương 1 chưa có cờ: không còn đoạn mở nên cổng đóng.
+_c1cu = _E.trang_thai_moi("BanLuuCu3", "môn phái", "mon_phai")
+_c1cu["chuong"] = 1
+_c1cu["da_qua"] = ["c1_p13"]
+_c1cu.pop("mo_tu_luyen")
+check("bản lưu cũ Chương 1: không suy ra mở", False, _E._da_qua_cong_mo(_c1cu))
+
 # Chương 2 rộng hơn (viết cho tầng 1-6) nhưng vẫn phải chặn ở tầng 6.
 _vans2 = [_san_thuan(f"SanThuanC2_{i}", 2) for i in range(40)]
 check("chương 2 không ván nào vượt quá tầng 6",
@@ -2364,6 +2402,10 @@ for _ten, _mam in (
         ("sửa đoạn: commit ghi cả file web", '"docs/game/du-lieu/chuong" + p.chuong'),
         ("sửa đoạn: commit ghi cả file nguồn", '"game/chapters/chuong" + p.chuong'),
         ("sửa đoạn: chờ GitHub Pages rồi báo web đã cập nhật", "Web đã cập nhật"),
+        ("nhắc động phủ: có dòng nhắc", 'id="nhacDongPhu"'),
+        ("nhắc động phủ: có nút tắt", 'id="dongNhacDongPhu"'),
+        ("nhắc động phủ: tự tắt sau 5 giây", "setTimeout(dongNhacDongPhu, 5000)"),
+        ("nhắc động phủ: chỉ hiện một lần mỗi ván", "da_nhac_dong_phu"),
 ):
     check(_ten, _mam in _s_play, True)
 

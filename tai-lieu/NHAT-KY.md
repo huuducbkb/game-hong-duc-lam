@@ -6,6 +6,65 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-07 · Giảm chi phí: Đả tọa 1 ngày, Đi chợ 0 ngày
+
+Sếp chốt lại chi phí trong động phủ: **Đả tọa chỉ tốn 1 ngày** (trước là 3),
+**Đi chợ không tốn ngày** (trước là 1). Các việc khác giữ nguyên.
+
+### Đã sửa
+
+- `game/engine.py`, `docs/game/engine.js` — `TL_VIEC`:
+  `da_toa` từ **3 → 1 ngày**, `cho` từ **1 → 0 ngày**.
+- `docs/game/play.html` — màn động phủ hiện **“Không tốn ngày”** cho việc 0 ngày;
+  màn chợ hiện **“Không tốn ngày · giá”** cho cả mua và bán.
+- `game/_test_engine.js`, `game/_test_api.py` — cập nhật kỳ vọng:
+  đả tọa 30 → 29 ngày; đả tọa 30 ngày lên tầng 3, tu vi 120/182;
+  thêm kiểm tra mua/bán ở chợ không đổi `ngay_con`.
+
+### Đo
+
+- `node game/_test_engine.js`: **260 đạt, 0 hỏng**.
+- `python3 game/_test_api.py`: **458 đạt, 0 hỏng**.
+- Trình duyệt: màn động phủ hiện Đả tọa **1 ngày**, Đi chợ **Không tốn ngày**;
+  bấm Đả tọa một lần, `ngay_con` từ **30 → 29**.
+- Màn chợ: các dòng mua/bán đều hiện **“Không tốn ngày”**.
+
+## 2026-12-07 · Động phủ mở ngay đầu Chương 2, bỏ hẳn Dò la
+
+Sếp chốt: động phủ **không mở ở Chương 1**; vào Chương 2 là mở **ngay từ đoạn
+đầu**, không đợi `c2_p12`. Bỏ hẳn nút **Dò la** và mọi tin cũ. Khi vào Chương 2
+hiện **một dòng nhắc nhỏ** để người chơi biết đường vào động phủ.
+
+### Đã sửa
+
+- `game/chapters/chuong1.json` — xoá `"mo_tu_luyen": true` khỏi `c1_p13`.
+  Chương 1 không còn đoạn nào mở động phủ.
+- `game/chapters/chuong2.json` — chuyển cổng mở từ `c2_p12` về `c2_p01`;
+  đổi câu mô tả ở `c2_p12` từ “dò la tin tức” sang “sắp xếp chiến lợi phẩm”.
+- `game/engine.py`, `docs/game/engine.js` — bỏ `do_la` khỏi `TL_VIEC`, bỏ hàm
+  `tl_do_la`, bỏ `TL_TIN`, bỏ trường `tin_da_biet`, bỏ khoá điều kiện `tin`/`co_tin`.
+  `tl_trang_thai` còn **4 việc**.
+- `docs/game/play.html` — bỏ màn `tlManDoLa`, nút Dò la, mục “Tin đã biết”;
+  thêm dòng nhắc `#nhacDongPhu` dưới thanh trên, có nút **×**, tự tắt sau **5 giây**.
+- `game/engine.py`, `docs/game/engine.js` — thêm cờ `da_nhac_dong_phu` để dòng nhắc
+  chỉ hiện **một lần mỗi ván**; bản lưu cũ Chương 1 bị đóng cổng, bản lưu cũ
+  Chương 2 được mở cổng ngay khi nạp (cả phiên đang chơi).
+- `game_server.py` — bỏ nhánh `/api/tu_luyen` hành động `do_la`.
+- `docs/game/du-lieu/chuong1.json`, `chuong2.json` — đồng bộ bằng
+  `tools/dong_bo_du_lieu.py`.
+- `game/_test_engine.js`, `game/_test_api.py` — sửa phép kiểm: Chương 1 đóng,
+  `c2_p01` mở, bản lưu cũ Chương 1 bị đóng, bản lưu cũ Chương 2 được mở,
+  4 việc, không còn Dò la, có dòng nhắc một lần.
+
+### Đo
+
+- `node game/_test_engine.js`: **256 đạt, 0 hỏng**.
+- `python3 game/_test_api.py`: **453 đạt, 0 hỏng**.
+- Kiểm dữ liệu: `chuong1.json` có **0** đoạn `mo_tu_luyen`; `chuong2.json` có
+  đúng **1** đoạn là `c2_p01`.
+- Kiểm chữ: `do_la`, `TL_TIN`, `tin_da_biet` không còn trong engine, giao diện,
+  server và test hiện hành.
+
 ## 2026-12-06 · Đăng đoạn sửa thẳng lên GitHub
 
 Sếp muốn nút **✎ Sửa đoạn** không chỉ lưu trong Safari nữa: bấm Lưu là ghi thẳng

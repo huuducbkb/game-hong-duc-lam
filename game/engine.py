@@ -176,11 +176,10 @@ def _hop_canh_gioi(mon: dict, state: dict) -> bool:
     return CANH_GIOI_GOC.index(can) <= CANH_GIOI_GOC.index(_tran_canh_gioi_hieu_dung(state))
 
 TL_VIEC = {
-    "da_toa": {"ten": "Đả tọa", "ngay": 3},
+    "da_toa": {"ten": "Đả tọa", "ngay": 1},
     "san": {"ten": "Săn yêu thú", "ngay": 2},
     "luyen_dan": {"ten": "Luyện đan", "ngay": 1},
-    "cho": {"ten": "Đi chợ", "ngay": 1},
-    "do_la": {"ten": "Dò la", "ngay": 2},
+    "cho": {"ten": "Đi chợ", "ngay": 0},
 }
 
 # 8 chỉ cho 80 tu vi trong 30 ngày, mà cần 88 để lên tầng 2 — không lên nổi tầng
@@ -762,16 +761,6 @@ TL_CONG_THUC = [
     },
 ]
 
-# Tin dò la được. Mỗi tin mở MỘT đường qua cổng boss — cày kiểu nào cũng có ích.
-TL_TIN = [
-    {"ma": "bi_thuong", "ten": "Kẻ gác cổng bị thương ở vai",
-     "ke": "Nghe nói kẻ gác cổng bị thương ở vai, mỗi đêm phải ra suối rửa vết."},
-    {"ma": "thoi_quen", "ten": "Nó ngủ say trước giờ Dần",
-     "ke": "Một lão tiều phu nói kẻ gác cổng ngủ say trước giờ Dần, gọi mãi không dậy."},
-    {"ma": "so_lenh_bai", "ten": "Lệnh bài cũ bán ở chợ đen",
-     "ke": "Chợ đen dưới chân núi có bán lệnh bài cũ, kẻ gác cổng thấy là cho qua."},
-]
-
 # Hàng PHÀM NHÂN — chợ chương 1-2 là chợ của Thất Huyền trấn, phần lớn phải là thứ
 # người thường mua: lương thực, thuốc men, đồ rèn, vải vóc. Trước đây chợ chỉ có
 # đúng hai món phàm nhân chen giữa bốn chục món tu tiên, nên người chơi mở chợ ra
@@ -905,7 +894,7 @@ def _ngau_nhien(hat: int, buoc: int) -> float:
 
 
 def tl_moi() -> dict:
-    return {"ngay_con": NGAY_MOI_CHUONG, "ngay_da_dung": 0, "nhat_ky": [], "tin_da_biet": []}
+    return {"ngay_con": NGAY_MOI_CHUONG, "ngay_da_dung": 0, "nhat_ky": []}
 
 
 def _tl(state: dict) -> dict:
@@ -917,7 +906,6 @@ def _tl(state: dict) -> dict:
     tl.setdefault("ngay_con", NGAY_MOI_CHUONG)
     tl.setdefault("ngay_da_dung", 0)
     tl.setdefault("nhat_ky", [])
-    tl.setdefault("tin_da_biet", [])
     return tl
 
 
@@ -999,9 +987,6 @@ def _tl_chi_so(state: dict) -> dict:
         "tan_cong": cs["tan_cong"],
         "phong_thu": cs["phong_thu"],
         "nhat_ky": list(tl["nhat_ky"][-8:]),
-        "tin_da_biet": [
-            {"ma": t["ma"], "ten": t["ten"]} for t in TL_TIN if t["ma"] in tl["tin_da_biet"]
-        ],
         "con_suc": _tl_con_suc(state),
     }
 
@@ -1045,8 +1030,6 @@ def tl_trang_thai(state: dict) -> dict:
             ghi_chu = f"{len(TL_CONG_THUC)} công thức"
         if ma == "cho":
             ghi_chu = f"{len(TL_CHO_HANG)} món bán"
-        if ma == "do_la":
-            ghi_chu = "Có thể nghe tin về kẻ gác cổng"
         viec.append({
             "ma": ma, "ten": v["ten"], "ngay": v["ngay"],
             "ghi_chu": ghi_chu, "duoc": duoc,
@@ -1968,25 +1951,6 @@ def tl_ban_duoc(state: dict) -> list[dict]:
     return ra
 
 
-def tl_do_la(state: dict) -> dict:
-    """Dò la: TỐN ngày, tin ra NGẪU NHIÊN (có hạt giống) — không chắc ra tin quan trọng."""
-    loi = _tl_kiem_tra(state, "do_la")
-    if loi:
-        return loi
-    _tl_ghi(state, "dò la", TL_VIEC["do_la"]["ngay"])
-    tl = _tl(state)
-    con = [t for t in TL_TIN if t["ma"] not in tl["tin_da_biet"]]
-    r = _tl_ngau(state)
-    if r < 0.55 or not con:
-        return {"ok": True, "tin": None,
-                "thong_bao": ["Dò la cả buổi, chỉ nghe chuyện vặt — không có gì dùng được"],
-                "chi_so": _tl_chi_so(state)}
-    tin = con[int(r * 1000) % len(con)]
-    tl["tin_da_biet"].append(tin["ma"])
-    return {"ok": True, "tin": tin,
-            "thong_bao": [f"Nghe được: {tin['ke']}"], "chi_so": _tl_chi_so(state)}
-
-
 def tl_nghi(state: dict) -> dict:
     """Nghỉ một ngày để hồi sinh lực — cần thiết sau khi bị thương."""
     if not _tl_con_ngay(state, 1):
@@ -2155,6 +2119,7 @@ def trang_thai_moi(ten_nhan_vat: str, xuat_than: str = "", nhom: str = "") -> di
         "tu_luyen": tl_moi(),
         "trong_dong": False,
         "mo_tu_luyen": False,
+        "da_nhac_dong_phu": False,
         "chuong": 1,
         "doan_hien_tai": None,
         "da_qua": [],
@@ -2294,13 +2259,6 @@ def _dieu_kien_hop(state: dict, dk: dict | None) -> bool:
         if state["canh_gioi"] not in CANH_GIOI or can not in CANH_GIOI:
             return False
         if CANH_GIOI.index(state["canh_gioi"]) < CANH_GIOI.index(can):
-            return False
-    if "tin" in dk:
-        # Đường mưu qua cổng boss: phải dò la ra tin tương ứng trước.
-        if dk["tin"] not in _tl(state)["tin_da_biet"]:
-            return False
-    if "co_tin" in dk:
-        if not all(t in _tl(state)["tin_da_biet"] for t in dk["co_tin"]):
             return False
     return True
 
@@ -2878,6 +2836,14 @@ def nap(slot: str) -> dict | None:
     state["phien_ban_tien"] = PHIEN_BAN_TIEN
     if "mo_tu_luyen" not in state:
         state["mo_tu_luyen"] = _da_qua_cong_mo(state)
+    # Động phủ chỉ mở ở Chương 2. Bản lưu cũ đang mở ở Chương 1 phải đóng lại,
+    # kể cả khi người chơi đã từng vào động phủ trước đây.
+    if int(state.get("chuong") or 1) == 1:
+        state["mo_tu_luyen"] = False
+        state["trong_dong"] = False
+    elif int(state.get("chuong") or 1) == 2:
+        state["mo_tu_luyen"] = True
+    state.setdefault("da_nhac_dong_phu", False)
     return state
 
 

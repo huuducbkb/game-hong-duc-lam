@@ -69,6 +69,17 @@ body{
    Giữ vùng chạm 44px cho dễ bấm trên điện thoại. */
 .topbar .sys-btn.tieng{flex:0 0 auto;padding:0;font-size:15px;line-height:1;
   min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
+/* nhắc một lần khi vào Chương 2: nằm dưới thanh trên, không che truyện */
+.nhac-dong-phu{flex:0 0 auto;display:none;align-items:center;gap:8px;
+  padding:8px 9px 8px 12px;border:1px solid rgba(168,53,42,.35);border-radius:10px;
+  background:rgba(255,250,238,.96);box-shadow:0 2px 8px rgba(50,35,15,.12);
+  font-size:12px;line-height:1.4;color:var(--ink)}
+.nhac-dong-phu.on{display:flex}
+.nhac-dong-phu .noi-dung{flex:1 1 auto}
+.nhac-dong-phu b{color:var(--seal-dam);font-weight:600}
+.nhac-dong-phu .tat{flex:0 0 auto;width:32px;height:32px;border:0;border-radius:99px;
+  background:rgba(40,34,26,.07);color:var(--ink-soft);font-size:15px;line-height:1;cursor:pointer}
+.nhac-dong-phu .tat:active{background:rgba(40,34,26,.14)}
 /* thanh chỉnh âm lượng phông cảnh: để người chơi tự chọn vì mỗi loa một khác */
 .canh-am{display:flex;align-items:center;gap:9px;margin-top:9px;padding:0 2px;flex-wrap:wrap}
 .canh-am label{font-size:11.5px;color:var(--ink-faint);flex:0 0 auto}
@@ -856,6 +867,11 @@ body{
       <button class="sys-btn tieng" id="nutTieng" aria-label="Tắt tiếng">🔊</button>
     </div>
   </header>
+
+  <div class="nhac-dong-phu" id="nhacDongPhu" role="status" aria-live="polite">
+    <span class="noi-dung">Động phủ đã mở — mở <b>Hệ Thống</b> rồi bấm <b>🧘 Vào động phủ</b> để tu luyện.</span>
+    <button class="tat" type="button" id="dongNhacDongPhu" aria-label="Tắt nhắc">✕</button>
+  </div>
 
   <!-- bảng truyện -->
   <section class="frame panel-story" id="story">
@@ -2889,6 +2905,30 @@ function xoaSuaDoanHienTai() {
   if (kqGocHienTai) hienThi(kqGocHienTai);
 }
 
+let henNhacDongPhu = null;
+
+function dongNhacDongPhu() {
+  const e = $("#nhacDongPhu");
+  if (e) e.classList.remove("on");
+  if (henNhacDongPhu) { clearTimeout(henNhacDongPhu); henNhacDongPhu = null; }
+}
+
+function hienNhacDongPhu() {
+  const e = $("#nhacDongPhu");
+  if (!e) return;
+  e.classList.add("on");
+  if (henNhacDongPhu) clearTimeout(henNhacDongPhu);
+  henNhacDongPhu = setTimeout(dongNhacDongPhu, 5000);
+}
+
+// Chỉ nhắc một lần cho mỗi ván: cờ nằm trong trạng thái nên lưu theo phiên.
+function nhacDongPhuNeuCan() {
+  if (!st || Number(st.chuong || 1) !== 2 || st.da_nhac_dong_phu) return;
+  st.da_nhac_dong_phu = true;
+  luuPhien();
+  hienNhacDongPhu();
+}
+
 function hienThi(kq) {
   if (typeof xoaBaoDangKe === "function") xoaBaoDangKe();
   if (kq && !kq.loi) keTieng("lat");
@@ -2970,6 +3010,7 @@ function hienThi(kq) {
   $("#freebar").style.display = (kq.cho_phep_tu_do && coAI) ? "flex" : "none";
   capNhatNutSangChuong(kq);
   capNhatTrangThai(kq.trang_thai);
+  nhacDongPhuNeuCan();
 }
 
 // Nút "Sang chương N" chỉ hiện ở màn kết. Chương sau chưa có dữ liệu thì để mờ,
@@ -3504,6 +3545,13 @@ ganNutCanh();
     // Đang chơi dở mà tải lại trang: vào thẳng truyện, không bắt xem lại bìa/phim.
     if (window.vaoThangNhanh) window.vaoThangNhanh();
     st = cu;
+    // Phiên cũ: áp cùng quy tắc với bản lưu tên (Engine.nap).
+    if (Number(st.chuong || 1) === 1) {
+      st.mo_tu_luyen = false;
+      st.trong_dong = false;
+    } else if (Number(st.chuong || 1) === 2) {
+      st.mo_tu_luyen = true;
+    }
     hienThi(Engine.goi_y_hien_tai(st));
     // Đường vào này KHÔNG đi qua nút "Vào game" nên chưa có cú chạm nào mở khóa
     // tiếng. Không đánh thức ở đây thì cả phiên chơi tiếp theo đều im.
@@ -3533,7 +3581,7 @@ function gan(sel, ev, fn) {
 // người chơi điện thoại không mò. Chỉ số dùng chung với truyện: xuất động là
 // tab Nhân vật thấy đổi ngay.
 let tlDangMo = false;
-let tlManCon = null;   // null = màn Động phủ; "san" | "dan" | "cho" | "do_la" = màn phụ
+let tlManCon = null;   // null = màn Động phủ; "san" | "dan" | "cho" | "uong" = màn phụ
 // Nhóm hàng người chơi đã tự thu gọn. Nhớ trong PHIÊN chơi thôi (tải lại trang là
 // quên) — cố ý không ghi localStorage: mặc định phải luôn là "nhóm mới của chương
 // đang chơi thì mở", nếu nhớ vĩnh viễn thì sang chương mới người chơi lại thấy
@@ -3575,7 +3623,6 @@ function tlVe(v) {
   if (tlManCon === "san") { h = tlManSan(); o.innerHTML = h; tlGanSan(); return; }
   if (tlManCon === "dan") { h = tlManDan(v); o.innerHTML = h; tlGanDan(); return; }
   if (tlManCon === "cho") { h = tlManCho(); o.innerHTML = h; tlGanCho(); return; }
-  if (tlManCon === "do_la") { h = tlManDoLa(); o.innerHTML = h; tlGanDoLa(); return; }
   if (tlManCon === "uong") { h = tlManUong(); o.innerHTML = h; tlGanUong(); return; }
 
   const pcTuVi = Math.min(100, Math.round(c.tu_vi.hien / c.tu_vi.max * 100));
@@ -3626,7 +3673,8 @@ function tlVe(v) {
       (vc.duoc ? "" : " disabled") + ">" +
       '<span class="trai"><span class="ten">' + esc(vc.ten) + "</span>" +
       '<span class="ghi">' + esc(vc.ghi_chu) + "</span></span>" +
-      '<span class="gia">' + vc.ngay + " ngày</span></button>";
+      '<span class="gia">' + (vc.ngay === 0 ? "Không tốn ngày" : vc.ngay + " ngày") +
+      "</span></button>";
   }
 
   h += '<button class="tl-viec" data-viec="nghi"' + (c.ngay_con < 1 ? " disabled" : "") + ">" +
@@ -3636,13 +3684,6 @@ function tlVe(v) {
 
   if (c.nhat_ky && c.nhat_ky.length) {
     h += '<div class="tl-nhat">' + c.nhat_ky.map(t => "<div>" + esc(t) + "</div>").join("") + "</div>";
-  }
-
-  if (c.tin_da_biet && c.tin_da_biet.length) {
-    h += '<div class="tl-o"><div class="top"><span class="k">Tin đã biết</span>' +
-      '<span class="v">' + c.tin_da_biet.length + "</span></div>" +
-      c.tin_da_biet.map(t => '<div style="font-size:11.5px;color:var(--ink-soft);margin-top:4px">· ' +
-        esc(t.ten) + "</div>").join("") + "</div>";
   }
 
   h += '<button class="tl-nut chinh" id="tlXuatDong">Xuất động — về truyện</button>';
@@ -3951,7 +3992,7 @@ function tlManCho() {
       h += '<button class="tl-viec" data-mua="' + esc(hh.ma) + '">' +
         '<span class="trai"><span class="ten">' + esc(hh.ten) + nhan + pcNhan + cgNhan + "</span>" +
         '<span class="ghi">' + esc(cs || hh.mo_ta) + "</span></span>" +
-        '<span class="gia">1 ngày · ' + hh.gia + " " +
+        '<span class="gia">Không tốn ngày · ' + hh.gia + " " +
         (hh.tien === "linh_thach" ? "linh thạch" : "bạc") + "</span></button>";
     }
   }
@@ -3974,7 +4015,7 @@ function tlManCho() {
         '" data-ban="' + esc(v.ten) + '" data-pc="' + esc(v.pham_chat || "") + '">' +
         '<span class="trai"><span class="ten">' + esc(v.ten) + pcNhan + " ×" + v.so + "</span>" +
         '<span class="ghi">Bán 1 cái' + esc(canh) + "</span></span>" +
-        '<span class="gia">1 ngày · +' + v.gia + " " +
+        '<span class="gia">Không tốn ngày · +' + v.gia + " " +
         (v.tien === "linh_thach" ? "linh thạch" : "bạc") + "</span></button>";
     }
   } else {
@@ -4014,26 +4055,6 @@ function tlGanCho() {
   });
 }
 
-function tlManDoLa() {
-  return '<div class="tl-o"><div class="top"><span class="k">Dò la tin tức</span>' +
-    '<span class="v">2 ngày</span></div>' +
-    '<div style="font-size:12px;color:var(--ink-soft);margin-top:6px">' +
-    "Nghe ngóng chuyện kẻ gác cổng. Không chắc ra tin — có thể chỉ nghe chuyện vặt.</div></div>" +
-    '<button class="tl-nut chinh" id="tlDoLa">Dò la (2 ngày)</button>' +
-    '<div id="tlDoLaKq">' + tlKqHtml + "</div>" +
-    '<button class="tl-nut" id="tlQuay">← Quay lại động phủ</button>';
-}
-
-function tlGanDoLa() {
-  gan("#tlQuay", "onclick", () => { tlManCon = null; tlKqHtml = ""; tlNap(); });
-  gan("#tlDoLa", "onclick", () => {
-    const r = Engine.tl_do_la(st);
-    if (r.loi) { $("#tlDoLaKq").innerHTML = '<div class="tl-loi">' + esc(r.loi) + "</div>"; return; }
-    tlKqHtml = '<div class="tl-kq">' + tlThongBao(r.thong_bao) + "</div>";
-    tlCapNhat(); tlNap();
-  });
-}
-
 function tlGanSangChuong() {
   const b = $("#tlSangChuong");
   if (!b) return;
@@ -4054,7 +4075,7 @@ function tlGanSangChuong() {
 }
 
 function tlLam(ma) {
-  const MAN = { san: "san", luyen_dan: "dan", cho: "cho", do_la: "do_la", uong_dan: "uong" };
+  const MAN = { san: "san", luyen_dan: "dan", cho: "cho", uong_dan: "uong" };
   if (MAN[ma]) {
     tlManCon = MAN[ma];
     tlKqHtml = "";
@@ -4128,6 +4149,7 @@ function tlCapNhat() {
 }
 
 gan("#moTuLuyen", "onclick", tlMo);
+gan("#dongNhacDongPhu", "onclick", dongNhacDongPhu);
 
 // ---------------------------------------------------------- xuất / nhập file save
 // Chỉ là tải một tệp JSON về máy — không cần máy chủ, không cần tài khoản.

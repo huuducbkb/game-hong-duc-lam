@@ -2,7 +2,33 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-06** (đăng đoạn sửa thẳng lên GitHub · nút sửa đoạn trong game · thay đoạn `c2_p11` · hồ sơ Hàn Lập + Tuyết Cơ · link thử Chương 2)
+> Cập nhật lần cuối: **2026-12-07** (động phủ mở ngay đầu Chương 2 · Đả tọa 1 ngày · Đi chợ 0 ngày · dòng nhắc một lần)
+
+## ✅ XONG 2026-12-07 — Giảm chi phí: Đả tọa 1 ngày, Đi chợ 0 ngày
+
+- [x] `game/engine.py`, `docs/game/engine.js` — `da_toa`: **3 → 1 ngày**;
+      `cho`: **1 → 0 ngày**. Các việc khác giữ nguyên.
+- [x] `docs/game/play.html` — việc 0 ngày hiện **“Không tốn ngày”**;
+      màn chợ hiện **“Không tốn ngày · giá”** cho mua và bán.
+- [x] Test: JS **260/260**, API **458/458**; có kiểm tra mua/bán không đổi ngày.
+- [x] Trình duyệt: Đả tọa một lần 30 → 29 ngày; màn chợ ghi “Không tốn ngày”.
+
+## ✅ XONG 2026-12-07 — Động phủ mở ngay đầu Chương 2, bỏ hẳn Dò la
+
+- [x] `game/chapters/chuong1.json` — xoá `"mo_tu_luyen": true` khỏi `c1_p13`;
+      Chương 1 không còn đoạn nào mở động phủ.
+- [x] `game/chapters/chuong2.json` — chuyển cổng mở từ `c2_p12` về `c2_p01`;
+      đổi câu mô tả “dò la tin tức” thành “sắp xếp chiến lợi phẩm”.
+- [x] `game/engine.py`, `docs/game/engine.js` — bỏ `do_la`, `tl_do_la`,
+      `TL_TIN`, `tin_da_biet`, khoá `tin`/`co_tin`; còn **4 việc**.
+- [x] `docs/game/play.html` — bỏ màn Dò la, nút Dò la, mục “Tin đã biết”;
+      thêm dòng nhắc một lần khi vào Chương 2, có nút ×, tự tắt sau 5 giây.
+- [x] `game_server.py` — bỏ hành động `do_la` khỏi `/api/tu_luyen`.
+- [x] Bản lưu cũ ở Chương 1: nạp lên tự đóng `mo_tu_luyen` và `trong_dong`;
+      bản lưu Chương 2 vẫn giữ cổng mở.
+- [x] Đồng bộ `docs/game/du-lieu/chuong1.json`, `chuong2.json`.
+- [x] Test: JS **256/256**, API **453/453**; dữ liệu Chương 1 **0** đoạn mở,
+      Chương 2 đúng **1** đoạn `c2_p01`.
 
 ## 🔴 ĐANG LÀM — Đăng đoạn sửa thẳng lên GitHub
 
@@ -950,7 +976,7 @@ mất **10.8** sinh lực thay vì 21.5 → đánh được **2.4 trận** trư�
 
 Trước phiên này chỉ là **thảo luận trên giấy**. Nay đã có mã, có giao diện, có test.
 Người dùng chốt 3 câu cuối: **ngân sách cách A** · **theo bảng chi phí đề xuất** ·
-**dò la ra tin ngẫu nhiên**.
+**dò la ra tin ngẫu nhiên** (mục Dò la đã bỏ ngày 2026-12-07).
 
 ### Đã chốt và đã làm đúng như chốt
 
@@ -965,9 +991,9 @@ Người dùng chốt 3 câu cuối: **ngân sách cách A** · **theo bảng ch
 | Thua = bị thương, **không chết** | `sinh_lực` giảm, chặn săn khi dưới 30%, nghỉ 1 ngày hồi 6 |
 | Xúc xắc **có hạt giống** | FNV-1a + LCG 32 bit; bản Python và bản JS ra **đúng cùng dãy số** |
 | Lưu game = **xuất file save** + dòng nhắc | `#xuatSave` / `#nhapSave` + dòng nhắc trong bảng Hệ Thống |
-| Boss **nhiều đường qua** | Khoá `canh_gioi` (đánh thẳng) và khoá `tin` (đường mưu) — cả hai thêm vào cơ chế khoá sẵn có, không xây hệ mới |
+| Boss **nhiều đường qua** | Khoá `canh_gioi` (đánh thẳng) — khoá `tin` đã bỏ cùng Dò la ngày 2026-12-07 |
 
-### 5 việc trong động phủ (số là **đoán, chưa cân bằng**)
+### 4 việc trong động phủ (số là **đoán, chưa cân bằng**; Dò la đã bỏ 2026-12-07)
 
 | Việc | Ngày | Kết quả |
 |---|---|---|
@@ -975,11 +1001,7 @@ Người dùng chốt 3 câu cuối: **ngân sách cách A** · **theo bảng ch
 | Săn yêu thú | 2 | nguyên liệu + 3 tu vi, 35% bị cắn −8 sinh lực |
 | Luyện đan | 1 | 2 công thức (Tụ Khí Đan 70%, Hồi Lực Đan 65%), tốn bạc + nguyên liệu |
 | Đi chợ | 1 | Linh thảo 2 bạc · Bánh nướng 1 bạc |
-| Dò la | 2 | 55% chỉ nghe chuyện vặt; ra tin thì mở một đường qua cổng boss |
 | Nghỉ | 1 | +6 sinh lực (cần sau khi bị thương) |
-
-**Dò la ngẫu nhiên có chủ đích**: 3 tin (`bi_thuong`, `thoi_quen`, `so_lenh_bai`), mỗi tin
-mở một đường khác nhau. Đã ra tin rồi thì không ra lại tin đó.
 
 ### Số đo kiểm chứng (chạy lại được)
 
@@ -994,7 +1016,7 @@ mở một đường khác nhau. Đã ra tin rồi thì không ra lại tin đó
 
 ### File đã sửa
 
-- `game/engine.py` — khối tu luyện (5 việc + nghỉ), trần cảnh giới, khoá `canh_gioi`/`tin`
+- `game/engine.py` — khối tu luyện (4 việc + nghỉ), trần cảnh giới, khoá `canh_gioi`
 - `docs/game/engine.js` — bản dịch **khớp từng số** với bản Python
 - `docs/game/play.html` — nút trong ngăn kéo, màn Động phủ + 4 màn phụ, xuất/nhập save
 - `game_server.py` — thêm `POST /api/tu_luyen` (một đường cho xem/việc/vào/ra)
@@ -1002,8 +1024,8 @@ mở một đường khác nhau. Đã ra tin rồi thì không ra lại tin đó
 
 ### Còn để ngỏ (không chặn)
 
-- **Chưa nối vào dữ liệu truyện**: chưa có đoạn nào trong `chuong2.json` khai
-  `dieu_kien: {canh_gioi: ...}` hay `{tin: ...}`. Cơ chế đã sẵn, chỉ chờ quyết cảnh nào làm cổng.
+- **Cổng mở động phủ** đã nối: Chương 2 mở ngay tại `c2_p01`; Chương 1 đã đóng hẳn.
+  Khoá boss `canh_gioi` vẫn chưa gắn vào cảnh nào trong `chuong2.json`.
 - Số cân bằng (8 tu vi / 3 ngày, 45% thắng…) là **đoán** — chơi thử rồi chỉnh.
 - Chưa có ảnh cho màn Động phủ; đang dùng nền giấy sẵn có.
 
@@ -1026,16 +1048,16 @@ Bỏ qua khi commit chỉ có ảnh/`.json` sinh tự động. Kiểm **cả câ
 ## 🟡 CHỜ NGƯỜI DÙNG — hai việc, KHÔNG tự làm
 
 **1. Cổng boss chương 2 — chờ người dùng đọc truyện rồi chỉ định cảnh.**
-Cơ chế đã xong và đã test: khoá `canh_gioi` (đường đánh thẳng) và khoá `tin`
-(đường mưu, cần dò la ra tin). Nhưng **chưa cảnh nào trong `chuong2.json` khai**
-hai khoá đó. Kiểm nhanh:
+Cơ chế đã xong và đã test: khoá `canh_gioi` (đường đánh thẳng). Khoá `tin` đã bỏ
+cùng Dò la ngày 2026-12-07. Nhưng **chưa cảnh nào trong `chuong2.json` khai**
+khoá đó. Kiểm nhanh:
 
 ```bash
 python3 -c "
 import json
 for n in (1,2):
     d=json.load(open(f'docs/game/du-lieu/chuong{n}.json',encoding='utf-8'))
-    co=[x['id'] for x in d['doan'] if any(k in (x.get('dieu_kien') or {}) for k in ('canh_gioi','tin'))]
+    co=[x['id'] for x in d['doan'] if any(k in (x.get('dieu_kien') or {}) for k in ('canh_gioi',))]
     print(f'chuong {n}: {len(co)} doan dung cong boss')
 "
 ```
@@ -1043,8 +1065,8 @@ for n in (1,2):
 Hiện ra `0` ở cả hai chương. Khi người dùng chỉ định cảnh, gắn khoá rồi chạy lại.
 
 **2. Số cân bằng tu luyện — chờ người dùng chơi thử.**
-Hiện tại: đả tọa 3 ngày +8 tu vi · săn 2 ngày, 35% bị cắn −8 sinh lực ·
-dò la 2 ngày, 55% chỉ nghe chuyện vặt. Đây là **số đoán**, chưa cân bằng.
+Hiện tại: đả tọa 3 ngày +8 tu vi · săn 2 ngày, 35% bị cắn −8 sinh lực.
+Đây là **số đoán**, chưa cân bằng.
 
 ---
 

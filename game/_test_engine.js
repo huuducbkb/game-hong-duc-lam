@@ -625,6 +625,8 @@ for (const did of ["c2_p24"]) {
     return s;
   };
 
+  check("đả tọa tốn 1 ngày", Engine.TL_VIEC.da_toa.ngay, 1);
+  check("đi chợ không tốn ngày", Engine.TL_VIEC.cho.ngay, 0);
   check("bản lưu mới có khối tu_luyen", Engine.trang_thai_moi("A", "", "mon_phai").tu_luyen.ngay_con, 30);
   check("bản lưu mới: động phủ ĐÓNG", Engine.trang_thai_moi("A", "", "mon_phai").mo_tu_luyen, false);
   check("vao_dong bật cờ trong_dong", Engine.vao_dong(stTL()).ok, true);
@@ -639,27 +641,66 @@ for (const did of ["c2_p24"]) {
     check("đoạn mở đầu chưa mở cổng", r.trang_thai.mo_tu_luyen, false);
   }
 
-  // Đi tới đoạn khai `mo_tu_luyen` thì cổng mở, và ở mở suốt phần còn lại.
+  // Chương 1 không còn mở động phủ, kể cả tới đúng đoạn cũ c1_p13.
   {
-    const s = Engine.trang_thai_moi("Mở", "", "mon_phai");
-    let r = Engine.bat_dau(s);
-    for (let i = 0; i < 90 && r.doan_id !== "c1_p13"; i++) r = Engine.chon(s, 0);
-    check("tới c1_p13 (mon_phai): cổng MỞ", s.mo_tu_luyen, true);
-    check("tới c1_p13: vao_dong được", Engine.vao_dong(s).ok, true);
+    const s = Engine.trang_thai_moi("C1", "", "mon_phai");
+    s.chuong = 1;
+    s.doan_hien_tai = "c1_p13";
+    s.da_qua = ["c1_p13"];
+    Engine.goi_y_hien_tai(s);
+    check("c1_p13: cổng vẫn đóng", s.mo_tu_luyen, false);
+    check("c1_p13: vao_dong bị chặn", Engine.vao_dong(s).loi,
+      "Chưa tới lúc mở động phủ — cứ đi tiếp cốt truyện");
+  }
+
+  // Chương 2: mở ngay từ đoạn đầu, không đợi c2_p12.
+  {
+    Engine.napChuong(2, doc_chuong(2));
+    const s = Engine.trang_thai_moi("C2", "", "mon_phai");
+    s.chuong = 2;
+    s.doan_hien_tai = "c2_p01";
+    s.da_qua = ["c2_p01"];
+    Engine.goi_y_hien_tai(s);
+    check("c2_p01: cổng MỞ", s.mo_tu_luyen, true);
+    check("c2_p01: vao_dong được", Engine.vao_dong(s).ok, true);
     Engine.ra_dong(s);
-    r = Engine.chon(s, 0);
+    Engine.chon(s, 0);
     check("qua đoạn khác: cổng vẫn mở", s.mo_tu_luyen, true);
+  }
+
+  // Bản lưu cũ Chương 1 đang mở cổng: nạp lên phải đóng.
+  {
+    const old = Engine.trang_thai_moi("OldC1", "", "mon_phai");
+    old.chuong = 1;
+    old.mo_tu_luyen = true;
+    old.trong_dong = true;
+    Engine.luu(old, "old-c1");
+    const loaded = Engine.nap("old-c1");
+    check("bản lưu cũ Chương 1: cổng đóng", loaded.mo_tu_luyen, false);
+    check("bản lưu cũ Chương 1: ra khỏi động", loaded.trong_dong, false);
+    Engine.xoa_luu("old-c1");
+  }
+
+  // Bản lưu cũ Chương 2 chưa mở cổng: nay mở ngay khi nạp.
+  {
+    const old = Engine.trang_thai_moi("OldC2", "", "mon_phai");
+    old.chuong = 2;
+    old.mo_tu_luyen = false;
+    Engine.luu(old, "old-c2");
+    const loaded = Engine.nap("old-c2");
+    check("bản lưu cũ Chương 2: cổng mở", loaded.mo_tu_luyen, true);
+    Engine.xoa_luu("old-c2");
   }
 
   // Ngân sách cách A: vào nhiều lần vẫn còn ngần ấy ngày, không cấp lại.
   {
     const s = stTL();
-    Engine.tl_da_toa(s);                      // -3
+    Engine.tl_da_toa(s);                      // -1
     const con1 = s.tu_luyen.ngay_con;
     Engine.ra_dong(s);
     Engine.vao_dong(s);
     check("ra vào lại KHÔNG cấp lại ngày (cách A)", s.tu_luyen.ngay_con, con1);
-    check("đả tọa trừ đúng 3 ngày", con1, 27);
+    check("đả tọa trừ đúng 1 ngày", con1, 29);
   }
 
   // Đả tọa: +8 tu vi, không rủi ro.
@@ -675,7 +716,7 @@ for (const did of ["c2_p24"]) {
   {
     const s = stTL();
     s.chuong = 2;
-    while (s.tu_luyen.ngay_con >= 3) Engine.tl_da_toa(s);
+    while (s.tu_luyen.ngay_con > 0) Engine.tl_da_toa(s);
     check("đả tọa cả 30 ngày LÊN ĐƯỢC tầng",
           s.canh_gioi !== "Luyện Khí tầng 1", true);
   }
@@ -745,7 +786,7 @@ for (const did of ["c2_p24"]) {
   {
     const s = stTL();
     s.chuong = 1;
-    while (s.tu_luyen.ngay_con >= 3) Engine.tl_da_toa(s);
+    while (s.tu_luyen.ngay_con > 0) Engine.tl_da_toa(s);
     check("dùng hết ngày thì còn 0", s.tu_luyen.ngay_con, 0);
     check("hết ngày thì đả tọa bị chặn", !!Engine.tl_da_toa(s).loi, true);
     if (CO_CHUONG(2)) {
@@ -830,10 +871,10 @@ for (const did of ["c2_p24"]) {
   // Không đủ ngày thì mọi việc phải bị chặn — không được trừ ngày âm.
   {
     const s = stTL();
-    s.tu_luyen.ngay_con = 1;
+    s.tu_luyen.ngay_con = 0;
     const r = Engine.tl_da_toa(s);
     check("thiếu ngày: báo lỗi", !!r.loi, true);
-    check("thiếu ngày: không trừ ngày", s.tu_luyen.ngay_con, 1);
+    check("thiếu ngày: không trừ ngày", s.tu_luyen.ngay_con, 0);
     check("thiếu ngày: không cộng tu vi", s.tu_vi.hien, 10); // mon_phai khởi đầu 10
   }
 
@@ -990,19 +1031,6 @@ for (const did of ["c2_p24"]) {
     check("luyện đan: nguyên liệu bị trừ", s.tui_do.find(v => v.ten === "Nanh sói").so, 1);
   }
 
-  // Dò la: ngẫu nhiên nhưng phải sinh tin được, và tin mở được khoá cổng boss.
-  {
-    const s = stTL();
-    s.tu_luyen.ngay_con = 999;
-    let coTin = false;
-    for (let i = 0; i < 30 && s.tu_luyen.tin_da_biet.length < 3; i++) {
-      const r = Engine.tl_do_la(s);
-      if (r.tin) coTin = true;
-    }
-    check("dò la 30 lần ra được tin", coTin, true);
-    check("dò la gom đủ 3 tin", s.tu_luyen.tin_da_biet.length, 3);
-  }
-
   // Khoá cổng boss theo cảnh giới: so theo BẬC, không so chuỗi.
   {
     const mk = (gioi, dk) => {
@@ -1016,14 +1044,6 @@ for (const did of ["c2_p24"]) {
     // Chuỗi "tầng 10" < "tầng 2" nếu so chữ — đây là lỗi kinh điển, phải chặn.
     check("tầng 10 KHÔNG bị coi là thấp hơn tầng 2",
           mk("Luyện Khí tầng 10", { canh_gioi: "Luyện Khí tầng 2" }), true);
-  }
-
-  // Khoá theo tin: chưa dò ra tin thì đường mưu đóng.
-  {
-    const s = stTL();
-    check("chưa có tin: đường mưu đóng", Engine._dieu_kien_hop(s, { tin: "bi_thuong" }), false);
-    s.tu_luyen.tin_da_biet.push("bi_thuong");
-    check("có tin: đường mưu mở", Engine._dieu_kien_hop(s, { tin: "bi_thuong" }), true);
   }
 
   // Xuất động trả về màn truyện thật, không phải màn tu luyện.
@@ -1206,12 +1226,16 @@ for (const did of ["c2_p24"]) {
     check("JS món không ăn được vẫn báo đúng",
       Engine.tl_uong(c1, "Áo vải gai").loi, "Áo vải gai không phải đan uống được");
     c1.bac = 999;
+    const ngayMua = c1.tu_luyen.ngay_con;
     Engine.tl_mua(c1, "non_la");
+    check("JS mua ở chợ không tốn ngày", c1.tu_luyen.ngay_con, ngayMua);
     const banPn = {};
     for (const v of Engine.tl_ban_duoc(c1)) banPn[v.ten] = v;
     check("JS hàng phàm nhân bán lại được", !!banPn["Nón lá"], true);
     check("JS giá bán lại bằng nửa giá chợ", banPn["Nón lá"].gia, 1);
+    const ngayBan = c1.tu_luyen.ngay_con;
     check("JS bán nón lá lấy lại được bạc", !!Engine.tl_ban(c1, "Nón lá").ok, true);
+    check("JS bán ở chợ không tốn ngày", c1.tu_luyen.ngay_con, ngayBan);
     // Làm tròn .5 phải LÊN, khớp Python `_lam_tron`.
     check("JS Độc Long Châu cực phẩm bạo kích 67",
       Engine._chi_so_vat("Độc Long Châu", "cuc").bao_kich, 67);

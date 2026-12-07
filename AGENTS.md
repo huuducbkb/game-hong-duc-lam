@@ -709,12 +709,15 @@ xem `tai-lieu/Y-TUONG-3-NHANH-CHUA-XAY.md`.
    Có **3 cảnh đánh + 1 nhánh thua** (2026-11-27): `c2_p19c_*` · `c2_p22c_*` · `c2_p23c_*` + `c2_p23c_thua`.
    **Còn thiếu ảnh**: Nhánh môn phái **56 đoạn chưa có cảnh** —
    xem `tai-lieu/VIEC-CAN-LAM.md`.
-4b. ~~**"Tiến vào tu luyện"** (RPG cày cuốc)~~ ✅ **XONG 2026-11-28** — nút trong ngăn
-   Hệ Thống mở màn toàn khổ; 5 việc (đả tọa · săn · luyện đan · chợ · dò la) + nghỉ;
-   ngân sách **30 ngày dùng chung cả chương**; trần **Luyện Khí tầng 6** ở chương 2;
-   xuất/nhập file save. Test: JS **248 đạt**, Python **289 đạt**.
-   **Chưa nối vào truyện** — chưa cảnh nào khai `dieu_kien: {canh_gioi}` / `{tin}`.
-   Chi tiết: `tai-lieu/NHAT-KY.md` mục *"(tiếp 4)"*.
+4b. ~~**"Tiến vào tu luyện"** (RPG cày cuốc)~~ ✅ **XONG 2026-11-28**, cập nhật
+   **2026-12-07** — nút trong ngăn Hệ Thống mở màn toàn khổ; **4 việc**
+   (đả tọa **1 ngày** · săn 2 ngày · luyện đan 1 ngày · chợ **0 ngày**) + nghỉ;
+   **không còn Dò la**; ngân sách **30 ngày dùng chung cả chương**;
+   trần **Luyện Khí tầng 6** ở chương 2; xuất/nhập file save.
+   Test: JS **260 đạt**, Python **458 đạt**.
+   **Cổng mở động phủ**: Chương 2 mở ngay từ `c2_p01`; có dòng nhắc một lần
+   (nút ×, tự tắt sau 5 giây). Chương 1 đã đóng hẳn, kể cả bản lưu cũ.
+   Chi tiết: `tai-lieu/NHAT-KY.md`.
 5. Chương 3 (đêm đại chiến Hoàng Cung — diệt Hắc Sát Giáo)
 6. **Vẽ lại ảnh chương 1** bằng prompt thủy mặc mới. Đo 2026-11-17: **60/66 ảnh loang**,
    trung vị 0.279, tệ nhất `nv_han_lap` 0.477; chỉ 6 ảnh đạt (ngưỡng ≤ 0.15)

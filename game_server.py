@@ -262,7 +262,6 @@ class Handler(BaseHTTPRequestHandler):
                 "dau": lambda: E.tl_dau(st),
                 "danh": lambda: E.tl_danh(st),
                 "nghi": lambda: E.tl_nghi(st),
-                "do_la": lambda: E.tl_do_la(st),
                 "cong_thuc": lambda: {"ok": True, "ds": E.tl_cong_thuc(st)},
                 "cho": lambda: {"ok": True, "ds": E.tl_cho(st)},
                 "luyen_dan": lambda: E.tl_luyen_dan(st, data.get("ma") or ""),
