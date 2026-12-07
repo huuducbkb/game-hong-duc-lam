@@ -605,6 +605,8 @@ body{
 
 /* ---------- SỬA ĐOẠN TRUYỆN ---------- */
 .sua-doan{display:flex;justify-content:flex-end;margin:-2px 0 8px}
+.ma-doan{text-align:center;font-family:var(--serif);font-size:11px;letter-spacing:1.2px;
+  color:var(--ink-faint);opacity:.75;margin:18px 0 2px;user-select:text}
 .sua-doan button{font-family:var(--serif);font-size:11px;letter-spacing:.55px;
   color:var(--ink-faint);background:rgba(255,253,246,.55);border:1px solid var(--edge);
   border-radius:99px;padding:6px 11px;min-height:28px;cursor:pointer;
@@ -2929,6 +2931,14 @@ function nhacDongPhuNeuCan() {
   hienNhacDongPhu();
 }
 
+function nhanMaDoan(kq) {
+  if (!kq || !kq.doan_id) return "";
+  const ma = kq.doan_id === "__ket_thuc__"
+    ? "Chương " + kq.chuong + " · kết"
+    : kq.doan_id;
+  return '<div class="ma-doan" title="Mã đoạn">' + esc(ma) + "</div>";
+}
+
 function hienThi(kq) {
   if (typeof xoaBaoDangKe === "function") xoaBaoDangKe();
   if (kq && !kq.loi) keTieng("lat");
@@ -2968,7 +2978,7 @@ function hienThi(kq) {
   if (kq.ke_ai) html += '<div class="ke-ai-nhan">✦ AI kể lại theo văn phong tiên hiệp</div>';
   const doan = (kq.ke || "").split(/\n\n+/).map(p => "<p>" + dinhDang(p) + "</p>").join("");
   hienThiAnh(kq);
-  $("#storyBody").innerHTML = html + doan;
+  $("#storyBody").innerHTML = html + doan + nhanMaDoan(kq);
   const nutSua = document.getElementById("nutSuaDoan");
   if (nutSua) nutSua.onclick = moSuaDoan;
   $("#story").scrollTop = 0;

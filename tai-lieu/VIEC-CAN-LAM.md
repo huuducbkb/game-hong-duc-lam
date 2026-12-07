@@ -2,7 +2,16 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-07** (động phủ mở ngay đầu Chương 2 · Đả tọa 1 ngày · Đi chợ 0 ngày · dòng nhắc một lần)
+> Cập nhật lần cuối: **2026-12-07** (động phủ mở ngay đầu Chương 2 · Đả tọa 1 ngày · Đi chợ 0 ngày · hiện mã đoạn cuối truyện)
+
+## ✅ XONG 2026-12-07 — Hiện mã đoạn cuối mỗi đoạn truyện
+
+- [x] `docs/game/play.html` — nhãn `.ma-doan` ở cuối đoạn, trên nút lựa chọn;
+      chữ nhỏ, mờ, canh giữa. Màn kết hiện **“Chương N · kết”**.
+- [x] Chương 1: **45 đoạn**, Chương 2: **25 đoạn** — tất cả đã có mã, không trùng;
+      không phải đặt mã mới.
+- [x] Test: JS **260/260**, API **465/465**.
+- [x] Trình duyệt: thấy `c1_p01` và `c2_p01` đúng vị trí.
 
 ## ✅ XONG 2026-12-07 — Giảm chi phí: Đả tọa 1 ngày, Đi chợ 0 ngày
 

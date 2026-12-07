@@ -6,6 +6,30 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-07 · Hiện mã đoạn cuối mỗi đoạn truyện
+
+Sếp muốn nhìn thấy mã đoạn (`c1_p01`, `c2_p01`…) ngay trong màn đọc để dễ
+đối chiếu, báo lỗi và biết mình đang ở đâu. Chỉ thêm nhãn, **không sửa chữ**.
+
+### Đã sửa
+
+- `docs/game/play.html` — thêm `nhanMaDoan(kq)` và nhãn `.ma-doan` ở cuối
+  `#storyBody`, ngay trên các nút lựa chọn. Chữ nhỏ, mờ, canh giữa.
+- Màn kết chương (`__ket_thuc__`) hiện **“Chương N · kết”** vì đây không phải
+  một đoạn truyện có mã riêng.
+- Không đổi mã cũ, không sửa nội dung truyện.
+- `game/_test_api.py` — thêm kiểm tra nhãn, kiểm tra mọi đoạn Chương 1 & 2
+  có mã và không trùng.
+
+### Đo
+
+- Chương 1: **45 đoạn**, tất cả có mã, không trùng.
+- Chương 2: **25 đoạn**, tất cả có mã, không trùng.
+- `node game/_test_engine.js`: **260 đạt, 0 hỏng**.
+- `python3 game/_test_api.py`: **465 đạt, 0 hỏng**.
+- Trình duyệt: Chương 1 hiện `c1_p01`; Chương 2 hiện `c2_p01` ở cuối đoạn,
+  trên nút lựa chọn.
+
 ## 2026-12-07 · Giảm chi phí: Đả tọa 1 ngày, Đi chợ 0 ngày
 
 Sếp chốt lại chi phí trong động phủ: **Đả tọa chỉ tốn 1 ngày** (trước là 3),

@@ -2406,8 +2406,17 @@ for _ten, _mam in (
         ("nhắc động phủ: có nút tắt", 'id="dongNhacDongPhu"'),
         ("nhắc động phủ: tự tắt sau 5 giây", "setTimeout(dongNhacDongPhu, 5000)"),
         ("nhắc động phủ: chỉ hiện một lần mỗi ván", "da_nhac_dong_phu"),
+        ("mã đoạn: có nhãn cuối đoạn", 'class="ma-doan"'),
+        ("mã đoạn: lấy mã đoạn hiện tại", "nhanMaDoan(kq)"),
+        ("mã đoạn: màn kết chương có nhãn riêng", '"Chương " + kq.chuong + " · kết"'),
 ):
     check(_ten, _mam in _s_play, True)
+
+for _c in (1, 2):
+    _dd = json.load(open(os.path.join(GOC, "game/chapters/chuong%d.json" % _c), encoding="utf-8"))
+    _ids = [d.get("id") for d in _dd["doan"]]
+    check("chương %d: mọi đoạn có mã" % _c, all(_ids), True)
+    check("chương %d: mã đoạn không trùng" % _c, len(_ids), len(set(_ids)))
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from tools.ban_giao import NAM_LINK as _NL

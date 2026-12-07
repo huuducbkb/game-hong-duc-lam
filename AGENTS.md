@@ -714,7 +714,9 @@ xem `tai-lieu/Y-TUONG-3-NHANH-CHUA-XAY.md`.
    (đả tọa **1 ngày** · săn 2 ngày · luyện đan 1 ngày · chợ **0 ngày**) + nghỉ;
    **không còn Dò la**; ngân sách **30 ngày dùng chung cả chương**;
    trần **Luyện Khí tầng 6** ở chương 2; xuất/nhập file save.
-   Test: JS **260 đạt**, Python **458 đạt**.
+   Mỗi đoạn có nhãn mã (`c1_p01`, `c2_p01`…) ở cuối màn đọc; màn kết hiện
+   **“Chương N · kết”**.
+   Test: JS **260 đạt**, Python **465 đạt**.
    **Cổng mở động phủ**: Chương 2 mở ngay từ `c2_p01`; có dòng nhắc một lần
    (nút ×, tự tắt sau 5 giây). Chương 1 đã đóng hẳn, kể cả bản lưu cũ.
    Chi tiết: `tai-lieu/NHAT-KY.md`.
