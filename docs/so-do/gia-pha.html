@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gia phả cốt truyện — Hồng Đức Tu Tiên Lộ</title>
+<style>
+  :root{
+    --giay:#f6eedc;--muc:#2a2118;--son:#8a3a20;--luc:#3f7d4e;
+    --xanh:#315d7a;--vang:#9a6a1f;--tim:#6b4a7a;--do:#a33a2a;
+    --nen:#17120d;--vien:rgba(36,28,20,.16);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--nen);color:var(--muc);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    line-height:1.65;-webkit-text-size-adjust:100%}
+  .khung{max-width:1200px;margin:0 auto;padding:14px 10px 28px}
+  .to{background:var(--giay);border-radius:16px;padding:16px 14px;
+    box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  h1{font-size:22px;line-height:1.3;margin:0 0 4px;color:var(--son)}
+  .phu{font-size:12.5px;color:#6b5b48;margin:0 0 12px}
+  .tabs{display:flex;gap:8px;margin:12px 0 8px;flex-wrap:wrap}
+  .tabs button{flex:1 1 220px;border:1px solid rgba(138,58,32,.3);
+    background:rgba(138,58,32,.07);color:var(--son);border-radius:10px;
+    padding:10px 12px;font-size:14px;font-weight:700;font-family:inherit;
+    cursor:pointer;text-align:left}
+  .tabs button small{display:block;font-weight:400;font-size:11.5px;
+    color:#6b5b48;margin-top:2px}
+  .tabs button.active{background:var(--son);color:#fff}
+  .tabs button.active small{color:#f6e4d8}
+  .thanh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+  .mode{display:flex;gap:6px;background:rgba(36,28,20,.06);padding:4px;
+    border-radius:10px}
+  .mode button{border:0;background:transparent;color:#5a3a22;border-radius:7px;
+    padding:8px 12px;font-size:13.5px;font-weight:600;font-family:inherit;
+    cursor:pointer}
+  .mode button.active{background:var(--giay);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+  .thanh .nut-nho{border:1px solid rgba(36,28,20,.2);background:rgba(255,255,255,.4);
+    color:#5a3a22;border-radius:8px;padding:7px 10px;font-size:13px;
+    font-family:inherit;cursor:pointer}
+  .hint{font-size:12.5px;color:#6b5b48;margin-left:auto}
+  .info{background:rgba(138,58,32,.06);border-left:3px solid var(--son);
+    border-radius:0 8px 8px 0;padding:9px 12px;margin:10px 0;font-size:13.5px}
+  .info b{color:var(--son)}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:#5a4a3a;
+    margin:6px 0 10px}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .cham{width:11px;height:11px;border-radius:3px;border:2px solid}
+  .cham.chinh{border-color:#8a6a4a;background:#efe0c8}
+  .cham.re{border-color:var(--xanh);background:#dce9f1}
+  .cham.ket{border-color:var(--luc);background:#dcebdd}
+  .cham.thua{border-color:var(--do);background:#f3dcd7}
+  .cham.an{border-color:var(--tim);background:#e9dff0}
+  #canvasWrap{background:#fbf5e7;border:1px solid var(--vien);border-radius:12px;
+    overflow:auto;max-height:calc(100vh - 330px);min-height:280px;
+    overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  #tree{display:block}
+  .edge{fill:none;stroke:#a99072;stroke-width:1.7}
+  .edge.win{stroke:#3f7d4e}
+  .edge.loss{stroke:#a33a2a;stroke-dasharray:6 4}
+  .edge.end{stroke:#3f7d4e;stroke-dasharray:3 4}
+  .edge-label{font-size:10.5px;fill:#6b5b48;paint-order:stroke;
+    stroke:#fbf5e7;stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
+  .edge-label.loss{fill:#a33a2a;font-weight:700}
+  .edge-label.win{fill:#2d5c39;font-weight:700}
+  .node{cursor:pointer}
+  .node rect{fill:#fffaf0;stroke:#8a6a4a;stroke-width:1.6;rx:10}
+  .node.chinh rect{fill:#fffaf0}
+  .node.re rect{fill:#eef6fa;stroke:#315d7a}
+  .node.ket rect{fill:#e8f3e9;stroke:#3f7d4e}
+  .node.thua rect{fill:#f8e5e1;stroke:#a33a2a}
+  .node.an rect{fill:#f0e8f6;stroke:#6b4a7a;stroke-width:2.2}
+  .node:hover rect{filter:brightness(.97)}
+  .node .title{font-size:12.5px;fill:#332619;font-weight:700;
+    pointer-events:none}
+  .node .ma{font-size:9.5px;fill:#8b7a63;font-family:ui-monospace,Menlo,monospace;
+    pointer-events:none}
+  .node.an .title{fill:#4b2f5e}
+  .node.thua .title{fill:#7d2a1e}
+  .node.ket .title{fill:#2d5c39}
+  .node .cham-an{fill:#6b4a7a}
+  .empty{padding:30px;text-align:center;color:#6b5b48;font-size:14px}
+  .panel{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--giay);
+    border-top:2px solid var(--son);box-shadow:0 -10px 40px rgba(0,0,0,.45);
+    max-height:78vh;overflow:auto;padding:14px 16px 22px;
+    border-radius:16px 16px 0 0}
+  .panel[hidden]{display:none}
+  .panel-head{display:flex;gap:10px;align-items:flex-start;position:sticky;
+    top:-14px;background:var(--giay);padding:8px 0 8px;margin:-8px 0 0;
+    border-bottom:1px solid var(--vien);z-index:1}
+  .panel-head h2{font-size:17px;line-height:1.3;margin:0;color:var(--son);flex:1}
+  .panel-head .ma{font-size:11px;color:#8b7a63;font-family:ui-monospace,Menlo,monospace;
+    display:block;margin-top:2px}
+  .dong-panel{border:1px solid rgba(36,28,20,.2);background:rgba(255,255,255,.4);
+    border-radius:8px;padding:7px 11px;font-size:13px;color:#5a3a22;
+    font-family:inherit;cursor:pointer;white-space:nowrap}
+  .panel .canh{font-size:11.5px;color:#8b7a63;text-transform:uppercase;
+    letter-spacing:.6px;margin:12px 0 2px}
+  .panel p{font-size:15.5px;margin:11px 0}
+  .panel p.he{font-size:14px;color:var(--luc);background:rgba(63,125,78,.09);
+    border-left:3px solid var(--luc);border-radius:0 8px 8px 0;padding:9px 12px}
+  .panel em{color:#5a3a22}
+  .panel .chon-tieu{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;
+    color:#6b5b48;margin:16px 0 6px}
+  .panel ul.chon{list-style:none;margin:0;padding:0}
+  .panel ul.chon li{border-top:1px solid rgba(36,28,20,.1);padding:9px 0;
+    font-size:14px}
+  .panel .di{font-size:12.5px;color:var(--xanh);margin-top:2px}
+  .panel .phu{font-size:12.5px;color:#6b5b48;margin-top:2px}
+  .panel .tran{background:rgba(138,58,32,.07);border:1px solid rgba(138,58,32,.22);
+    border-radius:8px;padding:8px 10px;margin-top:6px;font-size:12.5px}
+  .note{font-size:12px;color:#6b5b48;margin:12px 0 0}
+  @media(max-width:640px){
+    .khung{padding:8px 6px 20px}.to{padding:12px 10px}
+    #canvasWrap{max-height:calc(100vh - 360px)}
+    .hint{display:none}.tabs button{flex:1 1 100%}
+  }
+</style>
+</head>
+<body>
+<div class="khung"><div class="to">
+  <h1>Gia phả cốt truyện — Hồng Đức Tu Tiên Lộ</h1>
+  <p class="phu">Một link chung cho cả hai chương · dữ liệu đọc từ GitHub Pages · bấm một nút để đọc toàn văn</p>
+
+  <div class="tabs" id="tabs">
+    <button type="button" data-ch="1" class="active">Chương 1 — Đại chiến Dã Lang Bang<small id="sub1">Đang tải…</small></button>
+    <button type="button" data-ch="2">Chương 2 — Tiểu hội Thái Nam Sơn Cốc<small id="sub2">Đang tải…</small></button>
+  </div>
+
+  <div class="thanh">
+    <div class="mode" id="mode">
+      <button type="button" data-mode="doc" class="active">Cây dọc</button>
+      <button type="button" data-mode="ngang">Cây ngang</button>
+    </div>
+    <button type="button" class="nut-nho" id="zoomOut">−</button>
+    <button type="button" class="nut-nho" id="zoomIn">+</button>
+    <button type="button" class="nut-nho" id="reload">Tải lại dữ liệu</button>
+    <span class="hint">Bấm vào một nút trên cây để mở toàn văn</span>
+  </div>
+
+  <div class="info" id="info">Đang tải dữ liệu…</div>
+  <div class="legend">
+    <span><i class="cham chinh"></i>Mạch chính</span>
+    <span><i class="cham re"></i>Nhánh rẽ</span>
+    <span><i class="cham ket"></i>Kết thúc</span>
+    <span><i class="cham thua"></i>Nhánh thua</span>
+    <span><i class="cham an"></i>Nhánh ẩn</span>
+  </div>
+
+  <div id="canvasWrap"><div class="empty" id="empty">Đang tải…</div></div>
+  <p class="note">Trang này đọc dữ liệu từ GitHub. Khi dữ liệu truyện trên GitHub được cập nhật và xuất bản xong, mở lại trang là cây tự đổi.</p>
+</div></div>
+
+<div class="panel" id="panel" hidden>
+  <div class="panel-head">
+    <h2 id="panelTitle">Đoạn</h2>
+    <button type="button" class="dong-panel" id="panelClose">Đóng</button>
+  </div>
+  <div id="panelBody"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var CH = {
+    1: {file: "../game/du-lieu/chuong1.json", ten: "Chương 1 — Đại chiến Dã Lang Bang"},
+    2: {file: "../game/du-lieu/chuong2.json", ten: "Chương 2 — Tiểu hội Thái Nam Sơn Cốc"}
+  };
+  var dataCache = {};
+  var currentCh = 1;
+  var currentMode = "doc";
+  var currentGraph = null;
+  var zoom = 1;
+  var baseW = 800, baseH = 500;
+  var pendingNode = null;
+
+  var wrap = document.getElementById("canvasWrap");
+  var empty = document.getElementById("empty");
+  var info = document.getElementById("info");
+  var panel = document.getElementById("panel");
+  var panelTitle = document.getElementById("panelTitle");
+  var panelBody = document.getElementById("panelBody");
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function ngan(s, n){
+    s = String(s || "").replace(/\s+/g, " ").trim();
+    if (s.length <= n) return s;
+    return s.slice(0, n - 1).replace(/[\s,;:.—–-]+$/, "") + "…";
+  }
+  function nhanNgan(d){
+    var s = d.boi_canh || d.ghi_chu || d.id;
+    return ngan(s, 54);
+  }
+  function loaiNut(d){
+    if (d.ket_thuc) return "ket";
+    if (/thua/i.test(d.id || "")) return "thua";
+    var sk = (d.hieu_ung_vao && d.hieu_ung_vao.co_su_kien) || [];
+    if (sk.indexOf("mo_truyen_an_c2") >= 0) return "an";
+    if ((d.lua_chon || []).length > 1) return "re";
+    return "chinh";
+  }
+  function laAn(d){
+    var sk = (d.hieu_ung_vao && d.hieu_ung_vao.co_su_kien) || [];
+    return sk.indexOf("mo_truyen_an_c2") >= 0;
+  }
+  function moTaHieuUng(hu){
+    if (!hu) return "";
+    var p = [];
+    if (hu.linh_thach) p.push("+" + hu.linh_thach + " linh thạch");
+    (hu.them_vat || []).forEach(function(v){
+      if (v && typeof v === "object") p.push("+" + (v.so || 1) + " " + (v.ten || ""));
+      else p.push(String(v));
+    });
+    (hu.co_su_kien || []).forEach(function(sk){ p.push("mở cờ " + sk); });
+    (hu.su_kien || []).forEach(function(sk){ p.push("mở sự kiện " + sk); });
+    Object.keys(hu.gap_npc || {}).forEach(function(ten){
+      var qh = (hu.gap_npc[ten] || {}).quan_he;
+      p.push("gặp " + ten + (qh ? " (" + qh + ")" : ""));
+    });
+    return p.join(" · ");
+  }
+  function doanVan(s){
+    return String(s || "").split(/\n\n+/).map(function(p){
+      p = p.trim();
+      if (!p) return "";
+      var safe = esc(p).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      var cls = safe.indexOf("👁") === 0 ? ' class="he"' : "";
+      return "<p" + cls + ">" + safe + "</p>";
+    }).join("");
+  }
+  function tenTran(td){
+    if (!td) return "";
+    return (td.doi_thu || "") + " · thắng → " + (td.thang || "") + " · thua → " + (td.thua || "");
+  }
+
+  function layDuLieu(ch, force){
+    if (!force && dataCache[ch]) return Promise.resolve(dataCache[ch]);
+    var url = CH[ch].file + "?v=" + Date.now();
+    return fetch(url, {cache: "no-store"}).then(function(r){
+      if (!r.ok) throw new Error("Không tải được dữ liệu chương " + ch);
+      return r.json();
+    }).then(function(d){
+      dataCache[ch] = d;
+      return d;
+    });
+  }
+
+  function dungGraph(data){
+    var scenes = data.doan || [];
+    var byId = {};
+    scenes.forEach(function(d, i){ byId[d.id] = d; });
+    var nodes = {};
+    scenes.forEach(function(d, i){
+      nodes[d.id] = {id: d.id, d: d, order: i, level: null};
+    });
+    var endId = "__end__";
+    nodes[endId] = {id: endId, d: {id: endId, boi_canh: "Hết chương", ke: "", lua_chon: []}, order: 99999, level: null};
+
+    var edges = [];
+    scenes.forEach(function(d){
+      (d.lua_chon || []).forEach(function(c){
+        var td = c.tran_dau;
+        if (td) {
+          if (td.thang) edges.push({from: d.id, to: td.thang, label: "Thắng", kind: "win", choice: c});
+          if (td.thua) edges.push({from: d.id, to: td.thua, label: "Thua", kind: "loss", choice: c});
+          if (c.den && c.den !== td.thang && c.den !== td.thua) {
+            edges.push({from: d.id, to: c.den, label: ngan(c.chu, 24), kind: "normal", choice: c});
+          }
+        } else if (c.den === "__ket_thuc__") {
+          edges.push({from: d.id, to: endId, label: "Hết chương", kind: "end", choice: c});
+        } else if (c.den) {
+          edges.push({from: d.id, to: c.den, label: ngan(c.chu, 24), kind: "normal", choice: c});
+        }
+      });
+    });
+
+    edges.forEach(function(e){
+      if (!nodes[e.to]) {
+        nodes[e.to] = {id: e.to, d: {id: e.to, boi_canh: e.to, ke: "", lua_chon: []}, order: 99998, level: null};
+      }
+    });
+
+    var starts = [];
+    var ds = data.doan_dau_theo_nhom || {};
+    Object.keys(ds).forEach(function(k){ if (nodes[ds[k]]) starts.push(ds[k]); });
+    if (!starts.length && scenes.length) starts.push(scenes[0].id);
+    starts.forEach(function(s){ nodes[s].level = 0; });
+
+    var guard = 0, changed = true;
+    while (changed && guard++ < 300) {
+      changed = false;
+      edges.forEach(function(e){
+        var a = nodes[e.from], b = nodes[e.to];
+        if (!a || !b || a.level == null) return;
+        var lv = a.level + 1;
+        if (b.level == null || b.level < lv) { b.level = lv; changed = true; }
+      });
+    }
+    Object.keys(nodes).forEach(function(k){ if (nodes[k].level == null) nodes[k].level = 0; });
+
+    var levels = {};
+    Object.keys(nodes).forEach(function(k){
+      var n = nodes[k];
+      if (!levels[n.level]) levels[n.level] = [];
+      levels[n.level].push(n);
+    });
+    Object.keys(levels).forEach(function(lv){
+      levels[lv].sort(function(a, b){ return a.order - b.order; });
+      levels[lv].forEach(function(n, i){ n.idx = i; });
+    });
+
+    return {nodes: nodes, edges: edges, levels: levels, starts: starts, data: data};
+  }
+
+  var NW = 218, NH = 66, GX = 84, GY = 26;
+
+  function veCay(g){
+    currentGraph = g;
+    var levels = g.levels;
+    var maxLevel = 0, maxCount = 0;
+    Object.keys(levels).forEach(function(lv){
+      maxLevel = Math.max(maxLevel, parseInt(lv, 10));
+      maxCount = Math.max(maxCount, levels[lv].length);
+    });
+    var pos = {};
+    Object.keys(levels).forEach(function(lv){
+      var arr = levels[lv];
+      arr.forEach(function(n, idx){
+        if (currentMode === "ngang") {
+          pos[n.id] = {x: 30 + parseInt(lv, 10) * (NW + GX), y: 30 + idx * (NH + GY)};
+        } else {
+          pos[n.id] = {x: 30 + idx * (NW + GX), y: 30 + parseInt(lv, 10) * (NH + GY)};
+        }
+      });
+    });
+    baseW = currentMode === "ngang" ? 30 + (maxLevel + 1) * (NW + GX) : 30 + Math.max(1, maxCount) * (NW + GX);
+    baseH = currentMode === "ngang" ? 30 + Math.max(1, maxCount) * (NH + GY) : 30 + (maxLevel + 1) * (NH + GY);
+
+    var svg = ['<svg id="tree" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + baseW + ' ' + baseH + '" width="' + baseW + '" height="' + baseH + '">'];
+    svg.push('<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a99072"/></marker></defs>');
+
+    g.edges.forEach(function(e){
+      var a = pos[e.from], b = pos[e.to];
+      if (!a || !b) return;
+      var p, mx, my;
+      if (currentMode === "ngang") {
+        var x1 = a.x + NW, y1 = a.y + NH / 2;
+        var x2 = b.x, y2 = b.y + NH / 2;
+        var dx = Math.max(42, (x2 - x1) / 2);
+        p = "M" + x1 + "," + y1 + " C" + (x1 + dx) + "," + y1 + " " + (x2 - dx) + "," + y2 + " " + x2 + "," + y2;
+        mx = (x1 + 3 * (x1 + dx) + 3 * (x2 - dx) + x2) / 8;
+        my = (y1 + 3 * y1 + 3 * y2 + y2) / 8;
+      } else {
+        var vx1 = a.x + NW / 2, vy1 = a.y + NH;
+        var vx2 = b.x + NW / 2, vy2 = b.y;
+        var dy = Math.max(30, (vy2 - vy1) / 2);
+        p = "M" + vx1 + "," + vy1 + " C" + vx1 + "," + (vy1 + dy) + " " + vx2 + "," + (vy2 - dy) + " " + vx2 + "," + vy2;
+        mx = (vx1 + 3 * vx1 + 3 * vx2 + vx2) / 8;
+        my = (vy1 + 3 * (vy1 + dy) + 3 * (vy2 - dy) + vy2) / 8;
+      }
+      var cls = "edge" + (e.kind !== "normal" ? " " + e.kind : "");
+      svg.push('<path class="' + cls + '" d="' + p + '"></path>');
+    });
+
+    Object.keys(g.nodes).forEach(function(id){
+      var n = g.nodes[id], pp = pos[id];
+      if (!pp) return;
+      var d = n.d;
+      var kind = id === "__end__" ? "ket" : loaiNut(d);
+      var ten = id === "__end__" ? "Hết chương" : nhanNgan(d);
+      var lines = chiaDong(ten, 28);
+      svg.push('<g class="node ' + kind + '" data-id="' + esc(id) + '" tabindex="0" role="button">');
+      svg.push('<title>' + esc((d.boi_canh || d.id) + " — " + id) + '</title>');
+      svg.push('<rect x="' + pp.x + '" y="' + pp.y + '" width="' + NW + '" height="' + NH + '" rx="10"></rect>');
+      var ty = pp.y + 23;
+      lines.forEach(function(line, i){
+        svg.push('<text class="title" x="' + (pp.x + NW / 2) + '" y="' + (ty + i * 15) + '" text-anchor="middle">' + esc(line) + '</text>');
+      });
+      svg.push('<text class="ma" x="' + (pp.x + NW / 2) + '" y="' + (pp.y + NH - 8) + '" text-anchor="middle">' + esc(id) + '</text>');
+      if (laAn(d)) svg.push('<circle class="cham-an" cx="' + (pp.x + NW - 11) + '" cy="' + (pp.y + 11) + '" r="4"></circle>');
+      svg.push('</g>');
+    });
+    svg.push('</svg>');
+
+    wrap.innerHTML = svg.join("");
+    var svgEl = document.getElementById("tree");
+    svgEl.style.width = (baseW * zoom) + "px";
+    svgEl.style.height = (baseH * zoom) + "px";
+    svgEl.addEventListener("click", function(ev){
+      var gnode = ev.target.closest ? ev.target.closest(".node") : null;
+      if (gnode) moNut(gnode.getAttribute("data-id"));
+    });
+    svgEl.addEventListener("keydown", function(ev){
+      if (ev.key === "Enter" || ev.key === " ") {
+        var gnode = ev.target.closest ? ev.target.closest(".node") : null;
+        if (gnode) { ev.preventDefault(); moNut(gnode.getAttribute("data-id")); }
+      }
+    });
+    capNhatInfo(g);
+    if (pendingNode) {
+      var moId = pendingNode;
+      pendingNode = null;
+      moNut(moId);
+    }
+  }
+
+  function chiaDong(s, n){
+    s = String(s || "").trim();
+    if (s.length <= n) return [s];
+    var words = s.split(/\s+/), a = "", b = "";
+    for (var i = 0; i < words.length; i++) {
+      if ((a + " " + words[i]).trim().length <= n || !a) a = (a + " " + words[i]).trim();
+      else b = (b + " " + words[i]).trim();
+    }
+    if (!b) return [ngan(a, n)];
+    if (b.length > n) b = ngan(b, n);
+    return [a, b];
+  }
+
+  function capNhatInfo(g){
+    var d = g.data;
+    var soNut = Object.keys(g.nodes).length - 1;
+    var soNhanh = Object.keys(g.levels).length;
+    info.innerHTML = "<b>" + esc(d.ten || CH[currentCh].ten) + "</b> · " +
+      soNut + " đoạn · " + g.edges.length + " đường nối · " +
+      soNhanh + " tầng" + (d.tom_tat ? "<br>" + esc(d.tom_tat) : "");
+  }
+
+  function moNut(id){
+    var n = currentGraph && currentGraph.nodes[id];
+    if (!n) return;
+    var d = n.d;
+    panelTitle.innerHTML = esc(id === "__end__" ? "Hết chương" : (d.boi_canh || d.id)) +
+      '<span class="ma">' + esc(id) + "</span>";
+    var h = [];
+    if (d.hoi) h.push("Hồi: " + d.hoi);
+    if (d.npc && d.npc.length) h.push("Nhân vật: " + d.npc.join(", "));
+    if (d.ket_thuc) h.push("Kết thúc chương");
+    if (h.length) h.push("");
+    if (d.boi_canh) h.push('<div class="canh">' + esc(d.boi_canh) + "</div>");
+    h.push(doanVan(d.ke || ""));
+    var vao = moTaHieuUng(d.hieu_ung_vao);
+    if (vao) h.push('<p class="phu"><b>Khi vào cảnh này:</b> ' + esc(vao) + "</p>");
+    var lc = d.lua_chon || [];
+    if (lc.length) {
+      h.push('<div class="chon-tieu">Lựa chọn</div><ul class="chon">');
+      lc.forEach(function(c, i){
+        h.push("<li><b>" + (i + 1) + ".</b> " + esc(c.chu || ""));
+        if (c.den) h.push('<div class="di">→ ' + esc(c.den === "__ket_thuc__" ? "Hết chương" : c.den) + "</div>");
+        var hu = moTaHieuUng(c.hieu_ung);
+        if (hu) h.push('<div class="phu">Hiệu ứng: ' + esc(hu) + "</div>");
+        if (c.tran_dau) h.push('<div class="tran">Trận đánh: ' + esc(tenTran(c.tran_dau)) + "</div>");
+        h.push("</li>");
+      });
+      h.push("</ul>");
+    }
+    panelBody.innerHTML = h.join("");
+    panel.hidden = false;
+    panel.scrollTop = 0;
+  }
+
+  function dongPanel(){ panel.hidden = true; }
+
+  function chonChuong(ch, push){
+    currentCh = ch;
+    Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function(b){
+      b.classList.toggle("active", String(b.getAttribute("data-ch")) === String(ch));
+    });
+    if (push !== false && history.replaceState) {
+      var u = new URL(location.href);
+      u.searchParams.set("chuong", ch);
+      history.replaceState(null, "", u.toString());
+    }
+    wrap.innerHTML = '<div class="empty">Đang tải chương ' + ch + '…</div>';
+    layDuLieu(ch).then(function(d){
+      document.getElementById("sub" + ch).textContent = (d.doan || []).length + " đoạn";
+      veCay(dungGraph(d));
+    }).catch(function(e){
+      wrap.innerHTML = '<div class="empty">' + esc(e.message || "Không tải được dữ liệu.") + "</div>";
+      info.textContent = "Không tải được dữ liệu.";
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function(b){
+    b.addEventListener("click", function(){ chonChuong(parseInt(b.getAttribute("data-ch"), 10)); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("#mode button"), function(b){
+    b.addEventListener("click", function(){
+      currentMode = b.getAttribute("data-mode");
+      Array.prototype.forEach.call(document.querySelectorAll("#mode button"), function(x){
+        x.classList.toggle("active", x === b);
+      });
+      if (currentGraph) veCay(currentGraph);
+    });
+  });
+  document.getElementById("zoomIn").addEventListener("click", function(){
+    zoom = Math.min(2.2, zoom + 0.15);
+    if (currentGraph) veCay(currentGraph);
+  });
+  document.getElementById("zoomOut").addEventListener("click", function(){
+    zoom = Math.max(0.45, zoom - 0.15);
+    if (currentGraph) veCay(currentGraph);
+  });
+  document.getElementById("reload").addEventListener("click", function(){
+    dataCache = {};
+    chonChuong(currentCh, false);
+  });
+  document.getElementById("panelClose").addEventListener("click", dongPanel);
+  panel.addEventListener("click", function(ev){ if (ev.target === panel) dongPanel(); });
+  document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") dongPanel(); });
+
+  var q = new URLSearchParams(location.search);
+  var qch = parseInt(q.get("chuong"), 10);
+  if (qch === 1 || qch === 2) currentCh = qch;
+  pendingNode = q.get("node") || null;
+
+  // Tải trước cả hai chương để biết số đoạn, rồi vẽ chương đang chọn.
+  Promise.all([layDuLieu(1), layDuLieu(2)]).then(function(){
+    document.getElementById("sub1").textContent = (dataCache[1].doan || []).length + " đoạn";
+    document.getElementById("sub2").textContent = (dataCache[2].doan || []).length + " đoạn";
+    chonChuong(currentCh, false);
+  }).catch(function(e){
+    empty.textContent = e.message || "Không tải được dữ liệu.";
+    info.textContent = "Không tải được dữ liệu từ GitHub.";
+  });
+})();
+</script>
+</body>
+</html>
