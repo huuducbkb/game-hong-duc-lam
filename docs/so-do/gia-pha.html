@@ -111,6 +111,44 @@
   .panel .tran{background:rgba(138,58,32,.07);border:1px solid rgba(138,58,32,.22);
     border-radius:8px;padding:8px 10px;margin-top:6px;font-size:12.5px}
   .note{font-size:12px;color:#6b5b48;margin:12px 0 0}
+  details.token{margin:8px 0 4px;border:1px solid rgba(36,28,20,.16);border-radius:10px;
+    background:rgba(255,255,255,.28);padding:0 10px}
+  details.token summary{cursor:pointer;font-size:13px;font-weight:700;color:#5a3a22;
+    padding:9px 0;outline:none}
+  details.token summary span{font-weight:400;color:#8b7a63;font-size:12px}
+  .token-body{padding:0 0 10px}
+  .token-body p{font-size:12.5px;color:#6b5b48;margin:0 0 8px}
+  .token-body input{width:100%;padding:9px 10px;border:1px solid rgba(36,28,20,.25);
+    border-radius:8px;background:#fffaf0;color:#2a2118;font:inherit;font-size:14px}
+  .token-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .token-actions button{border:1px solid rgba(36,28,20,.2);background:rgba(255,255,255,.5);
+    color:#5a3a22;border-radius:8px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer}
+  .editor{position:fixed;inset:0;z-index:40;background:rgba(15,10,5,.58);
+    display:flex;align-items:flex-end;justify-content:center;padding:10px}
+  .editor[hidden]{display:none}
+  .editor-box{background:var(--giay);width:min(920px,100%);max-height:94vh;overflow:auto;
+    border-radius:14px 14px 0 0;padding:14px;box-shadow:0 -10px 50px rgba(0,0,0,.5)}
+  .editor-head{display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid var(--vien);
+    padding-bottom:9px;margin-bottom:9px}
+  .editor-head h2{font-size:17px;line-height:1.3;margin:0;color:var(--son);flex:1}
+  .editor-box .phu{margin:0 0 8px}
+  .editor-box textarea{width:100%;min-height:44vh;resize:vertical;padding:12px;
+    border:1px solid rgba(36,28,20,.25);border-radius:10px;background:#fffaf0;
+    color:#2a2118;font:inherit;font-size:15px;line-height:1.6}
+  .editor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .editor-actions button{border:1px solid rgba(36,28,20,.2);background:rgba(255,255,255,.5);
+    color:#5a3a22;border-radius:9px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer}
+  .editor-actions button.luu{background:var(--son);color:#fff;border-color:var(--son);font-weight:700}
+  .editor-actions button:disabled{opacity:.55;cursor:wait}
+  .editor-status{font-size:13px;margin-top:9px;color:#6b5b48;white-space:pre-wrap}
+  .editor-status.loi{color:#8a2a1e}
+  .editor-status.xong{color:#2d5c39}
+  .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;
+    background:#2a2118;color:#fff;padding:10px 14px;border-radius:10px;font-size:14px;
+    max-width:92%;box-shadow:0 8px 30px rgba(0,0,0,.45);text-align:center}
+  .toast[hidden]{display:none}
+  .toast.xong{background:#2d5c39}
+  .toast.loi{background:#8a2a1e}
   @media(max-width:640px){
     .khung{padding:8px 6px 20px}.to{padding:12px 10px}
     #canvasWrap{max-height:calc(100vh - 360px)}
@@ -121,7 +159,20 @@
 <body>
 <div class="khung"><div class="to">
   <h1>Gia phả cốt truyện — Hồng Đức Tu Tiên Lộ</h1>
-  <p class="phu">Một link chung cho cả hai chương · dữ liệu đọc từ GitHub Pages · bấm một nút để đọc toàn văn</p>
+  <p class="phu">Một link chung cho cả hai chương · dữ liệu đọc từ GitHub Pages · bấm một nút để đọc hoặc sửa toàn văn</p>
+
+  <details class="token" id="tokenBox">
+    <summary>Mã quyền GitHub <span id="tokenState">(chưa kiểm tra)</span></summary>
+    <div class="token-body">
+      <p>Dùng chung mã quyền với game. Mã chỉ lưu trong Safari của bạn; cần quyền <b>Contents: Read and write</b> trên đúng kho này.</p>
+      <input id="ghToken" type="password" placeholder="Dán mã quyền GitHub vào đây" autocomplete="off" spellcheck="false">
+      <div class="token-actions">
+        <button type="button" id="saveToken">Lưu &amp; kiểm tra</button>
+        <button type="button" id="clearToken">Xoá mã</button>
+      </div>
+      <div class="note" id="tokenStatus">Chưa nhập mã quyền.</div>
+    </div>
+  </details>
 
   <div class="tabs" id="tabs">
     <button type="button" data-ch="1" class="active">Chương 1 — Đại chiến Dã Lang Bang<small id="sub1">Đang tải…</small></button>
@@ -155,9 +206,28 @@
 <div class="panel" id="panel" hidden>
   <div class="panel-head">
     <h2 id="panelTitle">Đoạn</h2>
+    <button type="button" class="dong-panel" id="panelEdit">Sửa đoạn</button>
     <button type="button" class="dong-panel" id="panelClose">Đóng</button>
   </div>
   <div id="panelBody"></div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<div class="editor" id="editor" hidden>
+  <div class="editor-box">
+    <div class="editor-head">
+      <h2 id="editorTitle">Sửa đoạn</h2>
+      <button type="button" class="dong-panel" id="editorClose">Đóng</button>
+    </div>
+    <p class="phu">Chỉ sửa phần văn bản truyện. Bấm Lưu là ghi thẳng lên GitHub, cập nhật cả bản nguồn và bản web.</p>
+    <textarea id="editorText" spellcheck="false"></textarea>
+    <div class="editor-actions">
+      <button type="button" class="luu" id="editorSave">Lưu lên GitHub</button>
+      <button type="button" id="editorCancel">Huỷ</button>
+    </div>
+    <div class="editor-status" id="editorStatus"></div>
+  </div>
 </div>
 
 <script>
@@ -169,12 +239,20 @@
     2: {file: "../game/du-lieu/chuong2.json", ten: "Chương 2 — Tiểu hội Thái Nam Sơn Cốc"}
   };
   var dataCache = {};
+  var rawCache = {};
   var currentCh = 1;
   var currentMode = "doc";
   var currentGraph = null;
+  var currentNodeId = null;
+  var editingId = null;
+  var dangLuu = false;
   var zoom = 1;
   var baseW = 800, baseH = 500;
   var pendingNode = null;
+  var KHOA_GH_TOKEN = "hdttl_gh_token";
+  var GH_OWNER = "huuducbkb";
+  var GH_REPO = "game-hong-duc-lam";
+  var GH_BRANCH = "main";
 
   var wrap = document.getElementById("canvasWrap");
   var empty = document.getElementById("empty");
@@ -182,6 +260,13 @@
   var panel = document.getElementById("panel");
   var panelTitle = document.getElementById("panelTitle");
   var panelBody = document.getElementById("panelBody");
+  var panelEdit = document.getElementById("panelEdit");
+  var editor = document.getElementById("editor");
+  var editorTitle = document.getElementById("editorTitle");
+  var editorText = document.getElementById("editorText");
+  var editorStatus = document.getElementById("editorStatus");
+  var editorSave = document.getElementById("editorSave");
+  var toast = document.getElementById("toast");
 
   function esc(s){
     return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
@@ -244,11 +329,266 @@
     var url = CH[ch].file + "?v=" + Date.now();
     return fetch(url, {cache: "no-store"}).then(function(r){
       if (!r.ok) throw new Error("Không tải được dữ liệu chương " + ch);
-      return r.json();
-    }).then(function(d){
+      return r.text();
+    }).then(function(text){
+      rawCache[ch] = text;
+      var d = JSON.parse(text);
       dataCache[ch] = d;
       return d;
     });
+  }
+
+  // ---------------------------------------------------------- GitHub + sửa đoạn
+  function bao(text, kind){
+    if (!toast) return;
+    toast.textContent = text;
+    toast.className = "toast" + (kind ? " " + kind : "");
+    toast.hidden = false;
+    clearTimeout(bao._h);
+    bao._h = setTimeout(function(){ toast.hidden = true; }, 6500);
+  }
+  function ghToken(){
+    try { return localStorage.getItem(KHOA_GH_TOKEN) || ""; } catch (e) { return ""; }
+  }
+  function ghLuuToken(t){
+    try {
+      if (t) localStorage.setItem(KHOA_GH_TOKEN, t);
+      else localStorage.removeItem(KHOA_GH_TOKEN);
+      return true;
+    } catch (e) { return false; }
+  }
+  function capNhatToken(){
+    var st = document.getElementById("tokenStatus");
+    var state = document.getElementById("tokenState");
+    if (ghToken()) {
+      if (st) { st.textContent = "✅ Đã lưu mã quyền trong Safari. Bấm Lưu & kiểm tra để kiểm tra lại."; st.style.color = "#2d5c39"; }
+      if (state) state.textContent = "(đã lưu trong Safari)";
+    } else {
+      if (st) { st.textContent = "Chưa nhập mã quyền — chưa lưu lên GitHub được."; st.style.color = "#6b5b48"; }
+      if (state) state.textContent = "(chưa có mã)";
+    }
+  }
+  async function ghApi(path, opts){
+    opts = opts || {};
+    var headers = Object.assign({
+      "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28"
+    }, opts.headers || {});
+    var token = ghToken();
+    if (token) headers.Authorization = "Bearer " + token;
+    var init = Object.assign({}, opts, {headers: headers, cache: "no-store"});
+    if (init.body) {
+      headers["Content-Type"] = "application/json";
+      if (typeof init.body !== "string") init.body = JSON.stringify(init.body);
+    }
+    var r;
+    try { r = await fetch("https://api.github.com" + path, init); }
+    catch (e) { throw new Error("Không kết nối được GitHub. Kiểm tra mạng rồi thử lại."); }
+    var text = await r.text();
+    var data = null;
+    if (text) { try { data = JSON.parse(text); } catch (e) { data = {message: text}; } }
+    if (!r.ok) {
+      var err = new Error((data && data.message) || ("GitHub HTTP " + r.status));
+      err.status = r.status;
+      err.data = data;
+      throw err;
+    }
+    return data;
+  }
+  function loiGh(e){
+    if (!e) return "Lỗi không rõ.";
+    if (e.status === 401) return "Mã quyền GitHub sai hoặc đã hết hạn. Tạo mã mới rồi dán lại.";
+    if (e.status === 403) return "Mã quyền không có quyền ghi (cần Contents: Read and write) hoặc đã hết hạn.";
+    if (e.status === 404) return "Không thấy kho hoặc mã quyền không được cấp quyền vào kho này.";
+    if (e.status === 409 || e.status === 422) return "Dữ liệu vừa thay đổi trên GitHub. Bấm Tải lại dữ liệu rồi sửa lại.";
+    return e.message || "Không kết nối được GitHub.";
+  }
+  function giaiMaBase64(b64){
+    var bin = atob(String(b64 || "").replace(/\s/g, ""));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder("utf-8").decode(bytes);
+  }
+  async function ghLayRaw(path){
+    if (ghToken()) {
+      var d = await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO + "/contents/" + path +
+                          "?ref=" + GH_BRANCH + "&v=" + Date.now());
+      if (!d || !d.content) throw new Error("Không đọc được " + path + " từ GitHub.");
+      return giaiMaBase64(d.content);
+    }
+    var url = "https://raw.githubusercontent.com/" + GH_OWNER + "/" + GH_REPO + "/" +
+              GH_BRANCH + "/" + path + "?v=" + Date.now();
+    var r = await fetch(url, {cache: "no-store"});
+    if (!r.ok) throw new Error("Không tải được " + path + " từ GitHub (HTTP " + r.status + ").");
+    return await r.text();
+  }
+  function thayKeTrongJson(raw, doanId, keMoi){
+    var d;
+    try { d = JSON.parse(raw); } catch (e) { throw new Error("File JSON trên GitHub không đọc được."); }
+    var seg = null;
+    (Array.isArray(d && d.doan) ? d.doan : []).forEach(function(x){
+      if (x && x.id === doanId) seg = x;
+    });
+    if (!seg) throw new Error("Không tìm thấy đoạn " + doanId + " trên GitHub.");
+    var ma = JSON.stringify(seg.ke);
+    var sep = '"ke": ';
+    var needle = sep + ma;
+    var viTri = raw.indexOf(needle);
+    if (viTri < 0) {
+      sep = '"ke":';
+      needle = sep + ma;
+      viTri = raw.indexOf(needle);
+    }
+    if (viTri < 0) throw new Error("Không tìm thấy đúng chuỗi đoạn " + doanId + " trong file GitHub.");
+    if (raw.indexOf(needle, viTri + needle.length) >= 0) {
+      throw new Error("Đoạn " + doanId + " xuất hiện nhiều lần trong file GitHub.");
+    }
+    var moiRaw = raw.slice(0, viTri) + sep + JSON.stringify(keMoi) +
+                 raw.slice(viTri + needle.length);
+    var kiem;
+    try { kiem = JSON.parse(moiRaw); } catch (e) { throw new Error("Bản sửa tạo ra JSON hỏng, đã dừng."); }
+    var segMoi = null;
+    (kiem.doan || []).forEach(function(x){ if (x && x.id === doanId) segMoi = x; });
+    if (!segMoi || segMoi.ke !== keMoi) {
+      throw new Error("Bản sửa không khớp đoạn " + doanId + ", đã dừng.");
+    }
+    return {raw: moiRaw, cu: seg.ke};
+  }
+  async function luuToken(){
+    var input = document.getElementById("ghToken");
+    var moi = input ? input.value.trim() : "";
+    var t = moi || ghToken();
+    var st = document.getElementById("tokenStatus");
+    if (!t) {
+      if (st) { st.textContent = "Chưa nhập mã quyền."; st.style.color = "#6b5b48"; }
+      return;
+    }
+    if (moi && !ghLuuToken(moi)) {
+      if (st) { st.textContent = "✗ Safari không cho lưu mã quyền (chế độ riêng tư hoặc hết chỗ)."; st.style.color = "#8a2a1e"; }
+      return;
+    }
+    if (input) input.value = "";
+    if (st) { st.textContent = "Đang kiểm tra mã quyền…"; st.style.color = "#6b5b48"; }
+    try {
+      await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO);
+      await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO + "/contents/game/chapters/chuong1.json?ref=" + GH_BRANCH);
+      if (st) { st.textContent = "✅ Đã kết nối GitHub. Có thể lưu đoạn truyện."; st.style.color = "#2d5c39"; }
+      capNhatToken();
+    } catch (e) {
+      if (st) { st.textContent = "✗ " + loiGh(e); st.style.color = "#8a2a1e"; }
+    }
+  }
+  function xoaToken(){
+    ghLuuToken("");
+    var input = document.getElementById("ghToken");
+    if (input) input.value = "";
+    capNhatToken();
+    var st = document.getElementById("tokenStatus");
+    if (st) { st.textContent = "Đã xoá mã quyền."; st.style.color = "#6b5b48"; }
+  }
+  function datTrangThaiSua(text, kind){
+    if (!editorStatus) return;
+    editorStatus.textContent = text || "";
+    editorStatus.className = "editor-status" + (kind ? " " + kind : "");
+  }
+  function moSua(){
+    if (!currentNodeId || currentNodeId === "__end__") return;
+    var n = currentGraph && currentGraph.nodes[currentNodeId];
+    if (!n) return;
+    editingId = currentNodeId;
+    editorTitle.textContent = "Sửa đoạn " + editingId;
+    editorText.value = n.d.ke || "";
+    datTrangThaiSua("", "");
+    editor.hidden = false;
+    editorText.focus();
+  }
+  function dongSua(){
+    if (dangLuu) return;
+    editor.hidden = true;
+    editingId = null;
+  }
+  async function luuSua(){
+    if (dangLuu) return;
+    var ch = currentCh, id = editingId, text = editorText.value;
+    if (!id) return;
+    if (!text.trim()) {
+      datTrangThaiSua("Văn bản đang trống. Hãy nhập nội dung trước khi lưu.", "loi");
+      return;
+    }
+    if (!ghToken()) {
+      datTrangThaiSua("Chưa có mã quyền GitHub. Mở ô “Mã quyền GitHub” ở trên, dán mã rồi bấm Lưu & kiểm tra.", "loi");
+      document.getElementById("tokenBox").open = true;
+      return;
+    }
+    var cur = currentGraph && currentGraph.nodes[id];
+    if (cur && text === (cur.d.ke || "")) {
+      datTrangThaiSua("Không có thay đổi nào để lưu.", "");
+      return;
+    }
+    var base = rawCache[ch];
+    if (!base) {
+      datTrangThaiSua("Chưa có bản gốc của chương này. Bấm “Tải lại dữ liệu” rồi thử lại.", "loi");
+      return;
+    }
+    dangLuu = true;
+    editorSave.disabled = true;
+    editorSave.textContent = "Đang lưu…";
+    datTrangThaiSua("Đang kiểm tra dữ liệu trên GitHub…", "");
+    try {
+      var rawWeb = await ghLayRaw("docs/game/du-lieu/chuong" + ch + ".json");
+      var rawSrc = await ghLayRaw("game/chapters/chuong" + ch + ".json");
+      if (rawSrc !== rawWeb) throw new Error("Hai bản JSON trên GitHub đang lệch nhau. Cần đồng bộ trước khi lưu.");
+      if (rawWeb !== base) throw new Error("Dữ liệu trên GitHub đã thay đổi từ lúc mở trang. Bấm “Tải lại dữ liệu” rồi sửa lại.");
+      var kq = thayKeTrongJson(rawWeb, id, text);
+      var ref = await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO + "/git/ref/heads/" + GH_BRANCH);
+      var commitCu = await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO + "/git/commits/" + ref.object.sha);
+      var treeCu = commitCu.tree.sha;
+      var webMoi = kq.raw;
+      var srcMoi = thayKeTrongJson(rawSrc, id, text).raw;
+      var blobWeb = await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO + "/git/blobs", {
+        method: "POST", body: {content: webMoi, encoding: "utf-8"}
+      });
+      var blobSrc = await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO + "/git/blobs", {
+        method: "POST", body: {content: srcMoi, encoding: "utf-8"}
+      });
+      var tree = await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO + "/git/trees", {
+        method: "POST",
+        body: {
+          base_tree: treeCu,
+          tree: [
+            {path: "docs/game/du-lieu/chuong" + ch + ".json", mode: "100644", type: "blob", sha: blobWeb.sha},
+            {path: "game/chapters/chuong" + ch + ".json", mode: "100644", type: "blob", sha: blobSrc.sha}
+          ]
+        }
+      });
+      var commit = await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO + "/git/commits", {
+        method: "POST",
+        body: {
+          message: "Sửa đoạn " + id + " (Chương " + ch + ") từ gia phả",
+          tree: tree.sha,
+          parents: [ref.object.sha]
+        }
+      });
+      await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO + "/git/refs/heads/" + GH_BRANCH, {
+        method: "PATCH", body: {sha: commit.sha, force: false}
+      });
+      rawCache[ch] = webMoi;
+      var d = JSON.parse(webMoi);
+      dataCache[ch] = d;
+      document.getElementById("sub" + ch).textContent = (d.doan || []).length + " đoạn";
+      currentGraph = dungGraph(d);
+      veCay(currentGraph);
+      dangLuu = false;
+      dongSua();
+      moNut(id);
+      bao("Đã lưu lên GitHub (commit " + commit.sha.slice(0, 7) + "). Cây đã cập nhật.", "xong");
+    } catch (e) {
+      datTrangThaiSua("✗ " + (e.status ? loiGh(e) : (e.message || "Không lưu được.")), "loi");
+    } finally {
+      dangLuu = false;
+      editorSave.disabled = false;
+      editorSave.textContent = "Lưu lên GitHub";
+    }
   }
 
   function dungGraph(data){
@@ -435,6 +775,8 @@
   function moNut(id){
     var n = currentGraph && currentGraph.nodes[id];
     if (!n) return;
+    currentNodeId = id;
+    if (panelEdit) panelEdit.hidden = (id === "__end__");
     var d = n.d;
     panelTitle.innerHTML = esc(id === "__end__" ? "Hết chương" : (d.boi_canh || d.id)) +
       '<span class="ma">' + esc(id) + "</span>";
@@ -469,6 +811,9 @@
   function dongPanel(){ panel.hidden = true; }
 
   function chonChuong(ch, push){
+    if (dangLuu) return;
+    dongSua();
+    dongPanel();
     currentCh = ch;
     Array.prototype.forEach.call(document.querySelectorAll("#tabs button"), function(b){
       b.classList.toggle("active", String(b.getAttribute("data-ch")) === String(ch));
@@ -510,11 +855,24 @@
   });
   document.getElementById("reload").addEventListener("click", function(){
     dataCache = {};
+    rawCache = {};
     chonChuong(currentCh, false);
   });
   document.getElementById("panelClose").addEventListener("click", dongPanel);
+  panelEdit.addEventListener("click", moSua);
+  document.getElementById("editorClose").addEventListener("click", dongSua);
+  document.getElementById("editorCancel").addEventListener("click", dongSua);
+  editorSave.addEventListener("click", luuSua);
+  document.getElementById("saveToken").addEventListener("click", luuToken);
+  document.getElementById("clearToken").addEventListener("click", xoaToken);
   panel.addEventListener("click", function(ev){ if (ev.target === panel) dongPanel(); });
-  document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") dongPanel(); });
+  document.addEventListener("keydown", function(ev){
+    if (ev.key === "Escape") {
+      if (!editor.hidden) dongSua();
+      else dongPanel();
+    }
+  });
+  capNhatToken();
 
   var q = new URLSearchParams(location.search);
   var qch = parseInt(q.get("chuong"), 10);
