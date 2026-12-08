@@ -439,10 +439,11 @@
     panelTitle.innerHTML = esc(id === "__end__" ? "Hết chương" : (d.boi_canh || d.id)) +
       '<span class="ma">' + esc(id) + "</span>";
     var h = [];
-    if (d.hoi) h.push("Hồi: " + d.hoi);
-    if (d.npc && d.npc.length) h.push("Nhân vật: " + d.npc.join(", "));
-    if (d.ket_thuc) h.push("Kết thúc chương");
-    if (h.length) h.push("");
+    var meta = [];
+    if (d.hoi) meta.push("Hồi: " + esc(d.hoi));
+    if (d.npc && d.npc.length) meta.push("Nhân vật: " + esc(d.npc.join(", ")));
+    if (d.ket_thuc) meta.push("Kết thúc chương");
+    if (meta.length) h.push('<p class="phu">' + meta.join(" · ") + "</p>");
     if (d.boi_canh) h.push('<div class="canh">' + esc(d.boi_canh) + "</div>");
     h.push(doanVan(d.ke || ""));
     var vao = moTaHieuUng(d.hieu_ung_vao);
