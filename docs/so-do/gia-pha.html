@@ -132,6 +132,15 @@
     padding-bottom:9px;margin-bottom:9px}
   .editor-head h2{font-size:17px;line-height:1.3;margin:0;color:var(--son);flex:1}
   .editor-box .phu{margin:0 0 8px}
+  .editor-token{border:1px solid rgba(36,28,20,.18);border-radius:10px;padding:9px;
+    margin:0 0 9px;background:rgba(255,255,255,.38)}
+  .editor-token label{display:block;font-size:12px;font-weight:700;color:#5a3a22;margin-bottom:5px}
+  .editor-token input{width:100%;padding:8px 9px;border:1px solid rgba(36,28,20,.25);
+    border-radius:8px;background:#fffaf0;color:#2a2118;font:inherit;font-size:14px}
+  .editor-token .hang{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+  .editor-token button{border:1px solid rgba(36,28,20,.2);background:rgba(255,255,255,.55);
+    color:#5a3a22;border-radius:8px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer}
+  .editor-token .note{margin:5px 0 0}
   .editor-box textarea{width:100%;min-height:44vh;resize:vertical;padding:12px;
     border:1px solid rgba(36,28,20,.25);border-radius:10px;background:#fffaf0;
     color:#2a2118;font:inherit;font-size:15px;line-height:1.6}
@@ -221,6 +230,14 @@
       <button type="button" class="dong-panel" id="editorClose">Đóng</button>
     </div>
     <p class="phu">Chỉ sửa phần văn bản truyện. Bấm Lưu là ghi thẳng lên GitHub, cập nhật cả bản nguồn và bản web.</p>
+    <div class="editor-token" id="editorTokenBox" hidden>
+      <label for="editorToken">Mã quyền GitHub</label>
+      <input id="editorToken" type="password" placeholder="Dán mã quyền GitHub vào đây" autocomplete="off" spellcheck="false">
+      <div class="hang">
+        <button type="button" id="editorTokenSave">Lưu mã</button>
+        <span class="note" id="editorTokenStatus"></span>
+      </div>
+    </div>
     <textarea id="editorText" spellcheck="false"></textarea>
     <div class="editor-actions">
       <button type="button" class="luu" id="editorSave">Lưu lên GitHub</button>
@@ -266,6 +283,9 @@
   var editorText = document.getElementById("editorText");
   var editorStatus = document.getElementById("editorStatus");
   var editorSave = document.getElementById("editorSave");
+  var editorTokenBox = document.getElementById("editorTokenBox");
+  var editorToken = document.getElementById("editorToken");
+  var editorTokenStatus = document.getElementById("editorTokenStatus");
   var toast = document.getElementById("toast");
 
   function esc(s){
@@ -468,6 +488,7 @@
       return;
     }
     if (input) input.value = "";
+    capNhatToken();
     if (st) { st.textContent = "Đang kiểm tra mã quyền…"; st.style.color = "#6b5b48"; }
     try {
       await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO);
@@ -486,6 +507,30 @@
     var st = document.getElementById("tokenStatus");
     if (st) { st.textContent = "Đã xoá mã quyền."; st.style.color = "#6b5b48"; }
   }
+  async function luuTokenTrongSua(){
+    var t = editorToken ? editorToken.value.trim() : "";
+    if (!t) {
+      if (editorTokenStatus) { editorTokenStatus.textContent = "Chưa nhập mã quyền."; editorTokenStatus.style.color = "#8a2a1e"; }
+      return;
+    }
+    if (!ghLuuToken(t)) {
+      if (editorTokenStatus) { editorTokenStatus.textContent = "✗ Safari không cho lưu mã quyền."; editorTokenStatus.style.color = "#8a2a1e"; }
+      return;
+    }
+    if (editorToken) editorToken.value = "";
+    capNhatToken();
+    if (editorTokenStatus) { editorTokenStatus.textContent = "Đang kiểm tra…"; editorTokenStatus.style.color = "#6b5b48"; }
+    try {
+      await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO);
+      await ghApi("/repos/" + GH_OWNER + "/" + GH_REPO + "/contents/game/chapters/chuong1.json?ref=" + GH_BRANCH);
+      if (editorTokenStatus) { editorTokenStatus.textContent = "✅ Đã lưu mã. Bấm Lưu lên GitHub."; editorTokenStatus.style.color = "#2d5c39"; }
+      if (editorTokenBox) editorTokenBox.hidden = true;
+      capNhatToken();
+      datTrangThaiSua("Đã có mã quyền. Bấm Lưu lên GitHub để ghi đoạn này.", "");
+    } catch (e) {
+      if (editorTokenStatus) { editorTokenStatus.textContent = "✗ " + loiGh(e); editorTokenStatus.style.color = "#8a2a1e"; }
+    }
+  }
   function datTrangThaiSua(text, kind){
     if (!editorStatus) return;
     editorStatus.textContent = text || "";
@@ -499,6 +544,8 @@
     editorTitle.textContent = "Sửa đoạn " + editingId;
     editorText.value = n.d.ke || "";
     datTrangThaiSua("", "");
+    if (editorTokenBox) editorTokenBox.hidden = !!ghToken();
+    if (editorTokenStatus) editorTokenStatus.textContent = "";
     editor.hidden = false;
     editorText.focus();
   }
@@ -516,8 +563,9 @@
       return;
     }
     if (!ghToken()) {
-      datTrangThaiSua("Chưa có mã quyền GitHub. Mở ô “Mã quyền GitHub” ở trên, dán mã rồi bấm Lưu & kiểm tra.", "loi");
-      document.getElementById("tokenBox").open = true;
+      datTrangThaiSua("Chưa có mã quyền GitHub. Dán mã vào ô bên dưới rồi bấm Lưu mã.", "loi");
+      editorTokenBox.hidden = false;
+      editorToken.focus();
       return;
     }
     var cur = currentGraph && currentGraph.nodes[id];
@@ -863,6 +911,7 @@
   document.getElementById("editorClose").addEventListener("click", dongSua);
   document.getElementById("editorCancel").addEventListener("click", dongSua);
   editorSave.addEventListener("click", luuSua);
+  document.getElementById("editorTokenSave").addEventListener("click", luuTokenTrongSua);
   document.getElementById("saveToken").addEventListener("click", luuToken);
   document.getElementById("clearToken").addEventListener("click", xoaToken);
   panel.addEventListener("click", function(ev){ if (ev.target === panel) dongPanel(); });
