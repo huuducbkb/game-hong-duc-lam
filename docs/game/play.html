@@ -33,12 +33,12 @@ body{
   background:radial-gradient(130% 90% at 50% 30%, rgba(255,253,246,.30), rgba(206,192,163,.22) 68%, rgba(142,126,97,.34))}
 
 /* ---------- 1 CỘT ---------- */
-.app{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;
+.app{position:relative;z-index:1;height:100%;height:100svh;display:flex;flex-direction:column;
   padding:calc(env(safe-area-inset-top) + 8px) 10px calc(env(safe-area-inset-bottom) + 8px);gap:8px;
   max-width:520px;margin:0 auto}
 
 /* ---------- THANH TRÊN ---------- */
-.topbar{display:flex;align-items:center;gap:11px;flex:0 0 auto}
+.topbar{display:flex;align-items:center;gap:11px;flex:0 0 auto;flex-wrap:wrap}
 .avatar-wrap{position:relative;width:48px;height:48px;flex:0 0 auto}
 .avatar{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#d9cfb6}
 .ring{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);pointer-events:none}
@@ -46,19 +46,22 @@ body{
 .avatar-wrap::after{content:"📷";position:absolute;right:-3px;bottom:-3px;width:19px;height:19px;
   font-size:10px;line-height:19px;text-align:center;border-radius:50%;pointer-events:none;
   background:rgba(255,253,246,.95);border:1px solid var(--edge);box-shadow:0 1px 3px rgba(0,0,0,.18);z-index:3}
-.titles{flex:1 1 auto;min-width:0}
+.titles{flex:1 1 0;min-width:0;overflow:hidden}
 .titles h1{margin:0;font-size:16.5px;font-weight:600;letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .titles .sub{font-size:10.5px;color:var(--ink-faint);letter-spacing:1.8px;text-transform:uppercase;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sys-btn{flex:0 0 auto;font-family:var(--serif);font-size:12.5px;font-weight:600;color:var(--ink);
   background:rgba(255,253,246,.62);border:1px solid var(--edge);border-radius:99px;padding:8px 13px}
 .sys-btn:active{background:rgba(255,253,246,.95)}
+/* Bốn nút luôn xuống một hàng riêng: ở khung 520px, tiêu đề + 4 nút không vừa
+   một hàng; để tự do thì nút bị bẻ thành 3 hàng trên iPad. */
+.topbar-nut{display:flex;flex:1 1 100%;order:1;gap:9px;align-items:center}
 
 /* ---------- THANH TRÊN: MÀN HẸP ---------- */
 @media (max-width:430px){
   .topbar{flex-wrap:wrap;gap:8px 9px}
   .avatar-wrap{width:42px;height:42px}
-  .titles{order:0;flex:1 1 auto;min-width:0}
+  .titles{order:0;flex:1 1 0;min-width:0}
   /* Bốn nút nằm trong MỘT khối chiếm trọn hàng dưới. Trước đây mỗi nút tự co
      giãn nên ở 414–430px nút "Hệ Thống" chen lên hàng của tiêu đề (chương 2
      có nhãn dài hơn nên lệch hẳn lên trên so với chương 1). */
@@ -127,7 +130,7 @@ body{
 
 /* --- bảng truyện: chiếm hết phần còn lại, cuộn bên trong --- */
 .panel-story{
-  flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  flex:1 1 0;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
   border-width:8px 8px;
   border-image:url("../assets/ui/panel-story.jpg") 39 38 32 37 fill / 9px 9px / 0 stretch;
   padding:10px 12px;
@@ -154,7 +157,8 @@ body{
   border:0;border-radius:99px;background:rgba(255,255,255,.16);color:#fdf9ef}
 
 /* --- nút lựa chọn: xếp dọc dưới cùng --- */
-.choices{flex:0 0 auto;display:flex;flex-direction:column;gap:7px}
+.choices{flex:0 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;display:flex;flex-direction:column;gap:7px}
 .choice{
   font-family:var(--serif);font-size:13.5px;color:var(--ink);text-align:left;
   padding:9px 6px;min-height:44px;display:flex;align-items:center;gap:9px;
@@ -329,6 +333,33 @@ body{
 .tl-chip .he{font-size:10px;opacity:.75}
 .tl-tran-cap{font-size:10.5px;color:var(--ink-faint);letter-spacing:.02em;
   margin:-2px 0 6px}
+/* Màn đánh trong truyện: hai thanh máu, nhật ký từng hiệp, nút đánh/dùng đồ. */
+.tran-truyen{background:rgba(255,253,246,.92);border:1px solid var(--edge);
+  border-radius:10px;padding:11px 12px 12px;margin-bottom:9px}
+.tran-dau{font-size:15px;color:var(--seal-dam);font-weight:600;text-align:center;
+  margin-bottom:10px}
+.tran-dau span{display:block;font-size:10.5px;color:var(--ink-faint);
+  font-weight:400;letter-spacing:.04em;margin-top:2px}
+.tran-hp{display:grid;grid-template-columns:48px 1fr 74px;align-items:center;
+  gap:7px;font-size:11.5px;margin-bottom:7px}
+.tran-hp b{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-faint);
+  font-weight:500;font-size:10.5px}
+.tran-bar{height:9px;border-radius:5px;background:rgba(0,0,0,.09);overflow:hidden}
+.tran-bar i{display:block;height:100%;border-radius:5px;background:#4e7a4a;
+  transition:width .25s ease}
+.tran-bar.dich i{background:#9b3b31}
+.tran-hiep{text-align:center;font-size:10.5px;letter-spacing:.08em;
+  color:var(--ink-faint);margin:5px 0 7px;text-transform:uppercase}
+.tran-nhat{max-height:150px;overflow:auto;margin:0 0 9px}
+.tran-muc{font-size:10px;letter-spacing:.08em;color:var(--ink-faint);
+  text-transform:uppercase;margin:8px 0 5px}
+.tran-vat{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px}
+.tran-vat .tl-chip{margin:0}
+.tran-nut{display:flex;gap:7px;margin-top:8px}
+.tran-nut .tl-nut{flex:1;margin:0}
+.tran-ket{font-size:14px;text-align:center;color:var(--seal-dam);font-weight:600;
+  margin:8px 0}
+.tran-ket.thua{color:#7b2a22}
 /* Bảng chi tiết vật phẩm: hàng chỉ số hai cột, đọc được trên điện thoại. */
 .vp-nhan{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:2px 0 10px}
 .vp-chip{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10px;
@@ -919,6 +950,11 @@ body{
     <span class="ngay" id="tlNutNgay">—</span>
   </button>
 
+  <button class="nut-tu-luyen" id="moPhanThuongAn" style="display:none">
+    <span>🎁 Phần thưởng ẩn</span>
+    <span class="ngay" id="ptAnNutTrangThai">KHOÁ</span>
+  </button>
+
   <nav class="tabs-bar" id="tabsBar">
     <button class="tab on" data-tab="nhanvat">Nhân vật</button>
     <button class="tab" data-tab="kynang">Kỹ năng</button>
@@ -968,6 +1004,10 @@ body{
       <div class="dstat">
         <div class="top"><span class="k">Linh lực</span><span class="v" id="dLinhLuc">—</span></div>
         <div class="dbar"><i id="bLinhLuc" style="width:0%"></i></div>
+      </div>
+      <div class="dstat">
+        <div class="top"><span class="k">Thể lực</span><span class="v" id="dTheLuc">—</span></div>
+        <div class="dbar"><i id="bTheLuc" style="width:0%"></i></div>
       </div>
     </div>
 
@@ -1162,6 +1202,26 @@ body{
     </div>
   </div>
   <div class="tl-than" id="tlThan"></div>
+</div>
+
+<!-- MÀN PHẦN THƯỞNG ẨN: chỉ tiêu đề + trạng thái, nội dung để trống -->
+<div class="tuluyen" id="phanThuongAn" role="dialog" aria-modal="true" aria-label="Phần thưởng ẩn">
+  <div class="tl-dau">
+    <div>
+      <div class="ten">Phần thưởng ẩn</div>
+      <div class="gioi" id="ptAnGioi">Chương 2 — Khe núi tối</div>
+    </div>
+    <div class="tl-ngay">
+      <div class="so" id="ptAnTrangThai">KHOÁ</div>
+      <div class="nhan">trạng thái</div>
+    </div>
+  </div>
+  <div class="tl-than">
+    <div class="tl-o">
+      <div class="top"><span class="k">Nội dung</span><span class="v" id="ptAnNoiDung">—</span></div>
+    </div>
+    <button class="tl-nut" id="dongPhanThuongAn">Quay lại</button>
+  </div>
 </div>
 
 
@@ -2939,6 +2999,187 @@ function nhanMaDoan(kq) {
   return '<div class="ma-doan" title="Mã đoạn">' + esc(ma) + "</div>";
 }
 
+let tlTuDanhDangChay = false;
+let tlTuDanhTimer = null;
+let tlTranCheDo = null;
+
+function tlManTranTruyen(t, nav) {
+  const phanTram = (a, b) => Math.max(0, Math.min(100, Math.round(a * 100 / Math.max(1, b))));
+  if (t.xong) {
+    tlTuDanhDangChay = false;
+    clearTimeout(tlTuDanhTimer);
+    tlTranCheDo = null;
+  }
+  let h = '<div class="tran-truyen">' +
+    '<div class="tran-dau">⚔ ' + esc(t.ten) +
+    '<span>Luyện Khí tầng ' + esc(String(t.bac || "?")) + '</span></div>' +
+    '<div class="tran-hp"><span>Ngươi</span><div class="tran-bar"><i style="width:' +
+    phanTram(t.hp_minh, t.max_minh) + '%"></i></div><b>' + t.hp_minh + "/" + t.max_minh +
+    '</b></div>' +
+    '<div class="tran-hp"><span>Địch</span><div class="tran-bar dich"><i style="width:' +
+    phanTram(t.hp_dich, t.max_dich) + '%"></i></div><b>' + t.hp_dich + "/" + t.max_dich +
+    '</b></div>' +
+    '<div class="tran-hiep">Hiệp ' + (t.hiep || 0) + ' · Linh ' + t.linh_minh + "/" +
+    t.max_linh_minh + ' · Thể ' + t.the_minh + "/" + t.max_the_minh + '</div>' +
+    '<div class="tran-hiep">Địch: Linh ' + t.linh_dich + "/" + t.max_linh_dich +
+    ' · Thể ' + t.the_dich + "/" + t.max_the_dich + '</div>';
+
+  if (t.nhat_ky && t.nhat_ky.length) {
+    h += '<div class="tl-nhat tran-nhat">' +
+      t.nhat_ky.slice(-8).map(d => "<div>" + esc(d) + "</div>").join("") + "</div>";
+  }
+
+  const ky = Engine.tl_ky_nang_cua(st);
+  const coVo = (ky.vo_ky || []).length > 0;
+  const coPhap = (ky.phap_thuat || []).length > 0;
+  const bua = (t.vat || []).filter(v => v.loai === "bua");
+  const dan = (t.vat || []).filter(v => v.loai === "dan");
+
+  if (!t.xong) {
+    h += '<div class="tran-nut">' +
+      '<button class="tl-nut chinh" id="tlTranDanh">Đánh</button>' +
+      '<button class="tl-nut" id="tlTranThu">Thủ</button></div>' +
+      '<div class="tran-nut">' +
+      '<button class="tl-nut" id="tlTranVo"' + (coVo ? "" : " disabled") + '>Võ kỹ</button>' +
+      '<button class="tl-nut" id="tlTranPhap"' + (coPhap ? "" : " disabled") + '>Pháp thuật</button></div>' +
+      '<div class="tran-nut">' +
+      '<button class="tl-nut" id="tlTranDan"' + (dan.length ? "" : " disabled") + '>Uống đan</button>' +
+      '<button class="tl-nut" id="tlTranBua"' + (bua.length ? "" : " disabled") + '>Dùng bùa</button></div>' +
+      '<div class="tran-nut">' +
+      '<button class="tl-nut" id="tlTranTuDanh">' + (tlTuDanhDangChay ? "Tự đánh: BẬT" : "Tự đánh: TẮT") + '</button>' +
+      '<button class="tl-nut" id="tlTranRut">Rút lui</button></div>';
+
+    if (tlTranCheDo === "vo" || tlTranCheDo === "phap") {
+      const ds = tlTranCheDo === "vo" ? (ky.vo_ky || []) : (ky.phap_thuat || []);
+      h += '<div class="tran-muc">' + (tlTranCheDo === "vo" ? "Võ kỹ" : "Pháp thuật") +
+        ' — dùng mất một lượt</div><div class="tran-vat">';
+      for (const k of ds) {
+        const gia = tlTranCheDo === "vo" ? (k.the_luc + " thể lực") : (k.linh_luc + " linh lực");
+        const du = tlTranCheDo === "vo" ? (k.the_luc <= t.the_minh) : (k.linh_luc <= t.linh_minh);
+        h += '<button class="tl-chip" data-tran-ky="' + esc(k.loai) + "|" + esc(k.ma) + '"' +
+          (du ? "" : " disabled") + ">" + esc(k.ten) + " (" + esc(k.cap_ten) + ") · " +
+          esc(gia) + "</button>";
+      }
+      h += '</div><button class="tl-nut" id="tlTranDong">Đóng</button>';
+    } else if (tlTranCheDo === "dan" || tlTranCheDo === "bua") {
+      const ds = tlTranCheDo === "dan" ? dan : bua;
+      h += '<div class="tran-muc">' + (tlTranCheDo === "dan" ? "Đan trong túi" : "Bùa trong túi") +
+        ' — dùng mất một lượt</div><div class="tran-vat">';
+      for (const v of ds) {
+        h += '<button class="tl-chip" data-tran-vat="' + esc(v.loai) + '" data-ten="' + esc(v.ten) +
+          '" data-pc="' + esc(v.pham_chat) + '">' + esc(v.ten) + " (" +
+          esc(v.pham_chat_ten) + ") · " +
+          (v.loai === "dan" ? "+" + v.sinh_luc + " máu" : "+" + v.sat_thuong + " sát thương") +
+          " · còn " + v.so + "</button>";
+      }
+      h += '</div><button class="tl-nut" id="tlTranDong">Đóng</button>';
+    }
+  } else if (t.thang) {
+    h += '<div class="tran-ket">Ngươi thắng ' + esc(t.ten) + '.</div>' +
+      '<button class="tl-nut chinh" id="tlTranDi">Đi tiếp</button>';
+  } else {
+    h += '<div class="tran-ket thua">Ngươi thua ' + esc(t.ten) + '.</div>' +
+      '<div class="tran-nut"><button class="tl-nut chinh" id="tlTranLai">Đánh lại</button>' +
+      '<button class="tl-nut" id="tlTranDi">Đi tiếp, khoá phần thưởng ẩn</button></div>';
+  }
+  h += '<div id="tlTranLoi" class="tl-loi" style="display:none"></div></div>';
+  nav.innerHTML = h;
+
+  const ganTran = (id, fn) => {
+    const b = document.getElementById(id);
+    if (b) b.onclick = fn;
+  };
+  const veLai = () => tlManTranTruyen(t, nav);
+  const hanh = (fn) => {
+    if (dangCho || !st) return;
+    tlTuDanhDangChay = false;
+    clearTimeout(tlTuDanhTimer);
+    dangCho = true;
+    try {
+      const kq = fn();
+      if (kq.loi) {
+        const loi = document.getElementById("tlTranLoi");
+        if (loi) { loi.textContent = kq.loi; loi.style.display = "block"; }
+        return;
+      }
+      tlTranCheDo = null;
+      luuPhien();
+      if (kq.tran_truyen) tlHienTran(kq);
+      else hienThi(kq);
+    } finally {
+      dangCho = false;
+    }
+  };
+  const moCheDo = (cheDo) => {
+    tlTranCheDo = tlTranCheDo === cheDo ? null : cheDo;
+    veLai();
+  };
+  ganTran("tlTranDanh", () => { keTieng("bam"); hanh(() => Engine.tl_tran_danh(st)); });
+  ganTran("tlTranThu", () => { keTieng("bam"); hanh(() => Engine.tl_tran_thu(st)); });
+  ganTran("tlTranVo", () => { keTieng("bam"); moCheDo("vo"); });
+  ganTran("tlTranPhap", () => { keTieng("bam"); moCheDo("phap"); });
+  ganTran("tlTranDan", () => { keTieng("bam"); moCheDo("dan"); });
+  ganTran("tlTranBua", () => { keTieng("bam"); moCheDo("bua"); });
+  ganTran("tlTranDong", () => { keTieng("bam"); tlTranCheDo = null; veLai(); });
+  ganTran("tlTranRut", () => { keTieng("bam"); hanh(() => Engine.tl_tran_rut(st)); });
+  ganTran("tlTranLai", () => { keTieng("bam"); hanh(() => Engine.tl_tran_tiep(st, "danh_lai")); });
+  ganTran("tlTranDi", () => { keTieng("bam"); hanh(() => Engine.tl_tran_tiep(st, "di")); });
+  ganTran("tlTranTuDanh", () => {
+    keTieng("bam");
+    if (tlTuDanhDangChay) {
+      tlTuDanhDangChay = false;
+      clearTimeout(tlTuDanhTimer);
+      veLai();
+      return;
+    }
+    tlTuDanhDangChay = true;
+    tlTuDanhBuoc();
+  });
+  nav.querySelectorAll("[data-tran-ky]").forEach(b => {
+    b.onclick = () => {
+      keTieng("bam");
+      const [loai, ma] = b.dataset.tranKy.split("|");
+      hanh(() => Engine.tl_tran_ky_nang(st, loai, ma));
+    };
+  });
+  nav.querySelectorAll("[data-tran-vat]").forEach(b => {
+    b.onclick = () => {
+      keTieng("bam");
+      hanh(() => Engine.tl_tran_dung(st, b.dataset.tranVat, b.dataset.ten, b.dataset.pc));
+    };
+  });
+}
+
+function tlTuDanhBuoc() {
+  if (!tlTuDanhDangChay || !st || !st.tran_truyen) return;
+  const kq = Engine.tl_tran_tu_danh(st);
+  if (kq.loi) {
+    tlTuDanhDangChay = false;
+    const loi = document.getElementById("tlTranLoi");
+    if (loi) { loi.textContent = kq.loi; loi.style.display = "block"; }
+    return;
+  }
+  luuPhien();
+  if (kq.tran_truyen) tlHienTran(kq);
+  else { tlTuDanhDangChay = false; hienThi(kq); return; }
+  if (st.tran_truyen && !st.tran_truyen.xong && tlTuDanhDangChay) {
+    tlTuDanhTimer = setTimeout(tlTuDanhBuoc, 700);
+  } else {
+    tlTuDanhDangChay = false;
+  }
+}
+
+function tlHienTran(kq) {
+  kqHienTai = kq;
+  kqGocHienTai = kq;
+  const nav = $("#choices");
+  if (!nav) return;
+  nav.innerHTML = "";
+  if (kq.tran_truyen) tlManTranTruyen(kq.tran_truyen, nav);
+  $("#freebar").style.display = "none";
+  capNhatTrangThai(kq.trang_thai);
+}
+
 function hienThi(kq) {
   if (typeof xoaBaoDangKe === "function") xoaBaoDangKe();
   if (kq && !kq.loi) keTieng("lat");
@@ -2977,6 +3218,9 @@ function hienThi(kq) {
           (coSua ? "✎ Đã sửa" : "✎ Sửa đoạn") + "</button></div>";
   if (kq.ke_ai) html += '<div class="ke-ai-nhan">✦ AI kể lại theo văn phong tiên hiệp</div>';
   const doan = (kq.ke || "").split(/\n\n+/).map(p => "<p>" + dinhDang(p) + "</p>").join("");
+  if ((st.co_su_kien || []).includes("mo_truyen_an_c2")) {
+    html += '<div class="tbao"><span>📖 Đã mở truyện ẩn: bí mật khe núi</span></div>';
+  }
   hienThiAnh(kq);
   $("#storyBody").innerHTML = html + doan + nhanMaDoan(kq);
   const nutSua = document.getElementById("nutSuaDoan");
@@ -2985,6 +3229,14 @@ function hienThi(kq) {
 
   const nav = $("#choices");
   nav.innerHTML = "";
+  // Trận trong truyện có màn riêng: không hiện lựa chọn truyện khi đang đánh.
+  if (kq.tran_truyen) {
+    tlManTranTruyen(kq.tran_truyen, nav);
+    $("#freebar").style.display = "none";
+    capNhatTrangThai(kq.trang_thai);
+    nhacDongPhuNeuCan();
+    return;
+  }
   (kq.lua_chon || []).forEach(lc => {
     const b = document.createElement("button");
     b.className = "choice";
@@ -3060,6 +3312,58 @@ async function sangChuong() {
   }
 }
 
+function veKyNang() {
+  if (!st) return;
+  const kn = Engine.tl_ky_nang_cua(st);
+  const nhom = [
+    ["cong_phap", "CÔNG PHÁP — TU LUYỆN"],
+    ["vo_ky", "VÕ KỸ — CẬN CHIẾN"],
+    ["phap_thuat", "PHÁP THUẬT — LINH LỰC"],
+  ];
+  let h = "";
+  for (const [loai, ten] of nhom) {
+    h += '<div class="tl-nhan">' + ten + "</div>";
+    const ds = kn[loai] || [];
+    if (!ds.length) { h += '<div class="cap">Chưa học.</div>'; continue; }
+    for (const k of ds) {
+      let phu = "";
+      if (loai === "vo_ky") phu = "Thể lực " + k.the_luc;
+      else if (loai === "phap_thuat") phu = "Linh lực " + k.linh_luc;
+      else phu = "Bậc " + (["Sơ","Tiểu","Đại","Viên mãn"].indexOf(k.cap_ten) + 1);
+      h += '<div class="tl-o"><div class="top"><span class="k">' + esc(k.ten) +
+        ' <span class="pc-tag">' + esc(k.pham_ten) + '</span> <span class="tt">' +
+        esc(k.cap_ten) + '</span></span><span class="v">' + esc(phu) + "</span></div>" +
+        '<div class="cap">' + esc(k.mo_ta) + "</div>" +
+        '<div class="cap">' + esc(k.chi_tiet) + "</div>";
+      if (k.gia_nang !== null && k.gia_nang !== undefined) {
+        h += '<button class="tl-viec" data-nang="' + esc(k.loai) + "|" + esc(k.ma) + '"' +
+          (k.co_the_nang ? "" : " disabled") + ">" +
+          '<span class="trai"><span class="ten">Nâng cấp</span><span class="ghi">' +
+          esc(k.ly_do_khoa || "") + '</span></span><span class="gia">' +
+          k.gia_nang + " linh thạch</span></button>";
+      } else {
+        h += '<div class="cap">Đã Viên mãn.</div>';
+      }
+      h += "</div>";
+    }
+  }
+  const el = $("#dKyNang");
+  el.innerHTML = h || '<div class="cap">Chưa học kỹ năng nào.</div>';
+  if (!el._ganNang) {
+    el._ganNang = true;
+    el.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-nang]");
+      if (!b || b.disabled || !st) return;
+      const [loai, ma] = b.dataset.nang.split("|");
+      const r = Engine.tl_nang_cap(st, loai, ma);
+      if (r.loi) { baoNhanh(r.loi, "loi"); return; }
+      baoNhanh((r.thong_bao || []).join(" · "), "xong");
+      capNhatTrangThai(Engine._trang_thai_gon(st));
+      luuPhien();
+    });
+  }
+}
+
 function capNhatTrangThai(tt) {
   if (!tt) return;
   // Nút trong ngăn kéo phải hiện số ngày ngay khi mở bảng, không đợi bấm vào
@@ -3080,6 +3384,15 @@ function capNhatTrangThai(tt) {
       nhan.textContent = mo ? "🧘 Vào động phủ" : "🔒 Chưa mở động phủ";
     }
   }
+  const ptBtn = $("#moPhanThuongAn");
+  if (ptBtn && st) {
+    const hien = (parseInt(st.chuong, 10) || 1) >= 2;
+    ptBtn.style.display = hien ? "" : "none";
+    if (hien) {
+      const p = Engine.tl_phan_thuong_an(st);
+      $("#ptAnNutTrangThai").textContent = p.mo ? "ĐÃ MỞ" : "KHOÁ";
+    }
+  }
   const pc = (a, b) => b ? Math.min(100, Math.round(a / b * 100)) : 0;
   $("#dTen").textContent = tt.ten_nhan_vat;
   $("#dCanhGioi").textContent = tt.canh_gioi;
@@ -3097,7 +3410,10 @@ function capNhatTrangThai(tt) {
   $("#bSinhLuc").style.width = pc(tt.sinh_luc.hien, tt.sinh_luc.max) + "%";
   $("#dLinhLuc").innerHTML = tt.linh_luc.hien + "<small>/" + tt.linh_luc.max + "</small>";
   $("#bLinhLuc").style.width = pc(tt.linh_luc.hien, tt.linh_luc.max) + "%";
-  $("#dKyNang").innerHTML = (tt.ky_nang || []).map(k => '<span class="tag">' + esc(k) + "</span>").join("") || "—";
+  const tluc = tt.the_luc || tt.linh_luc;
+  $("#dTheLuc").innerHTML = tluc.hien + "<small>/" + tluc.max + "</small>";
+  $("#bTheLuc").style.width = pc(tluc.hien, tluc.max) + "%";
+  veKyNang();
   const tuiDo = tt.tui_do || [];
   const coDuyen = tuiDo.filter(v => v.co_duyen);
   const thuong = tuiDo.filter(v => !v.co_duyen);
@@ -3749,62 +4065,84 @@ function tlManSan() {
 }
 
 function tlKhoiTrangBi() {
-  // Pháp bảo: chỉ hiện thứ đang có trong túi, chọn là mặc luôn.
+  // Bốn ô: vũ khí, giáp, bùa, đan. Mỗi phẩm là một chip riêng.
+  let h = "";
+
   const dsPb = Engine.tl_phap_bao_co(st);
   const dangMac = Engine.tl_phap_bao_dang_mac(st);
   const bacTran = (Engine.TL_BAC_VU_KHI || {})[Engine._tran_vu_khi(st)] || "Phàm khí";
-  let h = "";
   if (dsPb.length) {
-    h += '<div class="tl-o"><div class="top"><span class="k">Pháp bảo</span>' +
+    h += '<div class="tl-o"><div class="top"><span class="k">Vũ khí</span>' +
       '<span class="v">' + (dangMac ? esc(dangMac.ten) : "tay không") + "</span></div>" +
       '<div class="tl-tran-cap">Chương ' + (st.chuong || 1) + " — tối đa " +
-      esc(bacTran) + "</div>" +
-      '<div class="tl-dong">';
+      esc(bacTran) + "</div>" + '<div class="tl-dong">';
     for (const pb of dsPb) {
       const on = !!pb.dang_mac;
-      // Mỗi phẩm chất là một chip riêng: hạ phẩm và cực phẩm KHÔNG gộp làm một.
       const cs = Object.entries(pb.chi_so || {})
         .map(([k, v]) => "+" + v + " " + (TL_NHAN_CS[k] || k)).join(", ");
-      const heNhan = pb.he ? "hệ " + (TL_NHAN_HE[pb.he] || pb.he) : "";
       h += '<button class="tl-chip tl-chip-pc pc-' + esc(pb.pham_chat) + (on ? " on" : "") +
         '" data-pb="' + esc(pb.ma) + '" data-pc="' + esc(pb.pham_chat) + '">' +
         '<span class="ten">' + esc(pb.ten) + (on ? '<b class="dang-mac">đang mặc</b>' : "") +
-        "</span>" +
-        '<span class="pc">' + esc(pb.pham_chat_ten) + " · ×" + pb.so + "</span>" +
-        '<span class="he">' + esc(cs || heNhan) + "</span></button>";
+        "</span><span class=\"pc\">" + esc(pb.pham_chat_ten) + " · ×" + pb.so +
+        "</span><span class=\"he\">" + esc(cs || "không cộng chỉ số") + "</span></button>";
     }
     if (dangMac) h += '<button class="tl-chip" data-pb="">Tháo</button>';
     h += "</div></div>";
   }
 
-  // Phù lục: chọn một tấm cho trận tới. Dùng là mất.
-  // Mỗi phẩm là một chip riêng: người chơi thấy rõ tấm nào mạnh hơn trước khi ném.
-  const dsPhu = [];
-  for (const ph of Engine.TL_PHU_LUC) {
-    for (const v of (st.tui_do || [])) {
-      if (v.ten !== ph.ten || (v.so || 0) <= 0) continue;
-      const that = Engine._phu_theo_ten_va_pham(ph.ten, v.pham_chat);
-      dsPhu.push({ ma: ph.ma, ten: ph.ten, so: v.so,
-        pham_chat: v.pham_chat, pham_chat_ten: that.pham_chat_ten,
-        sat_thuong: that.sat_thuong });
+  const dsGiap = Engine.tl_giap_co(st);
+  if (dsGiap.length) {
+    h += '<div class="tl-o"><div class="top"><span class="k">Giáp</span>' +
+      '<span class="v">' + (dsGiap.some(x => x.dang_mac) ? "đã mặc" : "chưa mặc") +
+      "</span></div>" + '<div class="tl-dong">';
+    for (const g of dsGiap) {
+      const on = !!g.dang_mac;
+      const cs = Object.entries(g.chi_so || {})
+        .map(([k, v]) => "+" + v + " " + (TL_NHAN_CS[k] || k)).join(", ");
+      h += '<button class="tl-chip tl-chip-pc pc-' + esc(g.pham_chat) + (on ? " on" : "") +
+        '" data-giap="' + esc(g.ma) + '" data-pc="' + esc(g.pham_chat) + '">' +
+        '<span class="ten">' + esc(g.ten) + (on ? '<b class="dang-mac">đang mặc</b>' : "") +
+        "</span><span class=\"pc\">" + esc(g.pham_chat_ten) + " · ×" + g.so +
+        "</span><span class=\"he\">" + esc(cs) + "</span></button>";
     }
-  }
-  if (dsPhu.length) {
-    h += '<div class="tl-o"><div class="top"><span class="k">Phù lục</span>' +
-      '<span class="v">' + (tlPhuChon ? "đã chọn 1" : "không dùng") + "</span></div>" +
-      '<div class="tl-dong">';
-    for (const ph of dsPhu) {
-      h += '<button class="tl-chip' + (tlPhuChon === ph.ma ? " on" : "") +
-        '" data-phu="' + esc(ph.ma) + '">' + esc(ph.ten) +
-        '<span class="pc-tag pc-' + esc(ph.pham_chat) + '">' +
-        esc(ph.pham_chat_ten) + "</span>" +
-        ' <span class="he">+' + ph.sat_thuong + "</span></button>";
-    }
-    if (tlPhuChon) h += '<button class="tl-chip" data-phu="">Bỏ chọn</button>';
+    if (dsGiap.some(x => x.dang_mac)) h += '<button class="tl-chip" data-giap="">Tháo</button>';
     h += "</div></div>";
   }
 
-  // Người bạn đồng hành: 2 lượt mỗi chương, thắng chắc một trận.
+  const dsBua = Engine.tl_bua_co(st);
+  if (dsBua.length) {
+    h += '<div class="tl-o"><div class="top"><span class="k">Bùa</span>' +
+      '<span class="v">' + (dsBua.some(x => x.dang_chon) ? "đã chọn 1" : "không dùng") +
+      "</span></div>" + '<div class="tl-dong">';
+    for (const b of dsBua) {
+      const on = !!b.dang_chon;
+      h += '<button class="tl-chip tl-chip-pc pc-' + esc(b.pham_chat) + (on ? " on" : "") +
+        '" data-bua="' + esc(b.ma) + '" data-pc="' + esc(b.pham_chat) + '">' +
+        '<span class="ten">' + esc(b.ten) + (on ? '<b class="dang-mac">đã chọn</b>' : "") +
+        "</span><span class=\"pc\">" + esc(b.pham_chat_ten) + " · ×" + b.so +
+        "</span><span class=\"he\">+" + b.sat_thuong + " đòn đầu</span></button>";
+    }
+    if (dsBua.some(x => x.dang_chon)) h += '<button class="tl-chip" data-bua="">Bỏ chọn</button>';
+    h += "</div></div>";
+  }
+
+  const dsDan = Engine.tl_dan_tran_co(st);
+  if (dsDan.length) {
+    h += '<div class="tl-o"><div class="top"><span class="k">Đan tiếp sức</span>' +
+      '<span class="v">' + (dsDan.some(x => x.dang_chon) ? "đã chọn 1" : "không dùng") +
+      "</span></div>" + '<div class="tl-dong">';
+    for (const d of dsDan) {
+      const on = !!d.dang_chon;
+      h += '<button class="tl-chip tl-chip-pc pc-' + esc(d.pham_chat) + (on ? " on" : "") +
+        '" data-dan="' + esc(d.ma) + '" data-pc="' + esc(d.pham_chat) + '">' +
+        '<span class="ten">' + esc(d.ten) + (on ? '<b class="dang-mac">đã chọn</b>' : "") +
+        "</span><span class=\"pc\">" + esc(d.pham_chat_ten) + " · ×" + d.so +
+        "</span><span class=\"he\">+" + d.sinh_luc + " máu</span></button>";
+    }
+    if (dsDan.some(x => x.dang_chon)) h += '<button class="tl-chip" data-dan="">Bỏ chọn</button>';
+    h += "</div></div>";
+  }
+
   const ma = Engine.buff_cua_minh(st);
   if (ma) {
     const con = Engine._tl_buff(st)[ma] || 0;
@@ -3828,12 +4166,16 @@ function tlGanTrangBi() {
       tlCapNhat(); tlNap();
     };
   });
-  document.querySelectorAll("#tlThan [data-phu]").forEach(b => {
-    b.onclick = () => {
-      tlPhuChon = b.dataset.phu || null;
-      tlNap();
-    };
-  });
+  for (const [attr, o] of [["giap", "giap"], ["bua", "bua"], ["dan", "dan"]]) {
+    document.querySelectorAll("#tlThan [data-" + attr + "]").forEach(b => {
+      b.onclick = () => {
+        const r = Engine.tl_mac_o(st, o, b.dataset[attr] || null, b.dataset.pc || null);
+        if (r.loi) { tlKqHtml = '<div class="tl-loi">' + esc(r.loi) + "</div>"; }
+        else tlKqHtml = '<div class="tl-kq">' + tlThongBao(r.thong_bao) + "</div>";
+        tlCapNhat(); tlNap();
+      };
+    });
+  }
   document.querySelectorAll("#tlThan [data-buff]").forEach(b => {
     b.onclick = () => {
       tlBuffChon = b.dataset.buff || null;
@@ -3945,10 +4287,14 @@ function tlGanUong() {
 // Chương mở khoá là chương ĐẦU TIÊN nhóm này có hàng — dùng để ghi nhãn và để
 // quyết định nhóm nào mở sẵn khi vào chợ.
 const TL_NHOM_CHO = [
-  ["pham_nhan", "ĐỒ PHÀM NHÂN — lương thực, thuốc men, đồ dùng", 1],
-  ["phap_bao", "VŨ KHÍ BÀY BÁN", 1],
+  ["pham_nhan", "HÀNG PHÀM NHÂN — 4 món dùng được", 1],
   ["dan", "ĐAN DƯỢC", 2],
-  ["phu_luc", "PHÙ LỤC", 2],
+  ["phu_luc", "BÙA CHÚ", 2],
+  ["cong_phap", "CÔNG PHÁP", 2],
+  ["vo_ky", "VÕ KỸ", 2],
+  ["phap_thuat", "PHÁP THUẬT", 2],
+  ["phap_bao", "PHÁP BẢO — VŨ KHÍ VÀ GIÁP", 1],
+  ["nguyen_lieu", "NGUYÊN LIỆU", 1],
 ];
 
 // Mã hàng mà CHƯƠNG TRƯỚC đã bán. Chương 1 coi như chưa có gì, nên mọi nhóm đều
@@ -3966,7 +4312,9 @@ function tlManCho() {
   let h = "";
 
   for (const [loai, tenNhom, chuongMo] of TL_NHOM_CHO) {
-    const nhom = ds.filter((x) => (x.loai_hang || "pham_nhan") === loai);
+    const nhom = ds.filter((x) => loai === "phap_bao"
+      ? (x.loai_hang === "phap_bao" || x.loai_hang === "giap")
+      : (x.loai_hang || "pham_nhan") === loai);
     if (!nhom.length) continue;   // chương này chưa bán nhóm đó
 
     // Nhóm "thuộc chương đang chơi" = có ít nhất một món chương trước chưa bán.
@@ -3987,7 +4335,16 @@ function tlManCho() {
     if (dong) continue;   // thu gọn: không vẽ món nào của nhóm này
 
     for (const hh of nhom) {
+      if (hh.an) {
+        h += '<button class="tl-viec" data-mua="' + esc(hh.ma) + '">' +
+          '<span class="trai"><span class="ten">????</span>' +
+          '<span class="ghi">Không có thông tin</span></span>' +
+          '<span class="gia">—</span></button>';
+        continue;
+      }
       const nhan = hh.bac_ten ? '<span class="tl-bac">' + esc(hh.bac_ten) + "</span>" : "";
+      const phamNhan = hh.pham_giai_ten
+        ? '<span class="tl-bac pc-tag">' + esc(hh.pham_giai_ten) + "</span>" : "";
       const pcNhan = hh.pham_chat_ten
         ? '<span class="tl-bac pc-tag pc-' + esc(hh.pham_chat) + '">' +
           esc(hh.pham_chat_ten) + "</span>" : "";
@@ -4000,7 +4357,7 @@ function tlManCho() {
       const cs = hh.chi_so ? Object.entries(hh.chi_so)
         .map(([k, v]) => "+" + v + " " + (TL_NHAN_CS[k] || k)).join(", ") : "";
       h += '<button class="tl-viec" data-mua="' + esc(hh.ma) + '">' +
-        '<span class="trai"><span class="ten">' + esc(hh.ten) + nhan + pcNhan + cgNhan + "</span>" +
+        '<span class="trai"><span class="ten">' + esc(hh.ten) + nhan + pcNhan + phamNhan + cgNhan + "</span>" +
         '<span class="ghi">' + esc(cs || hh.mo_ta) + "</span></span>" +
         '<span class="gia">Không tốn ngày · ' + hh.gia + " " +
         (hh.tien === "linh_thach" ? "linh thạch" : "bạc") + "</span></button>";
@@ -4159,6 +4516,22 @@ function tlCapNhat() {
 }
 
 gan("#moTuLuyen", "onclick", tlMo);
+
+function ptAnMo() {
+  if (!st) return;
+  const p = Engine.tl_phan_thuong_an(st);
+  $("#ptAnGioi").textContent = "Chương " + p.chuong + " — " + p.ten;
+  $("#ptAnTrangThai").textContent = p.mo ? "ĐÃ MỞ" : "KHOÁ";
+  $("#ptAnNoiDung").textContent = p.noi_dung || "—";
+  tlDongNganKeo();
+  $("#phanThuongAn").classList.add("on");
+}
+function ptAnDong() {
+  const e = $("#phanThuongAn");
+  if (e) e.classList.remove("on");
+}
+gan("#moPhanThuongAn", "onclick", ptAnMo);
+gan("#dongPhanThuongAn", "onclick", ptAnDong);
 gan("#dongNhacDongPhu", "onclick", dongNhacDongPhu);
 
 // ---------------------------------------------------------- xuất / nhập file save
