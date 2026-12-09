@@ -148,31 +148,51 @@ Ghi chú: khi thêm pháp thuật, pháp thuật sẽ tiêu hao linh lực; cơ 
 
 | Món | Phẩm | Cảnh giới | Nguồn |
 |---|---|---|---|
-| Hô hấp pháp | Hoàng | Luyện Khí | Mặc định; đề xuất không bán |
-| Hợp Hoan hô hấp pháp | Huyền | Luyện Khí | Tuyết Cơ truyền, **không bán** |
+| Hô hấp pháp | Hoàng | Luyện Khí | Mặc định + bán ở phường thị |
+| Hợp Hoan hô hấp pháp | Thiên | Luyện Khí | Tuyết Cơ truyền, **không bán** |
 | Thanh Tâm Quyết | Hoàng | Luyện Khí | Phường thị |
 | Tụ Linh Quyết | Hoàng | Luyện Khí | Phường thị |
 | Huyền Thủy Quyết | Huyền | Luyện Khí | Phường thị |
+| Thái Hư Chân Kinh | Địa | Luyện Khí | Bí cảnh / trấn tông chi bảo, **không bán** |
 
-### 7.2. Chỉ số mỗi bậc — ĐỀ XUẤT
+### 7.2. Mức nền theo phẩm — ĐÃ CHỐT
 
-Cộng dồn theo bậc:
+Mỗi bậc cộng dồn:
+
+| Phẩm | Linh lực max / bậc | Thể lực max / bậc | Sinh lực max / bậc | Tu vi / bậc |
+|---|---:|---:|---:|---:|
+| Hoàng | +1 | +1 | +0 | +2% |
+| Huyền | +3 | +3 | +1 | +5% |
+| Địa | +7 | +7 | +3 | +10% |
+| Thiên | +12 | +12 | +6 | +20% |
+
+Ở Viên mãn — cộng dồn 4 bậc:
+
+| Phẩm | Linh lực max | Thể lực max | Sinh lực max | Tu vi |
+|---|---:|---:|---:|---:|
+| Hoàng | +4 | +4 | +0 | +8% |
+| Huyền | +12 | +12 | +4 | +20% |
+| Địa | +28 | +28 | +12 | +40% |
+| Thiên | +48 | +48 | +24 | +80% |
+
+### 7.3. Chỉ số riêng từng công pháp — ĐỀ XUẤT
+
+Mỗi công pháp có thể dồn điểm vào chỉ số khác, miễn **tổng không vượt mức nền của phẩm**.
 
 | Công pháp | Mỗi bậc tăng |
 |---|---|
 | Hô hấp pháp | +1 linh lực max, +1 thể lực max, +2% tu vi khi đả tọa |
-| Hợp Hoan hô hấp pháp | +2 linh lực max, +2 thể lực max, +5% tu vi khi đả tọa, +1 sinh lực max |
 | Thanh Tâm Quyết | +1 thần niệm, +1 linh lực max, +2% tu vi khi đả tọa |
-| Tụ Linh Quyết | +2 linh lực max, +1 thể lực max, +3% tu vi khi đả tọa |
-| Huyền Thủy Quyết | +2 linh lực max, +2 thể lực max, +1 sinh lực max, +4% tu vi khi đả tọa |
+| Tụ Linh Quyết | +2 linh lực max, +2% tu vi khi đả tọa |
+| Huyền Thủy Quyết | +3 linh lực max, +3 thể lực max, +1 sinh lực max, +5% tu vi khi đả tọa |
+| Thái Hư Chân Kinh | +7 linh lực max, +7 thể lực max, +3 sinh lực max, +10% tu vi khi đả tọa |
+| Hợp Hoan hô hấp pháp | +12 linh lực max, +12 thể lực max, +6 sinh lực max, +20% tu vi khi đả tọa |
 
-Ví dụ `Hô hấp pháp` ở Viên mãn:
+Ghi chú:
 
-- +4 linh lực max
-- +4 thể lực max
-- +8% tu vi đả tọa
-
-Ghi chú: `Hô hấp pháp` là công pháp mặc định; đề xuất không bán. Các món còn lại (trừ `Hợp Hoan`) bán ở phường thị.
+- `Hô hấp pháp` là công pháp cơ bản, bán ở phường thị.
+- `Hợp Hoan hô hấp pháp` là Thiên giai, Tuyết Cơ truyền, không bán.
+- `Thái Hư Chân Kinh` là Địa giai, không bán; nguồn là bí cảnh / trấn tông chi bảo.
 
 ---
 
@@ -222,43 +242,49 @@ Ghi chú: võ kỹ không tốn linh lực; chỉ tốn thể lực.
 | Tên | Phẩm | Hệ | Tác dụng | Linh lực | Học |
 |---|---|---|---:|---:|---:|
 | Hỏa Cầu Thuật | Hoàng | Hỏa | Sát thương 1.2× công | 3 | 10 |
-| Băng Châm Thuật | Hoàng | Băng | Sát thương 1.0× + giảm tốc 2 hiệp | 3 | 10 |
-| Lôi Điện Thuật | Huyền | Lôi | Sát thương 1.6× công | 5 | 25 |
-| Thổ Giáp Thuật | Hoàng | Thổ | +30% phòng thủ 2 hiệp | 2 | 10 |
-| Hồi Xuân Thuật | Hoàng | Mộc | Hồi 20% máu | 4 | 12 |
+| Băng Châm Thuật | Hoàng | Băng | Sát thương 1.0× + giảm tốc 1 hiệp | 3 | 10 |
+| Lôi Điện Thuật | Huyền | Lôi | Sát thương 1.6× công | 5 | 100 |
+| Thổ Giáp Thuật | Hoàng | Thổ | +30% phòng thủ 1 hiệp | 2 | 10 |
+| Hồi Xuân Thuật | Hoàng | Mộc | Hồi 20% máu | 4 | 10 |
 
 Đã chốt: 5 mẫu này ổn.
 
 ---
 
-## 10. Giá học và nâng cấp — ĐỀ XUẤT
+## 10. Giá học và nâng cấp — ĐÃ CHỐT
 
 ### 10.1. Bảng giá theo phẩm
 
 | Phẩm | Học | Sơ → Tiểu | Tiểu → Đại | Đại → Viên mãn |
 |---|---:|---:|---:|---:|
-| Hoàng | 10 linh thạch | 10 | 25 | 60 |
-| Huyền | 25 | 20 | 50 | 120 |
-| Địa | 60 | 40 | 100 | 240 |
-| Thiên | 150 | 80 | 200 | 480 |
+| Hoàng | 10 linh thạch | 5 | 10 | 20 |
+| Huyền | 100 | 50 | 100 | 200 |
+| Địa | 50.000 | 25.000 | 50.000 | 100.000 |
+| Thiên | 50.000.000 | 25.000.000 | 50.000.000 | 100.000.000 |
+
+Ghi chú:
+
+- Giá nâng cấp = 50% / 100% / 200% giá học.
+- Địa và Thiên **không bán** ở phường thị.
 
 ### 10.2. Áp dụng
 
 | Món | Loại | Phẩm | Học | Nâng cấp |
 |---|---|---|---:|---:|
-| Hô hấp pháp | Công pháp | Hoàng | Không bán | 10 / 25 / 60 |
-| Hợp Hoan hô hấp pháp | Công pháp | Huyền | Không bán | 20 / 50 / 120 |
-| Thanh Tâm Quyết | Công pháp | Hoàng | 10 | 10 / 25 / 60 |
-| Tụ Linh Quyết | Công pháp | Hoàng | 10 | 10 / 25 / 60 |
-| Huyền Thủy Quyết | Công pháp | Huyền | 25 | 20 / 50 / 120 |
-| Thất Huyền quyền | Võ kỹ | Hoàng | 10 | 10 / 25 / 60 |
-| Lưu Vân Chưởng | Võ kỹ | Hoàng | 10 | 10 / 25 / 60 |
-| Phá Sơn Quyền | Võ kỹ | Hoàng | 10 | 10 / 25 / 60 |
-| Hỏa Cầu Thuật | Pháp thuật | Hoàng | 10 | 10 / 25 / 60 |
-| Băng Châm Thuật | Pháp thuật | Hoàng | 10 | 10 / 25 / 60 |
-| Lôi Điện Thuật | Pháp thuật | Huyền | 25 | 20 / 50 / 120 |
-| Thổ Giáp Thuật | Pháp thuật | Hoàng | 10 | 10 / 25 / 60 |
-| Hồi Xuân Thuật | Pháp thuật | Hoàng | 12 | 10 / 25 / 60 |
+| Hô hấp pháp | Công pháp | Hoàng | 10 | 5 / 10 / 20 |
+| Hợp Hoan hô hấp pháp | Công pháp | Thiên | Không bán | 25.000.000 / 50.000.000 / 100.000.000 |
+| Thanh Tâm Quyết | Công pháp | Hoàng | 10 | 5 / 10 / 20 |
+| Tụ Linh Quyết | Công pháp | Hoàng | 10 | 5 / 10 / 20 |
+| Huyền Thủy Quyết | Công pháp | Huyền | 100 | 50 / 100 / 200 |
+| Thái Hư Chân Kinh | Công pháp | Địa | Không bán | 25.000 / 50.000 / 100.000 |
+| Thất Huyền quyền | Võ kỹ | Hoàng | 10 | 5 / 10 / 20 |
+| Lưu Vân Chưởng | Võ kỹ | Hoàng | 10 | 5 / 10 / 20 |
+| Phá Sơn Quyền | Võ kỹ | Hoàng | 10 | 5 / 10 / 20 |
+| Hỏa Cầu Thuật | Pháp thuật | Hoàng | 10 | 5 / 10 / 20 |
+| Băng Châm Thuật | Pháp thuật | Hoàng | 10 | 5 / 10 / 20 |
+| Lôi Điện Thuật | Pháp thuật | Huyền | 100 | 50 / 100 / 200 |
+| Thổ Giáp Thuật | Pháp thuật | Hoàng | 10 | 5 / 10 / 20 |
+| Hồi Xuân Thuật | Pháp thuật | Hoàng | 10 | 5 / 10 / 20 |
 
 Đã chốt:
 
@@ -268,7 +294,7 @@ Ghi chú: võ kỹ không tốn linh lực; chỉ tốn thể lực.
 
 ---
 
-## 11. Phường thị — ĐỀ XUẤT
+## 11. Phường thị — ĐÃ CHỐT
 
 Thêm nhóm hàng:
 
@@ -280,9 +306,16 @@ Quy tắc:
 
 - Món chưa học: hiện giá, bấm mua là học ngay.
 - Món đã học: hiện “đã học”, không bán lại.
-- `Hợp Hoan hô hấp pháp`: không bán.
 - Mua bằng linh thạch.
 - Không tốn ngày.
+- Hoàng và Huyền: bán bình thường.
+- Địa và Thiên: **không bán**.
+  - Mỗi nhóm có **1 ô `????` cho Địa** và **1 ô `????` cho Thiên**.
+  - Không hiện tên, không hiện giá, không hiện thông tin.
+  - Bấm vào hiện dòng: “Không có thông tin”.
+  - Nguồn thật: trấn tông chi bảo của tông môn, hoặc bí cảnh nguy hiểm.
+- `Hợp Hoan hô hấp pháp`: không bán.
+- `Thái Hư Chân Kinh`: không bán; nằm trong ô `????` Địa.
 
 ---
 
@@ -330,6 +363,7 @@ Với `ta_tu_tang8` ở `c2_p10`:
 - Có đan hồi máu dùng khi máu thấp.
 - Có thể có võ kỹ / pháp thuật nếu dữ liệu khai báo.
 - AI ưu tiên: đan khi máu thấp → bùa/kỹ năng nếu có → đánh thường.
+- Kẻ thù cũng tốn thể lực / linh lực và mất đan/bùa thật như người chơi.
 
 Công thức sát thương dùng chung cho đánh tay, võ kỹ và pháp thuật:
 
@@ -444,7 +478,8 @@ cong_phap: {
   hop_hoan_ho_hap_phap: "so",
   thanh_tam_quyet: "so",
   tu_linh_quyet: "so",
-  huyen_thuy_quyet: "so"
+  huyen_thuy_quyet: "so",
+  thai_hu_chan_kinh: "so"
 }
 vo_ky: {
   that_huyen_quyen: "so",
@@ -474,39 +509,60 @@ Ghi chú: đây là schema đề xuất, chưa phải code cuối.
 - [x] 4 mức thành thục: Sơ – Tiểu – Đại – Viên mãn.
 - [x] Không có số cấp 1–9.
 - [x] Cảnh giới là cấp độ yêu cầu.
-- [x] Bỏ `Thất Huyền quyền nhập môn`.
-- [x] `Hợp Hoan hô hấp pháp` không bán.
+- [x] Bỏ `Thất Huyền quyền nhập môn`; chỉ còn `Thất Huyền quyền`.
+- [x] Nhân vật khởi đầu không có `Thất Huyền quyền`; học ở chương 1 hoặc mua ở phường thị.
+- [x] `Hô hấp pháp`: Hoàng, bán ở phường thị.
+- [x] `Hợp Hoan hô hấp pháp`: Thiên, Tuyết Cơ truyền, không bán.
+- [x] `Thái Hư Chân Kinh`: Địa, không bán, nguồn bí cảnh / trấn tông.
 - [x] Võ kỹ tốn thể lực; đánh tay/Thủ không tốn.
+- [x] Pháp thuật tốn linh lực.
 - [x] Hết thể lực vẫn đánh tay.
+- [x] Linh lực và thể lực hồi theo phương án B:
+  - Nghỉ 1 ngày: +50% max.
+  - Đả tọa: +20% max.
+  - Mỗi ngày trôi qua: +10% max.
+  - Đột phá: hồi đầy.
 - [x] Nâng cấp trong tab Kỹ năng, không tốn ngày, không thất bại.
+- [x] Giá học:
+  - Hoàng: 10.
+  - Huyền: 100.
+  - Địa: 50.000.
+  - Thiên: 50.000.000.
+- [x] Giá nâng cấp = 50% / 100% / 200% giá học.
+- [x] Địa và Thiên không bán; mỗi nhóm có 1 ô `????` Địa và 1 ô `????` Thiên.
+- [x] Bấm `????` hiện “Không có thông tin”.
+- [x] Mức nền công pháp theo phẩm:
+  - Hoàng: +1 linh lực, +1 thể lực, +2% tu vi / bậc.
+  - Huyền: +3 linh lực, +3 thể lực, +1 sinh lực, +5% tu vi / bậc.
+  - Địa: +7 linh lực, +7 thể lực, +3 sinh lực, +10% tu vi / bậc.
+  - Thiên: +12 linh lực, +12 thể lực, +6 sinh lực, +20% tu vi / bậc.
+- [x] `Hợp Hoan` Thiên: +12/+12/+6/+20% mỗi bậc; Viên mãn +48/+48/+24/+80%.
+- [x] 5 pháp thuật mẫu.
+- [x] Hiệu ứng giảm tốc / tăng phòng thủ kéo dài 1 hiệp.
+- [x] `Hồi Xuân Thuật` giá 10.
+- [x] Tab Kỹ năng hiển thị mô tả chi tiết từng bậc.
+- [x] NPC và kẻ thù dùng chung bảng nhân vật.
+- [x] Kẻ thù dùng kỹ năng, bùa chú, đan dược; tốn tài nguyên và mất vật phẩm thật.
+- [x] AI kẻ thù tương tự người chơi.
+- [x] Công thức sát thương dùng chung cho đánh tay, võ kỹ, pháp thuật.
 - [x] Rút lui = thua, có xác nhận, hiện Đánh lại / Đi tiếp.
 - [x] Phần thưởng ẩn: chỉ thắng MỞ; còn lại KHOÁ.
 - [x] Thua rồi đi tiếp: khoá vĩnh viễn.
 - [x] Mục Phần thưởng ẩn hiện từ Chương 2.
-- [x] NPC và kẻ thù dùng chung bảng nhân vật.
-- [x] 5 pháp thuật mẫu.
-- [x] Bảng giá học/nâng cấp.
-- [x] Bảng công pháp tăng chỉ số.
-- [x] Linh lực và thể lực hồi theo phương án B: nghỉ / đả tọa / qua ngày.
-- [x] Thêm 3 công pháp mẫu và 2 võ kỹ mẫu.
-- [x] Kẻ thù dùng được kỹ năng, bùa chú, đan dược.
-- [x] Công thức sát thương dùng chung cho đánh tay, võ kỹ, pháp thuật.
 
 ## 18. Chưa chốt
 
-- [ ] Mức hồi cụ thể của linh lực / thể lực (đề xuất: nghỉ 50%, đả tọa 20%, mỗi ngày 10%).
-- [ ] `Hô hấp pháp` có bán ở phường thị không, hay chỉ mặc định có?
-- [ ] Hiệu ứng giảm tốc / tăng phòng thủ kéo dài đúng bao nhiêu hiệp?
-- [ ] Có cần hiển thị mô tả chi tiết từng bậc trong tab Kỹ năng không?
-- [ ] AI kẻ thù chi tiết: khi nào dùng đan, khi nào dùng bùa, khi nào dùng kỹ năng?
+Không còn mục thiết kế nào chưa chốt.
+
+Các chi tiết triển khai như câu chữ UI, hiệu ứng hình ảnh, âm thanh và con số cân bằng cuối cùng sẽ chốt khi code và kiểm thử.
 
 ## 19. Thứ tự triển khai đề xuất
 
-1. Chốt các mục ở phần 18.
+1. Kiểm tra lại file thiết kế.
 2. Thêm bảng dữ liệu: cảnh giới, phẩm giai, thành thục, công pháp, võ kỹ, pháp thuật.
 3. Thêm `the_luc` vào trạng thái và UI.
 4. Thêm học/nâng cấp trong tab Kỹ năng.
-5. Thêm nhóm hàng ở phường thị.
+5. Thêm nhóm hàng ở phường thị, gồm ô `????` cho Địa/Thiên.
 6. Mở rộng engine chiến đấu: võ kỹ, pháp thuật, thể lực, tự đánh, AI kẻ thù.
 7. Thêm khung Phần thưởng ẩn.
 8. Kiểm thử `c2_p10`: thắng, thua, rút lui, đánh lại, mở/khoá thưởng ẩn.
