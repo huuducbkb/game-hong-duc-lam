@@ -4049,7 +4049,7 @@ function tlManSan() {
       '<span class="tyle">' + tr.ti_le + "% thắng</span></div>" +
       '<div style="font-size:11px;color:var(--ink-faint);text-align:center">' +
       esc(tr.bac) + " · rơi " + esc(tr.vat) + " ×" + tr.so_vat + "</div></div>" +
-      (biThuong ? "" : tlKhoiTrangBi()) +
+      
       // Đang bị thương thì không hiện nút Đánh — bấm vào chỉ ra lỗi, vô nghĩa.
       (biThuong ? "" : '<button class="tl-nut chinh" id="tlDanh">Đánh (2 ngày)</button>') +
       '<button class="tl-nut" id="tlDoiThu">Đổi con khác (không tốn ngày)</button>';
@@ -4060,7 +4060,7 @@ function tlManSan() {
     ghiThua = '<div class="tl-nhat"><div>Đã thua: ' + dsThua.length +
       " con — chúng không xuất hiện lại cho tới khi ngươi thắng được.</div></div>";
   }
-  return dau + ghiThua + '<div id="tlTran">' + tlKqHtml + "</div>" +
+  return dau + ghiThua + '<div id="tlTran">' + tlKqHtml + "</div>" + (t.loi || biThuong ? "" : tlKhoiTrangBi()) +
     '<button class="tl-nut" id="tlQuay">← Quay lại động phủ</button>';
 }
 
