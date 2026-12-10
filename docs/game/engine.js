@@ -1345,7 +1345,7 @@
       xong: !!b.xong,
       thang: b.thang,
       rut_lui: !!b.rut_lui,
-      vat: _tran_vat_trong_tui(state),
+      vat: _tran_vat_trong_tui(state), don_hiep: b.don_hiep || [], doi_thu: b.doi_thu || "", co_the_rut: !!b.thua_den,
     };
   }
 
@@ -1468,9 +1468,9 @@
     return mon ? { mon, cap: "so", idx: 0, cap_ten: "Sơ" } : null;
   }
 
-  function _tran_hanh_dong_minh(state, b, cs_minh, cs_dich, hanh_dong, ten, pham_chat, ky) {
+  function _tran_danh_don(cs_tc, cs_pt, ngau) { const he = cs_tc.he || cs_tc.he_tan_cong || ""; let st = _sat_thuong(cs_tc, cs_pt, he); let bao_kich = false; if (ngau() * 1000 < (cs_tc.bao_kich || 0)) { st = st * 2 + (cs_tc.chi_mang || 0); bao_kich = true; } return { st, bao_kich }; } function _tran_hanh_dong_minh(state, b, cs_minh, cs_dich, hanh_dong, ten, pham_chat, ky) {
     if (hanh_dong === "danh") {
-      const st = _danh_mot_don(cs_minh, cs_dich, () => _tl_ngau(state));
+      const { st, bao_kich } = _tran_danh_don(cs_minh, cs_dich, () => _tl_ngau(state)); if (st > 0 && b.don_hiep) b.don_hiep.push({ phe: "minh", sat_thuong: st, bao_kich: !!bao_kich, loai: "thuong" });
       b.hp_dich = parseInt(b.hp_dich, 10) - st;
       b.nhat_ky.push(`Hiệp ${b.hiep}: ngươi đánh trúng, ${st} sát thương ` +
         `(địch còn ${Math.max(0, b.hp_dich)})`);
@@ -1482,32 +1482,32 @@
     } else if (hanh_dong === "bua") {
       const phu = _phu_theo_ten_va_pham(ten, pham_chat);
       _tl_bot(state, ten, 1, pham_chat);
-      const st = parseInt(phu.sat_thuong || 0, 10) || 0;
+      const st = parseInt(phu.sat_thuong || 0, 10) || 0; if (st > 0 && b.don_hiep) b.don_hiep.push({ phe: "minh", sat_thuong: st, bao_kich: false, loai: "phap_thuat" });
       b.hp_dich = parseInt(b.hp_dich, 10) - st;
       b.nhat_ky.push(`Hiệp ${b.hiep}: ngươi ném ${ten}, ${st} sát thương ` +
         `(địch còn ${Math.max(0, b.hp_dich)})`);
     } else if (hanh_dong === "dan") {
       const dan = _dan_theo_ten_va_pham(ten, pham_chat);
       _tl_bot(state, ten, 1, pham_chat);
-      const hoi = parseInt(dan.sinh_luc || 0, 10) || 0;
+      const hoi = parseInt(dan.sinh_luc || 0, 10) || 0; if (hoi > 0 && b.don_hiep) b.don_hiep.push({ phe: "minh", hoi_mau: hoi, loai: "hoi_mau" });
       b.hp_minh = Math.min(parseInt(b.max_minh, 10), parseInt(b.hp_minh, 10) + hoi);
       b.nhat_ky.push(`Hiệp ${b.hiep}: ngươi uống ${ten}, hồi ${hoi} máu ` +
         `(ngươi còn ${b.hp_minh})`);
     } else if (hanh_dong === "vo_ky") {
       const cost = ky.mon.the_luc[ky.idx];
       b.the_minh = Math.max(0, parseInt(b.the_minh, 10) - cost);
-      const st = Math.round(_danh_mot_don(cs_minh, cs_dich, () => _tl_ngau(state)) *
+      const don = _tran_danh_don(cs_minh, cs_dich, () => _tl_ngau(state)); const st = Math.round(don.st *
         (ky.mon.sat_thuong[ky.idx] || 1));
-      b.hp_dich = parseInt(b.hp_dich, 10) - st;
+      b.hp_dich = parseInt(b.hp_dich, 10) - st; if (st > 0 && b.don_hiep) b.don_hiep.push({ phe: "minh", sat_thuong: st, bao_kich: !!don.bao_kich, loai: hanh_dong === "vo_ky" ? "vo_ky" : "phap_thuat" });
       b.nhat_ky.push(`Hiệp ${b.hiep}: ngươi dùng ${ky.mon.ten} (${ky.cap_ten}), ` +
         `${st} sát thương, -${cost} thể lực (địch còn ${Math.max(0, b.hp_dich)})`);
     } else if (hanh_dong === "phap_thuat") {
       b.linh_minh = Math.max(0, parseInt(b.linh_minh, 10) - ky.mon.linh_luc);
       if (ky.mon.sat_thuong) {
         const cs_phap = Object.assign({}, cs_minh, { he: ky.mon.he });
-        const st = Math.round(_danh_mot_don(cs_phap, cs_dich, () => _tl_ngau(state)) *
+        const don = _tran_danh_don(cs_phap, cs_dich, () => _tl_ngau(state)); const st = Math.round(don.st *
           (ky.mon.sat_thuong[ky.idx] || 1));
-        b.hp_dich = parseInt(b.hp_dich, 10) - st;
+        b.hp_dich = parseInt(b.hp_dich, 10) - st; if (st > 0 && b.don_hiep) b.don_hiep.push({ phe: "minh", sat_thuong: st, bao_kich: !!don.bao_kich, loai: hanh_dong === "vo_ky" ? "vo_ky" : "phap_thuat" });
         b.nhat_ky.push(`Hiệp ${b.hiep}: ngươi dùng ${ky.mon.ten} (${ky.cap_ten}), ` +
           `${st} sát thương, -${ky.mon.linh_luc} linh lực ` +
           `(địch còn ${Math.max(0, b.hp_dich)})`);
@@ -1533,7 +1533,7 @@
 
   function _tran_hanh_dong_dich(state, b, cs_dich, cs_minh) {
     let st = 0;
-    let da_ra_don = false;
+    let da_ra_don = false; let loai = "thuong"; let bao_kich = false;
     if (b.hp_dich <= b.max_dich * 0.35 && b.so_dan_dich > 0 && b.dan_dich > 0) {
       const hoi = Math.min(b.max_dich - b.hp_dich, b.dan_dich);
       b.hp_dich += hoi;
@@ -1542,7 +1542,7 @@
         `(địch còn ${b.hp_dich})`);
       da_ra_don = true;
     } else if (b.them_dich > 0) {
-      st = b.them_dich;
+      st = b.them_dich; loai = "phap_thuat";
       b.them_dich = 0;
       b.nhat_ky.push(`Hiệp ${b.hiep}: ${b.ten} ném một tấm phù — đòn đầu mạnh hơn`);
       da_ra_don = true;
@@ -1552,7 +1552,7 @@
       if (ky && b.the_dich >= ky.mon.the_luc[ky.idx]) {
         const cost = ky.mon.the_luc[ky.idx];
         b.the_dich -= cost;
-        st = Math.round(_danh_mot_don(cs_dich, cs_minh, () => _tl_ngau(state)) *
+        const don = _tran_danh_don(cs_dich, cs_minh, () => _tl_ngau(state)); bao_kich = don.bao_kich; loai = "vo_ky"; st = Math.round(don.st *
           (ky.mon.sat_thuong[ky.idx] || 1));
         b.nhat_ky.push(`Hiệp ${b.hiep}: ${b.ten} dùng ${ky.mon.ten} (${ky.cap_ten}), ` +
           `-${cost} thể lực`);
@@ -1565,7 +1565,7 @@
         b.linh_dich -= ky.mon.linh_luc;
         if (ky.mon.sat_thuong) {
           const cs_phap = Object.assign({}, cs_dich, { he: ky.mon.he });
-          st = Math.round(_danh_mot_don(cs_phap, cs_minh, () => _tl_ngau(state)) *
+          const don = _tran_danh_don(cs_phap, cs_minh, () => _tl_ngau(state)); bao_kich = don.bao_kich; loai = "phap_thuat"; st = Math.round(don.st *
             (ky.mon.sat_thuong[ky.idx] || 1));
         } else if (ky.mon.hoi_mau_pct) {
           const hoi = Math.round(b.max_dich * ky.mon.hoi_mau_pct[ky.idx] / 100);
@@ -1578,14 +1578,14 @@
       }
     }
     if (!da_ra_don) {
-      st = _danh_mot_don(cs_dich, cs_minh, () => _tl_ngau(state));
+      const don = _tran_danh_don(cs_dich, cs_minh, () => _tl_ngau(state)); st = don.st; bao_kich = don.bao_kich; loai = "thuong";
     }
     if (st > 0) {
       if (b.thu) st = Math.round(st * 0.5);
       if (b.buff_minh.phong_thu_hiep > 0) {
         st = Math.round(st * (1 - b.buff_minh.phong_thu / 100));
       }
-      b.hp_minh = parseInt(b.hp_minh, 10) - st;
+      b.hp_minh = parseInt(b.hp_minh, 10) - st; if (b.don_hiep) b.don_hiep.push({ phe: "dich", sat_thuong: st, bao_kich: !!bao_kich, loai });
       b.nhat_ky.push(`Hiệp ${b.hiep}: ${b.ten} đánh trúng, ${st} sát thương ` +
         `(ngươi còn ${Math.max(0, b.hp_minh)})`);
     }
@@ -1636,7 +1636,7 @@
       }
     }
 
-    b.hiep = (parseInt(b.hiep || 0, 10) || 0) + 1;
+    b.hiep = (parseInt(b.hiep || 0, 10) || 0) + 1; b.don_hiep = [];
     if (hanh_dong === "thu") b.thu = true;
     const toc_dich = (cs_dich.toc_do || 0) * (b.buff_dich.lam_cham > 0 ? 0.5 : 1);
     const minh_truoc = (cs_minh.toc_do || 0) >= toc_dich;
