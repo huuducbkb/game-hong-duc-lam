@@ -146,8 +146,8 @@ summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
 <body>
 
 <h1>Xưởng ảnh</h1>
-<p class="muted">Hồng Đức Tu Tiên Lộ · đã có <b>54/54</b> ảnh, còn thiếu
-<b>0</b>. Công việc của bạn: <b>copy prompt → vẽ → bấm 📤 Mở Issue để gửi ảnh</b>. Phần còn lại tự động.</p>
+<p class="muted">Hồng Đức Tu Tiên Lộ · đã có <b>54/55</b> ảnh, còn thiếu
+<b>1</b>. Công việc của bạn: <b>copy prompt → vẽ → bấm 📤 Mở Issue để gửi ảnh</b>. Phần còn lại tự động.</p>
 
 <h2>⚡ Cách làm — 2 bước</h2>
 <div class="card">
@@ -224,7 +224,7 @@ summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
 
 <div class="ml-phan">
   <a class="ml-ten" href="#phan-c2-tran-ta-tu">⚔️ Chương 2 · Trận Tà tu</a>
-  <div class="ml-con"><a href="#g-g-c2-tran-ta-tu">Trận Tà tu — avatar</a></div>
+  <div class="ml-con"><a href="#g-g-c2-tran-ta-tu">Trận Tà tu — avatar</a> · <a href="#g-g-c2-tran-lien">Trận Tà tu — tranh liền (Cách 3)</a></div>
 </div>
 </div>
 
@@ -232,7 +232,12 @@ summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
 <div class="card">
   <p class="mota">Danh sách ảnh <b>còn thiếu</b>, xếp theo từng phần. Vẽ xong ảnh nào thì
   ảnh đó biến khỏi danh sách này.</p>
-  <p class='ok'>🎉 Tất cả ảnh đã có — không còn gì chờ!</p>
+
+<div class="inbox-khoi">
+  <h3>⚔️ Chương 2 · Trận Tà tu <span class="dem">1 ảnh chờ</span></h3>
+  <table><thead><tr><th>#</th><th>mã</th><th>loại</th><th>dùng ở</th><th>up</th></tr></thead>
+  <tbody><tr><td>X.3</td><td><code>bc_c2_p10_tran_a</code></td><td>Tranh liền A — Cảnh rộng, toàn thân</td><td class='muted'>c2_p10</td><td><a class='dl tm-nho' href='https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_c2_p10_tran_a&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_c2_p10_tran_a%0A' target='_blank' title='Mở Issue điền sẵn mã ảnh'>📤 Gửi</a></td></tr></tbody></table>
+</div>
 </div>
 
 <h2>🎨 Prompt theo phần · nhóm cảnh · từng ảnh</h2>
@@ -2457,13 +2462,16 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
 
 <section class="phan" id="phan-c2-tran-ta-tu">
   <h2>⚔️ Chương 2 · Trận Tà tu
-    <span class="dem">2/2 đã có</span></h2>
-  <p class="mota">Avatar cắt sát người cho trận c2_p10.</p>
+    <span class="dem">2/3 đã có</span></h2>
+  <p class="mota">Avatar và tranh liền cho trận c2_p10.</p>
   <details class="gop-phan">
-    <summary>📦 Prompt vẽ TOÀN BỘ phần này (2 ảnh) — dán 1 lần cho cả phần</summary>
-    <textarea readonly rows="10" id="phan-c2-tran-ta-tu-t">TASK: Create 2 images for a Vietnamese cultivation game named &quot;Hồng Đức Tu Tiên Lộ&quot; — toàn bộ phần Chương 2 · Trận Tà tu.
+    <summary>📦 Prompt vẽ TOÀN BỘ phần này (3 ảnh) — dán 1 lần cho cả phần</summary>
+    <textarea readonly rows="10" id="phan-c2-tran-ta-tu-t">TASK: Create 3 images for a Vietnamese cultivation game named &quot;Hồng Đức Tu Tiên Lộ&quot; — toàn bộ phần Chương 2 · Trận Tà tu.
 Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own aspect ratio.
 If you cannot finish them all in one reply, make as many as you can and then stop; I will reply &quot;tiếp tục&quot; to get the next batch.
+
+ATTACHED REFERENCE IMAGE(S): I am attaching 2 reference images — Người chơi — trận Tà tu, Tà tu cầm đầu.
+Every figure in EVERY image below must keep the SAME face, hair, clothing and colours as the attached reference(s). Only the pose, expression, camera angle, lighting and background may change. Do not redesign the character.
 
 SHARED ART STYLE (apply to EVERY image): Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with generous empty negative space (liubai). CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, well-defined edges. Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood spatter. Never bright, never saturated, never a full-colour painting: most of the image must remain black ink and bare paper.
 
@@ -2474,6 +2482,9 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
 
 2. nv_ta_tu_cam_dau.png — 3:4 dọc (900×1200) — Avatar Tà tu cầm đầu — trận Tà tu  · dùng ở: c2_p10
    IMPORTANT: this is a CHARACTER CUT-OUT, but the FIGURE must still be painted in exactly the same traditional ink-and-colour-on-dó-paper style as the chapter 1 illustrations: fine brush lines, soft ink washes, muted paper-like colours, realistic face. Do not turn it into a clean digital character sheet or vector art. Only the empty background behind the figure is a perfectly flat, uniform chroma-key green (#00FF00). Do not paint scenery, paper texture, frame, border, ground shadow or cast shadow in that background. Keep the paper-like ink texture and brushwork on the figure itself. Keep the figure fully inside the frame with a small even green margin; clean edges suitable for cutting out. Three-quarter body portrait, from the top of the head down to just below the knees, front three-quarter view, standing in an aggressive stance. A cruel male rogue cultivator of an ancient Chinese fantasy world, about 35 years old. Gaunt, hard-faced and broad-shouldered. A long pale scar cuts across his left cheek and brow; one eye is narrowed and cold. Black hair is messy and tied back with a dark cord. He wears a ragged black robe with torn sleeves and a deep red inner lining, a worn leather belt, and dark forearm wraps. A curved single-edged blade is held low in one hand, its edge stained dark. Faint black-and-red aura and a few dry ink spatters cling to his shoulders and blade. Ferocious, mocking expression, lips slightly parted. No helmet, no jewellery, no ornaments. Full figure clearly separated from the flat green background.
+
+3. bc_c2_p10_tran_a.jpg — 3:4 dọc (900×1200) — Tranh liền A — Cảnh rộng, toàn thân  · dùng ở: c2_p10
+   A single continuous wide establishing shot for a mobile game battle scene, portrait orientation, one scene only — not a diptych, not two separate panels, not a collage, no split screen, no frame, no border. A narrow dark mountain gorge at night: wet black rocks, ferns, drifting cold mist, faint indigo sky and a thin sliver of moon. The lower third is quiet dark ground and mist, kept low-contrast and uncluttered so game buttons and battle text can sit on top. LEFT FIGURE: a young male cultivator about 17 years old, lean and wiry, black hair tied high in a simple knot with a few loose strands, calm watchful dark eyes, quiet determined face. He wears a black inner robe with dark red trim, a broad crimson sash, layered xianxia sleeves and a short black outer mantle; a plain long sword is strapped diagonally across his back, hilt above the right shoulder. Both hands are raised in a formal hand seal in front of the chest. He stands FULL BODY from the top of the head down to the FEET, both feet visible and planted on the wet rock ground, facing right toward his enemy. RIGHT FIGURE: a cruel male rogue cultivator about 35 years old, gaunt, hard-faced and broad-shouldered, a long pale scar across the left cheek and brow, one eye narrowed and cold, messy black hair tied back with a dark cord. He wears a ragged black robe with torn sleeves and a deep red inner lining, a worn leather belt and dark forearm wraps; a curved single-edged blade is held low in one hand, its edge stained dark, with a faint black-and-red aura and a few dry ink spatters on his shoulders and blade. He stands FULL BODY from the top of the head down to the FEET, both feet visible and planted on the wet rock ground, facing left toward the young cultivator, ferocious and mocking, lips slightly parted. SCALE AND CAMERA: wide shot, camera at eye level, NOT a low angle, NOT a worm&#x27;s-eye view. Each figure is only about 45 to 50 percent of the total frame height, never more than 55 percent; neither head touches the top edge and neither foot touches the bottom edge. Show plenty of the gorge around and between them: foreground rocks, ferns, wet stone, mist and the dark cliff walls, so the two humans look normal-sized inside a real landscape, not like giant statues. Natural relaxed standing poses with weight on the feet, not monumental heroic poses, not stiff statue poses. The two figures face each other across the gorge at the same realistic human scale. Keep the space between them as misty air and tension, with no text, no letters, no numbers, no VS symbol, no UI, no caption, no seal, no watermark. Only these two figures; do not add the five tà tu from the story. The two figures must match the two attached character reference images exactly in face, hair, clothing and colours; only pose, expression, lighting and background may change. The whole picture must look hand-painted on smooth dó paper, with the same restrained ink-and-muted-colour look as the chapter 1 illustrations.
 </textarea>
     <div class="row">
       <button class="cp" onclick="cpText('phan-c2-tran-ta-tu-t', this)">📋 Copy prompt toàn phần</button>
@@ -2559,6 +2570,66 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
   </div>
   <div class="gui-o" data-key="nv_ta_tu_cam_dau" data-file="nv_ta_tu_cam_dau.png">
     <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+nv_ta_tu_cam_dau&amp;body=m%C3%A3-%E1%BA%A3nh%3A+nv_ta_tu_cam_dau%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
+       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
+      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
+    </a>
+    <div class="gui-hang">
+      <button class="gui-kt" type="button"
+              title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
+    </div>
+    <div class="gui-tt" hidden></div>
+    <img class="gui-game" alt="" hidden>
+  </div>
+</article></div>
+</section>
+
+<section class="nhom" id="g-g-c2-tran-lien">
+  <h3>Trận Tà tu — tranh liền (Cách 3)
+    <span class="dem">0/1 đã có</span></h3>
+  <p class="mota">Tranh liền A đã chốt; đính kèm 2 avatar làm mẫu mặt, tóc, áo. <span class="so-ds">(X.3)</span></p>
+  <div class="use"><b>Đính kèm:</b> <span class="mau">Người chơi — trận Tà tu, Tà tu cầm đầu</span></div>
+
+  <details class="gop" open>
+    <summary>🎬 Prompt vẽ CẢ NHÓM (1 ảnh) — dán 1 lần, AI vẽ lần lượt</summary>
+    <textarea readonly rows="9" id="g-g-c2-tran-lien-t">TASK: Create 1 image for a Vietnamese cultivation game named &quot;Hồng Đức Tu Tiên Lộ&quot; — nhóm cảnh &quot;Trận Tà tu — tranh liền (Cách 3)&quot;.
+Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own aspect ratio.
+If you cannot finish them all in one reply, make as many as you can and then stop; I will reply &quot;tiếp tục&quot; to get the next batch.
+
+ATTACHED REFERENCE IMAGE(S): I am attaching 2 reference images — Người chơi — trận Tà tu, Tà tu cầm đầu.
+Every figure in EVERY image below must keep the SAME face, hair, clothing and colours as the attached reference(s). Only the pose, expression, camera angle, lighting and background may change. Do not redesign the character.
+
+SHARED ART STYLE (apply to EVERY image): Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with generous empty negative space (liubai). CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, well-defined edges. Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood spatter. Never bright, never saturated, never a full-colour painting: most of the image must remain black ink and bare paper.
+
+TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo in ANY image.
+
+1. bc_c2_p10_tran_a.jpg — 3:4 dọc (900×1200) — Tranh liền A — Cảnh rộng, toàn thân  · dùng ở: c2_p10
+   A single continuous wide establishing shot for a mobile game battle scene, portrait orientation, one scene only — not a diptych, not two separate panels, not a collage, no split screen, no frame, no border. A narrow dark mountain gorge at night: wet black rocks, ferns, drifting cold mist, faint indigo sky and a thin sliver of moon. The lower third is quiet dark ground and mist, kept low-contrast and uncluttered so game buttons and battle text can sit on top. LEFT FIGURE: a young male cultivator about 17 years old, lean and wiry, black hair tied high in a simple knot with a few loose strands, calm watchful dark eyes, quiet determined face. He wears a black inner robe with dark red trim, a broad crimson sash, layered xianxia sleeves and a short black outer mantle; a plain long sword is strapped diagonally across his back, hilt above the right shoulder. Both hands are raised in a formal hand seal in front of the chest. He stands FULL BODY from the top of the head down to the FEET, both feet visible and planted on the wet rock ground, facing right toward his enemy. RIGHT FIGURE: a cruel male rogue cultivator about 35 years old, gaunt, hard-faced and broad-shouldered, a long pale scar across the left cheek and brow, one eye narrowed and cold, messy black hair tied back with a dark cord. He wears a ragged black robe with torn sleeves and a deep red inner lining, a worn leather belt and dark forearm wraps; a curved single-edged blade is held low in one hand, its edge stained dark, with a faint black-and-red aura and a few dry ink spatters on his shoulders and blade. He stands FULL BODY from the top of the head down to the FEET, both feet visible and planted on the wet rock ground, facing left toward the young cultivator, ferocious and mocking, lips slightly parted. SCALE AND CAMERA: wide shot, camera at eye level, NOT a low angle, NOT a worm&#x27;s-eye view. Each figure is only about 45 to 50 percent of the total frame height, never more than 55 percent; neither head touches the top edge and neither foot touches the bottom edge. Show plenty of the gorge around and between them: foreground rocks, ferns, wet stone, mist and the dark cliff walls, so the two humans look normal-sized inside a real landscape, not like giant statues. Natural relaxed standing poses with weight on the feet, not monumental heroic poses, not stiff statue poses. The two figures face each other across the gorge at the same realistic human scale. Keep the space between them as misty air and tension, with no text, no letters, no numbers, no VS symbol, no UI, no caption, no seal, no watermark. Only these two figures; do not add the five tà tu from the story. The two figures must match the two attached character reference images exactly in face, hair, clothing and colours; only pose, expression, lighting and background may change. The whole picture must look hand-painted on smooth dó paper, with the same restrained ink-and-muted-colour look as the chapter 1 illustrations.
+</textarea>
+    <div class="row">
+      <button class="cp" onclick="cpText('g-g-c2-tran-lien-t', this)">📋 Copy prompt cả nhóm</button>
+      <button class="dl" onclick="taiTxt('g-g-c2-tran-lien-t', 'g-c2-tran-lien.txt')">⬇️ .txt</button>
+    </div>
+  </details>
+  <div class="ds-anh">
+<article class="asset" id="p-bc-c2-p10-tran-a">
+  <header>
+    <span class="so">X.3</span>
+    <b>Tranh liền A — Cảnh rộng, toàn thân</b>
+    <span class='badge thieu'>⬜ còn thiếu</span>
+    <span class="ratio">3:4 dọc (900×1200)</span>
+  </header>
+  <div class="meta">
+    <div><span class="k">mã</span> <code>bc_c2_p10_tran_a</code></div>
+    <div><span class="k">dùng ở</span> c2_p10</div>
+    <div><span class="k">lưu là</span> <code>bc_c2_p10_tran_a.jpg</code></div>
+  </div>
+  <textarea readonly rows="5" id="p-bc-c2-p10-tran-a-t">Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with generous empty negative space (liubai). CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, well-defined edges. Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood spatter. Never bright, never saturated, never a full-colour painting: most of the image must remain black ink and bare paper. IMPORTANT: absolutely no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo, no UI labels. A single continuous wide establishing shot for a mobile game battle scene, portrait orientation, one scene only — not a diptych, not two separate panels, not a collage, no split screen, no frame, no border. A narrow dark mountain gorge at night: wet black rocks, ferns, drifting cold mist, faint indigo sky and a thin sliver of moon. The lower third is quiet dark ground and mist, kept low-contrast and uncluttered so game buttons and battle text can sit on top. LEFT FIGURE: a young male cultivator about 17 years old, lean and wiry, black hair tied high in a simple knot with a few loose strands, calm watchful dark eyes, quiet determined face. He wears a black inner robe with dark red trim, a broad crimson sash, layered xianxia sleeves and a short black outer mantle; a plain long sword is strapped diagonally across his back, hilt above the right shoulder. Both hands are raised in a formal hand seal in front of the chest. He stands FULL BODY from the top of the head down to the FEET, both feet visible and planted on the wet rock ground, facing right toward his enemy. RIGHT FIGURE: a cruel male rogue cultivator about 35 years old, gaunt, hard-faced and broad-shouldered, a long pale scar across the left cheek and brow, one eye narrowed and cold, messy black hair tied back with a dark cord. He wears a ragged black robe with torn sleeves and a deep red inner lining, a worn leather belt and dark forearm wraps; a curved single-edged blade is held low in one hand, its edge stained dark, with a faint black-and-red aura and a few dry ink spatters on his shoulders and blade. He stands FULL BODY from the top of the head down to the FEET, both feet visible and planted on the wet rock ground, facing left toward the young cultivator, ferocious and mocking, lips slightly parted. SCALE AND CAMERA: wide shot, camera at eye level, NOT a low angle, NOT a worm&#x27;s-eye view. Each figure is only about 45 to 50 percent of the total frame height, never more than 55 percent; neither head touches the top edge and neither foot touches the bottom edge. Show plenty of the gorge around and between them: foreground rocks, ferns, wet stone, mist and the dark cliff walls, so the two humans look normal-sized inside a real landscape, not like giant statues. Natural relaxed standing poses with weight on the feet, not monumental heroic poses, not stiff statue poses. The two figures face each other across the gorge at the same realistic human scale. Keep the space between them as misty air and tension, with no text, no letters, no numbers, no VS symbol, no UI, no caption, no seal, no watermark. Only these two figures; do not add the five tà tu from the story. The two figures must match the two attached character reference images exactly in face, hair, clothing and colours; only pose, expression, lighting and background may change. The whole picture must look hand-painted on smooth dó paper, with the same restrained ink-and-muted-colour look as the chapter 1 illustrations.</textarea>
+  <div class="row">
+    <button class="cp" onclick="cpText('p-bc-c2-p10-tran-a-t', this)">📋 Copy prompt ảnh</button>
+    <button class="dl" onclick="taiTxt('p-bc-c2-p10-tran-a-t', 'bc_c2_p10_tran_a.txt')">⬇️ .txt</button>
+  </div>
+  <div class="gui-o" data-key="bc_c2_p10_tran_a" data-file="bc_c2_p10_tran_a.jpg">
+    <a class="gui-dan" href="https://github.com/huuducbkb/game-hong-duc-lam/issues/new?labels=xuong-anh&amp;title=%E1%BA%A2nh+bc_c2_p10_tran_a&amp;body=m%C3%A3-%E1%BA%A3nh%3A+bc_c2_p10_tran_a%0A%0AK%C3%A9o+%E1%BA%A3nh+v%C3%A0o+%C4%91%C3%A2y+r%E1%BB%93i+b%E1%BA%A5m+Submit+new+issue.%0A" target="_blank" rel="noopener"
        title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
       <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
     </a>

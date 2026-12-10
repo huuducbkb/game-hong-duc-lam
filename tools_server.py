@@ -360,6 +360,50 @@ ASSETS = [
         "No helmet, no jewellery, no ornaments. Full figure clearly separated from the flat "
         "green background.",
     },
+    {
+        "key": "bc_c2_p10_tran_a",
+        "name": "Tranh liền A — Cảnh rộng, toàn thân",
+        "ratio": "3:4 dọc (900×1200)",
+        "file": "bc_c2_p10_tran_a.jpg",
+        "luon_hien": True,
+        "use": "Phương án A cho trận c2_p10: cảnh rộng, thấy toàn thân và nền đất, hai người nhỏ hơn khung. Dùng làm nền Cách 3; tên, máu và nút là lớp chữ riêng.",
+        "prompt": STYLE_MAU + " "
+        "A single continuous wide establishing shot for a mobile game battle scene, portrait "
+        "orientation, one scene only — not a diptych, not two separate panels, not a collage, no "
+        "split screen, no frame, no border. A narrow dark mountain gorge at night: wet black rocks, "
+        "ferns, drifting cold mist, faint indigo sky and a thin sliver of moon. The lower third is "
+        "quiet dark ground and mist, kept low-contrast and uncluttered so game buttons and battle "
+        "text can sit on top. "
+        "LEFT FIGURE: a young male cultivator about 17 years old, lean and wiry, black hair tied high "
+        "in a simple knot with a few loose strands, calm watchful dark eyes, quiet determined face. "
+        "He wears a black inner robe with dark red trim, a broad crimson sash, layered xianxia sleeves "
+        "and a short black outer mantle; a plain long sword is strapped diagonally across his back, "
+        "hilt above the right shoulder. Both hands are raised in a formal hand seal in front of the "
+        "chest. He stands FULL BODY from the top of the head down to the FEET, both feet visible and "
+        "planted on the wet rock ground, facing right toward his enemy. RIGHT FIGURE: a cruel male "
+        "rogue cultivator about 35 years old, gaunt, hard-faced and broad-shouldered, a long pale scar "
+        "across the left cheek and brow, one eye narrowed and cold, messy black hair tied back with a "
+        "dark cord. He wears a ragged black robe with torn sleeves and a deep red inner lining, a worn "
+        "leather belt and dark forearm wraps; a curved single-edged blade is held low in one hand, its "
+        "edge stained dark, with a faint black-and-red aura and a few dry ink spatters on his shoulders "
+        "and blade. He stands FULL BODY from the top of the head down to the FEET, both feet visible "
+        "and planted on the wet rock ground, facing left toward the young cultivator, ferocious and "
+        "mocking, lips slightly parted. "
+        "SCALE AND CAMERA: wide shot, camera at eye level, NOT a low angle, NOT a worm's-eye view. "
+        "Each figure is only about 45 to 50 percent of the total frame height, never more than 55 "
+        "percent; neither head touches the top edge and neither foot touches the bottom edge. Show "
+        "plenty of the gorge around and between them: foreground rocks, ferns, wet stone, mist and "
+        "the dark cliff walls, so the two humans look normal-sized inside a real landscape, not like "
+        "giant statues. Natural relaxed standing poses with weight on the feet, not monumental "
+        "heroic poses, not stiff statue poses. "
+        "The two figures face each other across the gorge at the same realistic human scale. Keep the "
+        "space between them as misty air and tension, with no text, no letters, no numbers, no VS "
+        "symbol, no UI, no caption, no seal, no watermark. Only these two figures; do not add the five "
+        "tà tu from the story. The two figures must match the two attached character reference images "
+        "exactly in face, hair, clothing and colours; only pose, expression, lighting and background "
+        "may change. The whole picture must look hand-painted on smooth dó paper, with the same "
+        "restrained ink-and-muted-colour look as the chapter 1 illustrations.",
+    },
 
 ]
 
@@ -482,6 +526,8 @@ ANH_MAU_TEN = {
     "nv_mac_dai_phu_mau": "Mạc Đại Phu",
     "nv_tuyet_co": "Tuyết Cơ",
     "vt_ngoc_cot": "Ngọc cốt",
+    "nv_nguoi_choi_tran": "Người chơi — trận Tà tu",
+    "nv_ta_tu_cam_dau": "Tà tu cầm đầu",
 }
 
 # Đoạn truyện mà mỗi ảnh cảnh nhắm tới. Nhận được ảnh → gán thẳng vào đoạn này.
@@ -514,7 +560,7 @@ XUONG_PHAN = [
     {"ma": "c1-mon-phai", "icon": "⛩️", "ten": "Chương 1 · Nhánh Môn phái",
      "mota": "Tân xá đêm, ngọc cốt, Tuyết Cơ."},
     {"ma": "c2-tran-ta-tu", "icon": "⚔️", "ten": "Chương 2 · Trận Tà tu",
-     "mota": "Avatar cắt sát người cho trận c2_p10."},
+     "mota": "Avatar và tranh liền cho trận c2_p10."},
 ]
 
 # Nhóm cảnh theo thứ tự truyện. `keys` = ảnh của nhóm; `mau` = ảnh mẫu cần
@@ -532,6 +578,10 @@ NHOM_CANH = [
      "mota": "Hai avatar cắt sát người, nền xanh để tách thành PNG trong suốt.",
      "keys": ["nv_nguoi_choi_tran", "nv_ta_tu_cam_dau"],
      "mau": []},
+    {"ma": "g-c2-tran-lien", "phan": "c2-tran-ta-tu", "ten": "Trận Tà tu — tranh liền (Cách 3)",
+     "mota": "Tranh liền A đã chốt; đính kèm 2 avatar làm mẫu mặt, tóc, áo.",
+     "keys": ["bc_c2_p10_tran_a"],
+     "mau": ["nv_nguoi_choi_tran", "nv_ta_tu_cam_dau"]},
 ]
 
 # Xưởng chỉ được hiện cảnh còn thật trong truyện. Truyện đổi thì Xưởng đổi theo,
@@ -570,7 +620,7 @@ NHOM_CUA_ANH = {k: v for k, v in NHOM_CUA_ANH.items()
                 if k in _UI_KEYS or k in _ANH_DANG_DUNG}
 DOAN_CUA_ANH = {k: [d for d in v if d in _DOAN_DANG_DUNG]
                 for k, v in DOAN_CUA_ANH.items() if k in _ANH_DANG_DUNG}
-for _k in ("nv_nguoi_choi_tran", "nv_ta_tu_cam_dau"):
+for _k in ("nv_nguoi_choi_tran", "nv_ta_tu_cam_dau", "bc_c2_p10_tran_a"):
     DOAN_CUA_ANH[_k] = ["c2_p10"]
 ASSETS[:] = [a for a in ASSETS
              if a["key"] in _UI_KEYS or a.get("nhom") == "mau"
