@@ -67,6 +67,20 @@ NO_TEXT = (
 )
 STYLE = STYLE_GOC + NO_TEXT
 STYLE_MAU = MAU_GOC + NO_TEXT
+# Avatar cắt sát người: giữ nguyên phong cách chương 1 (giấy dó, mực, màu trầm),
+# chỉ thay phần nền phía sau bằng xanh phẳng để tách.
+STYLE_MAU_TRONG = (
+    STYLE_MAU + " "
+    "IMPORTANT: this is a CHARACTER CUT-OUT, but the FIGURE must still be painted "
+    "in exactly the same traditional ink-and-colour-on-dó-paper style as the chapter 1 "
+    "illustrations: fine brush lines, soft ink washes, muted paper-like colours, "
+    "realistic face. Do not turn it into a clean digital character sheet or vector art. "
+    "Only the empty background behind the figure is a perfectly flat, uniform chroma-key "
+    "green (#00FF00). Do not paint scenery, paper texture, frame, border, ground shadow "
+    "or cast shadow in that background. Keep the paper-like ink texture and brushwork "
+    "on the figure itself. Keep the figure fully inside the frame with a small even green "
+    "margin; clean edges suitable for cutting out."
+)
 # Ấn son là ngoại lệ: chữ trong dấu là nội dung chính, không được cấm chữ.
 STYLE_CHU = STYLE_GOC + (
     "IMPORTANT: the ONLY text allowed is the words inside the seal; "
@@ -305,6 +319,48 @@ ASSETS = [
         "prompt": STYLE_MAU + " " + "Character reference sheet for a game: one single figure, full body, front view, neutral standing pose, centred on plain bare paper. No scenery, no props, no other objects. Clear, simple, consistent design reference with generous empty space around. " + "A bandit leader of an ancient Chinese fantasy world. Tall, broad-shouldered, heavy-set. Fierce face with a thick beard and hard eyes. Wearing dark bandit armour over rough cloth, with a wolf-pelt mantle over one shoulder. Carrying a heavy blade. Arrogant, cruel expression.",
     },
 
+    {
+        "key": "nv_nguoi_choi_tran",
+        "name": "Avatar người chơi — trận Tà tu",
+        "ratio": "3:4 dọc (900×1200)",
+        "file": "nv_nguoi_choi_tran.png",
+        "luon_hien": True,
+        "use": "Avatar cắt sát người cho trận c2_p10. Nền xanh để tách thành PNG trong suốt.",
+        "prompt": STYLE_MAU_TRONG + " "
+        "Three-quarter body portrait, from the top of the head down to just below the knees, "
+        "front three-quarter view, standing calm and ready. A young male cultivator of an "
+        "ancient Chinese fantasy world, about 17 years old. Lean, slightly wiry build. "
+        "Black hair tied high in a simple knot, a few loose strands at the temples. Clear "
+        "young face, calm and watchful dark eyes, a quiet determined expression. "
+        "His robe is dominated by deep black and muted crimson red: a black inner robe with "
+        "dark red trim, a broad crimson sash at the waist, layered xianxia sleeves and a "
+        "short black outer mantle. The fabric is ink-wash painted with subtle red and black "
+        "washes, worn but clean. A plain long sword is strapped diagonally across his back, "
+        "hilt rising above the right shoulder. Both hands are raised in front of the chest "
+        "in a formal hand seal, fingers touching, palms slightly apart. No hat, no jewellery, "
+        "no ornaments. Full figure clearly separated from the flat green background.",
+    },
+    {
+        "key": "nv_ta_tu_cam_dau",
+        "name": "Avatar Tà tu cầm đầu — trận Tà tu",
+        "ratio": "3:4 dọc (900×1200)",
+        "file": "nv_ta_tu_cam_dau.png",
+        "luon_hien": True,
+        "use": "Avatar cắt sát người cho trận c2_p10. Nền xanh để tách thành PNG trong suốt.",
+        "prompt": STYLE_MAU_TRONG + " "
+        "Three-quarter body portrait, from the top of the head down to just below the knees, "
+        "front three-quarter view, standing in an aggressive stance. A cruel male rogue "
+        "cultivator of an ancient Chinese fantasy world, about 35 years old. Gaunt, hard-faced "
+        "and broad-shouldered. A long pale scar cuts across his left cheek and brow; one eye "
+        "is narrowed and cold. Black hair is messy and tied back with a dark cord. "
+        "He wears a ragged black robe with torn sleeves and a deep red inner lining, a worn "
+        "leather belt, and dark forearm wraps. A curved single-edged blade is held low in one "
+        "hand, its edge stained dark. Faint black-and-red aura and a few dry ink spatters cling "
+        "to his shoulders and blade. Ferocious, mocking expression, lips slightly parted. "
+        "No helmet, no jewellery, no ornaments. Full figure clearly separated from the flat "
+        "green background.",
+    },
+
 ]
 
 # Nhánh môn phái: mỗi đoạn một cảnh riêng (xem tools/xuong_monphai.py).
@@ -457,6 +513,8 @@ XUONG_PHAN = [
      "mota": "Ảnh mẫu và giao diện — vẽ một lần, dùng cho cả hai nhánh."},
     {"ma": "c1-mon-phai", "icon": "⛩️", "ten": "Chương 1 · Nhánh Môn phái",
      "mota": "Tân xá đêm, ngọc cốt, Tuyết Cơ."},
+    {"ma": "c2-tran-ta-tu", "icon": "⚔️", "ten": "Chương 2 · Trận Tà tu",
+     "mota": "Avatar cắt sát người cho trận c2_p10."},
 ]
 
 # Nhóm cảnh theo thứ tự truyện. `keys` = ảnh của nhóm; `mau` = ảnh mẫu cần
@@ -469,7 +527,12 @@ NHOM_CANH = [
      "keys": ["bg-main", "panel-character", "panel-story", "avatar-ring",
               "btn-choice", "seal", "divider-ink"],
      "mau": []},
-    ] + MP.NHOM_CANH
+    ] + MP.NHOM_CANH + [
+    {"ma": "g-c2-tran-ta-tu", "phan": "c2-tran-ta-tu", "ten": "Trận Tà tu — avatar",
+     "mota": "Hai avatar cắt sát người, nền xanh để tách thành PNG trong suốt.",
+     "keys": ["nv_nguoi_choi_tran", "nv_ta_tu_cam_dau"],
+     "mau": []},
+]
 
 # Xưởng chỉ được hiện cảnh còn thật trong truyện. Truyện đổi thì Xưởng đổi theo,
 # không để lại thẻ mồ côi khi một nhánh truyện bị xoá.
@@ -491,11 +554,12 @@ def _anh_va_doan_dang_dung():
 _ANH_DANG_DUNG, _DOAN_DANG_DUNG = _anh_va_doan_dang_dung()
 _UI_KEYS = {"bg-main", "panel-character", "panel-story", "avatar-ring",
             "btn-choice", "seal", "divider-ink"}
+_LUON_HIEN = {a["key"] for a in ASSETS if a.get("luon_hien")}
 
 def _loc_nhom(n):
     if n["phan"] == "chung":
         return n
-    keys = [k for k in n["keys"] if k in _ANH_DANG_DUNG]
+    keys = [k for k in n["keys"] if k in _ANH_DANG_DUNG or k in _LUON_HIEN]
     if not keys:
         return None
     return {**n, "keys": keys}
@@ -506,8 +570,11 @@ NHOM_CUA_ANH = {k: v for k, v in NHOM_CUA_ANH.items()
                 if k in _UI_KEYS or k in _ANH_DANG_DUNG}
 DOAN_CUA_ANH = {k: [d for d in v if d in _DOAN_DANG_DUNG]
                 for k, v in DOAN_CUA_ANH.items() if k in _ANH_DANG_DUNG}
+for _k in ("nv_nguoi_choi_tran", "nv_ta_tu_cam_dau"):
+    DOAN_CUA_ANH[_k] = ["c2_p10"]
 ASSETS[:] = [a for a in ASSETS
-             if a["key"] in _UI_KEYS or a.get("nhom") == "mau" or a["key"] in _ANH_DANG_DUNG]
+             if a["key"] in _UI_KEYS or a.get("nhom") == "mau"
+             or a["key"] in _ANH_DANG_DUNG or a["key"] in _LUON_HIEN]
 if any(a["key"] == "nv_han_lap_gap" for a in ASSETS):
     ANH_MAU_TEN["nv_han_lap_gap"] = "Hàn Lập"
 

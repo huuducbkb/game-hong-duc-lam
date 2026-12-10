@@ -652,6 +652,9 @@ for _f in ("game/chapters/chuong1.json", "game/chapters/chuong2.json"):
             _a = (_x.get("hinh_anh") or {}).get("anh")
             if _a:
                 _anh_truyen.add(os.path.splitext(os.path.basename(_a))[0])
+# Avatar trận đang chờ ảnh: cố ý hiện sớm để người dùng tạo ảnh, chưa gắn vào
+# đoạn truyện nên không nằm trong _anh_truyen.
+_luon_hien = {a["key"] for a in _TS.ASSETS if a.get("luon_hien")}
 _old_audio = {
     "cho_01", "cho_02", "cho_03", "tran_lua", "tran_lua_2", "tran_lua_3",
     "tran_lua_2_hoi", "tran_lua_3_hoi", "duong_mon_nui", "mieu_hoang",
@@ -675,7 +678,7 @@ check("Xưởng ảnh không còn mã tán tu",
       sorted({k for n in _TS.NHOM_CANH for k in n["keys"]} & _old_anh), [])
 check("Xưởng ảnh chỉ còn ảnh có trong truyện",
       sorted({k for n in _TS.NHOM_CANH if n["phan"] != "chung" for k in n["keys"]}
-             - _anh_truyen), [])
+             - _anh_truyen - _luon_hien), [])
 check("Xưởng âm thanh không còn cảnh tán tu",
       [c["ma"] for c in _A.CANH if c["ma"] in _old_audio], [])
 import prompt_am as _P
