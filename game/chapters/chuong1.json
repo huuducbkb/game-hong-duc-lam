@@ -1016,15 +1016,29 @@
     },
     {
       "id": "c1_p15e",
-    "hoi": "Thân",
-    "boi_canh": "Nhà kho – nín thở chờ trận lắng",
-    "hinh_anh": {"tags": ["nhà kho", "bóng tối", "ẩn nấp", "tuyết cơ"]},
-    "ke": "Vừa lách được vào nhà kho tối om, ta lập tức chui tọt ra sau mấy thùng gỗ mục, co người nín chặt hơi thở. Ngoài sân, tiếng bước chân rầm rập kéo tới sát vách ván kèm ánh đuốc lập lòe hắt qua khe cửa gỗ.\n\n*“Lục kỹ quanh nhà kho! Bang chủ vừa nổi trận lôi đình, đừng để thằng ranh dám gọi thẳng tên ngài chạy thoát!”* — giọng tên đầu mục gầm lên đầy giận dữ. Lưỡi đao gõ cạch cạch vào cánh cửa kho ngay bên ngoài khiến tim ta đập thình thịch trong lồng ngực.\n\n*“Khá lắm,”* — Tuyết Cơ khẽ cười trong thức hải, giọng ngọt mà mỉa nhẹ — *“Vừa nãy còn quát lớn như anh hùng, chớp mắt đã rúc vào góc tối như chuột. Nhưng không sao — giữa đêm loạn lạc này, kẻ hèn mà sống sót mới là kẻ thắng.”*\n\nTa cắn chặt môi chịu nhục, nằm im bất động trong mùi bụi mốc suốt nửa đêm cho tới khi tiếng chém giết bên ngoài thưa dần, đám Dã Lang Bang rút khỏi cổng đông mới dám lần mò bước ra.",
-    "lua_chon": [{"chu": "Lết ra khỏi chỗ nấp lúc trời gần sáng", "den": "c1_p16"}],
-    "npc": ["Tuyết Cơ"]
-  },
-  {
-    "id": "c1_p16",
+      "hoi": "Thân",
+      "boi_canh": "Nhà kho – nín thở chờ trận lắng",
+      "hinh_anh": {
+        "tags": [
+          "nhà kho",
+          "bóng tối",
+          "ẩn nấp",
+          "tuyết cơ"
+        ]
+      },
+      "ke": "Vừa lách được vào nhà kho tối om, ta lập tức chui tọt ra sau mấy thùng gỗ mục, co người nín chặt hơi thở. Ngoài sân, tiếng bước chân rầm rập kéo tới sát vách ván kèm ánh đuốc lập lòe hắt qua khe cửa gỗ.\n\n*“Lục kỹ quanh nhà kho! Bang chủ vừa nổi trận lôi đình, đừng để thằng ranh dám gọi thẳng tên ngài chạy thoát!”* — giọng tên đầu mục gầm lên đầy giận dữ. Lưỡi đao gõ cạch cạch vào cánh cửa kho ngay bên ngoài khiến tim ta đập thình thịch trong lồng ngực.\n\n*“Khá lắm,”* — Tuyết Cơ khẽ cười trong thức hải, giọng ngọt mà mỉa nhẹ — *“Vừa nãy còn quát lớn như anh hùng, chớp mắt đã rúc vào góc tối như chuột. Nhưng không sao — giữa đêm loạn lạc này, kẻ hèn mà sống sót mới là kẻ thắng.”*\n\nTa cắn chặt môi chịu nhục, nằm im bất động trong mùi bụi mốc suốt nửa đêm cho tới khi tiếng chém giết bên ngoài thưa dần, đám Dã Lang Bang rút khỏi cổng đông mới dám lần mò bước ra.",
+      "lua_chon": [
+        {
+          "chu": "Lết ra khỏi chỗ nấp lúc trời gần sáng",
+          "den": "c1_p16"
+        }
+      ],
+      "npc": [
+        "Tuyết Cơ"
+      ]
+    },
+    {
+      "id": "c1_p16",
       "hoi": "Thân",
       "boi_canh": "Sau trận — giữa đống đổ nát",
       "hinh_anh": {
