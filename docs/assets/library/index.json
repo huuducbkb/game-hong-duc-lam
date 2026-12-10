@@ -744,6 +744,21 @@
         "người",
         "cho"
       ],
+      "dung_o": []
+    },
+    "bc_c2_p10_tran_a.jpg": {
+      "loai": "boi_canh",
+      "mo_ta": "Phương án A cho trận c2_p10: cảnh rộng, thấy toàn thân và nền đất, hai người nhỏ hơn khung. Dùng làm nền Cách 3; tên, máu và nút là lớp chữ riêng.",
+      "tags": [
+        "cảnh",
+        "rộng",
+        "toàn",
+        "thân",
+        "phương",
+        "án",
+        "cho",
+        "trận"
+      ],
       "dung_o": [
         "c2_p10"
       ]
