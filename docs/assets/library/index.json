@@ -729,6 +729,21 @@
         "người",
         "cho"
       ],
+      "dung_o": []
+    },
+    "nv_ta_tu_cam_dau.png": {
+      "loai": "nhan_vat",
+      "mo_ta": "Avatar cắt sát người cho trận c2_p10. Nền xanh để tách thành PNG trong suốt.",
+      "tags": [
+        "trận",
+        "tà",
+        "tu",
+        "avatar",
+        "cắt",
+        "sát",
+        "người",
+        "cho"
+      ],
       "dung_o": [
         "c2_p10"
       ]
