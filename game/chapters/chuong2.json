@@ -14,6 +14,7 @@
       "hoi": "Mở",
       "boi_canh": "Tân xá Thất Huyền Môn – mưa phùn sau lễ tang",
       "hinh_anh": {
+        "anh": "bc_c2_p01_roi_mon.jpg",
         "tags": [
           "tân xá",
           "mưa phùn",
@@ -41,6 +42,7 @@
       "hoi": "Mở",
       "boi_canh": "Miếu cũ ven suối – đêm gió núi",
       "hinh_anh": {
+        "anh": "bc_c2_p02_mieu_hoang.jpg",
         "tags": [
           "miếu hoang",
           "đêm",
@@ -80,6 +82,7 @@
       "hoi": "Mở",
       "boi_canh": "Miếu cũ – ánh trăng và luồng khí giao hòa",
       "hinh_anh": {
+        "anh": "bc_c2_p02a_song_tu.jpg",
         "tags": [
           "song tu",
           "ánh trăng",
@@ -105,6 +108,7 @@
       "hoi": "Mở",
       "boi_canh": "Miếu cũ – bình minh se lạnh",
       "hinh_anh": {
+        "anh": "bc_c2_p02b_binh_minh.jpg",
         "tags": [
           "bình minh",
           "miếu hoang",
@@ -129,6 +133,7 @@
       "hoi": "Mở",
       "boi_canh": "Cửa hẻm núi Thái Nam Sơn Cốc – sương mù dày đặc",
       "hinh_anh": {
+        "anh": "bc_c2_p03_hem_nui.jpg",
         "tags": [
           "hẻm núi",
           "thái nam",
@@ -168,6 +173,7 @@
       "hoi": "Mở",
       "boi_canh": "Cửa hẻm núi Thái Nam – tách đường vào cốc",
       "hinh_anh": {
+        "anh": "bc_c2_p03a_gap_han_lap.jpg",
         "tags": [
           "hẻm núi",
           "sương mù",
@@ -192,6 +198,7 @@
       "hoi": "Mở",
       "boi_canh": "Cửa hẻm núi Thái Nam – trao đổi ngắn gọn",
       "hinh_anh": {
+        "anh": "bc_c2_p03b_hoi_tin.jpg",
         "tags": [
           "hẻm núi",
           "hàn lập",
@@ -216,6 +223,7 @@
       "hoi": "Thân",
       "boi_canh": "Quảng trường chợ phiên Thái Nam Sơn Cốc",
       "hinh_anh": {
+        "anh": "bc_c2_p04_cho_phien.jpg",
         "tags": [
           "chợ phiên",
           "tu sĩ",
@@ -238,6 +246,7 @@
       "hoi": "Thân",
       "boi_canh": "Góc trà quán rìa tây chợ phiên",
       "hinh_anh": {
+        "anh": "bc_c2_p05_tra_quan.jpg",
         "tags": [
           "trà quán",
           "tin đồn",
@@ -260,6 +269,7 @@
       "hoi": "Thân",
       "boi_canh": "Sạp đồ cũ cuối chợ – bóng nắng xế chiều",
       "hinh_anh": {
+        "anh": "bc_c2_p06_sap_co_vat.jpg",
         "tags": [
           "sạp hàng",
           "cổ vật",
@@ -301,6 +311,7 @@
       "ghi_chu": "Mua đứt đồ Hàn Lập nhắm tới, kết thù ngầm (han_lap_thu)",
       "boi_canh": "Sạp đồ cũ – ánh mắt lạnh của Hàn Lập",
       "hinh_anh": {
+        "anh": "bc_c2_p06a_tranh_doat.jpg",
         "tags": [
           "tranh đoạt",
           "hàn lập",
@@ -325,6 +336,7 @@
       "hoi": "Thân",
       "boi_canh": "Sạp đồ cũ – thế cân bằng ngầm",
       "hinh_anh": {
+        "anh": "bc_c2_p06b_giao_dich.jpg",
         "tags": [
           "giao dịch",
           "hàn lập",
@@ -349,6 +361,7 @@
       "hoi": "Thân",
       "boi_canh": "Hẻm đá vắng sau chợ phiên – bóng tối đổ xuống",
       "hinh_anh": {
+        "anh": "bc_c2_p07_phuc_kich.jpg",
         "tags": [
           "hẻm đá",
           "phục kích",
@@ -386,6 +399,7 @@
       "hoi": "Thân",
       "boi_canh": "Góc khuất sau hẻm đá – đối công trực diện",
       "hinh_anh": {
+        "anh": "bc_c2_p08a_doat_tui.jpg",
         "tags": [
           "cơ duyên",
           "túi trữ vật",
@@ -422,6 +436,7 @@
       "hoi": "Thân",
       "boi_canh": "Góc khuất sau hẻm đá – màn khói bất ngờ",
       "hinh_anh": {
+        "anh": "bc_c2_p08b_khoi_doc.jpg",
         "tags": [
           "cơ duyên",
           "thuốc khói",
@@ -458,6 +473,7 @@
       "hoi": "Thân",
       "boi_canh": "Rìa rừng thông ngoài Thái Nam Sơn Cốc – chập tối",
       "hinh_anh": {
+        "anh": "bc_c2_p09_rung_thong.jpg",
         "tags": [
           "thăng tiên lệnh",
           "rừng thông",
@@ -525,6 +541,7 @@
       "ghi_chu": "Chiến đấu phối hợp gọng kìm với Hàn Lập (Hỏa Đạn Phù) và chia túi trữ vật",
       "boi_canh": "Khe núi tối – phối hợp đánh gọng kìm",
       "hinh_anh": {
+        "anh": "bc_c2_p10a_hop_tac.jpg",
         "tags": [
           "hợp tác",
           "hàn lập",
@@ -549,6 +566,7 @@
       "hoi": "Thân",
       "boi_canh": "Khe núi tối – một mình phá vây",
       "hinh_anh": {
+        "anh": "bc_c2_p10b_doc_chien.jpg",
         "tags": [
           "độc chiến",
           "ngọc cốt",
@@ -590,6 +608,7 @@
       "hoi": "Thân",
       "boi_canh": "Khe núi tối – đòn kết liễu giữa đêm sương",
       "hinh_anh": {
+        "anh": "bc_c2_p11_thang_ta_tu.jpg",
         "tags": [
           "chiến thắng",
           "máu",
@@ -620,6 +639,7 @@
       "hoi": "Thân",
       "boi_canh": "Động phủ tạm ngoài rìa Thái Nam Sơn Cốc",
       "hinh_anh": {
+        "anh": "bc_c2_p12_dong_phu.jpg",
         "tags": [
           "động phủ",
           "tu luyện",
@@ -645,6 +665,7 @@
       "hoi": "Kết",
       "boi_canh": "Đỉnh đồi nhìn xuống Thái Nam Sơn Cốc – tảng sáng",
       "hinh_anh": {
+        "anh": "bc_c2_p13_nga_re.jpg",
         "tags": [
           "thái nam",
           "bình minh",
@@ -690,6 +711,7 @@
       "hoi": "Kết",
       "boi_canh": "Đài tiếp dẫn tông môn ngoài sơn cốc",
       "hinh_anh": {
+        "anh": "bc_c2_p14a_tong_mon.jpg",
         "tags": [
           "tông môn",
           "nhập môn",
@@ -712,6 +734,7 @@
       "hoi": "Kết",
       "boi_canh": "Đoàn tùy tùng phía sau Hoàng Phong Cốc",
       "hinh_anh": {
+        "anh": "bc_c2_p14b_hoang_phong.jpg",
         "tags": [
           "hoàng phong cốc",
           "bám theo",
@@ -734,6 +757,7 @@
       "hoi": "Kết",
       "boi_canh": "Đường mòn rừng sâu rời Thái Nam",
       "hinh_anh": {
+        "anh": "bc_c2_p14c_an_than.jpg",
         "tags": [
           "ẩn thân",
           "tự tu",
