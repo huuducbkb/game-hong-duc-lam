@@ -762,6 +762,30 @@
       "dung_o": [
         "c2_p10"
       ]
-    }
+    },
+"bc_c2_p01_roi_mon.jpg": {"loai": "boi_canh", "mo_ta": "Rời tân xá – mưa phùn khởi hành", "tags": ["tân xá", "mưa phùn", "khởi hành"], "dung_o": ["c2_p01"]},
+"bc_c2_p02_mieu_hoang.jpg": {"loai": "boi_canh", "mo_ta": "Miếu hoang – đêm trăng ngọc cốt", "tags": ["miếu hoang", "đêm", "ngọc cốt"], "dung_o": ["c2_p02"]},
+"bc_c2_p02a_song_tu.jpg": {"loai": "boi_canh", "mo_ta": "Miếu hoang – song tu dưới ánh trăng", "tags": ["song tu", "ánh trăng", "tuyết cơ"], "dung_o": ["c2_p02a"]},
+"bc_c2_p02b_binh_minh.jpg": {"loai": "boi_canh", "mo_ta": "Bình minh – kiểm tra hành trang", "tags": ["bình minh", "miếu hoang", "cảnh giác"], "dung_o": ["c2_p02b"]},
+"bc_c2_p03_hem_nui.jpg": {"loai": "boi_canh", "mo_ta": "Hẻm núi sương mù – hướng Thái Nam", "tags": ["hẻm núi", "thái nam", "sương mù"], "dung_o": ["c2_p03"]},
+"bc_c2_p03a_gap_han_lap.jpg": {"loai": "boi_canh", "mo_ta": "Hẻm núi – chạm mặt Hàn Lập", "tags": ["hẻm núi", "hàn lập", "sương mù"], "dung_o": ["c2_p03a"]},
+"bc_c2_p03b_hoi_tin.jpg": {"loai": "boi_canh", "mo_ta": "Vách đá – trao đổi tin tức", "tags": ["hẻm núi", "hàn lập", "tin tức"], "dung_o": ["c2_p03b"]},
+"bc_c2_p04_cho_phien.jpg": {"loai": "boi_canh", "mo_ta": "Chợ phiên Thái Nam – tấp nập tu sĩ", "tags": ["chợ phiên", "tu sĩ", "linh thạch"], "dung_o": ["c2_p04"]},
+"bc_c2_p05_tra_quan.jpg": {"loai": "boi_canh", "mo_ta": "Trà quán – nghe tin Thăng Tiên Lệnh", "tags": ["trà quán", "tin đồn", "tu sĩ"], "dung_o": ["c2_p05"]},
+"bc_c2_p06_sap_co_vat.jpg": {"loai": "boi_canh", "mo_ta": "Sạp cổ vật – món đồ cũ kỹ", "tags": ["sạp hàng", "cổ vật", "hàn lập"], "dung_o": ["c2_p06"]},
+"bc_c2_p06a_tranh_doat.jpg": {"loai": "boi_canh", "mo_ta": "Sạp hàng – căng thẳng tranh đoạt", "tags": ["tranh đoạt", "hàn lập", "đối địch"], "dung_o": ["c2_p06a"]},
+"bc_c2_p06b_giao_dich.jpg": {"loai": "boi_canh", "mo_ta": "Sạp hàng – giao dịch giữ hòa khí", "tags": ["giao dịch", "hàn lập", "cân bằng"], "dung_o": ["c2_p06b"]},
+"bc_c2_p07_phuc_kich.jpg": {"loai": "boi_canh", "mo_ta": "Hẻm đá – bị phục kích", "tags": ["hẻm đá", "phục kích", "chiến đấu"], "dung_o": ["c2_p07"]},
+"bc_c2_p08a_doat_tui.jpg": {"loai": "boi_canh", "mo_ta": "Hẻm đá – hạ địch đoạt túi trữ vật", "tags": ["chiến đấu", "túi trữ vật", "linh thạch"], "dung_o": ["c2_p08a"]},
+"bc_c2_p08b_khoi_doc.jpg": {"loai": "boi_canh", "mo_ta": "Hẻm đá – tung khói mù thoát thân", "tags": ["thuốc khói", "túi trữ vật", "thoát thân"], "dung_o": ["c2_p08b"]},
+"bc_c2_p09_rung_thong.jpg": {"loai": "boi_canh", "mo_ta": "Rừng thông – sát khí rình rập", "tags": ["thăng tiên lệnh", "rừng thông", "nguy hiểm"], "dung_o": ["c2_p09"]},
+"bc_c2_p10a_hop_tac.jpg": {"loai": "boi_canh", "mo_ta": "Khe núi – kề vai cùng Hàn Lập", "tags": ["hợp tác", "hàn lập", "chiến đấu"], "dung_o": ["c2_p10a"]},
+"bc_c2_p10b_doc_chien.jpg": {"loai": "boi_canh", "mo_ta": "Khe núi – độc chiến ngọc cốt phát quang", "tags": ["độc chiến", "ngọc cốt", "tuyết cơ"], "dung_o": ["c2_p10b"]},
+"bc_c2_p11_thang_ta_tu.jpg": {"loai": "boi_canh", "mo_ta": "Khe núi – toàn thắng thu chiến lợi phẩm", "tags": ["chiến thắng", "ngọc cốt", "tuyết cơ"], "dung_o": ["c2_p11"]},
+"bc_c2_p12_dong_phu.jpg": {"loai": "boi_canh", "mo_ta": "Động phủ – bế quan tu luyện", "tags": ["động phủ", "tu luyện", "tuyết cơ"], "dung_o": ["c2_p12"]},
+"bc_c2_p13_nga_re.jpg": {"loai": "boi_canh", "mo_ta": "Thái Nam – bình minh trước ngã rẽ", "tags": ["thái nam", "bình minh", "ngã rẽ"], "dung_o": ["c2_p13"]},
+"bc_c2_p14a_tong_mon.jpg": {"loai": "boi_canh", "mo_ta": "Sơn môn – bái nhập tông phái", "tags": ["tông môn", "nhập môn", "kết chương"], "dung_o": ["c2_p14a"]},
+"bc_c2_p14b_hoang_phong.jpg": {"loai": "boi_canh", "mo_ta": "Hoàng Phong Cốc – bám theo dấu vết", "tags": ["hoàng phong cốc", "bám theo", "kết chương"], "dung_o": ["c2_p14b"]},
+"bc_c2_p14c_an_than.jpg": {"loai": "boi_canh", "mo_ta": "Rừng sâu – ẩn thân tự tu", "tags": ["ẩn thân", "tự tu", "kết chương"], "dung_o": ["c2_p14c"]}
   }
 }
