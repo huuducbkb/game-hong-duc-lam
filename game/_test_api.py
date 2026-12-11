@@ -642,20 +642,6 @@ check("mọi prompt ảnh đều cấm chữ",
       [a["key"] for a in _TS.ASSETS
        if a["key"] != "seal" and "no text" not in a["prompt"].lower()], [])
 
-# Tranh liền Cách 3: chỉ giữ phương án A đã chốt.
-_tran_a = next((a for a in _TS.ASSETS if a["key"] == "bc_c2_p10_tran_a"), None)
-check("có prompt tranh liền A", bool(_tran_a), True)
-check("không còn prompt tranh liền B",
-      any(a["key"] == "bc_c2_p10_tran_b" for a in _TS.ASSETS), False)
-check("tranh liền A đúng 3:4 dọc", (_tran_a or {}).get("ratio"), "3:4 dọc (900×1200)")
-check("tranh liền A tả cả hai nhân vật toàn thân",
-      all(x in (_tran_a or {}).get("prompt", "") for x in ("LEFT FIGURE", "RIGHT FIGURE", "FULL BODY")), True)
-_tran_nhom = _TS.nhom_canh("g-c2-tran-lien")
-check("nhóm tranh liền đính kèm 2 avatar",
-      _tran_nhom.get("mau"), ["nv_nguoi_choi_tran", "nv_ta_tu_cam_dau"])
-check("nhóm tranh liền chỉ còn phương án A",
-      _tran_nhom.get("keys"), ["bc_c2_p10_tran_a"])
-
 print("\n=== X. Xưởng chỉ còn cảnh còn thật trong truyện ===")
 import du_lieu_am as _A
 _anh_truyen = set()
@@ -725,8 +711,7 @@ else:
     _id2 = {x["id"] for x in _ch2["doan"]}
     _canh2 = {k: v for k, v in _TS.DOAN_CUA_ANH.items()
               if any(d.startswith("c2_") for d in v)
-              and not k.startswith("bc_c2_p10_tran")
-              and k not in {"nv_nguoi_choi_tran", "nv_ta_tu_cam_dau"}}
+              }
     _da_co_canh = {d for v in _canh2.values() for d in v}
     check("mọi cảnh Chương 2 trỏ tới đoạn có thật", sorted(_da_co_canh - _id2), [])
     check("mỗi đoạn Chương 2 chỉ có một cảnh",

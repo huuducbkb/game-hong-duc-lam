@@ -6,6 +6,28 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-11 · Bỏ mục "Trận Tà tu" khỏi Xưởng (giữ ảnh cho màn trận)
+
+Mục này là bản thử "Cách 3" (avatar + tranh liền) nhưng vẫn nằm trong Xưởng dù
+truyện đã đổi. Sếp chốt xoá khỏi Xưởng, **giữ 3 file ảnh** vì `docs/play.html`
+đang dùng 2 avatar làm chân dung hai bên trong màn trận.
+
+### Đã sửa
+
+- `tools_server.py` — xoá phần `c2-tran-ta-tu`, 2 nhóm cảnh, 3 asset, 2 dòng
+  `ANH_MAU_TEN` và đoạn đặc cách `DOAN_CUA_ANH[...] = ["c2_p10"]`.
+- `game/_test_api.py` — xoá 4 phép kiểm riêng và 2 ngoại lệ ở phép kiểm cảnh
+  Chương 2.
+- Xoá `docs/game/tran-demo.html`.
+- Sinh lại `docs/xuong/index.html`.
+
+### Đo
+
+- `ASSETS`: **55 → 52**; `XUONG_PHAN` còn **2** phần (dùng chung, Chương 1).
+- Trang Xưởng: **0** chuỗi "Trận Tà tu".
+- `node game/_test_engine.js`: **326 đạt, 0 hỏng**.
+- `python3 game/_test_api.py` (server chạy): **534 đạt, 0 hỏng**.
+
 ## 2026-12-11 · Xưởng: chọn file → 1 nút → tự gửi (bỏ Issue, bỏ Release)
 
 Sếp chốt: upload trực tiếp bằng GitHub API, **một token chung** cho cả ba xưởng,

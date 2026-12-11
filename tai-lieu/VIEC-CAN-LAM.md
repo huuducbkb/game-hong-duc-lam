@@ -2,7 +2,20 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-07** (động phủ mở ngay đầu Chương 2 · Đả tọa 1 ngày · Đi chợ 0 ngày · hiện mã đoạn cuối truyện)
+> Cập nhật lần cuối: **2026-12-11** (bỏ mục "Trận Tà tu" khỏi Xưởng · gửi ảnh/tiếng/video trực tiếp từ Xưởng)
+
+## ✅ XONG 2026-12-11 — Bỏ hẳn mục "Trận Tà tu" khỏi Xưởng
+
+- [x] `tools_server.py` — xoá phần `c2-tran-ta-tu`, 2 nhóm cảnh
+      (`g-c2-tran-ta-tu`, `g-c2-tran-lien`), 3 asset (2 avatar + tranh liền A),
+      2 dòng tên ảnh mẫu và đoạn đặc cách gán `c2_p10`.
+- [x] `game/_test_api.py` — xoá 4 phép kiểm của mục này và 2 ngoại lệ trong
+      phép kiểm cảnh Chương 2.
+- [x] Xoá `docs/game/tran-demo.html` (trang demo chết, không link ở đâu).
+- [x] **Giữ** 3 file ảnh trong `docs/assets/scene/` và code màn trận trong
+      `docs/play.html` — game vẫn dùng 2 avatar làm chân dung hai bên.
+- [x] Sinh lại `docs/xuong/index.html`: **0** chữ "Trận Tà tu".
+- [x] Test: JS **326/326**, API **534/534**.
 
 ## ✅ XONG 2026-12-07 — Hiện mã đoạn cuối mỗi đoạn truyện
 
