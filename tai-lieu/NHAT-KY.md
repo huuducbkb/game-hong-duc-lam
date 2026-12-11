@@ -6,6 +6,28 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-11 · Xuất bản gộp prompt ra .txt (dán một lần vào chat AI)
+
+Boba (chat AI tạo ảnh) chỉ đọc được tệp do người dùng gửi vào chat, không đọc được
+ô textarea trên trang. Nên bản gộp prompt phải có tệp thật để tải về.
+
+### Đã đổi
+
+- `tools/build_xuong.py` — thêm `TEN_TXT_GOP`, `xuat_txt_gop()`; `build_va_ghi()`
+  ghi `docs/xuong/txt/c1-nguyen-van-tung-anh.txt` và `c2-nguyen-van-tung-anh.txt`
+  (đúng nội dung `build_gop_prompt_phan`, không chép tay). Thêm 2 link tải trong mục
+  "Cách làm — 2 bước".
+
+### Đo
+
+- `c1-…txt`: 23.917 ký tự, **42** mục đánh số, 42 tên tệp khác nhau.
+- `c2-…txt`: 18.082 ký tự, **25** mục đánh số, 25 tên tệp khác nhau.
+- Tổng 67 prompt, khớp 42 C1 + 25 C2 mà Boba đếm.
+- Ảnh tham chiếu Boba xin đều trả 200: `nv_chinh_mau.jpg` 119.714 B ·
+  `nv_tuyet_co.jpg` 162.083 B · `nv_han_lap_gap.jpg` 188.113 B.
+- Trạng thái thật: **Chương 1 đã có 42/42**, Chương 2 **0/25**. Vẽ lại cả 67 sẽ
+  ghi đè 42 ảnh C1 đã xong → chỉ nên nhờ vẽ 25 ảnh Chương 2.
+
 ## 2026-12-11 · Vá lỗi nút 🔄 Kiểm tra trong thẻ ảnh mẫu
 
 Sếp bấm Kiểm tra ở thẻ "Nhân vật chính" thì trang báo

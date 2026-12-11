@@ -2,9 +2,20 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-11** (ảnh mẫu còn 4 + prompt vẽ lại + nút lên/xuống đầu trang · Chương 2 đủ 25 cảnh)
+> Cập nhật lần cuối: **2026-12-11** (xuất bản gộp prompt ra .txt cho chat AI · ảnh mẫu còn 4 · Chương 2 đủ 25 cảnh)
 
-## 🔴 ĐANG LÀM — Vẽ 4 ảnh mẫu mới, rồi vẽ 25 ảnh cảnh Chương 2
+## 🔴 ĐANG LÀM — Vẽ 25 ảnh Chương 2 (Boba hoặc AI khác)
+
+- [x] Xuất bản gộp prompt ra tệp thật để dán vào chat AI:
+      `docs/xuong/txt/c1-nguyen-van-tung-anh.txt` (42 prompt) và
+      `docs/xuong/txt/c2-nguyen-van-tung-anh.txt` (25 prompt). Sinh tự động trong
+      `build_va_ghi()` nên không bị cũ.
+- [ ] **Chỉ nhờ vẽ 25 ảnh Chương 2** — Chương 1 đã có đủ 42/42, vẽ lại là ghi đè ảnh tốt.
+- [ ] 3 ảnh tham chiếu để đính kèm: `nv_chinh_mau.jpg`, `nv_tuyet_co.jpg`, `nv_han_lap_gap.jpg`
+      (cả 3 trả 200 trên GitHub Pages).
+- **Lệnh đo:** `grep -c "^[0-9]\+\. " docs/xuong/txt/c2-nguyen-van-tung-anh.txt` phải ra **25**.
+
+## 🔴 ĐANG LÀM — Vẽ 4 ảnh mẫu mới
 
 - [x] Ảnh mẫu còn **4**: người chơi, Hàn Lập, Tuyết Cơ, Ngọc cốt (xoá Hùng Bá, Mạc Đại Phu).
 - [x] Mỗi ảnh mẫu có **prompt vẽ lại** + **ô gửi ảnh mới** ngay trong thẻ.

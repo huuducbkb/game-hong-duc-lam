@@ -1,0 +1,136 @@
+TASK: Create 42 images for a Vietnamese cultivation game named "Hồng Đức Tu Tiên Lộ" — toàn bộ phần Chương 1 · Nhánh Môn phái.
+Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own aspect ratio.
+If you cannot finish them all in one reply, make as many as you can and then stop; I will reply "tiếp tục" to get the next batch.
+
+ATTACHED REFERENCE IMAGE(S): I am attaching 3 reference images — Nhân vật chính, Tuyết Cơ, Hàn Lập.
+Every figure in EVERY image below must keep the SAME face, hair, clothing and colours as the attached reference(s). Only the pose, expression, camera angle, lighting and background may change. Do not redesign the character.
+
+SHARED ART STYLE (apply to EVERY image): Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with generous empty negative space (liubai). CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, well-defined edges. Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood spatter. Never bright, never saturated, never a full-colour painting: most of the image must remain black ink and bare paper.
+
+TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo in ANY image.
+
+1. bc_tan_xa_sang.jpg — 3:4 dọc (900×1200) — Tân xá — sáng, thức giấc  · dùng ở: c1_p01
+   A simple communal sleeping quarters in an ancient Chinese martial sect at early morning, seen from inside. A low wooden sleeping platform with thin rolled bedding just vacated, a small paper window letting in pale dawn light, a plain low table with a bowl, bare timber walls, dust motes floating in the light shaft. Beyond the door a courtyard and distant training sounds implied by a few dry ink strokes. Composition keeps the center low and calm for game text. Waking, disoriented, a new day.
+
+2. bc_san_tap_ngay.jpg — 3:4 dọc (900×1200) — Sân tập — giữa ngày  · dùng ở: c1_p02
+   A wide earthen training ground of an ancient Chinese martial sect at midday, seen at eye level. Flat packed earth, blue sect banners on poles at both sides, rows of disciples practising staff and fist forms, each drawn with a clear readable silhouette and a simple readable face, dust and heat haze in the air. In one corner a thin plain-robed youth practises alone, small in the frame. Composition keeps the upper third calm for game text. Hot, crowded, disciplined.
+
+3. bc_san_tap_chen_ep.jpg — 3:4 dọc (900×1200) — Sân tập — bị chèn ép  · dùng ở: c1_p03
+   The same earthen training ground, close view: a thin young disciple in coarse patched robes has stumbled and fallen back onto the ground, a wooden staff thrown aside, while a burly sneering senior disciple stands over him and jeers, a few other disciples laughing behind. Faces drawn with clear readable features and simple solid shapes. Harsh midday light, dust kicked up. Composition keeps one side calm for game text. Humiliating, tense.
+
+4. bc_san_sau_luyen_dem.jpg — 3:4 dọc (900×1200) — Sân sau — luyện lén trong đêm  · dùng ở: c1_p03b
+   A hidden back courtyard of an ancient Chinese martial sect at night, seen at eye level. An old gnarled tree, a low stone wall, frost on the ground, a thin sickle moon. In the middle a lone young disciple in patched robes practises a fist form alone by moonlight, sleeves rolled, breath visible in the cold. Deep quiet, long shadows. Composition keeps the upper part dark and calm for game text. Solitary, stubborn.
+
+5. bc_san_tap_cai_lai.jpg — 3:4 dọc (900×1200) — Sân tập — cãi lại  · dùng ở: c1_p03c
+   The training ground seen close and low: a thin young disciple sits fallen on the packed earth, blood at the corner of his mouth, head raised defiantly, while a burly senior disciple turns away in anger, a crowd of silent disciples watching. Faces simple but clearly drawn. Harsh light, dust. Composition keeps one side calm for game text. Defiant, painful, a flicker of respect.
+
+6. bc_san_sau_anh_sang.jpg — 3:4 dọc (900×1200) — Sân sau — ánh sáng lạ dưới gốc cổ thụ  · dùng ở: c1_p03d
+   A moonlit back courtyard of an ancient martial sect, close on the base of an old tree. A thin young disciple kneels in the dirt, hands just parted the leaf mould, and from the exposed roots a faint cold blue-white glow seeps up between his fingers. Night mist, deep shadow all around. Composition keeps the upper part dark for game text. Secret, uncanny, a fateful discovery.
+
+7. bc_san_sau_chon_lai.jpg — 3:4 dọc (900×1200) — Sân sau — chôn trả lại  · dùng ở: c1_p03e
+   The same moonlit back courtyard: the thin young disciple kneels pressing earth back over the roots with trembling hands, the faint blue glow already gone, only loose leaf mould scattered around. He looks back over his shoulder towards the dark quarters. Deep night, cold mist. Composition keeps the upper part dark and calm for game text. Uneasy, torn.
+
+8. bc_vuon_thuoc_gap.jpg — 3:4 dọc (900×1200) — Vườn thuốc — gặp Mạc Đại Phu  · dùng ở: c1_p04
+   A quiet herb garden behind an ancient Chinese martial sect in soft daylight, seen at eye level. Neat beds of medicinal plants, a low wooden fence, drying bundles of herbs hung on a rack, mist over the far hill. At one corner an old grey-robed physician sits sorting herbs with slow sure hands, looking up at a thin young disciple who stands before him. Faces simple but clearly drawn. Composition keeps the upper third calm for game text. Calm, watchful.
+
+9. bc_vuon_thuoc_hoi.jpg — 3:4 dọc (900×1200) — Vườn thuốc — hỏi thẳng  · dùng ở: c1_p04a
+   Close view in a herb garden: the old grey-robed physician pauses in his work, a bundle of herbs in his hands, and studies the thin young disciple standing before him with a long, deep, unreadable gaze; the youth waits, tense. Herb bundles and low beds around them, soft daylight. Composition keeps one side calm for game text. Probing, quiet tension.
+
+10. bc_vuon_thuoc_im.jpg — 3:4 dọc (900×1200) — Vườn thuốc — im lặng  · dùng ở: c1_p04b
+   Herb garden, closer: the thin young disciple bows his head and says nothing, while the old physician gives a small satisfied nod and bends back to binding his herbs; the youth then crouches to help pick leaves. Soft daylight, bundles of drying herbs. Composition keeps one side calm for game text. Reserved, discreet, a silent understanding.
+
+11. bc_vuon_thuoc_ngoc.jpg — 3:4 dọc (900×1200) — Vườn thuốc — khối ngọc dưới luống cỏ  · dùng ở: c1_p06
+   Herb garden in early morning: the thin young disciple kneels among weeds, one hand frozen just above the moss where a small pale jade piece lies half-revealed, a faint cold inner glow in it; behind him the old physician bends over his herbs, apparently paying no attention. Soft mist, drying herb racks. Composition keeps one side calm for game text. Secret, uneasy.
+
+12. bc_vuon_thuoc_dem.jpg — 3:4 dọc (900×1200) — Vườn thuốc — chôn trả lại, đêm  · dùng ở: c1_p06b
+   The herb garden at dusk, then night: the thin young disciple crouches pressing earth back over a weed bed, herb bundles still hanging above, the garden empty of the old physician. Deep shadow under the racks, drifting mist. Composition keeps the upper part dark and calm for game text. Guilty, haunted.
+
+13. bc_quan_nuoc.jpg — 3:4 dọc (900×1200) — Quán nước đầu trấn — dò tin  · dùng ở: c1_p05
+   A humble wayside tea stall at the edge of an ancient Chinese mountain town, seen at eye level. A low thatched awning on rough wooden posts, a few worn benches and low tables, a steaming iron kettle on a clay stove, rows of coarse ceramic bowls. A handful of travelling men in plain robes sitting close together and talking in low voices, drawn with solid readable shapes; no faces in detail. Late-afternoon light, thin smoke from the stove, dust in the air. Composition leaves the upper third and one side calm and empty for game text. Quiet, watchful, a place where rumours change hands.
+
+14. bc_khe_nui_dem.jpg — 3:4 dọc (900×1200) — Hậu sơn — khe núi đêm  · dùng ở: c1_p05b
+   A narrow wet ravine behind an ancient Chinese mountain sect at night, seen at eye level. Grey boulders, moss-covered walls close on both sides, a low sickle moon above, thin mist. In the middle the thin young disciple crouches over a patch of freshly disturbed moss, a faint cold blue glimmer just fading in the earth. Composition keeps the upper part dark for game text. Cold, secret, tense.
+
+15. bc_khe_nui_chon.jpg — 3:4 dọc (900×1200) — Hậu sơn — chôn trả lại  · dùng ở: c1_p05c
+   The same narrow ravine at deep night: the thin young disciple kneels pressing moss and earth back into place, the glow gone, wind moving through the cleft. He looks small against the wet stone walls. Long shadows, thin mist. Composition keeps the upper part dark and calm for game text. Restless, drawn back against his will.
+
+16. vt_ngoc_cot.jpg — 1:1 vuông (1000×1000) — Ngọc cốt bí ẩn (vật phẩm cơ duyên)  · dùng ở: c1_p07
+   A single mysterious jade bone artifact resting on plain empty paper, centered, still life. A smooth pale bluish-white jade piece shaped like a slender bone or finger-bone, faintly glowing from within with a soft cold light, delicate carved cloud patterns on its surface. A few thin wisps of pale mist curling around it, tiny floating light motes. Faint reflection shadow beneath. Nothing else in the frame, generous empty space around it. Cold, mysterious, sacred.
+
+17. nv_tuyet_co.jpg — 3:4 dọc (900×1200) — Tuyết Cơ (nhân vật)  · dùng ở: c1_p08
+   Portrait of a stunningly beautiful, sensual and mysterious female cultivator of an ancient Chinese fantasy sect, upper body only, facing the viewer at a slight angle. Young woman with luminous pale jade-like skin, long black hair partly loose and partly pinned with a simple jade hairpin, a few loose strands falling across her cheek, slender willow brows, long half-lidded sultry eyes with a teasing, knowing gaze, and a faintly flirtatious half-smile. She wears flowing pale blue-and-white silk robes of thin translucent gauze that slip off one shoulder, revealing a bare collarbone, the soft curve of her neck and a hint of décolletage, the fabric clinging softly to her figure; a sheer gauze veil draping loosely around her bare arms. Faint cold mist and a subtle inner glow surround her, like a spirit sealed for ages — alluring yet dangerous and enigmatic. Background left almost empty with soft ink wash so game text can sit beside. Sensual, seductive, elegant, mysterious, ethereal.
+
+18. nv_tuyet_co_canh_giac.jpg — 3:4 dọc (900×1200) — Ngọc cốt — cảnh giác  · dùng ở: c1_p08b
+   Interior of a dim communal quarters at night: the thin young disciple holds a small glowing pale jade piece before him, his face wary and disbelieving, while a faint translucent female figure of pale blue mist hovers just above the jade, one slender hand raised towards him. Warm lamp glow, deep shadow. Composition keeps one side calm for game text. Wary, uncanny.
+
+19. nv_tuyet_co_than_phan.jpg — 3:4 dọc (900×1200) — Ngọc cốt — Tuyết Cơ giới thiệu thân phận  · dùng ở: c1_p09
+   Close night interior: a beautiful pale misty female cultivator, upper body only, half-lidded sultry eyes and a faint knowing smile, long black hair loose, pale blue-and-white gauze robes slipping off one shoulder, hovering above a small glowing jade piece held in the young disciple's hands. Cold mist, warm lamp glow. Composition keeps one side calm for game text. Alluring, mysterious.
+
+20. nv_tuyet_co_dieu_kien.jpg — 3:4 dọc (900×1200) — Ngọc cốt — điều kiện khế ước  · dùng ở: c1_p09b
+   Night interior, close on two: the pale misty female cultivator leans slightly forward with an amused, appraising look, one translucent hand raised as if stating terms, while the thin young disciple watches her with a hard, guarded face, the glowing jade between them. Cold mist, dim lamp. Composition keeps one side calm for game text. Bargaining, dangerous.
+
+21. nv_tuyet_co_do_du.jpg — 3:4 dọc (900×1200) — Ngọc cốt — khoảnh khắc do dự  · dùng ở: c1_p09c
+   Night interior: the thin young disciple stares down at the small jade piece cupped in his palm, its inner light pulsing slowly like a breath, his expression troubled and undecided; the female figure is only a faint suggestion of pale mist at the edge of the frame. Deep shadow, dim lamp. Composition keeps one side calm for game text. Hesitant, heavy with consequence.
+
+22. nv_tuyet_co_khe_uoc.jpg — 3:4 dọc (900×1200) — Ngọc cốt — ký khế ước  · dùng ở: c1_p10
+   Night interior, close on hands: the thin young disciple extends his hand, and a slender translucent female hand of pale mist rests lightly over it above the glowing jade piece; faint hair-thin light threads pass between them. A warm, quiet glow, deep shadow around. Composition keeps one side calm for game text. Solemn, binding, a pact sealed.
+
+23. bc_tan_xa_song_tu.jpg — 3:4 dọc (900×1200) — Tân xá — đêm, lần song tu đầu tiên  · dùng ở: c1_p10b
+   A dark communal quarters at night, the oil lamp just blown out. The thin young disciple sits cross-legged on the low sleeping platform, eyes closed, hands cupped over a small jade piece on his chest that glows faintly in slow even pulses, like a second heartbeat; a soft pale mist coils around his shoulders. Deep dark, one dim glow. Composition keeps the upper part dark and calm for game text. Intimate, quiet, secret.
+
+24. bc_tan_xa_dem.jpg — 3:4 dọc (900×1200) — Tân xá — đêm (phòng tu luyện)  · dùng ở: c1_p11
+   A simple communal sleeping quarters in an ancient Chinese martial sect at night, seen from inside. A low wooden sleeping platform with thin rolled bedding, a small paper-lantern window on one side, a plain low table with a bowl, bare timber walls and a beam. Cool blue night light from the window, one warm dim lamp glow, deep quiet shadow in the corners. Composition keeps the center low and calm so game text can sit above. Empty, still, faint incense smoke in the air.
+
+25. bc_tan_xa_kho_tu.jpg — 3:4 dọc (900×1200) — Tân xá — khổ tu, lần thất bại  · dùng ở: c1_p11b
+   A dark corner of communal quarters at night: the thin young disciple doubles over clutching his chest, sweat on his brow, face contorted, a small jade piece lying dim and cold beside him; the air around him faintly distorted as if stray energy scattered. Deep shadow, one dim lamp. Composition keeps the upper part dark for game text. Painful, stubborn.
+
+26. bc_tan_xa_suyt_lo.jpg — 3:4 dọc (900×1200) — Tân xá — suýt bị phát hiện  · dùng ở: c1_p11c
+   Night interior, tense: the thin young disciple lies still on the low sleeping platform pretending to sleep, a faint cold frost-like veil just fading from his skin, while a senior disciple's silhouette pauses at the open doorway with a lantern. Deep shadow, one lantern glow. Composition keeps one side dark for game text. Near-discovery, held breath.
+
+27. bc_tan_xa_dot_pha.jpg — 3:4 dọc (900×1200) — Tân xá — đột phá Luyện Khí tầng hai  · dùng ở: c1_p12
+   Communal quarters just before dawn: the thin young disciple sits straight-backed on the sleeping platform, a faint warm aura of light rising around him, the small jade piece glowing steadily at his chest; a thin sliver of pale dawn light comes through the paper window. Calm, quiet power. Composition keeps the upper part calm for game text. Breakthrough, restrained triumph.
+
+28. bc_dem_tap_kich.jpg — 3:4 dọc (900×1200) — Đêm cuối — Dã Lang Bang tập kích  · dùng ở: c1_p13
+   An ancient Chinese martial sect at night under sudden attack, seen from within the quarters: through the open door, the eastern gate is ablaze with fire, dark figures running in chaos, disciples falling, thick smoke rolling across the courtyard. The thin young disciple stands in the doorway, short blade in hand, backlit by the fire. Ember-orange accent, deep shadow. Composition keeps the upper part smoky for game text. Alarm, chaos.
+
+29. bc_cong_dong_doi_mat.jpg — 3:4 dọc (900×1200) — Cổng đông — đối mặt địch  · dùng ở: c1_p14
+   The shattered eastern gate of an ancient Chinese martial sect at night, seen at eye level from inside. The gate broken open, fallen disciples in blue robes on the blood-stained stone, raiders pouring through smoke, flames at the edges. In the foreground the thin young disciple faces a raised blade, body turned to evade. Ember-orange accent, deep shadow. Composition keeps the upper part smoky for game text. Desperate, defiant.
+
+30. bc_cong_dong_giau.jpg — 3:4 dọc (900×1200) — Cổng đông — giấu thực lực  · dùng ở: c1_p14b
+   The broken gate courtyard at night, close on the thin young disciple mid-fight: he looks like an ordinary clumsy martial disciple, plain stance, no glow, no aura, simply enduring and striking back against two raiders pressing in on him; bodies of raiders at his feet. Ember-orange firelight, smoke. Composition keeps the upper part smoky for game text. Hard, restrained, hiding his strength.
+
+31. bc_cong_dong_toan_luc.jpg — 3:4 dọc (900×1200) — Cổng đông — dùng toàn lực ngọc cốt  · dùng ở: c1_p14c
+   The broken gate courtyard at night: the thin young disciple moves with unnatural speed, a faint warm aura just visible around him, his blade a clean arc, three raiders already down; nearby disciples turn to stare at him with suspicion. Ember-orange firelight, thick smoke. Composition keeps the upper part smoky for game text. Fast, dangerous, exposed.
+
+32. bc_cong_dong_quyen.jpg — 3:4 dọc (900×1200) — Cổng đông — Thất Huyền quyền  · dùng ở: c1_p14d
+   Close night action at the broken gate: the thin young disciple in a low rooted stance of a plain martial fist form, one hand deflecting a descending blade, the other driving a straight punch into a raider's chest; precise and economical, no glow. Ember-orange firelight, dust and smoke. Composition keeps the upper part smoky for game text. Grounded, disciplined.
+
+33. bc_cong_dong_hung_ba.jpg — 3:4 dọc (900×1200) — Cổng đông — gọi tên Hùng Bá  · dùng ở: c1_p14e
+   The broken gate courtyard at night: the thin young disciple stands with head raised, shouting into the dark, while raiders before him hesitate and glance back at each other; far off in the darkness a tall broad-shouldered silhouette with a heavy blade is only a suggestion of ink. Ember-orange firelight, smoke. Composition keeps the upper part smoky for game text. Bold, a name that carries weight.
+
+34. bc_hoa_truong_cuu.jpg — 3:4 dọc (900×1200) — Hỏa trường — cứu người  · dùng ở: c1_p15
+   A burning storage yard spreading to the communal quarters at night: thick black smoke, orange flame licking the wooden buildings, embers in the air. In the middle the thin young disciple heaves a heavy fallen beam off the leg of a small crying young disciple, robes singed. Ember-orange accent, deep smoke. Composition keeps the upper part smoky for game text. Urgent, selfless.
+
+35. bc_mon_phai_tan_hoang.jpg — 3:4 dọc (900×1200) — Thất Huyền Môn — sau trận, Mạc Đại Phu cứu người  · dùng ở: c1_p16
+   The aftermath of a battle inside an ancient Chinese martial sect at first grey dawn, seen from the ruined training courtyard. A broken stone gate and a collapsed wall, splintered wooden weapon racks and fallen practice poles, torn blue banners lying in the dust, thin smoke still curling from a burnt storehouse. An old physician in a plain long robe bends over the wounded, a wooden medicine box open at his feet; a few weary disciples sit or kneel nearby, drawn with solid readable shapes and simple clear faces. Pale cold dawn light, low mist, ash on the ground. Composition keeps the center low and calm so game text can sit above. Solemn, exhausted, stubbornly unbroken.
+
+36. bc_tan_xa_nghi_dem.jpg — 3:4 dọc (900×1200) — Tân xá — một mình trong đêm  · dùng ở: c1_p16b
+   Communal quarters of an ancient Chinese martial sect just after a battle, deep night before dawn: a section of the tiled roof has collapsed, cold wind and drifting ash come through the gap, a few wounded disciples lie on the low sleeping platform in the gloom. The thin young disciple sits on the wooden doorstep with his back against a post, head tipped back, exhausted, robe torn and dirt-stained, the small jade piece faintly warm at his chest. One dim oil lamp. Composition keeps the upper third dark and empty for game text. Cold, cramped, weary, but still alert.
+
+37. nv_han_lap_gap.jpg — 3:4 dọc (900×1200) — Gặp Hàn Lập — sau trận  · dùng ở: c1_p17
+   A hidden hollow among boulders behind a mountain at grey dawn, close on two figures: a lean ordinary-featured young man in coarse undyed robes stands with his back half-turned, calm and unreadable, while the thin young disciple behind him watches tensely, one hand pressed to his chest. Cold mist, low pale light. Composition keeps one side calm for game text. Quiet, wary, fateful.
+
+38. nv_han_lap_that.jpg — 3:4 dọc (900×1200) — Hàn Lập — lời thành thật  · dùng ở: c1_p18a
+   Dawn among the boulders, close on two faces: the lean plain-robed young man looks straight at the thin disciple with cold, piercing eyes, his expression flat and dangerous, while the disciple's face is pale and strained. Cold mist, low grey light. Composition keeps one side calm for game text. Chilling, a knife's edge.
+
+39. nv_han_lap_cuoi_tru.jpg — 3:4 dọc (900×1200) — Hàn Lập — lời cười trừ  · dùng ở: c1_p18b
+   Dawn among the boulders: the thin disciple smiles awkwardly and looks away, while the lean plain-robed young man watches him with flat disbelief, quietly wiping blood from his sleeve. Cold mist, low grey light. Composition keeps one side calm for game text. A lie that fails.
+
+40. nv_han_lap_hoi_nguoc.jpg — 3:4 dọc (900×1200) — Hàn Lập — hỏi ngược  · dùng ở: c1_p18c
+   Dawn among the boulders, close on two: the thin disciple has just spoken and the lean plain-robed young man pauses for a moment, then gives a thin cold smile that is neither glad nor angry. Pale moonlight thinning into dawn, cold mist. Composition keeps one side calm for game text. Two guarded people, mirrored.
+
+41. nv_han_lap_bau_nuoc.jpg — 3:4 dọc (900×1200) — Hàn Lập — bầu nước  · dùng ở: c1_p18d
+   Dawn among the boulders: the thin disciple silently holds out a plain water gourd to the lean plain-robed young man, who looks at it with a flicker of surprise, one hand reaching to take it. Cold mist, low pale light. Composition keeps one side calm for game text. A small, unexpected kindness.
+
+42. bc_binh_minh_ngoc_cot.jpg — 3:4 dọc (900×1200) — Bình minh — ngọc cốt trong vạt áo  · dùng ở: c1_p19
+   First dawn light over the quiet back hill of an ancient Chinese martial sect, seen at eye level. Soft warm sunrise glow spreading across the sky, long pale rays through low mist, the distant roofs of the sect and mountain ridges fading into gentle haze. In the foreground, the shadowed figure of a young disciple seen from behind and to one side, worn robe torn at the hem, one hand pressed lightly to the chest where a faint warm jade-coloured glow seeps through the cloth — a small jade-bone relic hidden in the robe. Face not visible. A worn stone path and a thin bare tree by the way. Composition keeps the upper third soft and empty for game text. Quiet, guarded hope, a secret carried into the morning.

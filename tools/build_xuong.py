@@ -23,7 +23,14 @@ import tools_server as TS  # noqa: E402
 
 REPO = "huuducbkb/game-hong-duc-lam"
 OUT = os.path.join(ROOT, "docs", "xuong", "index.html")
+TXT_DIR = os.path.join(ROOT, "docs", "xuong", "txt")
 ten_sach = TS.ten_sach
+
+# Tên tệp gộp prompt, để dán một lần vào chat AI thay vì copy từng ảnh.
+TEN_TXT_GOP = {
+    "c1-mon-phai": "c1-nguyen-van-tung-anh.txt",
+    "c2-tieu-hoi": "c2-nguyen-van-tung-anh.txt",
+}
 
 
 def co_anh(a: dict) -> bool:
@@ -421,7 +428,10 @@ summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
   <ol class="steps">
     <li><b>Copy prompt</b>: bấm <b>📋 Copy</b> — có 3 mức: <b>prompt từng ảnh</b>,
         <b>prompt cả nhóm cảnh</b>, hoặc <b>prompt toàn bộ một phần</b>. Dán vào AI tạo ảnh (Gemini…).
-        Nhớ chọn đúng <b>tỷ lệ</b> ghi trên thẻ.</li>
+        Nhớ chọn đúng <b>tỷ lệ</b> ghi trên thẻ.
+        Muốn dán một lần cho cả phần thì tải sẵn:
+        <a href="txt/c1-nguyen-van-tung-anh.txt" download>Chương 1 (42 prompt)</a> ·
+        <a href="txt/c2-nguyen-van-tung-anh.txt" download>Chương 2 (25 prompt)</a>.</li>
     <li><b>Vẽ ảnh</b>: nếu thẻ ghi <b>đính kèm ảnh mẫu</b>, tải ảnh mẫu ở mục
         <a href="#thuvien">📚 Thư viện ảnh mẫu</a> và đính kèm để giữ mặt nhân vật.</li>
     <li><b>Gửi ảnh</b>: chạm ô <b>📤 Chạm để chọn ảnh</b> ngay dưới prompt, chọn ảnh
@@ -806,11 +816,24 @@ khoiTaoO();
 """
 
 
+def xuat_txt_gop() -> list:
+    """Ghi bản gộp prompt từng phần ra tệp .txt (giống hệt nội dung ô textarea)."""
+    os.makedirs(TXT_DIR, exist_ok=True)
+    ds = []
+    for ma, ten in TEN_TXT_GOP.items():
+        duong = os.path.join(TXT_DIR, ten)
+        with open(duong, "w", encoding="utf-8") as f:
+            f.write(TS.build_gop_prompt_phan(ma).rstrip() + "\n")
+        ds.append(duong)
+    return ds
+
+
 def build_va_ghi() -> str:
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     html = "\n".join(line.rstrip() for line in build().splitlines()) + "\n"
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(html)
+    xuat_txt_gop()
     return OUT
 
 
