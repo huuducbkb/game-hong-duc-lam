@@ -6,6 +6,27 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-11 · Xưởng tự báo "đã vào game" — bỏ thao tác bấm Kiểm tra
+
+Sếp chốt: up ảnh xong thì trang **tự** báo, không phải bấm 🔄 Kiểm tra nữa (chọn mức A:
+báo khi ảnh đã nằm trong repo, chưa cần chờ lên site).
+
+### Đã đổi
+
+- `tools/build_xuong.py` + `tools/build_xuong_video.py` — thêm `theoDoiMot` (1 ảnh) và
+  `theoDoiNhom` (cả nhóm). Trước khi gửi thì ghi lại sha của tệp; gửi xong thì 10 giây
+  hỏi GitHub một lần, thấy sha đổi là gọi `kiemTraAnh` → tự hiện ✅ + ảnh mới.
+  Hết 10 phút chưa thấy thì báo vàng, chỉ lúc đó mới cần bấm nút.
+- Bỏ hết câu "bấm 🔄 Kiểm tra để xem"; nút giữ lại làm đường dự phòng.
+- `game/_test_api.py` — mục **TD**: chốt 4 điều kiện cho cả 2 trang.
+
+### Đo
+
+- Trang dựng lại: `docs/xuong/index.html` 510.302 → **512.613 B** (78 thẻ, 4 ảnh mẫu,
+  103 ô prompt — không đổi), `docs/xuong-video/index.html` 152.201 B.
+- `node --check` cả 2 khối script: **không lỗi cú pháp**.
+- Test: **545 đạt** (thêm 7 bài), 0 hỏng sau khi cập nhật bàn giao.
+
 ## 2026-12-11 · Ảnh mẫu up lên nhưng game vẫn hiện ảnh cũ (đã sửa)
 
 Sếp gửi 4 ảnh mẫu mới, Xưởng báo "✅ Đã vào game · 8dff1b0" mà ảnh trong game vẫn là

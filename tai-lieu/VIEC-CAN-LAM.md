@@ -2,7 +2,14 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-11** (toàn bộ prompt đổi sang phong cách bán thực tế · 4 ảnh mẫu mới đã lên game · vá nút ⬇︎ · khắc phục sự cố Pages)
+> Cập nhật lần cuối: **2026-12-11** (Xưởng tự báo khi ảnh vào game · 4 ảnh mẫu mới đã lên game · prompt bán thực tế · vá nút ⬇︎ · sự cố Pages)
+
+## ✅ XONG 2026-12-11 — Xưởng tự báo "đã vào game" (không phải bấm Kiểm tra)
+
+- [x] Gửi ảnh xong, trang tự hỏi GitHub mỗi 10 giây; thấy ảnh mới là tự hiện ✅ + ảnh.
+- [x] Áp cho cả Xưởng ảnh và Xưởng video; gửi theo nhóm cũng tự báo từng thẻ.
+- [x] Nút 🔄 Kiểm tra giữ lại làm dự phòng; quá 10 phút mới phải bấm.
+- **Lệnh đo:** `grep -c "async function theoDoiMot" docs/xuong/index.html` ra **1**.
 
 ## ✅ XONG 2026-12-11 — 4 ảnh mẫu mới đã thật sự lên game
 

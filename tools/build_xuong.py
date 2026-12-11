@@ -718,7 +718,7 @@ async function kiemTraAnh(hop, imLang){
     const kq=await ghCommitAnh(tenFile);
     if(!kq){
       im.hidden=true; im.removeAttribute('src'); im.dataset.sha='';
-      ghHienTT(tt,'muted','⬜ Chưa có trong game. Gửi ảnh rồi bấm 🔄 Kiểm tra lại (bot cần ~1–2 phút).');
+      ghHienTT(tt,'muted','⬜ Chưa có trong game. Gửi ảnh — trang tự báo khi ảnh vào (bot cần ~1–2 phút).');
       return {co:false};
     }
     im.dataset.sha=kq.sha;
@@ -742,6 +742,49 @@ async function kiemTraAnh(hop, imLang){
   }finally{
     if(nut) nut.classList.remove('dang');
   }
+}
+
+/* ---- Tự theo dõi: gửi xong thì tự báo "đã vào game", không cần bấm ---- */
+const HAN_THEO_DOI = 10*60*1000;   // 10 phút
+
+function demGiay(bd){ return Math.round((Date.now()-bd)/1000); }
+
+async function shaTep(tenFile){
+  try{ const kq=await ghCommitAnh(tenFile); return kq?kq.sha:''; }catch(e){ return ''; }
+}
+
+async function theoDoiMot(hop, shaTruoc){
+  const tt=hop.querySelector('.gui-tt');
+  const bd=Date.now();
+  while(Date.now()-bd < HAN_THEO_DOI){
+    await new Promise(r=>setTimeout(r,10000));
+    let kq=null;
+    try{ kq=await ghCommitAnh(hop.dataset.file); }catch(e){ kq=null; }
+    if(kq && kq.sha!==shaTruoc){ await kiemTraAnh(hop,true); return true; }
+    ghHienTT(tt,'muted',`⏳ Bot đang xử lý · ${demGiay(bd)}s — trang tự báo, không cần bấm.`);
+  }
+  ghHienTT(tt,'warn','⚠️ Quá 10 phút chưa thấy cập nhật. Bấm 🔄 Kiểm tra, hoặc xem tab Actions xem bot có lỗi.');
+  return false;
+}
+
+async function theoDoiNhom(tt, hops, shasTruoc){
+  const bd=Date.now();
+  const con=new Set(hops.map(h=>h.dataset.key));
+  const theoKey={}; hops.forEach(h=>{ theoKey[h.dataset.key]=h; });
+  while(con.size && Date.now()-bd < HAN_THEO_DOI){
+    await new Promise(r=>setTimeout(r,10000));
+    for(const k of [...con]){
+      const hop=theoKey[k];
+      let kq=null;
+      try{ kq=await ghCommitAnh(hop.dataset.file); }catch(e){ kq=null; }
+      if(kq && kq.sha!==(shasTruoc[k]||'')){ con.delete(k); await kiemTraAnh(hop,true); }
+    }
+    if(con.size) ghHienTT(tt,'muted',
+      `⏳ Bot đang xử lý · ${hops.length-con.size}/${hops.length} ảnh đã vào game · ${demGiay(bd)}s`);
+  }
+  if(con.size) ghHienTT(tt,'warn',
+    `⚠️ Còn ${con.size}/${hops.length} ảnh chưa thấy cập nhật sau 10 phút — bấm 🔄 Kiểm tra ở thẻ đó.`);
+  else ghHienTT(tt,'ok',`✅ Cả ${hops.length} ảnh đã vào game.`);
 }
 
 function khoiTaoO(){
@@ -781,11 +824,13 @@ async function guiAnhMot(hop, file){
   if(!ghToken()){ ghHienTT(tt,'warn','⚠️ Chưa kết nối GitHub. Dán token ở mục 🔑 Kết nối GitHub phía trên.'); return; }
   try{
     ghHienTT(tt,'muted','Đang chuẩn bị…');
+    const shaTruoc=await shaTep(hop.dataset.file);
     const nhanh=await XG.taoNhanh();
     await XG.guiAnh(nhanh, file, key, m=>ghHienTT(tt,'muted',m));
     await XG.baoXong(nhanh,'xuong-inbox');
     const inp=hop.querySelector('.gui-file'); if(inp) inp.value='';
-    ghHienTT(tt,'ok','✅ Đã gửi ảnh. Bot xử lý 1–2 phút; bấm 🔄 Kiểm tra để xem đã vào game chưa.');
+    ghHienTT(tt,'muted','⏳ Đã gửi. Bot đang xử lý — trang tự báo khi ảnh vào game.');
+    theoDoiMot(hop, shaTruoc);
   }catch(e){ ghHienTT(tt,'warn','⚠️ '+XG.loi(e)); }
 }
 
@@ -794,6 +839,9 @@ async function guiNhom(inp, keys, ds, tt){
   if(!tt){ tt=document.createElement('div'); tt.className='gui-tt'; khu.prepend(tt); }
   if(!ghToken()){ ghHienTT(tt,'warn','⚠️ Chưa kết nối GitHub. Dán token ở mục 🔑 Kết nối GitHub phía trên.'); return; }
   try{
+    const hops=keys.map(k=>document.querySelector(`.gui-o[data-key="${k}"]`)).filter(Boolean);
+    const shasTruoc={};
+    for(const hop of hops){ shasTruoc[hop.dataset.key]=await shaTep(hop.dataset.file); }
     const nhanh=await XG.taoNhanh();
     for(let i=0;i<ds.length;i++){
       ghHienTT(tt,'muted',`Đang gửi ${i+1}/${ds.length}: <code>${keys[i]}</code>…`);
@@ -801,7 +849,8 @@ async function guiNhom(inp, keys, ds, tt){
     }
     await XG.baoXong(nhanh,'xuong-inbox');
     inp.value='';
-    ghHienTT(tt,'ok',`✅ Đã gửi ${ds.length} ảnh. Bot xử lý 1–2 phút; bấm 🔄 Kiểm tra ở từng thẻ.`);
+    ghHienTT(tt,'muted',`⏳ Đã gửi ${ds.length} ảnh. Bot đang xử lý — trang tự báo từng thẻ.`);
+    theoDoiNhom(tt, hops, shasTruoc);
   }catch(e){ ghHienTT(tt,'warn','⚠️ '+XG.loi(e)); }
 }
 

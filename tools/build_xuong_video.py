@@ -526,7 +526,7 @@ async function kiemTraAnh(hop, imLang){
     const ds=await r.json();
     if(!Array.isArray(ds) || !ds.length){
       im.hidden=true; im.removeAttribute('src');
-      ghHienTT(tt,'muted','⬜ Chưa có trên trang. Chọn ảnh để gửi, chờ ~1–2 phút rồi bấm 🔄 Kiểm tra lại.');
+      ghHienTT(tt,'muted','⬜ Chưa có trên trang. Chọn ảnh để gửi — trang tự báo khi ảnh lên (bot cần ~1–2 phút).');
       return {co:false};
     }
     const sha=ds[0].sha;
@@ -579,11 +579,13 @@ async function guiAnhMot(hop, file){
   if(!ghToken()){ XG.hienTT(tt,'warn','⚠️ Chưa kết nối GitHub. Dán token ở mục 🔑 phía trên.'); return; }
   try{
     XG.hienTT(tt,'muted','Đang chuẩn bị…');
+    const shaTruoc=await shaTep(hop.dataset.file);
     const nhanh=await XG.taoNhanh();
     await XG.guiAnh(nhanh, file, key, m=>XG.hienTT(tt,'muted',m));
     await XG.baoXong(nhanh,'xuong-inbox');
     const inp=hop.querySelector('.gui-file'); if(inp) inp.value='';
-    XG.hienTT(tt,'ok','✅ Đã gửi ảnh. Bot xử lý 1–2 phút; bấm 🔄 Kiểm tra để xem.');
+    XG.hienTT(tt,'muted','⏳ Đã gửi. Bot đang xử lý — trang tự báo khi ảnh lên trang.');
+    theoDoiMot(hop, shaTruoc);
   }catch(e){ XG.hienTT(tt,'warn','⚠️ '+XG.loi(e)); }
 }
 
@@ -592,6 +594,9 @@ async function guiNhom(inp, keys, ds, tt){
   if(!tt){ tt=document.createElement('div'); tt.className='gui-tt'; khu.prepend(tt); }
   if(!ghToken()){ XG.hienTT(tt,'warn','⚠️ Chưa kết nối GitHub. Dán token ở mục 🔑 phía trên.'); return; }
   try{
+    const hops=keys.map(k=>document.querySelector(`.gui-o[data-key="${k}"]`)).filter(Boolean);
+    const shasTruoc={};
+    for(const hop of hops){ shasTruoc[hop.dataset.key]=await shaTep(hop.dataset.file); }
     const nhanh=await XG.taoNhanh();
     for(let i=0;i<ds.length;i++){
       XG.hienTT(tt,'muted',`Đang gửi ${i+1}/${ds.length}: <code>${keys[i]}</code>…`);
@@ -599,7 +604,8 @@ async function guiNhom(inp, keys, ds, tt){
     }
     await XG.baoXong(nhanh,'xuong-inbox');
     inp.value='';
-    XG.hienTT(tt,'ok',`✅ Đã gửi ${ds.length} ảnh. Bot xử lý 1–2 phút.`);
+    XG.hienTT(tt,'muted',`⏳ Đã gửi ${ds.length} ảnh. Bot đang xử lý — trang tự báo từng thẻ.`);
+    theoDoiNhom(tt, hops, shasTruoc);
   }catch(e){ XG.hienTT(tt,'warn','⚠️ '+XG.loi(e)); }
 }
 
@@ -620,6 +626,54 @@ async function guiVideo(file){
     XG.hienTT(tt,'ok','✅ Đã gửi video. Bot ghép, nén rồi đưa vào game — chờ vài phút rồi tải lại trang.');
     const inp=document.getElementById('f-video'); if(inp) inp.value='';
   }catch(e){ XG.hienTT(tt,'warn','⚠️ '+XG.loi(e)); if(ruot) ruot.style.width='0'; }
+}
+
+/* ---- Tự theo dõi: gửi xong thì tự báo "đã lên trang", không cần bấm ---- */
+const HAN_THEO_DOI = 10*60*1000;   // 10 phút
+
+function demGiay(bd){ return Math.round((Date.now()-bd)/1000); }
+
+async function shaTep(tenFile){
+  const hd={'Accept':'application/vnd.github+json'};
+  const t=ghToken(); if(t) hd['Authorization']=`Bearer ${t}`;
+  try{
+    const r=await fetch(`https://api.github.com/repos/${GH_REPO}/commits?path=${VIDEO_DIR}${tenFile}&per_page=1`,{headers:hd});
+    if(!r.ok) return '';
+    const ds=await r.json();
+    return Array.isArray(ds)&&ds[0]?ds[0].sha:'';
+  }catch(e){ return ''; }
+}
+
+async function theoDoiMot(hop, shaTruoc){
+  const tt=hop.querySelector('.gui-tt');
+  const bd=Date.now();
+  while(Date.now()-bd < HAN_THEO_DOI){
+    await new Promise(r=>setTimeout(r,10000));
+    const sha=await shaTep(hop.dataset.file);
+    if(sha && sha!==shaTruoc){ await kiemTraAnh(hop,true); return true; }
+    XG.hienTT(tt,'muted',`⏳ Bot đang xử lý · ${demGiay(bd)}s — trang tự báo, không cần bấm.`);
+  }
+  XG.hienTT(tt,'warn','⚠️ Quá 10 phút chưa thấy cập nhật. Bấm 🔄 Kiểm tra, hoặc xem tab Actions xem bot có lỗi.');
+  return false;
+}
+
+async function theoDoiNhom(tt, hops, shasTruoc){
+  const bd=Date.now();
+  const con=new Set(hops.map(h=>h.dataset.key));
+  const theoKey={}; hops.forEach(h=>{ theoKey[h.dataset.key]=h; });
+  while(con.size && Date.now()-bd < HAN_THEO_DOI){
+    await new Promise(r=>setTimeout(r,10000));
+    for(const k of [...con]){
+      const hop=theoKey[k];
+      const sha=await shaTep(hop.dataset.file);
+      if(sha && sha!==(shasTruoc[k]||'')){ con.delete(k); await kiemTraAnh(hop,true); }
+    }
+    if(con.size) XG.hienTT(tt,'muted',
+      `⏳ Bot đang xử lý · ${hops.length-con.size}/${hops.length} ảnh đã lên trang · ${demGiay(bd)}s`);
+  }
+  if(con.size) XG.hienTT(tt,'warn',
+    `⚠️ Còn ${con.size}/${hops.length} ảnh chưa thấy cập nhật sau 10 phút — bấm 🔄 Kiểm tra ở thẻ đó.`);
+  else XG.hienTT(tt,'ok',`✅ Cả ${hops.length} ảnh đã lên trang.`);
 }
 
 function khoiTaoKiemTra(){

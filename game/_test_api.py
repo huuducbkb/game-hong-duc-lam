@@ -1589,6 +1589,15 @@ check("workflow ảnh gọi pages.yml", "gh workflow run pages.yml" in _wf, True
 check("workflow ảnh không tự deploy nữa", "\n  deploy:\n" not in _wf, True)
 check("workflow ảnh có quyền actions: write", "actions: write" in _wf, True)
 
+print("\n=== TD. Xưởng tự báo khi ảnh vào game (không phải bấm Kiểm tra) ===")
+for _ten, _duong in (("Xưởng ảnh", "docs/xuong/index.html"),
+                     ("Xưởng video", "docs/xuong-video/index.html")):
+    _h = open(os.path.join(GOC, _duong), encoding="utf-8").read()
+    check(f"{_ten}: có vòng tự theo dõi", "async function theoDoiMot" in _h, True)
+    check(f"{_ten}: gửi xong theo dõi ngay", "theoDoiMot(hop, shaTruoc)" in _h, True)
+    check(f"{_ten}: nhóm ảnh cũng tự theo dõi", "theoDoiNhom(tt, hops, shasTruoc)" in _h, True)
+    check(f"{_ten}: không bắt bấm kiểm tra nữa", "bấm 🔄 Kiểm tra để xem" in _h, False)
+
 print("\n=== CD. Chiến đấu: 4 lớp chỉ số + pháp bảo + phù lục + tà tu ===")
 
 # --- Lớp 1: sát thương có thật, không phải công thức một dòng ---
