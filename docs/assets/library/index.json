@@ -1080,6 +1080,21 @@
         "lập"
       ],
       "dung_o": []
+    },
+    "nv_tuyet_co_mau.jpg": {
+      "loai": "nhan_vat",
+      "mo_ta": "Ảnh MẪU tham chiếu — đính kèm khi vẽ ảnh cảnh có Tuyết Cơ.",
+      "tags": [
+        "đính",
+        "kèm",
+        "khi",
+        "vẽ",
+        "cảnh",
+        "có",
+        "tuyết",
+        "cơ"
+      ],
+      "dung_o": []
     }
   }
 }
