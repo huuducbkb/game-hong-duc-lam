@@ -8,6 +8,7 @@ name: Ghép video từ Xưởng
 # không bao giờ ghép một file còn thiếu phần.
 on:
   push:
+    branches: [main, 'kho-tam-*']
     paths:
       - 'xuong-video-inbox/*.json'
   workflow_dispatch:
@@ -34,6 +35,13 @@ jobs:
         with:
           ref: main
 
+      - name: Lấy mảnh từ nhánh tạm
+        if: startsWith(github.ref, 'refs/heads/kho-tam-')
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          path: .kho-tam
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -43,11 +51,15 @@ jobs:
 
       - name: Ghép mảnh
         id: ghep
+        env:
+          INBOX: xuong-video-inbox
         run: |
+          if [ -d .kho-tam/xuong-video-inbox ]; then export INBOX=.kho-tam/xuong-video-inbox; fi
           python3 - <<'PY'
           import glob, json, os, sys
 
-          tin_ds = sorted(glob.glob('xuong-video-inbox/*.json'))
+          goc = os.environ.get('INBOX', 'xuong-video-inbox')
+          tin_ds = sorted(glob.glob(goc + '/*.json'))
           if not tin_ds:
               print('Không có mẩu tin — bỏ qua.')
               open(os.environ['GITHUB_OUTPUT'], 'a').write('co=0\n')
@@ -56,7 +68,7 @@ jobs:
           # Mẩu tin mới nhất thắng: người dùng có thể thả nhiều lần.
           tin = json.load(open(tin_ds[-1], encoding='utf-8'))
           lo, co = tin['lo'], int(tin['co'])
-          manh = sorted(glob.glob(f'xuong-video-inbox/{lo}-*.part'))
+          manh = sorted(glob.glob(f'{goc}/{lo}-*.part'))
           print(f'lô {lo}: cần {co} mảnh, thấy {len(manh)}')
           if len(manh) != co:
               print(f'::error::Thiếu mảnh: cần {co}, thấy {len(manh)}.')
@@ -132,3 +144,11 @@ jobs:
           # Push bằng GITHUB_TOKEN không kích hoạt workflow khác, nên phải gọi
           # thẳng Pages. Chạy trên main mới qua được environment protection.
           gh workflow run pages.yml --repo "${{ github.repository }}" --ref main
+
+      - name: Xoá nhánh tạm
+        if: success() && startsWith(github.ref, 'refs/heads/kho-tam-')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X DELETE "repos/${{ github.repository }}/git/refs/heads/${{ github.ref_name }}" \
+            && echo "đã xoá nhánh ${{ github.ref_name }}"

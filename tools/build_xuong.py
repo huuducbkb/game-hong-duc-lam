@@ -23,26 +23,6 @@ import tools_server as TS  # noqa: E402
 
 REPO = "huuducbkb/game-hong-duc-lam"
 OUT = os.path.join(ROOT, "docs", "xuong", "index.html")
-ISSUE_URL = (f"https://github.com/{REPO}/issues/new"
-             "?template=gui-anh-xuong.md&labels=xuong-anh&title=%E1%BA%A2nh%20m%E1%BB%9Bi")
-
-
-def _gui_url(body: str, tieu_de: str) -> str:
-    """Link mở Issue điền sẵn mã ảnh — bot đọc mã nên gán thẳng, không cần đoán."""
-    q = urllib.parse.urlencode({"labels": "xuong-anh", "title": tieu_de, "body": body})
-    return f"https://github.com/{REPO}/issues/new?{q}"
-
-
-def _folder_url(key: str) -> str:
-    """Link mở Issue điền sẵn mã ảnh (tên cũ giữ để không phải sửa chỗ gọi)."""
-    return _gui_url(f"mã-ảnh: {key}\n", f"Ảnh {key}")
-
-
-def _body_nhom(keys: list) -> str:
-    return ("".join(f"mã-ảnh: {k}\n" for k in keys)
-            + "\nDán ảnh vào đây ĐÚNG THỨ TỰ trên (kéo thả từng ảnh):\n")
-
-
 ten_sach = TS.ten_sach
 
 
@@ -62,9 +42,6 @@ def _the_anh(a: dict) -> str:
     sid = "p-" + a["key"].replace("_", "-")
     tid = sid + "-t"
     k = a["key"]
-    issue = _gui_url(
-        f"mã-ảnh: {k}\n\nKéo ảnh vào đây rồi bấm Submit new issue.\n",
-        f"Ảnh {k}")
     return f"""
 <article class="asset{' done' if co else ''}" id="{sid}">
   <header>
@@ -84,10 +61,11 @@ def _the_anh(a: dict) -> str:
     <button class="dl" onclick="taiTxt('{tid}', '{k}.txt')">⬇️ .txt</button>
   </div>
   <div class="gui-o" data-key="{k}" data-file="{a['file']}">
-    <a class="gui-dan" href="{H.escape(issue)}" target="_blank" rel="noopener"
-       title="Mở Issue, kéo ảnh vào rồi bấm Submit new issue">
-      <span class="gui-nhac">📤 Mở Issue để gửi ảnh</span>
-    </a>
+    <label class="gui-dan" for="f-{sid}">
+      <input class="gui-file" type="file" id="f-{sid}" accept="image/*"
+             data-key="{k}" data-file="{a['file']}">
+      <span class="gui-nhac">📤 Chạm để chọn ảnh — tự nén và gửi</span>
+    </label>
     <div class="gui-hang">
       <button class="gui-kt" type="button"
               title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
@@ -115,10 +93,13 @@ def _the_nhom(nhom: dict) -> str:
         nhac = '<b>Đính kèm:</b> <span class="muted">không cần</span>'
     nhan_so = " · ".join(so_map.get(a["key"], "?") for a in ds)
     gop = H.escape(TS.build_gop_prompt_canh(nhom))
-    gui_nhom = _gui_url(_body_nhom(nhom["keys"]), f"Ảnh nhóm {nhom['ten']}")
     nut_nhom = ("" if len(ds) < 2 else
-                f'<a class="gui nhom-gui" href="{H.escape(gui_nhom)}" target="_blank">'
-                f'📤 Gửi ảnh cho CẢ NHÓM này ({len(ds)} ảnh)</a>')
+                f'<label class="gui nhom-gui" for="f-nhom-{nhom["ma"]}"'
+                f' style="display:inline-block;cursor:pointer;position:relative">'
+                f'<input class="gui-file" type="file" multiple id="f-nhom-{nhom["ma"]}"'
+                f' data-nhom="{nhom["ma"]}" data-keys="{",".join(nhom["keys"])}"'
+                f' accept="image/*">'
+                f'📤 Gửi ảnh cho CẢ NHÓM này ({len(ds)} ảnh)</label>')
     the_anh = "\n".join(_the_anh(a) for a in ds)
     return f"""
 <section class="nhom" id="{sid}">
@@ -219,8 +200,8 @@ def _inbox() -> str:
             f"<tr><td>{so_map.get(a['key'],'?')}</td><td><code>{a['key']}</code></td>"
             f"<td>{H.escape(ten_sach(a))}</td>"
             f"<td class='muted'>{H.escape(', '.join(TS.doan_cua(a['key'])) or '—')}</td>"
-            f"<td><a class='dl tm-nho' href='{H.escape(_folder_url(a['key']))}' target='_blank'"
-            f" title='Mở Issue điền sẵn mã ảnh'>📤 Gửi</a></td></tr>"
+            f"<td><a class='dl tm-nho' href='#p-{a['key'].replace('_','-')}'"
+            f" title='Tới thẻ ảnh để gửi'>→ thẻ</a></td></tr>"
             for a in ds)
         khoi.append(f"""
 <div class="inbox-khoi">
@@ -240,8 +221,7 @@ def build() -> str:
     return TEMPLATE.replace("__TONG__", str(tong)).replace("__CON__", str(con)) \
         .replace("__DA_CO__", str(tong - con)) \
         .replace("__MUC_LUC__", _muc_luc()).replace("__KHOI__", khoi_html) \
-        .replace("__THUVIEN__", _thu_vien()).replace("__INBOX__", _inbox()) \
-        .replace("__ISSUE__", ISSUE_URL)
+        .replace("__THUVIEN__", _thu_vien()).replace("__INBOX__", _inbox())
 
 
 TEMPLATE = """<!DOCTYPE html>
@@ -393,7 +373,7 @@ summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
 
 <h1>Xưởng ảnh</h1>
 <p class="muted">Hồng Đức Tu Tiên Lộ · đã có <b>__DA_CO__/__TONG__</b> ảnh, còn thiếu
-<b>__CON__</b>. Công việc của bạn: <b>copy prompt → vẽ → bấm 📤 Mở Issue để gửi ảnh</b>. Phần còn lại tự động.</p>
+<b>__CON__</b>. Công việc của bạn: <b>copy prompt → vẽ → chạm ô 📤 chọn ảnh</b>. Phần còn lại tự động.</p>
 
 <h2>⚡ Cách làm — 2 bước</h2>
 <div class="card">
@@ -403,18 +383,19 @@ summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
         Nhớ chọn đúng <b>tỷ lệ</b> ghi trên thẻ.</li>
     <li><b>Vẽ ảnh</b>: nếu thẻ ghi <b>đính kèm ảnh mẫu</b>, tải ảnh mẫu ở mục
         <a href="#thuvien">📚 Thư viện ảnh mẫu</a> và đính kèm để giữ mặt nhân vật.</li>
-    <li><b>Gửi ảnh</b>: bấm <b>📤 Mở Issue để gửi ảnh</b> ngay dưới prompt. GitHub mở
-        một Issue điền sẵn mã ảnh. <b>Kéo ảnh từ thư viện ảnh vào ô nội dung Issue</b> rồi
-        bấm <b>Submit new issue</b>. Không cần token. Chỉ bản cuối đi vào kho; ảnh thử
-        không đi vào lịch sử. Trang vẫn có nút <b>🔄 Kiểm tra</b> để xem ảnh đã vào game chưa.</li>
+    <li><b>Gửi ảnh</b>: chạm ô <b>📤 Chạm để chọn ảnh</b> ngay dưới prompt, chọn ảnh
+        trong thư viện. Trang <b>tự nén rồi tự đưa lên</b> — không cần đặt tên, không
+        cần mở Issue. Bot tự ghép ảnh vào đúng đoạn rồi cập nhật game (1–2 phút).
+        Nút <b>🔄 Kiểm tra</b> cho biết ảnh đã vào game chưa.</li>
   </ol>
   <p class="muted" style="font-size:12.5px">Gửi nhiều ảnh một lúc thì dùng nút
-  <b>📤 Gửi ảnh cho CẢ NHÓM</b> ở đầu mỗi nhóm — kéo ảnh vào Issue <b>đúng thứ tự</b>
+  <b>📤 Gửi ảnh cho CẢ NHÓM</b> ở đầu mỗi nhóm — chọn nhiều ảnh <b>đúng thứ tự</b>
   như danh sách mã. Không cần đổi tên ảnh, không cần gõ gì thêm.</p>
 
   <div class="ket-noi">
-    <p class="mota" style="margin-bottom:6px"><b>🔑 Kết nối GitHub (không bắt buộc)</b> — chỉ
-    cần để bấm <b>🔄 Kiểm tra</b> và đổi ảnh bìa. Gửi ảnh qua Issue <b>không cần token</b>.
+    <p class="mota" style="margin-bottom:6px"><b>🔑 Kết nối GitHub (bắt buộc để gửi)</b> —
+    dán token một lần, dùng chung cho cả Xưởng ảnh, Xưởng âm thanh và Xưởng video trên
+    cùng tên miền này. Quyền cần: <b>Contents = Read and write</b>.
     Token chỉ lưu trong trình duyệt này (<code>localStorage</code>), không gửi đi đâu ngoài GitHub.</p>
     <input id="gh-token" type="password" autocomplete="off" spellcheck="false"
            placeholder="github_pat_… hoặc ghp_… (quyền: Contents = Read and write)">
@@ -426,8 +407,6 @@ summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
     </div>
     <div class="gui-tt" id="gh-tt" hidden></div>
   </div>
-
-  <a class="dl big" href="__ISSUE__" target="_blank">💬 Mở Issue trống để dán nhiều ảnh</a>
 
   <div class="ket-noi" style="margin-top:14px">
     <p class="mota" style="margin-bottom:8px"><b>🖼️ Ảnh bìa trang game</b> — tấm ảnh hiện ra đầu tiên
@@ -448,10 +427,10 @@ summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
   </div>
 
   <details>
-    <summary>Cách cũ đã đóng</summary>
-    <p class="muted" style="font-size:12.5px">Không tải ảnh trực tiếp vào
-    <code>xuong-inbox/</code> nữa. Mỗi lần tải vào thư mục là một lần lưu chứa file thô;
-    xoá ở lần sau không xoá được bản trong lịch sử. Dùng nút <b>📤 Mở Issue</b> ở từng thẻ.</p>
+    <summary>Ảnh đi đâu?</summary>
+    <p class="muted" style="font-size:12.5px">Ảnh được đẩy lên một <b>nhánh tạm</b> trên
+    GitHub, bot xử lý rồi chỉ giữ bản cuối trong <code>docs/assets/</code> và xoá nhánh.
+    Nhờ vậy file thô không nằm trong lịch sử của <code>main</code>.</p>
   </details>
 </div>
 
@@ -479,6 +458,7 @@ __KHOI__
   <div class="grid">__THUVIEN__</div>
 </div>
 
+<script src="../assets/xuong-gui.js"></script>
 <script>
 function cpText(id, btn){
   const ta=document.getElementById(id);
@@ -510,7 +490,7 @@ function taiTxt(id, ten){
 /* ================= Kết nối GitHub (token trong máy) ================= */
 const GH_REPO='huuducbkb/game-hong-duc-lam';
 const GH_BRANCH='main';
-const GH_LS='xuong_gh_token';
+const GH_LS='hdttl_gh_token';
 
 function ghToken(){ return localStorage.getItem(GH_LS)||''; }
 
@@ -535,7 +515,7 @@ async function ghLuuToken(){
       return;
     }
     localStorage.setItem(GH_LS,t);
-    ghHienTT(tt,'ok',`✅ Đã kết nối <b>${j.full_name}</b>. Từ giờ bấm 📤 Mở Issue ở mỗi thẻ, kéo ảnh vào Issue là xong.`);
+    ghHienTT(tt,'ok',`✅ Đã kết nối <b>${j.full_name}</b>. Giờ chạm ô 📤 ở mỗi thẻ để gửi ảnh.`);
   }catch(e){ ghHienTT(tt,'warn',`⚠️ Lỗi kết nối: ${e}`); }
 }
 
@@ -715,6 +695,60 @@ function khoiTaoO(){
     const hop=kt.closest('.gui-o');
     if(hop) kt.addEventListener('click',()=>kiemTraAnh(hop,false));
   });
+  // Chạm ô chọn ảnh là gửi luôn: nén trên máy rồi đẩy lên nhánh tạm.
+  document.querySelectorAll('.gui-file[data-key]').forEach(inp=>{
+    inp.addEventListener('change',()=>{
+      const hop=inp.closest('.gui-o');
+      if(hop && inp.files && inp.files[0]) guiAnhMot(hop, inp.files[0]);
+    });
+  });
+  // Gửi cả nhóm: thứ tự ảnh chọn phải khớp danh sách mã.
+  document.querySelectorAll('.gui-file[data-nhom]').forEach(inp=>{
+    inp.addEventListener('change',()=>{
+      const keys=(inp.dataset.keys||'').split(',').filter(Boolean);
+      const ds=[...(inp.files||[])];
+      const tt=inp.closest('.nhom')?.querySelector('.gui-tt')||null;
+      if(!ds.length) return;
+      if(ds.length!==keys.length){
+        const o=document.createElement('div');
+        o.className='gui-tt';
+        o.innerHTML=`<span class="warn">⚠️ Nhóm có ${keys.length} ảnh nhưng bạn chọn ${ds.length}. Chọn lại đủ ${keys.length} ảnh đúng thứ tự.</span>`;
+        inp.closest('.nhom').prepend(o);
+        return;
+      }
+      guiNhom(inp, keys, ds, tt);
+    });
+  });
+}
+
+async function guiAnhMot(hop, file){
+  const tt=hop.querySelector('.gui-tt');
+  const key=hop.dataset.key;
+  if(!ghToken()){ ghHienTT(tt,'warn','⚠️ Chưa kết nối GitHub. Dán token ở mục 🔑 Kết nối GitHub phía trên.'); return; }
+  try{
+    ghHienTT(tt,'muted','Đang chuẩn bị…');
+    const nhanh=await XG.taoNhanh();
+    await XG.guiAnh(nhanh, file, key, m=>ghHienTT(tt,'muted',m));
+    await XG.baoXong(nhanh,'xuong-inbox');
+    const inp=hop.querySelector('.gui-file'); if(inp) inp.value='';
+    ghHienTT(tt,'ok','✅ Đã gửi ảnh. Bot xử lý 1–2 phút; bấm 🔄 Kiểm tra để xem đã vào game chưa.');
+  }catch(e){ ghHienTT(tt,'warn','⚠️ '+XG.loi(e)); }
+}
+
+async function guiNhom(inp, keys, ds, tt){
+  const khu=inp.closest('.nhom');
+  if(!tt){ tt=document.createElement('div'); tt.className='gui-tt'; khu.prepend(tt); }
+  if(!ghToken()){ ghHienTT(tt,'warn','⚠️ Chưa kết nối GitHub. Dán token ở mục 🔑 Kết nối GitHub phía trên.'); return; }
+  try{
+    const nhanh=await XG.taoNhanh();
+    for(let i=0;i<ds.length;i++){
+      ghHienTT(tt,'muted',`Đang gửi ${i+1}/${ds.length}: <code>${keys[i]}</code>…`);
+      await XG.guiAnh(nhanh, ds[i], keys[i]);
+    }
+    await XG.baoXong(nhanh,'xuong-inbox');
+    inp.value='';
+    ghHienTT(tt,'ok',`✅ Đã gửi ${ds.length} ảnh. Bot xử lý 1–2 phút; bấm 🔄 Kiểm tra ở từng thẻ.`);
+  }catch(e){ ghHienTT(tt,'warn','⚠️ '+XG.loi(e)); }
 }
 
 khoiTaoO();

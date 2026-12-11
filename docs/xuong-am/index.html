@@ -129,7 +129,7 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
 
 <h1>Xưởng âm thanh</h1>
 <p class="muted">Tiếng nền cho từng cảnh. Chọn cảnh, copy prompt, tạo tiếng bằng công cụ anh
-   thích, rồi gửi qua Issue — game tự dùng bản của anh.</p>
+   thích, rồi chọn file ngay trên trang — game tự dùng bản của anh.</p>
 
 <div class="tom-tat">
   <b>42 cảnh, mỗi cảnh một file riêng.</b> Mỗi ảnh trong game là một cảnh, có tiếng
@@ -148,12 +148,12 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
     <li>Nhìn <b>ảnh</b> bên cạnh để chắc đúng ngữ cảnh anh cần.</li>
     <li>Copy <b>prompt</b> và dán vào công cụ tạo âm thanh của anh.</li>
     <li>Tải file về máy. <b>Dài bao nhiêu cũng được</b> — 2 phút, 5 phút, không sao.</li>
-    <li>Quay lại đây, bấm <b>📤 Mở Issue để gửi</b> dưới đúng cảnh. Kéo file tiếng
-        vào ô nội dung Issue rồi bấm <b>Submit new issue</b>. Không cần token.</li>
+    <li>Quay lại đây, chạm ô <b>chọn file</b> dưới đúng cảnh, chọn file tiếng rồi bấm
+        <b>📤 Gửi file này</b>. Trang tự đưa file lên — không cần mở Issue, không cần đặt tên.</li>
     <li>Bot tự cắt theo <b>độ dài ghi trên cảnh</b>, chuyển mp3, cân âm lượng, rồi ghép vào game.</li>
-    <li><b>Gửi được cả video.</b> Kéo video (mp4, mov, webm…) vào Issue; bot tự trích
-    tiếng rồi chỉ giữ đoạn mp3. Video gốc nằm ngoài kho. Video dưới <b>25 MB</b>
-    (giới hạn tệp của Issue); lớn hơn thì cắt bớt trước.</li>
+    <li><b>Gửi được cả video.</b> Chọn video (mp4, mov, webm…); trang tự trích tiếng
+    rồi chỉ gửi đoạn mp3. Video gốc không lên kho. Video dưới <b>5 MB</b>
+    (giải mã trên điện thoại); lớn hơn thì cắt bớt trước.</li>
   </ol>
 
   <div class="card" style="background:#0e1726;margin:10px 0 0;padding:12px">
@@ -166,14 +166,15 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   <p class="muted" style="margin:10px 0 0">
     Định dạng nhận: <code>mp3</code>, <code>wav</code>, <code>m4a</code>, <code>ogg</code>,
     <code>flac</code>, hoặc video <code>mp4</code>/<code>mov</code>/<code>webm</code>.
-    Issue nhận tệp tới <b>25 MB</b>; lớn hơn thì nén bớt trước. Sau khi
+    File gửi tới <b>25 MB</b>; lớn hơn thì nén bớt trước. Sau khi
     gửi, bot tự cắt theo độ dài của cảnh, chuyển về mp3 96 kbps và cân âm lượng về −18 LUFS.
   </p>
 </div>
 
 <div class="ket-noi">
-  <p class="mota" style="margin-bottom:6px"><b>🔑 Kết nối GitHub (không bắt buộc)</b> — chỉ
-  cần để bấm <b>🔄 Kiểm tra</b>. Gửi tiếng qua Issue <b>không cần token</b>. Token chỉ lưu
+  <p class="mota" style="margin-bottom:6px"><b>🔑 Kết nối GitHub (bắt buộc để gửi)</b> —
+  dán token một lần, dùng chung cho cả Xưởng ảnh, Xưởng âm thanh và Xưởng video trên
+  cùng tên miền này. Quyền cần: <b>Contents = Read and write</b>. Token chỉ lưu
   trong trình duyệt này (<code>localStorage</code>), không gửi đi đâu ngoài GitHub.</p>
   <input id="gh-token" type="password" autocomplete="off" spellcheck="false"
          placeholder="github_pat_… hoặc ghp_… (quyền: Contents = Read and write)">
@@ -186,8 +187,8 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
   <div class="gui-tt" id="gh-tt" hidden></div>
   <p class="muted" style="font-size:12px;margin:8px 0 0">
-    Gửi qua Issue là cách chính, không cần token. Nút <b>📤 Mở Issue để gửi</b> có sẵn
-    dưới mỗi cảnh.
+    Chạm ô chọn file dưới mỗi cảnh rồi bấm <b>📤 Gửi file này</b>. File được đẩy lên
+    một nhánh tạm; bot xử lý xong thì chỉ giữ bản mp3 cuối trong <code>docs/assets/am/</code>.
   </p>
 </div>
 
@@ -237,9 +238,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="cong_dong_doi_mat.mp3" data-ma="cong_dong_doi_mat">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -291,9 +292,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="cong_dong_giau.mp3" data-ma="cong_dong_giau">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -345,9 +346,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="cong_dong_toan_luc.mp3" data-ma="cong_dong_toan_luc">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -398,9 +399,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="cong_dong_quyen.mp3" data-ma="cong_dong_quyen">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -452,9 +453,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="cong_dong_hung_ba.mp3" data-ma="cong_dong_hung_ba">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -508,9 +509,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="hoa_truong_cuu.mp3" data-ma="hoa_truong_cuu">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -565,9 +566,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="khe_nui_dem.mp3" data-ma="khe_nui_dem">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -619,9 +620,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="khe_nui_chon.mp3" data-ma="khe_nui_chon">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -677,9 +678,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="san_tap_ngay.mp3" data-ma="san_tap_ngay">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -731,9 +732,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="san_tap_chen_ep.mp3" data-ma="san_tap_chen_ep">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -786,9 +787,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="san_tap_cai_lai.mp3" data-ma="san_tap_cai_lai">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -840,9 +841,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="san_sau_luyen_dem.mp3" data-ma="san_sau_luyen_dem">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -896,9 +897,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="san_sau_anh_sang.mp3" data-ma="san_sau_anh_sang">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -950,9 +951,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="san_sau_chon_lai.mp3" data-ma="san_sau_chon_lai">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1007,9 +1008,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="vuon_thuoc_gap.mp3" data-ma="vuon_thuoc_gap">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1059,9 +1060,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="vuon_thuoc_hoi.mp3" data-ma="vuon_thuoc_hoi">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1111,9 +1112,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="vuon_thuoc_im.mp3" data-ma="vuon_thuoc_im">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1169,9 +1170,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="vuon_thuoc_ngoc.mp3" data-ma="vuon_thuoc_ngoc">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1223,9 +1224,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="vuon_thuoc_dem.mp3" data-ma="vuon_thuoc_dem">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1281,9 +1282,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tan_xa_dem.mp3" data-ma="tan_xa_dem">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1337,9 +1338,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="dem_tap_kich.mp3" data-ma="dem_tap_kich">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1399,9 +1400,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tan_xa_sang.mp3" data-ma="tan_xa_sang">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1457,9 +1458,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="quan_nuoc.mp3" data-ma="quan_nuoc">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1526,9 +1527,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tan_xa_song_tu.mp3" data-ma="tan_xa_song_tu">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1581,9 +1582,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tan_xa_kho_tu.mp3" data-ma="tan_xa_kho_tu">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1637,9 +1638,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tan_xa_suyt_lo.mp3" data-ma="tan_xa_suyt_lo">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1697,9 +1698,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tan_xa_nghi_dem.mp3" data-ma="tan_xa_nghi_dem">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1756,9 +1757,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tan_xa_dot_pha.mp3" data-ma="tan_xa_dot_pha">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1815,9 +1816,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="mon_phai_tan_hoang.mp3" data-ma="mon_phai_tan_hoang">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1875,9 +1876,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="binh_minh_ngoc_cot.mp3" data-ma="binh_minh_ngoc_cot">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1933,9 +1934,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="ngoc_cot.mp3" data-ma="ngoc_cot">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -1996,9 +1997,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tuyet_co.mp3" data-ma="tuyet_co">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2051,9 +2052,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tuyet_co_canh_giac.mp3" data-ma="tuyet_co_canh_giac">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2111,9 +2112,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tuyet_co_than_phan.mp3" data-ma="tuyet_co_than_phan">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2168,9 +2169,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tuyet_co_dieu_kien.mp3" data-ma="tuyet_co_dieu_kien">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2223,9 +2224,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tuyet_co_do_du.mp3" data-ma="tuyet_co_do_du">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2279,9 +2280,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="tuyet_co_khe_uoc.mp3" data-ma="tuyet_co_khe_uoc">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2335,9 +2336,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="han_lap_gap.mp3" data-ma="han_lap_gap">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2390,9 +2391,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="han_lap_that.mp3" data-ma="han_lap_that">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2445,9 +2446,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="han_lap_cuoi_tru.mp3" data-ma="han_lap_cuoi_tru">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2500,9 +2501,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="han_lap_hoi_nguoc.mp3" data-ma="han_lap_hoi_nguoc">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2555,9 +2556,9 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 
   <div class="gui" data-gui data-file="han_lap_bau_nuoc.mp3" data-ma="han_lap_bau_nuoc">
-    <p class="muted" style="margin:0 0 8px">Gửi file gốc qua Issue — không tải vào kho.</p>
+    <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Mở Issue để gửi</button>
+      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
@@ -2576,6 +2577,7 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   <div class="chu" id="xem-anh-chu"></div>
 </div>
 
+<script src="../assets/xuong-gui.js"></script>
 <script src="lamejs.js"></script>
 <script>
 function xemAnh(fig){
@@ -2640,7 +2642,7 @@ function taiTxt(id, ten){
 /* ================= GitHub ================= */
 const GH_REPO = 'huuducbkb/game-hong-duc-lam';
 const GH_BRANCH = 'main';
-const GH_LS = 'xuong_am_gh_token';
+const GH_LS = 'hdttl_gh_token';
 const AM_DIR = 'assets/am/';
 
 function ghToken(){ return localStorage.getItem(GH_LS) || ''; }
@@ -2909,21 +2911,47 @@ async function theoDoi(hop, banTruoc){
     + 'Bấm 🔄 Kiểm tra để thử lại, hoặc mở tab Xem trước để biết bot chạy tới đâu.');
 }
 
-function moIssueAm(ma){
-  const q = new URLSearchParams({
-    title: `Tiếng cảnh: ${ma}`,
-    body: `mã: ${ma}\n\nKéo file tiếng vào đây rồi bấm Submit new issue.\n`,
-    labels: 'xuong-am'
-  });
-  window.open(`https://github.com/${GH_REPO}/issues/new?${q}`, '_blank', 'noopener');
-}
-
 async function guiMot(hop){
   const ma = hop.dataset.ma;
   const tt = hop.querySelector('[data-tt]');
-  moIssueAm(ma);
-  ghHienTT(tt, 'ok', '📤 Đã mở Issue. Kéo file tiếng vào ô nội dung rồi bấm '
-    + 'Submit new issue. Không cần token.');
+  const nut = hop.querySelector('[data-gui-kt]');
+  const f = hop._tep;
+  if(!f){
+    ghHienTT(tt,'warn','⚠️ Chạm ô chọn file ở trên trước, rồi bấm Gửi.');
+    return;
+  }
+  if(!ghToken()){
+    ghHienTT(tt,'warn','⚠️ Chưa kết nối GitHub. Dán token ở mục 🔑 phía trên rồi thử lại.');
+    return;
+  }
+  if(nut) nut.disabled = true;
+  try{
+    const mb = f.size / 1024 / 1024;
+    let blob, ten;
+    if(laVideo(f)){
+      if(mb > TRAN_VIDEO_MB){
+        throw new Error(`Video ${mb.toFixed(1)} MB, quá trần ${TRAN_VIDEO_MB} MB. Cắt bớt video rồi chọn lại.`);
+      }
+      ghHienTT(tt,'muted','Đang trích tiếng từ video…');
+      const kq = await tiengTuVideo(f, GIAY_LAY);
+      blob = kq.blob; ten = ma + '.mp3';
+    }else{
+      if(mb > XG.TRAN_MB){
+        throw new Error(`File ${mb.toFixed(1)} MB, quá trần ${XG.TRAN_MB} MB. Nén bớt rồi chọn lại.`);
+      }
+      blob = f; ten = ma + '.' + ((f.name.split('.').pop() || 'mp3').toLowerCase());
+    }
+    const banTruoc = await bamHienTai(hop);
+    const nhanh = await XG.taoNhanh();
+    await XG.guiAm(nhanh, blob, ma, ten, m => ghHienTT(tt,'muted',m));
+    await XG.baoXong(nhanh, 'xuong-am-inbox');
+    ghHienTT(tt,'muted','✅ Đã gửi. Bot cắt/nén rồi đưa vào game — đang theo dõi…');
+    theoDoi(hop, banTruoc);
+  }catch(e){
+    ghHienTT(tt,'warn','⚠️ ' + (window.XG ? XG.loi(e) : (e.message || e)));
+  }finally{
+    if(nut) nut.disabled = false;
+  }
 }
 
 /* ================= nối sự kiện + kiểm lúc mở ================= */
@@ -2935,27 +2963,29 @@ function chonFile(hop, f){
   const thanh = hop.querySelector('[data-thanh]');
   const ruot = hop.querySelector('[data-ruot]');
   if(!f){
+    hop._tep = null;
     if(nut) nut.disabled = true;
     if(vung) vung.classList.remove('co-file');
-    if(chu) chu.innerHTML = 'Chạm để chọn file nghe thử<small>không gửi lên kho</small>';
+    if(chu) chu.innerHTML = 'Chạm để chọn file gửi<small>tự nén và đưa lên</small>';
     if(thanh) thanh.hidden = true;
     return;
   }
   const mb = f.size / 1024 / 1024;
+  hop._tep = f;
   if(nut) nut.disabled = false;
   if(vung) vung.classList.add('co-file');
   const vid = laVideo(f);
-  if(chu) chu.innerHTML = `${f.name}<small>${mb.toFixed(1)} MB${vid ? ' — video, sẽ chỉ lấy tiếng' : ''} — bấm 📤 Mở Issue để gửi</small>`;
+  if(chu) chu.innerHTML = `${f.name}<small>${mb.toFixed(1)} MB${vid ? ' — video, sẽ chỉ lấy tiếng' : ''} — bấm 📤 Gửi file này</small>`;
   if(thanh){ thanh.hidden = true; if(ruot) ruot.style.width = '0%'; }
   if(tt){
     if(vid && mb > TRAN_VIDEO_MB){
       ghHienTT(tt,'warn',`⚠️ Video ${mb.toFixed(1)} MB, quá trần ${TRAN_VIDEO_MB} MB. `
         + 'Cắt bớt video rồi chọn lại.');
     }else if(vid){
-      ghHienTT(tt,'muted',`Đã chọn video ${mb.toFixed(1)} MB. Bấm 📤 Mở Issue để gửi file gốc — `
-        + `bot sẽ tự trích tiếng, video gốc không vào kho.`);
+      ghHienTT(tt,'muted',`Đã chọn video ${mb.toFixed(1)} MB. Bấm 📤 Gửi file này — `
+        + `trang tự trích tiếng, video gốc không lên kho.`);
     }else{
-      ghHienTT(tt,'muted','Đã chọn file để nghe thử. Bấm 📤 Mở Issue để gửi file gốc.');
+      ghHienTT(tt,'muted','Đã chọn file. Bấm 📤 Gửi file này để đưa lên.');
     }
   }
 }

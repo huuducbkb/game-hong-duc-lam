@@ -48,7 +48,7 @@ function taiTxt(id, ten){
 /* ================= GitHub ================= */
 const GH_REPO = '__REPO__';
 const GH_BRANCH = 'main';
-const GH_LS = 'xuong_am_gh_token';
+const GH_LS = 'hdttl_gh_token';
 const AM_DIR = '__DIR__';
 
 function ghToken(){ return localStorage.getItem(GH_LS) || ''; }
@@ -317,21 +317,47 @@ async function theoDoi(hop, banTruoc){
     + 'Bấm 🔄 Kiểm tra để thử lại, hoặc mở tab Xem trước để biết bot chạy tới đâu.');
 }
 
-function moIssueAm(ma){
-  const q = new URLSearchParams({
-    title: `Tiếng cảnh: ${ma}`,
-    body: `mã: ${ma}\n\nKéo file tiếng vào đây rồi bấm Submit new issue.\n`,
-    labels: 'xuong-am'
-  });
-  window.open(`https://github.com/${GH_REPO}/issues/new?${q}`, '_blank', 'noopener');
-}
-
 async function guiMot(hop){
   const ma = hop.dataset.ma;
   const tt = hop.querySelector('[data-tt]');
-  moIssueAm(ma);
-  ghHienTT(tt, 'ok', '📤 Đã mở Issue. Kéo file tiếng vào ô nội dung rồi bấm '
-    + 'Submit new issue. Không cần token.');
+  const nut = hop.querySelector('[data-gui-kt]');
+  const f = hop._tep;
+  if(!f){
+    ghHienTT(tt,'warn','⚠️ Chạm ô chọn file ở trên trước, rồi bấm Gửi.');
+    return;
+  }
+  if(!ghToken()){
+    ghHienTT(tt,'warn','⚠️ Chưa kết nối GitHub. Dán token ở mục 🔑 phía trên rồi thử lại.');
+    return;
+  }
+  if(nut) nut.disabled = true;
+  try{
+    const mb = f.size / 1024 / 1024;
+    let blob, ten;
+    if(laVideo(f)){
+      if(mb > TRAN_VIDEO_MB){
+        throw new Error(`Video ${mb.toFixed(1)} MB, quá trần ${TRAN_VIDEO_MB} MB. Cắt bớt video rồi chọn lại.`);
+      }
+      ghHienTT(tt,'muted','Đang trích tiếng từ video…');
+      const kq = await tiengTuVideo(f, GIAY_LAY);
+      blob = kq.blob; ten = ma + '.mp3';
+    }else{
+      if(mb > XG.TRAN_MB){
+        throw new Error(`File ${mb.toFixed(1)} MB, quá trần ${XG.TRAN_MB} MB. Nén bớt rồi chọn lại.`);
+      }
+      blob = f; ten = ma + '.' + ((f.name.split('.').pop() || 'mp3').toLowerCase());
+    }
+    const banTruoc = await bamHienTai(hop);
+    const nhanh = await XG.taoNhanh();
+    await XG.guiAm(nhanh, blob, ma, ten, m => ghHienTT(tt,'muted',m));
+    await XG.baoXong(nhanh, 'xuong-am-inbox');
+    ghHienTT(tt,'muted','✅ Đã gửi. Bot cắt/nén rồi đưa vào game — đang theo dõi…');
+    theoDoi(hop, banTruoc);
+  }catch(e){
+    ghHienTT(tt,'warn','⚠️ ' + (window.XG ? XG.loi(e) : (e.message || e)));
+  }finally{
+    if(nut) nut.disabled = false;
+  }
 }
 
 /* ================= nối sự kiện + kiểm lúc mở ================= */
@@ -343,27 +369,29 @@ function chonFile(hop, f){
   const thanh = hop.querySelector('[data-thanh]');
   const ruot = hop.querySelector('[data-ruot]');
   if(!f){
+    hop._tep = null;
     if(nut) nut.disabled = true;
     if(vung) vung.classList.remove('co-file');
-    if(chu) chu.innerHTML = 'Chạm để chọn file nghe thử<small>không gửi lên kho</small>';
+    if(chu) chu.innerHTML = 'Chạm để chọn file gửi<small>tự nén và đưa lên</small>';
     if(thanh) thanh.hidden = true;
     return;
   }
   const mb = f.size / 1024 / 1024;
+  hop._tep = f;
   if(nut) nut.disabled = false;
   if(vung) vung.classList.add('co-file');
   const vid = laVideo(f);
-  if(chu) chu.innerHTML = `${f.name}<small>${mb.toFixed(1)} MB${vid ? ' — video, sẽ chỉ lấy tiếng' : ''} — bấm 📤 Mở Issue để gửi</small>`;
+  if(chu) chu.innerHTML = `${f.name}<small>${mb.toFixed(1)} MB${vid ? ' — video, sẽ chỉ lấy tiếng' : ''} — bấm 📤 Gửi file này</small>`;
   if(thanh){ thanh.hidden = true; if(ruot) ruot.style.width = '0%'; }
   if(tt){
     if(vid && mb > TRAN_VIDEO_MB){
       ghHienTT(tt,'warn',`⚠️ Video ${mb.toFixed(1)} MB, quá trần ${TRAN_VIDEO_MB} MB. `
         + 'Cắt bớt video rồi chọn lại.');
     }else if(vid){
-      ghHienTT(tt,'muted',`Đã chọn video ${mb.toFixed(1)} MB. Bấm 📤 Mở Issue để gửi file gốc — `
-        + `bot sẽ tự trích tiếng, video gốc không vào kho.`);
+      ghHienTT(tt,'muted',`Đã chọn video ${mb.toFixed(1)} MB. Bấm 📤 Gửi file này — `
+        + `trang tự trích tiếng, video gốc không lên kho.`);
     }else{
-      ghHienTT(tt,'muted','Đã chọn file để nghe thử. Bấm 📤 Mở Issue để gửi file gốc.');
+      ghHienTT(tt,'muted','Đã chọn file. Bấm 📤 Gửi file này để đưa lên.');
     }
   }
 }

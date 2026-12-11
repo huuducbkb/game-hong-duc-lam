@@ -274,29 +274,36 @@ Gemini free tier **chặn sinh ảnh** (quota 0), OpenRouter **hết credit**.
 → Quy trình: agent viết **prompt chi tiết** → người dùng gửi cho AI tạo ảnh bên ngoài
 → người dùng upload ảnh ngược lại qua Xưởng → agent ghép vào giao diện.
 
-### Gửi ảnh/tiếng qua Issue (từ 2026-12-05)
+### Gửi ảnh/tiếng/video trực tiếp từ Xưởng (từ 2026-12-11)
 
-Trang tĩnh `docs/xuong/index.html` và `docs/xuong-am/index.html` **không tự đưa file
-lên kho**. Mỗi thẻ có nút **📤 Mở Issue để gửi**:
+Người dùng chọn file trên trang là xong — không mở Issue, không đặt tên. Cả ba trang
+(`docs/xuong/`, `docs/xuong-am/`, `docs/xuong-video/`) dùng chung một token
+`localStorage['hdttl_gh_token']` (quyền **Contents: Read and write**).
 
-- Ảnh: Issue điền sẵn `mã-ảnh: <mã>`; tiếng: Issue điền sẵn `mã: <mã>`.
-- Người dùng kéo file vào ô nội dung Issue rồi bấm **Submit new issue**.
-- Tệp đính kèm Issue nằm ngoài lịch sử kho. Bot GitHub Actions tải về, xử lý, chỉ
-  lưu bản cuối vào `docs/assets/`.
+Luồng: trang tạo nhánh tạm `kho-tam-<mã>` từ `main` bằng Contents API, đẩy file vào
+`xuong-inbox/<mã>/`, `xuong-am-inbox/<mã>/` hoặc `xuong-video-inbox/` (video cắt mảnh
+8 MB, mẩu tin `<lô>.json` đẩy sau cùng), rồi đẩy `_xong.json` đánh dấu hoàn tất.
+Workflow `xuong-anh.yml`, `xuong-am.yml`, `ghep-video.yml` nhận push vào nhánh
+`kho-tam-*`, checkout nhánh đó vào `.kho-tam/` (đã gitignore), xử lý, commit bản cuối
+vào `main`, xoá nhánh. Nhờ vậy file thô không vào lịch sử của `main`.
 
-Token GitHub **không bắt buộc** để gửi. Token chỉ dùng cho nút **🔄 Kiểm tra**
-(`GET /commits?path=...`) và đổi ảnh bìa (`docs/assets/bia.jpg`). Trang không còn
-`PUT /contents/xuong-inbox/...` hay `xuong-am-inbox/...`; `ghPutAnh` chỉ còn dùng cho
-ảnh bìa (bản cuối).
+Workflow chỉ xoá nhánh khi thấy `_xong.json` (ảnh/tiếng) và khi job thành công — tránh
+cắt ngang lúc trang còn đang đẩy file, và không xoá mất file khi xử lý lỗi.
+
+Mã dùng chung: `docs/assets/xuong-gui.js` (`window.XG`) — token, tạo nhánh, PUT nội dung,
+nén ảnh, cắt mảnh video, thông báo lỗi tiếng Việt.
+
+Issue vẫn là đường dự phòng: `xuong-anh.yml`/`xuong-am.yml` còn nhận Issue có nhãn
+`xuong-anh`/`xuong-am` hoặc bình luận chứa link `user-attachments`.
 
 Nút **🔄 Kiểm tra** mỗi thẻ: `GET /repos/.../commits?path=docs/assets/<scene|ui>/<file>&per_page=1`
 → nếu có commit thì ảnh **đã vào game**. Hiện ảnh qua
 `raw.githubusercontent.com/<repo>/<sha>/<path>` — ghim theo **sha** nên không bị cache.
 Thư mục suy theo tên file: `bc_`/`vt_`/`nv_` → `docs/assets/scene/`, còn lại → `docs/assets/ui/`.
 
-Trang Xưởng video cũng không còn ô chọn file. Ảnh trailer (`v01`…`v14`) gửi qua
-Issue điền sẵn `mã-ảnh: <mã>`; video intro gửi qua **Release** (xem mục Xưởng video).
-`xuong-video-inbox/` chỉ còn là đường cũ, đã chặn bằng `.gitignore`.
+Trang Xưởng video cũng có ô chọn file cho từng ảnh trailer (`v01`…`v14`) và một ô
+chọn video intro. Video đi vào `xuong-video-inbox/` trên nhánh tạm; `xuong-video-inbox/`
+trên `main` chỉ còn là đường thủ công dự phòng.
 
 ### Up ảnh là tự vào game (Xưởng studio, cổng 12001)
 
@@ -857,14 +864,15 @@ Trang `docs/xuong-video/index.html`, dựng bằng `python3 tools/build_xuong_vi
   - `GOI_Y_NHAC` là bộ ba `(mốc, ghi chú Việt cho người dùng, chỉ dẫn Anh cho AI tạo nhạc)`.
 
 **Gửi ảnh từ web (không cần terminal)** — giống Xưởng ảnh:
-- Mỗi thẻ cảnh có nút **📤 Mở Issue để gửi ảnh**, Issue điền sẵn `mã-ảnh: <mã>`;
-  đầu mỗi phần có nút **📤 Gửi ảnh cho CẢ PHẦN** điền nhiều dòng `mã-ảnh` theo thứ tự.
-- Người dùng kéo ảnh vào Issue rồi **Submit new issue**. `xuong-anh.yml` tải ảnh,
-  `xuong_tu_dong.py` nhận đúng cảnh trailer theo `mã-ảnh`, resize + đệm khung 1080×1920,
+- Mỗi thẻ cảnh có ô **📤 Chạm để chọn ảnh**; đầu mỗi phần có **📤 Gửi ảnh cho CẢ PHẦN**
+  (chọn nhiều ảnh đúng thứ tự mã).
+- Trang nén trên máy rồi đẩy lên nhánh tạm `kho-tam-*`; `xuong-anh.yml` xử lý,
+  `xuong_tu_dong.py` nhận đúng cảnh trailer theo thư mục mã, resize + đệm khung 1080×1920,
   lưu vào `docs/assets/video/`, rồi dựng lại trang.
-- Không cần token. Nút **🔄 Kiểm tra** dùng `GET /commits?path=docs/assets/video/<file>`
-  không cần đăng nhập, hiện ảnh theo sha.
-- Trang không còn `input type=file`, không còn `PUT /contents/xuong-inbox/...`.
+- Cần token chung `hdttl_gh_token`. Nút **🔄 Kiểm tra** dùng
+  `GET /commits?path=docs/assets/video/<file>` không cần đăng nhập, hiện ảnh theo sha.
+- Video intro: chọn file ngay trên trang, cắt mảnh 8 MB, `ghep-video.yml` ghép + nén
+  xuống ~14 MB. Không còn dùng GitHub Release.
 
 **Chủ đề trailer — ĐỌC KỸ, dễ hiểu sai**: game là **đồng nhân Phàm Nhân Tu Tiên**, nhưng
 nhân vật chính là **người chơi (NV-1)**, KHÔNG phải Hàn Lập. Hàn Lập (NV-4) là **nhân vật

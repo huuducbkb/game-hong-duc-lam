@@ -16,7 +16,6 @@ from __future__ import annotations
 import html as H
 import os
 import sys
-from urllib.parse import urlencode
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -28,34 +27,19 @@ REPO = "huuducbkb/game-hong-duc-lam"
 OUT = os.path.join(ROOT, "docs", "xuong-video", "index.html")
 XEM_TRUOC = os.path.join(ROOT, "docs", "xuong-video", "xem-truoc.mp4")
 INTRO_MP4 = os.path.join(ROOT, "docs", "assets", "video", "intro.mp4")
-RELEASE_URL = f"https://github.com/{REPO}/releases/new"
-
-
-def _issue_url(keys: list, title: str, huong_dan: str) -> str:
-    body = "\n".join(f"mã-ảnh: {k}" for k in keys) + "\n\n" + huong_dan + "\n"
-    return f"https://github.com/{REPO}/issues/new?" + urlencode(
-        {"labels": "xuong-anh", "title": title, "body": body})
-
-
-def _gui_url(c: dict) -> str:
-    return _issue_url([c["key"]], f"Ảnh trailer {c['key']}",
-                      "Kéo ảnh vào đây rồi bấm Submit new issue.")
-
-
-def _gui_url_nhom(p: dict, ds: list) -> str:
-    return _issue_url([c["key"] for c in ds], f"Ảnh trailer — {p['ten']}",
-                      "Kéo ảnh vào đây ĐÚNG THỨ TỰ trên (không cần đổi tên) rồi bấm Submit new issue.")
 
 
 def _o_gui(c: dict) -> str:
-    """Nút mở Issue điền sẵn mã ảnh + nút kiểm tra ảnh đã vào game chưa."""
+    """Ô chọn ảnh trailer: tự nén rồi gửi lên nhánh tạm, bot đưa vào docs/assets/video/."""
     k = c["key"]
-    gui = H.escape(_gui_url(c))
     return f"""
   <div class="gui-o" data-key="{k}" data-file="{c['file']}">
-    <p class="muted" style="margin:0 0 8px">Gửi ảnh qua Issue — không tải vào kho.</p>
+    <label class="gui-dan" for="f-{k}">
+      <input class="gui-file" type="file" id="f-{k}" accept="image/*"
+             data-key="{k}" data-file="{c['file']}">
+      <span class="gui-nhac">📤 Chạm để chọn ảnh — tự nén và gửi</span>
+    </label>
     <div class="gui-hang">
-      <a class="gui-gui" href="{gui}" target="_blank">📤 Mở Issue để gửi ảnh</a>
       <button class="gui-kt" type="button" data-kiem
               title="Xem ảnh đã lên trang chưa — không cần tải lại">🔄 Kiểm tra</button>
     </div>
@@ -117,7 +101,10 @@ def _the_phan(p: dict) -> str:
   <h2>{p['icon']} {H.escape(p['ten'])}
     <span class="dem">{len(ds) - con}/{len(ds)} đã có</span></h2>
   <p class="mota">{H.escape(p['mota'])}</p>
-  <a class="dl big" href="{H.escape(_gui_url_nhom(p, ds))}" target="_blank">📤 Gửi ảnh cho CẢ PHẦN này ({len(ds)} ảnh)</a>
+  <label class="dl big" for="f-phan-{p['ma']}" style="display:inline-block;cursor:pointer;position:relative">
+    <input class="gui-file" type="file" multiple id="f-phan-{p['ma']}"
+           data-nhom="{p['ma']}" data-keys="{','.join(c['key'] for c in ds)}" accept="image/*">
+    📤 Gửi ảnh cho CẢ PHẦN này ({len(ds)} ảnh)</label>
   <details class="gop-phan">
     <summary>📦 Prompt vẽ TOÀN BỘ phần này ({len(ds)} ảnh) — dán 1 lần cho cả phần</summary>
     <textarea readonly rows="10" id="{tid}">{H.escape(V.build_gop_prompt_phan(p['ma']))}</textarea>
@@ -201,27 +188,32 @@ def _xem_truoc() -> str:
 
 
 def _up_video() -> str:
-    """Video intro gửi qua Release; workflow tự tải, nén rồi đưa vào game."""
+    """Gửi video intro ngay trên trang: cắt mảnh 8 MB, đẩy lên nhánh tạm."""
     co = os.path.exists(INTRO_MP4)
     if co:
         mb = os.path.getsize(INTRO_MP4) / 1024 / 1024
         hien_tai = (f'<div class="phim-xem"><video controls playsinline preload="metadata" '
                     f'src="../assets/video/intro.mp4"></video></div>'
                     f'<p class="mota">Đang phát bản <b>{mb:.1f} MB</b> ở đầu game. '
-                    f'Gửi video mới qua Release để thay.</p>')
+                    f'Chọn video mới để thay.</p>')
     else:
-        hien_tai = ('<p class="mota">Chưa có video. Gửi qua Release là game tự phát ở màn '
+        hien_tai = ('<p class="mota">Chưa có video. Chọn video là game tự phát ở màn '
                     'giới thiệu.</p>')
     return f"""
 <h2>🎬 Video intro</h2>
 <div class="card">
   {hien_tai}
-  <p class="mota">Xuất từ CapCut: <b>MP4 · H.264 · 1080×1920</b>. Gửi qua <b>Release</b>:
-  bấm nút dưới, tạo release mới, kéo video vào, rồi bấm <b>Publish release</b>.
-  Workflow sẽ tự tải, nén xuống ~14 MB và đưa vào game. File thô nằm ngoài lịch sử kho.</p>
-  <a class="dl big" href="{RELEASE_URL}" target="_blank">📤 Mở trang tạo Release để gửi video</a>
-  <p class="muted" style="font-size:12.5px">Không cần token. Đặt tên release tuỳ ý;
-  workflow lấy file video trong release vừa publish.</p>
+  <p class="mota">Xuất từ CapCut: <b>MP4 · H.264 · 1080×1920</b>. Chạm ô dưới, chọn video.
+  Trang tự cắt thành mảnh 8 MB rồi đưa lên; bot ghép lại, nén xuống ~14 MB và đưa vào game.
+  Video gốc không nằm trong lịch sử kho.</p>
+  <label class="gui-dan" for="f-video">
+    <input class="gui-file" type="file" id="f-video" accept="video/*">
+    <span class="gui-nhac">📤 Chạm để chọn video — tự cắt mảnh và gửi</span>
+  </label>
+  <div class="thanh" id="video-thanh" hidden><div class="thanh-ruot" id="video-ruot"></div></div>
+  <div class="gui-tt" id="video-tt" hidden></div>
+  <p class="muted" style="font-size:12.5px">Cần token GitHub (mục 🔑 bên dưới).
+  Video tới khoảng 500 MB; bot xử lý vài phút.</p>
 </div>
 """
 
@@ -377,9 +369,9 @@ __UP_VIDEO__
     <li><b>Kết nối GitHub</b> (một lần): dán token ở mục <b>🔑 Kết nối GitHub</b> bên dưới.</li>
     <li><b>Vẽ ảnh</b>: bấm <b>📋 Copy prompt tổng</b> (một lần cho cả 14 ảnh) hoặc copy
         prompt từng cảnh. Dán vào AI tạo ảnh. <b>Tỉ lệ bắt buộc 9:16 dọc</b> — không phải 3:4.</li>
-    <li><b>Gửi ảnh</b>: ngay trên mỗi thẻ cảnh có ô <b>📷 Bấm vào đây để chọn ảnh</b> —
-        chọn ảnh trong thư viện, bấm <b>📤 Gửi ảnh này</b>. Hệ thống nén ngay trên máy bạn
-        rồi tự đưa lên đúng tên file, <b>không cần đặt tên, không cần mở Issue</b>.</li>
+    <li><b>Gửi ảnh</b>: ngay trên mỗi thẻ cảnh có ô <b>📤 Chạm để chọn ảnh</b> —
+        chọn ảnh trong thư viện là trang tự nén rồi gửi lên, <b>không cần đặt tên,
+        không cần mở Issue</b>.</li>
     <li><b>Dựng trong CapCut</b>: theo bảng thời gian bên dưới — mỗi cảnh đúng số giây,
         camera theo cột "camera", chuyển cảnh theo cột "chuyển cảnh".</li>
     <li><b>Xuất file</b>: MP4, H.264, 1080×1920, 30fps, 8–10 Mbps, <b>dưới 15 MB</b>.</li>
@@ -391,12 +383,29 @@ __UP_VIDEO__
 
 <h2>📤 Gửi ảnh</h2>
 <div class="card">
-  <p class="mota">Mỗi thẻ cảnh có nút <b>📤 Mở Issue để gửi ảnh</b>. GitHub mở Issue điền
-  sẵn mã cảnh; kéo ảnh vào ô nội dung rồi bấm <b>Submit new issue</b>.</p>
+  <p class="mota">Mỗi thẻ cảnh có ô <b>📤 Chạm để chọn ảnh</b>. Chọn ảnh là gửi luôn —
+  trang nén trên máy rồi đưa lên đúng tên file.</p>
   <p class="mota">Gửi nhiều ảnh: bấm nút <b>📤 Gửi ảnh cho CẢ PHẦN</b> ở đầu mỗi phần,
-  rồi kéo ảnh vào Issue <b>đúng thứ tự</b> như danh sách mã. Không cần đổi tên ảnh.</p>
-  <p class="muted" style="font-size:12.5px">Không cần token. Ảnh thô nằm ngoài lịch sử kho;
-  bot chỉ lưu bản cuối vào <code>docs/assets/video/</code>.</p>
+  chọn ảnh <b>đúng thứ tự</b> như danh sách mã. Không cần đổi tên ảnh.</p>
+  <p class="muted" style="font-size:12.5px">Ảnh đi qua một nhánh tạm; bot xử lý xong chỉ giữ
+  bản cuối trong <code>docs/assets/video/</code>.</p>
+</div>
+
+<div class="card" id="ket-noi">
+  <p class="mota" style="margin-bottom:6px"><b>🔑 Kết nối GitHub (bắt buộc để gửi)</b> —
+  dán token một lần, dùng chung cho cả Xưởng ảnh, Xưởng âm thanh và Xưởng video trên
+  cùng tên miền này. Quyền cần: <b>Contents = Read and write</b>. Token chỉ lưu trong
+  trình duyệt này, không gửi đi đâu ngoài GitHub.</p>
+  <input id="gh-token" type="password" autocomplete="off" spellcheck="false"
+         placeholder="github_pat_… hoặc ghp_… (quyền: Contents = Read and write)"
+         style="width:100%;font-size:13px;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:#0a1220;color:#dfe7f5">
+  <div class="row" style="margin-top:8px">
+    <button type="button" class="gui-kt" onclick="ghLuuToken()">💾 Lưu &amp; kiểm tra</button>
+    <button type="button" class="gui-kt" onclick="ghQuenToken()">🗑️ Quên token</button>
+    <a class="dl" style="text-decoration:none" target="_blank"
+       href="https://github.com/settings/personal-access-tokens/new?name=xuong-video&amp;description=Video%20intro&amp;contents=write">🔗 Tạo token</a>
+  </div>
+  <div class="gui-tt" id="gh-tt" hidden></div>
 </div>
 
 <h2>🎯 Prompt TỔNG — dán 1 lần, vẽ cả 14 ảnh</h2>
@@ -454,8 +463,9 @@ __KHOI__
   </ul>
 </div>
 
+<script src="../assets/xuong-gui.js"></script>
 <script>
-/* ===== Kiểm tra ảnh đã vào game ===== */
+/* ===== Gửi ảnh/video lên nhánh tạm (XG) ===== */
 const GH_REPO='huuducbkb/game-hong-duc-lam';
 const VIDEO_DIR='docs/assets/video/';
 
@@ -510,7 +520,7 @@ async function kiemTraAnh(hop, imLang){
     const ds=await r.json();
     if(!Array.isArray(ds) || !ds.length){
       im.hidden=true; im.removeAttribute('src');
-      ghHienTT(tt,'muted','⬜ Chưa có trên trang. Gửi ảnh qua Issue rồi bấm 🔄 Kiểm tra lại (bot cần ~1–2 phút).');
+      ghHienTT(tt,'muted','⬜ Chưa có trên trang. Chọn ảnh để gửi, chờ ~1–2 phút rồi bấm 🔄 Kiểm tra lại.');
       return {co:false};
     }
     const sha=ds[0].sha;
@@ -535,10 +545,103 @@ async function kiemTraAnh(hop, imLang){
   }
 }
 
+function ghToken(){ return XG.token(); }
+
+async function ghLuuToken(){
+  const inp=document.getElementById('gh-token');
+  const tt=document.getElementById('gh-tt');
+  const t=(inp.value||'').trim() || ghToken();
+  if(!t){ XG.hienTT(tt,'warn','⚠️ Chưa dán token.'); return; }
+  XG.hienTT(tt,'muted','Đang kiểm tra token…');
+  try{
+    const j=await XG.kiemToken(t);
+    XG.luuToken(t);
+    if(inp) inp.value='';
+    XG.hienTT(tt,'ok',`✅ Đã kết nối <b>${j.full_name}</b>. Giờ chạm ô 📤 để gửi ảnh hoặc video.`);
+  }catch(e){ XG.hienTT(tt,'warn','⚠️ '+XG.loi(e)); }
+}
+
+function ghQuenToken(){
+  XG.quenToken();
+  const inp=document.getElementById('gh-token'); if(inp) inp.value='';
+  XG.hienTT(document.getElementById('gh-tt'),'muted','Đã quên token trong trình duyệt này.');
+}
+
+async function guiAnhMot(hop, file){
+  const tt=hop.querySelector('.gui-tt');
+  const key=hop.dataset.key;
+  if(!ghToken()){ XG.hienTT(tt,'warn','⚠️ Chưa kết nối GitHub. Dán token ở mục 🔑 phía trên.'); return; }
+  try{
+    XG.hienTT(tt,'muted','Đang chuẩn bị…');
+    const nhanh=await XG.taoNhanh();
+    await XG.guiAnh(nhanh, file, key, m=>XG.hienTT(tt,'muted',m));
+    await XG.baoXong(nhanh,'xuong-inbox');
+    const inp=hop.querySelector('.gui-file'); if(inp) inp.value='';
+    XG.hienTT(tt,'ok','✅ Đã gửi ảnh. Bot xử lý 1–2 phút; bấm 🔄 Kiểm tra để xem.');
+  }catch(e){ XG.hienTT(tt,'warn','⚠️ '+XG.loi(e)); }
+}
+
+async function guiNhom(inp, keys, ds, tt){
+  const khu=inp.closest('.phan');
+  if(!tt){ tt=document.createElement('div'); tt.className='gui-tt'; khu.prepend(tt); }
+  if(!ghToken()){ XG.hienTT(tt,'warn','⚠️ Chưa kết nối GitHub. Dán token ở mục 🔑 phía trên.'); return; }
+  try{
+    const nhanh=await XG.taoNhanh();
+    for(let i=0;i<ds.length;i++){
+      XG.hienTT(tt,'muted',`Đang gửi ${i+1}/${ds.length}: <code>${keys[i]}</code>…`);
+      await XG.guiAnh(nhanh, ds[i], keys[i]);
+    }
+    await XG.baoXong(nhanh,'xuong-inbox');
+    inp.value='';
+    XG.hienTT(tt,'ok',`✅ Đã gửi ${ds.length} ảnh. Bot xử lý 1–2 phút.`);
+  }catch(e){ XG.hienTT(tt,'warn','⚠️ '+XG.loi(e)); }
+}
+
+async function guiVideo(file){
+  const tt=document.getElementById('video-tt');
+  const thanh=document.getElementById('video-thanh');
+  const ruot=document.getElementById('video-ruot');
+  if(!ghToken()){ XG.hienTT(tt,'warn','⚠️ Chưa kết nối GitHub. Dán token ở mục 🔑 phía trên.'); return; }
+  if(!file) return;
+  if(thanh){ thanh.hidden=false; if(ruot) ruot.style.width='5%'; }
+  try{
+    const nhanh=await XG.taoNhanh();
+    await XG.guiVideo(nhanh, file, m=>{
+      XG.hienTT(tt,'muted',m);
+      if(ruot) ruot.style.width=Math.min(95, parseFloat(ruot.style.width||'5')+7)+'%';
+    });
+    if(ruot) ruot.style.width='100%';
+    XG.hienTT(tt,'ok','✅ Đã gửi video. Bot ghép, nén rồi đưa vào game — chờ vài phút rồi tải lại trang.');
+    const inp=document.getElementById('f-video'); if(inp) inp.value='';
+  }catch(e){ XG.hienTT(tt,'warn','⚠️ '+XG.loi(e)); if(ruot) ruot.style.width='0'; }
+}
+
 function khoiTaoKiemTra(){
   document.querySelectorAll('[data-kiem]').forEach(nut=>{
     nut.addEventListener('click',()=>kiemTraAnh(nut.closest('.gui-o'), false));
   });
+  document.querySelectorAll('.gui-file[data-key]').forEach(inp=>{
+    inp.addEventListener('change',()=>{
+      const hop=inp.closest('.gui-o');
+      if(hop && inp.files && inp.files[0]) guiAnhMot(hop, inp.files[0]);
+    });
+  });
+  document.querySelectorAll('.gui-file[data-nhom]').forEach(inp=>{
+    inp.addEventListener('change',()=>{
+      const keys=(inp.dataset.keys||'').split(',').filter(Boolean);
+      const ds=[...(inp.files||[])];
+      if(!ds.length) return;
+      if(ds.length!==keys.length){
+        const tt=document.createElement('div'); tt.className='gui-tt';
+        tt.innerHTML=`<span class="warn">⚠️ Phần có ${keys.length} ảnh nhưng bạn chọn ${ds.length}. Chọn lại đủ ${keys.length} ảnh đúng thứ tự.</span>`;
+        inp.closest('.phan').prepend(tt);
+        return;
+      }
+      guiNhom(inp, keys, ds, null);
+    });
+  });
+  const fv=document.getElementById('f-video');
+  if(fv) fv.addEventListener('change',()=>{ if(fv.files && fv.files[0]) guiVideo(fv.files[0]); });
 }
 
 document.addEventListener('DOMContentLoaded',khoiTaoKiemTra);

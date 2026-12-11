@@ -42,3 +42,6 @@ xuong-am-inbox/*
 xuong-video-inbox/*
 !xuong-video-inbox/README.md
 !xuong-video-inbox/.gitkeep
+
+# Nhánh tạm của Xưởng, checkout ra để đọc file người dùng gửi
+.kho-tam/

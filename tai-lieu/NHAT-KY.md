@@ -6,6 +6,49 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-11 · Xưởng: chọn file → 1 nút → tự gửi (bỏ Issue, bỏ Release)
+
+Sếp chốt: upload trực tiếp bằng GitHub API, **một token chung** cho cả ba xưởng,
+giữ trần **25 MB** cho ảnh/tiếng. Mục tiêu: chọn file là xong, không mở Issue,
+không đặt tên, không kéo thả.
+
+### Cách làm
+
+Trang tạo nhánh tạm `kho-tam-<mã>` từ `main`, đẩy file vào hộp nhận trên nhánh đó,
+rồi đẩy `_xong.json` sau cùng. Workflow nhận push `kho-tam-*`, checkout nhánh vào
+`.kho-tam/` (đã gitignore), xử lý, commit bản cuối vào `main`, xoá nhánh. File thô
+không bao giờ vào lịch sử `main`.
+
+Video cắt mảnh 8 MB; mẩu tin `<lô>.json` đẩy sau khi đủ mảnh nên workflow không
+bao giờ ghép file thiếu phần.
+
+### Đã sửa
+
+- `docs/assets/xuong-gui.js` — **mới**: `window.XG` (token chung `hdttl_gh_token`,
+  tạo nhánh, PUT Contents, nén ảnh 1920px, cắt mảnh video, báo lỗi tiếng Việt,
+  thử lại khi GitHub giới hạn tốc độ).
+- `tools/build_xuong.py` — bỏ `_gui_url`/`ISSUE_URL`; mỗi thẻ thành ô chọn ảnh tự
+  gửi; nhóm gửi nhiều ảnh; bảng hộp nhận trỏ về thẻ; token khoá chung.
+- `tools/build_xuong_video.py` — bỏ Issue + Release; ô chọn ảnh từng cảnh, gửi cả
+  phần, ô chọn video; thêm mục 🔑 token.
+- `game/tao_xuong_am.py`, `game/xuong_am.js` — bỏ `moIssueAm`; `guiMot` nén/trích
+  tiếng rồi đẩy lên nhánh tạm, theo dõi bản mới như cũ; token khoá chung.
+- `.github/workflows/xuong-anh.yml`, `xuong-am.yml`, `ghep-video.yml` — nhận nhánh
+  `kho-tam-*`, đọc hộp nhận trong `.kho-tam/`, xoá nhánh khi thấy `_xong.json`
+  và job thành công.
+- `.gitignore` — thêm `.kho-tam/`.
+- `AGENTS.md`, `xuong-inbox/README.md`, `xuong-am-inbox/README.md` — mô tả luồng mới;
+  Issue còn là đường dự phòng.
+
+### Đo
+
+- 3 trang sinh lại không lỗi; **0** chuỗi “Mở Issue”/`issues/new` còn trong HTML.
+- Cả 3 trang nạp `xuong-gui.js`; `hdttl_gh_token` là khoá duy nhất còn lại.
+- `node --check` 3 khối script nội tuyến: **OK**.
+- Test `XG` bằng GitHub API giả: tạo nhánh → PUT `<lô>-0.part` → PUT `<lô>.json` →
+  PUT `_xong.json`, mọi request mang `Bearer <token>`: **đúng**.
+- 3 workflow parse YAML: **OK**; `branches: [main, 'kho-tam-*']`.
+
 ## 2026-12-07 · Hiện mã đoạn cuối mỗi đoạn truyện
 
 Sếp muốn nhìn thấy mã đoạn (`c1_p01`, `c2_p01`…) ngay trong màn đọc để dễ

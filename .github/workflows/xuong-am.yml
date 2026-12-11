@@ -15,7 +15,7 @@ on:
   issue_comment:
     types: [created]
   push:
-    branches: [main]
+    branches: [main, 'kho-tam-*']
     paths: ["xuong-am-inbox/**"]
   workflow_dispatch:
 
@@ -48,6 +48,13 @@ jobs:
         with:
           ref: main
 
+      - name: Lấy tiếng từ nhánh tạm
+        if: startsWith(github.ref, 'refs/heads/kho-tam-')
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          path: .kho-tam
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -72,8 +79,10 @@ jobs:
             echo "Nguồn: file trong Issue"
             python3 tools/xu_ly_am.py --urls-file /tmp/issue-am.md --report /tmp/bao-cao-am.json || true
           else
-            echo "Nguồn: thư mục xuong-am-inbox"
-            python3 tools/xu_ly_am.py --inbox xuong-am-inbox --report /tmp/bao-cao-am.json || true
+            INBOX=xuong-am-inbox
+            if [ -d .kho-tam/xuong-am-inbox ]; then INBOX=.kho-tam/xuong-am-inbox; fi
+            echo "Nguồn: thư mục $INBOX"
+            python3 tools/xu_ly_am.py --inbox "$INBOX" --report /tmp/bao-cao-am.json || true
           fi
 
       - name: Ghi danh sách
@@ -85,7 +94,11 @@ jobs:
           python3 game/tao_xuong_am.py
 
       - name: Dọn hộp nhận
+        env:
+          INBOX: xuong-am-inbox
         run: |
+          if [ -d .kho-tam/xuong-am-inbox ]; then INBOX=.kho-tam/xuong-am-inbox; fi
+          export INBOX
           # CHỈ xoá file đã xử lý xong. Xoá cả file xử lý lỗi là mất luôn bản
           # người dùng vừa gửi: tiếng không lên trang mà file cũng biến mất,
           # không còn gì để chạy lại. Lỗi thì giữ nguyên trong hộp nhận.
@@ -96,9 +109,11 @@ jobs:
           except Exception:
               raise SystemExit("không đọc được báo cáo — giữ nguyên hộp nhận")
           xong = {x['ma'] for x in d.get('da_luu', [])}
+          goc = os.environ.get('INBOX', 'xuong-am-inbox')
           for ma in sorted(xong):
-              for ten in os.listdir(os.path.join('xuong-am-inbox', ma)) if os.path.isdir(os.path.join('xuong-am-inbox', ma)) else []:
-                  p = os.path.join('xuong-am-inbox', ma, ten)
+              thu_muc = os.path.join(goc, ma)
+              for ten in os.listdir(thu_muc) if os.path.isdir(thu_muc) else []:
+                  p = os.path.join(thu_muc, ten)
                   if os.path.isfile(p):
                       os.remove(p)
           for loi in d.get('loi', []):
@@ -116,6 +131,7 @@ jobs:
           git add -A
           if git diff --cached --quiet; then
             echo "Không có thay đổi."
+            echo "da_commit=0" >> "$GITHUB_OUTPUT"
           else
             SO=$(python3 -c "import json;print(len(json.load(open('/tmp/bao-cao-am.json')).get('da_luu',[])))" 2>/dev/null || echo "?")
             git commit -q -m "Xưởng âm thanh: ghép ${SO} tiếng cảnh"
@@ -136,6 +152,18 @@ jobs:
               echo "::error::Không push được sau 5 lượt — tiếng vẫn nằm trong hộp nhận."
               exit 1
             fi
+          fi
+
+      - name: Xoá nhánh tạm
+        if: success() && steps.commit.outputs.da_commit != '' && startsWith(github.ref, 'refs/heads/kho-tam-')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f .kho-tam/xuong-am-inbox/_xong.json ]; then
+            gh api -X DELETE "repos/${{ github.repository }}/git/refs/heads/${{ github.ref_name }}" \
+              && echo "đã xoá nhánh ${{ github.ref_name }}"
+          else
+            echo "chưa thấy _xong.json — giữ nhánh cho lần đẩy sau"
           fi
 
       - name: Báo lại trong Issue

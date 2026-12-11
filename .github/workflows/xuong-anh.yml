@@ -12,7 +12,7 @@ on:
   issue_comment:
     types: [created]
   push:
-    branches: [main]
+    branches: [main, 'kho-tam-*']
     paths: ["xuong-inbox/**"]
   workflow_dispatch:
 
@@ -49,6 +49,15 @@ jobs:
           ref: main
           fetch-depth: 0
 
+      # Trang Xưởng đẩy ảnh lên nhánh tạm "kho-tam-*"; lấy nhánh đó ra một
+      # thư mục riêng để không lẫn vào bản main đang làm việc.
+      - name: Lấy ảnh từ nhánh tạm
+        if: startsWith(github.ref, 'refs/heads/kho-tam-')
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          path: .kho-tam
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -74,8 +83,10 @@ jobs:
             echo "Nguồn: ảnh trong Issue"
             python3 tools/xu_ly_inbox.py --urls-file /tmp/issue.md --report /tmp/bao-cao.json
           else
-            echo "Nguồn: thư mục xuong-inbox"
-            python3 tools/xu_ly_inbox.py --inbox xuong-inbox --report /tmp/bao-cao.json
+            INBOX=xuong-inbox
+            if [ -d .kho-tam/xuong-inbox ]; then INBOX=.kho-tam/xuong-inbox; fi
+            echo "Nguồn: thư mục $INBOX"
+            python3 tools/xu_ly_inbox.py --inbox "$INBOX" --report /tmp/bao-cao.json
           fi
 
       - name: Dựng lại Xưởng tĩnh (cập nhật trạng thái ảnh)
@@ -91,11 +102,35 @@ jobs:
           git add -A docs game xuong-inbox
           if git diff --cached --quiet; then
             echo "Không có thay đổi để commit."
+            echo "da_commit=0" >> "$GITHUB_OUTPUT"
           else
             SO=$(python3 -c "import json;print(len(json.load(open('/tmp/bao-cao.json')).get('da_luu',[])))" 2>/dev/null || echo "?")
             git commit -q -m "Xưởng: tự xử lý ${SO} ảnh mới [skip ci]"
-            git push origin HEAD:main
-            echo "da_commit=1" >> "$GITHUB_OUTPUT"
+            # Ảnh và tiếng có thể được gửi cùng lúc; hai workflow cùng đẩy vào
+            # main thì lượt sau bị từ chối. Thử lại vài lượt, rebase lên main mới.
+            for lan in 1 2 3 4 5; do
+              if git push origin HEAD:main; then
+                echo "da_commit=1" >> "$GITHUB_OUTPUT"
+                break
+              fi
+              echo "Push bị từ chối (lượt $lan) — rebase lên main rồi thử lại."
+              git pull --rebase --autostash origin main || true
+              sleep $((lan * 5))
+            done
+          fi
+
+      # Trang đẩy _xong.json SAU CÙNG, nên chỉ xoá nhánh khi thấy nó — tránh
+      # xoá nhánh giữa lúc trang còn đang đẩy các ảnh khác.
+      - name: Xoá nhánh tạm
+        if: success() && steps.commit.outputs.da_commit != '' && startsWith(github.ref, 'refs/heads/kho-tam-')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f .kho-tam/xuong-inbox/_xong.json ]; then
+            gh api -X DELETE "repos/${{ github.repository }}/git/refs/heads/${{ github.ref_name }}" \
+              && echo "đã xoá nhánh ${{ github.ref_name }}"
+          else
+            echo "chưa thấy _xong.json — giữ nhánh cho lần đẩy sau"
           fi
 
       - name: Báo lại trong Issue

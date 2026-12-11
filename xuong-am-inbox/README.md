@@ -1,10 +1,15 @@
 # 🎧 Hộp nhận tiếng Xưởng âm thanh
 
-> **Từ 2026-12-05: KHÔNG thả file trực tiếp vào thư mục này nữa.**
-> Thư mục đã bị chặn để file thô không đi vào lịch sử kho. Dùng **Cách 1 — dán file
-> vào Issue** bên dưới. Chỉ bản cuối đã xử lý mới được lưu vào `docs/assets/am/`.
+> **Cách chính (từ 2026-12-11): mở trang Xưởng âm thanh, chọn file dưới đúng cảnh,
+> bấm 📤 Gửi file này.** Trang tự đẩy lên nhánh tạm; bot cắt, nén rồi chỉ lưu bản cuối
+> vào `docs/assets/am/`. Cần token GitHub (Contents: Read and write), dán một lần.
 
-## Cách 1 — dán vào Issue (không cần token, làm trên điện thoại được)
+## Cách 1 — trang Xưởng (một nút)
+
+Mở **https://huuducbkb.github.io/game-hong-duc-lam/xuong-am/** — mỗi cảnh có prompt,
+ô nghe thử và nút **📤 Gửi file này**. Gửi được cả video; trang tự trích tiếng.
+
+## Cách 2 — dán vào Issue (dự phòng, không cần token)
 
 1. Mở [trang tạo Issue](https://github.com/huuducbkb/game-hong-duc-lam/issues/new).
 2. Kéo file tiếng vào ô nội dung. GitHub tự tạo link.
@@ -13,15 +18,10 @@
 
 Bot trả lời trong Issue khi xong.
 
-## Cách 2 — dùng trang Xưởng (cần token, tiện trên máy tính)
-
-Mở **https://huuducbkb.github.io/game-hong-duc-lam/xuong-am/** — ở đó có prompt cho
-từng cảnh, ô nghe thử, và nút gửi.
-
 ## Cách 3 — thả tay vào thư mục (ĐÃ ĐÓNG)
 
 Không dùng nữa. Mỗi lần thả file là một lần lưu chứa file thô; xoá ở lần sau không
-xoá được bản trong lịch sử. Dùng Cách 1.
+xoá được bản trong lịch sử.
 
 ## Chín mã nhóm
 
