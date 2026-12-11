@@ -6,6 +6,33 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-11 · Khai ảnh cho đoạn `c2_p10b_thua` — Chương 2 đủ 25 cảnh
+
+Sếp chốt phương án **1**: đoạn thua trận cũng phải có ảnh riêng, đủ mọi đoạn đều có hình.
+
+### Đã sửa
+
+- `game/chapters/chuong2.json` — thêm `hinh_anh` cho `c2_p10b_thua`:
+  `bc_c2_p10b_thua.jpg`, tags `thua trận · ngọc cốt · tuyết cơ · khe núi`.
+- `docs/game/du-lieu/chuong2.json` — sinh lại bằng `tools/dong_bo_du_lieu.py`.
+- `docs/xuong/index.html` — sinh lại: cảnh `bc_c2_p10b_thua` nay lọt bộ lọc "ảnh đang dùng".
+
+### Đo
+
+- md5 hai bản dữ liệu khớp: `eba9b7172a3acf99b9f73963f59660be`.
+- `ASSETS`: **76 → 77**; cảnh Chương 2 trong Xưởng: **24 → 25**; đánh số `H.1…H.25`
+  (`bc_c2_p10b_thua` = **H.19**).
+- `tools/kiem_prompt_anh.py`: `SACH`, 77 prompt.
+- `python3 game/_test_api.py`: **532 đạt, 0 hỏng**.
+- `node game/_test_engine.js`: **326 đạt, 0 hỏng**.
+- `tools/kiem_cum_chuong2.py`: **15 đạt, 1 hỏng** — hỏng ở phép "mọi NPC có hồ sơ
+  tính cách" (cum cũ `tools/chuong2/cum_d01_d04.py` còn nhắc **Hồng Trần**, hồ sơ đã
+  xoá theo yêu cầu bỏ nhóm tán tu). **Có từ trước**, không do lần sửa này.
+
+### Còn treo
+
+- 25 ảnh Chương 2 vẫn **chưa có tệp nào** (trừ `bc_c2_p10_tran_a.jpg`); chờ vẽ ở AI ngoài.
+
 ## 2026-12-11 · Chương 2: viết prompt 24 cảnh còn thiếu ảnh (bước ① của PIC-IN-GAME)
 
 Sếp yêu cầu "viết prompt ảnh cho chương 2". Chương 2 có 26 đoạn nhưng chỉ 1 ảnh
