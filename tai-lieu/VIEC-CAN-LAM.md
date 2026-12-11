@@ -2,7 +2,15 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-11** (toàn bộ prompt đổi sang phong cách bán thực tế · xoá 40 ảnh Chương 1 · vá nút ⬇︎ · khắc phục sự cố Pages)
+> Cập nhật lần cuối: **2026-12-11** (toàn bộ prompt đổi sang phong cách bán thực tế · 4 ảnh mẫu mới đã lên game · vá nút ⬇︎ · khắc phục sự cố Pages)
+
+## ✅ XONG 2026-12-11 — 4 ảnh mẫu mới đã thật sự lên game
+
+- [x] Tìm ra vì sao up ảnh mà game vẫn ảnh cũ: bot commit `[skip ci]` + job `deploy`
+      trong `xuong-anh.yml` hỏng ngay (2 giây, không runner).
+- [x] Bỏ job `deploy`, thay bằng `gh workflow run pages.yml --ref main`; thêm mục test **WF**.
+- [x] Đã đẩy 4 ảnh đang chờ: md5 repo = md5 live cho cả 4.
+- **Lệnh đo:** `md5sum docs/assets/scene/nv_tuyet_co_mau.jpg` phải trùng `curl -s <url ảnh> | md5sum`.
 
 ## ✅ XONG 2026-12-11 — Site 404 vì repo bị chuyển Private
 

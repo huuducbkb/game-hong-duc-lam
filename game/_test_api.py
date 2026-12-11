@@ -1580,6 +1580,15 @@ try:
 except ImportError:
     check("nhập được tools.kiem_ban_giao", False, True)
 
+print("\n=== WF. Workflow đẩy ảnh phải kích hoạt deploy Pages ===")
+# Push bằng GITHUB_TOKEN không kích hoạt workflow khác. Bot commit ảnh có
+# "[skip ci]" nên Pages không tự chạy, và job deploy tự làm trong workflow đã
+# hỏng (chạy 2 giây, không có runner). Đúng cách: gọi workflow_dispatch.
+_wf = open(os.path.join(GOC, ".github/workflows/xuong-anh.yml"), encoding="utf-8").read()
+check("workflow ảnh gọi pages.yml", "gh workflow run pages.yml" in _wf, True)
+check("workflow ảnh không tự deploy nữa", "\n  deploy:\n" not in _wf, True)
+check("workflow ảnh có quyền actions: write", "actions: write" in _wf, True)
+
 print("\n=== CD. Chiến đấu: 4 lớp chỉ số + pháp bảo + phù lục + tà tu ===")
 
 # --- Lớp 1: sát thương có thật, không phải công thức một dòng ---

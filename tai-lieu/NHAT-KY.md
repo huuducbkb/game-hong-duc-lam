@@ -6,6 +6,32 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-11 · Ảnh mẫu up lên nhưng game vẫn hiện ảnh cũ (đã sửa)
+
+Sếp gửi 4 ảnh mẫu mới, Xưởng báo "✅ Đã vào game · 8dff1b0" mà ảnh trong game vẫn là
+ảnh cũ; Boba quét cũng ra ảnh cũ.
+
+### Nguyên nhân (hai lỗi chồng nhau)
+
+1. Bot đẩy ảnh commit bằng `[skip ci]` → **không workflow nào chạy**, kể cả Pages.
+2. Workflow `xuong-anh.yml` có job `deploy` tự deploy Pages, nhưng job đó **hỏng ngay**:
+   chạy 16:23:59 → 16:24:01 (2 giây, không có runner). Lượt trùng thì commit rỗng nên
+   `deploy` bị bỏ qua (`da_commit=0`). Kết quả: ảnh nằm trong repo, site vẫn bản cũ.
+
+### Đã sửa
+
+- `.github/workflows/xuong-anh.yml` — **bỏ job `deploy`**, thay bằng bước
+  `gh workflow run pages.yml --ref main` sau khi push (đúng cách 2 workflow video đang
+  dùng). Thêm `actions: write`, bỏ `pages: write` + `id-token: write`.
+- `game/_test_api.py` — mục **WF**: chốt chặn để không ai thêm lại job `deploy` tự làm.
+- Đã dispatch `pages.yml` một lần để đẩy 4 ảnh đang chờ lên site.
+
+### Đo
+
+- Trước: live `nv_tuyet_co_mau.jpg` = 162.078 B (bản cũ) trong khi repo = 163.508 B.
+- Sau: cả 4 ảnh mẫu **md5 repo = md5 live** (`51068c59`, `7fa5ec9f`, `75e07953`, `68bf4259`).
+- Lệnh kiểm: `md5sum docs/assets/scene/nv_tuyet_co_mau.jpg` so với `curl … | md5sum`.
+
 ## 2026-12-11 · Sự cố: repo chuyển Private → GitHub gỡ site Pages (đã khắc phục)
 
 Sếp báo link game 404. Điều tra ra **không phải lỗi code**.

@@ -19,8 +19,7 @@ on:
 permissions:
   contents: write
   issues: write
-  pages: write
-  id-token: write
+  actions: write   # để gọi workflow_dispatch cho Pages
 
 concurrency:
   group: xuong-anh
@@ -119,6 +118,15 @@ jobs:
             done
           fi
 
+      # Push bằng GITHUB_TOKEN không kích hoạt workflow khác, nên Pages không tự
+      # chạy; gọi thẳng workflow_dispatch (chạy trên main nên qua được environment
+      # protection). Cùng cách với 2 workflow video.
+      - name: Kích hoạt deploy Pages
+        if: steps.commit.outputs.da_commit == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "${{ github.repository }}" --ref main
+
       # Trang đẩy _xong.json SAU CÙNG, nên chỉ xoá nhánh khi thấy nó — tránh
       # xoá nhánh giữa lúc trang còn đang đẩy các ảnh khác.
       - name: Xoá nhánh tạm
@@ -141,26 +149,3 @@ jobs:
         run: |
           python3 tools/bao_cao_issue.py /tmp/bao-cao.json > /tmp/comment.md
           gh issue comment "$SO_ISSUE" --body-file /tmp/comment.md
-
-  deploy:
-    needs: xu-ly
-    if: needs.xu-ly.outputs.da_commit == '1'
-    runs-on: ubuntu-latest
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs
-      - id: deployment
-        uses: actions/deploy-pages@v4
