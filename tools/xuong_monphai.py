@@ -16,7 +16,7 @@ SCENES = [
         "key": "bc_tan_xa_sang",
         "name": "Tân xá — sáng, thức giấc",
         "use": "Tân xá buổi sáng, tân đệ tử choàng tỉnh (p01).",
-        "body": "A simple communal sleeping quarters in an ancient Chinese martial sect at early morning, seen from inside. A low wooden sleeping platform with thin rolled bedding just vacated, a small paper window letting in pale dawn light, a plain low table with a bowl, bare timber walls, dust motes floating in the light shaft. Beyond the door a courtyard and distant training sounds implied by a few dry ink strokes. Composition keeps the center low and calm for game text. Waking, disoriented, a new day.",
+        "body": "A simple communal sleeping quarters in an ancient Chinese martial sect at early morning, seen from inside. A low wooden sleeping platform with thin rolled bedding just vacated, a small paper window letting in pale dawn light, a plain low table with a bowl, bare timber walls, dust motes floating in the light shaft. Beyond the door a courtyard and distant training suggested by soft pale washes. Composition keeps the center low and calm for game text. Waking, disoriented, a new day.",
     },
     {
         "key": "bc_san_tap_ngay",

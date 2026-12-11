@@ -113,7 +113,7 @@ SCENES = [
         "jade bottles of pills, yellow paper talismans marked in red cinnabar, peach-wood swords, clear "
         "glowing spirit stones, bleached animal bones. Cultivators in plain robes bargain in low voices, "
         "cooking smoke and dust in the air, lanterns strung overhead, grey cliffs beyond the tents. Warm "
-        "ochre and jade accents laid over ink. Composition keeps the upper third soft and empty for game "
+        "ochre and jade accents laid over the grey wash. Composition keeps the upper third soft and empty for game "
         "text. Crowded, noisy, hungry.",
     },
     {
@@ -211,7 +211,7 @@ SCENES = [
         "body": "The edge of a pine forest outside the valley at dusk, seen at eye level. Tall dark pines in "
         "rows, low black clouds, wind bending the crowns, a narrow footpath of packed earth. Under one pine "
         "two wandering cultivators in coarse cloth hurry to tie up their packs, one glancing back over his "
-        "shoulder, faces tense. Cold wind lifts pine needles across the path. Deep indigo and black ink, no "
+        "shoulder, faces tense. Cold wind lifts pine needles across the path. Deep indigo and charcoal, no "
         "warm colour. Composition keeps the upper third dark and calm for game text. Ominous, hurried, "
         "rumour-driven.",
     },
@@ -309,7 +309,7 @@ SCENES = [
         "body": "A dusty road leaving the valley, seen at eye level from behind. A line of supply carts and "
         "pack mules with plain banners moves ahead through low morning mist; far behind them, keeping his "
         "distance, walks a thin young man in patched hemp with a cloth pack, head down, unnoticed. Dry "
-        "grass, wheel ruts in the road, grey cliffs. Muted ochre and grey over ink. Composition keeps the "
+        "grass, wheel ruts in the road, grey cliffs. Muted ochre and grey over the dark wash. Composition keeps the "
         "upper third soft and empty for game text. Patient, hidden, deliberate.",
     },
     {
@@ -320,7 +320,7 @@ SCENES = [
         "body": "A narrow trail deep in old forest, seen at eye level. Tall trunks, thick undergrowth, roots "
         "across the path, thin shafts of morning light through the canopy, mist between the trees. A single "
         "thin young man in patched hemp walks away from the viewer, small in the frame, pack on his back; no "
-        "other person anywhere. Deep green and ink black. Composition keeps the upper third soft and empty "
+        "other person anywhere. Deep green and charcoal black. Composition keeps the upper third soft and empty "
         "for game text. Alone, quiet, self-chosen.",
     },
 ]

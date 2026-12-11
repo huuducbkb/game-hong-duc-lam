@@ -809,8 +809,8 @@ khoiTaoO();
 </script>
 <a id="cuoi-trang"></a>
 <div class="nav-noi">
-  <a href="#dau-trang" title="Lên đầu trang" aria-label="Lên đầu trang">⬆︎</a>
-  <a href="#cuoi-trang" title="Xuống cuối trang" aria-label="Xuống cuối trang">⬇︎</a>
+  <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" title="Lên đầu trang" aria-label="Lên đầu trang">⬆︎</a>
+  <a href="#" onclick="window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});return false" title="Xuống cuối trang" aria-label="Xuống cuối trang">⬇︎</a>
 </div>
 </body></html>
 """

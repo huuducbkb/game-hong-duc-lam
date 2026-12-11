@@ -6,6 +6,58 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-11 · Đổi toàn bộ prompt Xưởng ảnh sang phong cách bán thực tế
+
+Sếp chốt ảnh mẫu mới: minh hoạ bán thực tế (nét mảnh + màu nước loang trên giấy dó),
+không còn "tranh mực đơn sắc cổ". Ảnh mẫu đầu tiên tôi viết chỉ đạt 70%: thiếu mảng
+tối, dáng toàn thân đối xứng, tóc xám, mặt ngọt, áo kín. Sếp tự sửa prompt, đạt.
+
+### Đã đổi
+
+- `tools_server.py` — `MAU_GOC` viết lại thành khối bán thực tế (TECHNIQUE + PALETTE +
+  AVOID + positive guard), thêm `NET_MOI` (cấm vỡ nét nhưng **cho phép** loang màu nước,
+  khác `NET_CO` cũ cấm cả loang). 7 ảnh giao diện vẫn dùng `STYLE_GOC` (mực đen, phẳng).
+- `KHUNG_HINH` + `loai_anh()` — khung hình theo loại: nhân vật (nửa người, lệch phải,
+  cắt ngang hông, không tay/chân), đồ vật (giữa khung, trọn vật), cảnh (tâm khung thấp).
+  Nối tự động vào `prompt_gui_ai()` và `_prompt_than()` nên cả prompt lẻ lẫn prompt gộp đều có.
+- **DISTINCTNESS** cho 3 nhân vật: người chơi, Hàn Lập, Tuyết Cơ.
+- Người chơi và Hàn Lập trước đây ra **cùng một khuôn mặt** (sếp vẽ 3 lần vẫn giống) vì
+  hai prompt chỉ khác từ đồng nghĩa. Nay tách 6 trục: dáng mặt (rộng/vuông vs dài/hẹp),
+  mắt (tròn mở, mày dày vs hẹp sâu, mày thưa), da (nâu ấm có tàn nhang vs sạm khô),
+  tóc (ngắn cắt chéo vs phẳng buộc gáy), tuổi nhìn (non vs già hơn tuổi), áo (vá rách
+  vs lành gọn).
+- `MAU_SHEET` đổi từ "full body, front view" sang "half body" — chính chữ "full body
+  front view" là thứ ép ảnh mẫu thành bảng thiết kế đối xứng.
+- Dọn 5 câu chỉ phong cách cũ nằm trong mô tả riêng (`xuong_monphai.py`, `xuong_chuong2.py`).
+- Xoá **40** ảnh Chương 1 trong `docs/assets/scene/`, giữ 3 tệp Boba đang dùng làm tham
+  chiếu: `nv_chinh_mau.jpg`, `nv_tuyet_co.jpg`, `nv_han_lap_gap.jpg`.
+
+### Đo
+
+- Prompt viết lại: **71** (4 ảnh mẫu + 42 Chương 1 + 25 Chương 2); 7 ảnh giao diện giữ nguyên.
+- `prompt_gui_ai("nv_chinh_mau")` = 3.304 ký tự, có đủ TECHNIQUE / AVOID / DISTINCTNESS / FRAMING.
+- `docs/xuong/txt/c1-…txt` vẫn **42** mục, `c2-…txt` vẫn **25** mục, nay mang style mới.
+- Test: API **534/534**, engine **326/326**.
+
+## 2026-12-11 · Vá nút ⬇︎ xuống cuối trang ở cả 3 xưởng
+
+Sếp báo: nút ⬆︎ lên đầu chạy, nút ⬇︎ xuống cuối không chạy.
+
+Nguyên nhân: `#cuoi-trang` là thẻ `<a>` rỗng, cao 0px, nằm ở dòng cuối tài liệu; Safari
+trên iPad không cuộn tới neo rỗng ở cuối trang, và sau lần bấm đầu địa chỉ đã là
+`#cuoi-trang` nên bấm lại cũng không làm gì.
+
+### Đã đổi
+
+- `tools/build_xuong.py`, `tools/build_xuong_video.py` — hai nút gọi
+  `window.scrollTo({top:…, behavior:'smooth'})` thay cho `href="#…"`.
+- `game/tao_xuong_am.py` — **thêm** khối CSS + 2 nút vào chính bộ sinh trang, vì trước đây
+  nút ở Xưởng âm được chèn tay vào file HTML, dựng lại là mất.
+
+### Đo
+
+- Cả 3 trang có **2** chỗ `scrollTo`: `docs/xuong`, `docs/xuong-video`, `docs/xuong-am`.
+
 ## 2026-12-11 · Xuất bản gộp prompt ra .txt (dán một lần vào chat AI)
 
 Boba (chat AI tạo ảnh) chỉ đọc được tệp do người dùng gửi vào chat, không đọc được

@@ -2,27 +2,41 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-11** (xuất bản gộp prompt ra .txt cho chat AI · ảnh mẫu còn 4 · Chương 2 đủ 25 cảnh)
+> Cập nhật lần cuối: **2026-12-11** (toàn bộ prompt đổi sang phong cách bán thực tế · xoá 40 ảnh Chương 1 · vá nút ⬇︎)
 
-## 🔴 ĐANG LÀM — Vẽ 25 ảnh Chương 2 (Boba hoặc AI khác)
+## 🔴 ĐANG LÀM — Vẽ lại 71 ảnh theo phong cách bán thực tế
 
-- [x] Xuất bản gộp prompt ra tệp thật để dán vào chat AI:
-      `docs/xuong/txt/c1-nguyen-van-tung-anh.txt` (42 prompt) và
-      `docs/xuong/txt/c2-nguyen-van-tung-anh.txt` (25 prompt). Sinh tự động trong
-      `build_va_ghi()` nên không bị cũ.
-- [ ] **Chỉ nhờ vẽ 25 ảnh Chương 2** — Chương 1 đã có đủ 42/42, vẽ lại là ghi đè ảnh tốt.
-- [ ] 3 ảnh tham chiếu để đính kèm: `nv_chinh_mau.jpg`, `nv_tuyet_co.jpg`, `nv_han_lap_gap.jpg`
-      (cả 3 trả 200 trên GitHub Pages).
-- **Lệnh đo:** `grep -c "^[0-9]\+\. " docs/xuong/txt/c2-nguyen-van-tung-anh.txt` phải ra **25**.
+Sếp chốt ảnh mẫu mới và yêu cầu đổi **toàn bộ** prompt trong Xưởng ảnh theo ảnh mẫu đó.
 
-## 🔴 ĐANG LÀM — Vẽ 4 ảnh mẫu mới
+- [x] `tools_server.py` — `MAU_GOC` viết lại (bán thực tế: nét mảnh + màu nước loang trên
+      giấy dó), thêm `NET_MOI`, `KHUNG_HINH`, `loai_anh()`.
+- [x] DISTINCTNESS cho người chơi, Hàn Lập, Tuyết Cơ — chữa lỗi hai nhân vật nam ra
+      cùng một khuôn mặt.
+- [x] 7 ảnh giao diện **giữ nguyên** kiểu mực đen phẳng.
+- [x] Xoá 40 ảnh Chương 1; giữ 3 tệp tham chiếu Boba đang dùng
+      (`nv_chinh_mau.jpg`, `nv_tuyet_co.jpg`, `nv_han_lap_gap.jpg`).
+- [x] Vá nút ⬇︎ xuống cuối trang ở cả 3 xưởng (đổi sang `window.scrollTo`).
+- [ ] Vẽ 4 ảnh mẫu mới → gửi lên Xưởng (Boba đổi sang ảnh tham chiếu mới).
+- [ ] Vẽ 42 ảnh Chương 1 + 25 ảnh Chương 2 theo prompt mới.
+- **Lệnh đo:** `grep -c "^[0-9]\+\. " docs/xuong/txt/c1-nguyen-van-tung-anh.txt` phải ra **42**;
+  `grep -c "^[0-9]\+\. " docs/xuong/txt/c2-nguyen-van-tung-anh.txt` phải ra **25**;
+  `grep -c "Semi-realistic" docs/xuong/txt/c2-nguyen-van-tung-anh.txt` phải ra **1** (khối style in một lần).
+
+## ✅ XONG 2026-12-11 — Xuất bản gộp prompt ra .txt
+
+- [x] `docs/xuong/txt/c1-nguyen-van-tung-anh.txt` (42 prompt) và
+      `c2-nguyen-van-tung-anh.txt` (25 prompt), sinh tự động trong `build_va_ghi()`.
+- [x] 3 ảnh tham chiếu trả 200 trên GitHub Pages.
+- **Lệnh đo:** `grep -c "^[0-9]\+\. " docs/xuong/txt/c2-nguyen-van-tung-anh.txt` ra **25**.
+
+## ✅ XONG 2026-12-11 — Đủ 4 ảnh mẫu tham chiếu
 
 - [x] Ảnh mẫu còn **4**: người chơi, Hàn Lập, Tuyết Cơ, Ngọc cốt (xoá Hùng Bá, Mạc Đại Phu).
 - [x] Mỗi ảnh mẫu có **prompt vẽ lại** + **ô gửi ảnh mới** ngay trong thẻ.
 - [x] 8 nhóm Chương 2 đã gắn ảnh mẫu đính kèm.
 - [x] Nút nổi **⬆︎ lên đầu / ⬇︎ xuống cuối** ở cả 3 xưởng.
-- [ ] Vẽ + gửi 3 ảnh mẫu còn thiếu (`nv_han_lap_mau`, `nv_tuyet_co_mau`, `vt_ngoc_cot_mau`).
-- **Lệnh đo:** `ls docs/assets/scene/*_mau.jpg | wc -l` phải ra **4**.
+- [x] Đã vẽ + gửi đủ `nv_han_lap_mau`, `nv_tuyet_co_mau`, `vt_ngoc_cot_mau`.
+- **Lệnh đo:** `ls docs/assets/scene/*_mau.jpg | wc -l` ra **4**.
 
 ## 🔴 ĐANG LÀM — Chương 2 còn thiếu 25 ảnh (prompt đã xong, chờ vẽ)
 

@@ -47,19 +47,29 @@ STYLE_GOC = (
     "an ancient hanging scroll with generous empty negative space (liubai), minimal and elegant, "
     "muted and calm. " + NET_CO
 )
-# 彩墨 (cǎi-mò) — thủy mặc ĐIỂM MÀU: vẫn chủ đạo mực đen trên giấy dó, chỉ phủ thêm
-# vài mảng màu trầm. Dùng cho ảnh truyện/nhân vật (không dùng cho ảnh giao diện).
+# Khối phong cách MỚI — bán thực tế, mực + màu nước trên giấy dó. Dùng cho ảnh mẫu tham chiếu,
+# ảnh truyện Chương 1 và Chương 2. Ảnh giao diện vẫn dùng STYLE_GOC ở trên.
+NET_MOI = (
+    "CRITICAL: fully hand-painted look — organic watercolour edges with soft natural bleed, visible "
+    "paper grain, nothing mechanical even on close inspection: no pixelation, no dither or tile "
+    "texture, no jagged or stair-step edges, no vector-clean gradients, no digital airbrush sheen. "
+)
 MAU_GOC = (
-    "Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: "
-    "an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, "
-    "muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with "
-    "generous empty negative space (liubai). " + NET_CO +
-    "Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive "
-    "green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, "
-    "and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood "
-    "spatter. Never bright, "
-    "never saturated, never a full-colour painting: most of the image must remain black ink and bare "
-    "paper. "
+    "Semi-realistic East Asian ink-and-wash illustration on aged handmade dó paper, in the manner of "
+    "a modern Sino-Vietnamese fantasy illustration. "
+    "TECHNIQUE: translucent watercolour and ink washes, wet-on-wet blooms, dry-brush texture, faint "
+    "splatter. Whatever is in focus — a face, a hand, a weapon, a building edge — has crisp, clean "
+    "edges with finely rendered semi-realistic detail; cloth, hair and the far background dissolve "
+    "softly into the wash. Visible paper fibre and grain. No outline drawing, no cel shading, no "
+    "glossy digital sheen, no 3D render, no photographic realism. No decorative border, no deckled "
+    "or torn paper frame, no vignette rectangle. " + NET_MOI +
+    "PALETTE: ivory and warm beige paper, charcoal, slate grey, soft indigo and icy blues; one small "
+    "warm accent only where the scene calls for it (lips, lamplight, fire, blood, a touch of "
+    "vermilion). Never bright or saturated — most of the image stays bare paper and dark wash. "
+    "Positive guard: realistic adult facial proportions, calm restrained expression, matte "
+    "hand-painted surface. "
+    "AVOID: wide round anime eyes, flat even lighting, glossy plastic skin, busy all-over ornament, "
+    "symmetrical straight-on composition. "
 )
 NO_TEXT = (
     "IMPORTANT: absolutely no text, no letters, no numbers, no calligraphy, no signature, "
@@ -87,12 +97,41 @@ STYLE_CHU = STYLE_GOC + (
     "no other letters, numbers, signature, watermark, logo or UI labels."
 )
 
-# Ảnh truyện/nhân vật → tô màu điểm (彩墨). Ảnh giao diện (nền, khung, nút) giữ mực đen
+# Khung hình theo loại ảnh — nối vào cuối prompt riêng của từng ảnh (ảnh giao diện không có).
+KHUNG_HINH = {
+    "nhan_vat": (
+        "FRAMING: the figure fills the right half of the frame, head in the upper-right quadrant, "
+        "cropped by the bottom edge at waist level — no hands, no feet, no floor, no standing pose. "
+        "Behind the figure, dark charcoal-grey washes bloom on the right and top, densest behind the "
+        "head, fading into granulated bleeding edges; the left side is bare luminous ivory paper, "
+        "almost empty."
+    ),
+    "do_vat": (
+        "FRAMING: the object sits centred in the frame, whole and fully visible with generous empty "
+        "paper around it. No stand, no cloth, no ground shadow, no hands."
+    ),
+    "canh": (
+        "FRAMING: wide view, camera at seated eye level, the centre of the frame kept low and calm "
+        "so game text can sit on top."
+    ),
+}
+
+
+def loai_anh(a: dict) -> str:
+    """Đoán loại khung hình từ khoá ảnh: nhân vật / đồ vật / cảnh."""
+    if a["key"].startswith("vt_"):
+        return "do_vat"
+    if a["key"].startswith("nv_") or a.get("nhom") == "mau":
+        return "nhan_vat"
+    return "canh"
+
+
+# Ảnh truyện/nhân vật → phong cách bán thực tế. Ảnh giao diện (nền, khung, nút) giữ mực đen
 # để chữ trong game luôn dễ đọc.
 MAU_KEYS = ["bc_tan_xa_sang", "bc_tan_xa_dem", "vt_ngoc_cot", "nv_tuyet_co"]
 
-# Khối mô tả chung cho ảnh MẪU: một nhân vật, toàn thân, nền giấy trống, không cảnh vật.
-MAU_SHEET = "Character reference sheet for a game: one single figure, full body, front view, neutral standing pose, centred on plain bare paper. No scenery, no props, no other objects. Clear, simple, consistent design reference with generous empty space around. "
+# Khối mô tả chung cho ảnh MẪU: một nhân vật, nửa người, nền giấy trống, không cảnh vật.
+MAU_SHEET = "Character reference sheet for a game: one single figure, half body, natural relaxed pose, face and upper body clearly readable on bare ivory dó paper. No scenery, no props, no other objects. Clear, consistent design reference with generous empty space around. "
 # Ngọc cốt là đồ vật, không phải người — cùng khối nhưng đổi "figure" thành "object".
 MAU_SHEET_OBJECT = (
     "Object reference sheet for a game: one single object, front view, centred on plain bare paper. "
@@ -305,7 +344,7 @@ ASSETS = [
         "file": "nv_chinh_mau.jpg",
         "nhom": "mau",
         "use": "Ảnh MẪU tham chiếu — đính kèm khi vẽ ảnh cảnh để giữ nhân vật nhất quán.",
-        "prompt": STYLE_MAU + " " + MAU_SHEET + "A poor young male drifter of an ancient Chinese fantasy world, about 16-17 years old. Thin, slightly underfed build. Short messy black hair tied back with a rough cord. Sun-tanned skin, sharp cheekbones, dark watchful eyes with a quiet modern alertness. Wearing coarse patched frayed grey-brown hemp clothes too large for him, sleeves rolled up, a rope belt. Calloused hands with dark-rimmed nails. Guarded, calculating expression. No jewellery, no ornaments.",
+        "prompt": STYLE_MAU + " " + MAU_SHEET + "A poor young male drifter of an ancient Chinese fantasy world, about sixteen or seventeen, who reads unmistakably as a boy not yet grown. BROAD, slightly square jaw and a WIDE face. Smooth warm-tan skin with a few faint freckles across the nose. THICK straight eyebrows, one small nick scar through the left brow. ROUND, wide-open dark eyes that move quickly, always scanning. A wide mouth with a faint crooked half-smile. Wiry build with slightly broad shoulders for his age, a neck a little too thick, restless energy. SHORT, choppy, unevenly cut black hair — hacked short with a knife, sticking up in places, no tie, no knot. Oversized patched hemp coat of coarse grey-brown cloth, sleeves rolled to the elbow, a rope belt, torn hem, mismatched mended patches at the shoulder and knee. Guarded, calculating expression. No jewellery, no ornaments. DISTINCTNESS: he must read as a rough, restless village boy — wide square face, thick brows, short choppy hair, wide open eyes. He must NOT have a long narrow face, hollow temples, deep-set narrow eyes, thin sparse brows, or hair tied at the nape.",
     },
 
     {
@@ -315,7 +354,7 @@ ASSETS = [
         "file": "nv_han_lap_mau.jpg",
         "nhom": "mau",
         "use": "Ảnh MẪU tham chiếu — đính kèm khi vẽ ảnh cảnh có Hàn Lập.",
-        "prompt": STYLE_MAU + " " + MAU_SHEET + "A lean, gaunt youth of an ancient Chinese fantasy world, about sixteen or seventeen, slightly undernourished. Long face, high cheekbones, sun-darkened skin. Dark eyes, sharp as a blade, cold at first glance yet hiding a deep weariness. Black hair tied simply at the nape. Coarse grey hemp robes of a low-ranking servant disciple, sleeves slightly worn, a plain cloth bag at his belt. Quiet, guarded, reserved expression. No jewellery, no ornaments.",
+        "prompt": STYLE_MAU + " " + MAU_SHEET + "A lean youth of an ancient Chinese fantasy world of the same age who LOOKS OLDER THAN HIS YEARS. LONG NARROW face, hollow temples, hollow cheeks, high forehead. Weathered, sun-darkened, dry skin. NARROW, DEEP-SET eyes under heavy upper lids, a flat unreadable gaze; THIN, SPARSE brows. Thin straight lips pressed together, no smile. Tall and thin, slightly stooped shoulders, long neck. Medium-length black hair, FLAT and NEAT, tied in a simple knot at the nape with a plain cord — no loose strands, no bun. A plain, neat, well-kept grey hemp robe with NO patches, sleeves worn thin at the cuffs, a simple cloth sash, a small worn cloth bag at his belt. Quiet, guarded, reserved expression. No jewellery, no ornaments. DISTINCTNESS: he must read as a gaunt, weathered youth who looks older than his age — long narrow face, hollow temples, narrow deep-set eyes, neat hair tied flat at the nape. He must NOT have a wide square face, round wide-open eyes, thick brows, short choppy hair, freckles, or a scarred eyebrow.",
     },
     {
         "key": "nv_tuyet_co_mau",
@@ -324,7 +363,7 @@ ASSETS = [
         "file": "nv_tuyet_co_mau.jpg",
         "nhom": "mau",
         "use": "Ảnh MẪU tham chiếu — đính kèm khi vẽ ảnh cảnh có Tuyết Cơ.",
-        "prompt": STYLE_MAU + " " + MAU_SHEET + "A beautiful woman of unearthly stillness, seemingly in her early twenties. Long black hair flowing loose down to the waist. Skin like white jade, faintly luminous. Slender figure. Eyes bright as stars yet deep as an abyss, cold and knowing. Lips soft and pale red. Wearing a flowing pale-cyan and white robe of a secret cultivation sect, thin and elegant, loosely draped. Seductive and dangerous bearing with a soft, icy edge. Real flesh and blood, not a ghost. No jewellery, no ornaments.",
+        "prompt": STYLE_MAU + " " + MAU_SHEET + "A beautiful woman of unearthly stillness, seemingly in her early twenties. Long black hair flowing loose down to the waist. Skin like white jade, faintly luminous. Slender figure. Eyes bright as stars yet deep as an abyss, cold and knowing. Lips soft and pale red. Wearing a flowing pale-cyan and white robe of a secret cultivation sect, thin and elegant, loosely draped. Seductive and dangerous bearing with a soft, icy edge. Real flesh and blood, not a ghost. No jewellery, no ornaments. DISTINCTNESS: she must read as a cold, still, unearthly beauty — long black hair loose to the waist, a high bun with a jade hairpin, pale jade skin, heavy-lidded eyes. She must NOT look girlish, round-faced, cheerful, or heavily jewelled.",
     },
     {
         "key": "vt_ngoc_cot_mau",
@@ -354,7 +393,7 @@ C2 = _ilu.module_from_spec(_c2_spec)
 _c2_spec.loader.exec_module(C2)
 ASSETS.extend(C2.assets(STYLE_MAU))
 
-# Ảnh truyện/nhân vật dùng bản tô màu điểm (彩墨) thay cho mực đen thuần.
+# Ảnh truyện/nhân vật dùng khối bán thực tế thay cho mực đen thuần.
 for _a in ASSETS:
     if _a["key"] in MAU_KEYS and _a["prompt"].startswith(STYLE):
         _a["prompt"] = STYLE_MAU + _a["prompt"][len(STYLE):]
@@ -445,14 +484,18 @@ def khoi_style(p: str) -> str:
     return "khac"
 
 def _prompt_than(a: dict) -> str:
-    """Bỏ phần phong cách chung, chỉ giữ mô tả riêng của asset."""
+    """Bỏ phần phong cách chung, chỉ giữ mô tả riêng của asset (+ khung hình)."""
     p = a.get("prompt", "")
+    mau = p.startswith(MAU_GOC)
     for phan in (MAU_GOC, STYLE_GOC, NO_TEXT):
         if p.startswith(phan):
             p = p[len(phan):]
-    return p.strip()
+    p = p.strip()
+    if mau:
+        p = (p + " " + KHUNG_HINH[loai_anh(a)]).strip()
+    return p
 
-# 4 ảnh truyện nền — đã có file, cần vẽ lại cho khớp phong cách điểm màu
+# 4 ảnh truyện nền — cần vẽ lại cho khớp phong cách mới
 CU_KEYS = ["bc_tan_xa_sang", "bc_tan_xa_dem", "vt_ngoc_cot", "nv_tuyet_co"]
 
 # Tên tiếng Việt của ảnh mẫu — để ghi vào hướng dẫn "đính kèm ảnh mẫu nào".
@@ -644,7 +687,10 @@ def prompt_gui_ai(a: dict) -> str:
     Khối nhận diện (`ma_anh`) chỉ để người dùng đối chiếu, không đưa vào AI
     vì prompt đã cấm chữ trong ảnh.
     """
-    return a.get("prompt", "")
+    p = a.get("prompt", "")
+    if p.startswith(MAU_GOC):
+        p = p.rstrip() + " " + KHUNG_HINH[loai_anh(a)]
+    return p
 
 def _build_gop(ds: list, tieu_de: str = "", dong_dau: str = "", mau: list = None) -> str:
     """Dựng prompt gộp cho một bộ ảnh: dán 1 lần vào AI chat là nó vẽ lần lượt.
@@ -656,7 +702,7 @@ def _build_gop(ds: list, tieu_de: str = "", dong_dau: str = "", mau: list = None
         dong_dau = (f'TASK: Create {so} for a Vietnamese cultivation game named '
                     f'"Hồng Đức Tu Tiên Lộ"')
         dong_dau += f" — {tieu_de}." if tieu_de else "."
-    # Nếu cả bộ đều là ảnh điểm màu thì ghi phong cách 彩墨, ngược lại ghi mực đen.
+    # Bộ toàn ảnh truyện → phong cách bán thực tế; có ảnh giao diện → mực đen phẳng.
     tat_ca_mau = all(a["prompt"].startswith(STYLE_MAU) for a in ds)
     phong_cach = (MAU_GOC if tat_ca_mau else STYLE_GOC).strip()
     dong = [
@@ -697,15 +743,15 @@ def _build_gop(ds: list, tieu_de: str = "", dong_dau: str = "", mau: list = None
             "no logo in ANY image."
         )
     dong.append("")
-    # Bộ trộn cả ảnh điểm màu lẫn mực đen → ghi rõ phong cách từng ảnh.
+    # Bộ trộn ảnh truyện lẫn ảnh giao diện → ghi rõ phong cách từng ảnh.
     hoa_tron = len({a["prompt"].startswith(STYLE_MAU) for a in ds}) > 1
     for i, a in enumerate(ds, 1):
         nhan = ""
         if hoa_tron:
             if a["prompt"].startswith(STYLE_MAU):
-                nhan = " [colour-ink 彩墨]"
+                nhan = " [bán thực tế]"
             elif a["key"] != "seal":
-                nhan = " [black ink only]"
+                nhan = " [giao diện mực đen]"
         doan = doan_cua(a["key"])
         vitri = ("  · dùng ở: " + ", ".join(doan)) if doan else ""
         dong.append(f"{i}. {a['file']} — {a['ratio']} — {ten_sach(a)}{nhan}{vitri}")
@@ -721,9 +767,9 @@ def build_gop_prompt() -> str:
     ))
 
 def build_gop_prompt_cu() -> str:
-    """Prompt gộp riêng 4 ảnh truyện nền, vẽ lại theo phong cách điểm màu."""
+    """Prompt gộp riêng 4 ảnh truyện nền, vẽ lại theo phong cách mới."""
     ds = [a for a in ASSETS if a["key"] in CU_KEYS]
-    return _build_gop(ds, "4 ảnh truyện cũ (Chương 1), vẽ lại theo phong cách điểm màu")
+    return _build_gop(ds, "4 ảnh truyện cũ (Chương 1), vẽ lại theo phong cách mới")
 
 def build_gop_prompt_mau() -> str:
     """Prompt gộp 4 ảnh MẪU tham chiếu — vẽ TRƯỚC khi vẽ ảnh cảnh."""
@@ -880,7 +926,7 @@ vì chữ do AI vẽ thường sai. Chữ trong game do tôi viết bằng code.
 <div class="card">
   <p class="muted">Bấm <b>Copy</b> rồi dán <b>một lần</b> vào Gemini chat — nó sẽ vẽ lần lượt
   các ảnh theo đúng tỷ lệ. Hết lượt thì nhắn <b>“tiếp tục”</b> để lấy ảnh còn lại.</p>
-  <p class="muted">Ảnh truyện &amp; nhân vật vẽ <b>thủy mặc điểm màu (彩墨)</b>; ảnh giao diện
+  <p class="muted">Ảnh truyện &amp; nhân vật vẽ <b>bán thực tế</b> (mực + màu nước trên giấy dó); ảnh giao diện
   (nền, khung, nút) giữ <b>mực đen</b> để chữ trong game dễ đọc.</p>
   <textarea readonly rows="10" id="gop" onclick="this.select()">__GOP_PROMPT__</textarea>
   <button class="cp" onclick="cpText('gop', this)">📋 Copy prompt gộp</button>
@@ -890,7 +936,7 @@ vì chữ do AI vẽ thường sai. Chữ trong game do tôi viết bằng code.
 <h2>🎨 Vẽ lại 4 ảnh truyện cũ bằng 1 prompt</h2>
 <div class="card">
   <p class="muted">Gồm <b>4 ảnh truyện nền</b> (Tân xá sáng, Tân xá đêm, Ngọc cốt,
-  Tuyết Cơ) — vẽ lại theo phong cách <b>thủy mặc điểm màu (彩墨)</b> cho khớp các ảnh mới.
+  Tuyết Cơ) — vẽ lại theo <b>phong cách mới</b> cho khớp các ảnh mới.
   Ảnh mới tải lên sẽ <b>đè</b> ảnh cũ cùng tên. Bấm <b>Copy</b> rồi dán <b>một lần</b> vào
   Gemini chat — hết lượt thì nhắn <b>“tiếp tục”</b> để lấy ảnh còn lại.</p>
   <textarea readonly rows="10" id="gopcu" onclick="this.select()">__GOP_PROMPT_CU__</textarea>

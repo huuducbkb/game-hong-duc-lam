@@ -343,6 +343,11 @@ button.phu{{background:transparent}}
   border:1px solid var(--line);border-radius:8px;padding:9px;margin:6px 0}}
 footer{{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   font-size:12px;color:var(--muted)}}
+.nav-noi{{position:fixed;right:12px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:80}}
+.nav-noi a{{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:20px;line-height:1;text-decoration:none;background:rgba(29,43,69,.92);border:1px solid #4a628c;
+  color:#ffd98a;box-shadow:0 2px 10px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent}}
+.nav-noi a:active{{background:#2b3d5c}}
 </style>
 </head>
 <body>
@@ -443,6 +448,10 @@ function dongAnh(){{
 document.addEventListener('keydown', e => {{ if(e.key === 'Escape') dongAnh(); }});
 {js}
 </script>
+<div class="nav-noi">
+  <a href="#" onclick="window.scrollTo({{top:0,behavior:'smooth'}});return false" title="Lên đầu trang" aria-label="Lên đầu trang">⬆︎</a>
+  <a href="#" onclick="window.scrollTo({{top:document.documentElement.scrollHeight,behavior:'smooth'}});return false" title="Xuống cuối trang" aria-label="Xuống cuối trang">⬇︎</a>
+</div>
 </body>
 </html>
 """
