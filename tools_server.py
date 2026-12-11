@@ -91,6 +91,15 @@ STYLE_CHU = STYLE_GOC + (
 # để chữ trong game luôn dễ đọc.
 MAU_KEYS = ["bc_tan_xa_sang", "bc_tan_xa_dem", "vt_ngoc_cot", "nv_tuyet_co"]
 
+# Khối mô tả chung cho ảnh MẪU: một nhân vật, toàn thân, nền giấy trống, không cảnh vật.
+MAU_SHEET = "Character reference sheet for a game: one single figure, full body, front view, neutral standing pose, centred on plain bare paper. No scenery, no props, no other objects. Clear, simple, consistent design reference with generous empty space around. "
+# Ngọc cốt là đồ vật, không phải người — cùng khối nhưng đổi "figure" thành "object".
+MAU_SHEET_OBJECT = (
+    "Object reference sheet for a game: one single object, front view, centred on plain bare paper. "
+    "No scenery, no props, no other objects. Clear, simple, consistent design reference with generous "
+    "empty space around. "
+)
+
 ASSETS = [
     {
         "key": "bg-main",
@@ -296,29 +305,36 @@ ASSETS = [
         "file": "nv_chinh_mau.jpg",
         "nhom": "mau",
         "use": "Ảnh MẪU tham chiếu — đính kèm khi vẽ ảnh cảnh để giữ nhân vật nhất quán.",
-        "prompt": STYLE_MAU + " " + "Character reference sheet for a game: one single figure, full body, front view, neutral standing pose, centred on plain bare paper. No scenery, no props, no other objects. Clear, simple, consistent design reference with generous empty space around. " + "A poor young male drifter of an ancient Chinese fantasy world, about 16-17 years old. Thin, slightly underfed build. Short messy black hair tied back with a rough cord. Sun-tanned skin, sharp cheekbones, dark watchful eyes with a quiet modern alertness. Wearing coarse patched frayed grey-brown hemp clothes too large for him, sleeves rolled up, a rope belt. Calloused hands with dark-rimmed nails. Guarded, calculating expression. No jewellery, no ornaments.",
+        "prompt": STYLE_MAU + " " + MAU_SHEET + "A poor young male drifter of an ancient Chinese fantasy world, about 16-17 years old. Thin, slightly underfed build. Short messy black hair tied back with a rough cord. Sun-tanned skin, sharp cheekbones, dark watchful eyes with a quiet modern alertness. Wearing coarse patched frayed grey-brown hemp clothes too large for him, sleeves rolled up, a rope belt. Calloused hands with dark-rimmed nails. Guarded, calculating expression. No jewellery, no ornaments.",
     },
 
     {
-        "key": "nv_mac_dai_phu_mau",
-        "name": "MẪU Mạc Đại Phu",
+        "key": "nv_han_lap_mau",
+        "name": "MẪU Hàn Lập",
         "ratio": "3:4 dọc (900×1200)",
-        "file": "nv_mac_dai_phu_mau.jpg",
+        "file": "nv_han_lap_mau.jpg",
         "nhom": "mau",
-        "use": "Ảnh MẪU tham chiếu — đính kèm khi vẽ ảnh cảnh để giữ nhân vật nhất quán.",
-        "prompt": STYLE_MAU + " " + "Character reference sheet for a game: one single figure, full body, front view, neutral standing pose, centred on plain bare paper. No scenery, no props, no other objects. Clear, simple, consistent design reference with generous empty space around. " + "An old herbalist man of an ancient Chinese martial sect. Wiry and upright, grey hair and a short grey beard. Wearing a plain grey-brown robe like a village doctor. Rough steady hands, movements slow but precise. Aged yet strangely bright, piercing eyes. Carries bundles of dried herbs and a medicine bag. Calm, inscrutable expression.",
+        "use": "Ảnh MẪU tham chiếu — đính kèm khi vẽ ảnh cảnh có Hàn Lập.",
+        "prompt": STYLE_MAU + " " + MAU_SHEET + "A lean, gaunt youth of an ancient Chinese fantasy world, about sixteen or seventeen, slightly undernourished. Long face, high cheekbones, sun-darkened skin. Dark eyes, sharp as a blade, cold at first glance yet hiding a deep weariness. Black hair tied simply at the nape. Coarse grey hemp robes of a low-ranking servant disciple, sleeves slightly worn, a plain cloth bag at his belt. Quiet, guarded, reserved expression. No jewellery, no ornaments.",
     },
-
     {
-        "key": "nv_hung_ba_mau",
-        "name": "MẪU Hùng Bá",
+        "key": "nv_tuyet_co_mau",
+        "name": "MẪU Tuyết Cơ",
         "ratio": "3:4 dọc (900×1200)",
-        "file": "nv_hung_ba_mau.jpg",
+        "file": "nv_tuyet_co_mau.jpg",
         "nhom": "mau",
-        "use": "Ảnh MẪU tham chiếu — đính kèm khi vẽ ảnh cảnh để giữ nhân vật nhất quán.",
-        "prompt": STYLE_MAU + " " + "Character reference sheet for a game: one single figure, full body, front view, neutral standing pose, centred on plain bare paper. No scenery, no props, no other objects. Clear, simple, consistent design reference with generous empty space around. " + "A bandit leader of an ancient Chinese fantasy world. Tall, broad-shouldered, heavy-set. Fierce face with a thick beard and hard eyes. Wearing dark bandit armour over rough cloth, with a wolf-pelt mantle over one shoulder. Carrying a heavy blade. Arrogant, cruel expression.",
+        "use": "Ảnh MẪU tham chiếu — đính kèm khi vẽ ảnh cảnh có Tuyết Cơ.",
+        "prompt": STYLE_MAU + " " + MAU_SHEET + "A beautiful woman of unearthly stillness, seemingly in her early twenties. Long black hair flowing loose down to the waist. Skin like white jade, faintly luminous. Slender figure. Eyes bright as stars yet deep as an abyss, cold and knowing. Lips soft and pale red. Wearing a flowing pale-cyan and white robe of a secret cultivation sect, thin and elegant, loosely draped. Seductive and dangerous bearing with a soft, icy edge. Real flesh and blood, not a ghost. No jewellery, no ornaments.",
     },
-
+    {
+        "key": "vt_ngoc_cot_mau",
+        "name": "MẪU Ngọc cốt",
+        "ratio": "3:4 dọc (900×1200)",
+        "file": "vt_ngoc_cot_mau.jpg",
+        "nhom": "mau",
+        "use": "Ảnh MẪU tham chiếu — đính kèm khi vẽ ảnh cảnh có khối ngọc cốt.",
+        "prompt": STYLE_MAU + " " + MAU_SHEET_OBJECT + "A fist-sized chunk of pale, translucent jade shaped roughly like a bone or a hollow rib. Surface cold and smooth. From within, a faint bluish light pulses like a slow heartbeat, and a very faint shadowy female figure is hinted inside the stone. An aura of great age and sealed power. No stand, no cloth, no ground shadow.",
+    },
 ]
 
 # Nhánh môn phái: mỗi đoạn một cảnh riêng (xem tools/xuong_monphai.py).
@@ -442,8 +458,9 @@ CU_KEYS = ["bc_tan_xa_sang", "bc_tan_xa_dem", "vt_ngoc_cot", "nv_tuyet_co"]
 # Tên tiếng Việt của ảnh mẫu — để ghi vào hướng dẫn "đính kèm ảnh mẫu nào".
 ANH_MAU_TEN = {
     "nv_chinh_mau": "Nhân vật chính",
-    "nv_hung_ba_mau": "Hùng Bá",
-    "nv_mac_dai_phu_mau": "Mạc Đại Phu",
+    "nv_han_lap_mau": "Hàn Lập",
+    "nv_tuyet_co_mau": "Tuyết Cơ",
+    "vt_ngoc_cot_mau": "Ngọc cốt",
     "nv_tuyet_co": "Tuyết Cơ",
     "vt_ngoc_cot": "Ngọc cốt",
 }
@@ -714,8 +731,7 @@ def build_gop_prompt_mau() -> str:
     return _build_gop(ds, "4 ảnh MẪU tham chiếu — vẽ TRƯỚC, dùng đính kèm khi vẽ ảnh cảnh")
 
 THU_VIEN_THU_TU = [
-    "nv_chinh_mau", "nv_mac_dai_phu_mau", "nv_hung_ba_mau",
-    "nv_tuyet_co", "nv_han_lap_gap", "vt_ngoc_cot",
+    "nv_chinh_mau", "nv_han_lap_mau", "nv_tuyet_co_mau", "vt_ngoc_cot_mau",
 ]
 THU_VIEN_THU_TU = [k for k in THU_VIEN_THU_TU if k in {a["key"] for a in ASSETS}]
 

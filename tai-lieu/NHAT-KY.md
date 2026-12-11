@@ -6,6 +6,43 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-11 · Ảnh mẫu: còn 4 (thêm Hàn Lập) + prompt vẽ lại + nút lên/xuống đầu trang
+
+Sếp chốt: thư viện ảnh mẫu chỉ để giữ **khuôn mặt** cho AI. Bỏ Hùng Bá và Mạc Đại Phu
+(không dùng ở cảnh nào), thêm **Hàn Lập**, mỗi ảnh mẫu có prompt vẽ lại và ô gửi ảnh mới.
+
+### Đã sửa
+
+- `tools_server.py` — thay 2 asset `nv_mac_dai_phu_mau`, `nv_hung_ba_mau` bằng 3 asset
+  `nv_han_lap_mau`, `nv_tuyet_co_mau`, `vt_ngoc_cot_mau`; gom khối mô tả chung vào
+  `MAU_SHEET` / `MAU_SHEET_OBJECT`; `THU_VIEN_THU_TU` còn **4**; cập nhật `ANH_MAU_TEN`.
+- `tools/xuong_monphai.py` — 5 nhóm cảnh Chương 1 đổi sang ảnh mẫu mới
+  (`nv_tuyet_co` → `nv_tuyet_co_mau`, `nv_han_lap_gap` → `nv_han_lap_mau`); nhóm có
+  Mạc Đại Phu / Hùng Bá bỏ ảnh mẫu đã xoá.
+- `tools/xuong_chuong2.py` — gắn ảnh mẫu cho cả 8 nhóm Chương 2 (trước đó để trống nên
+  trang ghi "Đính kèm: không cần").
+- `tools/build_xuong.py` — thư viện ảnh mẫu thành 4 thẻ: ảnh + tải về + **prompt vẽ lại**
+  (copy/.txt) + **ô gửi ảnh mẫu mới**; thêm nút nổi **⬆︎ lên đầu / ⬇︎ xuống cuối**.
+- `tools/build_xuong_video.py`, `docs/xuong-am/index.html` — thêm cùng bộ nút nổi.
+- Xoá `docs/assets/scene/nv_hung_ba_mau.jpg`, `nv_mac_dai_phu_mau.jpg`.
+- Sinh lại `docs/xuong/index.html`, `docs/xuong-video/index.html`.
+
+### Đo
+
+- Ảnh mẫu: **6 → 4** (`nv_chinh_mau`, `nv_han_lap_mau`, `nv_tuyet_co_mau`, `vt_ngoc_cot_mau`).
+- `ASSETS`: **77 → 78**; `kiem_prompt_anh.py`: `SACH`, 78 prompt.
+- Trang Xưởng ảnh: **4** thẻ ảnh mẫu, **4** prompt vẽ lại, **0** chuỗi `nv_hung_ba_mau` /
+  `nv_mac_dai_phu_mau`; cả 8 nhóm Chương 2 có dòng "Đính kèm" (trước: 8/8 ghi "không cần").
+- Prompt gộp nhóm "Miếu cũ" có câu `I am attaching 3 reference images — Nhân vật chính,
+  Tuyết Cơ, Ngọc cốt.`
+- Nút nổi: có ở **3/3** xưởng (`xuong/`, `xuong-am/`, `xuong-video/`).
+- `game/_test_api.py`: **532 đạt, 0 hỏng** · `node game/_test_engine.js`: **326 đạt, 0 hỏng**.
+
+### Còn treo
+
+- 3 ảnh mẫu mới **chưa có tệp** (chờ sếp vẽ rồi gửi ngay trong thẻ ảnh mẫu).
+- 25 ảnh cảnh Chương 2 vẫn chưa có tệp.
+
 ## 2026-12-11 · Khai ảnh cho đoạn `c2_p10b_thua` — Chương 2 đủ 25 cảnh
 
 Sếp chốt phương án **1**: đoạn thua trận cũng phải có ảnh riêng, đủ mọi đoạn đều có hình.

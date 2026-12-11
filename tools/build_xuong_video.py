@@ -351,9 +351,15 @@ a.gui-gui{display:block;text-align:center;text-decoration:none;padding:10px 14px
 .lo-ds div{padding:3px 0;border-bottom:1px solid #1a2740}
 .lo-ds .ok{color:#7fe0a8}
 .lo-ds .warn{color:#ffb98a}
+.nav-noi{position:fixed;right:12px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:80}
+.nav-noi a{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:20px;line-height:1;text-decoration:none;background:rgba(29,43,69,.92);border:1px solid #4a628c;
+  color:#ffd98a;box-shadow:0 2px 10px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent}
+.nav-noi a:active{background:#2b3d5c}
 </style>
 </head>
 <body>
+<a id="dau-trang"></a>
 
 <h1>Xưởng video</h1>
 <p class="muted">Hồng Đức Tu Tiên Lộ · trailer intro <b>__GIAY__ giây</b> (<b>__MMSS__</b>) ·
@@ -646,6 +652,11 @@ function khoiTaoKiemTra(){
 
 document.addEventListener('DOMContentLoaded',khoiTaoKiemTra);
 </script>
+<a id="cuoi-trang"></a>
+<div class="nav-noi">
+  <a href="#dau-trang" title="Lên đầu trang" aria-label="Lên đầu trang">⬆︎</a>
+  <a href="#cuoi-trang" title="Xuống cuối trang" aria-label="Xuống cuối trang">⬇︎</a>
+</div>
 </body></html>
 """
 

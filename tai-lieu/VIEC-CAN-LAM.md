@@ -2,9 +2,18 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-11** (Chương 2 đủ 25 cảnh có prompt · bỏ mục "Trận Tà tu" khỏi Xưởng)
+> Cập nhật lần cuối: **2026-12-11** (ảnh mẫu còn 4 + prompt vẽ lại + nút lên/xuống đầu trang · Chương 2 đủ 25 cảnh)
 
-## 🔴 ĐANG LÀM — Chương 2 còn thiếu 24 ảnh (prompt đã xong, chờ vẽ)
+## 🔴 ĐANG LÀM — Vẽ 4 ảnh mẫu mới, rồi vẽ 25 ảnh cảnh Chương 2
+
+- [x] Ảnh mẫu còn **4**: người chơi, Hàn Lập, Tuyết Cơ, Ngọc cốt (xoá Hùng Bá, Mạc Đại Phu).
+- [x] Mỗi ảnh mẫu có **prompt vẽ lại** + **ô gửi ảnh mới** ngay trong thẻ.
+- [x] 8 nhóm Chương 2 đã gắn ảnh mẫu đính kèm.
+- [x] Nút nổi **⬆︎ lên đầu / ⬇︎ xuống cuối** ở cả 3 xưởng.
+- [ ] Vẽ + gửi 3 ảnh mẫu còn thiếu (`nv_han_lap_mau`, `nv_tuyet_co_mau`, `vt_ngoc_cot_mau`).
+- **Lệnh đo:** `ls docs/assets/scene/*_mau.jpg | wc -l` phải ra **4**.
+
+## 🔴 ĐANG LÀM — Chương 2 còn thiếu 25 ảnh (prompt đã xong, chờ vẽ)
 
 - [x] `tools/xuong_chuong2.py` — 24 cảnh, mỗi cảnh một đoạn, prompt theo `STYLE_MAU`.
 - [x] `tools_server.py` — nạp module, thêm phần **Chương 2 · Tiểu hội Thái Nam Sơn Cốc**,

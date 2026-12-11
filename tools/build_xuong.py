@@ -153,22 +153,46 @@ def _the_phan(phan: dict) -> str:
 </section>"""
 
 
+def _the_mau(a: dict) -> str:
+    """Một ảnh mẫu: xem + tải + prompt vẽ lại + ô gửi ảnh mới."""
+    co = co_anh(a)
+    k, sid = a["key"], "mau-" + a["key"]
+    ten = TS.ANH_MAU_TEN.get(a["key"], ten_sach(a))
+    anh = (f'<img class="mau-anh" src="../assets/scene/{a["file"]}" alt="{H.escape(ten)}" loading="lazy">'
+           if co else '<div class="mau-anh thieu-anh">chưa có ảnh</div>')
+    return f"""
+<article class="mau-the{' thieu' if not co else ''}">
+  {anh}
+  <div class="mau-than">
+    <b>{H.escape(ten)}</b> <span class="muted">{a['file']}</span>
+    <a class="dl" href="../assets/scene/{a['file']}" download="{a['file']}">⬇️ Tải ảnh</a>
+    <details class="gop">
+      <summary>📋 Prompt vẽ lại ảnh mẫu này</summary>
+      <textarea readonly rows="7" id="m-{k}" onclick="this.select()">{H.escape(a['prompt'])}</textarea>
+      <div class="row">
+        <button class="cp" onclick="cpText('m-{k}', this)">📋 Copy prompt</button>
+        <button class="dl" onclick="taiTxt('m-{k}', '{k}.txt')">⬇️ .txt</button>
+      </div>
+    </details>
+    <div class="gui-o" data-key="{k}" data-file="{a['file']}">
+      <label class="gui-dan" for="f-{sid}">
+        <input class="gui-file" type="file" id="f-{sid}" accept="image/*"
+               data-key="{k}" data-file="{a['file']}">
+        <span class="gui-nhac">📤 Gửi ảnh mẫu mới — tự nén và gửi</span>
+      </label>
+      <div class="gui-hang">
+        <button class="gui-kt" type="button">🔄 Kiểm tra</button>
+      </div>
+      <div class="gui-tt" hidden></div>
+    </div>
+  </div>
+</article>"""
+
+
 def _thu_vien() -> str:
     ds = [a for a in TS.ASSETS if a["key"] in TS.THU_VIEN_THU_TU]
     ds.sort(key=lambda a: TS.THU_VIEN_THU_TU.index(a["key"]))
-    the = []
-    for a in ds:
-        co = co_anh(a)
-        the.append(f"""
-<div class="item{' thieu' if not co else ''}">
-  <img src="../assets/scene/{a['file']}" alt="{H.escape(ten_sach(a))}" loading="lazy">
-  <div class="cap">
-    <b>{H.escape(TS.ANH_MAU_TEN.get(a['key'], ten_sach(a)))}</b>
-    <span class="muted">{a['file']}</span>
-    <a class="dl" href="../assets/scene/{a['file']}" download="{a['file']}">⬇️ Tải ảnh</a>
-  </div>
-</div>""")
-    return "\n".join(the)
+    return "\n".join(_the_mau(a) for a in ds)
 
 
 def _muc_luc() -> str:
@@ -259,6 +283,16 @@ details.gop-phan{margin:14px 0 22px;background:#101c2e;border-color:#31456a}
 .ml-con a{color:#9fb2cf;text-decoration:none;border-bottom:1px dotted #3d5170}
 .ml-con a:hover{color:var(--jade)}
 .mau{color:var(--gold);font-weight:600}
+.mau-the{display:flex;gap:12px;align-items:flex-start;background:#0f1728;border:1px solid var(--line);
+  border-radius:12px;padding:10px;margin:10px 0}
+.mau-the.thieu{border-color:#a05a2a}
+.mau-anh{width:110px;height:147px;object-fit:cover;border-radius:8px;background:#0a1220;flex:0 0 auto}
+.mau-anh.thieu-anh{display:flex;align-items:center;justify-content:center;color:var(--muted);
+  font-size:12px;text-align:center;border:1px dashed var(--line)}
+.mau-than{flex:1 1 auto;min-width:0}
+.mau-than .dl{display:inline-block;margin-left:8px;font-size:12.5px}
+.mau-than details.gop{margin:8px 0 0}
+@media(max-width:430px){.mau-the{flex-direction:column}.mau-anh{width:100%;height:220px}}
 .use{font-size:12.5px;color:var(--muted);margin:4px 0 8px}
 h2{font-size:16px;color:var(--jade);margin:30px 0 6px;display:flex;flex-wrap:wrap;
   gap:8px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:7px}
@@ -367,9 +401,15 @@ ol li{margin:5px 0}
 .steps code{font-size:12px}
 details{margin:14px 0}
 summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
+.nav-noi{position:fixed;right:12px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:80}
+.nav-noi a{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:20px;line-height:1;text-decoration:none;background:rgba(29,43,69,.92);border:1px solid #4a628c;
+  color:#ffd98a;box-shadow:0 2px 10px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent}
+.nav-noi a:active{background:#2b3d5c}
 </style>
 </head>
 <body>
+<a id="dau-trang"></a>
 
 <h1>Xưởng ảnh</h1>
 <p class="muted">Hồng Đức Tu Tiên Lộ · đã có <b>__DA_CO__/__TONG__</b> ảnh, còn thiếu
@@ -451,11 +491,14 @@ __MUC_LUC__
 prompt gộp <b>cả nhóm</b>; mỗi ảnh có prompt <b>riêng</b>. Dán cái nào cũng được — AI vẽ lần lượt.</p>
 __KHOI__
 
-<h2 id="thuvien">📚 Thư viện ảnh mẫu</h2>
+<h2 id="thuvien">📚 Thư viện ảnh mẫu — 4 nhân vật/đồ vật</h2>
 <div class="card">
-  <p class="mota">Tải về để <b>đính kèm</b> khi vẽ ảnh cảnh — giữ cùng gương mặt nhân vật
-  qua mọi cảnh. Trên iPad: bấm giữ ảnh → <b>“Lưu vào Ảnh”</b>.</p>
-  <div class="grid">__THUVIEN__</div>
+  <p class="mota">Bốn ảnh này là <b>khuôn mặt chuẩn</b>: đính kèm chúng mỗi khi vẽ ảnh cảnh
+  để nhân vật giữ nguyên mặt qua mọi cảnh, mọi chương. Trên iPad: bấm giữ ảnh →
+  <b>“Lưu vào Ảnh”</b>, hoặc bấm <b>⬇️ Tải ảnh</b>.</p>
+  <p class="mota">Muốn <b>vẽ lại</b> ảnh mẫu: mở <b>📋 Prompt vẽ lại</b> của thẻ đó, copy, dán vào AI,
+  rồi gửi ảnh mới ngay trong thẻ — ảnh cũ sẽ được thay.</p>
+  <div class="ds-mau">__THUVIEN__</div>
 </div>
 
 <script src="../assets/xuong-gui.js"></script>
@@ -753,6 +796,11 @@ async function guiNhom(inp, keys, ds, tt){
 
 khoiTaoO();
 </script>
+<a id="cuoi-trang"></a>
+<div class="nav-noi">
+  <a href="#dau-trang" title="Lên đầu trang" aria-label="Lên đầu trang">⬆︎</a>
+  <a href="#cuoi-trang" title="Xuống cuối trang" aria-label="Xuống cuối trang">⬇︎</a>
+</div>
 </body></html>
 """
 
