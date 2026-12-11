@@ -322,6 +322,11 @@ Người dùng **chỉ cần up ảnh** — không cần đặt tên, không c�
   (Sự cố đã gặp: `/luu_loat` từng tự push, mà `_test_api.py` gọi endpoint này → đẩy ảnh
   thử lên main, ghi đè ảnh thật. Vì vậy `/luu_loat` phải opt-in và test phải sao lưu
   cả `docs/assets/library/index.json` + dữ liệu chương.)
+- **Site 404 toàn bộ = kiểm repo còn Public trước tiên.** Pages gói Free chỉ chạy cho repo
+  công khai; chuyển repo sang Private là GitHub **tự gỡ** site, deploy hỏng ở
+  `configure-pages` (`Get Pages site failed. Error: Not Found`). Bật lại: Settings → Pages
+  → Source **GitHub Actions** (đừng bấm "Configure" ở hai ô mẫu), rồi dispatch `pages.yml`.
+  Token của agent không có quyền admin nên **không tự bật được** — phải nhờ chủ repo bấm.
 
 - **KHÔNG gửi `Authorization` khi tải ảnh từ CDN GitHub.** Ảnh đính kèm trong Issue nằm
   trên `github.com/user-attachments/...` và `*.githubusercontent.com` — URL đã ký sẵn;

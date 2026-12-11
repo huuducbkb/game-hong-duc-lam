@@ -2,7 +2,15 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-11** (toàn bộ prompt đổi sang phong cách bán thực tế · xoá 40 ảnh Chương 1 · vá nút ⬇︎)
+> Cập nhật lần cuối: **2026-12-11** (toàn bộ prompt đổi sang phong cách bán thực tế · xoá 40 ảnh Chương 1 · vá nút ⬇︎ · khắc phục sự cố Pages)
+
+## ✅ XONG 2026-12-11 — Site 404 vì repo bị chuyển Private
+
+- [x] Tìm ra nguyên nhân: repo Private → GitHub gỡ Pages (không phải lỗi code).
+- [x] Sếp đưa repo về Public + bật lại Pages (Source: GitHub Actions).
+- [x] Deploy lại thành công; 5 đường dẫn chính trả 200; `c2-…txt` đúng 25 mục.
+- **Lệnh đo:** `curl -o /dev/null -w "%{http_code}" https://huuducbkb.github.io/game-hong-duc-lam/xuong/` ra **200**.
+- **Nhớ:** thấy 404 thì kiểm repo còn Public trước tiên.
 
 ## 🔴 ĐANG LÀM — Vẽ lại 71 ảnh theo phong cách bán thực tế
 

@@ -6,6 +6,47 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-11 · Sự cố: repo chuyển Private → GitHub gỡ site Pages (đã khắc phục)
+
+Sếp báo link game 404. Điều tra ra **không phải lỗi code**.
+
+### Triệu chứng
+
+- 14:20 deploy commit `bf9eb4e` **thành công**; 15:39 deploy commit `3c45c65` hỏng ở
+  `actions/configure-pages@v5`:
+  `Get Pages site failed. Error: Not Found` → `Create Pages site failed. Error: Resource not accessible by integration`.
+- `GET /repos/…/pages` trả **404**, `has_pages: false`, nhưng environment `github-pages`
+  vẫn còn → site từng tồn tại rồi bị gỡ.
+- githubstatus.com: Pages / Actions / API đều **operational** → không phải sự cố GitHub.
+- `GET /repos/…` trả `private: true`, `updated_at: 2026-12-11T15:55Z`. Trang Settings →
+  Pages hiện đúng câu: *"Upgrade or make this repository public to enable Pages"*.
+
+### Nguyên nhân
+
+Repo bị **chuyển sang Private**. Pages miễn phí chỉ chạy cho repo công khai, nên GitHub
+**tự gỡ** site. Workflow không tự cứu được vì `enablement: true` trong `configure-pages`
+cần quyền admin, còn token của workflow chỉ có `pages: write`.
+
+### Cách khắc phục (làm trong giao diện, không cần sửa code)
+
+1. Settings → General → Danger Zone → **Change repository visibility → Public**.
+2. Settings → **Pages** → Source: **GitHub Actions**. **Không** bấm "Configure" ở hai ô
+   mẫu (Jekyll / Static HTML) — repo đã có `.github/workflows/pages.yml`, bấm vào là sinh
+   workflow thứ hai tranh nhau deploy.
+3. Kích lại deploy: `POST /actions/workflows/pages.yml/dispatches` với `{"ref":"main"}`.
+
+### Đo sau khi sửa
+
+- `private: False`, `has_pages: True`, `build_type: workflow`, deploy **completed success**.
+- 200: `/`, `/xuong/`, `/xuong-am/`, `/xuong-video/`, `c1-…txt` (32.919 B),
+  `c2-…txt` (21.872 B, **25** mục), `assets/scene/nv_chinh_mau.jpg`.
+- `/xuong/` có **94** chỗ "Semi-realistic" và **2** chỗ `scrollTo` → đúng bản mới.
+
+### Ghi nhớ
+
+Thấy site 404 thì **kiểm repo còn Public trước**, đừng nghi code. Token của agent không có
+quyền admin nên **không tự bật Pages được** — phải nhờ chủ repo bấm.
+
 ## 2026-12-11 · Đổi toàn bộ prompt Xưởng ảnh sang phong cách bán thực tế
 
 Sếp chốt ảnh mẫu mới: minh hoạ bán thực tế (nét mảnh + màu nước loang trên giấy dó),
