@@ -333,7 +333,7 @@ body{
 .tl-chip .he{font-size:10px;opacity:.75}
 .tl-tran-cap{font-size:10.5px;color:var(--ink-faint);letter-spacing:.02em;
   margin:-2px 0 6px}
-/* Màn đánh trong truyện (khung vẽ tay 672x1451) */
+/* Màn đánh trong truyện (khung vẽ tay liền khối 672x1451) */
 .tran-truyen{
   position:relative;
   width:100%;
@@ -467,34 +467,73 @@ body{
   letter-spacing:.1em;
   pointer-events:none;
 }
+/* 2 lớp nhân vật tách từ chính bức tranh liền khối để rung riêng khi đánh/thủ */
+.tran-nv-lop{
+  position:absolute;
+  top:39%;
+  width:42%;
+  height:26%;
+  background-image:url("../assets/ui/chien_dau_khung.jpg");
+  background-repeat:no-repeat;
+  background-size:238.0952% 384.6154%;
+  -webkit-mask-image:radial-gradient(ellipse 48% 48% at 50% 50%,#000 54%,transparent 96%);
+  mask-image:radial-gradient(ellipse 48% 48% at 50% 50%,#000 54%,transparent 96%);
+  pointer-events:none;
+  z-index:2;
+}
+.tran-nv-lop.minh{
+  left:4%;
+  background-position:6.8966% 52.7027%;
+}
+.tran-nv-lop.dich{
+  left:54%;
+  background-position:93.1034% 52.7027%;
+}
+@keyframes tranRungCongTrai{
+  0%{transform:translate(0,0)}
+  20%{transform:translate(8px,-3px) scale(1.03)}
+  40%{transform:translate(-4px,1px)}
+  60%{transform:translate(5px,-2px)}
+  80%{transform:translate(-2px,0)}
+  100%{transform:translate(0,0)}
+}
+@keyframes tranRungCongPhai{
+  0%{transform:translate(0,0)}
+  20%{transform:translate(-8px,-3px) scale(1.03)}
+  40%{transform:translate(4px,1px)}
+  60%{transform:translate(-5px,-2px)}
+  80%{transform:translate(2px,0)}
+  100%{transform:translate(0,0)}
+}
+@keyframes tranRungThu{
+  0%{transform:translate(0,0);filter:drop-shadow(0 0 0 rgba(35,107,100,0))}
+  25%{transform:translate(-3px,0);filter:drop-shadow(0 0 10px rgba(47,149,255,.75))}
+  50%{transform:translate(3px,0);filter:drop-shadow(0 0 14px rgba(47,149,255,.9))}
+  75%{transform:translate(-2px,0);filter:drop-shadow(0 0 8px rgba(47,149,255,.6))}
+  100%{transform:translate(0,0);filter:drop-shadow(0 0 0 rgba(35,107,100,0))}
+}
+@keyframes tranRungTrung{
+  0%{transform:translate(0,0);filter:brightness(1)}
+  18%{transform:translate(-6px,2px);filter:brightness(1.25) saturate(1.4)}
+  36%{transform:translate(6px,-2px);filter:brightness(1.1)}
+  54%{transform:translate(-5px,1px)}
+  72%{transform:translate(4px,-1px)}
+  100%{transform:translate(0,0);filter:brightness(1)}
+}
+.tran-nv-lop.minh.rung-cong{animation:tranRungCongTrai .46s ease-out}
+.tran-nv-lop.dich.rung-cong{animation:tranRungCongPhai .46s ease-out}
+.tran-nv-lop.rung-thu{animation:tranRungThu .52s ease-out}
+.tran-nv-lop.rung-trung{animation:tranRungTrung .44s ease-out}
 .tran-san{
   position:absolute;
   top:29.5%;
   left:2%;
   right:2%;
   height:36.5%;
-  display:flex;
-  align-items:flex-end;
-  justify-content:space-between;
-  padding:0 8% 4%;
   pointer-events:none;
+  z-index:4;
 }
-.tran-nv{
-  position:relative;
-  z-index:1;
-  width:36%;
-  height:66%;
-  display:flex;
-  align-items:flex-end;
-  justify-content:center;
-}
-.tran-nv img{
-  max-height:100%;
-  max-width:100%;
-  object-fit:contain;
-  filter:drop-shadow(0 5px 8px rgba(0,0,0,.42));
-}
-.tran-bay-wrap{position:absolute;inset:0;z-index:4;pointer-events:none}
+.tran-bay-wrap{position:absolute;inset:0;pointer-events:none}
 @keyframes tranBay{
   0%{opacity:0;transform:translate(-50%,8px) scale(.85)}
   18%{opacity:1;transform:translate(-50%,-8px) scale(1.06)}
@@ -3288,6 +3327,7 @@ function nhanMaDoan(kq) {
 let tlTuDanhDangChay = false;
 let tlTuDanhTimer = null;
 let tlTranCheDo = null;
+let tlHanhDongVuaBam = null;
 
 function tlManTranTruyen(t, nav) {
   const phanTram = (a, b) => Math.max(0, Math.min(100, Math.round(a * 100 / Math.max(1, b))));
@@ -3307,9 +3347,15 @@ function tlManTranTruyen(t, nav) {
       '<div class="tran-ink-bar"><span class="tran-ink-fill ' + cls + '" style="width:' + phanTram(v, mx) + '%"></span></div>' +
     '</div>';
 
+  const donList = t.don_hiep || [];
+  let minhCong = false, dichCong = false, minhTrung = false, dichTrung = false;
   let bayH = "";
-  (t.don_hiep || []).forEach((d, idx) => {
+  donList.forEach((d, idx) => {
     const isHoi = d.loai === "hoi_mau";
+    if (!isHoi) {
+      if (d.phe === "minh") { minhCong = true; dichTrung = true; }
+      if (d.phe === "dich") { dichCong = true; minhTrung = true; }
+    }
     const benTrai = isHoi ? (d.phe !== "dich") : (d.phe === "dich");
     const leftPct = benTrai ? "25%" : "75%";
     const topPct = 14 + (idx % 3) * 14;
@@ -3322,6 +3368,14 @@ function tlManTranTruyen(t, nav) {
       : ("-" + (d.sat_thuong || 0) + (d.bao_kich ? " (Bạo Kích!)" : ""));
     bayH += '<div class="tran-bay ' + cls + '" style="left:' + leftPct + ';top:' + topPct + '%;animation-delay:' + (idx * 0.14) + 's">' + esc(txt) + '</div>';
   });
+
+  const lopMinhCls = tlHanhDongVuaBam === "thu"
+    ? " rung-thu"
+    : (minhCong ? " rung-cong" : (minhTrung ? " rung-trung" : ""));
+  const lopDichCls = dichTrung
+    ? " rung-trung"
+    : (dichCong ? " rung-cong" : "");
+  tlHanhDongVuaBam = null;
 
   let h = '<div class="tran-truyen">' +
     '<div class="tran-card minh">' +
@@ -3347,11 +3401,9 @@ function tlManTranTruyen(t, nav) {
         barSvg("Thể Lực", t.the_dich, t.max_the_dich, "the-dich") +
       '</div>' +
     '</div>' +
-    '<div class="tran-san">' +
-      '<div class="tran-nv minh"><img src="../assets/scene/nv_nguoi_choi_tran.png" alt="MC"></div>' +
-      '<div class="tran-nv dich"><img src="' + avtDich + '" alt="Địch"></div>' +
-      '<div class="tran-bay-wrap">' + bayH + '</div>' +
-    '</div>';
+    '<div class="tran-nv-lop minh' + lopMinhCls + '"></div>' +
+    '<div class="tran-nv-lop dich' + lopDichCls + '"></div>' +
+    '<div class="tran-san"><div class="tran-bay-wrap">' + bayH + '</div></div>';
 
   const ky = Engine.tl_ky_nang_cua(st);
   const coVo = (ky.vo_ky || []).length > 0;
@@ -3425,14 +3477,16 @@ function tlManTranTruyen(t, nav) {
     if (b) b.onclick = fn;
   };
   const veLai = () => tlManTranTruyen(t, nav);
-  const hanh = (fn) => {
+  const hanh = (fn, hanhDong) => {
     if (dangCho || !st) return;
     tlTuDanhDangChay = false;
     clearTimeout(tlTuDanhTimer);
     dangCho = true;
+    tlHanhDongVuaBam = hanhDong || null;
     try {
       const kq = fn();
       if (kq.loi) {
+        tlHanhDongVuaBam = null;
         const loi = document.getElementById("tlTranLoi");
         if (loi) { loi.textContent = kq.loi; loi.style.display = "block"; }
         return;
@@ -3449,8 +3503,8 @@ function tlManTranTruyen(t, nav) {
     tlTranCheDo = tlTranCheDo === cheDo ? null : cheDo;
     veLai();
   };
-  ganTran("tlTranDanh", () => { keTieng("bam"); hanh(() => Engine.tl_tran_danh(st)); });
-  ganTran("tlTranThu", () => { keTieng("bam"); hanh(() => Engine.tl_tran_thu(st)); });
+  ganTran("tlTranDanh", () => { keTieng("bam"); hanh(() => Engine.tl_tran_danh(st), "danh"); });
+  ganTran("tlTranThu", () => { keTieng("bam"); hanh(() => Engine.tl_tran_thu(st), "thu"); });
   ganTran("tlTranPhapBao", () => {
     keTieng("bam");
     tlTranCheDo = tlTranCheDo ? null : (coVo ? "vo" : coPhap ? "phap" : bua.length ? "bua" : dan.length ? "dan" : "vo");
@@ -3479,13 +3533,13 @@ function tlManTranTruyen(t, nav) {
     b.onclick = () => {
       keTieng("bam");
       const [loai, ma] = b.dataset.tranKy.split("|");
-      hanh(() => Engine.tl_tran_ky_nang(st, loai, ma));
+      hanh(() => Engine.tl_tran_ky_nang(st, loai, ma), "ky");
     };
   });
   nav.querySelectorAll("[data-tran-vat]").forEach(b => {
     b.onclick = () => {
       keTieng("bam");
-      hanh(() => Engine.tl_tran_dung(st, b.dataset.tranVat, b.dataset.ten, b.dataset.pc));
+      hanh(() => Engine.tl_tran_dung(st, b.dataset.tranVat, b.dataset.ten, b.dataset.pc), "ky");
     };
   });
 }
