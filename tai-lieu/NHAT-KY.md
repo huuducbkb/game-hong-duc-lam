@@ -6,6 +6,35 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-11 · Chương 2: viết prompt 24 cảnh còn thiếu ảnh (bước ① của PIC-IN-GAME)
+
+Sếp yêu cầu "viết prompt ảnh cho chương 2". Chương 2 có 26 đoạn nhưng chỉ 1 ảnh
+(`bc_c2_p10_tran_a.jpg`); 24 đoạn còn lại đã khai tên tệp trong
+`game/chapters/chuong2.json` mà **chưa có ảnh nào** — người chơi vào chương 2 là mất hình.
+
+### Đã làm
+
+- `tools/xuong_chuong2.py` (mới) — 24 cảnh, mỗi cảnh đúng một đoạn, prompt tiếng Anh
+  theo `STYLE_MAU` (thủy mặc điểm màu trên giấy dó, chừa khoảng trống cho chữ game).
+  Kèm `DOAN_CUA_ANH` và 8 nhóm cảnh theo mạch truyện.
+- `tools_server.py` — nạp module mới: `ASSETS.extend(C2.assets(STYLE_MAU))`,
+  `DOAN_CUA_ANH.update(C2.doan_cua_anh())`, thêm phần **Chương 2 · Tiểu hội Thái Nam
+  Sơn Cốc** vào `XUONG_PHAN` / `NHOM_BO_CUC`, nối `C2.NHOM_CANH`, đánh số `H.1…H.24`.
+- `docs/xuong/index.html` — sinh lại.
+
+### Đo
+
+- `ASSETS`: **52 → 76**; số cảnh Chương 2 trong Xưởng: **0 → 24**.
+- `python3 tools/kiem_prompt_anh.py`: `SACH`, 76 prompt.
+- `docs/xuong/index.html`: **24** tên tệp `bc_c2_*`, nhãn **H.1 … H.24**.
+- `python3 game/_test_api.py` (server chạy): xem mục dưới sau khi commit.
+
+### Còn treo
+
+- Đoạn `c2_p10b_thua` **không khai `hinh_anh`** trong dữ liệu nên cảnh của nó chưa
+  hiện ở Xưởng (prompt đã viết sẵn trong module). Cần sếp chốt mới thêm vào JSON.
+- Chưa có ảnh nào được vẽ: 24 ảnh chờ gửi AI ngoài (bước ② NHẬN ẢNH).
+
 ## 2026-12-11 · Bỏ mục "Trận Tà tu" khỏi Xưởng (giữ ảnh cho màn trận)
 
 Mục này là bản thử "Cách 3" (avatar + tranh liền) nhưng vẫn nằm trong Xưởng dù

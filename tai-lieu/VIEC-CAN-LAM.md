@@ -2,7 +2,18 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-11** (bỏ mục "Trận Tà tu" khỏi Xưởng · gửi ảnh/tiếng/video trực tiếp từ Xưởng)
+> Cập nhật lần cuối: **2026-12-11** (viết prompt 24 cảnh Chương 2 · bỏ mục "Trận Tà tu" khỏi Xưởng)
+
+## 🔴 ĐANG LÀM — Chương 2 còn thiếu 24 ảnh (prompt đã xong, chờ vẽ)
+
+- [x] `tools/xuong_chuong2.py` — 24 cảnh, mỗi cảnh một đoạn, prompt theo `STYLE_MAU`.
+- [x] `tools_server.py` — nạp module, thêm phần **Chương 2 · Tiểu hội Thái Nam Sơn Cốc**,
+      đánh số `H.1…H.24`; `docs/xuong/index.html` sinh lại.
+- [ ] Gửi 24 prompt cho AI ngoài, nhận ảnh (3 ảnh/lượt), upload vào Xưởng.
+- [ ] Sếp chốt: có khai `hinh_anh` cho đoạn `c2_p10b_thua` không (hiện chưa có ảnh).
+- **Lệnh đo khi xong:** `ls docs/assets/scene/bc_c2_p*.jpg | wc -l` phải ra **25**
+  (24 cảnh mới + `bc_c2_p10_tran_a.jpg` đã có).
+
 
 ## ✅ XONG 2026-12-11 — Bỏ hẳn mục "Trận Tà tu" khỏi Xưởng
 
