@@ -33,6 +33,16 @@ details.gop-phan{margin:14px 0 22px;background:#101c2e;border-color:#31456a}
 .ml-con a{color:#9fb2cf;text-decoration:none;border-bottom:1px dotted #3d5170}
 .ml-con a:hover{color:var(--jade)}
 .mau{color:var(--gold);font-weight:600}
+.mau-the{display:flex;gap:12px;align-items:flex-start;background:#0f1728;border:1px solid var(--line);
+  border-radius:12px;padding:10px;margin:10px 0}
+.mau-the.thieu{border-color:#a05a2a}
+.mau-anh{width:110px;height:147px;object-fit:cover;border-radius:8px;background:#0a1220;flex:0 0 auto}
+.mau-anh.thieu-anh{display:flex;align-items:center;justify-content:center;color:var(--muted);
+  font-size:12px;text-align:center;border:1px dashed var(--line)}
+.mau-than{flex:1 1 auto;min-width:0}
+.mau-than .dl{display:inline-block;margin-left:8px;font-size:12.5px}
+.mau-than details.gop{margin:8px 0 0}
+@media(max-width:430px){.mau-the{flex-direction:column}.mau-anh{width:100%;height:220px}}
 .use{font-size:12.5px;color:var(--muted);margin:4px 0 8px}
 h2{font-size:16px;color:var(--jade);margin:30px 0 6px;display:flex;flex-wrap:wrap;
   gap:8px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:7px}
@@ -141,13 +151,19 @@ ol li{margin:5px 0}
 .steps code{font-size:12px}
 details{margin:14px 0}
 summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
+.nav-noi{position:fixed;right:12px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:80}
+.nav-noi a{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:20px;line-height:1;text-decoration:none;background:rgba(29,43,69,.92);border:1px solid #4a628c;
+  color:#ffd98a;box-shadow:0 2px 10px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent}
+.nav-noi a:active{background:#2b3d5c}
 </style>
 </head>
 <body>
+<a id="dau-trang"></a>
 
 <h1>Xưởng ảnh</h1>
-<p class="muted">Hồng Đức Tu Tiên Lộ · đã có <b>50/77</b> ảnh, còn thiếu
-<b>27</b>. Công việc của bạn: <b>copy prompt → vẽ → chạm ô 📤 chọn ảnh</b>. Phần còn lại tự động.</p>
+<p class="muted">Hồng Đức Tu Tiên Lộ · đã có <b>50/78</b> ảnh, còn thiếu
+<b>28</b>. Công việc của bạn: <b>copy prompt → vẽ → chạm ô 📤 chọn ảnh</b>. Phần còn lại tự động.</p>
 
 <h2>⚡ Cách làm — 2 bước</h2>
 <div class="card">
@@ -587,7 +603,7 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
 Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own aspect ratio.
 If you cannot finish them all in one reply, make as many as you can and then stop; I will reply &quot;tiếp tục&quot; to get the next batch.
 
-ATTACHED REFERENCE IMAGE(S): I am attaching 5 reference images — Nhân vật chính, Mạc Đại Phu, Tuyết Cơ, Hùng Bá, Hàn Lập.
+ATTACHED REFERENCE IMAGE(S): I am attaching 3 reference images — Nhân vật chính, Tuyết Cơ, Hàn Lập.
 Every figure in EVERY image below must keep the SAME face, hair, clothing and colours as the attached reference(s). Only the pose, expression, camera angle, lighting and background may change. Do not redesign the character.
 
 SHARED ART STYLE (apply to EVERY image): Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with generous empty negative space (liubai). CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, well-defined edges. Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood spatter. Never bright, never saturated, never a full-colour painting: most of the image must remain black ink and bare paper.
@@ -1027,7 +1043,7 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
   <h3>Vườn thuốc — Mạc Đại Phu
     <span class="dem">5/5 đã có</span></h3>
   <p class="mota">Gặp Mạc Đại Phu; hỏi thẳng; im lặng; khối ngọc dưới luống cỏ. <span class="so-ds">(P.8 · P.9 · P.10 · P.11 · P.12)</span></p>
-  <div class="use"><b>Đính kèm:</b> <span class="mau">Mạc Đại Phu, Nhân vật chính</span></div>
+  <div class="use"><b>Đính kèm:</b> <span class="mau">Nhân vật chính</span></div>
   <label class="gui nhom-gui" for="f-nhom-p-vuon-thuoc" style="display:inline-block;cursor:pointer;position:relative"><input class="gui-file" type="file" multiple id="f-nhom-p-vuon-thuoc" data-nhom="p-vuon-thuoc" data-keys="bc_vuon_thuoc_gap,bc_vuon_thuoc_hoi,bc_vuon_thuoc_im,bc_vuon_thuoc_ngoc,bc_vuon_thuoc_dem" accept="image/*">📤 Gửi ảnh cho CẢ NHÓM này (5 ảnh)</label>
   <details class="gop" open>
     <summary>🎬 Prompt vẽ CẢ NHÓM (5 ảnh) — dán 1 lần, AI vẽ lần lượt</summary>
@@ -1035,7 +1051,7 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
 Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own aspect ratio.
 If you cannot finish them all in one reply, make as many as you can and then stop; I will reply &quot;tiếp tục&quot; to get the next batch.
 
-ATTACHED REFERENCE IMAGE(S): I am attaching 2 reference images — Mạc Đại Phu, Nhân vật chính.
+ATTACHED REFERENCE IMAGE(S): I am attaching 1 reference image — Nhân vật chính.
 Every figure in EVERY image below must keep the SAME face, hair, clothing and colours as the attached reference(s). Only the pose, expression, camera angle, lighting and background may change. Do not redesign the character.
 
 SHARED ART STYLE (apply to EVERY image): Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with generous empty negative space (liubai). CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, well-defined edges. Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood spatter. Never bright, never saturated, never a full-colour painting: most of the image must remain black ink and bare paper.
@@ -1918,7 +1934,7 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
   <h3>Cổng đông — giao chiến
     <span class="dem">5/5 đã có</span></h3>
   <p class="mota">Đối mặt địch; giấu thực lực; toàn lực; Thất Huyền quyền; gọi tên Hùng Bá. <span class="so-ds">(P.29 · P.30 · P.31 · P.32 · P.33)</span></p>
-  <div class="use"><b>Đính kèm:</b> <span class="mau">Nhân vật chính, Hùng Bá</span></div>
+  <div class="use"><b>Đính kèm:</b> <span class="mau">Nhân vật chính</span></div>
   <label class="gui nhom-gui" for="f-nhom-p-cong-dong" style="display:inline-block;cursor:pointer;position:relative"><input class="gui-file" type="file" multiple id="f-nhom-p-cong-dong" data-nhom="p-cong-dong" data-keys="bc_cong_dong_doi_mat,bc_cong_dong_giau,bc_cong_dong_toan_luc,bc_cong_dong_quyen,bc_cong_dong_hung_ba" accept="image/*">📤 Gửi ảnh cho CẢ NHÓM này (5 ảnh)</label>
   <details class="gop" open>
     <summary>🎬 Prompt vẽ CẢ NHÓM (5 ảnh) — dán 1 lần, AI vẽ lần lượt</summary>
@@ -1926,7 +1942,7 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
 Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own aspect ratio.
 If you cannot finish them all in one reply, make as many as you can and then stop; I will reply &quot;tiếp tục&quot; to get the next batch.
 
-ATTACHED REFERENCE IMAGE(S): I am attaching 2 reference images — Nhân vật chính, Hùng Bá.
+ATTACHED REFERENCE IMAGE(S): I am attaching 1 reference image — Nhân vật chính.
 Every figure in EVERY image below must keep the SAME face, hair, clothing and colours as the attached reference(s). Only the pose, expression, camera angle, lighting and background may change. Do not redesign the character.
 
 SHARED ART STYLE (apply to EVERY image): Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with generous empty negative space (liubai). CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, well-defined edges. Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood spatter. Never bright, never saturated, never a full-colour painting: most of the image must remain black ink and bare paper.
@@ -2180,16 +2196,13 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
   <h3>Sau trận — Mạc Đại Phu
     <span class="dem">2/2 đã có</span></h3>
   <p class="mota">Thất Huyền Môn tổn thất; Mạc Đại Phu xách hòm thuốc cứu chữa. <span class="so-ds">(P.35 · P.36)</span></p>
-  <div class="use"><b>Đính kèm:</b> <span class="mau">Mạc Đại Phu</span></div>
+  <div class="use"><b>Đính kèm:</b> <span class="muted">không cần</span></div>
   <label class="gui nhom-gui" for="f-nhom-p-sau-tran" style="display:inline-block;cursor:pointer;position:relative"><input class="gui-file" type="file" multiple id="f-nhom-p-sau-tran" data-nhom="p-sau-tran" data-keys="bc_mon_phai_tan_hoang,bc_tan_xa_nghi_dem" accept="image/*">📤 Gửi ảnh cho CẢ NHÓM này (2 ảnh)</label>
   <details class="gop" open>
     <summary>🎬 Prompt vẽ CẢ NHÓM (2 ảnh) — dán 1 lần, AI vẽ lần lượt</summary>
     <textarea readonly rows="9" id="g-p-sau-tran-t">TASK: Create 2 images for a Vietnamese cultivation game named &quot;Hồng Đức Tu Tiên Lộ&quot; — nhóm cảnh &quot;Sau trận — Mạc Đại Phu&quot;.
 Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own aspect ratio.
 If you cannot finish them all in one reply, make as many as you can and then stop; I will reply &quot;tiếp tục&quot; to get the next batch.
-
-ATTACHED REFERENCE IMAGE(S): I am attaching 1 reference image — Mạc Đại Phu.
-Every figure in EVERY image below must keep the SAME face, hair, clothing and colours as the attached reference(s). Only the pose, expression, camera angle, lighting and background may change. Do not redesign the character.
 
 SHARED ART STYLE (apply to EVERY image): Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with generous empty negative space (liubai). CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, well-defined edges. Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood spatter. Never bright, never saturated, never a full-colour painting: most of the image must remain black ink and bare paper.
 
@@ -2542,6 +2555,9 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
 Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own aspect ratio.
 If you cannot finish them all in one reply, make as many as you can and then stop; I will reply &quot;tiếp tục&quot; to get the next batch.
 
+ATTACHED REFERENCE IMAGE(S): I am attaching 4 reference images — Nhân vật chính, Tuyết Cơ, Ngọc cốt, Hàn Lập.
+Every figure in EVERY image below must keep the SAME face, hair, clothing and colours as the attached reference(s). Only the pose, expression, camera angle, lighting and background may change. Do not redesign the character.
+
 SHARED ART STYLE (apply to EVERY image): Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with generous empty negative space (liubai). CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, well-defined edges. Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood spatter. Never bright, never saturated, never a full-colour painting: most of the image must remain black ink and bare paper.
 
 TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo in ANY image.
@@ -2631,13 +2647,16 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
   <h3>Rời Thất Huyền Môn
     <span class="dem">0/1 đã có</span></h3>
   <p class="mota">Tân xá mưa phùn; gói thuốc; quan tài ngoài sân. <span class="so-ds">(H.1)</span></p>
-  <div class="use"><b>Đính kèm:</b> <span class="muted">không cần</span></div>
+  <div class="use"><b>Đính kèm:</b> <span class="mau">Nhân vật chính</span></div>
 
   <details class="gop" open>
     <summary>🎬 Prompt vẽ CẢ NHÓM (1 ảnh) — dán 1 lần, AI vẽ lần lượt</summary>
     <textarea readonly rows="9" id="g-c2-roi-mon-t">TASK: Create 1 image for a Vietnamese cultivation game named &quot;Hồng Đức Tu Tiên Lộ&quot; — nhóm cảnh &quot;Rời Thất Huyền Môn&quot;.
 Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own aspect ratio.
 If you cannot finish them all in one reply, make as many as you can and then stop; I will reply &quot;tiếp tục&quot; to get the next batch.
+
+ATTACHED REFERENCE IMAGE(S): I am attaching 1 reference image — Nhân vật chính.
+Every figure in EVERY image below must keep the SAME face, hair, clothing and colours as the attached reference(s). Only the pose, expression, camera angle, lighting and background may change. Do not redesign the character.
 
 SHARED ART STYLE (apply to EVERY image): Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with generous empty negative space (liubai). CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, well-defined edges. Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood spatter. Never bright, never saturated, never a full-colour painting: most of the image must remain black ink and bare paper.
 
@@ -2689,13 +2708,16 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
   <h3>Miếu cũ ven suối
     <span class="dem">0/3 đã có</span></h3>
   <p class="mota">Ngọc cốt phát sáng; song tu đêm đầu; bình minh se lạnh. <span class="so-ds">(H.2 · H.3 · H.4)</span></p>
-  <div class="use"><b>Đính kèm:</b> <span class="muted">không cần</span></div>
+  <div class="use"><b>Đính kèm:</b> <span class="mau">Nhân vật chính, Tuyết Cơ, Ngọc cốt</span></div>
   <label class="gui nhom-gui" for="f-nhom-c2-mieu-cu" style="display:inline-block;cursor:pointer;position:relative"><input class="gui-file" type="file" multiple id="f-nhom-c2-mieu-cu" data-nhom="c2-mieu-cu" data-keys="bc_c2_p02_mieu_hoang,bc_c2_p02a_song_tu,bc_c2_p02b_binh_minh" accept="image/*">📤 Gửi ảnh cho CẢ NHÓM này (3 ảnh)</label>
   <details class="gop" open>
     <summary>🎬 Prompt vẽ CẢ NHÓM (3 ảnh) — dán 1 lần, AI vẽ lần lượt</summary>
     <textarea readonly rows="9" id="g-c2-mieu-cu-t">TASK: Create 3 images for a Vietnamese cultivation game named &quot;Hồng Đức Tu Tiên Lộ&quot; — nhóm cảnh &quot;Miếu cũ ven suối&quot;.
 Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own aspect ratio.
 If you cannot finish them all in one reply, make as many as you can and then stop; I will reply &quot;tiếp tục&quot; to get the next batch.
+
+ATTACHED REFERENCE IMAGE(S): I am attaching 3 reference images — Nhân vật chính, Tuyết Cơ, Ngọc cốt.
+Every figure in EVERY image below must keep the SAME face, hair, clothing and colours as the attached reference(s). Only the pose, expression, camera angle, lighting and background may change. Do not redesign the character.
 
 SHARED ART STYLE (apply to EVERY image): Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with generous empty negative space (liubai). CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, well-defined edges. Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood spatter. Never bright, never saturated, never a full-colour painting: most of the image must remain black ink and bare paper.
 
@@ -2817,13 +2839,16 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
   <h3>Hẻm núi Thái Nam
     <span class="dem">0/3 đã có</span></h3>
   <p class="mota">Chạm mặt Hàn Lập; đi sau giữ khoảng cách; đổi tin. <span class="so-ds">(H.5 · H.6 · H.7)</span></p>
-  <div class="use"><b>Đính kèm:</b> <span class="muted">không cần</span></div>
+  <div class="use"><b>Đính kèm:</b> <span class="mau">Nhân vật chính, Hàn Lập</span></div>
   <label class="gui nhom-gui" for="f-nhom-c2-hem-nui" style="display:inline-block;cursor:pointer;position:relative"><input class="gui-file" type="file" multiple id="f-nhom-c2-hem-nui" data-nhom="c2-hem-nui" data-keys="bc_c2_p03_hem_nui,bc_c2_p03a_gap_han_lap,bc_c2_p03b_hoi_tin" accept="image/*">📤 Gửi ảnh cho CẢ NHÓM này (3 ảnh)</label>
   <details class="gop" open>
     <summary>🎬 Prompt vẽ CẢ NHÓM (3 ảnh) — dán 1 lần, AI vẽ lần lượt</summary>
     <textarea readonly rows="9" id="g-c2-hem-nui-t">TASK: Create 3 images for a Vietnamese cultivation game named &quot;Hồng Đức Tu Tiên Lộ&quot; — nhóm cảnh &quot;Hẻm núi Thái Nam&quot;.
 Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own aspect ratio.
 If you cannot finish them all in one reply, make as many as you can and then stop; I will reply &quot;tiếp tục&quot; to get the next batch.
+
+ATTACHED REFERENCE IMAGE(S): I am attaching 2 reference images — Nhân vật chính, Hàn Lập.
+Every figure in EVERY image below must keep the SAME face, hair, clothing and colours as the attached reference(s). Only the pose, expression, camera angle, lighting and background may change. Do not redesign the character.
 
 SHARED ART STYLE (apply to EVERY image): Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with generous empty negative space (liubai). CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, well-defined edges. Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood spatter. Never bright, never saturated, never a full-colour painting: most of the image must remain black ink and bare paper.
 
@@ -2945,13 +2970,16 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
   <h3>Chợ phiên &amp; trà quán
     <span class="dem">0/2 đã có</span></h3>
   <p class="mota">Trưa trong cốc; trà quán rìa tây nghe lỏm. <span class="so-ds">(H.8 · H.9)</span></p>
-  <div class="use"><b>Đính kèm:</b> <span class="muted">không cần</span></div>
+  <div class="use"><b>Đính kèm:</b> <span class="mau">Nhân vật chính</span></div>
   <label class="gui nhom-gui" for="f-nhom-c2-cho-phien" style="display:inline-block;cursor:pointer;position:relative"><input class="gui-file" type="file" multiple id="f-nhom-c2-cho-phien" data-nhom="c2-cho-phien" data-keys="bc_c2_p04_cho_phien,bc_c2_p05_tra_quan" accept="image/*">📤 Gửi ảnh cho CẢ NHÓM này (2 ảnh)</label>
   <details class="gop" open>
     <summary>🎬 Prompt vẽ CẢ NHÓM (2 ảnh) — dán 1 lần, AI vẽ lần lượt</summary>
     <textarea readonly rows="9" id="g-c2-cho-phien-t">TASK: Create 2 images for a Vietnamese cultivation game named &quot;Hồng Đức Tu Tiên Lộ&quot; — nhóm cảnh &quot;Chợ phiên &amp; trà quán&quot;.
 Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own aspect ratio.
 If you cannot finish them all in one reply, make as many as you can and then stop; I will reply &quot;tiếp tục&quot; to get the next batch.
+
+ATTACHED REFERENCE IMAGE(S): I am attaching 1 reference image — Nhân vật chính.
+Every figure in EVERY image below must keep the SAME face, hair, clothing and colours as the attached reference(s). Only the pose, expression, camera angle, lighting and background may change. Do not redesign the character.
 
 SHARED ART STYLE (apply to EVERY image): Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with generous empty negative space (liubai). CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, well-defined edges. Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood spatter. Never bright, never saturated, never a full-colour painting: most of the image must remain black ink and bare paper.
 
@@ -3038,13 +3066,16 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
   <h3>Cơ duyên 1 — sạp đồ cũ &amp; hẻm đá
     <span class="dem">0/6 đã có</span></h3>
   <p class="mota">Sạp lão Tôn; cướp trước; nhường ngọc giản; hẻm đá; hạ tên mặt sẹo hai cách. <span class="so-ds">(H.10 · H.11 · H.12 · H.13 · H.14 · H.15)</span></p>
-  <div class="use"><b>Đính kèm:</b> <span class="muted">không cần</span></div>
+  <div class="use"><b>Đính kèm:</b> <span class="mau">Nhân vật chính, Hàn Lập</span></div>
   <label class="gui nhom-gui" for="f-nhom-c2-co-duyen-1" style="display:inline-block;cursor:pointer;position:relative"><input class="gui-file" type="file" multiple id="f-nhom-c2-co-duyen-1" data-nhom="c2-co-duyen-1" data-keys="bc_c2_p06_sap_co_vat,bc_c2_p06a_tranh_doat,bc_c2_p06b_giao_dich,bc_c2_p07_phuc_kich,bc_c2_p08a_doat_tui,bc_c2_p08b_khoi_doc" accept="image/*">📤 Gửi ảnh cho CẢ NHÓM này (6 ảnh)</label>
   <details class="gop" open>
     <summary>🎬 Prompt vẽ CẢ NHÓM (6 ảnh) — dán 1 lần, AI vẽ lần lượt</summary>
     <textarea readonly rows="9" id="g-c2-co-duyen-1-t">TASK: Create 6 images for a Vietnamese cultivation game named &quot;Hồng Đức Tu Tiên Lộ&quot; — nhóm cảnh &quot;Cơ duyên 1 — sạp đồ cũ &amp; hẻm đá&quot;.
 Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own aspect ratio.
 If you cannot finish them all in one reply, make as many as you can and then stop; I will reply &quot;tiếp tục&quot; to get the next batch.
+
+ATTACHED REFERENCE IMAGE(S): I am attaching 2 reference images — Nhân vật chính, Hàn Lập.
+Every figure in EVERY image below must keep the SAME face, hair, clothing and colours as the attached reference(s). Only the pose, expression, camera angle, lighting and background may change. Do not redesign the character.
 
 SHARED ART STYLE (apply to EVERY image): Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with generous empty negative space (liubai). CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, well-defined edges. Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood spatter. Never bright, never saturated, never a full-colour painting: most of the image must remain black ink and bare paper.
 
@@ -3271,13 +3302,16 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
   <h3>Cơ duyên 2 — Thăng Tiên Lệnh
     <span class="dem">0/5 đã có</span></h3>
   <p class="mota">Rừng thông; gọng kìm; độc chiến; thua trận; đòn kết liễu. <span class="so-ds">(H.16 · H.17 · H.18 · H.19 · H.20)</span></p>
-  <div class="use"><b>Đính kèm:</b> <span class="muted">không cần</span></div>
+  <div class="use"><b>Đính kèm:</b> <span class="mau">Nhân vật chính, Hàn Lập, Tuyết Cơ, Ngọc cốt</span></div>
   <label class="gui nhom-gui" for="f-nhom-c2-co-duyen-2" style="display:inline-block;cursor:pointer;position:relative"><input class="gui-file" type="file" multiple id="f-nhom-c2-co-duyen-2" data-nhom="c2-co-duyen-2" data-keys="bc_c2_p09_rung_thong,bc_c2_p10a_hop_tac,bc_c2_p10b_doc_chien,bc_c2_p10b_thua,bc_c2_p11_thang_ta_tu" accept="image/*">📤 Gửi ảnh cho CẢ NHÓM này (5 ảnh)</label>
   <details class="gop" open>
     <summary>🎬 Prompt vẽ CẢ NHÓM (5 ảnh) — dán 1 lần, AI vẽ lần lượt</summary>
     <textarea readonly rows="9" id="g-c2-co-duyen-2-t">TASK: Create 5 images for a Vietnamese cultivation game named &quot;Hồng Đức Tu Tiên Lộ&quot; — nhóm cảnh &quot;Cơ duyên 2 — Thăng Tiên Lệnh&quot;.
 Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own aspect ratio.
 If you cannot finish them all in one reply, make as many as you can and then stop; I will reply &quot;tiếp tục&quot; to get the next batch.
+
+ATTACHED REFERENCE IMAGE(S): I am attaching 4 reference images — Nhân vật chính, Hàn Lập, Tuyết Cơ, Ngọc cốt.
+Every figure in EVERY image below must keep the SAME face, hair, clothing and colours as the attached reference(s). Only the pose, expression, camera angle, lighting and background may change. Do not redesign the character.
 
 SHARED ART STYLE (apply to EVERY image): Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with generous empty negative space (liubai). CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, well-defined edges. Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood spatter. Never bright, never saturated, never a full-colour painting: most of the image must remain black ink and bare paper.
 
@@ -3469,13 +3503,16 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
   <h3>Động phủ tạm
     <span class="dem">0/1 đã có</span></h3>
   <p class="mota">Nến, linh thạch, Tuyết Cơ bước ra từ sương. <span class="so-ds">(H.21)</span></p>
-  <div class="use"><b>Đính kèm:</b> <span class="muted">không cần</span></div>
+  <div class="use"><b>Đính kèm:</b> <span class="mau">Nhân vật chính, Tuyết Cơ, Ngọc cốt</span></div>
 
   <details class="gop" open>
     <summary>🎬 Prompt vẽ CẢ NHÓM (1 ảnh) — dán 1 lần, AI vẽ lần lượt</summary>
     <textarea readonly rows="9" id="g-c2-dong-phu-t">TASK: Create 1 image for a Vietnamese cultivation game named &quot;Hồng Đức Tu Tiên Lộ&quot; — nhóm cảnh &quot;Động phủ tạm&quot;.
 Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own aspect ratio.
 If you cannot finish them all in one reply, make as many as you can and then stop; I will reply &quot;tiếp tục&quot; to get the next batch.
+
+ATTACHED REFERENCE IMAGE(S): I am attaching 3 reference images — Nhân vật chính, Tuyết Cơ, Ngọc cốt.
+Every figure in EVERY image below must keep the SAME face, hair, clothing and colours as the attached reference(s). Only the pose, expression, camera angle, lighting and background may change. Do not redesign the character.
 
 SHARED ART STYLE (apply to EVERY image): Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with generous empty negative space (liubai). CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, well-defined edges. Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood spatter. Never bright, never saturated, never a full-colour painting: most of the image must remain black ink and bare paper.
 
@@ -3527,13 +3564,16 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
   <h3>Ngã rẽ &amp; ba lối kết
     <span class="dem">0/4 đã có</span></h3>
   <p class="mota">Đỉnh đồi tảng sáng; Kết A tông môn; Kết B Hoàng Phong Cốc; Kết C rừng sâu. <span class="so-ds">(H.22 · H.23 · H.24 · H.25)</span></p>
-  <div class="use"><b>Đính kèm:</b> <span class="muted">không cần</span></div>
+  <div class="use"><b>Đính kèm:</b> <span class="mau">Nhân vật chính</span></div>
   <label class="gui nhom-gui" for="f-nhom-c2-ket" style="display:inline-block;cursor:pointer;position:relative"><input class="gui-file" type="file" multiple id="f-nhom-c2-ket" data-nhom="c2-ket" data-keys="bc_c2_p13_nga_re,bc_c2_p14a_tong_mon,bc_c2_p14b_hoang_phong,bc_c2_p14c_an_than" accept="image/*">📤 Gửi ảnh cho CẢ NHÓM này (4 ảnh)</label>
   <details class="gop" open>
     <summary>🎬 Prompt vẽ CẢ NHÓM (4 ảnh) — dán 1 lần, AI vẽ lần lượt</summary>
     <textarea readonly rows="9" id="g-c2-ket-t">TASK: Create 4 images for a Vietnamese cultivation game named &quot;Hồng Đức Tu Tiên Lộ&quot; — nhóm cảnh &quot;Ngã rẽ &amp; ba lối kết&quot;.
 Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own aspect ratio.
 If you cannot finish them all in one reply, make as many as you can and then stop; I will reply &quot;tiếp tục&quot; to get the next batch.
+
+ATTACHED REFERENCE IMAGE(S): I am attaching 1 reference image — Nhân vật chính.
+Every figure in EVERY image below must keep the SAME face, hair, clothing and colours as the attached reference(s). Only the pose, expression, camera angle, lighting and background may change. Do not redesign the character.
 
 SHARED ART STYLE (apply to EVERY image): Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with generous empty negative space (liubai). CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, well-defined edges. Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood spatter. Never bright, never saturated, never a full-colour painting: most of the image must remain black ink and bare paper.
 
@@ -3687,64 +3727,121 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
 </section>
 </section>
 
-<h2 id="thuvien">📚 Thư viện ảnh mẫu</h2>
+<h2 id="thuvien">📚 Thư viện ảnh mẫu — 4 nhân vật/đồ vật</h2>
 <div class="card">
-  <p class="mota">Tải về để <b>đính kèm</b> khi vẽ ảnh cảnh — giữ cùng gương mặt nhân vật
-  qua mọi cảnh. Trên iPad: bấm giữ ảnh → <b>“Lưu vào Ảnh”</b>.</p>
-  <div class="grid">
-<div class="item">
-  <img src="../assets/scene/nv_chinh_mau.jpg" alt="MẪU Nhân vật chính" loading="lazy">
-  <div class="cap">
-    <b>Nhân vật chính</b>
-    <span class="muted">nv_chinh_mau.jpg</span>
+  <p class="mota">Bốn ảnh này là <b>khuôn mặt chuẩn</b>: đính kèm chúng mỗi khi vẽ ảnh cảnh
+  để nhân vật giữ nguyên mặt qua mọi cảnh, mọi chương. Trên iPad: bấm giữ ảnh →
+  <b>“Lưu vào Ảnh”</b>, hoặc bấm <b>⬇️ Tải ảnh</b>.</p>
+  <p class="mota">Muốn <b>vẽ lại</b> ảnh mẫu: mở <b>📋 Prompt vẽ lại</b> của thẻ đó, copy, dán vào AI,
+  rồi gửi ảnh mới ngay trong thẻ — ảnh cũ sẽ được thay.</p>
+  <div class="ds-mau">
+<article class="mau-the">
+  <img class="mau-anh" src="../assets/scene/nv_chinh_mau.jpg" alt="Nhân vật chính" loading="lazy">
+  <div class="mau-than">
+    <b>Nhân vật chính</b> <span class="muted">nv_chinh_mau.jpg</span>
     <a class="dl" href="../assets/scene/nv_chinh_mau.jpg" download="nv_chinh_mau.jpg">⬇️ Tải ảnh</a>
+    <details class="gop">
+      <summary>📋 Prompt vẽ lại ảnh mẫu này</summary>
+      <textarea readonly rows="7" id="m-nv_chinh_mau" onclick="this.select()">Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with generous empty negative space (liubai). CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, well-defined edges. Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood spatter. Never bright, never saturated, never a full-colour painting: most of the image must remain black ink and bare paper. IMPORTANT: absolutely no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo, no UI labels. Character reference sheet for a game: one single figure, full body, front view, neutral standing pose, centred on plain bare paper. No scenery, no props, no other objects. Clear, simple, consistent design reference with generous empty space around. A poor young male drifter of an ancient Chinese fantasy world, about 16-17 years old. Thin, slightly underfed build. Short messy black hair tied back with a rough cord. Sun-tanned skin, sharp cheekbones, dark watchful eyes with a quiet modern alertness. Wearing coarse patched frayed grey-brown hemp clothes too large for him, sleeves rolled up, a rope belt. Calloused hands with dark-rimmed nails. Guarded, calculating expression. No jewellery, no ornaments.</textarea>
+      <div class="row">
+        <button class="cp" onclick="cpText('m-nv_chinh_mau', this)">📋 Copy prompt</button>
+        <button class="dl" onclick="taiTxt('m-nv_chinh_mau', 'nv_chinh_mau.txt')">⬇️ .txt</button>
+      </div>
+    </details>
+    <div class="gui-o" data-key="nv_chinh_mau" data-file="nv_chinh_mau.jpg">
+      <label class="gui-dan" for="f-mau-nv_chinh_mau">
+        <input class="gui-file" type="file" id="f-mau-nv_chinh_mau" accept="image/*"
+               data-key="nv_chinh_mau" data-file="nv_chinh_mau.jpg">
+        <span class="gui-nhac">📤 Gửi ảnh mẫu mới — tự nén và gửi</span>
+      </label>
+      <div class="gui-hang">
+        <button class="gui-kt" type="button">🔄 Kiểm tra</button>
+      </div>
+      <div class="gui-tt" hidden></div>
+    </div>
   </div>
-</div>
+</article>
 
-<div class="item thieu">
-  <img src="../assets/scene/nv_mac_dai_phu_mau.jpg" alt="MẪU Mạc Đại Phu" loading="lazy">
-  <div class="cap">
-    <b>Mạc Đại Phu</b>
-    <span class="muted">nv_mac_dai_phu_mau.jpg</span>
-    <a class="dl" href="../assets/scene/nv_mac_dai_phu_mau.jpg" download="nv_mac_dai_phu_mau.jpg">⬇️ Tải ảnh</a>
+<article class="mau-the thieu">
+  <div class="mau-anh thieu-anh">chưa có ảnh</div>
+  <div class="mau-than">
+    <b>Hàn Lập</b> <span class="muted">nv_han_lap_mau.jpg</span>
+    <a class="dl" href="../assets/scene/nv_han_lap_mau.jpg" download="nv_han_lap_mau.jpg">⬇️ Tải ảnh</a>
+    <details class="gop">
+      <summary>📋 Prompt vẽ lại ảnh mẫu này</summary>
+      <textarea readonly rows="7" id="m-nv_han_lap_mau" onclick="this.select()">Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with generous empty negative space (liubai). CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, well-defined edges. Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood spatter. Never bright, never saturated, never a full-colour painting: most of the image must remain black ink and bare paper. IMPORTANT: absolutely no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo, no UI labels. Character reference sheet for a game: one single figure, full body, front view, neutral standing pose, centred on plain bare paper. No scenery, no props, no other objects. Clear, simple, consistent design reference with generous empty space around. A lean, gaunt youth of an ancient Chinese fantasy world, about sixteen or seventeen, slightly undernourished. Long face, high cheekbones, sun-darkened skin. Dark eyes, sharp as a blade, cold at first glance yet hiding a deep weariness. Black hair tied simply at the nape. Coarse grey hemp robes of a low-ranking servant disciple, sleeves slightly worn, a plain cloth bag at his belt. Quiet, guarded, reserved expression. No jewellery, no ornaments.</textarea>
+      <div class="row">
+        <button class="cp" onclick="cpText('m-nv_han_lap_mau', this)">📋 Copy prompt</button>
+        <button class="dl" onclick="taiTxt('m-nv_han_lap_mau', 'nv_han_lap_mau.txt')">⬇️ .txt</button>
+      </div>
+    </details>
+    <div class="gui-o" data-key="nv_han_lap_mau" data-file="nv_han_lap_mau.jpg">
+      <label class="gui-dan" for="f-mau-nv_han_lap_mau">
+        <input class="gui-file" type="file" id="f-mau-nv_han_lap_mau" accept="image/*"
+               data-key="nv_han_lap_mau" data-file="nv_han_lap_mau.jpg">
+        <span class="gui-nhac">📤 Gửi ảnh mẫu mới — tự nén và gửi</span>
+      </label>
+      <div class="gui-hang">
+        <button class="gui-kt" type="button">🔄 Kiểm tra</button>
+      </div>
+      <div class="gui-tt" hidden></div>
+    </div>
   </div>
-</div>
+</article>
 
-<div class="item thieu">
-  <img src="../assets/scene/nv_hung_ba_mau.jpg" alt="MẪU Hùng Bá" loading="lazy">
-  <div class="cap">
-    <b>Hùng Bá</b>
-    <span class="muted">nv_hung_ba_mau.jpg</span>
-    <a class="dl" href="../assets/scene/nv_hung_ba_mau.jpg" download="nv_hung_ba_mau.jpg">⬇️ Tải ảnh</a>
+<article class="mau-the thieu">
+  <div class="mau-anh thieu-anh">chưa có ảnh</div>
+  <div class="mau-than">
+    <b>Tuyết Cơ</b> <span class="muted">nv_tuyet_co_mau.jpg</span>
+    <a class="dl" href="../assets/scene/nv_tuyet_co_mau.jpg" download="nv_tuyet_co_mau.jpg">⬇️ Tải ảnh</a>
+    <details class="gop">
+      <summary>📋 Prompt vẽ lại ảnh mẫu này</summary>
+      <textarea readonly rows="7" id="m-nv_tuyet_co_mau" onclick="this.select()">Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with generous empty negative space (liubai). CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, well-defined edges. Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood spatter. Never bright, never saturated, never a full-colour painting: most of the image must remain black ink and bare paper. IMPORTANT: absolutely no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo, no UI labels. Character reference sheet for a game: one single figure, full body, front view, neutral standing pose, centred on plain bare paper. No scenery, no props, no other objects. Clear, simple, consistent design reference with generous empty space around. A beautiful woman of unearthly stillness, seemingly in her early twenties. Long black hair flowing loose down to the waist. Skin like white jade, faintly luminous. Slender figure. Eyes bright as stars yet deep as an abyss, cold and knowing. Lips soft and pale red. Wearing a flowing pale-cyan and white robe of a secret cultivation sect, thin and elegant, loosely draped. Seductive and dangerous bearing with a soft, icy edge. Real flesh and blood, not a ghost. No jewellery, no ornaments.</textarea>
+      <div class="row">
+        <button class="cp" onclick="cpText('m-nv_tuyet_co_mau', this)">📋 Copy prompt</button>
+        <button class="dl" onclick="taiTxt('m-nv_tuyet_co_mau', 'nv_tuyet_co_mau.txt')">⬇️ .txt</button>
+      </div>
+    </details>
+    <div class="gui-o" data-key="nv_tuyet_co_mau" data-file="nv_tuyet_co_mau.jpg">
+      <label class="gui-dan" for="f-mau-nv_tuyet_co_mau">
+        <input class="gui-file" type="file" id="f-mau-nv_tuyet_co_mau" accept="image/*"
+               data-key="nv_tuyet_co_mau" data-file="nv_tuyet_co_mau.jpg">
+        <span class="gui-nhac">📤 Gửi ảnh mẫu mới — tự nén và gửi</span>
+      </label>
+      <div class="gui-hang">
+        <button class="gui-kt" type="button">🔄 Kiểm tra</button>
+      </div>
+      <div class="gui-tt" hidden></div>
+    </div>
   </div>
-</div>
+</article>
 
-<div class="item">
-  <img src="../assets/scene/nv_tuyet_co.jpg" alt="Tuyết Cơ (nhân vật)" loading="lazy">
-  <div class="cap">
-    <b>Tuyết Cơ</b>
-    <span class="muted">nv_tuyet_co.jpg</span>
-    <a class="dl" href="../assets/scene/nv_tuyet_co.jpg" download="nv_tuyet_co.jpg">⬇️ Tải ảnh</a>
+<article class="mau-the thieu">
+  <div class="mau-anh thieu-anh">chưa có ảnh</div>
+  <div class="mau-than">
+    <b>Ngọc cốt</b> <span class="muted">vt_ngoc_cot_mau.jpg</span>
+    <a class="dl" href="../assets/scene/vt_ngoc_cot_mau.jpg" download="vt_ngoc_cot_mau.jpg">⬇️ Tải ảnh</a>
+    <details class="gop">
+      <summary>📋 Prompt vẽ lại ảnh mẫu này</summary>
+      <textarea readonly rows="7" id="m-vt_ngoc_cot_mau" onclick="this.select()">Traditional East Asian colour-ink painting (cǎi-mò / 彩墨) on smooth handmade mulberry (dó) paper: an ink-wash picture dominated by black ink and bare pale dó paper, with only a few restrained, muted washes of soft colour laid over the ink, in the style of an ancient hanging scroll with generous empty negative space (liubai). CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, well-defined edges. Small desaturated palette only: soft indigo and slate blue for sky and water, jade and olive green for foliage, warm ochre and sepia for earth and wood, off-white and pale blue for cloth, and a single restrained vermilion accent, only for fire, lamps, the candle flame and blood spatter. Never bright, never saturated, never a full-colour painting: most of the image must remain black ink and bare paper. IMPORTANT: absolutely no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo, no UI labels. Object reference sheet for a game: one single object, front view, centred on plain bare paper. No scenery, no props, no other objects. Clear, simple, consistent design reference with generous empty space around. A fist-sized chunk of pale, translucent jade shaped roughly like a bone or a hollow rib. Surface cold and smooth. From within, a faint bluish light pulses like a slow heartbeat, and a very faint shadowy female figure is hinted inside the stone. An aura of great age and sealed power. No stand, no cloth, no ground shadow.</textarea>
+      <div class="row">
+        <button class="cp" onclick="cpText('m-vt_ngoc_cot_mau', this)">📋 Copy prompt</button>
+        <button class="dl" onclick="taiTxt('m-vt_ngoc_cot_mau', 'vt_ngoc_cot_mau.txt')">⬇️ .txt</button>
+      </div>
+    </details>
+    <div class="gui-o" data-key="vt_ngoc_cot_mau" data-file="vt_ngoc_cot_mau.jpg">
+      <label class="gui-dan" for="f-mau-vt_ngoc_cot_mau">
+        <input class="gui-file" type="file" id="f-mau-vt_ngoc_cot_mau" accept="image/*"
+               data-key="vt_ngoc_cot_mau" data-file="vt_ngoc_cot_mau.jpg">
+        <span class="gui-nhac">📤 Gửi ảnh mẫu mới — tự nén và gửi</span>
+      </label>
+      <div class="gui-hang">
+        <button class="gui-kt" type="button">🔄 Kiểm tra</button>
+      </div>
+      <div class="gui-tt" hidden></div>
+    </div>
   </div>
-</div>
-
-<div class="item">
-  <img src="../assets/scene/nv_han_lap_gap.jpg" alt="Gặp Hàn Lập — sau trận" loading="lazy">
-  <div class="cap">
-    <b>Hàn Lập</b>
-    <span class="muted">nv_han_lap_gap.jpg</span>
-    <a class="dl" href="../assets/scene/nv_han_lap_gap.jpg" download="nv_han_lap_gap.jpg">⬇️ Tải ảnh</a>
-  </div>
-</div>
-
-<div class="item">
-  <img src="../assets/scene/vt_ngoc_cot.jpg" alt="Ngọc cốt bí ẩn (vật phẩm cơ duyên)" loading="lazy">
-  <div class="cap">
-    <b>Ngọc cốt</b>
-    <span class="muted">vt_ngoc_cot.jpg</span>
-    <a class="dl" href="../assets/scene/vt_ngoc_cot.jpg" download="vt_ngoc_cot.jpg">⬇️ Tải ảnh</a>
-  </div>
-</div></div>
+</article></div>
 </div>
 
 <script src="../assets/xuong-gui.js"></script>
@@ -4042,4 +4139,9 @@ async function guiNhom(inp, keys, ds, tt){
 
 khoiTaoO();
 </script>
+<a id="cuoi-trang"></a>
+<div class="nav-noi">
+  <a href="#dau-trang" title="Lên đầu trang" aria-label="Lên đầu trang">⬆︎</a>
+  <a href="#cuoi-trang" title="Xuống cuối trang" aria-label="Xuống cuối trang">⬇︎</a>
+</div>
 </body></html>
