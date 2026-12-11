@@ -184,6 +184,7 @@ def _the_mau(a: dict) -> str:
         <button class="gui-kt" type="button">🔄 Kiểm tra</button>
       </div>
       <div class="gui-tt" hidden></div>
+      <img class="gui-game" alt="" hidden>
     </div>
   </div>
 </article>"""

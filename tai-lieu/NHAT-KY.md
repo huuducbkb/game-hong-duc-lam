@@ -6,6 +6,25 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-11 · Vá lỗi nút 🔄 Kiểm tra trong thẻ ảnh mẫu
+
+Sếp bấm Kiểm tra ở thẻ "Nhân vật chính" thì trang báo
+`TypeError: null is not an object (evaluating 'im.dataset')`.
+
+Nguyên nhân: `kiemTraAnh()` lấy `hop.querySelector('.gui-game')` rồi ghi `im.dataset.sha`.
+Thẻ ảnh cảnh có `<img class="gui-game">`, còn thẻ ảnh mẫu tôi viết lại hôm nay thì thiếu.
+
+### Đã sửa
+
+- `tools/build_xuong.py` — `_the_mau()` thêm `<img class="gui-game" alt="" hidden>`;
+  dựng lại `docs/xuong/index.html`.
+
+### Đo
+
+- Thẻ ảnh mẫu trong trang: **4** thẻ, **4** `img.gui-game`, **4** nút Kiểm tra (trước: 0 `img.gui-game`).
+- Bấm Kiểm tra trên trang thật: ra "✅ Đã vào game · …" thay vì TypeError.
+- `game/_test_api.py`: **532 đạt, 0 hỏng** · `node game/_test_engine.js`: **326 đạt, 0 hỏng**.
+
 ## 2026-12-11 · Ảnh mẫu: còn 4 (thêm Hàn Lập) + prompt vẽ lại + nút lên/xuống đầu trang
 
 Sếp chốt: thư viện ảnh mẫu chỉ để giữ **khuôn mặt** cho AI. Bỏ Hùng Bá và Mạc Đại Phu
