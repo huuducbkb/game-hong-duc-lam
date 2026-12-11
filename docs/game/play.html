@@ -333,7 +333,319 @@ body{
 .tl-chip .he{font-size:10px;opacity:.75}
 .tl-tran-cap{font-size:10.5px;color:var(--ink-faint);letter-spacing:.02em;
   margin:-2px 0 6px}
-/* Màn đánh trong truyện (thủy mặc trên nền giấy cổ) */ .tran-truyen{position:relative;background:url("../assets/ui/panel-story.jpg") center/cover no-repeat,#f5efe2;border:1px solid rgba(90,68,42,.38);border-radius:12px;padding:10px;margin-bottom:10px;box-shadow:0 4px 18px rgba(32,22,12,.18);overflow:hidden;color:#2b2118} .tran-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin-bottom:8px} .tran-card{position:relative;display:flex;align-items:center;gap:8px;background:rgba(248,242,230,.84);border:1px solid rgba(95,72,44,.28);border-radius:10px;padding:7px 8px;min-width:0;overflow:hidden} .tran-card.dich{flex-direction:row-reverse;text-align:right} .tran-avt-wrap{flex:0 0 47%;max-width:47%;aspect-ratio:3/4;position:relative;overflow:hidden;border-radius:8px} .tran-avt-wrap img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse at center,#000 58%,transparent 98%);mask-image:radial-gradient(ellipse at center,#000 58%,transparent 98%)} .tran-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px} .tran-ten{font-size:13px;font-weight:700;color:#23180f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .tran-canh{font-size:10px;color:#6c553c;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .tran-thanh-hang{display:flex;flex-direction:column;gap:2px} .tran-thanh-lbl{display:flex;justify-content:space-between;font-size:9.5px;color:#3d2e1e;font-variant-numeric:tabular-nums;line-height:1.1} .tran-card.dich .tran-thanh-lbl{flex-direction:row-reverse} .tran-ink-bar{position:relative;height:10px;background:rgba(38,32,26,.14);clip-path:url(#inkBrushClip);-webkit-clip-path:url(#inkBrushClip);overflow:hidden} .tran-ink-fill{display:block;height:100%;clip-path:url(#inkBrushClip);-webkit-clip-path:url(#inkBrushClip);transition:width .28s ease} .tran-ink-fill.hp-minh{background:#214f7c} .tran-ink-fill.linh-minh{background:#236b64} .tran-ink-fill.the-minh{background:#26201a} .tran-ink-fill.hp-dich{background:#94241c} .tran-ink-fill.linh-dich{background:#5e3263} .tran-ink-fill.the-dich{background:#2b241d} .tran-giua{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0 2px} .tran-vs-chu{font-size:17px;font-weight:800;letter-spacing:.08em;color:#7b221a;text-shadow:0 1px 0 rgba(255,255,255,.7)} .tran-an-hiep{writing-mode:vertical-rl;text-orientation:mixed;background:#94241c;color:#f9efe2;font-size:10.5px;font-weight:700;letter-spacing:.12em;padding:5px 3px;border-radius:4px;border:1px solid #f4d8c4;box-shadow:0 2px 6px rgba(90,18,12,.35)} .tran-san{position:relative;height:185px;border-radius:10px;overflow:hidden;border:1px solid rgba(90,68,42,.35);background:url("../assets/scene/bc_c2_p10_tran_a.jpg") center/cover no-repeat,url("../assets/ui/panel-story.jpg") center/cover no-repeat;display:flex;align-items:flex-end;justify-content:space-between;padding:8px 14px;margin-bottom:8px} .tran-san::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,14,10,.32),rgba(255,248,236,.08) 55%,transparent);pointer-events:none} .tran-nv{position:relative;z-index:1;width:36%;max-width:145px;height:156px;display:flex;align-items:flex-end;justify-content:center} .tran-nv img{max-height:100%;max-width:100%;object-fit:contain;border-radius:8px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))} .tran-bay-wrap{position:absolute;inset:0;z-index:3;pointer-events:none} @keyframes tranBay{0%{opacity:0;transform:translate(-50%,8px) scale(.85)}18%{opacity:1;transform:translate(-50%,-8px) scale(1.06)}80%{opacity:1;transform:translate(-50%,-26px) scale(1)}100%{opacity:0;transform:translate(-50%,-36px) scale(.95)}} .tran-bay{position:absolute;left:50%;font-weight:800;font-size:16px;white-space:nowrap;animation:tranBay 1.5s ease-out forwards;text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.85)} .tran-bay.thuong{color:#ffffff;text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.85)} .tran-bay.bao{color:#d92b21;font-size:18px;text-shadow:0 1px 3px #000,0 0 8px rgba(255,235,230,.85)} .tran-bay.phap{color:#2f95ff} .tran-bay.vo{color:#f2c138} .tran-bay.hoi{color:#2e8b57} .tran-hanh-dong{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px} .tran-nut-chinh{appearance:none;border:1px solid rgba(82,60,36,.42);background:linear-gradient(to bottom,rgba(255,250,240,.94),rgba(232,218,194,.92));color:#2a1d12;border-radius:8px;padding:8px 4px;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.03em;cursor:pointer;text-align:center;box-shadow:0 2px 4px rgba(32,20,10,.12);transition:transform .1s,opacity .15s} .tran-nut-chinh:active{transform:scale(.97)} .tran-nut-chinh:disabled{opacity:.42;cursor:not-allowed} .tran-nut-chinh.chon{border-color:#8b2b20;background:rgba(148,36,28,.14);color:#7a1f17} .tran-nut-chinh.tu-danh{background:linear-gradient(to bottom,#a82e24,#821e16);color:#fbf2e6;border-color:#5c120d} .tran-nut-chinh.tu-danh.dang-chay{box-shadow:0 0 0 2px rgba(217,43,33,.45),0 2px 8px rgba(148,36,28,.45)} .tran-khay{background:rgba(250,244,232,.92);border:1px solid rgba(95,72,44,.32);border-radius:8px;padding:8px;margin-bottom:8px} .tran-khay-tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px} .tran-khay-tab{border:1px solid rgba(95,72,44,.3);background:rgba(255,255,255,.6);color:#3a2b1c;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:600;cursor:pointer} .tran-khay-tab.chon{background:#7b221a;color:#fdf5ea;border-color:#7b221a} .tran-vat{display:flex;flex-wrap:wrap;gap:5px} .tran-vat .tl-chip{margin:0} .tran-ket{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:rgba(248,240,224,.94);border:1px solid rgba(123,34,26,.35);border-radius:8px;padding:9px 12px;margin-bottom:8px;font-size:14px;font-weight:700;color:#235b44} .tran-ket.thua{color:#7b2a22} .tran-ket-nut{display:flex;gap:7px} .tran-ket-nut .tl-nut{margin:0;flex:0 0 auto;padding:7px 14px} .tran-nhat{max-height:140px;overflow-y:auto;background:rgba(28,22,17,.88);color:#ece2d0;border:1px solid rgba(95,72,44,.45);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.45} .tran-nhat .nhat-dong{padding:2px 0;border-bottom:1px dashed rgba(236,226,208,.12)} .tran-nhat .nhat-dong:last-child{border-bottom:0}
+/* Màn đánh trong truyện (khung vẽ tay 672x1451) */
+.tran-truyen{
+  position:relative;
+  width:100%;
+  max-width:440px;
+  aspect-ratio:672 / 1451;
+  margin:0 auto 10px;
+  border-radius:12px;
+  overflow:hidden;
+  background:url("../assets/ui/chien_dau_khung.jpg") center / 100% 100% no-repeat;
+  box-shadow:0 4px 18px rgba(32,22,12,.22);
+  color:#2b2118;
+}
+.tran-card{
+  position:absolute;
+  top:4%;
+  width:40.4%;
+  height:24.4%;
+  padding:6px 7px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:3px;
+  overflow:hidden;
+}
+.tran-card.minh{left:2.2%}
+.tran-card.dich{right:2.2%}
+.tran-card-dau{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+}
+.tran-card.dich .tran-card-dau{
+  flex-direction:row-reverse;
+  text-align:right;
+}
+.tran-avt-wrap{
+  flex:0 0 34%;
+  max-width:34%;
+  aspect-ratio:3/4;
+  position:relative;
+  overflow:hidden;
+  border-radius:6px;
+}
+.tran-avt-wrap img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:top center;
+  display:block;
+  mix-blend-mode:multiply;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 58%,transparent 98%);
+  mask-image:radial-gradient(ellipse at center,#000 58%,transparent 98%);
+}
+.tran-info{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.tran-ten{
+  font-size:12px;
+  font-weight:700;
+  color:#23180f;
+  line-height:1.15;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.tran-canh{
+  font-size:9.5px;
+  color:#6c553c;
+  line-height:1.15;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.tran-bars{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.tran-thanh-hang{display:flex;flex-direction:column;gap:1px}
+.tran-thanh-lbl{
+  display:flex;
+  justify-content:space-between;
+  font-size:9px;
+  font-weight:600;
+  color:#3d2e1e;
+  font-variant-numeric:tabular-nums;
+  line-height:1.05;
+}
+.tran-card.dich .tran-thanh-lbl{flex-direction:row-reverse}
+.tran-ink-bar{
+  position:relative;
+  height:8px;
+  background:rgba(38,32,26,.16);
+  clip-path:url(#inkBrushClip);
+  -webkit-clip-path:url(#inkBrushClip);
+  overflow:hidden;
+}
+.tran-ink-fill{
+  display:block;
+  height:100%;
+  clip-path:url(#inkBrushClip);
+  -webkit-clip-path:url(#inkBrushClip);
+  transition:width .28s ease;
+}
+.tran-ink-fill.hp-minh{background:#214f7c}
+.tran-ink-fill.linh-minh{background:#236b64}
+.tran-ink-fill.the-minh{background:#26201a}
+.tran-ink-fill.hp-dich{background:#94241c}
+.tran-ink-fill.linh-dich{background:#5e3263}
+.tran-ink-fill.the-dich{background:#2b241d}
+.tran-an-hiep{
+  position:absolute;
+  top:12.2%;
+  left:50%;
+  transform:translateX(-50%);
+  width:7.2%;
+  height:12%;
+  writing-mode:vertical-rl;
+  text-orientation:mixed;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#7b221a;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.1em;
+  pointer-events:none;
+}
+.tran-san{
+  position:absolute;
+  top:29.5%;
+  left:2%;
+  right:2%;
+  height:36.5%;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  padding:0 8% 4%;
+  pointer-events:none;
+}
+.tran-nv{
+  position:relative;
+  z-index:1;
+  width:36%;
+  height:66%;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+}
+.tran-nv img{
+  max-height:100%;
+  max-width:100%;
+  object-fit:contain;
+  filter:drop-shadow(0 5px 8px rgba(0,0,0,.42));
+}
+.tran-bay-wrap{position:absolute;inset:0;z-index:4;pointer-events:none}
+@keyframes tranBay{
+  0%{opacity:0;transform:translate(-50%,8px) scale(.85)}
+  18%{opacity:1;transform:translate(-50%,-8px) scale(1.06)}
+  80%{opacity:1;transform:translate(-50%,-26px) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-36px) scale(.95)}
+}
+.tran-bay{
+  position:absolute;
+  left:50%;
+  font-weight:800;
+  font-size:15px;
+  white-space:nowrap;
+  animation:tranBay 1.5s ease-out forwards;
+  text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.9);
+}
+.tran-bay.thuong{color:#ffffff;text-shadow:0 1px 3px #000,0 0 7px rgba(0,0,0,.95)}
+.tran-bay.bao{color:#ff2e24;font-size:17px;text-shadow:0 1px 3px #000,0 0 8px rgba(255,220,210,.8)}
+.tran-bay.phap{color:#2f95ff}
+.tran-bay.vo{color:#f2c138}
+.tran-bay.hoi{color:#2e8b57}
+.tran-hanh-dong{
+  position:absolute;
+  top:67.4%;
+  left:2.2%;
+  width:95.6%;
+  height:11.2%;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:1.4%;
+  z-index:5;
+}
+.tran-nut-chinh{
+  appearance:none;
+  position:relative;
+  background:transparent;
+  border:0;
+  border-radius:8px;
+  color:transparent;
+  font-size:0;
+  padding:0;
+  cursor:pointer;
+  transition:box-shadow .15s,background .15s,opacity .15s;
+}
+.tran-nut-chinh:active{background:rgba(168,53,42,.14)}
+.tran-nut-chinh:disabled{
+  background:rgba(240,232,216,.55);
+  cursor:not-allowed;
+}
+.tran-nut-chinh.chon{
+  box-shadow:inset 0 0 0 2px rgba(148,36,28,.85),0 0 10px rgba(148,36,28,.35);
+  background:rgba(148,36,28,.12);
+}
+.tran-nut-chinh.tu-danh{border-radius:50%}
+.tran-nut-chinh.tu-danh.dang-chay{
+  box-shadow:0 0 0 2px rgba(255,95,72,.9),0 0 14px rgba(217,43,33,.75);
+}
+.tran-nut-chinh.tu-danh.dang-chay::after{
+  content:"ĐANG BẬT";
+  position:absolute;
+  left:50%;
+  bottom:2px;
+  transform:translateX(-50%);
+  font-family:var(--serif);
+  font-size:8.5px;
+  font-weight:700;
+  line-height:1;
+  color:#fff6e8;
+  background:#8b1e16;
+  padding:2px 5px;
+  border-radius:99px;
+  white-space:nowrap;
+}
+.tran-khay{
+  position:absolute;
+  left:3%;
+  right:3%;
+  bottom:33.5%;
+  max-height:31%;
+  overflow-y:auto;
+  z-index:7;
+  background:rgba(250,244,232,.95);
+  border:1px solid rgba(95,72,44,.45);
+  border-radius:10px;
+  padding:8px;
+  box-shadow:0 4px 16px rgba(28,18,10,.3);
+}
+.tran-khay-tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.tran-khay-tab{
+  border:1px solid rgba(95,72,44,.35);
+  background:rgba(255,255,255,.72);
+  color:#3a2b1c;
+  border-radius:999px;
+  padding:3px 9px;
+  font-size:11px;
+  font-weight:600;
+  cursor:pointer;
+}
+.tran-khay-tab.chon{background:#7b221a;color:#fdf5ea;border-color:#7b221a}
+.tran-muc{font-size:11px;font-weight:600;color:#5a4632;margin:0 0 5px}
+.tran-vat{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.tran-vat .tl-chip{margin:0}
+.tran-ket{
+  position:absolute;
+  top:67.4%;
+  left:2.4%;
+  right:2.4%;
+  height:11.2%;
+  z-index:6;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  background:rgba(248,240,224,.95);
+  border:1px solid rgba(123,34,26,.42);
+  border-radius:10px;
+  padding:6px 10px;
+  font-size:13px;
+  font-weight:700;
+  color:#235b44;
+}
+.tran-ket.thua{color:#7b2a22}
+.tran-ket-nut{display:flex;gap:6px;flex:0 0 auto}
+.tran-ket-nut .tl-nut{margin:0;width:auto;padding:7px 11px;font-size:12px}
+.tran-loi-noi{
+  position:absolute;
+  left:4%;
+  right:4%;
+  bottom:21.5%;
+  z-index:8;
+  margin:0;
+}
+.tran-nhat,.log-box{
+  position:absolute;
+  top:84.8%;
+  left:3.2%;
+  right:5.5%;
+  bottom:3.4%;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  background:transparent;
+  border:0;
+  padding:2px 4px;
+  font-size:11px;
+  line-height:1.42;
+  color:#2b2118;
+}
+.tran-nhat .nhat-dong,.log-box .nhat-dong{
+  padding:2px 0;
+  border-bottom:1px dashed rgba(68,50,32,.2);
+}
+.tran-nhat .nhat-dong:last-child,.log-box .nhat-dong:last-child{border-bottom:0}
 /* Bảng chi tiết vật phẩm: hàng chỉ số hai cột, đọc được trên điện thoại. */
 .vp-nhan{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:2px 0 10px}
 .vp-chip{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10px;
@@ -2984,7 +3296,62 @@ function tlManTranTruyen(t, nav) {
     clearTimeout(tlTuDanhTimer);
     tlTranCheDo = null;
   }
-  const tenMc = esc((st.nhan_vat && st.nhan_vat.ten) || "Hồng Đức Lâm"); const canhMc = esc((st.nhan_vat && (st.nhan_vat.canh_gioi_ten || st.nhan_vat.canh_gioi)) || "Luyện Khí"); const avtDich = String(t.doi_thu || "").indexOf("han_lap") >= 0 ? "../assets/scene/nv_han_lap.jpg" : "../assets/scene/nv_ta_tu_cam_dau.png"; const barSvg = (lbl, v, mx, cls) => '<div class="tran-thanh-hang"><div class="tran-thanh-lbl"><span>' + lbl + '</span><span>' + (v || 0) + '/' + (mx || 0) + '</span></div><div class="tran-ink-bar"><span class="tran-ink-fill ' + cls + '" style="width:' + phanTram(v, mx) + '%"></span></div></div>'; let bayH = ""; (t.don_hiep || []).forEach((d, idx) => { const isHoi = d.loai === "hoi_mau"; const benTrai = isHoi ? (d.phe !== "dich") : (d.phe === "dich"); const leftPct = benTrai ? "25%" : "75%"; const topPx = 24 + (idx % 3) * 22; const cls = isHoi ? "hoi" : (d.bao_kich ? "bao" : (d.loai === "phap_thuat" ? "phap" : (d.loai === "vo_ky" ? "vo" : "thuong"))); const txt = isHoi ? ("+" + (d.hoi_mau || 0)) : ("-" + (d.sat_thuong || 0) + (d.bao_kich ? " (Bạo Kích!)" : "")); bayH += '<div class="tran-bay ' + cls + '" style="left:' + leftPct + ';top:' + topPx + 'px;animation-delay:' + (idx * 0.14) + 's">' + esc(txt) + '</div>'; }); let h = '<div class="tran-truyen"><div class="tran-vs"><div class="tran-card minh"><div class="tran-avt-wrap"><img src="../assets/scene/nv_nguoi_choi_tran.png" alt="MC"></div><div class="tran-info"><div class="tran-ten">' + tenMc + '</div><div class="tran-canh">' + canhMc + '</div>' + barSvg("Sinh Lực", t.hp_minh, t.max_minh, "hp-minh") + barSvg("Linh Lực", t.linh_minh, t.max_linh_minh, "linh-minh") + barSvg("Thể Lực", t.the_minh, t.max_the_minh, "the-minh") + '</div></div><div class="tran-giua"><div class="tran-vs-chu">VS</div><div class="tran-an-hiep">Hiệp ' + (t.hiep || 0) + '</div></div><div class="tran-card dich"><div class="tran-avt-wrap"><img src="' + avtDich + '" alt="Địch"></div><div class="tran-info"><div class="tran-ten">' + esc(t.ten) + '</div><div class="tran-canh">Luyện Khí tầng ' + esc(String(t.bac || "?")) + '</div>' + barSvg("Sinh Lực", t.hp_dich, t.max_dich, "hp-dich") + barSvg("Linh Lực", t.linh_dich, t.max_linh_dich, "linh-dich") + barSvg("Thể Lực", t.the_dich, t.max_the_dich, "the-dich") + '</div></div></div><div class="tran-san"><div class="tran-nv minh"><img src="../assets/scene/nv_nguoi_choi_tran.png" alt="MC"></div><div class="tran-nv dich"><img src="' + avtDich + '" alt="Địch"></div><div class="tran-bay-wrap">' + bayH + '</div></div>';
+  const tenMc = esc((st.nhan_vat && st.nhan_vat.ten) || "Hồng Đức Lâm");
+  const canhMc = esc((st.nhan_vat && (st.nhan_vat.canh_gioi_ten || st.nhan_vat.canh_gioi)) || "Luyện Khí");
+  const avtDich = String(t.doi_thu || "").indexOf("han_lap") >= 0
+    ? "../assets/scene/nv_han_lap.jpg"
+    : "../assets/scene/nv_ta_tu_cam_dau.png";
+  const barSvg = (lbl, v, mx, cls) =>
+    '<div class="tran-thanh-hang">' +
+      '<div class="tran-thanh-lbl"><span>' + lbl + '</span><span>' + (v || 0) + '/' + (mx || 0) + '</span></div>' +
+      '<div class="tran-ink-bar"><span class="tran-ink-fill ' + cls + '" style="width:' + phanTram(v, mx) + '%"></span></div>' +
+    '</div>';
+
+  let bayH = "";
+  (t.don_hiep || []).forEach((d, idx) => {
+    const isHoi = d.loai === "hoi_mau";
+    const benTrai = isHoi ? (d.phe !== "dich") : (d.phe === "dich");
+    const leftPct = benTrai ? "25%" : "75%";
+    const topPct = 14 + (idx % 3) * 14;
+    const cls = isHoi ? "hoi"
+      : (d.bao_kich ? "bao"
+      : (d.loai === "phap_thuat" ? "phap"
+      : (d.loai === "vo_ky" ? "vo" : "thuong")));
+    const txt = isHoi
+      ? ("+" + (d.hoi_mau || 0))
+      : ("-" + (d.sat_thuong || 0) + (d.bao_kich ? " (Bạo Kích!)" : ""));
+    bayH += '<div class="tran-bay ' + cls + '" style="left:' + leftPct + ';top:' + topPct + '%;animation-delay:' + (idx * 0.14) + 's">' + esc(txt) + '</div>';
+  });
+
+  let h = '<div class="tran-truyen">' +
+    '<div class="tran-card minh">' +
+      '<div class="tran-card-dau">' +
+        '<div class="tran-avt-wrap"><img src="../assets/scene/nv_nguoi_choi_tran.png" alt="MC"></div>' +
+        '<div class="tran-info"><div class="tran-ten">' + tenMc + '</div><div class="tran-canh">' + canhMc + '</div></div>' +
+      '</div>' +
+      '<div class="tran-bars">' +
+        barSvg("Sinh Lực", t.hp_minh, t.max_minh, "hp-minh") +
+        barSvg("Linh Lực", t.linh_minh, t.max_linh_minh, "linh-minh") +
+        barSvg("Thể Lực", t.the_minh, t.max_the_minh, "the-minh") +
+      '</div>' +
+    '</div>' +
+    '<div class="tran-an-hiep">Hiệp ' + (t.hiep || 0) + '</div>' +
+    '<div class="tran-card dich">' +
+      '<div class="tran-card-dau">' +
+        '<div class="tran-avt-wrap"><img src="' + avtDich + '" alt="Địch"></div>' +
+        '<div class="tran-info"><div class="tran-ten">' + esc(t.ten) + '</div><div class="tran-canh">Luyện Khí tầng ' + esc(String(t.bac || "?")) + '</div></div>' +
+      '</div>' +
+      '<div class="tran-bars">' +
+        barSvg("Sinh Lực", t.hp_dich, t.max_dich, "hp-dich") +
+        barSvg("Linh Lực", t.linh_dich, t.max_linh_dich, "linh-dich") +
+        barSvg("Thể Lực", t.the_dich, t.max_the_dich, "the-dich") +
+      '</div>' +
+    '</div>' +
+    '<div class="tran-san">' +
+      '<div class="tran-nv minh"><img src="../assets/scene/nv_nguoi_choi_tran.png" alt="MC"></div>' +
+      '<div class="tran-nv dich"><img src="' + avtDich + '" alt="Địch"></div>' +
+      '<div class="tran-bay-wrap">' + bayH + '</div>' +
+    '</div>';
 
   const ky = Engine.tl_ky_nang_cua(st);
   const coVo = (ky.vo_ky || []).length > 0;
@@ -2992,43 +3359,66 @@ function tlManTranTruyen(t, nav) {
   const bua = (t.vat || []).filter(v => v.loai === "bua");
   const dan = (t.vat || []).filter(v => v.loai === "dan");
 
-  if (!t.xong) { h += '<div class="tran-hanh-dong"><button class="tran-nut-chinh" id="tlTranDanh">TẤN CÔNG</button><button class="tran-nut-chinh" id="tlTranThu">PHÒNG THỦ</button><button class="tran-nut-chinh' + (tlTranCheDo ? " chon" : "") + '" id="tlTranPhapBao">PHÁP BẢO</button><button class="tran-nut-chinh" id="tlTranRut"' + (t.co_the_rut === false ? " disabled" : "") + '>CHẠY TRỐN</button><button class="tran-nut-chinh tu-danh' + (tlTuDanhDangChay ? " dang-chay" : "") + '" id="tlTranTuDanh">' + (tlTuDanhDangChay ? "TỰ ĐÁNH: BẬT" : "TỰ ĐÁNH") + '</button></div>'; if (tlTranCheDo) { h += '<div class="tran-khay"><div class="tran-khay-tabs"><button class="tran-khay-tab' + (tlTranCheDo === "vo" ? " chon" : "") + '" id="tlTranVo"' + (coVo ? "" : " disabled") + '>Võ kỹ</button><button class="tran-khay-tab' + (tlTranCheDo === "phap" ? " chon" : "") + '" id="tlTranPhap"' + (coPhap ? "" : " disabled") + '>Pháp thuật</button><button class="tran-khay-tab' + (tlTranCheDo === "bua" ? " chon" : "") + '" id="tlTranBua"' + (bua.length ? "" : " disabled") + '>Bùa</button><button class="tran-khay-tab' + (tlTranCheDo === "dan" ? " chon" : "") + '" id="tlTranDan"' + (dan.length ? "" : " disabled") + '>Đan</button></div>'; }
+  if (!t.xong) {
+    h += '<div class="tran-hanh-dong">' +
+      '<button class="tran-nut-chinh" id="tlTranDanh" aria-label="Tấn Công" title="Tấn Công">TẤN CÔNG</button>' +
+      '<button class="tran-nut-chinh" id="tlTranThu" aria-label="Phòng Thủ" title="Phòng Thủ">PHÒNG THỦ</button>' +
+      '<button class="tran-nut-chinh' + (tlTranCheDo ? " chon" : "") + '" id="tlTranPhapBao" aria-label="Pháp Bảo" title="Pháp Bảo">PHÁP BẢO</button>' +
+      '<button class="tran-nut-chinh" id="tlTranRut" aria-label="Chạy Trốn" title="Chạy Trốn"' + (t.co_the_rut === false ? " disabled" : "") + '>CHẠY TRỐN</button>' +
+      '<button class="tran-nut-chinh tu-danh' + (tlTuDanhDangChay ? " dang-chay" : "") + '" id="tlTranTuDanh" aria-label="Tự Đánh" title="Tự Đánh">' + (tlTuDanhDangChay ? "TỰ ĐÁNH: BẬT" : "TỰ ĐÁNH") + '</button>' +
+    '</div>';
 
-    if (tlTranCheDo === "vo" || tlTranCheDo === "phap") {
-      const ds = tlTranCheDo === "vo" ? (ky.vo_ky || []) : (ky.phap_thuat || []);
-      h += '<div class="tran-muc">' + (tlTranCheDo === "vo" ? "Võ kỹ" : "Pháp thuật") +
-        ' — dùng mất một lượt</div><div class="tran-vat">';
-      for (const k of ds) {
-        const gia = tlTranCheDo === "vo" ? (k.the_luc + " thể lực") : (k.linh_luc + " linh lực");
-        const du = tlTranCheDo === "vo" ? (k.the_luc <= t.the_minh) : (k.linh_luc <= t.linh_minh);
-        h += '<button class="tl-chip" data-tran-ky="' + esc(k.loai) + "|" + esc(k.ma) + '"' +
-          (du ? "" : " disabled") + ">" + esc(k.ten) + " (" + esc(k.cap_ten) + ") · " +
-          esc(gia) + "</button>";
+    if (tlTranCheDo) {
+      h += '<div class="tran-khay"><div class="tran-khay-tabs">' +
+        '<button class="tran-khay-tab' + (tlTranCheDo === "vo" ? " chon" : "") + '" id="tlTranVo"' + (coVo ? "" : " disabled") + '>Võ kỹ</button>' +
+        '<button class="tran-khay-tab' + (tlTranCheDo === "phap" ? " chon" : "") + '" id="tlTranPhap"' + (coPhap ? "" : " disabled") + '>Pháp thuật</button>' +
+        '<button class="tran-khay-tab' + (tlTranCheDo === "bua" ? " chon" : "") + '" id="tlTranBua"' + (bua.length ? "" : " disabled") + '>Bùa</button>' +
+        '<button class="tran-khay-tab' + (tlTranCheDo === "dan" ? " chon" : "") + '" id="tlTranDan"' + (dan.length ? "" : " disabled") + '>Đan</button>' +
+      '</div>';
+
+      if (tlTranCheDo === "vo" || tlTranCheDo === "phap") {
+        const ds = tlTranCheDo === "vo" ? (ky.vo_ky || []) : (ky.phap_thuat || []);
+        h += '<div class="tran-muc">' + (tlTranCheDo === "vo" ? "Võ kỹ" : "Pháp thuật") +
+          ' — dùng mất một lượt</div><div class="tran-vat">';
+        for (const k of ds) {
+          const gia = tlTranCheDo === "vo" ? (k.the_luc + " thể lực") : (k.linh_luc + " linh lực");
+          const du = tlTranCheDo === "vo" ? (k.the_luc <= t.the_minh) : (k.linh_luc <= t.linh_minh);
+          h += '<button class="tl-chip" data-tran-ky="' + esc(k.loai) + "|" + esc(k.ma) + '"' +
+            (du ? "" : " disabled") + ">" + esc(k.ten) + " (" + esc(k.cap_ten) + ") · " +
+            esc(gia) + "</button>";
+        }
+        h += '</div><button class="tl-nut" id="tlTranDong">Đóng</button>';
+      } else if (tlTranCheDo === "dan" || tlTranCheDo === "bua") {
+        const ds = tlTranCheDo === "dan" ? dan : bua;
+        h += '<div class="tran-muc">' + (tlTranCheDo === "dan" ? "Đan trong túi" : "Bùa trong túi") +
+          ' — dùng mất một lượt</div><div class="tran-vat">';
+        for (const v of ds) {
+          h += '<button class="tl-chip" data-tran-vat="' + esc(v.loai) + '" data-ten="' + esc(v.ten) +
+            '" data-pc="' + esc(v.pham_chat) + '">' + esc(v.ten) + " (" +
+            esc(v.pham_chat_ten) + ") · " +
+            (v.loai === "dan" ? "+" + v.sinh_luc + " máu" : "+" + v.sat_thuong + " sát thương") +
+            " · còn " + v.so + "</button>";
+        }
+        h += '</div><button class="tl-nut" id="tlTranDong">Đóng</button>';
       }
-      h += '</div><button class="tl-nut" id="tlTranDong">Đóng</button>';
-    } else if (tlTranCheDo === "dan" || tlTranCheDo === "bua") {
-      const ds = tlTranCheDo === "dan" ? dan : bua;
-      h += '<div class="tran-muc">' + (tlTranCheDo === "dan" ? "Đan trong túi" : "Bùa trong túi") +
-        ' — dùng mất một lượt</div><div class="tran-vat">';
-      for (const v of ds) {
-        h += '<button class="tl-chip" data-tran-vat="' + esc(v.loai) + '" data-ten="' + esc(v.ten) +
-          '" data-pc="' + esc(v.pham_chat) + '">' + esc(v.ten) + " (" +
-          esc(v.pham_chat_ten) + ") · " +
-          (v.loai === "dan" ? "+" + v.sinh_luc + " máu" : "+" + v.sat_thuong + " sát thương") +
-          " · còn " + v.so + "</button>";
-      }
-      h += '</div><button class="tl-nut" id="tlTranDong">Đóng</button>';
+      h += '</div>';
     }
-  if (!t.xong && tlTranCheDo) h += '</div>'; } else if (t.thang) {
-    h += '<div class="tran-ket">Ngươi thắng ' + esc(t.ten) + '.</div>' +
-      '<button class="tl-nut chinh" id="tlTranDi">Đi tiếp</button>';
+  } else if (t.thang) {
+    h += '<div class="tran-ket"><span>Ngươi thắng ' + esc(t.ten) + '.</span>' +
+      '<div class="tran-ket-nut"><button class="tl-nut chinh" id="tlTranDi">Đi tiếp</button></div></div>';
   } else {
-    h += '<div class="tran-ket thua">Ngươi thua ' + esc(t.ten) + '.</div>' +
-      '<div class="tran-nut"><button class="tl-nut chinh" id="tlTranDanhLai">Đánh lại</button>' +
-      '<button class="tl-nut" id="tlTranDi">Đi tiếp, khoá phần thưởng ẩn</button></div>';
+    h += '<div class="tran-ket thua"><span>Ngươi thua ' + esc(t.ten) + '.</span>' +
+      '<div class="tran-ket-nut"><button class="tl-nut chinh" id="tlTranDanhLai">Đánh lại</button>' +
+      '<button class="tl-nut" id="tlTranDi">Đi tiếp</button></div></div>';
   }
-  h += '<div id="tlTranLoi" class="tl-loi" style="display:none"></div><div class="tran-nhat">' + (t.nhat_ky || []).map(d => '<div class="nhat-dong">' + esc(d) + '</div>').join("") + '</div></div>';
-  nav.innerHTML = h; const nhatEl = nav.querySelector(".tran-nhat"); if (nhatEl) nhatEl.scrollTop = nhatEl.scrollHeight;
+
+  h += '<div id="tlTranLoi" class="tl-loi tran-loi-noi" style="display:none"></div>' +
+    '<div class="tran-nhat log-box">' + (t.nhat_ky || []).map(d => '<div class="nhat-dong">' + esc(d) + '</div>').join("") + '</div>' +
+  '</div>';
+
+  nav.innerHTML = h;
+  const nhatEl = nav.querySelector(".tran-nhat");
+  if (nhatEl) nhatEl.scrollTop = nhatEl.scrollHeight;
 
   const ganTran = (id, fn) => {
     const b = document.getElementById(id);
@@ -3060,7 +3450,12 @@ function tlManTranTruyen(t, nav) {
     veLai();
   };
   ganTran("tlTranDanh", () => { keTieng("bam"); hanh(() => Engine.tl_tran_danh(st)); });
-  ganTran("tlTranThu", () => { keTieng("bam"); hanh(() => Engine.tl_tran_thu(st)); }); ganTran("tlTranPhapBao", () => { keTieng("bam"); tlTranCheDo = tlTranCheDo ? null : (coVo ? "vo" : coPhap ? "phap" : bua.length ? "bua" : dan.length ? "dan" : "vo"); veLai(); });
+  ganTran("tlTranThu", () => { keTieng("bam"); hanh(() => Engine.tl_tran_thu(st)); });
+  ganTran("tlTranPhapBao", () => {
+    keTieng("bam");
+    tlTranCheDo = tlTranCheDo ? null : (coVo ? "vo" : coPhap ? "phap" : bua.length ? "bua" : dan.length ? "dan" : "vo");
+    veLai();
+  });
   ganTran("tlTranVo", () => { keTieng("bam"); moCheDo("vo"); });
   ganTran("tlTranPhap", () => { keTieng("bam"); moCheDo("phap"); });
   ganTran("tlTranDan", () => { keTieng("bam"); moCheDo("dan"); });
