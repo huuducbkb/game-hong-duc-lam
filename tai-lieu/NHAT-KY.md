@@ -6,6 +6,28 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-11 · Nhớ ảnh đang chờ: đóng tab vẫn báo kết quả khi mở lại
+
+Sếp muốn tự báo cả khi đã đóng tab. Trang tĩnh không đẩy thông báo được (iOS Safari
+cũng chặn), nên chọn cách **nhớ trong trình duyệt**: gửi ảnh xong thì ghi vào
+`localStorage` mã ảnh + sha cũ + giờ gửi; lần sau mở Xưởng, dù cách vài ngày, trang tự
+kiểm từng mục rồi hiện khung nhắc ở đầu trang.
+
+### Đã đổi
+
+- `tools/build_xuong.py` + `tools/build_xuong_video.py` — thêm `choDoc/choGhi/choThem/choXoa`
+  và `kiemChoCu()`; khung `#nhac-cho` ở đầu trang; `kiemChoCu()` chạy ngay khi mở trang.
+- Gửi ảnh là ghi vào danh sách chờ; thấy vào game (qua `theoDoiMot`/`theoDoiNhom`) thì xoá.
+- Khung nhắc: xanh `🔔 N ảnh gửi lúc … đã vào game: mã…`; vàng khi quá 15 phút vẫn chưa
+  vào. Khoá lưu riêng: `hdttl_cho_anh`, `hdttl_cho_video`.
+- `game/_test_api.py` — mục TD thêm 3 điều kiện cho mỗi trang.
+
+### Đo
+
+- Trang dựng lại (byte): `docs/xuong/index.html` 528.347 → **530.728**, `docs/xuong-video/`
+  **154.428**. Số thẻ không đổi: 78 `gui-o`, 4 `mau-the`, 103 ô prompt.
+- `node --check` cả 2 khối script: không lỗi cú pháp.
+
 ## 2026-12-11 · Xưởng tự báo "đã vào game" — bỏ thao tác bấm Kiểm tra
 
 Sếp chốt: up ảnh xong thì trang **tự** báo, không phải bấm 🔄 Kiểm tra nữa (chọn mức A:

@@ -2,7 +2,14 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-11** (Xưởng tự báo khi ảnh vào game · 4 ảnh mẫu mới đã lên game · prompt bán thực tế · vá nút ⬇︎ · sự cố Pages)
+> Cập nhật lần cuối: **2026-12-11** (Xưởng nhớ ảnh đang chờ, đóng tab vẫn báo · tự báo khi ảnh vào game · 4 ảnh mẫu đã lên · prompt bán thực tế · sự cố Pages)
+
+## ✅ XONG 2026-12-11 — Đóng tab vẫn báo kết quả khi mở lại
+
+- [x] Gửi ảnh xong ghi vào bộ nhớ trình duyệt (mã ảnh + sha cũ + giờ gửi).
+- [x] Mở lại Xưởng: tự kiểm, hiện khung `🔔 N ảnh gửi lúc … đã vào game` ở đầu trang.
+- [x] Quá 15 phút chưa vào thì hiện vàng để biết mà xem lại bot.
+- **Lệnh đo:** `grep -c 'id="nhac-cho"' docs/xuong/index.html` ra **1**.
 
 ## ✅ XONG 2026-12-11 — Xưởng tự báo "đã vào game" (không phải bấm Kiểm tra)
 

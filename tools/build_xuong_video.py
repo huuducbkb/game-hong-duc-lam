@@ -341,6 +341,10 @@ a.gui-gui{display:block;text-align:center;text-decoration:none;padding:10px 14px
 .gui-game{max-width:100%;max-height:280px;border-radius:8px;display:block;margin:8px auto 0;
   border:1px solid var(--line)}
 .gui-tt{margin-top:7px;font-size:12.5px}
+.nhac-cho{margin:12px 0;padding:10px 12px;border-radius:10px;background:#16233a;
+  border:1px solid #2c4468;font-size:13px}
+.nhac-cho .ok{display:block;color:#7fe0b0;margin:3px 0}
+.nhac-cho .warn{display:block;color:#ffcf7a;margin:3px 0}
 .gui-tt .ok,.gui-tt .warn,.gui-tt .muted{display:block;padding:8px 10px;border-radius:8px}
 .gui-tt .ok{background:#12351f;color:#7fe0a8}
 .gui-tt .warn{background:#2a150d;color:#ffb98a}
@@ -362,6 +366,7 @@ a.gui-gui{display:block;text-align:center;text-decoration:none;padding:10px 14px
 <a id="dau-trang"></a>
 
 <h1>Xưởng video</h1>
+<div id="nhac-cho" class="nhac-cho" hidden></div>
 <p class="muted">Hồng Đức Tu Tiên Lộ · trailer intro <b>__GIAY__ giây</b> (<b>__MMSS__</b>) ·
 <b>__TONG__</b> cảnh · đã có <b>__DA_CO__</b>, còn thiếu <b>__CON__</b>.</p>
 
@@ -580,6 +585,7 @@ async function guiAnhMot(hop, file){
   try{
     XG.hienTT(tt,'muted','Đang chuẩn bị…');
     const shaTruoc=await shaTep(hop.dataset.file);
+    choThem(key, hop.dataset.file, shaTruoc);
     const nhanh=await XG.taoNhanh();
     await XG.guiAnh(nhanh, file, key, m=>XG.hienTT(tt,'muted',m));
     await XG.baoXong(nhanh,'xuong-inbox');
@@ -596,7 +602,10 @@ async function guiNhom(inp, keys, ds, tt){
   try{
     const hops=keys.map(k=>document.querySelector(`.gui-o[data-key="${k}"]`)).filter(Boolean);
     const shasTruoc={};
-    for(const hop of hops){ shasTruoc[hop.dataset.key]=await shaTep(hop.dataset.file); }
+    for(const hop of hops){
+      shasTruoc[hop.dataset.key]=await shaTep(hop.dataset.file);
+      choThem(hop.dataset.key, hop.dataset.file, shasTruoc[hop.dataset.key]);
+    }
     const nhanh=await XG.taoNhanh();
     for(let i=0;i<ds.length;i++){
       XG.hienTT(tt,'muted',`Đang gửi ${i+1}/${ds.length}: <code>${keys[i]}</code>…`);
@@ -628,6 +637,54 @@ async function guiVideo(file){
   }catch(e){ XG.hienTT(tt,'warn','⚠️ '+XG.loi(e)); if(ruot) ruot.style.width='0'; }
 }
 
+/* ---- Nhớ ảnh đang chờ: mở lại trang là biết kết quả, kể cả đã đóng tab ---- */
+const CHO_KHOA='hdttl_cho_video';
+
+function choDoc(){
+  try{ const ds=JSON.parse(localStorage.getItem(CHO_KHOA)||'[]'); return Array.isArray(ds)?ds:[]; }
+  catch(e){ return []; }
+}
+function choGhi(ds){ try{ localStorage.setItem(CHO_KHOA, JSON.stringify(ds)); }catch(e){} }
+function choThem(ma, tenFile, shaTruoc){
+  const ds=choDoc().filter(x=>x.ma!==ma);
+  ds.push({ma:ma, file:tenFile, sha:shaTruoc||'', luc:Date.now()});
+  choGhi(ds);
+}
+function choXoa(ma){ choGhi(choDoc().filter(x=>x.ma!==ma)); }
+
+function gioLuc(ms){
+  const d=new Date(ms);
+  return d.toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
+}
+
+async function kiemChoCu(){
+  const ds=choDoc();
+  if(!ds.length) return;
+  const conLai=[], daVao=[];
+  for(const muc of ds){
+    const sha=await shaTep(muc.file);
+    if(sha && sha!==muc.sha){
+      daVao.push(muc);
+      const hop=document.querySelector(`.gui-o[data-key="${muc.ma}"]`);
+      if(hop) await kiemTraAnh(hop,true);
+    }else{ conLai.push(muc); }
+  }
+  choGhi(conLai);
+  const khung=document.getElementById('nhac-cho');
+  if(!khung) return;
+  const phan=[];
+  if(daVao.length){
+    phan.push(`<span class="ok">🔔 ${daVao.length} ảnh gửi lúc ${gioLuc(daVao[0].luc)} đã lên trang: <code>${daVao.map(m=>m.ma).join(', ')}</code></span>`);
+  }
+  const tre=conLai.filter(m=>Date.now()-m.luc > 15*60*1000);
+  if(tre.length){
+    phan.push(`<span class="warn">⚠️ ${tre.length} ảnh gửi từ lâu vẫn chưa lên trang: ${tre.map(m=>`${m.ma} (${gioLuc(m.luc)})`).join(', ')} — bấm 🔄 Kiểm tra ở thẻ đó hoặc xem tab Actions.</span>`);
+  }
+  if(!phan.length) return;
+  khung.innerHTML=phan.join('');
+  khung.hidden=false;
+}
+
 /* ---- Tự theo dõi: gửi xong thì tự báo "đã lên trang", không cần bấm ---- */
 const HAN_THEO_DOI = 10*60*1000;   // 10 phút
 
@@ -650,7 +707,7 @@ async function theoDoiMot(hop, shaTruoc){
   while(Date.now()-bd < HAN_THEO_DOI){
     await new Promise(r=>setTimeout(r,10000));
     const sha=await shaTep(hop.dataset.file);
-    if(sha && sha!==shaTruoc){ await kiemTraAnh(hop,true); return true; }
+    if(sha && sha!==shaTruoc){ choXoa(hop.dataset.key); await kiemTraAnh(hop,true); return true; }
     XG.hienTT(tt,'muted',`⏳ Bot đang xử lý · ${demGiay(bd)}s — trang tự báo, không cần bấm.`);
   }
   XG.hienTT(tt,'warn','⚠️ Quá 10 phút chưa thấy cập nhật. Bấm 🔄 Kiểm tra, hoặc xem tab Actions xem bot có lỗi.');
@@ -666,7 +723,7 @@ async function theoDoiNhom(tt, hops, shasTruoc){
     for(const k of [...con]){
       const hop=theoKey[k];
       const sha=await shaTep(hop.dataset.file);
-      if(sha && sha!==(shasTruoc[k]||'')){ con.delete(k); await kiemTraAnh(hop,true); }
+      if(sha && sha!==(shasTruoc[k]||'')){ con.delete(k); choXoa(k); await kiemTraAnh(hop,true); }
     }
     if(con.size) XG.hienTT(tt,'muted',
       `⏳ Bot đang xử lý · ${hops.length-con.size}/${hops.length} ảnh đã lên trang · ${demGiay(bd)}s`);
@@ -677,6 +734,7 @@ async function theoDoiNhom(tt, hops, shasTruoc){
 }
 
 function khoiTaoKiemTra(){
+  kiemChoCu();
   document.querySelectorAll('[data-kiem]').forEach(nut=>{
     nut.addEventListener('click',()=>kiemTraAnh(nut.closest('.gui-o'), false));
   });

@@ -127,6 +127,10 @@ button{font-family:inherit;font-size:13.5px;font-weight:600;border:0;border-radi
 .gui-tt{margin-top:7px;font-size:12.5px}
 .gui-tt .ok,.gui-tt .warn{display:block;padding:8px 10px;border-radius:8px}
 .gui-tt .muted{display:block}
+.nhac-cho{margin:12px 0;padding:10px 12px;border-radius:10px;background:#16233a;
+  border:1px solid #2c4468;font-size:13px}
+.nhac-cho .ok{display:block;color:#7fe0b0;margin:3px 0}
+.nhac-cho .warn{display:block;color:#ffcf7a;margin:3px 0}
 .dl.tm-nho{padding:5px 10px;font-size:12px;white-space:nowrap}
 .dl{background:linear-gradient(135deg,#2f8f7a,#6fe0c0);color:#04231c;text-decoration:none;
   display:inline-block;padding:10px 14px;border-radius:9px;font-size:13.5px;font-weight:600;
@@ -162,6 +166,7 @@ summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
 <a id="dau-trang"></a>
 
 <h1>Xưởng ảnh</h1>
+<div id="nhac-cho" class="nhac-cho" hidden></div>
 <p class="muted">Hồng Đức Tu Tiên Lộ · đã có <b>16/78</b> ảnh, còn thiếu
 <b>62</b>. Công việc của bạn: <b>copy prompt → vẽ → chạm ô 📤 chọn ảnh</b>. Phần còn lại tự động.</p>
 
@@ -4125,6 +4130,56 @@ async function kiemTraAnh(hop, imLang){
   }
 }
 
+/* ---- Nhớ ảnh đang chờ: mở lại trang là biết kết quả, kể cả đã đóng tab ---- */
+const CHO_KHOA='hdttl_cho_anh';
+
+function choDoc(){
+  try{ const ds=JSON.parse(localStorage.getItem(CHO_KHOA)||'[]'); return Array.isArray(ds)?ds:[]; }
+  catch(e){ return []; }
+}
+function choGhi(ds){ try{ localStorage.setItem(CHO_KHOA, JSON.stringify(ds)); }catch(e){} }
+function choThem(ma, tenFile, shaTruoc){
+  const ds=choDoc().filter(x=>x.ma!==ma);
+  ds.push({ma:ma, file:tenFile, sha:shaTruoc||'', luc:Date.now()});
+  choGhi(ds);
+}
+function choXoa(ma){ choGhi(choDoc().filter(x=>x.ma!==ma)); }
+
+function gioLuc(ms){
+  const d=new Date(ms);
+  return d.toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
+}
+
+async function kiemChoCu(){
+  const ds=choDoc();
+  if(!ds.length) return;
+  const conLai=[], daVao=[];
+  for(const muc of ds){
+    let sha='';
+    try{ const kq=await ghCommitAnh(muc.file); sha=kq?kq.sha:''; }
+    catch(e){ conLai.push(muc); continue; }
+    if(sha && sha!==muc.sha){
+      daVao.push(muc);
+      const hop=document.querySelector(`.gui-o[data-key="${muc.ma}"]`);
+      if(hop) await kiemTraAnh(hop,true);
+    }else{ conLai.push(muc); }
+  }
+  choGhi(conLai);
+  const khung=document.getElementById('nhac-cho');
+  if(!khung) return;
+  const phan=[];
+  if(daVao.length){
+    phan.push(`<span class="ok">🔔 ${daVao.length} ảnh gửi lúc ${gioLuc(daVao[0].luc)} đã vào game: <code>${daVao.map(m=>m.ma).join(', ')}</code></span>`);
+  }
+  const tre=conLai.filter(m=>Date.now()-m.luc > 15*60*1000);
+  if(tre.length){
+    phan.push(`<span class="warn">⚠️ ${tre.length} ảnh gửi từ lâu vẫn chưa vào game: ${tre.map(m=>`${m.ma} (${gioLuc(m.luc)})`).join(', ')} — bấm 🔄 Kiểm tra ở thẻ đó hoặc xem tab Actions.</span>`);
+  }
+  if(!phan.length) return;
+  khung.innerHTML=phan.join('');
+  khung.hidden=false;
+}
+
 /* ---- Tự theo dõi: gửi xong thì tự báo "đã vào game", không cần bấm ---- */
 const HAN_THEO_DOI = 10*60*1000;   // 10 phút
 
@@ -4141,7 +4196,7 @@ async function theoDoiMot(hop, shaTruoc){
     await new Promise(r=>setTimeout(r,10000));
     let kq=null;
     try{ kq=await ghCommitAnh(hop.dataset.file); }catch(e){ kq=null; }
-    if(kq && kq.sha!==shaTruoc){ await kiemTraAnh(hop,true); return true; }
+    if(kq && kq.sha!==shaTruoc){ choXoa(hop.dataset.key); await kiemTraAnh(hop,true); return true; }
     ghHienTT(tt,'muted',`⏳ Bot đang xử lý · ${demGiay(bd)}s — trang tự báo, không cần bấm.`);
   }
   ghHienTT(tt,'warn','⚠️ Quá 10 phút chưa thấy cập nhật. Bấm 🔄 Kiểm tra, hoặc xem tab Actions xem bot có lỗi.');
@@ -4158,7 +4213,7 @@ async function theoDoiNhom(tt, hops, shasTruoc){
       const hop=theoKey[k];
       let kq=null;
       try{ kq=await ghCommitAnh(hop.dataset.file); }catch(e){ kq=null; }
-      if(kq && kq.sha!==(shasTruoc[k]||'')){ con.delete(k); await kiemTraAnh(hop,true); }
+      if(kq && kq.sha!==(shasTruoc[k]||'')){ con.delete(k); choXoa(k); await kiemTraAnh(hop,true); }
     }
     if(con.size) ghHienTT(tt,'muted',
       `⏳ Bot đang xử lý · ${hops.length-con.size}/${hops.length} ảnh đã vào game · ${demGiay(bd)}s`);
@@ -4169,6 +4224,7 @@ async function theoDoiNhom(tt, hops, shasTruoc){
 }
 
 function khoiTaoO(){
+  kiemChoCu();
   document.querySelectorAll('.gui-kt').forEach(kt=>{
     const hop=kt.closest('.gui-o');
     if(hop) kt.addEventListener('click',()=>kiemTraAnh(hop,false));
@@ -4206,6 +4262,7 @@ async function guiAnhMot(hop, file){
   try{
     ghHienTT(tt,'muted','Đang chuẩn bị…');
     const shaTruoc=await shaTep(hop.dataset.file);
+    choThem(key, hop.dataset.file, shaTruoc);
     const nhanh=await XG.taoNhanh();
     await XG.guiAnh(nhanh, file, key, m=>ghHienTT(tt,'muted',m));
     await XG.baoXong(nhanh,'xuong-inbox');
@@ -4222,7 +4279,10 @@ async function guiNhom(inp, keys, ds, tt){
   try{
     const hops=keys.map(k=>document.querySelector(`.gui-o[data-key="${k}"]`)).filter(Boolean);
     const shasTruoc={};
-    for(const hop of hops){ shasTruoc[hop.dataset.key]=await shaTep(hop.dataset.file); }
+    for(const hop of hops){
+      shasTruoc[hop.dataset.key]=await shaTep(hop.dataset.file);
+      choThem(hop.dataset.key, hop.dataset.file, shasTruoc[hop.dataset.key]);
+    }
     const nhanh=await XG.taoNhanh();
     for(let i=0;i<ds.length;i++){
       ghHienTT(tt,'muted',`Đang gửi ${i+1}/${ds.length}: <code>${keys[i]}</code>…`);

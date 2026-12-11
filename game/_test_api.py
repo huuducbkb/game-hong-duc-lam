@@ -1597,6 +1597,9 @@ for _ten, _duong in (("Xưởng ảnh", "docs/xuong/index.html"),
     check(f"{_ten}: gửi xong theo dõi ngay", "theoDoiMot(hop, shaTruoc)" in _h, True)
     check(f"{_ten}: nhóm ảnh cũng tự theo dõi", "theoDoiNhom(tt, hops, shasTruoc)" in _h, True)
     check(f"{_ten}: không bắt bấm kiểm tra nữa", "bấm 🔄 Kiểm tra để xem" in _h, False)
+    check(f"{_ten}: nhớ ảnh đang chờ (đóng tab vẫn báo)", "const CHO_KHOA=" in _h, True)
+    check(f"{_ten}: có khung nhắc đầu trang", 'id="nhac-cho"' in _h, True)
+    check(f"{_ten}: mở trang là kiểm lại", "kiemChoCu();" in _h, True)
 
 print("\n=== CD. Chiến đấu: 4 lớp chỉ số + pháp bảo + phù lục + tà tu ===")
 
