@@ -1095,6 +1095,21 @@
         "cơ"
       ],
       "dung_o": []
+    },
+    "vt_ngoc_cot_mau.jpg": {
+      "loai": "vat_pham",
+      "mo_ta": "Ảnh MẪU tham chiếu — đính kèm khi vẽ ảnh cảnh có khối ngọc cốt.",
+      "tags": [
+        "đính",
+        "kèm",
+        "khi",
+        "vẽ",
+        "cảnh",
+        "có",
+        "khối",
+        "ngọc"
+      ],
+      "dung_o": []
     }
   }
 }
