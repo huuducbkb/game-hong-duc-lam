@@ -1,11 +1,9 @@
 """Cảnh riêng cho Chương 2 — Tiểu hội Thái Nam Sơn Cốc.
 
-Chương 2 có 26 đoạn nhưng mới có đúng một ảnh (`bc_c2_p10_tran_a.jpg`); 24 đoạn
-còn lại đã khai tên tệp trong `game/chapters/chuong2.json` mà chưa có ảnh. Module
-này khai cảnh + prompt cho 24 đoạn đó, mỗi cảnh gắn đúng MỘT đoạn.
-
-Đoạn `c2_p10b_thua` (thua trận một mình) chưa khai `hinh_anh` trong dữ liệu nên
-cảnh của nó chưa hiện ở Xưởng; prompt vẫn để sẵn ở đây, khai thêm là dùng được.
+Mỗi đoạn có ảnh trong `game/chapters/chuong2.json` có đúng MỘT cảnh ở đây, kèm
+prompt vẽ lại. Danh sách này là nguồn của Xưởng ảnh: thêm ảnh mới cho truyện thì
+phải thêm cảnh ở đây, nếu không Xưởng không có ô prompt lẫn ô gửi ảnh cho đoạn đó.
+Test "mọi ảnh truyện dùng đều có cảnh trong Xưởng" canh đúng việc này.
 
 `tools_server.py` nạp module này để mở rộng ASSETS / DOAN_CUA_ANH / NHOM_CANH.
 """
@@ -216,6 +214,20 @@ SCENES = [
         "rumour-driven.",
     },
     {
+        "key": "bc_c2_p10_tran_a",
+        "name": "Khe núi — bị chặn đường, trận đầu",
+        "doan": "c2_p10",
+        "use": "Toán tà tu chặn ngang khe núi: hơn chục tên vây quanh, Hàn Lập nấp sau vách đá (c2_p10).",
+        "body": "A dark narrow ravine at night, seen at eye level from the rocky floor. Seven or eight "
+        "figures in black robes with drawn sabres spread across the ravine mouth, cutting off the way; "
+        "among wet boulders a thin young man in patched hemp stands with his back to a rock wall, one hand "
+        "raised, the other gripping a short blade; behind a ledge to his right the edge of a second figure "
+        "in dark grey-blue robes, half hidden, watching. Wet ferns, scattered stones, cold mist lying low "
+        "over the ground, one dim torch far off at the ravine mouth. Deep charcoal and blue-black, one "
+        "small warm flame. Composition keeps the upper part dark and calm for game text. Cornered, "
+        "outnumbered, about to fight.",
+    },
+    {
         "key": "bc_c2_p10a_hop_tac",
         "name": "Khe núi — gọng kìm cùng Hàn Lập",
         "doan": "c2_p10a",
@@ -351,9 +363,9 @@ NHOM_CANH = [
               "bc_c2_p07_phuc_kich", "bc_c2_p08a_doat_tui", "bc_c2_p08b_khoi_doc"],
      "mau": ["nv_chinh_mau", "nv_han_lap_mau"]},
     {"ma": "c2-co-duyen-2", "phan": "c2-tieu-hoi", "ten": "Cơ duyên 2 — Thăng Tiên Lệnh",
-     "mota": "Rừng thông; gọng kìm; độc chiến; thua trận; đòn kết liễu.",
-     "keys": ["bc_c2_p09_rung_thong", "bc_c2_p10a_hop_tac", "bc_c2_p10b_doc_chien",
-              "bc_c2_p10b_thua", "bc_c2_p11_thang_ta_tu"],
+     "mota": "Rừng thông; bị chặn ở khe núi; gọng kìm; độc chiến; thua trận; đòn kết liễu.",
+     "keys": ["bc_c2_p09_rung_thong", "bc_c2_p10_tran_a", "bc_c2_p10a_hop_tac",
+              "bc_c2_p10b_doc_chien", "bc_c2_p10b_thua", "bc_c2_p11_thang_ta_tu"],
      "mau": ["nv_chinh_mau", "nv_han_lap_mau", "nv_tuyet_co_mau", "vt_ngoc_cot_mau"]},
     {"ma": "c2-dong-phu", "phan": "c2-tieu-hoi", "ten": "Động phủ tạm",
      "mota": "Nến, linh thạch, Tuyết Cơ bước ra từ sương.",

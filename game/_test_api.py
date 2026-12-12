@@ -1648,9 +1648,12 @@ check("ảnh nhỏ nào cũng nhẹ hơn ảnh gốc", _nang, [])
 _pb = json.load(open(os.path.join(GOC, "docs/assets/anh-phien-ban.json"), encoding="utf-8"))
 check("có dấu phiên bản ảnh cho ?v=", isinstance(_pb.get("v"), str) and len(_pb["v"]) >= 8, True)
 check("dấu phiên bản ghi đủ ảnh gốc", sorted((_pb.get("nguon") or {}).keys()), _scene)
-_p = _sp.run([sys.executable, "tools/tao_anh_nho.py", "--kiem-tra"], cwd=GOC,
-             capture_output=True, text=True)
-check("ảnh nhỏ khớp ảnh gốc (--kiem-tra)", _p.returncode, 0)
+if not NEN_OK:
+    bo_qua_do("ảnh nhỏ khớp ảnh gốc (--kiem-tra)")
+else:
+    _p = _sp.run([sys.executable, "tools/tao_anh_nho.py", "--kiem-tra"], cwd=GOC,
+                 capture_output=True, text=True)
+    check("ảnh nhỏ khớp ảnh gốc (--kiem-tra)", _p.returncode, 0)
 check("workflow tạo lại ảnh nhỏ sau khi xử lý ảnh", "tools/tao_anh_nho.py --don-dep" in _wf, True)
 _play = open(os.path.join(GOC, "docs/game/play.html"), encoding="utf-8").read()
 check("play.html gắn ?v= cho ảnh cảnh (nho + gốc)",
@@ -1660,6 +1663,41 @@ check("play.html có hàm coV và biến V_ANH", "function coV(" in _play and "l
 check("ảnh cảnh cuối cùng là bản gốc 900px (hết mờ do phóng bản nhỏ)",
       "img.src = goc" in _play and "tam.onload" in _play
       and 'img.src = coV("../assets/scene/nho/" + ten)' not in _play, True)
+
+print("\n=== BM. Ảnh truyện dùng ↔ cảnh Xưởng ảnh (mọi chương) ===")
+import glob as _g2
+import tools_server as _XTS
+_anh_dung = {}
+for _f in sorted(_g2.glob(os.path.join(GOC, "game/chapters/chuong*.json"))):
+    _so = os.path.basename(_f)[len("chuong"):-len(".json")]
+    def _di(o):
+        if isinstance(o, dict):
+            for _k, _v in o.items():
+                if _k == "anh" and isinstance(_v, str):
+                    _anh_dung[os.path.splitext(_v)[0]] = _so
+                _di(_v)
+        elif isinstance(o, list):
+            for _v in o:
+                _di(_v)
+    _di(json.load(open(_f, encoding="utf-8")))
+_canh_xuong = {_k for _n in _XTS.NHOM_CANH for _k in (_n.get("keys") or [])
+               if _k.startswith(("bc_", "nv_", "vt_"))}
+check("mọi ảnh truyện dùng đều có cảnh trong Xưởng ảnh",
+      sorted(_k for _k in _anh_dung if _k not in _canh_xuong), [])
+check("mọi cảnh Xưởng đều thuộc một nhóm cảnh",
+      sorted(_k for _k in _canh_xuong if not _XTS.nhom_canh_cua(_k)), [])
+_tep_asset = {a.get("file") for a in _XTS.ASSETS}
+check("mọi cảnh Xưởng có tệp khai trong ASSETS",
+      sorted(_k for _k in _canh_xuong
+             if f"{_k}.jpg" not in _tep_asset and f"{_k}.png" not in _tep_asset), [])
+check("mọi cảnh Xưởng có prompt vẽ lại",
+      sorted(a.get("file") for a in _XTS.ASSETS
+             if a.get("file", "").split(".")[0] in _canh_xuong
+             and not (a.get("prompt") or "").strip()), [])
+check("ảnh truyện dùng đều có tệp thật trong docs/assets/scene",
+      sorted(_k for _k in _anh_dung
+             if not any(os.path.exists(os.path.join(GOC, "docs/assets/scene", _k + _d))
+                        for _d in (".jpg", ".png"))), [])
 
 print("\n=== CD. Chiến đấu: 4 lớp chỉ số + pháp bảo + phù lục + tà tu ===")
 

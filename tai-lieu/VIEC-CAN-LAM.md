@@ -4,6 +4,15 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-12** (ảnh cảnh hết mờ: hiện bản nhỏ rồi thay bản gốc · `nho/` đồng bộ + `?v=` chống cache · Xưởng hết treo ⏳, chọn lại được ảnh · màn Vào game có hiệu ứng Cách 1 · Xưởng nhớ ảnh đang chờ · tự báo khi ảnh vào game · prompt bán thực tế · sự cố Pages)
 
+## ✅ XONG 2026-12-12 — Xưởng ảnh có lại cảnh `c2_p10`
+
+- [x] Thêm `bc_c2_p10_tran_a` vào `SCENES` + nhóm `c2-co-duyen-2` (thiếu vì danh
+      sách khai tay, tệp này có ảnh sẵn từ trước nên không ai khai).
+- [x] Dựng lại Xưởng: **68 cảnh**, `docs/xuong/index.html` có `bc_c2_p10_tran_a`.
+- [x] Mục **BM** trong `_test_api.py` canh ảnh truyện ↔ cảnh Xưởng cho **mọi
+      chương**, không chờ chương 2 viết xong (mục S cũ bị bỏ qua nên lọt lỗi này).
+- **Lệnh đo:** `grep -c bc_c2_p10_tran_a docs/xuong/index.html` → **8**.
+
 ## ✅ XONG 2026-12-12 — Ảnh cảnh hết mờ (hiện bản nhỏ rồi thay bản gốc)
 
 - [x] Đo nguyên nhân: khung ~330 CSS px × 3 = 990 điểm ảnh, bản nhỏ 300px phóng

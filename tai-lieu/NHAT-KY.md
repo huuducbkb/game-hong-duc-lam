@@ -6,6 +6,32 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-12 · Xưởng ảnh thiếu cảnh `c2_p10` (đoạn trận đầu ở khe núi)
+
+Sếp thấy Xưởng ảnh không có đoạn `c2_p10`. So 68 ảnh truyện dùng với 67 cảnh
+Xưởng khai: thiếu đúng **một** — `bc_c2_p10_tran_a.jpg`, không thừa cảnh nào.
+
+Nguyên nhân: Xưởng dựng từ danh sách **khai tay** `SCENES` trong
+`tools/xuong_chuong2.py`, không quét thư mục. Khi viết tệp ấy, chương 2 **đã có
+sẵn đúng một ảnh** là `bc_c2_p10_tran_a.jpg`, nên người viết chỉ khai prompt cho
+24 đoạn còn thiếu ảnh — đoạn `c2_p10` không bao giờ được khai.
+
+Vì sao test không bắt: mục **S. Chương 2** có điều kiện "ảnh gán trong dữ liệu đều
+có thật trong Xưởng" nhưng **cả mục bị bỏ qua** vì `co_chuong_du(2)` = False
+(chương 2 chưa đủ hai nhánh, chưa có `ket.ke`). Điều kiện ấy chưa từng chạy.
+
+### Đã sửa
+
+1. `tools/xuong_chuong2.py`: thêm cảnh `bc_c2_p10_tran_a` (tên "Khe núi — bị chặn
+   đường, trận đầu", `doan` `c2_p10`, `use` + prompt tiếng Anh cùng giọng) và gắn
+   vào nhóm `c2-co-duyen-2`; sửa docstring lỗi thời (nói `c2_p10b_thua` chưa hiện
+   — thực tế đã hiện).
+2. Dựng lại Xưởng: 68 cảnh, trang `docs/xuong/index.html` có 8 chỗ nhắc
+   `bc_c2_p10_tran_a`; tệp prompt gộp `txt/c2-nguyen-van-tung-anh.txt` cũng có.
+3. `_test_api.py`: mục **BM** (5 điều kiện) kiểm **mọi chương**, **không phụ thuộc**
+   `co_chuong_du`: ảnh truyện dùng ↔ cảnh Xưởng ↔ nhóm cảnh ↔ ASSETS ↔ prompt ↔
+   tệp thật trong `docs/assets/scene`. Lỗi này sẽ đỏ ngay nếu tái diễn.
+
 ## 2026-12-12 · Ảnh cảnh mờ: bản nhỏ 300px bị phóng 3,3 lần
 
 Sếp báo ảnh trong khung truyện hơi mờ. Đo ra nguyên nhân: khung truyện rộng
