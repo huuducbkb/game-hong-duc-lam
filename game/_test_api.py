@@ -1621,8 +1621,8 @@ _bx = open(os.path.join(GOC, "tools/build_xuong.py"), encoding="utf-8").read()
 _xu = open(os.path.join(GOC, "docs/xuong/index.html"), encoding="utf-8").read()
 check("workflow bỏ lượt thiếu _xong.json",
       "Nhánh tạm chưa đẩy xong thì dừng" in _wf and "bo_qua=1" in _wf, True)
-check("workflow: 9 bước sau đều canh bo_qua",
-      _wf.count("steps.chua_xong.outputs.bo_qua != '1'") == 9, True)
+check("workflow: 10 bước sau đều canh bo_qua",
+      _wf.count("steps.chua_xong.outputs.bo_qua != '1'") == 10, True)
 check("workflow commit không nuốt lỗi (báo đỏ thật)",
       "git rebase --abort 2>/dev/null || true" in _wf and "::error::Không đẩy được lên main" in _wf
       and 'if [ "$da_commit" != "1" ]; then' in _wf, True)
@@ -1635,6 +1635,28 @@ check("JS: phân loại lỗi + kiểm trạng thái bot",
       and "NHIP_CHAM=30000" in _bx, True)
 check("trang Xưởng đã dựng lại theo bản mới",
       "function phanLoaiLoi" in _xu and "dangGui='1'" in _xu and "\x08" not in _xu, True)
+
+print("\n=== BL. Ảnh nhỏ (nho/) khớp ảnh gốc + ?v= chống cache ===")
+import glob as _glob, subprocess as _sp
+_scene = sorted(os.path.basename(p) for p in _glob.glob(os.path.join(GOC, "docs/assets/scene/*"))
+                if os.path.isfile(p))
+_nho = sorted(os.listdir(os.path.join(GOC, "docs/assets/scene/nho")))
+check("mỗi ảnh cảnh có đúng một ảnh nhỏ", _nho, _scene)
+_nang = [f for f in _nho if os.path.getsize(os.path.join(GOC, "docs/assets/scene/nho", f))
+         >= os.path.getsize(os.path.join(GOC, "docs/assets/scene", f))]
+check("ảnh nhỏ nào cũng nhẹ hơn ảnh gốc", _nang, [])
+_pb = json.load(open(os.path.join(GOC, "docs/assets/anh-phien-ban.json"), encoding="utf-8"))
+check("có dấu phiên bản ảnh cho ?v=", isinstance(_pb.get("v"), str) and len(_pb["v"]) >= 8, True)
+check("dấu phiên bản ghi đủ ảnh gốc", sorted((_pb.get("nguon") or {}).keys()), _scene)
+_p = _sp.run([sys.executable, "tools/tao_anh_nho.py", "--kiem-tra"], cwd=GOC,
+             capture_output=True, text=True)
+check("ảnh nhỏ khớp ảnh gốc (--kiem-tra)", _p.returncode, 0)
+check("workflow tạo lại ảnh nhỏ sau khi xử lý ảnh", "tools/tao_anh_nho.py --don-dep" in _wf, True)
+_play = open(os.path.join(GOC, "docs/game/play.html"), encoding="utf-8").read()
+check("play.html gắn ?v= cho ảnh cảnh (nho + gốc)",
+      'coV("../assets/scene/nho/" + ten)' in _play and 'coV("../assets/scene/" + ten)' in _play
+      and 'anh-phien-ban.json' in _play, True)
+check("play.html có hàm coV và biến V_ANH", "function coV(" in _play and "let V_ANH" in _play, True)
 
 print("\n=== CD. Chiến đấu: 4 lớp chỉ số + pháp bảo + phù lục + tà tu ===")
 

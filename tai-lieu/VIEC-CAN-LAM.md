@@ -2,7 +2,18 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-12** (Xưởng hết treo ⏳, chọn lại được ảnh · màn Vào game có hiệu ứng Cách 1 · Xưởng nhớ ảnh đang chờ · tự báo khi ảnh vào game · prompt bán thực tế · sự cố Pages)
+> Cập nhật lần cuối: **2026-12-12** (ảnh nhỏ `nho/` đồng bộ + `?v=` chống cache · Xưởng hết treo ⏳, chọn lại được ảnh · màn Vào game có hiệu ứng Cách 1 · Xưởng nhớ ảnh đang chờ · tự báo khi ảnh vào game · prompt bán thực tế · sự cố Pages)
+
+## ✅ XONG 2026-12-12 — Ảnh nhỏ `nho/` đồng bộ + `?v=` chống cache
+
+- [x] `tools/tao_anh_nho.py`: tạo lại 74/74 bản nhỏ từ ảnh gốc (`--tat-ca`,
+      `--kiem-tra`, `--don-dep`); dọn 2 bản mồ côi.
+- [x] `xuong-anh.yml`: bước "Tạo lại ảnh nhỏ cho ảnh cảnh (nho/)" sau khi xử lý ảnh
+      (và trong nhánh dựng lại khi rebase xung đột).
+- [x] `docs/assets/anh-phien-ban.json`: dấu `v` + dấu vân tay từng ảnh gốc
+      (không dùng giờ sửa tệp — clone mới cho mọi tệp cùng giờ).
+- [x] `play.html`: `coV()` gắn `?v=` cho bản nhỏ và bản gốc (nạp `no-store`).
+- **Lệnh đo:** `python3 tools/tao_anh_nho.py --kiem-tra` → `0 chỗ lệch / 74 ảnh gốc`.
 
 ## ✅ XONG 2026-12-12 — Xưởng: hết treo "⏳ Bot đang xử lý", chọn lại được ảnh
 

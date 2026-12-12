@@ -3352,14 +3352,22 @@ function esc(s) {
 function dinhDang(p) {
   return esc(p).replace(/\*([^*]+)\*/g, '<em class="noi-tam">$1</em>');
 }
+// Dấu phiên bản ảnh: tools/tao_anh_nho.py ghi vào assets/anh-phien-ban.json,
+// nạp lúc khởi động. Gắn vào địa chỉ ảnh để Safari không dùng bản cũ (Pages cho
+// phép cache 10 phút) sau khi ảnh vừa được thay.
+let V_ANH = "";
+function coV(u) {
+  if (!V_ANH) return u;
+  return u + (u.indexOf("?") < 0 ? "?" : "&") + "v=" + encodeURIComponent(V_ANH);
+}
 function datAnhNho(img, ten, khiLoi) {
   // Hiện bản thu nhỏ trước cho nhanh; nếu thiếu thì tự lùi về ảnh gốc.
-  const goc = "../assets/scene/" + ten;
+  const goc = coV("../assets/scene/" + ten);
   img.onerror = function () {
     img.onerror = khiLoi || null;
     img.src = goc;
   };
-  img.src = "../assets/scene/nho/" + ten;
+  img.src = coV("../assets/scene/nho/" + ten);
 }
 function moAnhLon(nguon) {
   let src = (nguon && nguon.src) || document.getElementById("sceneImg").src;
@@ -4315,11 +4323,15 @@ async function luuKey() {
   // nạp dữ liệu tĩnh
   try {
     const _duoi = _v ? "?v=" + encodeURIComponent(_v) : "";
-    const [xt, tc, ch1Text] = await Promise.all([
+    const [xt, tc, ch1Text, phienBanAnh] = await Promise.all([
       fetch("du-lieu/xuat_than.json").then(r => r.json()),
       fetch("du-lieu/tinh_cach.json").then(r => r.json()),
       fetch("du-lieu/chuong1.json" + _duoi).then(r => r.text()),
+      // Thiếu tệp này cũng không sao: ảnh vẫn chạy, chỉ là không có ?v=.
+      fetch("../assets/anh-phien-ban.json", { cache: "no-store" })
+        .then(r => (r.ok ? r.json() : null)).catch(() => null),
     ]);
+    V_ANH = (phienBanAnh && phienBanAnh.v) || "";
     Engine.napXuatThan(xt);
     Engine.napTinhCach(tc);
     Engine.napChuong(1, JSON.parse(ch1Text));

@@ -6,6 +6,44 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-12 · Ảnh nhỏ `nho/` lệch: game hiện ảnh cũ dù ảnh gốc đã thay
+
+Sếp báo vào link game vẫn thấy ảnh cũ. Máy chủ và deploy **không lỗi**; lỗi ở chỗ
+game tải **bản nhỏ** `docs/assets/scene/nho/<tên>` trước, mà **43 bản nhỏ vẫn là bản
+11/12 16:22** trong khi ảnh gốc đã thay ngày 12/12. `nho/` chỉ được tạo **một lần**
+(commit `c09eedd`), **không tool nào sinh lại** → thay ảnh gốc là lệch vĩnh viễn.
+Trang Xưởng lại hiện ảnh gốc nên Xưởng trông đúng, game trông sai.
+
+### Đã sửa 4 việc
+
+1. **`tools/tao_anh_nho.py`** (mới) — tạo bản nhỏ rộng 300px từ ảnh gốc, giữ PNG
+   trong suốt, xoay theo EXIF.
+   `--tat-ca` tạo lại hết · `--kiem-tra` chỉ kiểm (mã thoát 1 nếu lệch) ·
+   `--don-dep` xoá bản nhỏ mồ côi. Đã tạo lại **74/74** bản nhỏ, dọn 2 bản mồ côi
+   (`nv_hung_ba_mau.jpg`, `nv_mac_dai_phu_mau.jpg`).
+2. **`xuong-anh.yml`** — thêm bước *"Tạo lại ảnh nhỏ cho ảnh cảnh (nho/)"* ngay sau
+   bước xử lý ảnh (và cả trong nhánh dựng lại khi rebase xung đột), nên ảnh up/ghi
+   đè qua Xưởng tự có bản nhỏ mới. Workflow giờ 13 bước, 10 bước canh `bo_qua`.
+3. **`docs/assets/anh-phien-ban.json`** (mới) — `v` (dấu cho `?v=`) + `nguon`
+   (dấu vân tay md5 từng ảnh gốc). **Bẫy đã dính:** lần đầu tôi so bằng *giờ sửa
+   tệp*, mà bản clone mới cho mọi tệp cùng một giờ → tưởng đã đồng bộ, đo pixel lại
+   còn **30 ảnh sai**. Chuyển sang dấu vân tay nội dung mới đúng, và chạy lại hai
+   lần liền không sinh thay đổi (chạy lần 2: tạo lại 0, giữ nguyên 74).
+4. **`play.html`** — thêm `V_ANH` + `coV()`: nạp `assets/anh-phien-ban.json`
+   (`cache:"no-store"`) lúc khởi động rồi gắn `?v=<dấu>` vào **cả** địa chỉ bản nhỏ
+   và bản gốc, nên Safari không dùng bản cũ 10 phút sau khi thay ảnh. Thiếu tệp dấu
+   cũng không sao (ảnh vẫn chạy, chỉ không có `?v=`).
+
+### Kiểm chứng
+
+- Đo pixel 74 cặp ảnh nhỏ ↔ ảnh gốc: **0 chỗ lệch** (trước khi sửa: 30 chỗ).
+- `python3 tools/tao_anh_nho.py --kiem-tra` → **0 chỗ lệch / 74 ảnh gốc**.
+- Test riêng `coV`/`datAnhNho` (Node, giả lập DOM): **6/6 đạt** — thêm `?v=` đúng,
+  dùng `&` khi địa chỉ đã có `?`, lỗi ảnh vẫn lùi về bản gốc kèm `?v=`.
+- `game/_test_api.py` **576 đạt, 0 hỏng** (thêm mục **BL**, 8 điều kiện);
+  `game/_test_engine.js` **326 đạt**.
+- `nho/` còn **2,0 MB** cho 74 ảnh; bản nhỏ nhẹ hơn ảnh gốc ở cả 74 cặp.
+
 ## 2026-12-12 · Xưởng: sửa treo "⏳ Bot đang xử lý" và lỗi không chọn lại được ảnh
 
 Sếp gặp 2 lỗi: gửi ảnh xong giao diện đứng ở `⏳ Bot đang xử lý` suốt 10 phút, và sau khi

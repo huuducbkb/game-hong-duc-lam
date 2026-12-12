@@ -103,6 +103,12 @@ jobs:
             python3 tools/xu_ly_inbox.py --inbox "$INBOX" --report /tmp/bao-cao.json
           fi
 
+      # Ảnh gốc vừa thay mà quên bản nhỏ là game vẫn hiện ảnh cũ (game tải
+      # docs/assets/scene/nho/ trước). Tạo lại trước khi dựng Xưởng.
+      - name: Tạo lại ảnh nhỏ cho ảnh cảnh (nho/)
+        if: steps.chua_xong.outputs.bo_qua != '1'
+        run: python3 tools/tao_anh_nho.py --don-dep
+
       - name: Dựng lại Xưởng tĩnh (cập nhật trạng thái ảnh)
         if: steps.chua_xong.outputs.bo_qua != '1'
         run: |
@@ -151,6 +157,7 @@ jobs:
             git reset --hard -q origin/main
             cp -a /tmp/giu-anh/. docs/assets/
             if [ -d /tmp/giu-inbox ]; then cp -a /tmp/giu-inbox/. xuong-inbox/; fi
+            python3 tools/tao_anh_nho.py --don-dep
             python3 tools/build_xuong.py
             python3 tools/build_xuong_video.py
             git add -A docs game xuong-inbox
