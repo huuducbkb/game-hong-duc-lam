@@ -704,7 +704,11 @@ async function ghCommitAnh(tenFile){
   const t=ghToken();
   const hd={'Accept':'application/vnd.github+json'};
   if(t) hd['Authorization']=`Bearer ${t}`;
-  const r=await fetch(`https://api.github.com/repos/${GH_REPO}/commits?path=${duong}&per_page=1`,{headers:hd});
+  const ck=await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${duong}?ref=main`,{headers:hd});
+    if(ck.status===404) return null;
+    if(ck.status===403 || ck.status===429) throw new Error('GitHub tạm giới hạn lượt gọi – chờ chút rồi thử lại');
+    if(!ck.ok) throw new Error(`HTTP ${ck.status}`);
+    const r=await fetch(`https://api.github.com/repos/${GH_REPO}/commits?path=${duong}&per_page=1`,{headers:hd});
   if(r.status===403 || r.status===429) throw new Error('GitHub tạm giới hạn lượt gọi — chờ chút rồi thử lại');
   if(!r.ok) throw new Error(`HTTP ${r.status}`);
   const ds=await r.json();
