@@ -1657,6 +1657,9 @@ check("play.html gắn ?v= cho ảnh cảnh (nho + gốc)",
       'coV("../assets/scene/nho/" + ten)' in _play and 'coV("../assets/scene/" + ten)' in _play
       and 'anh-phien-ban.json' in _play, True)
 check("play.html có hàm coV và biến V_ANH", "function coV(" in _play and "let V_ANH" in _play, True)
+check("ảnh cảnh cuối cùng là bản gốc 900px (hết mờ do phóng bản nhỏ)",
+      "img.src = goc" in _play and "tam.onload" in _play
+      and 'img.src = coV("../assets/scene/nho/" + ten)' not in _play, True)
 
 print("\n=== CD. Chiến đấu: 4 lớp chỉ số + pháp bảo + phù lục + tà tu ===")
 

@@ -6,6 +6,38 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-12 · Ảnh cảnh mờ: bản nhỏ 300px bị phóng 3,3 lần
+
+Sếp báo ảnh trong khung truyện hơi mờ. Đo ra nguyên nhân: khung truyện rộng
+~330 CSS px trên iPhone, màn 3× nên cần **990 điểm ảnh**, mà game hiện bản nhỏ
+**300px** → phóng **3,3 lần** (iPad 3,07×, máy tính 1,53×). Độ nét (phương sai
+Laplacian ở đúng cỡ hiển thị): bản nhỏ **123** so với ảnh gốc **518** — gốc nét
+hơn **4,2 lần**. Nén JPEG q82 chỉ lệch 2,65/255 nên **không phải** nguyên nhân.
+
+### Phương án A (bản nhỏ 900px) đã đo và loại
+
+Tưởng làm bản 900px là vừa nét vừa nhẹ, nhưng đo thật: ảnh gốc đã nén tối ưu ở
+đúng 900px, **encode lại còn nặng hơn** — q82 164 KB, q86 181 KB, q78 157 KB, kể
+cả q70 vẫn 139 KB so với gốc 156 KB. Tức bản 900px là **bản sao vô ích**.
+
+### Cách đã làm: hiện bản nhỏ rồi thay bằng bản gốc
+
+`datAnhNho()` giờ: đặt `src` = bản nhỏ (có hình ngay, ~20 KB), đồng thời tải ngầm
+ảnh gốc bằng một `new Image()`; `tam.onload` xong thì đổi `src` sang bản gốc
+900px. Ảnh cuối cùng **luôn là bản gốc** nên nét; vẫn có hình ngay lúc chuyển
+cảnh. Thiếu bản nhỏ thì lùi về bản gốc; cả hai hỏng mới gọi `khiLoi`.
+`nho/` 300px vẫn giữ cho lúc chờ và cho trang Xưởng âm thanh.
+
+Giới hạn còn lại: ảnh gốc chỉ 900×1200 nên trên iPhone 3× vẫn hơi mềm ~1,1 lần
+(cần ~990–1440 px mới thật nét). Muốn hết hẳn thì phải vẽ lại ảnh gốc 1440×1920.
+
+### Kiểm chứng
+
+- Test `datAnhNho` (Node, giả lập DOM + `Image`): **6/6 đạt** — nhỏ trước rồi gốc,
+  `onload` lần hai không đổi gì, thiếu bản nhỏ → gốc, cả hai hỏng → `khiLoi`.
+- `game/_test_api.py` **577 đạt, 0 hỏng** (mục BL thêm 1 điều kiện chống tái phát);
+  `game/_test_engine.js` **326 đạt**.
+
 ## 2026-12-12 · Ảnh nhỏ `nho/` lệch: game hiện ảnh cũ dù ảnh gốc đã thay
 
 Sếp báo vào link game vẫn thấy ảnh cũ. Máy chủ và deploy **không lỗi**; lỗi ở chỗ

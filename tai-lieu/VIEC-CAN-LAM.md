@@ -2,7 +2,17 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-12** (ảnh nhỏ `nho/` đồng bộ + `?v=` chống cache · Xưởng hết treo ⏳, chọn lại được ảnh · màn Vào game có hiệu ứng Cách 1 · Xưởng nhớ ảnh đang chờ · tự báo khi ảnh vào game · prompt bán thực tế · sự cố Pages)
+> Cập nhật lần cuối: **2026-12-12** (ảnh cảnh hết mờ: hiện bản nhỏ rồi thay bản gốc · `nho/` đồng bộ + `?v=` chống cache · Xưởng hết treo ⏳, chọn lại được ảnh · màn Vào game có hiệu ứng Cách 1 · Xưởng nhớ ảnh đang chờ · tự báo khi ảnh vào game · prompt bán thực tế · sự cố Pages)
+
+## ✅ XONG 2026-12-12 — Ảnh cảnh hết mờ (hiện bản nhỏ rồi thay bản gốc)
+
+- [x] Đo nguyên nhân: khung ~330 CSS px × 3 = 990 điểm ảnh, bản nhỏ 300px phóng
+      3,3 lần → độ nét 123 so với 518 của ảnh gốc (kém 4,2 lần).
+- [x] Loại phương án bản nhỏ 900px: encode lại **nặng hơn** gốc (164 KB so với
+      156 KB ở q82; q70 vẫn 139 KB).
+- [x] `datAnhNho`: hiện bản nhỏ ngay, tải ngầm ảnh gốc, `tam.onload` xong thì thay
+      → ảnh cuối luôn là bản gốc 900px.
+- **Lệnh đo:** `grep -c "tam.onload" docs/game/play.html` → **1**.
 
 ## ✅ XONG 2026-12-12 — Ảnh nhỏ `nho/` đồng bộ + `?v=` chống cache
 

@@ -3361,13 +3361,23 @@ function coV(u) {
   return u + (u.indexOf("?") < 0 ? "?" : "&") + "v=" + encodeURIComponent(V_ANH);
 }
 function datAnhNho(img, ten, khiLoi) {
-  // Hiện bản thu nhỏ trước cho nhanh; nếu thiếu thì tự lùi về ảnh gốc.
+  // Hiện bản nhỏ ngay cho có hình, rồi thay bằng ảnh gốc khi tải xong: bản nhỏ
+  // chỉ rộng 300px mà khung truyện rộng ~330–460 CSS px (×3 trên iPhone), phóng
+  // lên là mờ — nên ảnh cuối cùng phải là bản gốc 900px.
+  const nho = coV("../assets/scene/nho/" + ten);
   const goc = coV("../assets/scene/" + ten);
-  img.onerror = function () {
-    img.onerror = khiLoi || null;
-    img.src = goc;
+  function khiHong() {
+    if (img.getAttribute("src") !== goc) { img.src = goc; return; }   // thiếu bản nhỏ
+    img.onerror = null;
+    if (khiLoi) khiLoi();
+  }
+  img.onerror = khiHong;
+  img.src = nho;
+  const tam = new Image();                 // tải ngầm ảnh gốc
+  tam.onload = function () {
+    if (img.getAttribute("src") === nho) img.src = goc;
   };
-  img.src = coV("../assets/scene/nho/" + ten);
+  tam.src = goc;
 }
 function moAnhLon(nguon) {
   let src = (nguon && nguon.src) || document.getElementById("sceneImg").src;
