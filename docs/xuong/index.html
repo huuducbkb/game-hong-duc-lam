@@ -167,8 +167,8 @@ summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
 
 <h1>Xưởng ảnh</h1>
 <div id="nhac-cho" class="nhac-cho" hidden></div>
-<p class="muted">Hồng Đức Tu Tiên Lộ · đã có <b>79/79</b> ảnh, còn thiếu
-<b>0</b>. Công việc của bạn: <b>copy prompt → vẽ → chạm ô 📤 chọn ảnh</b>. Phần còn lại tự động.</p>
+<p class="muted">Hồng Đức Tu Tiên Lộ · đã có <b>79/81</b> ảnh, còn thiếu
+<b>2</b>. Công việc của bạn: <b>copy prompt → vẽ → chạm ô 📤 chọn ảnh</b>. Phần còn lại tự động.</p>
 
 <h2>⚡ Cách làm — 2 bước</h2>
 <div class="card">
@@ -178,7 +178,7 @@ summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
         Nhớ chọn đúng <b>tỷ lệ</b> ghi trên thẻ.
         Muốn dán một lần cho cả phần thì tải sẵn:
         <a href="txt/c1-nguyen-van-tung-anh.txt" download>Chương 1 (42 prompt)</a> ·
-        <a href="txt/c2-nguyen-van-tung-anh.txt" download>Chương 2 (25 prompt)</a>.</li>
+        <a href="txt/c2-nguyen-van-tung-anh.txt" download>Chương 2 (28 prompt)</a>.</li>
     <li><b>Vẽ ảnh</b>: nếu thẻ ghi <b>đính kèm ảnh mẫu</b>, tải ảnh mẫu ở mục
         <a href="#thuvien">📚 Thư viện ảnh mẫu</a> và đính kèm để giữ mặt nhân vật.</li>
     <li><b>Gửi ảnh</b>: chạm ô <b>📤 Chạm để chọn ảnh</b> ngay dưới prompt, chọn ảnh
@@ -255,7 +255,13 @@ summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
 <div class="card">
   <p class="mota">Danh sách ảnh <b>còn thiếu</b>, xếp theo từng phần. Vẽ xong ảnh nào thì
   ảnh đó biến khỏi danh sách này.</p>
-  <p class='ok'>🎉 Tất cả ảnh đã có — không còn gì chờ!</p>
+
+<div class="inbox-khoi">
+  <h3>🏔️ Chương 2 · Tiểu hội Thái Nam Sơn Cốc <span class="dem">2 ảnh chờ</span></h3>
+  <table><thead><tr><th>#</th><th>mã</th><th>loại</th><th>dùng ở</th><th>up</th></tr></thead>
+  <tbody><tr><td>H.22</td><td><code>bc_c2_p11a_chia_chien_loi</code></td><td>Khe núi — chia chiến lợi phẩm, Hàn Lập rời đi</td><td class='muted'>c2_p11a</td><td><a class='dl tm-nho' href='#p-bc-c2-p11a-chia-chien-loi' title='Tới thẻ ảnh để gửi'>→ thẻ</a></td></tr>
+<tr><td>H.23</td><td><code>bc_c2_p11b_trong_thuong</code></td><td>Khe núi — trọng thương, hàn khí bùng nổ</td><td class='muted'>c2_p11b</td><td><a class='dl tm-nho' href='#p-bc-c2-p11b-trong-thuong' title='Tới thẻ ảnh để gửi'>→ thẻ</a></td></tr></tbody></table>
+</div>
 </div>
 
 <h2>🎨 Prompt theo phần · nhóm cảnh · từng ảnh</h2>
@@ -2526,11 +2532,11 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
 
 <section class="phan" id="phan-c2-tieu-hoi">
   <h2>🏔️ Chương 2 · Tiểu hội Thái Nam Sơn Cốc
-    <span class="dem">26/26 đã có</span></h2>
+    <span class="dem">26/28 đã có</span></h2>
   <p class="mota">Miếu cũ, hẻm núi, chợ phiên, Thăng Tiên Lệnh, ba lối kết.</p>
   <details class="gop-phan">
-    <summary>📦 Prompt vẽ TOÀN BỘ phần này (26 ảnh) — dán 1 lần cho cả phần</summary>
-    <textarea readonly rows="10" id="phan-c2-tieu-hoi-t">TASK: Create 26 images for a Vietnamese cultivation game named &quot;Hồng Đức Tu Tiên Lộ&quot; — toàn bộ phần Chương 2 · Tiểu hội Thái Nam Sơn Cốc.
+    <summary>📦 Prompt vẽ TOÀN BỘ phần này (28 ảnh) — dán 1 lần cho cả phần</summary>
+    <textarea readonly rows="10" id="phan-c2-tieu-hoi-t">TASK: Create 28 images for a Vietnamese cultivation game named &quot;Hồng Đức Tu Tiên Lộ&quot; — toàn bộ phần Chương 2 · Tiểu hội Thái Nam Sơn Cốc.
 Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own aspect ratio.
 If you cannot finish them all in one reply, make as many as you can and then stop; I will reply &quot;tiếp tục&quot; to get the next batch.
 
@@ -2604,19 +2610,25 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
 21. bc_c2_p11_thang_ta_tu.jpg — 3:4 dọc (900×1200) — Khe núi — đòn kết liễu  · dùng ở: c2_p11
    The ravine at deep night, close. A black-robed leader sinks back against the rock with a short blade still in his chest, dark blood spattering the wet stone; a thin young man in patched hemp stands over him breathing hard, robe torn, jade-white light fading at his chest. Scattered talismans, a dropped pouch, cold mist drifting between boulders. A single restrained vermilion accent, only for the blood. Composition keeps the upper part dark and calm for game text. Brutal, exhausted, coldly victorious. FRAMING: wide view, camera at seated eye level, the centre of the frame kept low and calm so game text can sit on top.
 
-22. bc_c2_p12_dong_phu.jpg — 3:4 dọc (900×1200) — Động phủ — nến, linh thạch, Tuyết Cơ hiện ra  · dùng ở: c2_p12
+22. bc_c2_p11a_chia_chien_loi.jpg — 3:4 dọc (900×1200) — Khe núi — chia chiến lợi phẩm, Hàn Lập rời đi  · dùng ở: c2_p11a
+   A dark ravine at deep night, seen at eye level. A thin young man in patched hemp sits with his back against a large boulder, a cloth bundle opened on his knees with spirit stones and small pill bottles spilling out, one hand pressed to a bleeding cut along his ribs, his robe torn at the shoulder; the jade shard at his chest glows faint and warm. Around him, in the background, the bodies of black-robed cultivators lie scattered among wet stones and scorched talisman scraps. Cold mist, faint smoke, deep blue-black night with one small glow of jade. Composition keeps the upper part dark and calm for game text. Spent, wounded, calculating. FRAMING: wide view, camera at seated eye level, the centre of the frame kept low and calm so game text can sit on top.
+
+23. bc_c2_p11b_trong_thuong.jpg — 3:4 dọc (900×1200) — Khe núi — trọng thương, hàn khí bùng nổ  · dùng ở: c2_p11b
+   The same ravine at deep night, seen low from ground level. A thin young man in patched hemp has dropped to both knees on wet stone, his short blade knocked away out of reach, blood at his mouth, a torn pouch fallen into a dark crevice beside him; from the jade shard at his chest a hard white cold light bursts outward, frost racing across the moss and stones in a wide ring. Two black-robed figures recoil with arms raised against the glare, already turning to flee into the mist; far behind, the faint outline of a woman in a pale robe, long hair loose. Only the white cold light and the dark of the ravine. Composition keeps the upper part dark and calm for game text. Beaten, freezing, barely alive. FRAMING: wide view, camera at seated eye level, the centre of the frame kept low and calm so game text can sit on top.
+
+24. bc_c2_p12_dong_phu.jpg — 3:4 dọc (900×1200) — Động phủ — nến, linh thạch, Tuyết Cơ hiện ra  · dùng ở: c2_p12
    A dry cave behind a curtain of thick vines at night, seen at eye level from inside. Rough rock walls, a single small candle on a flat stone throwing warm light, low-grade spirit stones glowing faintly on a cloth, a few clay pill bottles and a worn half-scroll. Thin white mist gathers in the middle of the cave, and from it steps a beautiful woman in a flowing pale-cyan and white robe, long black hair loose, eyes bright and knowing. Composition keeps one side calm and empty for game text. Hidden, warm, dangerous. FRAMING: wide view, camera at seated eye level, the centre of the frame kept low and calm so game text can sit on top.
 
-23. bc_c2_p13_nga_re.jpg — 3:4 dọc (900×1200) — Đỉnh đồi — ba lối rẽ lúc tảng sáng  · dùng ở: c2_p13
+25. bc_c2_p13_nga_re.jpg — 3:4 dọc (900×1200) — Đỉnh đồi — ba lối rẽ lúc tảng sáng  · dùng ở: c2_p13
    A hilltop above a mountain valley at first light, seen at eye level from behind a lone figure. A thin young man in patched hemp stands at the crest with his pack, looking down at the market valley still half in shadow, lanterns going out, three roads leaving it: one toward a stone gate with a tall banner, one following a line of supply carts, one into deep forest. Cold pale sky, mist lying in the valley, pines at the edges. Composition keeps the upper sky soft and empty for game text. Still, weighing, a parting. FRAMING: wide view, camera at seated eye level, the centre of the frame kept low and calm so game text can sit on top.
 
-24. bc_c2_p14a_tong_mon.jpg — 3:4 dọc (900×1200) — Kết A — đài tiếp dẫn, đo linh căn  · dùng ở: c2_p14a
+26. bc_c2_p14a_tong_mon.jpg — 3:4 dọc (900×1200) — Kết A — đài tiếp dẫn, đo linh căn  · dùng ở: c2_p14a
    A wooden reception platform outside the eastern edge of the valley in early morning wind, seen at eye level. A tall sect banner snapping on its pole, a long dark-wood table, a senior disciple in neat robes behind it. A thin young man in patched hemp stands before the table with his palm pressed on a round grey stone orb, in which five dim coloured lights glow weakly and muddled. Grey cliffs and morning mist behind. Composition keeps the upper third soft and empty for game text. Formal, exposed, hopeful and afraid. FRAMING: wide view, camera at seated eye level, the centre of the frame kept low and calm so game text can sit on top.
 
-25. bc_c2_p14b_hoang_phong.jpg — 3:4 dọc (900×1200) — Kết B — bám theo đoàn xe Hoàng Phong Cốc  · dùng ở: c2_p14b
+27. bc_c2_p14b_hoang_phong.jpg — 3:4 dọc (900×1200) — Kết B — bám theo đoàn xe Hoàng Phong Cốc  · dùng ở: c2_p14b
    A dusty road leaving the valley, seen at eye level from behind. A line of supply carts and pack mules with plain banners moves ahead through low morning mist; far behind them, keeping his distance, walks a thin young man in patched hemp with a cloth pack, head down, unnoticed. Dry grass, wheel ruts in the road, grey cliffs. Muted ochre and grey over the dark wash. Composition keeps the upper third soft and empty for game text. Patient, hidden, deliberate. FRAMING: wide view, camera at seated eye level, the centre of the frame kept low and calm so game text can sit on top.
 
-26. bc_c2_p14c_an_than.jpg — 3:4 dọc (900×1200) — Kết C — đường mòn rừng sâu  · dùng ở: c2_p14c
+28. bc_c2_p14c_an_than.jpg — 3:4 dọc (900×1200) — Kết C — đường mòn rừng sâu  · dùng ở: c2_p14c
    A narrow trail deep in old forest, seen at eye level. Tall trunks, thick undergrowth, roots across the path, thin shafts of morning light through the canopy, mist between the trees. A single thin young man in patched hemp walks away from the viewer, small in the frame, pack on his back; no other person anywhere. Deep green and charcoal black. Composition keeps the upper third soft and empty for game text. Alone, quiet, self-chosen. FRAMING: wide view, camera at seated eye level, the centre of the frame kept low and calm so game text can sit on top.
 </textarea>
     <div class="row">
@@ -3282,13 +3294,13 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
 
 <section class="nhom" id="g-c2-co-duyen-2">
   <h3>Cơ duyên 2 — Thăng Tiên Lệnh
-    <span class="dem">6/6 đã có</span></h3>
-  <p class="mota">Rừng thông; bị chặn ở khe núi; gọng kìm; độc chiến; thua trận; đòn kết liễu. <span class="so-ds">(H.16 · H.17 · H.18 · H.19 · H.20 · H.21)</span></p>
+    <span class="dem">6/8 đã có</span></h3>
+  <p class="mota">Rừng thông; bị chặn ở khe núi; gọng kìm; độc chiến; thua trận; đòn kết liễu; chia chiến lợi phẩm; trọng thương tháo chạy. <span class="so-ds">(H.16 · H.17 · H.18 · H.19 · H.20 · H.21 · H.22 · H.23)</span></p>
   <div class="use"><b>Đính kèm:</b> <span class="mau">Nhân vật chính, Hàn Lập, Tuyết Cơ, Ngọc cốt</span></div>
-  <label class="gui nhom-gui" for="f-nhom-c2-co-duyen-2" style="display:inline-block;cursor:pointer;position:relative"><input class="gui-file" type="file" multiple id="f-nhom-c2-co-duyen-2" data-nhom="c2-co-duyen-2" data-keys="bc_c2_p09_rung_thong,bc_c2_p10_tran_a,bc_c2_p10a_hop_tac,bc_c2_p10b_doc_chien,bc_c2_p10b_thua,bc_c2_p11_thang_ta_tu" accept="image/*">📤 Gửi ảnh cho CẢ NHÓM này (6 ảnh)</label>
+  <label class="gui nhom-gui" for="f-nhom-c2-co-duyen-2" style="display:inline-block;cursor:pointer;position:relative"><input class="gui-file" type="file" multiple id="f-nhom-c2-co-duyen-2" data-nhom="c2-co-duyen-2" data-keys="bc_c2_p09_rung_thong,bc_c2_p10_tran_a,bc_c2_p10a_hop_tac,bc_c2_p10b_doc_chien,bc_c2_p10b_thua,bc_c2_p11_thang_ta_tu,bc_c2_p11a_chia_chien_loi,bc_c2_p11b_trong_thuong" accept="image/*">📤 Gửi ảnh cho CẢ NHÓM này (8 ảnh)</label>
   <details class="gop" open>
-    <summary>🎬 Prompt vẽ CẢ NHÓM (6 ảnh) — dán 1 lần, AI vẽ lần lượt</summary>
-    <textarea readonly rows="9" id="g-c2-co-duyen-2-t">TASK: Create 6 images for a Vietnamese cultivation game named &quot;Hồng Đức Tu Tiên Lộ&quot; — nhóm cảnh &quot;Cơ duyên 2 — Thăng Tiên Lệnh&quot;.
+    <summary>🎬 Prompt vẽ CẢ NHÓM (8 ảnh) — dán 1 lần, AI vẽ lần lượt</summary>
+    <textarea readonly rows="9" id="g-c2-co-duyen-2-t">TASK: Create 8 images for a Vietnamese cultivation game named &quot;Hồng Đức Tu Tiên Lộ&quot; — nhóm cảnh &quot;Cơ duyên 2 — Thăng Tiên Lệnh&quot;.
 Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own aspect ratio.
 If you cannot finish them all in one reply, make as many as you can and then stop; I will reply &quot;tiếp tục&quot; to get the next batch.
 
@@ -3316,6 +3328,12 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
 
 6. bc_c2_p11_thang_ta_tu.jpg — 3:4 dọc (900×1200) — Khe núi — đòn kết liễu  · dùng ở: c2_p11
    The ravine at deep night, close. A black-robed leader sinks back against the rock with a short blade still in his chest, dark blood spattering the wet stone; a thin young man in patched hemp stands over him breathing hard, robe torn, jade-white light fading at his chest. Scattered talismans, a dropped pouch, cold mist drifting between boulders. A single restrained vermilion accent, only for the blood. Composition keeps the upper part dark and calm for game text. Brutal, exhausted, coldly victorious. FRAMING: wide view, camera at seated eye level, the centre of the frame kept low and calm so game text can sit on top.
+
+7. bc_c2_p11a_chia_chien_loi.jpg — 3:4 dọc (900×1200) — Khe núi — chia chiến lợi phẩm, Hàn Lập rời đi  · dùng ở: c2_p11a
+   A dark ravine at deep night, seen at eye level. A thin young man in patched hemp sits with his back against a large boulder, a cloth bundle opened on his knees with spirit stones and small pill bottles spilling out, one hand pressed to a bleeding cut along his ribs, his robe torn at the shoulder; the jade shard at his chest glows faint and warm. Around him, in the background, the bodies of black-robed cultivators lie scattered among wet stones and scorched talisman scraps. Cold mist, faint smoke, deep blue-black night with one small glow of jade. Composition keeps the upper part dark and calm for game text. Spent, wounded, calculating. FRAMING: wide view, camera at seated eye level, the centre of the frame kept low and calm so game text can sit on top.
+
+8. bc_c2_p11b_trong_thuong.jpg — 3:4 dọc (900×1200) — Khe núi — trọng thương, hàn khí bùng nổ  · dùng ở: c2_p11b
+   The same ravine at deep night, seen low from ground level. A thin young man in patched hemp has dropped to both knees on wet stone, his short blade knocked away out of reach, blood at his mouth, a torn pouch fallen into a dark crevice beside him; from the jade shard at his chest a hard white cold light bursts outward, frost racing across the moss and stones in a wide ring. Two black-robed figures recoil with arms raised against the glare, already turning to flee into the mist; far behind, the faint outline of a woman in a pale robe, long hair loose. Only the white cold light and the dark of the ravine. Composition keeps the upper part dark and calm for game text. Beaten, freezing, barely alive. FRAMING: wide view, camera at seated eye level, the centre of the frame kept low and calm so game text can sit on top.
 </textarea>
     <div class="row">
       <button class="cp" onclick="cpText('g-c2-co-duyen-2-t', this)">📋 Copy prompt cả nhóm</button>
@@ -3513,13 +3531,77 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <div class="gui-tt" hidden></div>
     <img class="gui-game" alt="" hidden>
   </div>
+</article>
+
+<article class="asset" id="p-bc-c2-p11a-chia-chien-loi">
+  <header>
+    <span class="so">H.22</span>
+    <b>Khe núi — chia chiến lợi phẩm, Hàn Lập rời đi</b>
+    <span class='badge thieu'>⬜ còn thiếu</span>
+    <span class="ratio">3:4 dọc (900×1200)</span>
+  </header>
+  <div class="meta">
+    <div><span class="k">mã</span> <code>bc_c2_p11a_chia_chien_loi</code></div>
+    <div><span class="k">dùng ở</span> c2_p11a</div>
+    <div><span class="k">lưu là</span> <code>bc_c2_p11a_chia_chien_loi.jpg</code></div>
+  </div>
+  <textarea readonly rows="5" id="p-bc-c2-p11a-chia-chien-loi-t">Semi-realistic East Asian ink-and-wash illustration on aged handmade dó paper, in the manner of a modern Sino-Vietnamese fantasy illustration. TECHNIQUE: translucent watercolour and ink washes, wet-on-wet blooms, dry-brush texture, faint splatter. Whatever is in focus — a face, a hand, a weapon, a building edge — has crisp, clean edges with finely rendered semi-realistic detail; cloth, hair and the far background dissolve softly into the wash. Visible paper fibre and grain. No outline drawing, no cel shading, no glossy digital sheen, no 3D render, no photographic realism. No decorative border, no deckled or torn paper frame, no vignette rectangle. CRITICAL: fully hand-painted look — organic watercolour edges with soft natural bleed, visible paper grain, nothing mechanical even on close inspection: no pixelation, no dither or tile texture, no jagged or stair-step edges, no vector-clean gradients, no digital airbrush sheen. PALETTE: ivory and warm beige paper, charcoal, slate grey, soft indigo and icy blues; one small warm accent only where the scene calls for it (lips, lamplight, fire, blood, a touch of vermilion). Never bright or saturated — most of the image stays bare paper and dark wash. Positive guard: realistic adult facial proportions, calm restrained expression, matte hand-painted surface. AVOID: wide round anime eyes, flat even lighting, glossy plastic skin, busy all-over ornament, symmetrical straight-on composition. IMPORTANT: absolutely no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo, no UI labels. A dark ravine at deep night, seen at eye level. A thin young man in patched hemp sits with his back against a large boulder, a cloth bundle opened on his knees with spirit stones and small pill bottles spilling out, one hand pressed to a bleeding cut along his ribs, his robe torn at the shoulder; the jade shard at his chest glows faint and warm. Around him, in the background, the bodies of black-robed cultivators lie scattered among wet stones and scorched talisman scraps. Cold mist, faint smoke, deep blue-black night with one small glow of jade. Composition keeps the upper part dark and calm for game text. Spent, wounded, calculating. FRAMING: wide view, camera at seated eye level, the centre of the frame kept low and calm so game text can sit on top.</textarea>
+  <div class="row">
+    <button class="cp" onclick="cpText('p-bc-c2-p11a-chia-chien-loi-t', this)">📋 Copy prompt ảnh</button>
+    <button class="dl" onclick="taiTxt('p-bc-c2-p11a-chia-chien-loi-t', 'bc_c2_p11a_chia_chien_loi.txt')">⬇️ .txt</button>
+  </div>
+  <div class="gui-o" data-key="bc_c2_p11a_chia_chien_loi" data-file="bc_c2_p11a_chia_chien_loi.jpg">
+    <label class="gui-dan" for="f-p-bc-c2-p11a-chia-chien-loi">
+      <input class="gui-file" type="file" id="f-p-bc-c2-p11a-chia-chien-loi" accept="image/*"
+             data-key="bc_c2_p11a_chia_chien_loi" data-file="bc_c2_p11a_chia_chien_loi.jpg">
+      <span class="gui-nhac">📤 Chạm để chọn ảnh — tự nén và gửi</span>
+    </label>
+    <div class="gui-hang">
+      <button class="gui-kt" type="button"
+              title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
+    </div>
+    <div class="gui-tt" hidden></div>
+    <img class="gui-game" alt="" hidden>
+  </div>
+</article>
+
+<article class="asset" id="p-bc-c2-p11b-trong-thuong">
+  <header>
+    <span class="so">H.23</span>
+    <b>Khe núi — trọng thương, hàn khí bùng nổ</b>
+    <span class='badge thieu'>⬜ còn thiếu</span>
+    <span class="ratio">3:4 dọc (900×1200)</span>
+  </header>
+  <div class="meta">
+    <div><span class="k">mã</span> <code>bc_c2_p11b_trong_thuong</code></div>
+    <div><span class="k">dùng ở</span> c2_p11b</div>
+    <div><span class="k">lưu là</span> <code>bc_c2_p11b_trong_thuong.jpg</code></div>
+  </div>
+  <textarea readonly rows="5" id="p-bc-c2-p11b-trong-thuong-t">Semi-realistic East Asian ink-and-wash illustration on aged handmade dó paper, in the manner of a modern Sino-Vietnamese fantasy illustration. TECHNIQUE: translucent watercolour and ink washes, wet-on-wet blooms, dry-brush texture, faint splatter. Whatever is in focus — a face, a hand, a weapon, a building edge — has crisp, clean edges with finely rendered semi-realistic detail; cloth, hair and the far background dissolve softly into the wash. Visible paper fibre and grain. No outline drawing, no cel shading, no glossy digital sheen, no 3D render, no photographic realism. No decorative border, no deckled or torn paper frame, no vignette rectangle. CRITICAL: fully hand-painted look — organic watercolour edges with soft natural bleed, visible paper grain, nothing mechanical even on close inspection: no pixelation, no dither or tile texture, no jagged or stair-step edges, no vector-clean gradients, no digital airbrush sheen. PALETTE: ivory and warm beige paper, charcoal, slate grey, soft indigo and icy blues; one small warm accent only where the scene calls for it (lips, lamplight, fire, blood, a touch of vermilion). Never bright or saturated — most of the image stays bare paper and dark wash. Positive guard: realistic adult facial proportions, calm restrained expression, matte hand-painted surface. AVOID: wide round anime eyes, flat even lighting, glossy plastic skin, busy all-over ornament, symmetrical straight-on composition. IMPORTANT: absolutely no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo, no UI labels. The same ravine at deep night, seen low from ground level. A thin young man in patched hemp has dropped to both knees on wet stone, his short blade knocked away out of reach, blood at his mouth, a torn pouch fallen into a dark crevice beside him; from the jade shard at his chest a hard white cold light bursts outward, frost racing across the moss and stones in a wide ring. Two black-robed figures recoil with arms raised against the glare, already turning to flee into the mist; far behind, the faint outline of a woman in a pale robe, long hair loose. Only the white cold light and the dark of the ravine. Composition keeps the upper part dark and calm for game text. Beaten, freezing, barely alive. FRAMING: wide view, camera at seated eye level, the centre of the frame kept low and calm so game text can sit on top.</textarea>
+  <div class="row">
+    <button class="cp" onclick="cpText('p-bc-c2-p11b-trong-thuong-t', this)">📋 Copy prompt ảnh</button>
+    <button class="dl" onclick="taiTxt('p-bc-c2-p11b-trong-thuong-t', 'bc_c2_p11b_trong_thuong.txt')">⬇️ .txt</button>
+  </div>
+  <div class="gui-o" data-key="bc_c2_p11b_trong_thuong" data-file="bc_c2_p11b_trong_thuong.jpg">
+    <label class="gui-dan" for="f-p-bc-c2-p11b-trong-thuong">
+      <input class="gui-file" type="file" id="f-p-bc-c2-p11b-trong-thuong" accept="image/*"
+             data-key="bc_c2_p11b_trong_thuong" data-file="bc_c2_p11b_trong_thuong.jpg">
+      <span class="gui-nhac">📤 Chạm để chọn ảnh — tự nén và gửi</span>
+    </label>
+    <div class="gui-hang">
+      <button class="gui-kt" type="button"
+              title="Xem ảnh đã vào game chưa — không cần tải lại trang">🔄 Kiểm tra</button>
+    </div>
+    <div class="gui-tt" hidden></div>
+    <img class="gui-game" alt="" hidden>
+  </div>
 </article></div>
 </section>
 
 <section class="nhom" id="g-c2-dong-phu">
   <h3>Động phủ tạm
     <span class="dem">1/1 đã có</span></h3>
-  <p class="mota">Nến, linh thạch, Tuyết Cơ bước ra từ sương. <span class="so-ds">(H.22)</span></p>
+  <p class="mota">Nến, linh thạch, Tuyết Cơ bước ra từ sương. <span class="so-ds">(H.24)</span></p>
   <div class="use"><b>Đính kèm:</b> <span class="mau">Nhân vật chính, Tuyết Cơ, Ngọc cốt</span></div>
 
   <details class="gop" open>
@@ -3546,7 +3628,7 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
   <div class="ds-anh">
 <article class="asset done" id="p-bc-c2-p12-dong-phu">
   <header>
-    <span class="so">H.22</span>
+    <span class="so">H.24</span>
     <b>Động phủ — nến, linh thạch, Tuyết Cơ hiện ra</b>
     <span class='badge chac'>✅ đã có</span>
     <span class="ratio">3:4 dọc (900×1200)</span>
@@ -3580,7 +3662,7 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
 <section class="nhom" id="g-c2-ket">
   <h3>Ngã rẽ &amp; ba lối kết
     <span class="dem">4/4 đã có</span></h3>
-  <p class="mota">Đỉnh đồi tảng sáng; Kết A tông môn; Kết B Hoàng Phong Cốc; Kết C rừng sâu. <span class="so-ds">(H.23 · H.24 · H.25 · H.26)</span></p>
+  <p class="mota">Đỉnh đồi tảng sáng; Kết A tông môn; Kết B Hoàng Phong Cốc; Kết C rừng sâu. <span class="so-ds">(H.25 · H.26 · H.27 · H.28)</span></p>
   <div class="use"><b>Đính kèm:</b> <span class="mau">Nhân vật chính</span></div>
   <label class="gui nhom-gui" for="f-nhom-c2-ket" style="display:inline-block;cursor:pointer;position:relative"><input class="gui-file" type="file" multiple id="f-nhom-c2-ket" data-nhom="c2-ket" data-keys="bc_c2_p13_nga_re,bc_c2_p14a_tong_mon,bc_c2_p14b_hoang_phong,bc_c2_p14c_an_than" accept="image/*">📤 Gửi ảnh cho CẢ NHÓM này (4 ảnh)</label>
   <details class="gop" open>
@@ -3616,7 +3698,7 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
   <div class="ds-anh">
 <article class="asset done" id="p-bc-c2-p13-nga-re">
   <header>
-    <span class="so">H.23</span>
+    <span class="so">H.25</span>
     <b>Đỉnh đồi — ba lối rẽ lúc tảng sáng</b>
     <span class='badge chac'>✅ đã có</span>
     <span class="ratio">3:4 dọc (900×1200)</span>
@@ -3648,7 +3730,7 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
 
 <article class="asset done" id="p-bc-c2-p14a-tong-mon">
   <header>
-    <span class="so">H.24</span>
+    <span class="so">H.26</span>
     <b>Kết A — đài tiếp dẫn, đo linh căn</b>
     <span class='badge chac'>✅ đã có</span>
     <span class="ratio">3:4 dọc (900×1200)</span>
@@ -3680,7 +3762,7 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
 
 <article class="asset done" id="p-bc-c2-p14b-hoang-phong">
   <header>
-    <span class="so">H.25</span>
+    <span class="so">H.27</span>
     <b>Kết B — bám theo đoàn xe Hoàng Phong Cốc</b>
     <span class='badge chac'>✅ đã có</span>
     <span class="ratio">3:4 dọc (900×1200)</span>
@@ -3712,7 +3794,7 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
 
 <article class="asset done" id="p-bc-c2-p14c-an-than">
   <header>
-    <span class="so">H.26</span>
+    <span class="so">H.28</span>
     <b>Kết C — đường mòn rừng sâu</b>
     <span class='badge chac'>✅ đã có</span>
     <span class="ratio">3:4 dọc (900×1200)</span>

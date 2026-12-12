@@ -555,7 +555,7 @@
       "lua_chon": [
         {
           "chu": "Thừa thắng áp sát, tung đòn kết liễu kẻ cầm đầu còn thoi thóp",
-          "den": "c2_p11"
+          "den": "c2_p11a"
         }
       ]
     },
@@ -581,6 +581,10 @@
         {
           "chu": "Tin theo chỉ điểm của Tuyết Cơ, dồn toàn bộ linh lực phản công",
           "den": "c2_p11"
+        },
+        {
+          "chu": "Do dự, thu kiếm lùi về thế thủ",
+          "den": "c2_p11b"
         }
       ],
       "hieu_ung_vao": {
@@ -636,6 +640,69 @@
           "hieu_ung": {
             "co_su_kien": [
               "nhan_co_duyen_2_c2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c2_p11a",
+      "loai": "chien_dau",
+      "ghi_chu": "Sau trận phối hợp với Hàn Lập: kiểm tra vết thương, Tuyết Cơ nhắc lập động phủ điều tức",
+      "hoi": "Thân",
+      "boi_canh": "Khe núi tối – sau khi Hàn Lập rời đi",
+      "hinh_anh": {
+        "anh": "bc_c2_p11a_chia_chien_loi.jpg",
+        "tags": [
+          "khe núi",
+          "hàn lập",
+          "túi trữ vật",
+          "tuyết cơ"
+        ]
+      },
+      "ke": "Bóng lưng Hàn Lập khuất hẳn sau màn sương đêm đặc quánh. Khe núi trở lại vẻ tĩnh mịch rờn rợn, chỉ còn mùi khét của Hỏa Đạn Phù quyện cùng mùi máu tanh bốc lên từ xác toán tà tu nằm rải rác trên nền đá.\n\nTa ngồi tựa lưng vào tảng đá lớn, mở nhanh mấy chiếc túi trữ vật vừa chia được để kiểm tra linh thạch và đan dược, đồng thời ấn tay lên vết thương rỉ máu bên sườn. Đúng lúc ấy, khối ngọc cốt trước ngực khẽ ấm lên, giọng Tuyết Cơ vang nhẹ trong thức hải mang theo chút cười cợt: *“Biết liên thủ đúng lúc với kẻ đa nghi kia để giữ mạng, đầu óc ngươi cũng không tệ lắm đâu.”*\n\nTa khẽ thở hắt ra: *“Trong tu tiên giới, lợi ích đủ lớn thì kẻ thù hôm trước cũng có thể đứng chung một chiến tuyến.”* Tuyết Cơ thu lại vẻ đùa cợt, giọng trầm xuống: *“Khôn ngoan đấy. Nhưng vết chém bên sườn ngươi dính chút tà khí của bọn chúng — mau tìm một hang đá kín đáo lập động phủ tạm để song tu điều tức trước khi trời sáng.”*",
+      "npc": [
+        "Tuyết Cơ"
+      ],
+      "lua_chon": [
+        {
+          "chu": "Rời khe núi, tìm hang đá kín đáo lập động phủ tạm",
+          "den": "c2_p12",
+          "hieu_ung": {
+            "co_su_kien": [
+              "nhan_co_duyen_2_c2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "c2_p11b",
+      "loai": "chien_dau",
+      "ghi_chu": "Nhánh thua Kiểu A: bị chém trọng thương mất một phần đồ, Tuyết Cơ đốt hàn khí cứu mạng thoát vào động phủ",
+      "hoi": "Thân",
+      "boi_canh": "Khe núi tối – trọng thương tháo chạy",
+      "hinh_anh": {
+        "anh": "bc_c2_p11b_trong_thuong.jpg",
+        "tags": [
+          "thất bại",
+          "trọng thương",
+          "hàn khí",
+          "tuyết cơ"
+        ]
+      },
+      "ke": "Chỉ một thoáng do dự thu kiếm lùi về thế thủ, thế công của hai tên tà tu lập tức khép kín hoàn toàn. *“Keng!”* — thanh đoản kiếm trên tay ta bị đao khí mạnh hơn một bậc đánh bật ra; cùng lúc, lưỡi loan đao thứ hai chém phăng qua vai trái rồi đạp thẳng một cước vào ngực khiến ta văng mạnh vào vách đá.\n\nCơn đau thấu xương ập tới, một ngụm máu tươi trào ra khỏi khóe miệng. Trong lúc lăn lộn trên nền đá, một chiếc túi đồ nhỏ bên hông đứt dây rơi xuống khe tối. Tên cầm đầu hắc y bước tới, nhếch mép giơ cao đao định kết liễu: *“Chết đi, thằng ranh!”*\n\nĐúng khoảnh khắc lưỡi đao sắp bổ xuống đỉnh đầu, khối ngọc cốt trước ngực ta bỗng phát ra tiếng rạn khẽ rồi bùng lên một luồng hàn khí trắng xóa lạnh buốt thấu tủy. Sóng hàn quét ngang khe núi đóng băng cả lớp rêu ẩm dưới chân, hất văng hai tên tà tu lùi lại mấy bước. Tưởng có cao nhân ẩn tu ra tay bảo vệ, chúng hoảng sợ quát lớn: *“Rút mau! Có tiền bối ở gần đây!”* rồi lao biến vào màn sương.\n\nTa gắng gượng chống kiếm đứng dậy, hơi thở đứt quãng. Trong thức hải, giọng Tuyết Cơ vang lên yếu ớt nhưng sắc lạnh như băng: *“Ngu xuẩn… bảo đâm thì không dám đâm, hại ta phải đốt một phần bản nguyên hàn khí cứu cái mạng rách của ngươi. Lết ngay vào hang đá phía trước trước khi ta lịm đi — cái giá lần này ngươi nợ gấp đôi đấy!”*",
+      "npc": [
+        "Tuyết Cơ"
+      ],
+      "lua_chon": [
+        {
+          "chu": "Gắng gượng lết vào hang đá kín đáo phía trước để dưỡng thương",
+          "den": "c2_p12",
+          "hieu_ung": {
+            "co_su_kien": [
+              "nhan_co_duyen_2_c2",
+              "no_tuyet_co_gap_doi"
             ]
           }
         }

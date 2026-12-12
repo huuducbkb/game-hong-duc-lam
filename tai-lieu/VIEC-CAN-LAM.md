@@ -4,6 +4,21 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-12** (ảnh cảnh hết mờ: hiện bản nhỏ rồi thay bản gốc · `nho/` đồng bộ + `?v=` chống cache · Xưởng hết treo ⏳, chọn lại được ảnh · màn Vào game có hiệu ứng Cách 1 · Xưởng nhớ ảnh đang chờ · tự báo khi ảnh vào game · prompt bán thực tế · sự cố Pages)
 
+## ✅ XONG 2026-12-12 — Nhận bàn giao 3 đầu việc
+
+- [x] **Giao diện chiến đấu v6**: thay CSS `.tran-*` → `.tran-board` + viết lại
+      `tlManTranTruyen(t, nav)` theo đúng chữ ký/engine hiện tại (bản giao viết
+      không tham số + `render()` — không khớp repo). Harness 21 điều kiện đạt.
+- [x] **Hiệu ứng nền "Vào game"**: đã có sẵn trong repo (2 lớp nhân vật, vòng trận
+      pháp, linh khí, canvas `#biaFxCanvas`) — chỉ kiểm, không sửa.
+- [x] **Mạch `c2_p10a`/`c2_p10b`**: p10a → `c2_p11a`; p10b thêm nhánh "do dự" →
+      `c2_p11b`; thêm 2 đoạn mới, chương 2 = 28 đoạn, hai tệp dữ liệu giống hệt.
+- [x] **2 prompt mới**: Xưởng 70 cảnh (chương 2 = 28 prompt), thư viện 76 mục.
+- [x] Nhãn số prompt trong Xưởng đếm động (42 / 28) thay vì viết cứng.
+- **Lệnh đo:** `python3 tools/dong_bo_du_lieu.py --check` ·
+      `python3 game/_test_api.py` · `node game/_test_engine.js` ·
+      `grep -c bc_c2_p11a_chia_chien_loi docs/xuong/index.html`
+
 ## ✅ XONG 2026-12-12 — Xưởng ảnh có lại cảnh `c2_p10`
 
 - [x] Thêm `bc_c2_p10_tran_a` vào `SCENES` + nhóm `c2-co-duyen-2` (thiếu vì danh

@@ -246,12 +246,19 @@ def _inbox() -> str:
     return "\n".join(khoi)
 
 
+def _dem_prompt(ma: str) -> int:
+    """Số prompt trong bản gộp của một phần — đếm dòng đánh số "1. ", "2. "…"""
+    return sum(1 for d in TS.build_gop_prompt_phan(ma).splitlines() if d[:1].isdigit() and ". " in d[:5])
+
+
 def build() -> str:
     tong = len(TS.ASSETS)
     con = sum(1 for a in TS.ASSETS if not co_anh(a))
     khoi_html = "\n".join(_the_phan(p) for p in TS.XUONG_PHAN)
     return TEMPLATE.replace("__TONG__", str(tong)).replace("__CON__", str(con)) \
         .replace("__DA_CO__", str(tong - con)) \
+        .replace("__P1__", str(_dem_prompt("c1-mon-phai"))) \
+        .replace("__P2__", str(_dem_prompt("c2-tieu-hoi"))) \
         .replace("__MUC_LUC__", _muc_luc()).replace("__KHOI__", khoi_html) \
         .replace("__THUVIEN__", _thu_vien()).replace("__INBOX__", _inbox())
 
@@ -435,8 +442,8 @@ summary{cursor:pointer;color:var(--jade);font-size:13.5px;padding:6px 0}
         <b>prompt cả nhóm cảnh</b>, hoặc <b>prompt toàn bộ một phần</b>. Dán vào AI tạo ảnh (Gemini…).
         Nhớ chọn đúng <b>tỷ lệ</b> ghi trên thẻ.
         Muốn dán một lần cho cả phần thì tải sẵn:
-        <a href="txt/c1-nguyen-van-tung-anh.txt" download>Chương 1 (42 prompt)</a> ·
-        <a href="txt/c2-nguyen-van-tung-anh.txt" download>Chương 2 (25 prompt)</a>.</li>
+        <a href="txt/c1-nguyen-van-tung-anh.txt" download>Chương 1 (__P1__ prompt)</a> ·
+        <a href="txt/c2-nguyen-van-tung-anh.txt" download>Chương 2 (__P2__ prompt)</a>.</li>
     <li><b>Vẽ ảnh</b>: nếu thẻ ghi <b>đính kèm ảnh mẫu</b>, tải ảnh mẫu ở mục
         <a href="#thuvien">📚 Thư viện ảnh mẫu</a> và đính kèm để giữ mặt nhân vật.</li>
     <li><b>Gửi ảnh</b>: chạm ô <b>📤 Chạm để chọn ảnh</b> ngay dưới prompt, chọn ảnh

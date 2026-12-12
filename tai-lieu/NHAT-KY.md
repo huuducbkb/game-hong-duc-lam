@@ -6,6 +6,49 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-12 · Nhận bàn giao 3 đầu việc (Ban_Giao_Ai_Agent_Github.md)
+
+### 1. Giao diện chiến đấu cốt truyện — áp thiết kế `demo_chien_dau_v6`
+- Thay toàn bộ khối CSS `.tran-*` cũ (dòng 336–687) bằng khối `.tran-board` của bản
+  giao: khung `chien_dau_khung.jpg`, 2 thẻ nhân vật, 3 thanh nét mực `#inkBrushClip`
+  mỗi bên, ấn tròn "Hiệp N", dải dẫn trận, 2 sprite + số sát thương bay 4 màu
+  (thường trắng viền tối, bạo kích đỏ, phép xanh dương, võ kỹ vàng, hồi máu xanh lá),
+  khay pháp bảo, 5 vùng bấm khớp 5 nút vẽ tay, ô nhật ký đáy khung.
+- **Lệch so với bản giao (đã sửa cho khớp kiến trúc hiện tại):** bản giao viết
+  `tlManTranTruyen()` không tham số, gọi `Engine._tran_view()` + `render()` toàn cục.
+  Repo hiện dùng `tlManTranTruyen(t, nav)`, `st` toàn cục, `hanh()`, `Engine.tl_tran_*(st)`
+  và **không có** `render()`. Nên giữ nguyên chữ ký `(t, nav)` và nối nút vào đúng
+  luồng cũ — nếu dán nguyên văn thì màn chiến đấu chết (không có `render`, sai tham số).
+- Khay pháp bảo gộp phẳng võ kỹ + pháp thuật + bùa + đan (bỏ 4 tab cũ) đúng thiết kế v6;
+  hết trận hiện "Đi tiếp" (+ "Đánh lại" khi thua) như hành vi cũ.
+- Suýt mất hàm `tlTuDanhBuoc` vì thay theo khoảng dòng — đã khôi phục nguyên văn.
+- Kiểm: harness DOM 21 điều kiện (dựng khung, 6 thanh, bạo kích/phép, khay, thắng/thua,
+  khoá chạy trốn, bấm nút gọi engine) + ảnh chụp màn hình thật.
+
+### 2. Hiệu ứng nền "Vào game" — đã có sẵn, không phải làm
+Repo **đã** có "Cách 1" từ trước: `.bia-khung` 2 lớp bán ảnh `bia-char-left/right`
+thở lệch pha, `bia-celestial-ring` xoay 52s, `bia-qi-hand/jade` nhấp nháy, canvas
+`#biaFxCanvas` 36 hạt + nghiêng theo chạm (`--px/--py`), tôn trọng
+`prefers-reduced-motion`. Ảnh nền `bia.jpg` không dính chữ cứng nên giữ nguyên URL.
+Chỉ kiểm lại bằng trình duyệt: bìa hiện đủ hiệu ứng, bấm "Vào game" chạy phim intro.
+
+### 3. Vá mạch `c2_p10a` / `c2_p10b` + 2 prompt mới
+- `c2_p10a` → `c2_p11a` (trước đổ về `c2_p11`).
+- `c2_p10b`: giữ "Tin theo Tuyết Cơ" → `c2_p11`, thêm lựa chọn "Do dự, thu kiếm lùi về
+  thế thủ" → `c2_p11b`.
+- Thêm 2 đoạn `c2_p11a` (chia chiến lợi phẩm, Hàn Lập rời đi) và `c2_p11b` (trọng thương,
+  ngọc cốt bùng hàn khí cứu mạng), cả hai → `c2_p12`; chương 2: 26 → **28 đoạn**.
+  Sửa **cả hai** tệp `game/chapters/chuong2.json` và `docs/game/du-lieu/chuong2.json`
+  (giống hệt từng byte).
+- Xưởng ảnh: thêm 2 cảnh `bc_c2_p11a_chia_chien_loi`, `bc_c2_p11b_trong_thuong` vào
+  `tools/xuong_chuong2.py` + nhóm `c2-co-duyen-2` → **70 cảnh**, chương 2 **28 prompt**.
+- `docs/assets/library/index.json`: 74 → **76** mục (`loai: boi_canh`, `dung_o` đúng đoạn).
+- Nhãn "Chương 2 (25 prompt)" trong `build_xuong.py` là số **viết cứng** (đã lệch từ
+  trước) → đổi sang đếm động từ bản gộp, nay hiện đúng 42 / 28.
+- Ảnh 2 cảnh mới **chưa vẽ**: game ẩn ô ảnh (có callback lỗi), Xưởng đánh dấu
+  "còn thiếu" và có sẵn prompt. Test BM đổi từ "phải có tệp thật" sang "thiếu tệp thì
+  phải có cảnh chờ trong Xưởng" — đúng quy ước khai trước, vẽ sau của dự án.
+
 ## 2026-12-12 · Xưởng ảnh thiếu cảnh `c2_p10` (đoạn trận đầu ở khe núi)
 
 Sếp thấy Xưởng ảnh không có đoạn `c2_p10`. So 68 ảnh truyện dùng với 67 cảnh

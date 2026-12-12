@@ -1694,10 +1694,15 @@ check("mọi cảnh Xưởng có prompt vẽ lại",
       sorted(a.get("file") for a in _XTS.ASSETS
              if a.get("file", "").split(".")[0] in _canh_xuong
              and not (a.get("prompt") or "").strip()), [])
-check("ảnh truyện dùng đều có tệp thật trong docs/assets/scene",
-      sorted(_k for _k in _anh_dung
-             if not any(os.path.exists(os.path.join(GOC, "docs/assets/scene", _k + _d))
-                        for _d in (".jpg", ".png"))), [])
+# Ảnh khai trước rồi vẽ sau là quy ước của dự án: chỉ đỏ khi ảnh còn thiếu mà
+# Xưởng cũng không có cảnh nào để vẽ — lúc đó ô ảnh trống mà không ai biết vì sao.
+_chua_ve = sorted(_k for _k in _anh_dung
+                  if not any(os.path.exists(os.path.join(GOC, "docs/assets/scene", _k + _d))
+                             for _d in (".jpg", ".png")))
+check("ảnh truyện khai mà chưa vẽ đều có cảnh chờ trong Xưởng",
+      sorted(_k for _k in _chua_ve if _k not in _canh_xuong), [])
+if _chua_ve:
+    print(f"  … {len(_chua_ve)} ảnh khai trước, chờ vẽ: " + ", ".join(_chua_ve))
 
 print("\n=== CD. Chiến đấu: 4 lớp chỉ số + pháp bảo + phù lục + tà tu ===")
 

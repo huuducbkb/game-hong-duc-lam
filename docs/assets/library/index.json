@@ -1127,6 +1127,40 @@
       "dung_o": [
         "c2_p10b_thua"
       ]
+    },
+    "bc_c2_p11a_chia_chien_loi.jpg": {
+      "loai": "boi_canh",
+      "mo_ta": "Sau trận hợp kích: Hàn Lập đi khuất, ngồi tựa đá mở túi trữ vật, vết chém bên sườn rỉ máu (c2_p11a).",
+      "tags": [
+        "chia",
+        "chiến",
+        "lợi",
+        "phẩm",
+        "hàn",
+        "lập",
+        "rời",
+        "đi"
+      ],
+      "dung_o": [
+        "c2_p11a"
+      ]
+    },
+    "bc_c2_p11b_trong_thuong.jpg": {
+      "loai": "boi_canh",
+      "mo_ta": "Do dự lùi thủ nên bị chém trọng thương; ngọc cốt bùng hàn khí đóng băng rêu đá, tà tu hoảng bỏ chạy (c2_p11b).",
+      "tags": [
+        "trọng",
+        "thương",
+        "hàn",
+        "khí",
+        "bùng",
+        "nổ",
+        "do",
+        "dự"
+      ],
+      "dung_o": [
+        "c2_p11b"
+      ]
     }
   }
 }

@@ -277,6 +277,33 @@ SCENES = [
     },
     # ─ Động phủ tạm ─
     {
+        "key": "bc_c2_p11a_chia_chien_loi",
+        "name": "Khe núi — chia chiến lợi phẩm, Hàn Lập rời đi",
+        "doan": "c2_p11a",
+        "use": "Sau trận hợp kích: Hàn Lập đi khuất, ngồi tựa đá mở túi trữ vật, vết chém bên sườn rỉ máu (c2_p11a).",
+        "body": "A dark ravine at deep night, seen at eye level. A thin young man in patched hemp sits with his "
+        "back against a large boulder, a cloth bundle opened on his knees with spirit stones and small pill "
+        "bottles spilling out, one hand pressed to a bleeding cut along his ribs, his robe torn at the "
+        "shoulder; the jade shard at his chest glows faint and warm. Around him, in the background, the "
+        "bodies of black-robed cultivators lie scattered among wet stones and scorched talisman scraps. "
+        "Cold mist, faint smoke, deep blue-black night with one small glow of jade. Composition keeps the "
+        "upper part dark and calm for game text. Spent, wounded, calculating.",
+    },
+    {
+        "key": "bc_c2_p11b_trong_thuong",
+        "name": "Khe núi — trọng thương, hàn khí bùng nổ",
+        "doan": "c2_p11b",
+        "use": "Do dự lùi thủ nên bị chém trọng thương; ngọc cốt bùng hàn khí đóng băng rêu đá, tà tu hoảng bỏ chạy (c2_p11b).",
+        "body": "The same ravine at deep night, seen low from ground level. A thin young man in patched hemp "
+        "has dropped to both knees on wet stone, his short blade knocked away out of reach, blood at his "
+        "mouth, a torn pouch fallen into a dark crevice beside him; from the jade shard at his chest a hard "
+        "white cold light bursts outward, frost racing across the moss and stones in a wide ring. Two "
+        "black-robed figures recoil with arms raised against the glare, already turning to flee into the "
+        "mist; far behind, the faint outline of a woman in a pale robe, long hair loose. Only the white "
+        "cold light and the dark of the ravine. Composition keeps the upper part dark and calm for game "
+        "text. Beaten, freezing, barely alive.",
+    },
+    {
         "key": "bc_c2_p12_dong_phu",
         "name": "Động phủ — nến, linh thạch, Tuyết Cơ hiện ra",
         "doan": "c2_p12",
@@ -363,9 +390,10 @@ NHOM_CANH = [
               "bc_c2_p07_phuc_kich", "bc_c2_p08a_doat_tui", "bc_c2_p08b_khoi_doc"],
      "mau": ["nv_chinh_mau", "nv_han_lap_mau"]},
     {"ma": "c2-co-duyen-2", "phan": "c2-tieu-hoi", "ten": "Cơ duyên 2 — Thăng Tiên Lệnh",
-     "mota": "Rừng thông; bị chặn ở khe núi; gọng kìm; độc chiến; thua trận; đòn kết liễu.",
+     "mota": "Rừng thông; bị chặn ở khe núi; gọng kìm; độc chiến; thua trận; đòn kết liễu; chia chiến lợi phẩm; trọng thương tháo chạy.",
      "keys": ["bc_c2_p09_rung_thong", "bc_c2_p10_tran_a", "bc_c2_p10a_hop_tac",
-              "bc_c2_p10b_doc_chien", "bc_c2_p10b_thua", "bc_c2_p11_thang_ta_tu"],
+              "bc_c2_p10b_doc_chien", "bc_c2_p10b_thua", "bc_c2_p11_thang_ta_tu",
+              "bc_c2_p11a_chia_chien_loi", "bc_c2_p11b_trong_thuong"],
      "mau": ["nv_chinh_mau", "nv_han_lap_mau", "nv_tuyet_co_mau", "vt_ngoc_cot_mau"]},
     {"ma": "c2-dong-phu", "phan": "c2-tieu-hoi", "ten": "Động phủ tạm",
      "mota": "Nến, linh thạch, Tuyết Cơ bước ra từ sương.",
