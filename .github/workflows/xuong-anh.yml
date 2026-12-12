@@ -57,15 +57,29 @@ jobs:
           ref: ${{ github.ref_name }}
           path: .kho-tam
 
+      # Trang đẩy ảnh lên nhánh tạm trước, rồi mới đẩy _xong.json sau, nên mỗi
+      # lần gửi kích hoạt workflow 2 lượt. Lượt chưa có _xong.json thì dừng ngay
+      # tại đây — chỉ xử lý một lần khi ảnh đã đủ.
+      - name: Nhánh tạm chưa đẩy xong thì dừng
+        if: startsWith(github.ref, 'refs/heads/kho-tam-')
+        id: chua_xong
+        run: |
+          if [ ! -f .kho-tam/xuong-inbox/_xong.json ]; then
+            echo "Nhánh ${{ github.ref_name }} chưa có _xong.json — bỏ lượt này, chờ lượt sau."
+            echo "bo_qua=1" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@v5
+        if: steps.chua_xong.outputs.bo_qua != '1'
         with:
           python-version: "3.11"
 
       - name: Cài Pillow (nén ảnh) và ffmpeg (nén video)
+        if: steps.chua_xong.outputs.bo_qua != '1'
         run: pip install --quiet Pillow imageio-ffmpeg
 
       - name: Thu thập nội dung Issue (nếu có)
-        if: github.event_name == 'issues' || github.event_name == 'issue_comment'
+        if: steps.chua_xong.outputs.bo_qua != '1' && (github.event_name == 'issues' || github.event_name == 'issue_comment')
         env:
           BODY: ${{ github.event.issue.body }}
           COMMENT: ${{ github.event.comment.body }}
@@ -74,6 +88,7 @@ jobs:
           wc -c /tmp/issue.md
 
       - name: Xử lý ảnh (Issue hoặc inbox)
+        if: steps.chua_xong.outputs.bo_qua != '1'
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
@@ -89,12 +104,14 @@ jobs:
           fi
 
       - name: Dựng lại Xưởng tĩnh (cập nhật trạng thái ảnh)
+        if: steps.chua_xong.outputs.bo_qua != '1'
         run: |
           python3 tools/build_xuong.py
           python3 tools/build_xuong_video.py
 
       - name: Commit + đẩy lên main
         id: commit
+        if: steps.chua_xong.outputs.bo_qua != '1'
         run: |
           git config user.name "xuong-anh-bot"
           git config user.email "xuong-anh-bot@users.noreply.github.com"
@@ -102,27 +119,59 @@ jobs:
           if git diff --cached --quiet; then
             echo "Không có thay đổi để commit."
             echo "da_commit=0" >> "$GITHUB_OUTPUT"
-          else
-            SO=$(python3 -c "import json;print(len(json.load(open('/tmp/bao-cao.json')).get('da_luu',[])))" 2>/dev/null || echo "?")
-            git commit -q -m "Xưởng: tự xử lý ${SO} ảnh mới [skip ci]"
-            # Ảnh và tiếng có thể được gửi cùng lúc; hai workflow cùng đẩy vào
-            # main thì lượt sau bị từ chối. Thử lại vài lượt, rebase lên main mới.
-            for lan in 1 2 3 4 5; do
-              if git push origin HEAD:main; then
-                echo "da_commit=1" >> "$GITHUB_OUTPUT"
-                break
-              fi
-              echo "Push bị từ chối (lượt $lan) — rebase lên main rồi thử lại."
-              git pull --rebase --autostash origin main || true
-              sleep $((lan * 5))
-            done
+            exit 0
+          fi
+          so_anh() {
+            python3 -c "import json;print(len(json.load(open('/tmp/bao-cao.json')).get('da_luu',[])))" 2>/dev/null || echo "?"
+          }
+          git commit -q -m "Xưởng: tự xử lý $(so_anh) ảnh mới [skip ci]"
+          da_commit=0
+          # Ảnh và tiếng có thể được gửi cùng lúc; hai workflow cùng đẩy vào main
+          # thì lượt sau bị từ chối. Rebase lên main mới; nếu rebase xung đột ở
+          # file tự sinh (index.html, library/index.json, chuong*.json) thì dựng
+          # lại từ đầu trên origin/main, giữ nguyên ảnh mới.
+          for lan in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              echo "Đã đẩy lên main (lượt $lan)."
+              da_commit=1
+              break
+            fi
+            echo "Push bị từ chối (lượt $lan) — đồng bộ lại với main."
+            git rebase --abort 2>/dev/null || true
+            if git pull --rebase --autostash origin main; then
+              sleep $((lan * 3))
+              continue
+            fi
+            echo "Rebase xung đột — giữ ảnh mới, dựng lại trên origin/main."
+            git rebase --abort 2>/dev/null || true
+            rm -rf /tmp/giu-anh /tmp/giu-inbox
+            cp -a docs/assets /tmp/giu-anh
+            if [ -d xuong-inbox ]; then cp -a xuong-inbox /tmp/giu-inbox; fi
+            git fetch -q origin main
+            git reset --hard -q origin/main
+            cp -a /tmp/giu-anh/. docs/assets/
+            if [ -d /tmp/giu-inbox ]; then cp -a /tmp/giu-inbox/. xuong-inbox/; fi
+            python3 tools/build_xuong.py
+            python3 tools/build_xuong_video.py
+            git add -A docs game xuong-inbox
+            if git diff --cached --quiet; then
+              echo "Dựng lại xong không còn gì để commit."
+              break
+            fi
+            git commit -q -m "Xưởng: tự xử lý $(so_anh) ảnh mới [skip ci]"
+            sleep $((lan * 3))
+          done
+          echo "da_commit=$da_commit" >> "$GITHUB_OUTPUT"
+          if [ "$da_commit" != "1" ]; then
+            echo "::error::Không đẩy được lên main sau 5 lượt — ảnh chưa vào game."
+            exit 1
           fi
 
       # Push bằng GITHUB_TOKEN không kích hoạt workflow khác, nên Pages không tự
       # chạy; gọi thẳng workflow_dispatch (chạy trên main nên qua được environment
       # protection). Cùng cách với 2 workflow video.
       - name: Kích hoạt deploy Pages
-        if: steps.commit.outputs.da_commit == '1'
+        if: steps.chua_xong.outputs.bo_qua != '1' && steps.commit.outputs.da_commit == '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --repo "${{ github.repository }}" --ref main
@@ -130,7 +179,7 @@ jobs:
       # Trang đẩy _xong.json SAU CÙNG, nên chỉ xoá nhánh khi thấy nó — tránh
       # xoá nhánh giữa lúc trang còn đang đẩy các ảnh khác.
       - name: Xoá nhánh tạm
-        if: success() && steps.commit.outputs.da_commit != '' && startsWith(github.ref, 'refs/heads/kho-tam-')
+        if: success() && steps.chua_xong.outputs.bo_qua != '1' && steps.commit.outputs.da_commit != '' && startsWith(github.ref, 'refs/heads/kho-tam-')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -142,7 +191,7 @@ jobs:
           fi
 
       - name: Báo lại trong Issue
-        if: (github.event_name == 'issues' || github.event_name == 'issue_comment') && steps.commit.outputs.da_commit == '1'
+        if: steps.chua_xong.outputs.bo_qua != '1' && (github.event_name == 'issues' || github.event_name == 'issue_comment') && steps.commit.outputs.da_commit == '1'
         env:
           GH_TOKEN: ${{ github.token }}
           SO_ISSUE: ${{ github.event.issue.number }}

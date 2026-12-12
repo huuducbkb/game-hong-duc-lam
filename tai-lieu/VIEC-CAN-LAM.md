@@ -2,7 +2,18 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-11** (màn Vào game có hiệu ứng Cách 1 · Xưởng nhớ ảnh đang chờ · tự báo khi ảnh vào game · prompt bán thực tế · sự cố Pages)
+> Cập nhật lần cuối: **2026-12-12** (Xưởng hết treo ⏳, chọn lại được ảnh · màn Vào game có hiệu ứng Cách 1 · Xưởng nhớ ảnh đang chờ · tự báo khi ảnh vào game · prompt bán thực tế · sự cố Pages)
+
+## ✅ XONG 2026-12-12 — Xưởng: hết treo "⏳ Bot đang xử lý", chọn lại được ảnh
+
+- [x] Workflow bỏ lượt `kho-tam-*` chưa có `_xong.json` — mỗi lần gửi chỉ chạy 1 lượt.
+- [x] Bước commit không nuốt lỗi: abort rebase, giữ ảnh, dựng lại trên `origin/main`,
+      hết 5 lượt thì `exit 1` (CI đỏ thật).
+- [x] `inp.value=''` nằm trong `finally`; thêm cờ `dangGui` chống gửi trùng.
+- [x] 401 → báo dán token mới; 403/429/mất mạng → cảnh báo + giãn nhịp 30s.
+- [x] Bot lỗi (`failure`/`cancelled`) → báo ngay trên thẻ, không bắt chờ 10 phút.
+- **Lệnh đo:** `grep -c "chua_xong" .github/workflows/xuong-anh.yml` ra **10**;
+  `grep -c "phanLoaiLoi" tools/build_xuong.py` ra **5**.
 
 ## ✅ XONG 2026-12-11 — Màn "Vào game" có hiệu ứng Cách 1 (CSS + Canvas)
 

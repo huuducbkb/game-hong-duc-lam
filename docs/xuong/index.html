@@ -4130,13 +4130,68 @@ async function shaTep(tenFile){
   try{ const kq=await ghCommitAnh(tenFile); return kq?kq.sha:''; }catch(e){ return ''; }
 }
 
+/* ---- Theo dõi bot: phân loại lỗi, giãn nhịp, dừng sớm khi bot hỏng ----
+   Regex ở đây không dùng ký tự thoát, vì chuỗi này nằm trong TEMPLATE không phải raw. */
+const LOI_TOKEN='token', LOI_RATE='rate', LOI_MANG='mang';
+const NHIP_THUONG=10000, NHIP_CHAM=30000;
+const TOKEN_HET='🔑 Token GitHub hết hạn hoặc sai quyền — dán token mới ở mục 🔑 Kết nối GitHub rồi bấm 🔄 Kiểm tra.';
+
+function phanLoaiLoi(e){
+  const s=String((e&&e.message)||e||'');
+  if(s.indexOf('401')>=0 || /unauthor/i.test(s)) return LOI_TOKEN;
+  if(s.indexOf('403')>=0 || s.indexOf('429')>=0 || s.indexOf('giới hạn lượt gọi')>=0) return LOI_RATE;
+  return LOI_MANG;
+}
+
+async function tinhTrangBot(){
+  const hd={'Accept':'application/vnd.github+json'};
+  const t=ghToken(); if(t) hd['Authorization']=`Bearer ${t}`;
+  const r=await fetch(`https://api.github.com/repos/${GH_REPO}/actions/workflows/xuong-anh.yml/runs?per_page=1`,{headers:hd});
+  if(r.status===401) throw new Error('HTTP 401');
+  if(r.status===403||r.status===429) throw new Error('GitHub tạm giới hạn lượt gọi');
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  const d=await r.json();
+  return (d.workflow_runs||[])[0]||null;
+}
+
+/* Lượt chạy mới nhất của workflow đã hỏng thì trả câu cảnh báo, không thì ''. */
+async function botHongGi(bd){
+  let run=null;
+  try{ run=await tinhTrangBot(); }
+  catch(e){ if(phanLoaiLoi(e)===LOI_TOKEN) throw e; return ''; }
+  if(!run) return '';
+  const luc=new Date(run.created_at).getTime();
+  if(isNaN(luc) || luc < bd-120000) return '';      // lượt cũ, không liên quan
+  if(run.status==='completed' &&
+     (run.conclusion==='failure'||run.conclusion==='cancelled'||run.conclusion==='timed_out')){
+    return `❌ Bot xử lý lỗi (lượt #${run.run_number}, ${run.conclusion}) — mở tab Actions xem chi tiết rồi gửi lại ảnh.`;
+  }
+  return '';
+}
+
 async function theoDoiMot(hop, shaTruoc){
   const tt=hop.querySelector('.gui-tt');
   const bd=Date.now();
+  let cho=NHIP_THUONG, lan=0;
   while(Date.now()-bd < HAN_THEO_DOI){
-    await new Promise(r=>setTimeout(r,10000));
-    let kq=null;
-    try{ kq=await ghCommitAnh(hop.dataset.file); }catch(e){ kq=null; }
+    await new Promise(r=>setTimeout(r,cho));
+    lan++;
+    if(lan===1 || lan%3===0){                        // ~30 giây/lần: xem bot có hỏng không
+      let canh='';
+      try{ canh=await botHongGi(bd); }
+      catch(e){ ghHienTT(tt,'warn',TOKEN_HET); return false; }
+      if(canh){ ghHienTT(tt,'warn',canh); return false; }
+    }
+    let kq=null, loi=null;
+    try{ kq=await ghCommitAnh(hop.dataset.file); }catch(e){ loi=e; }
+    if(loi){
+      const loai=phanLoaiLoi(loi);
+      if(loai===LOI_TOKEN){ ghHienTT(tt,'warn',TOKEN_HET); return false; }
+      cho=NHIP_CHAM;
+      ghHienTT(tt,'warn',`⚠️ ${loai===LOI_RATE?'GitHub giới hạn lượt gọi':'Mất mạng'} — tự thử lại mỗi 30 giây (đã chờ ${demGiay(bd)}s). Ảnh vẫn nằm trong hàng chờ.`);
+      continue;
+    }
+    cho=NHIP_THUONG;
     if(kq && kq.sha!==shaTruoc){ choXoa(hop.dataset.key); await kiemTraAnh(hop,true); return true; }
     ghHienTT(tt,'muted',`⏳ Bot đang xử lý · ${demGiay(bd)}s — trang tự báo, không cần bấm.`);
   }
@@ -4148,16 +4203,34 @@ async function theoDoiNhom(tt, hops, shasTruoc){
   const bd=Date.now();
   const con=new Set(hops.map(h=>h.dataset.key));
   const theoKey={}; hops.forEach(h=>{ theoKey[h.dataset.key]=h; });
+  let cho=NHIP_THUONG, lan=0;
   while(con.size && Date.now()-bd < HAN_THEO_DOI){
-    await new Promise(r=>setTimeout(r,10000));
+    await new Promise(r=>setTimeout(r,cho));
+    lan++;
+    if(lan===1 || lan%3===0){
+      let canh='';
+      try{ canh=await botHongGi(bd); }
+      catch(e){ ghHienTT(tt,'warn',TOKEN_HET); return false; }
+      if(canh){ ghHienTT(tt,'warn',canh); return false; }
+    }
+    let loiNhip=null;
     for(const k of [...con]){
       const hop=theoKey[k];
-      let kq=null;
-      try{ kq=await ghCommitAnh(hop.dataset.file); }catch(e){ kq=null; }
+      let kq=null, loi=null;
+      try{ kq=await ghCommitAnh(hop.dataset.file); }catch(e){ loi=e; }
+      if(loi){
+        if(phanLoaiLoi(loi)===LOI_TOKEN){ ghHienTT(tt,'warn',TOKEN_HET); return false; }
+        loiNhip=loi;
+        continue;
+      }
       if(kq && kq.sha!==(shasTruoc[k]||'')){ con.delete(k); choXoa(k); await kiemTraAnh(hop,true); }
     }
-    if(con.size) ghHienTT(tt,'muted',
-      `⏳ Bot đang xử lý · ${hops.length-con.size}/${hops.length} ảnh đã vào game · ${demGiay(bd)}s`);
+    cho = loiNhip ? NHIP_CHAM : NHIP_THUONG;
+    if(loiNhip){
+      ghHienTT(tt,'warn',`⚠️ ${phanLoaiLoi(loiNhip)===LOI_RATE?'GitHub giới hạn lượt gọi':'Mất mạng'} — tự thử lại mỗi 30 giây (đã chờ ${demGiay(bd)}s). Còn ${con.size}/${hops.length} ảnh chờ.`);
+    }else if(con.size){
+      ghHienTT(tt,'muted',`⏳ Bot đang xử lý · ${hops.length-con.size}/${hops.length} ảnh đã vào game · ${demGiay(bd)}s`);
+    }
   }
   if(con.size) ghHienTT(tt,'warn',
     `⚠️ Còn ${con.size}/${hops.length} ảnh chưa thấy cập nhật sau 10 phút — bấm 🔄 Kiểm tra ở thẻ đó.`);
@@ -4189,6 +4262,7 @@ function khoiTaoO(){
         o.className='gui-tt';
         o.innerHTML=`<span class="warn">⚠️ Nhóm có ${keys.length} ảnh nhưng bạn chọn ${ds.length}. Chọn lại đủ ${keys.length} ảnh đúng thứ tự.</span>`;
         inp.closest('.nhom').prepend(o);
+        inp.value='';                 // nhả ô chọn để chọn lại đủ số ảnh
         return;
       }
       guiNhom(inp, keys, ds, tt);
@@ -4199,7 +4273,14 @@ function khoiTaoO(){
 async function guiAnhMot(hop, file){
   const tt=hop.querySelector('.gui-tt');
   const key=hop.dataset.key;
-  if(!ghToken()){ ghHienTT(tt,'warn','⚠️ Chưa kết nối GitHub. Dán token ở mục 🔑 Kết nối GitHub phía trên.'); return; }
+  const inp=hop.querySelector('.gui-file');
+  if(hop.dataset.dangGui==='1') return;        // đang gửi thì bỏ qua lần chọn thứ hai
+  if(!ghToken()){
+    ghHienTT(tt,'warn','⚠️ Chưa kết nối GitHub. Dán token ở mục 🔑 Kết nối GitHub phía trên.');
+    if(inp) inp.value='';
+    return;
+  }
+  hop.dataset.dangGui='1';
   try{
     ghHienTT(tt,'muted','Đang chuẩn bị…');
     const shaTruoc=await shaTep(hop.dataset.file);
@@ -4207,17 +4288,22 @@ async function guiAnhMot(hop, file){
     const nhanh=await XG.taoNhanh();
     await XG.guiAnh(nhanh, file, key, m=>ghHienTT(tt,'muted',m));
     await XG.baoXong(nhanh,'xuong-inbox');
-    const inp=hop.querySelector('.gui-file'); if(inp) inp.value='';
     ghHienTT(tt,'muted','⏳ Đã gửi. Bot đang xử lý — trang tự báo khi ảnh vào game.');
     theoDoiMot(hop, shaTruoc);
-  }catch(e){ ghHienTT(tt,'warn','⚠️ '+XG.loi(e)); }
+  }catch(e){
+    ghHienTT(tt,'warn','⚠️ '+XG.loi(e));
+  }finally{
+    // Nhả ô chọn kể cả khi lỗi, để chọn lại được đúng tệp đó (change vẫn kích hoạt).
+    hop.dataset.dangGui='';
+    if(inp) inp.value='';
+  }
 }
 
 async function guiNhom(inp, keys, ds, tt){
   const khu=inp.closest('.nhom');
   if(!tt){ tt=document.createElement('div'); tt.className='gui-tt'; khu.prepend(tt); }
-  if(!ghToken()){ ghHienTT(tt,'warn','⚠️ Chưa kết nối GitHub. Dán token ở mục 🔑 Kết nối GitHub phía trên.'); return; }
   try{
+    if(!ghToken()){ ghHienTT(tt,'warn','⚠️ Chưa kết nối GitHub. Dán token ở mục 🔑 Kết nối GitHub phía trên.'); return; }
     const hops=keys.map(k=>document.querySelector(`.gui-o[data-key="${k}"]`)).filter(Boolean);
     const shasTruoc={};
     for(const hop of hops){
@@ -4230,10 +4316,10 @@ async function guiNhom(inp, keys, ds, tt){
       await XG.guiAnh(nhanh, ds[i], keys[i]);
     }
     await XG.baoXong(nhanh,'xuong-inbox');
-    inp.value='';
     ghHienTT(tt,'muted',`⏳ Đã gửi ${ds.length} ảnh. Bot đang xử lý — trang tự báo từng thẻ.`);
     theoDoiNhom(tt, hops, shasTruoc);
   }catch(e){ ghHienTT(tt,'warn','⚠️ '+XG.loi(e)); }
+  finally{ inp.value=''; }
 }
 
 khoiTaoO();

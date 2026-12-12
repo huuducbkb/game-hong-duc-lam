@@ -6,6 +6,71 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-12 · Xưởng: sửa treo "⏳ Bot đang xử lý" và lỗi không chọn lại được ảnh
+
+Sếp gặp 2 lỗi: gửi ảnh xong giao diện đứng ở `⏳ Bot đang xử lý` suốt 10 phút, và sau khi
+gửi lỗi thì không chọn lại được chính ảnh đó. Truy ra 5 chỗ, đã sửa đủ 5.
+
+### 1. Workflow chạy 2 lượt cho một lần gửi
+
+`docs/assets/xuong-gui.js` đẩy ảnh lên nhánh `kho-tam-*` trước, rồi mới đẩy
+`xuong-inbox/_xong.json` — mỗi lần đẩy đều kích hoạt `xuong-anh.yml`, nên một lần gửi
+sinh 2 lượt xếp hàng trong `concurrency: group: xuong-anh`.
+
+→ Thêm bước **"Nhánh tạm chưa đẩy xong thì dừng"** ngay sau checkout `.kho-tam`: chưa có
+`_xong.json` thì đặt `bo_qua=1` và mọi bước sau (setup-python, pip install, xử lý ảnh,
+dựng Xưởng, commit, deploy, xoá nhánh) đều bị bỏ. Mỗi lần gửi chỉ xử lý **1 lượt**.
+
+### 2. Nuốt lỗi xung đột ở bước commit
+
+Cũ: `git pull --rebase --autostash origin main || true` — rebase xung đột vẫn đi tiếp, hết
+5 lượt thì `sleep` thoát mã 0, `da_commit` rỗng, ảnh không lên `main`, nhánh tạm không
+được xoá, web chờ mãi mà CI vẫn xanh.
+
+→ Vòng lặp mới: `git rebase --abort` trước mỗi lần thử; `git pull --rebase` sạch thì thử
+push lại; nếu vẫn xung đột thì abort, **giữ `docs/assets` + `xuong-inbox` sang `/tmp`**,
+`fetch` + `reset --hard origin/main`, trả ảnh về, chạy lại `build_xuong.py` +
+`build_xuong_video.py` rồi commit lại. Hết 5 lượt mà `da_commit != 1` thì
+`echo "::error::..."` + `exit 1` — CI đỏ thật thay vì xanh giả.
+
+### 3. Không chọn lại được ảnh
+
+`inp.value=''` chỉ chạy ở nhánh thành công, nên khi lỗi ô chọn vẫn giữ tệp cũ và chọn lại
+đúng tệp đó không phát sinh `change`.
+
+→ Đưa `inp.value=''` vào `finally` của `guiAnhMot` và `guiNhom`, thêm nhánh chọn thiếu ảnh
+trong `khoiTaoO`. Thêm cờ `hop.dataset.dangGui='1'` chống gửi trùng, nhả trong `finally`.
+
+### 4. `⏳ Bot đang xử lý` treo 10 phút
+
+`theoDoiMot`/`theoDoiNhom` bọc `ghCommitAnh` trong `catch(e){ kq=null }` nên lỗi 401/403/429
+hay mất mạng đều bị nuốt, vòng lặp quay đủ `HAN_THEO_DOI = 10 phút`.
+
+→ Thêm `phanLoaiLoi()`: **401 → dừng ngay**, báo dán token mới; **403/429/mất mạng → cảnh
+báo trên `.gui-tt` và giãn nhịp 10s → 30s** (tự hồi về 10s khi hết lỗi). Thêm `botHongGi()`
+hỏi lượt chạy mới nhất của `xuong-anh.yml` (30 giây/lần): `completed` + `failure` /
+`cancelled` / `timed_out` và mới hơn lúc gửi 2 phút → báo `❌ Bot xử lý lỗi (lượt #N, …)`
+ngay, không bắt chờ hết 10 phút.
+
+### Đã đổi file
+
+- `.github/workflows/xuong-anh.yml` — thêm bước chặn `_xong.json`; viết lại bước commit;
+  9 bước sau đều có `if: steps.chua_xong.outputs.bo_qua != '1'`.
+- `tools/build_xuong.py` — JS mẫu (sửa ở đây, không sửa tay `docs/xuong/index.html`).
+- `docs/xuong/index.html` — dựng lại bằng `python3 tools/build_xuong.py`.
+- `game/_test_api.py` — mục **BK**: 7 điều kiện canh 5 sửa đổi trên.
+- `tai-lieu/NHAT-KY.md`, `tai-lieu/VIEC-CAN-LAM.md`.
+
+### Kiểm chứng
+
+- YAML đọc được: **12 bước**, đúng điều kiện `if` từng bước; 9 script `run:` qua `bash -n`.
+- JS: khối script nội tuyến của `docs/xuong/index.html` qua `new Function` — không lỗi;
+  không còn ký tự backspace (bẫy escape của `TEMPLATE` không phải raw string).
+- Test riêng logic mới (Node, giả lập `fetch`): **14/14 đạt** — 401→token, 403/429→rate,
+  mất mạng→mang; run `failure`/`cancelled` báo ngay, run `success`/`in_progress`/cũ im lặng.
+- `python3 game/_test_api.py` **566 đạt, 0 hỏng**; `node game/_test_engine.js` **326 đạt**.
+- Mở `docs/xuong/` bằng Chromium headless: trang dựng bình thường, không lỗi JS.
+
 ## 2026-12-11 · Màn "Vào game": hiệu ứng Cách 1 (CSS + Canvas)
 
 Sếp yêu cầu nâng cấp màn bìa `#bia` theo bản thiết kế "Cách 1": hai nửa ảnh tách bằng

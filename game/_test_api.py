@@ -1615,6 +1615,27 @@ check("bìa: đường vào game còn nguyên",
 check("bìa: tôn trọng giảm chuyển động",
       'prefers-reduced-motion: reduce' in _bia and ".bia-fx{display:none}" in _bia, True)
 
+print("\n=== BK. Xưởng: chống chạy 2 lượt, không nuốt lỗi, không treo ⏳ ===")
+_wf = open(os.path.join(GOC, ".github/workflows/xuong-anh.yml"), encoding="utf-8").read()
+_bx = open(os.path.join(GOC, "tools/build_xuong.py"), encoding="utf-8").read()
+_xu = open(os.path.join(GOC, "docs/xuong/index.html"), encoding="utf-8").read()
+check("workflow bỏ lượt thiếu _xong.json",
+      "Nhánh tạm chưa đẩy xong thì dừng" in _wf and "bo_qua=1" in _wf, True)
+check("workflow: 9 bước sau đều canh bo_qua",
+      _wf.count("steps.chua_xong.outputs.bo_qua != '1'") == 9, True)
+check("workflow commit không nuốt lỗi (báo đỏ thật)",
+      "git rebase --abort 2>/dev/null || true" in _wf and "::error::Không đẩy được lên main" in _wf
+      and 'if [ "$da_commit" != "1" ]; then' in _wf, True)
+check("workflow dựng lại trên origin/main khi xung đột",
+      "git reset --hard -q origin/main" in _wf and "python3 tools/build_xuong.py" in _wf.split("Commit + đẩy lên main")[-1], True)
+check("JS: nhả ô chọn trong finally + cờ chống gửi trùng",
+      "hop.dataset.dangGui='1'" in _bx and "finally{" in _bx and "if(inp) inp.value='';" in _bx, True)
+check("JS: phân loại lỗi + kiểm trạng thái bot",
+      "function phanLoaiLoi" in _bx and "async function botHongGi" in _bx
+      and "NHIP_CHAM=30000" in _bx, True)
+check("trang Xưởng đã dựng lại theo bản mới",
+      "function phanLoaiLoi" in _xu and "dangGui='1'" in _xu and "\x08" not in _xu, True)
+
 print("\n=== CD. Chiến đấu: 4 lớp chỉ số + pháp bảo + phù lục + tà tu ===")
 
 # --- Lớp 1: sát thương có thật, không phải công thức một dòng ---
