@@ -1110,6 +1110,23 @@
         "ngọc"
       ],
       "dung_o": []
+    },
+    "bc_c2_p10b_thua.jpg": {
+      "loai": "boi_canh",
+      "mo_ta": "Thua trận một mình: quỳ gối, ngọc cốt bật sáng đẩy lùi tà tu, bóng Tuyết Cơ trong sương (c2_p10b_thua).",
+      "tags": [
+        "gục",
+        "xuống",
+        "ngọc",
+        "cốt",
+        "cứu",
+        "thua",
+        "trận",
+        "mình"
+      ],
+      "dung_o": [
+        "c2_p10b_thua"
+      ]
     }
   }
 }
