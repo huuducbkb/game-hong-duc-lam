@@ -2,7 +2,18 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-11** (Xưởng nhớ ảnh đang chờ, đóng tab vẫn báo · tự báo khi ảnh vào game · 4 ảnh mẫu đã lên · prompt bán thực tế · sự cố Pages)
+> Cập nhật lần cuối: **2026-12-11** (màn Vào game có hiệu ứng Cách 1 · Xưởng nhớ ảnh đang chờ · tự báo khi ảnh vào game · prompt bán thực tế · sự cố Pages)
+
+## ✅ XONG 2026-12-11 — Màn "Vào game" có hiệu ứng Cách 1 (CSS + Canvas)
+
+- [x] Hai nửa ảnh tách bằng `mask-image`, mỗi bên thở + nghiêng theo con trỏ.
+- [x] Vòng thiên đạo xoay, khớp vầng hào quang trong ảnh (tâm 50% / 18%, rộng 44%).
+- [x] Quầng sáng ở ấn quyết (30,8% / 49,1%) và ngọc bội (19,5% / 72,8%), đo từ ảnh thật.
+- [x] Hạt linh khí trên canvas; tôn trọng "giảm chuyển động".
+- [x] Khung 9:16 giữ toạ độ dính chặt vào ảnh ở mọi tỉ lệ màn hình.
+- [ ] Màn **ngang**: vầng hào quang + ngọc bội bị cắt nên hiệu ứng không hiện — chờ sếp
+      quyết có đặt vị trí riêng cho màn rộng hay không.
+- **Lệnh đo:** `grep -c 'bia-celestial-ring' docs/game/play.html` ra **2** (CSS + HTML).
 
 ## ✅ XONG 2026-12-11 — Đóng tab vẫn báo kết quả khi mở lại
 

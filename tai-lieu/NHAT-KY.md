@@ -6,6 +6,64 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-11 · Màn "Vào game": hiệu ứng Cách 1 (CSS + Canvas)
+
+Sếp yêu cầu nâng cấp màn bìa `#bia` theo bản thiết kế "Cách 1": hai nửa ảnh tách bằng
+`mask-image` để mỗi nhân vật thở/nghiêng riêng, vòng thiên đạo xoay, quầng sáng ở ấn
+quyết và ngọc bội, hạt linh khí bay trên canvas.
+
+### Ba chỗ lệch bản thiết kế, đã xin phép và sửa
+
+1. **Toạ độ `%` không dính vào ảnh.** Ảnh `bia.jpg` là 810x1440 (9:16) còn `.bia-anh`
+   dùng `background:center/cover`, nên `%` của màn hình khác `%` của ảnh. Trên iPhone
+   390x844 điểm 30,8% của ảnh rơi vào ~27% màn hình (lệch ~16 px), trên máy tính ngang
+   thì ngọc bội ở 72,8% bị cắt mất. → Thêm `.bia-khung`: khung đúng 9:16, JS đặt
+   `width = max(clientWidth, clientHeight * 0.5625)` nên khung trùng khít vùng ảnh mà
+   `cover` đang vẽ; mọi toạ độ `%` đặt trong khung.
+2. **Bóng ma 9 giây đầu.** `.bia-lop` để `inset:-2%` (to hơn nền 4%) chồng lên
+   `.bia-anh` đang chạy `biaTroi` 1.12 → 1.04. → Đổi `inset:0`; JS thêm class
+   `co-hieu-ung` để tắt `biaTroi` của lớp nền; hai lớp bán ảnh chỉ hiện khi có class đó
+   (JS lỗi thì vẫn là ảnh nền cũ, không bao giờ chồng đôi).
+3. **Vòng thiên đạo lệch chỗ.** `top:46%` nằm giữa khoảng trống. → Dời về `top:18%`,
+   rộng `44%` khung, đúng vầng hào quang có sẵn trong ảnh.
+
+### Số đo lấy từ ảnh (không đoán)
+
+- Ấn quyết của nhân vật trái: tâm vùng sáng **x 30,8% · y 49,1%** → `.bia-qi-hand`.
+- Ngọc bội (quả sáng xanh ở hông trái): **x 19,5% · y 72,8%**, cỡ `min(18%, 120px)`
+  (≈84 px trên iPhone) → `.bia-qi-jade`.
+- Rãnh giữa hai nhân vật: trái hết ~45%, phải bắt đầu ~57% → mask trái đặc tới **44%**,
+  mờ hết **58%**; mask phải soi gương **42% / 56%**.
+
+### Đã đổi file
+
+- `docs/game/play.html` — **chỉ file này** (thêm 142 dòng): CSS sau khối `.bia-anh`,
+  HTML trong `#bia`, JS là một IIFE riêng ngay dưới thẻ `<script>` của khối bìa.
+- Không đụng `docs/game/engine.js`, `.tran-truyen`, `tlManTranTruyen`, `#inkBrushClip`,
+  `tlManSan`, `tlGanSan`, `Engine.tl_danh`; không sửa `vao()`, `boQuaBia()`, `vaoTuBia()`,
+  `vaoThangNhanh()`, `chayPhim()`, khoá `hdttl_phien`, nút `#biaVao`.
+- `game/_test_api.py` — mục **BI**: 9 điều kiện canh hiệu ứng bìa.
+- `tai-lieu/NHAT-KY.md`, `tai-lieu/VIEC-CAN-LAM.md`.
+
+### Kiểm chứng
+
+- `git diff --stat`: 1 file nguồn + tài liệu; `engine.js` không xuất hiện trong diff.
+- Cú pháp: cả 2 khối `<script>` của play.html qua `new Function` — không lỗi.
+- Ảnh chụp bằng Chromium headless: 390x844 (điện thoại dọc) thấy đủ vầng hào quang,
+  quầng ấn quyết, quầng ngọc bội, hạt bay; 1920x1080 (máy tính ngang) hai nhân vật tách
+  đúng, không bóng ma, không lỗi console.
+- Bấm nút **Vào game** trên bản chạy thật: bìa mờ dần rồi phim intro chạy — đường đi cũ
+  còn nguyên.
+- Test: `node game/_test_engine.js` **326 đạt**; `python3 game/_test_api.py` **559 đạt, 0 hỏng**
+  (mục BI mới: 9/9 đạt). `tools/kiem_ban_giao.py --cay` báo bàn giao đã cập nhật.
+
+### Điều còn biết trước
+
+Màn **ngang** (máy tính, iPad nằm) cắt mất phần trên/dưới của ảnh 9:16, nên vầng hào
+quang và ngọc bội nằm ngoài vùng thấy — vòng và quầng ngọc không hiện. Điện thoại dọc
+và iPad dọc thì hiện đủ. Muốn có hiệu ứng cả trên màn ngang thì phải đặt thêm vị trí
+riêng cho màn rộng (chưa làm, chờ sếp quyết).
+
 ## 2026-12-11 · Nhớ ảnh đang chờ: đóng tab vẫn báo kết quả khi mở lại
 
 Sếp muốn tự báo cả khi đã đóng tab. Trang tĩnh không đẩy thông báo được (iOS Safari

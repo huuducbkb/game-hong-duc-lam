@@ -741,6 +741,57 @@ body{
              url("../assets/video/v14_nen_tieu_de.jpg") center/cover no-repeat;
   transform:scale(1.04);animation:biaTroi 9s ease-out both}
 @keyframes biaTroi{from{transform:scale(1.12)}to{transform:scale(1.04)}}
+
+/* ---------- Hiệu ứng màn bìa (Cách 1: CSS + Canvas) ---------- */
+/* Khung 9:16 phủ kín màn hình đúng như background:cover của .bia-anh, để toạ độ %
+   của các điểm sáng dính chặt vào ảnh ở mọi tỉ lệ màn hình. JS đặt lại kích thước
+   thật theo #bia; đây chỉ là cỡ dự phòng khi chưa chạy JS. */
+.bia-khung{position:absolute;left:50%;top:50%;width:100%;height:100%;
+  transform:translate(-50%,-50%);pointer-events:none;overflow:hidden}
+.bia-lop{position:absolute;inset:0;opacity:0;pointer-events:none;will-change:transform;
+  transition:opacity .6s ease;transform-origin:center bottom;
+  background:url("../assets/bia.jpg") center/cover no-repeat,
+             url("../assets/video/v14_nen_tieu_de.jpg") center/cover no-repeat}
+/* Chỉ hiện 2 lớp bán ảnh khi JS đã dựng khung: JS lỗi thì vẫn là ảnh nền cũ. */
+.bia.co-hieu-ung .bia-lop{opacity:1}
+.bia.co-hieu-ung .bia-anh{animation:none;transform:scale(1.04)}
+.bia-char-left{
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 44%,transparent 58%);
+  mask-image:linear-gradient(90deg,#000 0%,#000 44%,transparent 58%);
+  animation:biaThoTrai 6.4s ease-in-out infinite}
+.bia-char-right{
+  -webkit-mask-image:linear-gradient(270deg,#000 0%,#000 42%,transparent 56%);
+  mask-image:linear-gradient(270deg,#000 0%,#000 42%,transparent 56%);
+  animation:biaThoPhai 7.2s -2.1s ease-in-out infinite}
+@keyframes biaThoTrai{
+  0%,100%{transform:translate3d(calc(var(--px,0px) * .6),calc(var(--py,0px) * .6),0) scale(1.04)}
+  50%{transform:translate3d(calc(var(--px,0px) * .6),calc(var(--py,0px) * .6 - 4px),0) scale(1.052)}}
+@keyframes biaThoPhai{
+  0%,100%{transform:translate3d(calc(var(--px,0px) * .9),calc(var(--py,0px) * .9),0) scale(1.04)}
+  50%{transform:translate3d(calc(var(--px,0px) * .9),calc(var(--py,0px) * .9 - 5px),0) scale(1.054)}}
+/* Vòng thiên đạo đặt đúng vầng hào quang có sẵn trong ảnh: tâm 50%/18%, rộng 44% ảnh. */
+.bia-celestial-ring{position:absolute;left:50%;top:18%;width:44%;aspect-ratio:1;
+  transform:translate(calc(-50% + var(--px,0px) * -.5),calc(-50% + var(--py,0px) * -.5));
+  opacity:.34;mix-blend-mode:screen;pointer-events:none}
+.bia-celestial-ring svg{width:100%;height:100%;animation:biaXoayTran 52s linear infinite}
+@keyframes biaXoayTran{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.bia-qi{position:absolute;border-radius:50%;aspect-ratio:1;pointer-events:none;
+  mix-blend-mode:screen;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(255,220,145,.82) 0%,rgba(232,170,72,.35) 36%,transparent 72%);
+  animation:biaLinhKhi 3.4s ease-in-out infinite}
+/* Toạ độ đo trên bia.jpg (810x1440): ấn quyết 30,8%/49,1% · ngọc bội 19,5%/72,8%. */
+.bia-qi-hand{left:30.8%;top:49.1%;width:min(24%,200px)}
+.bia-qi-jade{left:19.5%;top:72.8%;width:min(18%,120px);animation-delay:-1.5s;
+  background:radial-gradient(circle,rgba(145,245,220,.8) 0%,rgba(72,200,175,.32) 38%,transparent 72%)}
+@keyframes biaLinhKhi{
+  0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.9)}
+  50%{opacity:.92;transform:translate(-50%,-50%) scale(1.16)}}
+.bia-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.bia-giua{z-index:3}
+@media (prefers-reduced-motion:reduce){
+  .bia-char-left,.bia-char-right,.bia-celestial-ring svg,.bia-qi{animation:none}
+  .bia-fx{display:none}
+}
 /* Lớp phủ tối: đảm bảo chữ trắng đọc được trên mọi vùng ảnh. */
 .bia-phu{position:absolute;inset:0;
   background:radial-gradient(75% 55% at 50% 42%,rgba(10,8,6,.30),rgba(10,8,6,.72) 62%,rgba(8,6,5,.90)),
@@ -1042,6 +1093,22 @@ body{
 <!-- MÀN BÌA -->
 <div class="bia" id="bia">
   <div class="bia-anh" id="biaAnh"></div>
+  <div class="bia-khung" aria-hidden="true">
+    <div class="bia-lop bia-char-left"></div>
+    <div class="bia-lop bia-char-right"></div>
+    <div class="bia-celestial-ring">
+      <svg viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="92" stroke="#e8c9a0" stroke-width=".7" stroke-dasharray="4 3"/>
+        <circle cx="100" cy="100" r="76" stroke="#f5d996" stroke-width="1"/>
+        <polygon points="100,14 174,143 26,143" stroke="#e8c9a0" stroke-width=".65" opacity=".7"/>
+        <polygon points="100,186 174,57 26,57" stroke="#e8c9a0" stroke-width=".65" opacity=".7"/>
+        <circle cx="100" cy="100" r="46" stroke="#f5d996" stroke-width=".8" stroke-dasharray="2 4"/>
+      </svg>
+    </div>
+    <div class="bia-qi bia-qi-hand"></div>
+    <div class="bia-qi bia-qi-jade"></div>
+  </div>
+  <canvas class="bia-fx" id="biaFxCanvas" aria-hidden="true"></canvas>
   <div class="bia-phu"></div>
   <div class="bia-giua">
     <h1 class="bia-tua">Hồng Đức<br>Tu Tiên Lộ</h1>
@@ -1051,6 +1118,81 @@ body{
   </div>
 </div>
 <script>
+(function khoiTaoHieuUngBia(){
+  var biaEl = document.getElementById("bia");
+  var cv = document.getElementById("biaFxCanvas");
+  if (!biaEl || !cv) return;
+  var khung = biaEl.querySelector(".bia-khung");
+  var ctx = cv.getContext("2d"), w = 0, h = 0, raf = 0, hat = [];
+  var giam = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Khung 9:16 đúng bằng vùng ảnh mà background:cover đang vẽ, nên mọi toạ độ %
+  // bên trong khung trùng khít với ảnh gốc ở bất kỳ tỉ lệ màn hình.
+  function resize(){
+    w = cv.width = biaEl.clientWidth || window.innerWidth;
+    h = cv.height = biaEl.clientHeight || window.innerHeight;
+    if (khung) {
+      var kw = Math.max(w, h * 0.5625);
+      khung.style.width = kw + "px";
+      khung.style.height = (kw / 0.5625) + "px";
+    }
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  // Bật 2 lớp bán ảnh sau khi khung đã đúng cỡ để không nháy ảnh lúc mở trang.
+  biaEl.classList.add("co-hieu-ung");
+
+  if (giam) return;
+
+  for (var i = 0; i < 36; i++){
+    hat.push({
+      x: Math.random() * (w || 400),
+      y: Math.random() * (h || 800),
+      r: 0.9 + Math.random() * 2.1,
+      vy: -(0.28 + Math.random() * 0.55),
+      vx: (Math.random() - 0.5) * 0.25,
+      a: 0.25 + Math.random() * 0.65,
+      vang: Math.random() > 0.35
+    });
+  }
+  function ve(){
+    if (biaEl.style.display === "none" || biaEl.classList.contains("di")){
+      cancelAnimationFrame(raf);
+      return;
+    }
+    ctx.clearRect(0, 0, w, h);
+    for (var i = 0; i < hat.length; i++){
+      var p = hat[i];
+      p.x += p.vx + Math.sin(p.y * 0.015) * 0.18;
+      p.y += p.vy;
+      if (p.y < -10){ p.y = h + 10; p.x = Math.random() * w; }
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.vang ? "rgba(255,208,125," + p.a + ")" : "rgba(255,120,75," + p.a + ")";
+      ctx.fill();
+    }
+    raf = requestAnimationFrame(ve);
+  }
+  raf = requestAnimationFrame(ve);
+
+  function datNghieng(e){
+    var rect = biaEl.getBoundingClientRect();
+    var pt = e.touches ? e.touches[0] : e;
+    if (!pt || !rect.width) return;
+    var nx = (pt.clientX - rect.left) / rect.width - 0.5;
+    var ny = (pt.clientY - rect.top) / rect.height - 0.5;
+    biaEl.style.setProperty("--px", (nx * 14).toFixed(2) + "px");
+    biaEl.style.setProperty("--py", (ny * 10).toFixed(2) + "px");
+  }
+  function xoaNghieng(){
+    biaEl.style.setProperty("--px", "0px");
+    biaEl.style.setProperty("--py", "0px");
+  }
+  biaEl.addEventListener("pointermove", datNghieng);
+  biaEl.addEventListener("touchmove", datNghieng, { passive: true });
+  biaEl.addEventListener("pointerleave", xoaNghieng);
+  biaEl.addEventListener("touchend", xoaNghieng);
+})();
 /* Nối nút bìa ngay tại đây, không đợi script chính: nếu engine.js hay ai.js
    lỗi thì script chính chết, nút sẽ không chạy và người chơi kẹt ở màn bìa.
    Toàn bộ đường đi bìa -> phim -> chọn nhánh nằm trong khối này. */

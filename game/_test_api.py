@@ -1601,6 +1601,20 @@ for _ten, _duong in (("Xưởng ảnh", "docs/xuong/index.html"),
     check(f"{_ten}: có khung nhắc đầu trang", 'id="nhac-cho"' in _h, True)
     check(f"{_ten}: mở trang là kiểm lại", "kiemChoCu();" in _h, True)
 
+print("\n=== BI. Màn Vào game: hiệu ứng Cách 1 (CSS + Canvas) ===")
+_bia = open(os.path.join(GOC, "docs/game/play.html"), encoding="utf-8").read()
+check("bìa: có khung 9:16 giữ toạ độ dính ảnh", 'class="bia-khung"' in _bia, True)
+check("bìa: hai nửa ảnh tách bằng mask", "bia-char-left" in _bia and "bia-char-right" in _bia, True)
+check("bìa: lớp hiệu ứng chỉ hiện khi JS chạy", ".bia.co-hieu-ung .bia-lop{opacity:1}" in _bia, True)
+check("bìa: quầng ấn quyết đúng toạ độ đo", "left:30.8%;top:49.1%" in _bia, True)
+check("bìa: quầng ngọc bội đúng toạ độ đo", "left:19.5%;top:72.8%" in _bia, True)
+check("bìa: vòng thiên đạo khớp hào quang", "left:50%;top:18%;width:44%" in _bia, True)
+check("bìa: có canvas hạt linh khí", 'id="biaFxCanvas"' in _bia and "requestAnimationFrame(ve)" in _bia, True)
+check("bìa: đường vào game còn nguyên",
+      "window.vaoTuBia = vao;" in _bia and 'localStorage.getItem("hdttl_phien")' in _bia, True)
+check("bìa: tôn trọng giảm chuyển động",
+      'prefers-reduced-motion: reduce' in _bia and ".bia-fx{display:none}" in _bia, True)
+
 print("\n=== CD. Chiến đấu: 4 lớp chỉ số + pháp bảo + phù lục + tà tu ===")
 
 # --- Lớp 1: sát thương có thật, không phải công thức một dòng ---
