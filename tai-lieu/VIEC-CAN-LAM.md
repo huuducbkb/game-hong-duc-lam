@@ -4,6 +4,15 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-12** (ảnh cảnh hết mờ: hiện bản nhỏ rồi thay bản gốc · `nho/` đồng bộ + `?v=` chống cache · Xưởng hết treo ⏳, chọn lại được ảnh · màn Vào game có hiệu ứng Cách 1 · Xưởng nhớ ảnh đang chờ · tự báo khi ảnh vào game · prompt bán thực tế · sự cố Pages)
 
+## ✅ XONG 2026-12-12 — Thay 3 ảnh gốc màn chiến đấu
+
+- [x] Khung `chien_dau_khung.jpg` 672×1451, 2 avatar 864×1152 nền trong suốt (ảnh gốc
+      tải từ Drive — bản đính kèm trong chat chỉ là ảnh thu nhỏ).
+- [x] Tạo lại ảnh nhỏ + dấu `?v=` (`v=a268ba6ac5`), `--kiem-tra` 0 chỗ lệch.
+- [x] CSS `.f-ava img` → `object-fit: cover; object-position: 50% 18%`.
+- **Lệnh đo:** `node game/_test_engine.js` · `python3 game/_test_api.py` ·
+      `python3 tools/dong_bo_du_lieu.py --check` · `python3 tools/tao_anh_nho.py --kiem-tra`
+
 ## ✅ XONG 2026-12-12 — Trả avatar về thẻ, sàn Bát Quái chỉ còn ảnh nền
 
 - [x] Khôi phục `.f-ava` trong 2 thẻ: Avatar + Tên + Cảnh giới + 3 thanh.

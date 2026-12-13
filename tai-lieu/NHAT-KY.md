@@ -6,6 +6,22 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-12 · Thay 3 ảnh gốc màn chiến đấu + avatar cắt `cover`
+
+- Nhận 3 ảnh gốc qua link Google Drive (bản đính kèm trong chat chỉ là ảnh thu nhỏ
+  237×512 / 384×512, không dùng được), thay đúng chỗ:
+  - `docs/assets/ui/chien_dau_khung.jpg` — khung mới 672×1451.
+  - `docs/assets/scene/nv_nguoi_choi_tran.png` — avatar Hồng Đức Lâm 864×1152, nền trong suốt.
+  - `docs/assets/scene/nv_ta_tu_cam_dau.png` — avatar Tà tu cầm đầu 864×1152, nền trong suốt.
+- `tools/tao_anh_nho.py`: tạo lại 2 ảnh nhỏ (74 giữ nguyên), dấu phiên bản
+  `v=a268ba6ac5`; `--kiem-tra` báo 0 chỗ lệch / 76 ảnh gốc.
+- CSS `.tran-board .f-ava img`: `object-fit: contain; object-position: center bottom`
+  → `cover` + `50% 18%`. Khung avatar trong thẻ ≈ 73×100 (tỉ lệ 0,73) gần đúng tỉ lệ
+  ảnh 864×1152 (0,75) nên gần như không cắt; điểm neo 18% giữ mặt nhân vật ở nửa trên.
+- Vẫn giữ việc `.sprite.mc` / `.sprite.en` không có `<img>` (sàn Bát Quái do ảnh nền vẽ).
+- Ảnh chụp màn hình: 2 thẻ khớp ô vẽ trên khung mới, avatar hiện rõ, sàn chỉ còn 2 nhân
+  vật của ảnh nền.
+
 ## 2026-12-12 · Trả avatar về thẻ, bỏ ảnh nhân vật ở sàn Bát Quái
 
 - Khôi phục `.f-ava` trong `.f-card.mc` / `.f-card.en`: thẻ đầu màn lại đủ
