@@ -721,7 +721,7 @@
           "chu": "Tiếp tục khổ tu những đêm sau",
           "den": "c1_p11b",
           "hieu_ung": {
-            "tu_vi": 30,
+            "tu_vi": 930,
             "ky_nang": [
               "Hợp Hoan hô hấp pháp"
             ]
@@ -750,7 +750,7 @@
           "chu": "Đêm sau lại tiếp tục",
           "den": "c1_p11c",
           "hieu_ung": {
-            "tu_vi": 30
+            "tu_vi": 930
           }
         }
       ],
@@ -776,7 +776,7 @@
           "chu": "Tiếp tục khổ tu bằng sức mình",
           "den": "c1_p12",
           "hieu_ung": {
-            "tu_vi": 30
+            "tu_vi": 930
           }
         }
       ],
@@ -960,7 +960,7 @@
           "chu": "Nấp vào bóng tối, chờ trận lắng",
           "den": "c1_p16",
           "hieu_ung": {
-            "tu_vi": 8
+            "tu_vi": 250
           }
         }
       ],

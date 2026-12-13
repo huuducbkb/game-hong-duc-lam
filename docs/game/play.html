@@ -1468,6 +1468,10 @@ body{
       <h3>Thân phận</h3>
       <div class="sys-row"><span class="k">Xuất thân</span><span class="v" id="dXuatThan">—</span></div>
       <div class="sys-row"><span class="k">Cảnh giới</span><span class="v" id="dCanhGioi2">—</span></div>
+      <div class="sys-row"><span class="k">Tuổi</span><span class="v" id="dTuoi">—</span></div>
+      <div class="sys-row"><span class="k">Thọ nguyên</span><span class="v" id="dThoNguyen">—</span></div>
+      <div class="sys-row"><span class="k">Tu hành</span><span class="v" id="dTuHanh">—</span></div>
+      <div class="sys-row" id="dCanhBaoTho" style="display:none"><span class="k">⚠</span><span class="v" id="dCanhBaoThoNoi" style="color:#e0533d">—</span></div>
       <div class="sys-row"><span class="k">Thần niệm</span><span class="v" id="dThanNiem">—</span></div>
       <div class="sys-row"><span class="k">Tấn công</span><span class="v" id="dTanCong">—</span></div>
       <div class="sys-row"><span class="k">Phòng thủ</span><span class="v" id="dPhongThu">—</span></div>
@@ -1651,10 +1655,29 @@ body{
     </div>
     <div class="tl-ngay">
       <div class="so" id="tlNgay">—</div>
-      <div class="nhan">ngày còn</div>
+      <div class="nhan" id="tlNgayNhan">tuổi / thọ</div>
     </div>
   </div>
   <div class="tl-than" id="tlThan"></div>
+</div>
+
+<!-- MÀN TỌA HÓA: hết thọ nguyên mà chưa Trúc Cơ. Xoá bản lưu, chơi lại từ đầu. -->
+<div class="tuluyen" id="tuVong" role="dialog" aria-modal="true" aria-label="Tọa hóa">
+  <div class="tl-dau">
+    <div>
+      <div class="ten" id="tuVongTen">—</div>
+      <div class="gioi">Thọ nguyên đã cạn</div>
+    </div>
+    <div class="tl-ngay">
+      <div class="so" id="tuVongTuoi">—</div>
+      <div class="nhan">tuổi</div>
+    </div>
+  </div>
+  <div class="tl-than">
+    <div class="tl-o"><div class="tl-nhat" id="tuVongKe">—</div></div>
+    <div class="tl-loi">Bản lưu đã bị xoá — không thể quay lại. Muốn đi tiếp thì phải nhập đạo từ đầu.</div>
+    <button class="tl-nut chinh" id="tuVongChoiLai">Chơi lại từ đầu</button>
+  </div>
 </div>
 
 <!-- MÀN PHẦN THƯỞNG ẨN: chỉ tiêu đề + trạng thái, nội dung để trống -->
@@ -3754,7 +3777,20 @@ function tlHienTran(kq) {
   capNhatTrangThai(kq.trang_thai);
 }
 
+function hienTuVong(kq) {
+  // Chết thật: xoá bản lưu ngay, không để người chơi nạp lại rồi lách chết.
+  autoDung("");
+  xoaPhien();
+  const ten = $("#tuVongTen"), tuoi = $("#tuVongTuoi"), ke = $("#tuVongKe");
+  if (ten) ten.textContent = (kq.trang_thai && kq.trang_thai.ten_nhan_vat) || "—";
+  if (tuoi) tuoi.textContent = (kq.tuoi ?? 120) + " tuổi";
+  if (ke) ke.textContent = kq.ke || "Thọ nguyên đã cạn.";
+  const e = $("#tuVong");
+  if (e) e.classList.add("on");
+}
+
 function hienThi(kq) {
+  if (kq && kq.chet) { hienTuVong(kq); return; }
   if (typeof xoaBaoDangKe === "function") xoaBaoDangKe();
   if (kq && !kq.loi) keTieng("lat");
   if (kq.loi) {
@@ -3944,7 +3980,9 @@ function capNhatTrangThai(tt) {
   // màn tu luyện rồi mới có số.
   const nutNgay = $("#tlNutNgay");
   if (nutNgay && st && st.tu_luyen) {
-    nutNgay.textContent = st.tu_luyen.ngay_con + "/" + Engine.NGAY_MOI_CHUONG + " ngày";
+    const tuoi = Math.floor(st.tuoi || 0);
+    const conLai = Math.max(0, Math.floor(st.tho_nguyen - tuoi));
+    nutNgay.textContent = "Tuổi " + tuoi + " · còn " + conLai + " năm";
   }
   // Động phủ chỉ mở từ đoạn truyện mà cốt truyện cho phép cày. Khoá nút cho khớp
   // với `vao_dong`, không thì người chơi bấm rồi mới biết là chưa tới lúc.
@@ -3971,6 +4009,17 @@ function capNhatTrangThai(tt) {
   $("#dTen").textContent = tt.ten_nhan_vat;
   $("#dCanhGioi").textContent = tt.canh_gioi;
   $("#dCanhGioi2").textContent = tt.canh_gioi;
+  const ngayTu = Math.round(tt.ngay_da_dung || 0);
+  $("#dTuoi").textContent = (tt.tuoi ?? 16) + " tuổi";
+  $("#dThoNguyen").textContent = (tt.tho_nguyen ?? 120) + " năm";
+  $("#dTuHanh").textContent = Math.floor(ngayTu / 360) + " năm " +
+    Math.floor((ngayTu % 360) / 30) + " tháng " + (ngayTu % 30) + " ngày";
+  const hopCanhBao = $("#dCanhBaoTho");
+  if (hopCanhBao) {
+    hopCanhBao.style.display = tt.canh_bao_tho ? "" : "none";
+    const o = $("#dCanhBaoThoNoi");
+    if (o) o.textContent = "Chỉ còn " + (tt.nam_con ?? 0).toFixed(1) + " năm thọ nguyên — phải đột phá Trúc Cơ!";
+  }
   $("#dXuatThan").textContent = tt.xuat_than;
   $("#dThanNiem").textContent = tt.than_niem;
   $("#dTanCong").textContent = tt.tan_cong;
@@ -4501,9 +4550,9 @@ function tlNap() {
   $("#tlTen").textContent = st.ten_nhan_vat;
   $("#tlGioi").textContent = v.chi_so.canh_gioi +
     (v.chi_so.tran ? " · trần chương: " + v.chi_so.tran : "");
-  $("#tlNgay").textContent = v.chi_so.ngay_con;
-  const n = $("#tlNutNgay");
-  if (n) n.textContent = v.chi_so.ngay_con + "/" + Engine.NGAY_MOI_CHUONG + " ngày";
+  $("#tlNgay").textContent = v.chi_so.tuoi + "/" + v.chi_so.tho_nguyen;
+  const nhanNgay = $("#tlNgayNhan");
+  if (nhanNgay) nhanNgay.textContent = "tuổi / thọ";
   tlVe(v);
 }
 
@@ -4538,30 +4587,32 @@ function tlVe(v) {
     '<div><div class="nhan">Tấn công</div><div class="so">' + c.tan_cong + "</div></div>" +
     "</div>";
 
-  if (c.ngay_con <= 0) {
-    // Nút sang chương trước đây chỉ nằm ở màn truyện. Người chơi ở trong động phủ
-    // thấy "hết ngày" mà không có nút nào bấm — tưởng kẹt vĩnh viễn, dù ngày chỉ
-    // hồi khi sang chương. Nên đặt nút ngay đây.
-    //
-    // Nhưng sang chương là chuyện của CỐT TRUYỆN, không phải của ngày: hết ngày
-    // giữa truyện mà bấm được thì mất phần còn lại của chương, không có đường về.
-    // Nên nút hiện luôn nhưng mờ khi chưa hết chương, kèm lý do — cùng kiểu với
-    // nút "Chương N — chưa mở" ở màn kết.
-    const xongChuong = !!c.ket_thuc;
+  // Tuổi / thọ nguyên: hiện ngay trên đầu màn, đỏ khi còn <= 3 năm.
+  const tth = c.thoi_gian_tu_hanh || { nam: 0, thang: 0, ngay: 0 };
+  h += '<div class="tl-o"><div class="top"><span class="k">Tuổi / Thọ nguyên</span>' +
+    '<span class="v">' + c.tuoi + " / " + c.tho_nguyen + " năm</span></div>" +
+    '<div style="font-size:11px;color:var(--ink-faint);text-align:center">' +
+    "Tu hành " + tth.nam + " năm " + tth.thang + " tháng " + tth.ngay + " ngày · còn " +
+    (c.nam_con ?? 0).toFixed(1) + " năm thọ</div></div>";
+  if (c.canh_bao_tho) {
+    h += '<div class="tl-loi">⚠ Chỉ còn ' + (c.nam_con ?? 0).toFixed(1) +
+      " năm thọ nguyên. Hết 120 tuổi mà chưa Trúc Cơ là TỌA HÓA — mất sạch bản lưu.</div>";
+  }
+
+  // Bế quan: đả tọa liên tục, tự dừng khi chạm trần chương hoặc sắp cạn thọ.
+  h += '<div class="tl-o"><div class="top"><span class="k">Bế quan</span>' +
+    '<span class="v">' + Engine.TL_TU_VI_DA_TOA + " tu vi/ngày</span></div>" +
+    '<div class="tl-dong">';
+  for (const [so, ten] of [[1, "1 ngày"], [30, "1 tháng"], [180, "Nửa năm"], [360, "1 năm"]]) {
+    h += '<button class="tl-chip" data-be-quan="' + so + '"' +
+      (c.chet ? " disabled" : "") + ">" + ten + "</button>";
+  }
+  h += "</div></div>";
+
+  if (c.ket_thuc) {
     const soSau = c.chuong_sau || ((st.chuong || 1) + 1);
-    h += xongChuong
-      ? '<div class="tl-het">Hết ngày của chương này. Ngày mới chỉ cấp khi sang ' +
-        "chương sau — bấm nút dưới để sang.</div>"
-      : '<div class="tl-het">Hết ngày của chương này. Ngày mới chỉ cấp khi sang ' +
-        "chương sau, mà chương này chưa khép lại — cứ đi tiếp cốt truyện, " +
-        "hết chương rồi nút dưới mới bấm được.</div>";
-    h += '<button class="tl-nut chinh" id="tlSangChuong"' +
-      (xongChuong ? "" : " disabled") + ">" +
-      (xongChuong
-        ? "Sang chương " + soSau + " — nhận " + Engine.NGAY_MOI_CHUONG + " ngày mới"
-        : "Sang chương " + soSau + " — chưa hết chương" +
-          '<small style="color:var(--ink-faint)"> (đi hết cốt truyện trước)</small>') +
-      "</button>";
+    h += '<button class="tl-nut chinh" id="tlSangChuong">Sang chương ' + soSau +
+      (c.chuong_sau_mo ? "" : " — chưa mở") + "</button>";
   }
 
   for (const vc of v.viec) {
@@ -4589,6 +4640,9 @@ function tlVe(v) {
   tlGanSangChuong();
   document.querySelectorAll("#tlThan .tl-viec").forEach(b => {
     b.onclick = () => tlLam(b.dataset.viec);
+  });
+  document.querySelectorAll("#tlThan [data-be-quan]").forEach(b => {
+    b.onclick = () => tlLam("be_quan:" + b.dataset.beQuan);
   });
 }
 
@@ -4621,7 +4675,8 @@ function tlManSan() {
       esc(tr.bac) + " · rơi " + esc(tr.vat) + " ×" + tr.so_vat + "</div></div>" +
       
       // Đang bị thương thì không hiện nút Đánh — bấm vào chỉ ra lỗi, vô nghĩa.
-      (biThuong ? "" : '<button class="tl-nut chinh" id="tlDanh">Đánh (2 ngày)</button>') +
+      (biThuong ? "" : '<button class="tl-nut chinh" id="tlDanh">Đánh (' +
+        Engine.TL_VIEC.san.ngay + " ngày)</button>") +
       '<button class="tl-nut" id="tlDoiThu">Đổi con khác (không tốn ngày)</button>';
   }
   const dsThua = (st.tu_luyen && st.tu_luyen.da_thua) || [];
@@ -4630,7 +4685,26 @@ function tlManSan() {
     ghiThua = '<div class="tl-nhat"><div>Đã thua: ' + dsThua.length +
       " con — chúng không xuất hiện lại cho tới khi ngươi thắng được.</div></div>";
   }
-  return dau + ghiThua + '<div id="tlTran">' + tlKqHtml + "</div>" + (t.loi || biThuong ? "" : tlKhoiTrangBi()) +
+  const chon = (k, nhan) => '<label class="tl-chip" style="gap:6px">' +
+    '<input type="checkbox" data-auto-tc="' + k + '"' + (autoTc[k] ? " checked" : "") + "> " +
+    nhan + "</label>";
+  const auto = '<div class="tl-o"><div class="top"><span class="k">Auto săn</span>' +
+    '<span class="v">' + (autoDangChay ? "đang chạy" : "tắt") + "</span></div>" +
+    '<div class="tl-dong">' +
+    [20, 50, 100].map(n => '<button class="tl-chip" data-auto="' + n + '">' + n + " trận</button>").join("") +
+    '<button class="tl-chip" data-auto="0">Treo liên tục</button></div>' +
+    '<div class="tl-dong">' + chon("bo_qua_tinh_anh", "Bỏ qua Tinh Anh") +
+    chon("bo_qua_yeu_vuong", "Bỏ qua Yêu Vương") +
+    chon("tu_nghi", "Tự nghỉ hồi sức") + "</div>" +
+    '<div class="tl-nhat" id="autoLog" style="max-height:180px;overflow:auto">' +
+    (autoLog.length ? autoLog.map(t => "<div>" + esc(t) + "</div>").join("") :
+      '<div style="color:var(--ink-faint)">Chưa chạy. Mỗi trận ~1 giây; gặp quái bị bỏ qua thì lẩn tránh, tốn nửa ngày.</div>') +
+    "</div>" +
+    (autoDangChay ? '<button class="tl-nut" id="autoDung">Dừng Auto</button>' : "") +
+    "</div>";
+
+  return dau + ghiThua + '<div id="tlTran">' + tlKqHtml + "</div>" +
+    (t.loi || biThuong ? "" : tlKhoiTrangBi()) + auto +
     '<button class="tl-nut" id="tlQuay">← Quay lại động phủ</button>';
 }
 
@@ -4754,8 +4828,61 @@ function tlGanTrangBi() {
   });
 }
 
+// ---------------------------------------------------------------- Auto săn
+// UI chỉ đếm nhịp; luật nằm trong Engine.tl_auto_buoc (bỏ qua / nghỉ / chốt 3 năm).
+let autoDangChay = false;
+let autoHen = null;
+let autoDaChay = 0;
+let autoGoi = 0;            // 0 = treo liên tục
+let autoLog = [];
+let autoTc = { bo_qua_tinh_anh: false, bo_qua_yeu_vuong: false, tu_nghi: false };
+
+function autoThemLog(ds) {
+  for (const t of ds || []) autoLog.unshift(t);
+  if (autoLog.length > 60) autoLog = autoLog.slice(0, 60);
+}
+
+function autoDung(lyDo) {
+  autoDangChay = false;
+  if (autoHen) { clearTimeout(autoHen); autoHen = null; }
+  if (lyDo) autoThemLog("■ Dừng: " + lyDo);
+  tlCapNhat();
+  tlNap();
+}
+
+function autoBatDau(soTran) {
+  if (!st || autoDangChay) return;
+  autoDangChay = true;
+  autoDaChay = 0;
+  autoGoi = soTran || 0;
+  autoLog = [];
+  autoThemLog(autoGoi ? ("▶ Auto " + autoGoi + " trận") : "▶ Treo liên tục");
+  tlNap();
+  autoHen = setTimeout(autoBuoc, 400);
+}
+
+function autoBuoc() {
+  if (!autoDangChay || !st) return;
+  const r = Engine.tl_auto_buoc(st, autoTc);
+  autoThemLog(r.dong || []);
+  if (r.dung) { autoDung(r.ly_do); return; }
+  autoDaChay += 1;
+  tlCapNhat();
+  if (autoGoi > 0 && autoDaChay >= autoGoi) { autoDung("Đủ " + autoGoi + " trận"); return; }
+  if (st.chet) { autoDung("Đã tọa hóa"); return; }
+  tlNap();
+  autoHen = setTimeout(autoBuoc, 1100);
+}
+
 function tlGanSan() {
   tlGanTrangBi();
+  document.querySelectorAll("#tlThan [data-auto]").forEach(b => {
+    b.onclick = () => autoBatDau(parseInt(b.dataset.auto, 10) || 0);
+  });
+  document.querySelectorAll("#tlThan [data-auto-tc]").forEach(o => {
+    o.onchange = () => { autoTc[o.dataset.autoTc] = !!o.checked; };
+  });
+  gan("#autoDung", "onclick", () => autoDung("người chơi bấm dừng"));
   gan("#tlQuay", "onclick", () => { tlManCon = null; tlKqHtml = ""; tlNap(); });
   // "Đổi con khác": chọn lại mục tiêu, không tốn ngày, để không phải đánh con
   // mình chắc chắn thua.
@@ -4780,7 +4907,9 @@ function tlGanSan() {
     if (k.buff_da_dung) tlBuffChon = null;
     tlKqHtml = '<div class="tl-kq">' + k.dong.map(t => "<div>" + esc(t) + "</div>").join("") +
       tlThongBao(k.thong_bao) + "</div>";
-    tlCapNhat(); tlNap();
+    tlCapNhat();
+    if (st.chet) { tlDong(); hienTuVong(Engine.goi_y_hien_tai(st)); return; }
+    tlNap();
   });
 }
 
@@ -5022,9 +5151,12 @@ function tlLam(ma) {
   let r = null;
   if (ma === "da_toa") r = Engine.tl_da_toa(st);
   else if (ma === "nghi") r = Engine.tl_nghi(st);
+  else if (ma.indexOf("be_quan:") === 0) r = Engine.tl_be_quan(st, parseInt(ma.split(":")[1], 10));
   if (!r) return;
   if (r.loi) { tlManCon = null; tlNap(); return; }
-  tlCapNhat(); tlNap();
+  tlCapNhat();
+  if (st.chet) { tlDong(); hienTuVong(Engine.goi_y_hien_tai(st)); return; }
+  tlNap();
   const o = $("#tlThan");
   const hop = document.createElement("div");
   hop.className = "tl-kq";
@@ -5086,6 +5218,10 @@ function tlCapNhat() {
 }
 
 gan("#moTuLuyen", "onclick", tlMo);
+gan("#tuVongChoiLai", "onclick", () => {
+  xoaPhien();
+  try { location.reload(); } catch (e) { location.href = location.href; }
+});
 
 function ptAnMo() {
   if (!st) return;

@@ -1145,14 +1145,24 @@ for _so in [x for x in (1, 2) if co_chuong_du(x)]:
               [_kq.get("thua"), _kq.get("chuong_sau"), len(_kq.get("lua_chon") or [])],
               [True, None, 0])
 
-print("\n=== TL. Tu luyện: ngân sách ngày dùng chung, trần cảnh giới, cổng boss ===")
+print("\n=== TL. Tu luyện: tuổi/thọ nguyên, trần cảnh giới, cổng boss ===")
+# Không còn trần 60 ngày: thời gian chỉ còn ý nghĩa TUỔI. Các bài cũ vốn cày
+# "hết 60 ngày/chương" — nay quy ước mỗi ván test cày đúng 60 ngày.
+_NGAY_VAN = 60
+
+def _ngay_da(s):
+    return int(round(s["tu_luyen"]["ngay_da_dung"]))
+
+def _con_ngay(s):
+    return _NGAY_VAN - _ngay_da(s)
 _o = mk()
 _ten = "Kiểm Tu Luyện"
 _r = call(_o, "/api/new", {"ten": _ten, "xuat_than": "môn phái", "nhom": "mon_phai", "ke_ai": False})
 check("tạo phiên cho tu luyện", "phien" in _r, True)
 
 _r = call(_o, "/api/tu_luyen", {"hanh": "xem"})
-check("xem động phủ: 60 ngày", _r["chi_so"]["ngay_con"], 60)
+check("xem động phủ: tuổi khởi đầu 16", _r["chi_so"]["tuoi"], 16)
+check("xem động phủ: thọ nguyên 120 năm", _r["chi_so"]["tho_nguyen"], 120)
 check("xem động phủ: đủ 4 việc", [v["ma"] for v in _r["viec"]],
       ["da_toa", "san", "luyen_dan", "cho"])
 
@@ -1176,20 +1186,20 @@ check("tới c2_p01: động phủ MỞ", True, _r.get("ok"))
 
 _r = call(_o, "/api/tu_luyen", {"hanh": "da_toa"})
 check("đả tọa: 1 lượt xong", _r.get("ok"), True)
-check("đả tọa: còn 59 ngày", _r["chi_so"]["ngay_con"], 59)
+check("đả tọa: đúng 1 ngày trôi", round(_r["chi_so"]["ngay_da_dung"]), 1)
 
 # Ngân sách cách A: ra rồi vào lại, số ngày phải y nguyên.
 call(_o, "/api/tu_luyen", {"hanh": "ra"})
 call(_o, "/api/tu_luyen", {"hanh": "vao"})
 _r = call(_o, "/api/tu_luyen", {"hanh": "xem"})
-check("ra vào lại KHÔNG cấp lại ngày", _r["chi_so"]["ngay_con"], 59)
+check("ra vào lại KHÔNG cấp lại ngày", round(_r["chi_so"]["ngay_da_dung"]), 1)
 
 _r = call(_o, "/api/tu_luyen", {"hanh": "cong_thuc"})
 check("có danh sách công thức", len(_r["ds"]) >= 1, True)
 _m = call(_o, "/api/tu_luyen", {"hanh": "luyen_dan", "ma": "tu_khi_dan"})
 check("luyện đan thiếu nguyên liệu: bị chặn", "loi" in _m, True)
-check("luyện đan hỏng: KHÔNG trừ ngày", call(_o, "/api/tu_luyen",
-      {"hanh": "xem"})["chi_so"]["ngay_con"], 59)
+check("luyện đan hỏng: KHÔNG trừ ngày", round(call(_o, "/api/tu_luyen",
+      {"hanh": "xem"})["chi_so"]["ngay_da_dung"]), 1)
 
 _r = call(_o, "/api/tu_luyen", {"hanh": "cho"})
 check("có danh sách hàng", len(_r["ds"]) >= 1, True)
@@ -1198,8 +1208,8 @@ check("mua món không bán: bị chặn", "loi" in _m, True)
 
 _r = call(_o, "/api/tu_luyen", {"hanh": "dau"})
 check("xem trận: có tỉ lệ thắng", "tran" in _r, True)
-check("xem trận: không trừ ngày", call(_o, "/api/tu_luyen",
-      {"hanh": "xem"})["chi_so"]["ngay_con"], 59)
+check("xem trận: không trừ ngày", round(call(_o, "/api/tu_luyen",
+      {"hanh": "xem"})["chi_so"]["ngay_da_dung"]), 1)
 
 _r = call(_o, "/api/tu_luyen", {"hanh": "khong_ton_tai"})
 check("hành động lạ: bị chặn", _r.get("_http"), 400)
@@ -1226,9 +1236,9 @@ for _v in range(10):
         _sau = _E.tl_dau(_sk)
         if _sau.get("loi") is None and _sau["tran"]["ma"] == _x["tran"]["ma"]:
             _vp += 1
-    while (_sk["chi_so"]["sinh_luc"]["hien"]
-           <= _sk["chi_so"]["sinh_luc"]["max"] * 0.35
-           and _sk["tu_luyen"]["ngay_con"] > 0):
+    for _nghi in range(20):
+        if _sk["chi_so"]["sinh_luc"]["hien"] > _sk["chi_so"]["sinh_luc"]["max"] * 0.35:
+            break
         _E.tl_nghi(_sk)
 check("thua xong KHÔNG gặp lại đúng con đó", _vp, 0)
 
@@ -1264,10 +1274,15 @@ check("bị thương: chặn ĐÁNH", _E.tl_danh(_sbt).get("loi") is not None, T
 print("\n=== TL1c. Chống bế tắc: tu vi và sinh lực đã đủ để thoát (người dùng chọn B) ===")
 _dt = _E.trang_thai_moi("DaToa2", "môn phái", "mon_phai")
 _dt["chuong"] = 2
-while _dt["tu_luyen"]["ngay_con"] > 0:
+_moc_tang6 = None
+for _i in range(4000):
     _E.tl_da_toa(_dt)
-check("đả tọa cả 60 ngày LÊN ĐƯỢC tầng 6", _dt["canh_gioi"], "Luyện Khí tầng 6")
-check("đả tọa 60 ngày: tu vi 445/445", (_dt["tu_vi"]["hien"], _dt["tu_vi"]["max"]), (445, 445))
+    if _dt["canh_gioi"] == "Luyện Khí tầng 6" and _moc_tang6 is None:
+        _moc_tang6 = _ngay_da(_dt)
+        break
+check("đả tọa chay LÊN ĐƯỢC tầng 6", _dt["canh_gioi"], "Luyện Khí tầng 6")
+check("lên tầng 6 mất ~3350 ngày (~9,3 năm)", 3340 <= (_moc_tang6 or 0) <= 3360, True)
+check("tầng 6 cần 15525 tu vi", _dt["tu_vi"]["max"], 15525)
 
 _tong = 0
 for _i in range(30):
@@ -1308,32 +1323,34 @@ check("đổi con không lặp lại con vừa xem", _lap, 0)
 _b = _E.trang_thai_moi("BanHang", "môn phái", "mon_phai")
 _b["chuong"] = 2
 _mo_dong(_b)
-_b["tui_do"].append({"ten": "Nanh sói", "so": 3})
+_b["tui_do"].append({"ten": "Nanh sói", "so": 12})
 _bd = _E.tl_ban_duoc(_b)
-check("chợ thấy Nanh sói để bán", any(v["ten"] == "Nanh sói" and v["so"] == 3 for v in _bd), True)
+check("chợ thấy Nanh sói để bán", any(v["ten"] == "Nanh sói" and v["so"] == 12 for v in _bd), True)
 check("chợ KHÔNG thu bạc", any(v["ten"] == "Bạc vụn" for v in _bd), False)
 _tr = _b["linh_thach"]
-_ngay_cho = _b["tu_luyen"]["ngay_con"]
-_r = _E.tl_ban(_b, "Nanh sói", 2)
-check("bán ở chợ không tốn ngày", _b["tu_luyen"]["ngay_con"], _ngay_cho)
-check("chương 2 bán 2 nanh sói được +2 linh thạch", _b["linh_thach"] - _tr, 2)
-check("bán xong túi còn 1 nanh sói", _E._tl_co(_b, "Nanh sói"), 1)
+_ngay_cho = _ngay_da(_b)
+_r = _E.tl_ban(_b, "Nanh sói", 10)
+check("bán ở chợ không tốn ngày", _ngay_da(_b), _ngay_cho)
+check("chương 2 bán 10 nanh sói được +1 linh thạch", _b["linh_thach"] - _tr, 1)
+check("bán xong túi còn 2 nanh sói", _E._tl_co(_b, "Nanh sói"), 2)
+check("bán lẻ nguyên liệu bị chặn (lô 10)",
+      bool(_E.tl_ban(_b, "Nanh sói", 1).get("loi")), True)
 check("bán xong báo thông báo", "Nanh sói" in " ".join(_r["thong_bao"]), True)
 _b["bac"] = 999
-_ngay_mua = _b["tu_luyen"]["ngay_con"]
+_ngay_mua = _ngay_da(_b)
 _mua = _E.tl_mua(_b, "com_nam")
-check("mua ở chợ không tốn ngày", _b["tu_luyen"]["ngay_con"], _ngay_mua)
+check("mua ở chợ không tốn ngày", _ngay_da(_b), _ngay_mua)
 check("mua ở chợ thành công", bool(_mua.get("ok")), True)
 check("bán thứ không có thì báo lỗi", bool(_E.tl_ban(_b, "Vũ khí thần", 1).get("loi")), True)
 
-# Lỗi 3: hết 30 ngày là hết vĩnh viễn ở màn tu luyện, không có nút sang chương.
+# Không còn "hết ngày": chỉ cái chết mới chặn tu luyện.
 _h = _E.trang_thai_moi("HetNgay", "môn phái", "mon_phai")
 _h["chuong"] = 1
 _mo_dong(_h)
-while _h["tu_luyen"]["ngay_con"] > 0:
+for _i in range(60):
     _E.tl_da_toa(_h)
-check("dùng hết ngày thì còn 0", _h["tu_luyen"]["ngay_con"], 0)
-check("hết ngày thì đả tọa bị chặn", bool(_E.tl_da_toa(_h).get("loi")), True)
+check("cày 60 ngày vẫn tu luyện tiếp được", _E.tl_da_toa(_h).get("ok"), True)
+check("ngày còn lại luôn dương (không còn trần)", _h["tu_luyen"]["ngay_con"] > 0, True)
 # Hết ngày KHÔNG đủ để sang chương — phải hết cốt truyện (xem mục TL9).
 check("hết ngày giữa truyện thì KHÔNG sang được chương",
       _E.sang_chuong(_h).get("loi"),
@@ -1343,8 +1360,10 @@ if not co_chuong(2):
     bo_qua("sang chương cấp lại 30 ngày")
 else:
     _h["ket_thuc"] = True
+    _ngay_truoc = _ngay_da(_h)
     _E.sang_chuong(_h)
-    check("sang chương cấp lại 60 ngày", _h["tu_luyen"]["ngay_con"], 60)
+    check("sang chương KHÔNG cấp lại ngày (thời gian liên tục)",
+          _ngay_da(_h), _ngay_truoc)
 
 # Giao diện khoá nút "Sang chương" kèm lý do, nên trạng thái tu luyện phải nói
 # được chương đã khép lại chưa và chương kế là số mấy.
@@ -1370,18 +1389,14 @@ def _san_thuan(_ten, _chuong=1):
     _s = _E.trang_thai_moi(_ten, "môn phái", "mon_phai")
     _s["chuong"] = _chuong
     _mo_dong(_s)
-    while _s["tu_luyen"]["ngay_con"] > 0:
+    for _i in range(_NGAY_VAN * 2):
+        if _con_ngay(_s) <= 0:
+            break
         _sl = _s["chi_so"]["sinh_luc"]
-        if _sl["hien"] <= _sl["max"] * 0.35 and _s["tu_luyen"]["ngay_con"] >= 1:
+        if _sl["hien"] <= _sl["max"] * 0.35:
             _E.tl_nghi(_s)
             continue
-        if _s["tu_luyen"]["ngay_con"] >= 2:
-            _E.tl_danh(_s)
-            continue
-        if _s["tu_luyen"]["ngay_con"] >= 1:
-            _E.tl_nghi(_s)
-            continue
-        break
+        _E.tl_danh(_s)
     return _s
 
 # Chương 1: 30 ngày săn thuần phải lên được tầng, nhưng KHÔNG vượt trần chương.
@@ -1408,10 +1423,11 @@ check("chương 2 không có trần riêng: dùng trần chương",
 _mp = _E.trang_thai_moi("MonPhai", "môn phái", "mon_phai")
 _mp["doan_hien_tai"] = "c1_p13"
 _mp["mo_tu_luyen"] = True
+_mp["tu_vi"]["hien"] = _E.TL_TU_VI_CAN[0] - 10   # sát mốc tầng 2
 _E.vao_dong(_mp)
-while _mp["tu_luyen"]["ngay_con"] > 0:
+for _i in range(_NGAY_VAN):
     _E.tl_da_toa(_mp)
-check("nhánh mon_phai cày hết ngày: vẫn tầng 2", _mp["canh_gioi"], "Luyện Khí tầng 2")
+check("nhánh mon_phai cày 60 ngày: vẫn tầng 2", _mp["canh_gioi"], "Luyện Khí tầng 2")
 
 print("\n=== TL0. Cổng mở động phủ theo cốt truyện (chỉ Chương 2) ===")
 check("đả tọa tốn 1 ngày", _E.TL_VIEC["da_toa"]["ngay"], 1)
@@ -1506,9 +1522,9 @@ for _i in range(40):
     _r_thua = _E.tl_danh(_t)
     if not _r_thua.get("thang"):
         break
-check("thua vẫn được tu vi", _t["tu_vi"]["hien"] >= _TV_TRUOC, True)
-check("thua có báo tu vi trong dòng kể", any("tu vi" in d for d in _r_thua["dong"]), True)
-check("hằng số tu vi khi thua là 7", _E.TL_TU_VI_THUA, 7)
+check("thua KHÔNG được tu vi an ủi", _t["tu_vi"]["hien"] <= _TV_TRUOC, True)
+check("thua báo mất sinh lực", any("THUA" in d and "sinh lực" in d for d in _r_thua["dong"]), True)
+check("thua mất 18% sinh lực tối đa", _E.TL_TU_VI_THUA, 0)
 
 print("\n=== TL2. Bản Python và bản JS phải ra CÙNG dãy số ngẫu nhiên ===")
 # Nếu hai bản lệch nhau, người chơi thấy kết quả khác nhau tuỳ chơi web hay
@@ -1538,8 +1554,7 @@ try:
     _s = _E.trang_thai_moi("Trần", "môn phái", "mon_phai")
     _s["chuong"] = 2
     _s["canh_gioi"] = "Luyện Khí tầng 6"
-    _s["tu_vi"] = {"hien": 130, "max": 135}
-    _s["tu_luyen"]["ngay_con"] = 999
+    _s["tu_vi"] = {"hien": 15525, "max": 15525}
     for _ in range(200):
         _E.tl_da_toa(_s)
     check("chương 2: cày 200 lần dừng ở tầng 6", _s["canh_gioi"], "Luyện Khí tầng 6")
@@ -1557,12 +1572,14 @@ print("\n=== TL4. Sang chương: cấp lại ngày, nhưng không lặp dãy ng�
 try:
     from game import engine as _E
     _s = _E.trang_thai_moi("Sang", "môn phái", "mon_phai")
-    _s["tu_luyen"]["ngay_con"] = 2
     _s["tu_luyen"]["ngay_da_dung"] = 28
+    _s["tuoi"] = 16 + 28 / 360
     _s["ket_thuc"] = True
     _E.sang_chuong(_s, 2)
-    check("sang chương: cấp lại 60 ngày", _s["tu_luyen"]["ngay_con"], 60)
-    check("sang chương: giữ ngày đã dùng", _s["tu_luyen"]["ngay_da_dung"], 28)
+    check("sang chương: giữ nguyên ngày đã dùng",
+          _s["tu_luyen"]["ngay_da_dung"], 28)
+    check("sang chương: ngày còn lại suy từ tuổi/thọ, không cấp lại",
+          _s["tu_luyen"]["ngay_con"], int(round((120 - _s["tuoi"]) * 360)))
 except ImportError:
     check("nhập được engine Python", False, True)
 
@@ -1830,8 +1847,8 @@ check("chợ mua được pháp bảo đang bày bán", _r.get("ok"), True)
 check("mua xong pháp bảo nằm trong túi", _E._tl_co(_cd7, "Lôi Đình Chùy"), 1)
 check("chợ thu lại pháp bảo (bán được)",
       any(x["ten"] == "Lôi Đình Chùy" for x in _E.tl_ban_duoc(_cd7)), True)
-check("giá bán lại bằng nửa giá chợ",
-      _E.TL_BAN_GIA["Lôi Đình Chùy"], 15)
+check("giá bán lại 22,5% giá chợ (lỗ khi mua đi bán lại)",
+      _E.TL_BAN_GIA["Lôi Đình Chùy"], 7)
 # Chợ phàm nhân / tiểu hội không bày thượng-cực phẩm: phải SĂN mới có.
 check("chương 2 mua được lôi đình chùy thượng phẩm",
       _E.tl_mua(_cd7, "loi_dinh_chuy|thuong").get("ok"), True)
@@ -2031,16 +2048,16 @@ _E._nhan_vat(_d1, {"ten": "Tụ Khí Đan", "so": 1, "pham_chat": "cuc"})
 _ds = {x["pham_chat"]: x for x in _E.tl_dan_uong_duoc(_d1)}
 check("đan: hai phẩm là hai dòng uống riêng", sorted(_ds), ["cuc", "ha"])
 check("đan: hạ phẩm hồi ít hơn cực phẩm",
-      (_ds["ha"]["tu_vi"], _ds["cuc"]["tu_vi"]), (9, 29))
+      (_ds["ha"]["tu_vi"], _ds["cuc"]["tu_vi"]), (250, 850))
 _d1["tu_vi"]["hien"] = 0
 _E.tl_uong(_d1, "Tụ Khí Đan")
-check("uống mặc định dùng phẩm THẤP trước (giữ đồ quý)", _d1["tu_vi"]["hien"], 9)
+check("uống mặc định dùng phẩm THẤP trước (giữ đồ quý)", _d1["tu_vi"]["hien"], 250)
 check("uống xong còn lại cực phẩm",
       [(v["pham_chat"], v["so"]) for v in _d1["tui_do"] if v["ten"] == "Tụ Khí Đan"],
       [("cuc", 1)])
 _d1["tu_vi"]["hien"] = 0
 _E.tl_uong(_d1, "Tụ Khí Đan", "cuc")
-check("uống chỉ định cực phẩm hồi đúng 29", _d1["tu_vi"]["hien"], 29)
+check("uống chỉ định cực phẩm hồi đúng 850", _d1["tu_vi"]["hien"], 850)
 
 # Phù lục: sát thương theo phẩm, tự chọn tấm mạnh nhất
 _p1 = _E.trang_thai_moi("P1", "môn phái", "mon_phai")
@@ -2153,7 +2170,7 @@ check("Độc Long Châu cực phẩm bạo kích 67",
       _E._chi_so_vat("Độc Long Châu", "cuc")["bao_kich"], 67)
 
 # --- Rơi đồ phải NGẪU NHIÊN, không phải "farm cùng con ra cùng món" ---
-def _farm(_ten, _so=200, _chuong=2):
+def _farm(_ten, _so=1500, _chuong=2):
     _s = _E.trang_thai_moi(_ten, "môn phái", "mon_phai")
     _s["chuong"] = _chuong
     _mo_dong(_s)
@@ -2177,8 +2194,8 @@ def _farm(_ten, _so=200, _chuong=2):
 
 _roi, _lan = _farm("FarmRoi")
 check("yêu vương KHÔNG phải trận nào cũng rơi đồ", len(_roi) < _lan, True)
-check("yêu vương vẫn rơi đồ thường xuyên (trên 40%)",
-      len(_roi) * 100 / max(1, _lan) > 40, True)
+check("yêu vương rơi đồ vừa phải (4%–15%)",
+      4 < len(_roi) * 100 / max(1, _lan) < 15, True)
 check("rơi ra NHIỀU món khác nhau (không lặp một món)",
       len(set(_roi)) >= 8, True)
 check("phẩm chất đồ rơi cũng khác nhau",
@@ -2189,10 +2206,10 @@ check("bảng tỉ lệ rơi có đủ 3 hạng",
       sorted(_E.TL_TI_LE_ROI), ["thuong", "tinh_anh", "yeu_vuong"])
 check("yêu vương rơi nhiều hơn thú thường",
       _E.TL_TI_LE_ROI["yeu_vuong"]["do"] > _E.TL_TI_LE_ROI["thuong"]["do"], True)
-check("đồ rơi phẩm tốt hiếm hơn phẩm thấp",
-      _E.TL_TI_LE_PHAM_ROI[0]["ma"], "ha")
+check("thú thường chỉ rơi hạ phẩm",
+      [x["ma"] for x in _E.TL_PHAM_ROI_THEO_HANG["thuong"]], ["ha"])
 check("cực phẩm rơi hiếm (dưới 10%)",
-      next(x for x in _E.TL_TI_LE_PHAM_ROI if x["ma"] == "cuc")["ti_le"] < 10, True)
+      next(x for x in _E.TL_PHAM_ROI_THEO_HANG["yeu_vuong"] if x["ma"] == "cuc")["ti_le"] < 10, True)
 
 # --- Chợ theo chương: đồ phàm nhân đủ phẩm, đồ tu tiên chỉ phẩm thấp ---
 _cp1 = _E.trang_thai_moi("CT1", "môn phái", "mon_phai")
@@ -2350,7 +2367,7 @@ check("bán đồ phàm nhân trả bạc",
       {v["ten"]: v.get("tien") for v in _E.tl_ban_duoc(_w2)}.get("Bánh nướng"), "bac")
 
 # Rơi linh thạch khi giết yêu thú — chương 1 KHÔNG có, chương 2 mới có.
-def _san_thu(_ten, _chuong, _so=40):
+def _san_thu(_ten, _chuong, _so=300):
     _s = _E.trang_thai_moi(_ten, "môn phái", "mon_phai")
     _s["chuong"] = _chuong
     _s["canh_gioi"] = "Luyện Khí tầng 6"
@@ -2385,11 +2402,12 @@ check("bảng rơi phủ đủ 10 con",
 check("yêu vương rơi chắc chắn 100%",
       all(_E.TL_ROI_LINH_THACH[x["ma"]][0] == 100 for x in _E.TL_YEU_THU
           if x["hang"] == "yeu_vuong"), True)
-check("yêu vương rơi nhiều hơn thú thường",
-      min(_E.TL_ROI_LINH_THACH[x["ma"]][1] for x in _E.TL_YEU_THU
-          if x["hang"] == "yeu_vuong") >
-      max(_E.TL_ROI_LINH_THACH[x["ma"]][1] for x in _E.TL_YEU_THU
-          if x["hang"] == "thuong"), True)
+check("mọi con đều rơi 1 linh thạch/trận",
+      {_E.TL_ROI_LINH_THACH[x["ma"]][1] for x in _E.TL_YEU_THU}, {1})
+check("yêu vương rơi chắc chắn, thú thường rơi hiếm",
+      _E.TL_ROI_LINH_THACH["hac_xa_vuong"][0] >= 100 and
+      max(_E.TL_ROI_LINH_THACH[x["ma"]][0] for x in _E.TL_YEU_THU
+          if x["hang"] == "thuong") <= 5, True)
 check("không còn con nào rơi 'Bạc vụn'",
       [x["ma"] for x in _E.TL_YEU_THU if x["vat"] == "Bạc vụn"], [])
 
@@ -2560,21 +2578,26 @@ check("bàn giao: link bản thảo nằm cuối",
 check("bàn giao: link bản thảo trỏ về kho nội bộ",
       "tai-lieu/luu-tru/ban-thao" in [d for _, d in _NL][-1], True)
 
-print("\n=== D2. Cân bằng mới: 60 ngày, 35 tu vi, 4 ô trang bị, chợ 5 khu, boss chương 2 ===")
-check("ngày mỗi chương là 60", _E.NGAY_MOI_CHUONG, 60)
-check("đả tọa 35 tu vi/ngày", _E.TL_TU_VI_DA_TOA, 35)
+print("\n=== D2. Cân bằng mới: 1 năm = 360 ngày, 10 tu vi/ngày, thọ 120 năm ===")
+check("1 năm = 360 ngày", _E.NGAY_MOI_NAM, 360)
+check("12 tháng × 30 ngày", (_E.THANG_MOI_NAM, _E.NGAY_MOI_THANG), (12, 30))
+check("thọ nguyên Luyện Khí = 120 năm", _E.THO_NGUYEN_LUYEN_KHI, 120)
+check("đả tọa 10 tu vi/ngày", _E.TL_TU_VI_DA_TOA, 10)
+check("bảng tu vi tầng 1–5", _E.TL_TU_VI_CAN,
+      [2800, 4200, 6200, 8800, 11500])
+check("tổng lên tầng 6 = 33500", sum(_E.TL_TU_VI_CAN), 33500)
 _d30 = _E.trang_thai_moi("D30", "môn phái", "mon_phai")
 _d30["chuong"] = 2
-for _ in range(30):
+for _ in range(3350):
     _E.tl_da_toa(_d30)
-check("30 ngày đả tọa lên đúng tầng 6", _d30["canh_gioi"], "Luyện Khí tầng 6")
+check("3350 ngày (~9,3 năm) đả tọa lên đúng tầng 6", _d30["canh_gioi"], "Luyện Khí tầng 6")
 _dtoc = _E.trang_thai_moi("Toc", "môn phái", "mon_phai")
 _dtoc["canh_gioi"] = "Luyện Khí tầng 1"
 _dtoc["tu_vi"]["hien"] = _dtoc["tu_vi"]["max"]
 _toc_truoc = _dtoc["chi_so"]["toc_do"]
 _E._thang_cap(_dtoc, [])
 check("đột phá cộng 1 tốc độ", _dtoc["chi_so"]["toc_do"], _toc_truoc + 1)
-check("yêu vương rơi đồ 70%", _E.TL_TI_LE_ROI["yeu_vuong"]["do"], 70)
+check("yêu vương rơi đồ 9%", _E.TL_TI_LE_ROI["yeu_vuong"]["do"], 9)
 
 # Chợ: đúng 4 món phàm nhân, không còn gạo/nón; linh thảo sang khu Nguyên liệu.
 _ten_pn = [h["ten"] for h in _E.TL_CHO_HANG if h.get("loai_hang") == "pham_nhan"]

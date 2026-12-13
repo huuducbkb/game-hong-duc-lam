@@ -24,7 +24,15 @@
   // hạt giống sinh từ (tên nhân vật, số ngày đã dùng) — PHẢI cho đúng cùng dãy
   // số với bản Python, không thì test đối chiếu ở khối TL sẽ bắt được.
 
-  const NGAY_MOI_CHUONG = 60;
+  // Không còn trần ngày: thời gian chỉ còn ý nghĩa TUỔI. Một năm = 360 ngày
+  // (12 tháng × 30 ngày) để tuổi tính tròn theo năm tu hành.
+  const NGAY_MOI_NAM = 360;
+  const THANG_MOI_NAM = 12;
+  const NGAY_MOI_THANG = 30;
+  const TUOI_DAU = 16;              // khớp chương 1: thiếu niên nhập môn
+  const THO_NGUYEN_LUYEN_KHI = 120; // Luyện Khí kỳ sống 120 năm
+  const CANH_BAO_THO_NAM = 3;       // còn <= 3 năm thì cảnh báo đỏ
+  // Giữ hằng số cũ để bản lưu / UI cũ không vỡ; KHÔNG còn dùng để chặn hành động.
 
   // Hai ví tiền tách hẳn. Chương 1 là chợ phàm nhân, chỉ biết bạc. Từ chương 2
   // người chơi bước vào Thái Nam Tiểu Hội — chợ của người tu, nơi canon nói rõ
@@ -36,10 +44,12 @@
 
   // Tỉ lệ rơi linh thạch của từng con, khai riêng chứ không theo hạng: con càng
   // khó đánh càng phải cho nhiều (tỉ lệ thắng đo được chênh nhau 0% tới 100%).
+  // Linh thạch rơi trực tiếp: thú thường 2–3%, tinh anh 8–10%, yêu vương chắc chắn.
+  // Mỗi trận chỉ 1 viên — muốn giàu thì phải săn nhiều, không farm một con.
   const TL_ROI_LINH_THACH = {
-    son_tru: [30, 1], thanh_xa: [35, 1], bach_tho: [25, 1], da_lang: [45, 1],
-    hac_thu: [30, 1], hac_lang: [55, 2], thiet_giap: [55, 2], xich_vien: [65, 2],
-    bach_lang_vuong: [100, 5], hac_xa_vuong: [100, 6],
+    son_tru: [2, 1], thanh_xa: [3, 1], bach_tho: [2, 1], da_lang: [3, 1],
+    hac_thu: [2, 1], hac_lang: [9, 1], thiet_giap: [10, 1], xich_vien: [8, 1],
+    bach_lang_vuong: [100, 1], hac_xa_vuong: [100, 1],
   };
   // Tà tu chết để lại túi — truyện đã ghi "ba viên linh thạch".
   const TL_TA_TU_LINH_THACH = 3;
@@ -109,42 +119,45 @@
 
   const TL_VIEC = {
     da_toa: { ten: "Đả tọa", ngay: 1 },
-    san: { ten: "Săn yêu thú", ngay: 2 },
+    san: { ten: "Săn yêu thú", ngay: 1 },
     luyen_dan: { ten: "Luyện đan", ngay: 1 },
     cho: { ten: "Đi phường thị", ngay: 0 },
     uong_dan: { ten: "Uống đan", ngay: 0 },
   };
 
-  // 35/ngày là mức đo được để 30 ngày lên đúng tầng 6: 30×35+10=1060 > 992.
-  // Mức 31 chỉ tới tầng 5 (940/992), nên không dùng.
-  const TL_TU_VI_DA_TOA = 35;
+  // 10 tu vi/ngày: leo hết 33.500 tu vi của Luyện Khí 1→6 mất ~9,3 năm tu hành
+  // (3350 ngày) — vừa một phần tư thọ nguyên 120 năm.
+  const TL_TU_VI_DA_TOA = 10;
+  // Mốc tu vi của từng tầng (chỉ số = tầng hiện tại - 1). Tầng 6 trở đi giữ
+  // nhịp ×1,35 cũ để chương sau không phải sửa lại bảng.
+  const TL_TU_VI_CAN = [2800, 4200, 6200, 8800, 11500];
 
   const TL_YEU_THU = [
     // --- Thường: vào được ngay từ Luyện Khí tầng 1 ---
     { ma: "son_tru", ten: "Sơn Trư", hang: "thuong", bac: 1, vat: "Nanh sói", so_vat: 1,
-      tu_vi: 14, nguy_hiem: 25, he: "tho", sinh_luc: 22, tan_cong: 4, phong_thu: 2, toc_do: 8 },
+      tu_vi: 70, nguy_hiem: 25, he: "tho", sinh_luc: 22, tan_cong: 4, phong_thu: 2, toc_do: 8 },
     { ma: "thanh_xa", ten: "Thanh Xà", hang: "thuong", bac: 1, vat: "Mật xà", so_vat: 1,
-      tu_vi: 14, nguy_hiem: 30, he: "doc", sinh_luc: 32, tan_cong: 3, phong_thu: 1, toc_do: 12 },
+      tu_vi: 70, nguy_hiem: 30, he: "doc", sinh_luc: 32, tan_cong: 3, phong_thu: 1, toc_do: 12 },
     { ma: "bach_tho", ten: "Bạch Thố Tinh", hang: "thuong", bac: 1, vat: "Linh thảo", so_vat: 2,
-      tu_vi: 12, nguy_hiem: 15, he: "moc", sinh_luc: 30, tan_cong: 2, phong_thu: 2, toc_do: 14 },
+      tu_vi: 60, nguy_hiem: 15, he: "moc", sinh_luc: 30, tan_cong: 2, phong_thu: 2, toc_do: 14 },
     { ma: "da_lang", ten: "Dã Lang", hang: "thuong", bac: 2, vat: "Nanh sói", so_vat: 2,
-      tu_vi: 16, nguy_hiem: 35, he: "phong", sinh_luc: 42, tan_cong: 4, phong_thu: 3, toc_do: 13 },
+      tu_vi: 80, nguy_hiem: 35, he: "phong", sinh_luc: 42, tan_cong: 4, phong_thu: 3, toc_do: 13 },
     { ma: "hac_thu", ten: "Hắc Thử", hang: "thuong", bac: 1, vat: "Nanh sói", so_vat: 1,
-      tu_vi: 12, nguy_hiem: 20, he: "doc", sinh_luc: 22, tan_cong: 4, phong_thu: 1, toc_do: 15 },
+      tu_vi: 60, nguy_hiem: 20, he: "doc", sinh_luc: 22, tan_cong: 4, phong_thu: 1, toc_do: 15 },
     // --- Tinh anh: gặp được từ tầng 1, nhưng chỉ nên đánh khi đã khá. ---
     { ma: "hac_lang", ten: "Hắc Lang Tinh Anh", hang: "tinh_anh", bac: 3, vat: "Nanh sói", so_vat: 3,
-      tu_vi: 26, nguy_hiem: 40, he: "phong", sinh_luc: 56, tan_cong: 8, phong_thu: 3, toc_do: 14 },
+      tu_vi: 130, nguy_hiem: 40, he: "phong", sinh_luc: 56, tan_cong: 8, phong_thu: 3, toc_do: 14 },
     { ma: "thiet_giap", ten: "Thiết Giáp Thử", hang: "tinh_anh", bac: 3, vat: "Mật xà", so_vat: 2,
-      tu_vi: 26, nguy_hiem: 40, he: "kim", sinh_luc: 64, tan_cong: 9, phong_thu: 7, toc_do: 9 },
+      tu_vi: 130, nguy_hiem: 40, he: "kim", sinh_luc: 64, tan_cong: 9, phong_thu: 7, toc_do: 9 },
     { ma: "xich_vien", ten: "Xích Viên Tinh Anh", hang: "tinh_anh", bac: 4, vat: "Linh thảo", so_vat: 4,
-      tu_vi: 30, nguy_hiem: 45, he: "hoa", sinh_luc: 78, tan_cong: 8, phong_thu: 4, toc_do: 13 },
+      tu_vi: 150, nguy_hiem: 45, he: "hoa", sinh_luc: 78, tan_cong: 8, phong_thu: 4, toc_do: 13 },
     // --- Yêu vương: thưởng lớn, đánh rất khó. Chỉ thắng được khi đã tầng 5-6
     //     hoặc có pháp bảo tốt / dùng Tuyết Cơ - Kiếm Linh. ---
     { ma: "bach_lang_vuong", ten: "Bạch Lang Yêu Vương", hang: "yeu_vuong", bac: 5,
-      vat: "Nanh sói", so_vat: 6, tu_vi: 95, nguy_hiem: 55,
+      vat: "Nanh sói", so_vat: 6, tu_vi: 475, nguy_hiem: 55,
       he: "phong", sinh_luc: 92, tan_cong: 10, phong_thu: 6, toc_do: 16, bao_kich: 80 },
     { ma: "hac_xa_vuong", ten: "Hắc Xà Yêu Vương", hang: "yeu_vuong", bac: 6,
-      vat: "Mật xà", so_vat: 5, tu_vi: 105, nguy_hiem: 60,
+      vat: "Mật xà", so_vat: 5, tu_vi: 525, nguy_hiem: 60,
       he: "doc", sinh_luc: 100, tan_cong: 10, phong_thu: 7, toc_do: 15, bao_kich: 90 },
   ];
 
@@ -155,7 +168,7 @@
     ma: "ta_tu_tang5", ten: "Tà tu áo xám", hang: "ta_tu", bac: 5,
     he: "kim", sinh_luc: 98, tan_cong: 6, phong_thu: 6, toc_do: 12,
     bao_kich: 70, chi_mang: 3, xuyen_giap: 10,
-    vat: "Phù lục chưa dùng", so_vat: 1, tu_vi: 80,
+    vat: "Phù lục chưa dùng", so_vat: 1, tu_vi: 400,
   };
 
   // Tên cầm đầu toán tà tu ở khe núi (c2_p10), Luyện Khí tầng 8.
@@ -170,7 +183,7 @@
     bua_sat_thuong: 14,
     linh_luc: 18, the_luc: 16, dan_hoi_mau: 30, so_dan: 1,
     vo_ky: ["that_huyen_quyen"], phap_thuat: [],
-    vat: "Túi trữ vật", so_vat: 1, tu_vi: 120, thuong_linh_thach: 5,
+    vat: "Túi trữ vật", so_vat: 1, tu_vi: 600, thuong_linh_thach: 5,
   };
 
   // Hàn Lập ở trận cuối chương 2. Canon: lúc này hắn Luyện Khí tầng 9, nhưng vừa
@@ -192,7 +205,7 @@
     ma: "han_lap_d", ten: "Hàn Lập", hang: "nguoi", bac: 9,
     he: "", sinh_luc: 44, tan_cong: 16, phong_thu: 16, toc_do: 14,
     bao_kich: 45, chi_mang: 2, xuyen_giap: 8,
-    vat: "Túi vải", so_vat: 1, tu_vi: 40, thuong_linh_thach: 0,
+    vat: "Túi vải", so_vat: 1, tu_vi: 200, thuong_linh_thach: 0,
   };
 
   // Nhánh P: hắn đã hồi được nhiều hơn, nhưng bạo kích thấp — P có Thất Huyền quyền
@@ -201,7 +214,7 @@
     ma: "han_lap_p", ten: "Hàn Lập", hang: "nguoi", bac: 9,
     he: "", sinh_luc: 50, tan_cong: 20, phong_thu: 16, toc_do: 14,
     bao_kich: 10, chi_mang: 2, xuyen_giap: 8,
-    vat: "Túi vải", so_vat: 1, tu_vi: 40, thuong_linh_thach: 0,
+    vat: "Túi vải", so_vat: 1, tu_vi: 200, thuong_linh_thach: 0,
   };
 
   // Mọi đối thủ của `tran_dau` phải nằm đây — trước kia chỉ so với một hằng số
@@ -213,9 +226,8 @@
     [TL_HAN_LAP_P.ma]: TL_HAN_LAP_P,
   };
 
-  // Tu vi khi THUA: cọ xát cũng ngộ đạo, nhưng ít hơn thắng nhiều. Nếu không có
-  // phần này thì săn cả 30 ngày chỉ được ~19 tu vi (cần 100) và kẹt ở tầng 1.
-  const TL_TU_VI_THUA = 7;
+  // Thua là mất: không còn cộng tu vi an ủi, chỉ mất sinh lực (xem tl_danh).
+  const TL_TU_VI_THUA = 0;
 
   const TL_GAP = { thuong: 62, tinh_anh: 30, yeu_vuong: 8 };
   // Người dùng chốt: bỏ ngưỡng — tầng nào cũng có cơ hội gặp tinh anh/yêu vương.
@@ -550,7 +562,12 @@
   function _nhan_chi_so(goc, pham_chat, ds_khoa) {
     const hs = _pc(pham_chat).he_so;
     const ra = Object.assign({}, goc);
+    const idx = TL_PHAM_CHAT.findIndex((x) => x.ma === _pc(pham_chat).ma);
     for (const k of ds_khoa) {
+      if (k === "tu_vi" && goc.tu_vi_pham) {
+        ra.tu_vi = goc.tu_vi_pham[Math.max(0, Math.min(goc.tu_vi_pham.length - 1, idx))];
+        continue;
+      }
       if (goc[k]) ra[k] = Math.max(1, Math.round(goc[k] * hs));
     }
     return ra;
@@ -605,18 +622,22 @@
 
   // Tỉ lệ RƠI ĐỒ khi thắng, theo hạng thú. Trước đây yêu vương luôn rơi đúng một
   // món, nên farm 2 con ra 2 cái y hệt — người chơi báo đúng.
+  // Đồ rơi phải HIẾM: chương 2 cần 600–800 trận mới đủ bộ đồ, không thì chợ và
+  // săn đều mất giá trị.
   const TL_TI_LE_ROI = {
-    thuong: { do: 18, chi_so: 0 },
-    tinh_anh: { do: 35, chi_so: 22 },
-    yeu_vuong: { do: 70, chi_so: 45 },
+    thuong: { do: 0.8, chi_so: 0 },
+    tinh_anh: { do: 2.5, chi_so: 0 },
+    yeu_vuong: { do: 9, chi_so: 0 },
   };
-  // Phẩm chất đồ rơi khác hẳn hàng chợ: rơi là may mắn nên phẩm tốt phải hiếm.
-  const TL_TI_LE_PHAM_ROI = [
-    { ma: "ha", ti_le: 52 },
-    { ma: "trung", ti_le: 30 },
-    { ma: "thuong", ti_le: 14 },
-    { ma: "cuc", ti_le: 4 },
-  ];
+  // Phẩm chất đồ rơi theo hạng thú (tổng 100 mỗi hạng). Thường chỉ ra hạ phẩm;
+  // cực phẩm gần như chỉ có ở yêu vương (9% × 8% ≈ 0,7% mỗi trận).
+  const TL_PHAM_ROI_THEO_HANG = {
+    thuong: [{ ma: "ha", ti_le: 100 }],
+    tinh_anh: [{ ma: "ha", ti_le: 52 }, { ma: "trung", ti_le: 40 }, { ma: "thuong", ti_le: 8 }],
+    yeu_vuong: [{ ma: "ha", ti_le: 25 }, { ma: "trung", ti_le: 40 },
+      { ma: "thuong", ti_le: 27 }, { ma: "cuc", ti_le: 8 }],
+  };
+  const TL_TI_LE_PHAM_ROI = TL_PHAM_ROI_THEO_HANG.thuong;
 
   function _chon_theo_ti_le(ds, r) {
     let cong = 0;
@@ -627,14 +648,15 @@
     return ds[ds.length - 1];
   }
 
-  function _pc_theo_hat(hat, cong_bac) {
+  function _pc_theo_hat(hat, cong_bac, hang) {
+    const ds = TL_PHAM_ROI_THEO_HANG[hang] || TL_PHAM_ROI_THEO_HANG.thuong;
     const r = _ngau_nhien(hat, 4242) * 100 + (cong_bac || 0) * 2;
     let cong = 0;
-    for (const x of TL_TI_LE_PHAM_ROI) {
+    for (const x of ds) {
       cong += x.ti_le;
       if (r < cong) return x.ma;
     }
-    return TL_TI_LE_PHAM_ROI[TL_TI_LE_PHAM_ROI.length - 1].ma;
+    return ds[ds.length - 1].ma;
   }
 
   function _gia_theo_pham(gia_goc, pham_chat) {
@@ -1804,7 +1826,8 @@
     {
       ma: "tu_khi_dan", ten: "Tụ Khí Đan", ngay: 1, bac: 2, ti_le: 70,
       canh_gioi_can: "Luyện Khí",
-      can: { "Nanh sói": 1, "Linh thảo": 2 }, tu_vi: 15, gia: 12,
+      can: { "Nanh sói": 1, "Linh thảo": 2 }, tu_vi: 400, gia: 12,
+      tu_vi_pham: [250, 400, 600, 850],
       mo_ta: "Đan dược cơ bản, tụ khí vào đan điền.",
     },
     {
@@ -1845,23 +1868,28 @@
   // Giá BÁN lại. Mua vào rẻ hơn giá bán ra nên không lấy chợ làm máy in bạc. Đây
   // là đường biến nguyên liệu săn được thành bạc — trước đây chợ chỉ thu mà không
   // bán, nên nguyên liệu nằm chết trong túi.
-  const TL_BAN_GIA = {
-    "Nanh sói": 1, "Mật xà": 1, "Linh thảo": 1,
-    "Tụ Khí Đan": 6, "Hồi Lực Đan": 8,
-  };
-  // Pháp bảo bán lại được nửa giá chợ bán — trước đây chợ không thu nên đồ rơi
-  // từ yêu vương nằm chết trong túi.
-  for (const pb of TL_PHAP_BAO) {
-    if (TL_BAN_GIA[pb.ten] === undefined) TL_BAN_GIA[pb.ten] = Math.max(1, Math.floor(pb.gia / 2));
-  }
-  // Phù lục và hàng phàm nhân cũng bán lại được — mua nhầm mà chợ không thu thì
-  // coi như mất trắng.
-  for (const ds of [TL_PHU_LUC, TL_GIAP, TL_CHO_HANG]) {
+  // Bán lại chỉ còn 22,5% giá mua — mua đi bán lại là lỗ, chợ không còn là máy
+  // in tiền. Nguyên liệu bán theo lô: 10 món = 1 linh thạch (0,1/món).
+  const TL_BAN_GIA = { "Nanh sói": 0.1, "Mật xà": 0.1, "Linh thảo": 0.1 };
+  const TL_BAN_HE_SO = 0.225;
+  for (const ds of [TL_PHAP_BAO, TL_GIAP, TL_CONG_THUC, TL_PHU_LUC]) {
     for (const m of ds) {
       if (TL_BAN_GIA[m.ten] === undefined) {
-        TL_BAN_GIA[m.ten] = Math.max(1, Math.floor(m.gia / 2));
+        TL_BAN_GIA[m.ten] = Math.max(1, Math.round(m.gia * TL_BAN_HE_SO));
       }
     }
+  }
+  // Hàng phàm nhân giữ giá bán cũ (1–2 bạc): vài đồng lẻ, không đáng cân bằng lại.
+  for (const m of TL_CHO_HANG) {
+    if (TL_BAN_GIA[m.ten] === undefined) {
+      TL_BAN_GIA[m.ten] = Math.max(1, Math.floor(m.gia / 2));
+    }
+  }
+  // Giá bán thực tế: nhân hệ số phẩm chất, cho phép số lẻ với nguyên liệu.
+  function _gia_ban(gia_goc, pham_chat) {
+    const v = (Number(gia_goc) || 0) * _pc(pham_chat).he_so;
+    if (v < 1) return v;
+    return Math.max(1, Math.round(v));
   }
 
   function _hat_giong(ten, ngay) {
@@ -1889,7 +1917,46 @@
   }
 
   function tl_moi() {
-    return { ngay_con: NGAY_MOI_CHUONG, ngay_da_dung: 0, nhat_ky: [] };
+    return { ngay_con: 0, ngay_da_dung: 0, nhat_ky: [] };
+  }
+
+  // ------------------------------------------------------------ tuổi / thọ nguyên
+  function _tho_nguyen(state) {
+    return parseInt(state.tho_nguyen, 10) || THO_NGUYEN_LUYEN_KHI;
+  }
+  function _nam_con(state) {
+    return Math.max(0, _tho_nguyen(state) - (Number(state.tuoi) || TUOI_DAU));
+  }
+  function _da_chet(state) {
+    return !!state.chet;
+  }
+  // Tu vi cần để lên tầng kế tiếp, suy ra từ cảnh giới hiện tại.
+  function _tu_vi_can(state) {
+    const idx = Math.max(0, CANH_GIOI.indexOf(state.canh_gioi));
+    if (idx < TL_TU_VI_CAN.length) return TL_TU_VI_CAN[idx];
+    return Math.trunc(TL_TU_VI_CAN[TL_TU_VI_CAN.length - 1] *
+      Math.pow(1.35, idx - TL_TU_VI_CAN.length + 1));
+  }
+  // Bản lưu cũ mang mốc tu vi cũ (100, 135...) — chuẩn hoá lại theo bảng mới.
+  function _chuan_hoa_tu_vi(state) {
+    if (!state.tu_vi) return;
+    const can = _tu_vi_can(state);
+    if (state.tu_vi.max !== can) {
+      state.tu_vi.max = can;
+      if (state.tu_vi.hien > can) state.tu_vi.hien = can;
+    }
+  }
+  // Tọa hóa khi hết thọ nguyên mà chưa Trúc Cơ. Gọi sau mỗi lần thời gian trôi.
+  function _kiem_tra_tho(state) {
+    if (state.chet) return true;
+    const tho = _tho_nguyen(state);
+    const tuoi = Number(state.tuoi) || TUOI_DAU;
+    if (tuoi < tho) return false;
+    if (_thu_hang_canh_gioi(state.canh_gioi) >= _thu_hang_canh_gioi("Trúc Cơ")) return false;
+    state.chet = true;
+    state.ket_thuc = true;
+    state.nguyen_nhan_chet = "tọa hóa";
+    return true;
   }
 
   function _tl(state) {
@@ -1897,9 +1964,12 @@
       state.tu_luyen = tl_moi();
     }
     const tl = state.tu_luyen;
-    if (tl.ngay_con === undefined) tl.ngay_con = NGAY_MOI_CHUONG;
     if (tl.ngay_da_dung === undefined) tl.ngay_da_dung = 0;
     if (!tl.nhat_ky) tl.nhat_ky = [];
+    if (state.tho_nguyen === undefined) state.tho_nguyen = THO_NGUYEN_LUYEN_KHI;
+    if (state.tuoi === undefined) state.tuoi = TUOI_DAU + tl.ngay_da_dung / NGAY_MOI_NAM;
+    tl.ngay_con = Math.max(0, Math.round(_nam_con(state) * NGAY_MOI_NAM));
+    _chuan_hoa_tu_vi(state);
     return tl;
   }
 
@@ -1936,15 +2006,26 @@
 
   function _tl_ghi(state, viec, ngay) {
     const tl = _tl(state);
-    tl.ngay_con = Math.max(0, tl.ngay_con - ngay);
-    tl.ngay_da_dung += ngay;
-    tl.nhat_ky.push(`Ngày ${tl.ngay_da_dung}: ${viec}`);
+    if (ngay > 0) {
+      tl.ngay_da_dung += ngay;
+      state.tuoi = TUOI_DAU + tl.ngay_da_dung / NGAY_MOI_NAM;
+      tl.ngay_con = Math.max(0, Math.round(_nam_con(state) * NGAY_MOI_NAM));
+    }
+    tl.nhat_ky.push(`Ngày ${Math.round(tl.ngay_da_dung)}: ${viec}`);
     if (tl.nhat_ky.length > 40) tl.nhat_ky = tl.nhat_ky.slice(-40);
-    if (ngay > 0) _hoi_tai_nguyen(state, 10 * ngay);
+    if (ngay > 0) {
+      _hoi_tai_nguyen(state, Math.min(100, 10 * ngay));
+      if (_kiem_tra_tho(state)) {
+        tl.nhat_ky.push(`☠ Thọ nguyên cạn — ${state.ten_nhan_vat} tọa hóa tại ${state.canh_gioi}.`);
+      } else if (_nam_con(state) <= CANH_BAO_THO_NAM) {
+        tl.nhat_ky.push(`⚠ Chỉ còn ${_nam_con(state).toFixed(1)} năm thọ nguyên — phải đột phá Trúc Cơ!`);
+      }
+    }
   }
 
-  function _tl_con_ngay(state, ngay) {
-    return _tl(state).ngay_con >= ngay;
+  // Không còn trần ngày: chỉ cái chết mới chặn hành động.
+  function _tl_con_ngay(state) {
+    return !_da_chet(state);
   }
 
   function _tl_co(state, ten_vat, pham_chat) {
@@ -1986,9 +2067,21 @@
   function _tl_chi_so(state) {
     const cs = _cs_hieu_dung(state);
     const tl = _tl(state);
+    const ngay_da = Math.round(tl.ngay_da_dung);
     return {
       ngay_con: tl.ngay_con,
       ngay_da_dung: tl.ngay_da_dung,
+      tuoi: Math.floor(Number(state.tuoi) || TUOI_DAU),
+      tuoi_le: Math.round(((Number(state.tuoi) || TUOI_DAU) % 1) * 360),
+      tho_nguyen: _tho_nguyen(state),
+      nam_con: _nam_con(state),
+      canh_bao_tho: _nam_con(state) <= CANH_BAO_THO_NAM,
+      chet: !!state.chet,
+      thoi_gian_tu_hanh: {
+        nam: Math.floor(ngay_da / NGAY_MOI_NAM),
+        thang: Math.floor((ngay_da % NGAY_MOI_NAM) / NGAY_MOI_THANG),
+        ngay: ngay_da % NGAY_MOI_THANG,
+      },
       trong_dong: !!state.trong_dong,
       canh_gioi: state.canh_gioi,
       tran: _tran_canh_gioi(state),
@@ -2014,7 +2107,7 @@
     const viec = [];
     for (const ma of Object.keys(TL_VIEC)) {
       const v = TL_VIEC[ma];
-      let duoc = chi.ngay_con >= v.ngay;
+      let duoc = !chi.chet;
       let ghi_chu = "";
       if (ma === "san" && !chi.con_suc) {
         duoc = false;
@@ -2040,10 +2133,8 @@
   function _tl_kiem_tra(state, ma_viec) {
     const v = TL_VIEC[ma_viec];
     if (!v) return { loi: "Việc không có trong động phủ" };
+    if (_kiem_tra_tho(state)) return { loi: "Đã tọa hóa — không tu luyện được nữa" };
     if (state.ket_thuc) return { loi: "Chương đã khép lại — không tu luyện được nữa" };
-    if (!_tl_con_ngay(state, v.ngay)) {
-      return { loi: `Không đủ ngày (cần ${v.ngay}, còn ${_tl(state).ngay_con})` };
-    }
     if (ma_viec === "san" && !_tl_con_suc(state)) {
       return { loi: "Đang bị thương nặng — nghỉ cho hồi sinh lực đã" };
     }
@@ -2064,6 +2155,89 @@
       thong_bao: tb.length ? tb : [`Tu vi +${TL_TU_VI_DA_TOA}`],
       chi_so: _tl_chi_so(state),
     };
+  }
+
+  // Bế quan: đả tọa liên tục N ngày, tự dừng khi chạm trần chương hoặc sắp cạn thọ.
+  function tl_be_quan(state, so_ngay) {
+    if (_da_chet(state)) return { loi: "Đã tọa hóa — không tu luyện được nữa" };
+    so_ngay = Math.max(1, parseInt(so_ngay, 10) || 1);
+    const cp = _cong_phap_cong(state);
+    const moi_ngay = TL_TU_VI_DA_TOA + Math.round(TL_TU_VI_DA_TOA * cp.tu_vi_pct / 100);
+    const tb = [];
+    let da = 0;
+    let tu_vi = 0;
+    for (let i = 0; i < so_ngay; i++) {
+      if (_da_chet(state)) break;
+      const tran = _tran_canh_gioi(state);
+      if (tran && state.canh_gioi === tran && state.tu_vi.hien >= state.tu_vi.max) {
+        tb.push(`Đã chạm trần chương này (${tran}) — dừng bế quan`);
+        break;
+      }
+      if (_nam_con(state) <= CANH_BAO_THO_NAM) {
+        tb.push(`⚠ Chỉ còn ${_nam_con(state).toFixed(1)} năm thọ nguyên — dừng bế quan`);
+        break;
+      }
+      _tl_ghi(state, "bế quan", 1);
+      const kq = _ap_hieu_ung(state, { tu_vi: moi_ngay });
+      for (const t of kq) if (t.indexOf("ĐỘT PHÁ") >= 0 || t.indexOf("trần") >= 0) tb.push(t);
+      tu_vi += moi_ngay;
+      da += 1;
+    }
+    _hoi_tai_nguyen(state, 100);
+    if (_da_chet(state)) tb.push(`☠ Thọ nguyên cạn — ${state.ten_nhan_vat} tọa hóa.`);
+    return {
+      ok: true,
+      so_ngay: da,
+      tu_vi: tu_vi,
+      thong_bao: [`Bế quan ${da} ngày — tu vi +${tu_vi}`, `Tuổi ${Math.floor(state.tuoi)} / thọ ${_tho_nguyen(state)}`].concat(tb),
+      chi_so: _tl_chi_so(state),
+    };
+  }
+
+  // Lẩn tránh mục tiêu đang nhắm (Auto săn dùng khi bật bộ lọc): tốn nửa ngày.
+  function tl_bo_qua(state) {
+    if (_da_chet(state)) return { loi: "Đã tọa hóa — không săn được nữa" };
+    const tl = _tl(state);
+    const thu = TL_YEU_THU.find((t) => t.ma === tl.muc_tieu);
+    _tl_ghi(state, "lẩn tránh yêu thú", 0.5);
+    tl.muc_tieu = null;
+    const sau = _tl_chon_thu(state);
+    return {
+      ok: true, bo_qua: true, ten: thu ? thu.ten : "",
+      thong_bao: [`Lẩn tránh ${thu ? thu.ten : "yêu thú"} — tốn nửa ngày`],
+      muc_tieu_sau: { ten: sau.ten, hang: sau.hang, ti_le: _ti_le_thang(state, sau) },
+      chi_so: _tl_chi_so(state),
+    };
+  }
+
+  // Một bước của Auto săn. UI gọi lặp mỗi ~1 giây; engine giữ luật, UI chỉ vẽ.
+  function tl_auto_buoc(state, tuy_chon) {
+    const tc = tuy_chon || {};
+    if (_da_chet(state)) return { dung: true, ly_do: "Đã tọa hóa" };
+    if (_nam_con(state) <= CANH_BAO_THO_NAM) {
+      return { dung: true, ly_do: `Chốt an toàn: chỉ còn ${_nam_con(state).toFixed(1)} năm thọ nguyên` };
+    }
+    const t = tl_dau(state);
+    if (t.loi) return { dung: true, ly_do: t.loi };
+    const hang = t.tran.hang;
+    const bo = (hang === "tinh_anh" && tc.bo_qua_tinh_anh) ||
+      (hang === "yeu_vuong" && tc.bo_qua_yeu_vuong);
+    if (bo) {
+      const kq = tl_bo_qua(state);
+      if (kq.loi) return { dung: true, ly_do: kq.loi };
+      return { bo_qua: true, ten: kq.ten, dong: kq.thong_bao, chi_so: kq.chi_so };
+    }
+    const sl = state.chi_so.sinh_luc;
+    if (sl.hien <= sl.max * 0.3) {
+      if (!tc.tu_nghi) return { dung: true, ly_do: "Sinh lực <= 30% — dừng Auto" };
+      const nghi = tl_nghi(state);
+      if (nghi.loi) return { dung: true, ly_do: nghi.loi };
+      return { nghi: true, dong: nghi.thong_bao, chi_so: nghi.chi_so };
+    }
+    const kq = tl_danh(state);
+    if (kq.loi) return { dung: true, ly_do: kq.loi };
+    return { danh: true, thang: kq.thang, ten: t.tran.ten, hang: hang,
+      dong: kq.dong, chi_so: kq.chi_so };
   }
 
   function _tl_con_thua(state) {
@@ -2229,7 +2403,7 @@
         const chiSoQuy = _tl_ngau(state) * 100 < tlLe.chi_so;
         const mon = _chon_do_roi(state, _tl_ngau(state), _tl_ngau(state));
         if (mon) {
-          const pc = _pc_theo_hat(_tl_hat(state), chiSoQuy ? 3 : 0);
+          const pc = _pc_theo_hat(_tl_hat(state), chiSoQuy ? 3 : 0, thu.hang);
           tb = tb.concat(_ap_hieu_ung(state,
             { them_vat: [{ ten: mon.ten, so: 1, pham_chat: pc }] }));
           if (mon.loai === "phap_bao") {
@@ -2254,12 +2428,14 @@
       }
       tl.muc_tieu = null;
     } else {
-      sl.hien = Math.max(1, sl.hien - 3);
+      // Thua là mất: 18% sinh lực tối đa, không còn tu vi an ủi.
+      const mat_sl = Math.max(1, Math.round(sl.max * 0.18));
+      sl.hien = Math.max(1, sl.hien - mat_sl);
       tl.da_thua = tl.da_thua || [];
       if (tl.da_thua.indexOf(thu.ma) < 0) tl.da_thua.push(thu.ma);
       tl.muc_tieu = null;
-      tb = tb.concat(_ap_hieu_ung(state, { tu_vi: TL_TU_VI_THUA }));
-      dong.push(`— THUA: bị thương, tu vi +${TL_TU_VI_THUA}. Lượt sau sẽ gặp con khác.`);
+      dong.push(`— THUA: trọng thương, mất ${mat_sl} sinh lực (18% tối đa). ` +
+        "Lượt sau sẽ gặp con khác.");
     }
 
     const goi_y = _tl_chon_thu(state);
@@ -2528,7 +2704,11 @@
       bp.giap_pham_chat = null;
       thao += ` (đã tháo ${ten} đang mặc)`;
     }
-    const tien = _gia_theo_pham(gia_goc, pham_chat) * so;
+    const don_gia = _gia_ban(gia_goc, pham_chat);
+    const tien = Math.floor(don_gia * so);
+    if (tien < 1) {
+      return { loi: `Chợ chỉ thu ${ten} theo lô 10 món (10 món = 1 linh thạch)` };
+    }
     _tl_ghi(state, `bán ${ten} x${so}`, TL_VIEC.cho.ngay);
     _tl_bot(state, ten, so, pham_chat);
     const vi = _vi_ban(state, ten);
@@ -2837,6 +3017,9 @@
       xuat_than: xuat_than.trim(),
       nhom_xuat_than: nhom,
       canh_gioi: CANH_GIOI[0],
+      tuoi: TUOI_DAU,
+      tho_nguyen: THO_NGUYEN_LUYEN_KHI,
+      chet: false,
       tu_vi: _chep(dau.tu_vi),
       chi_so: Object.assign(_chep(dau.chi_so), {
         tan_cong_phep: _zero_he(),
@@ -2869,6 +3052,8 @@
     };
     _dam_bao_chi_so(st);
     _dam_bao_ky_nang(st);
+    st.tu_vi.max = _tu_vi_can(st);
+    if (st.tu_vi.hien > st.tu_vi.max) st.tu_vi.hien = st.tu_vi.max;
     return st;
   }
 
@@ -3004,7 +3189,9 @@
     }
     if ("tu_vi" in hu) {
       const tv = state.tu_vi;
-      tv.hien = Math.min(tv.max, tv.hien + hu.tu_vi);
+      // Không kẹp ở max: phần dư phải mang sang tầng sau, không thì bế quan
+      // theo tháng/năm nuốt mất hàng nghìn tu vi mỗi lần đột phá.
+      tv.hien = Math.max(0, tv.hien + hu.tu_vi);
       tb.push(`Tu vi +${hu.tu_vi}`);
       _thang_cap(state, tb);
     }
@@ -3091,9 +3278,10 @@
         }
         break;
       }
+      const can_cu = tv.max;
       state.canh_gioi = CANH_GIOI[idx + 1];
-      tv.hien = 0;
-      tv.max = Math.trunc(tv.max * 1.35);
+      tv.max = _tu_vi_can(state);
+      tv.hien = Math.max(0, tv.hien - can_cu);
       const cs = state.chi_so;
       cs.sinh_luc.max += 6;
       cs.sinh_luc.hien = cs.sinh_luc.max;
@@ -3225,8 +3413,7 @@
     // Mỗi chương một ngân sách ngày riêng. Giữ `ngay_da_dung` để dãy ngẫu nhiên
     // không lặp lại y nguyên ở chương sau; tin đã biết cũng mang theo.
     const tl = _tl(state);
-    tl.ngay_con = NGAY_MOI_CHUONG;
-    tl.nhat_ky.push(`— Chương ${so}: ngày mới, ${NGAY_MOI_CHUONG} ngày —`);
+    tl.nhat_ky.push(`— Chương ${so}: tiếp tục tu hành, tuổi ${Math.floor(state.tuoi)} —`);
     // Bạn đồng hành được ra tay lại ở chương mới: 2 lần mỗi chương.
     const bp = _tl_buff(state);
     for (const k of Object.keys(bp)) bp[k] = TL_BUFF_MOI_CHUONG;
@@ -3286,7 +3473,33 @@
     };
   }
 
+  function _man_tu_vong(state) {
+    let ten_chuong = "";
+    try { ten_chuong = load_chuong(state.chuong).ten; } catch (e) { ten_chuong = ""; }
+    return {
+      doan_id: "__tu_vong__",
+      hoi: "Tọa hóa",
+      boi_canh: "Động phủ — hơi tàn",
+      chuong: state.chuong,
+      ten_chuong: ten_chuong,
+      ke: `${state.ten_nhan_vat} ngồi kiết già trong động phủ, hơi thở mỗi lúc một mỏng. ` +
+        `Thọ nguyên ${_tho_nguyen(state)} năm của Luyện Khí kỳ đã cạn, mà Trúc Cơ vẫn chưa thành. ` +
+        "Thân xác hóa thành tro bụi, đạo tiêu tan theo gió núi.",
+      hinh_anh: null,
+      video: null,
+      lua_chon: [],
+      cho_phep_tu_do: false,
+      ket_thuc: true,
+      chet: true,
+      tuoi: Math.floor(Number(state.tuoi) || TUOI_DAU),
+      tho_nguyen: _tho_nguyen(state),
+      thong_bao: [],
+      trang_thai: _trang_thai_gon(state),
+    };
+  }
+
   function _goi_y(state) {
+    if (state.chet) return _man_tu_vong(state);
     if (state.ket_thuc) {
       const dThua = _doan_thua(state);
       if (dThua) return _man_ket_thua(state, dThua);
@@ -3349,6 +3562,12 @@
       xuat_than: state.xuat_than,
       nhom_xuat_than: state.nhom_xuat_than || "",
       canh_gioi: state.canh_gioi,
+      tuoi: Math.floor(Number(state.tuoi) || TUOI_DAU),
+      tho_nguyen: _tho_nguyen(state),
+      nam_con: _nam_con(state),
+      canh_bao_tho: _nam_con(state) <= CANH_BAO_THO_NAM,
+      chet: !!state.chet,
+      ngay_da_dung: _tl(state).ngay_da_dung,
       tu_vi: Object.assign({}, state.tu_vi),
       sinh_luc: Object.assign({}, cs.sinh_luc),
       linh_luc: Object.assign({}, cs.linh_luc),
@@ -3586,6 +3805,7 @@
     trang_thai_moi, load_chuong,
     bat_dau, goi_y_hien_tai, chon, sang_chuong, hanh_dong_tu_do,
     tl_moi, tl_trang_thai, tl_da_toa, tl_san, tl_dau, tl_danh, tl_cong_thuc,
+    tl_be_quan, tl_bo_qua, tl_auto_buoc, TL_TU_VI_CAN,
     tl_luyen_dan, tl_cho, tl_mua, tl_ban, tl_ban_duoc, tl_nghi, vao_dong, ra_dong,
     tl_tran_danh, tl_tran_dung, tl_tran_rut, tl_tran_tiep, tl_tran_vat,
     tl_tran_ky_nang, tl_tran_thu, tl_tran_tu_danh, _bat_dau_tran,
@@ -3593,7 +3813,10 @@
     _pham_giai, _thanh_thuc, _gia_hoc, _gia_nang,
     tl_ky_nang_cua, tl_nang_cap, tl_phan_thuong_an,
     TL_VIEC, TL_YEU_THU, TL_CONG_THUC, TL_CHO_HANG, TL_BAN_GIA, TL_TU_VI_THUA, TRAN_CANH_GIOI,
-    NGAY_MOI_CHUONG, TL_TU_VI_DA_TOA, _hat_giong, _ngau_nhien,
+    NGAY_MOI_NAM, THANG_MOI_NAM, NGAY_MOI_THANG,
+    TUOI_DAU, THO_NGUYEN_LUYEN_KHI, CANH_BAO_THO_NAM,
+    _nam_con, _tho_nguyen, _tu_vi_can, _gia_ban, TL_BAN_HE_SO, TL_PHAM_ROI_THEO_HANG,
+    TL_TU_VI_DA_TOA, _hat_giong, _ngau_nhien,
     PHIEN_BAN_TIEN, CHUONG_CO_LINH_THACH, TL_ROI_LINH_THACH, TL_TA_TU_LINH_THACH,
     _tien_cua, _ten_tien, _vi_ban,
     // chiến đấu

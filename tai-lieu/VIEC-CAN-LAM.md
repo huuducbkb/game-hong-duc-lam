@@ -2,7 +2,24 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-12** (ảnh cảnh hết mờ: hiện bản nhỏ rồi thay bản gốc · `nho/` đồng bộ + `?v=` chống cache · Xưởng hết treo ⏳, chọn lại được ảnh · màn Vào game có hiệu ứng Cách 1 · Xưởng nhớ ảnh đang chờ · tự báo khi ảnh vào game · prompt bán thực tế · sự cố Pages)
+> Cập nhật lần cuối: **2026-12-13** (thời gian = tuổi + thọ nguyên, bỏ trần 60 ngày/chương · bế quan/auto/tọa hóa · cân bằng giá bán – tỉ lệ rơi · RNG murmur3 · port Python)
+
+## ✅ XONG 2026-12-13 — Thời gian = TUỔI + THỌ NGUYÊN (bỏ trần 60 ngày/chương)
+
+- [x] Bỏ `NGAY_MOI_CHUONG` (`engine.js`, `engine.py`); `ngay_con` chỉ còn là số suy ra.
+- [x] Tuổi/thọ: `NGAY_MOI_NAM=360`, `TUOI_DAU=16`, thọ Luyện Khí 120 năm; hết thọ →
+      `chet` → màn `__tu_vong__`; `_tl_kiem_tra` kiểm thọ trước khi trừ ngày.
+- [x] `tl_be_quan`, `tl_bo_qua`, `tl_auto_buoc` ở cả hai bản; UI gọi `Engine.tl_be_quan`
+      / `Engine.tl_auto_buoc`, màn tọa hóa `hienTuVong`.
+- [x] Tu vi mang dư sang tầng sau; `TL_TU_VI_CAN` mới (tầng 2 = 2800 … tầng 6 = 33500);
+      đả tọa 10 tu vi/ngày.
+- [x] Kinh tế: bán lại 22,5%; nguyên liệu lô 10 món = 1 linh thạch; tỉ lệ rơi theo hạng
+      (30% / 45% / 9%); RNG murmur3.
+- [x] Nhân lại thang tu vi cũ: thú ×5, tà tu ×5, thưởng truyện chương 1 (30 → 930,
+      8 → 250) — sửa `game/chapters/chuong1.json`, chép sang `docs/game/du-lieu/`.
+- [x] Test hai bản viết lại theo cơ chế mới (bỏ `ngay_con`, kiểm tuổi/thọ/tọa hóa).
+- **Lệnh đo:** `node game/_test_engine.js` (335/0) · `python3 game/_test_api.py` (594/0) ·
+      `python3 tools/dong_bo_du_lieu.py --check`
 
 ## ✅ XONG 2026-12-12 — Tách nhánh thua và nhánh rút lui (c2_p10)
 

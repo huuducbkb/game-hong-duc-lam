@@ -6,6 +6,44 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-13 · Thời gian chỉ còn TUỔI + THỌ NGUYÊN, bế quan/auto, cân bằng kinh tế
+
+Người dùng yêu cầu: bỏ kiểu "mỗi chương 60 ngày" (cày hết là kẹt, phải sang chương
+mới có ngày), chuyển sang **chỉ tính tuổi + thọ nguyên**; thêm bế quan/auto/tọa hóa;
+cân bằng giá bán – tỉ lệ rơi; sửa RNG; port đồng bộ Python.
+
+- Bỏ `NGAY_MOI_CHUONG` ở cả `engine.js` và `engine.py`. `tu_luyen.ngay_con` chỉ còn
+  là số suy ra từ tuổi (`ngay_da_dung`), không chặn việc gì.
+- Thêm hệ tuổi: `NGAY_MOI_NAM=360`, `TUOI_DAU=16`, thọ Luyện Khí **120 năm**.
+  Hết thọ → cờ `chet`, màn `__tu_vong__` (tọa hóa), mọi việc tu luyện bị chặn
+  ngay trong `_tl_kiem_tra` (kiểm thọ TRƯỚC khi trừ ngày).
+- `tl_be_quan(N)`: đả tọa liên tục, tự dừng khi chạm trần chương hoặc còn ≤3 năm thọ.
+  `tl_bo_qua` (lẩn tránh, nửa ngày) + `tl_auto_buoc` (một bước Auto săn, dừng khi
+  sinh lực ≤30% hoặc ≤3 năm thọ) — UI chỉ đếm nhịp, luật nằm trong engine.
+- Tu vi không còn kẹp ở mốc: phần dư mang sang tầng sau. Bảng `TL_TU_VI_CAN` mới
+  (tầng 2 = **2800**, tầng 6 = **33500**); đả tọa **10 tu vi/ngày** ⇒ Luyện Khí
+  tầng 6 mất ~3350 ngày (~9,3 năm tuổi).
+- Kinh tế: bán lại 22,5% giá mua; nguyên liệu bán theo lô **10 món = 1 linh thạch**;
+  pháp bảo/phù/đan bán lại được; tỉ lệ rơi theo hạng (`TL_TI_LE_ROI`: thường 30%,
+  tinh anh 45%, yêu vương 9%) — không còn "đánh là chắc rơi".
+- `_ngau_nhien` đổi sang murmur3 (LCG cũ chỉ rơi 6/17 món).
+- Vì tu vi thú và thưởng truyện tính theo thang cũ, phải nhân lại cho khớp thang mới:
+  thú ×5 (thường 60–80, tinh anh 130–150, yêu vương 475–525), tà tu ×5 (240/360/200),
+  thưởng truyện chương 1: 30 → **930** (ba lần ở p11/p11b/p11c ⇒ 10 + 2790 = đúng
+  mốc tầng 2 ở p12), 8 → 250. Dữ liệu sửa ở `game/chapters/chuong1.json`, chép sang
+  `docs/game/du-lieu/` bằng `tools/dong_bo_du_lieu.py`.
+- `play.html`: thẻ Thân phận hiện tuổi/thọ nguyên/năm còn lại; nút ngày trong ngăn kéo
+  đổi thành "Tuổi N · còn M năm"; khối Auto săn + nút bế quan; màn tọa hóa.
+- Test cập nhật theo cơ chế mới (`_test_api.py`, `_test_engine.js`): bỏ mọi phụ thuộc
+  `ngay_con`/`NGAY_MOI_CHUONG`, kiểm tuổi/thọ, kiểm chặn khi tọa hóa, kiểm bán lô 10,
+  kiểm tỉ lệ rơi 4–15%, kiểm đả tọa 3350 ngày lên tầng 6.
+
+**Số đo:** `node game/_test_engine.js` **335 đạt / 0 hỏng** ·
+`python3 game/_test_api.py` **594 đạt / 0 hỏng** ·
+`python3 tools/dong_bo_du_lieu.py --check` khớp · đối chiếu hằng số Python ↔ JS
+(`TL_TU_VI_CAN`, `TL_TU_VI_DA_TOA`, `TL_TI_LE_ROI`, `TL_BAN_HE_SO`, `TL_PHAM_ROI_THEO_HANG`,
+`TL_YEU_THU[].tu_vi`, tuổi/thọ, đan cực phẩm 850) **khớp 11/11**.
+
 ## 2026-12-12 · Tách nhánh thua (hết máu) và nhánh rút lui ở trận c2_p10
 
 - Trước: `tran_dau.thua` của lựa chọn solo ở `c2_p10` là `c2_p10b_thua`, nên **thua vì
