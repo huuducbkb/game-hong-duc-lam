@@ -742,14 +742,14 @@ TL_PHAP_BAO = [
      "cap": 1, "canh_gioi_can": "Luyện Khí", "tan_cong": 5, "xuyen_giap": 15,
      "mo_ta": "Đao sắt đen của thợ rèn làng, xuyên giáp 15%."},
     {"ma": "thach_giap_thuong", "ten": "Thạch Giáp Thuẫn", "he": "tho", "gia": 10,
-     "cap": 1, "canh_gioi_can": "Luyện Khí", "tan_cong": 1, "phong_thu": 6,
+     "cap": 1, "canh_gioi_can": "Luyện Khí", "tan_cong": 1, "phong_thu": 6, "toc_do": -2,
      "mo_ta": "Thuẫn đá thô, phòng thủ cao nhưng chậm."},
     # --- Pháp khí (bậc 2): vẫn là đồ Luyện Khí, mạnh hơn bậc 1 ---
     {"ma": "hoa_van_phu", "ten": "Hỏa Vân Chủy", "he": "hoa", "gia": 20,
      "cap": 2, "canh_gioi_can": "Luyện Khí", "tan_cong": 4, "chi_mang": 4,
      "bao_kich": 40, "mo_ta": "Chủy lửa, bạo kích mạnh."},
     {"ma": "huyen_thuy_cham", "ten": "Huyền Thủy Châm", "he": "thuy", "gia": 22,
-     "cap": 2, "canh_gioi_can": "Luyện Khí", "tan_cong": 3, "toc_do": 6,
+     "cap": 2, "canh_gioi_can": "Luyện Khí", "tan_cong": 6, "toc_do": 9,
      "mo_ta": "Châm nước, đánh trước."},
     {"ma": "loi_dinh_chuy", "ten": "Lôi Đình Chùy", "he": "loi", "gia": 30,
      "cap": 2, "canh_gioi_can": "Luyện Khí", "tan_cong": 7, "xuyen_giap": 25,
@@ -757,13 +757,13 @@ TL_PHAP_BAO = [
     # Vũ khí nặng của phường thị chương 2. Tấn công cao, đổi lại không có
     # bạo kích/tốc độ — đây là món để người chơi đủ sức đối đầu tà tu tầng 8.
     {"ma": "pha_giap_dao", "ten": "Phá Giáp Đao", "he": "kim", "gia": 40,
-     "cap": 2, "canh_gioi_can": "Luyện Khí", "tan_cong": 22, "xuyen_giap": 25,
+     "cap": 2, "canh_gioi_can": "Luyện Khí", "tan_cong": 22, "xuyen_giap": 25, "toc_do": -3,
      "mo_ta": "Đao nặng chuyên bổ giáp, lực chém lớn nhưng chậm."},
     {"ma": "phong_van_dai", "ten": "Phong Vân Đái", "he": "phong", "gia": 24,
      "cap": 2, "canh_gioi_can": "Luyện Khí", "tan_cong": 3, "toc_do": 10,
      "bao_kich": 50, "mo_ta": "Đai gió, nhanh và hiểm."},
     {"ma": "bang_tam_cham", "ten": "Băng Tâm Châm", "he": "bang", "gia": 26,
-     "cap": 2, "canh_gioi_can": "Luyện Khí", "tan_cong": 5, "chi_mang": 3,
+     "cap": 2, "canh_gioi_can": "Luyện Khí", "tan_cong": 8, "chi_mang": 5, "bao_kich": 30,
      "mo_ta": "Châm băng, xuyên kháng."},
     {"ma": "doc_long_chu", "ten": "Độc Long Châu", "he": "doc", "gia": 28,
      "cap": 2, "canh_gioi_can": "Luyện Khí", "tan_cong": 6, "bao_kich": 35,
@@ -773,13 +773,13 @@ TL_PHAP_BAO = [
     # Có sẵn để luật cảnh giới có cái chứng minh: chương 2 (trần Luyện Khí) không
     # bao giờ bày mấy món này, vì `canh_gioi_can` vượt trần chương.
     {"ma": "tu_dien_dao", "ten": "Tử Điện Đao", "he": "loi", "gia": 60,
-     "cap": 3, "canh_gioi_can": "Trúc Cơ", "tan_cong": 12, "xuyen_giap": 30,
+     "cap": 3, "canh_gioi_can": "Trúc Cơ", "tan_cong": 26, "xuyen_giap": 35,
      "mo_ta": "Đao tím quấn điện — linh khí của Trúc Cơ kỳ."},
     {"ma": "huyen_bang_kiem", "ten": "Huyền Băng Kiếm", "he": "bang", "gia": 64,
-     "cap": 3, "canh_gioi_can": "Trúc Cơ", "tan_cong": 10, "chi_mang": 6,
+     "cap": 3, "canh_gioi_can": "Trúc Cơ", "tan_cong": 18, "chi_mang": 6,
      "bao_kich": 60, "mo_ta": "Kiếm băng ngàn năm, chí mạng cao."},
     {"ma": "thanh_lien_an", "ten": "Thanh Liên Ấn", "he": "moc", "gia": 58,
-     "cap": 3, "canh_gioi_can": "Trúc Cơ", "tan_cong": 8, "phong_thu": 10,
+     "cap": 3, "canh_gioi_can": "Trúc Cơ", "tan_cong": 14, "phong_thu": 14,
      "mo_ta": "Ấn sen xanh, công thủ đều."},
 
     # --- Pháp bảo (bậc 4): đồ của KẾT ĐAN ---
@@ -856,7 +856,7 @@ TL_CONG_THUC = [
     {
         "ma": "truc_co_dan", "ten": "Trúc Cơ Đan", "ngay": 2, "bac": 6, "ti_le": 45,
         "canh_gioi_can": "Trúc Cơ",
-        "can": {"Linh thảo": 4, "Mật xà": 2}, "tu_vi": 40, "gia": 70,
+        "can": {"Linh thảo": 4, "Mật xà": 2}, "tu_vi": 1500, "gia": 70,
         "mo_ta": "Đan nén đạo cơ, chỉ Trúc Cơ kỳ mới chịu nổi dược lực.",
     },
 ]
