@@ -5074,10 +5074,10 @@ function tlManCho() {
         ? '<span class="tl-bac tl-cg">' + esc(hh.canh_gioi_can) + "</span>" : "";
       // Hiện chỉ số ngay trên hàng: người chơi thấy rõ trả thêm bạc được gì.
       const cs = hh.chi_so ? Object.entries(hh.chi_so)
-        .map(([k, v]) => "+" + v + " " + (TL_NHAN_CS[k] || k)).join(", ") : "";
+        .map(([k, v]) => (v >= 0 ? "+" : "") + v + " " + (TL_NHAN_CS[k] || k)).join(", ") : "";
       h += '<button class="tl-viec" data-mua="' + esc(hh.ma) + '">' +
         '<span class="trai"><span class="ten">' + esc(hh.ten) + nhan + pcNhan + phamNhan + cgNhan + "</span>" +
-        '<span class="ghi">' + esc(cs || hh.mo_ta) + "</span></span>" +
+        '<span class="ghi">' + esc((hh.he ? "Hệ " + tenHe(hh.he).replace(/^./, (c) => c.toUpperCase()) + (["loi", "phong", "bang", "doc"].includes(hh.he) ? " (xuyên ½ kháng)" : "") + ((cs || hh.mo_ta) ? " · " : "") : "") + (cs || hh.mo_ta)) + "</span></span>" +
         '<span class="gia">Không tốn ngày · ' + hh.gia + " " +
         (hh.tien === "linh_thach" ? "linh thạch" : "bạc") + "</span></button>";
     }
