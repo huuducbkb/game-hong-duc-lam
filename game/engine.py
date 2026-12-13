@@ -1456,6 +1456,7 @@ def _tran_view(state: dict) -> dict | None:
         "xong": bool(b.get("xong")),
         "thang": b.get("thang"),
         "rut_lui": bool(b.get("rut_lui")),
+        "rut_lui_den": b.get("rut_lui_den") or "",
         "vat": _tran_vat_trong_tui(state),
     }
 
@@ -1483,6 +1484,7 @@ def _bat_dau_tran(state: dict, cau_hinh: dict, doi_thu: dict) -> dict:
         "them_dich": int(doi_thu.get("bua_sat_thuong") or 0),
         "thang_den": cau_hinh.get("thang"),
         "thua_den": cau_hinh.get("thua"),
+        "rut_lui_den": cau_hinh.get("rut_lui") or "",
         "snapshot": {
             "sinh_luc": copy.deepcopy(state["chi_so"]["sinh_luc"]),
             "tui_do": copy.deepcopy(state["tui_do"]),
@@ -1645,7 +1647,7 @@ def tl_tran_rut(state: dict) -> dict:
         return {"loi": "Không có trận đang đánh"}
     if b.get("xong"):
         return {"loi": "Trận đã kết thúc"}
-    den = b.get("thua_den")
+    den = b.get("rut_lui_den") or b.get("thua_den")
     if not den:
         return {"loi": "Trận này không có nhánh thua"}
     _tran_ket_thuc(state, b, False, True)
@@ -1653,7 +1655,7 @@ def tl_tran_rut(state: dict) -> dict:
     state.pop("tran_truyen", None)
     _chuyen_doan(state, den)
     kq = _goi_y(state)
-    kq["thong_bao"] = ["Ngươi rút lui — đi theo nhánh thua, không mở phần thưởng ẩn."]
+    kq["thong_bao"] = ["Ngươi rút lui — đi theo nhánh rút lui, không mở phần thưởng ẩn."]
     return kq
 
 
@@ -1671,21 +1673,31 @@ def tl_tran_tiep(state: dict, lua_chon: str) -> dict:
         doi_thu = TL_DOI_THU.get(b.get("doi_thu"))
         if doi_thu is None:
             return {"loi": "Không tìm thấy đối thủ để đánh lại"}
-        cau_hinh = {"thang": b.get("thang_den"), "thua": b.get("thua_den")}
+        cau_hinh = {"thang": b.get("thang_den"), "thua": b.get("thua_den"),
+                    "rut_lui": b.get("rut_lui_den")}
         state["tran_truyen"] = _bat_dau_tran(state, cau_hinh, doi_thu)
         kq = _goi_y(state)
         kq["thong_bao"] = ["Đánh lại từ đầu — máu và đồ đã trở về như trước trận."]
         return kq
     if lua_chon == "di":
-        den = b.get("thang_den") if b.get("thang") else b.get("thua_den")
+        rut_lui = not b.get("thang") and bool(b.get("rut_lui"))
+        if b.get("thang"):
+            den = b.get("thang_den")
+        elif rut_lui and b.get("rut_lui_den"):
+            den = b.get("rut_lui_den")
+        else:
+            den = b.get("thua_den")
         if not den:
             return {"loi": "Trận này không có cảnh để đi tiếp"}
         if not b.get("thang"):
-            _ghi_nhat_ky(state, f"Thua {b['ten']} — bỏ qua phần thưởng ẩn")
+            _ghi_nhat_ky(state, (f"Rút lui khỏi trận với {b['ten']} — bỏ qua phần thưởng ẩn"
+                                 if rut_lui
+                                 else f"Thua {b['ten']} — bỏ qua phần thưởng ẩn"))
         state.pop("tran_truyen", None)
         _chuyen_doan(state, den)
         kq = _goi_y(state)
         kq["thong_bao"] = (["Ngươi thắng — đi tiếp."] if b.get("thang")
+                           else ["Ngươi rút lui — đi tiếp."] if rut_lui
                            else ["Ngươi thua — đi tiếp, bỏ qua phần thưởng ẩn."])
         return kq
     return {"loi": "Lựa chọn sau trận không hợp lệ"}
@@ -2683,7 +2695,9 @@ def kiem_chuong(data: dict) -> list[str]:
             # Lựa chọn có `tran_dau` thì rẽ theo thắng/thua, không có `den`.
             tran = lc.get("tran_dau")
             if tran:
-                for khoa in ("thang", "thua"):
+                for khoa in ("thang", "thua", "rut_lui"):
+                    if khoa == "rut_lui" and not tran.get(khoa):
+                        continue
                     if tran.get(khoa) not in co:
                         loi.append(f"{d.get('id')} → tran_dau.{khoa} "
                                    f"'{tran.get(khoa)}' không có đoạn này")

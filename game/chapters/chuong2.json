@@ -529,7 +529,8 @@
           "tran_dau": {
             "doi_thu": "ta_tu_tang8",
             "thang": "c2_p10b",
-            "thua": "c2_p10b_thua"
+            "thua": "c2_p11b",
+            "rut_lui": "c2_p10b_thua"
           }
         }
       ]

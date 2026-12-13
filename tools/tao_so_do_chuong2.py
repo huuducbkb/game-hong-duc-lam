@@ -213,11 +213,12 @@ def the_doan(D: dict, ma: str, stt: int) -> str:
         o.append('<div class="an-hop"><b>Đây là nhánh ẩn của Chương 2.</b> '
                  'Chỉ khi thắng trận solo với Tà tu cầm đầu, người chơi mới vào '
                  'được cảnh này và mở cờ <code>mo_truyen_an_c2</code>. '
-                 'Thua trận sẽ rơi xuống nhánh <code>c2_p10b_thua</code>, '
-                 'không mở truyện ẩn.</div>')
+                 'Thua vì hết máu rơi xuống <code>c2_p11b</code>; rút lui giữa '
+                 'trận rơi xuống <code>c2_p10b_thua</code>. Cả hai đều không mở '
+                 'truyện ẩn.</div>')
     if ma == "c2_p10b_thua":
-        o.append('<div class="thua-hop"><b>Nhánh thua.</b> Trận solo thất bại; '
-                 'Tuyết Cơ đưa người chơi rời khe núi về động phủ tạm. '
+        o.append('<div class="thua-hop"><b>Nhánh rút lui.</b> Người chơi bỏ trận '
+                 'solo giữa chừng; Tuyết Cơ đưa rời khe núi về động phủ tạm. '
                  'Nhánh này không mở truyện ẩn.</div>')
     if d.get("ket_thuc"):
         o.append('<div class="ket-hop"><b>Kết thúc Chương 2.</b></div>')
@@ -234,15 +235,15 @@ def the_doan(D: dict, ma: str, stt: int) -> str:
     return "".join(o)
 
 
-def so_do() -> str:
+def so_do(so_doan: int, so_lc: int) -> str:
     o = ['<section class="so-do">']
     o.append('<h2>Bản đồ nhánh</h2>')
-    o.append('<p>Chương 2 có <b>26 đoạn</b>, <b>33 lựa chọn</b>, <b>4 điểm rẽ '
+    o.append(f'<p>Chương 2 có <b>{so_doan} đoạn</b>, <b>{so_lc} lựa chọn</b>, <b>4 điểm rẽ '
              'đôi</b> (c2_p02, c2_p03, c2_p06, c2_p07), <b>1 điểm rẽ ba</b> ở '
-             'c2_p10 (hợp tác / solo thắng / solo thua) và <b>1 điểm rẽ ba</b> '
-             'ở c2_p13 (ba kết thúc). Các nhánh rẽ đều quay về mạch chung; '
-             'riêng nhánh thua trận đi thẳng tới động phủ, còn cuối chương '
-             'rẽ thành ba kết.</p>')
+             'c2_p10 (hợp tác / solo thắng / solo thua / rút lui) và <b>1 điểm '
+             'rẽ ba</b> ở c2_p13 (ba kết thúc). Các nhánh rẽ đều quay về mạch '
+             'chung; riêng nhánh thua và nhánh rút lui đi thẳng tới động phủ, '
+             'còn cuối chương rẽ thành ba kết.</p>')
     o.append('<div class="so-do-thang"><b>Xương sống:</b> '
              '<a href="#c2_p01">c2_p01</a> → <a href="#c2_p02">c2_p02</a> → '
              '<a href="#c2_p03">c2_p03</a> → <a href="#c2_p04">c2_p04</a> → '
@@ -264,7 +265,8 @@ def so_do() -> str:
         ("c2_p07", "Dùng khói, đánh sườn", "c2_p08b"),
         ("c2_p10", "Hợp tác với Hàn Lập", "c2_p10a"),
         ("c2_p10", "Một mình đối đầu — thắng", "c2_p10b"),
-        ("c2_p10", "Một mình đối đầu — thua", "c2_p10b_thua"),
+        ("c2_p10", "Một mình đối đầu — thua vì hết máu", "c2_p11b"),
+        ("c2_p10", "Một mình đối đầu — rút lui giữa trận", "c2_p10b_thua"),
         ("c2_p13", "Gia nhập tông môn", "c2_p14a"),
         ("c2_p13", "Bám theo Hoàng Phong Cốc", "c2_p14b"),
         ("c2_p13", "Ẩn thân tự tu", "c2_p14c"),
@@ -275,14 +277,16 @@ def so_do() -> str:
                  f'<td><a href="#{den}">{den}</a></td></tr>')
     o.append("</tbody></table>")
     o.append('<p class="ghi">Nhánh <b>c2_p10b</b> là nhánh ẩn: thắng trận solo '
-             'mới vào được và mở truyện ẩn. Nhánh <b>c2_p10b_thua</b> là nhánh '
-             'thua, đi thẳng về <a href="#c2_p12">c2_p12</a>, không mở truyện ẩn.</p>')
+             'mới vào được và mở truyện ẩn. Thua vì hết máu rơi xuống '
+             '<a href="#c2_p11b">c2_p11b</a> (trọng thương, ngọc cốt cứu mạng); '
+             'rút lui giữa trận rơi xuống <b>c2_p10b_thua</b>, đi thẳng về '
+             '<a href="#c2_p12">c2_p12</a>. Cả hai nhánh đều không mở truyện ẩn.</p>')
     o.append("</section>")
     return "".join(o)
 
 
 def muc_luc(D: dict) -> str:
-    o = ['<nav class="muc-luc"><h2>Mục lục 26 đoạn</h2><ul>']
+    o = [f'<nav class="muc-luc"><h2>Mục lục {len(D)} đoạn</h2><ul>']
     for i, ma in enumerate(D, 1):
         nhan, lop = NHANH.get(ma, ("Mạch chính", "chinh"))
         o.append(f'<li class="{lop}"><a href="#{ma}"><span class="so">{i:02d}</span> '
@@ -413,8 +417,8 @@ def sinh() -> tuple[str, int, int]:
          '</style></head><body><div class="khung"><div class="to">']
 
     o.append(f'<h1>Sơ đồ cốt truyện — Chương 2: {html.escape(d["ten"])}</h1>')
-    o.append('<p class="phu">Toàn văn 26 đoạn · đầy đủ mọi nhánh phụ và nhánh ẩn · '
-             'sinh thẳng từ dữ liệu game · đọc trên iPad/iPhone</p>')
+    o.append(f'<p class="phu">Toàn văn {len(d["doan"])} đoạn · đầy đủ mọi nhánh phụ '
+             'và nhánh ẩn · sinh thẳng từ dữ liệu game · đọc trên iPad/iPhone</p>')
     o.append(f'<div class="tomtat">{html.escape(d["tom_tat"])}</div>')
     o.append('<div class="luoi">'
              f'<div><b>{len(d["doan"])}</b>đoạn</div>'
@@ -426,7 +430,7 @@ def sinh() -> tuple[str, int, int]:
              'Mở tất cả</button><button type="button" onclick="datMo(false)">'
              'Thu gọn tất cả</button></div>')
 
-    o.append(so_do())
+    o.append(so_do(len(d["doan"]), so_lc))
     o.append(muc_luc(D))
 
     o.append('<h2 id="toan-van">Toàn văn theo thứ tự dữ liệu</h2>')

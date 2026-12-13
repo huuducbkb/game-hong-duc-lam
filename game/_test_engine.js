@@ -1520,7 +1520,8 @@ for (const did of ["c2_p24"]) {
       const lc = p10.lua_chon[1];
       check("JS c2_p10 solo tà tu tầng 8", lc.tran_dau.doi_thu, "ta_tu_tang8");
       check("JS thắng c2_p10 sang c2_p10b", lc.tran_dau.thang, "c2_p10b");
-      check("JS thua c2_p10 sang c2_p10b_thua", lc.tran_dau.thua, "c2_p10b_thua");
+      check("JS thua c2_p10 (hết máu) sang c2_p11b", lc.tran_dau.thua, "c2_p11b");
+      check("JS rút lui c2_p10 sang c2_p10b_thua", lc.tran_dau.rut_lui, "c2_p10b_thua");
       check("JS tà tu tầng 8 trong bảng", Engine.TL_DOI_THU.ta_tu_tang8.bac, 8);
       const p10b = c2.doan.find((d) => d.id === "c2_p10b");
       check("JS c2_p10b mở cờ truyện ẩn",
@@ -1621,10 +1622,13 @@ for (const did of ["c2_p24"]) {
 
     tr = mkTran();
     Engine.chon(tr, 1);
+    check("JS trận có nhánh rút lui riêng", tr.tran_truyen.rut_lui_den, "c2_p10b_thua");
     tr.tran_truyen.hp_minh = 1;
     Engine.tl_tran_danh(tr);
-    Engine.tl_tran_tiep(tr, "di");
-    check("JS thua đi tiếp sang c2_p10b_thua", tr.doan_hien_tai, "c2_p10b_thua");
+    check("JS hết máu thì rut_lui = false", tr.tran_truyen.rut_lui, false);
+    const kqThua = Engine.tl_tran_tiep(tr, "di");
+    check("JS thua hết máu đi tiếp sang c2_p11b", tr.doan_hien_tai, "c2_p11b");
+    check("JS thua báo đúng lời thua", kqThua.thong_bao[0].toLowerCase().includes("thua"), true);
     check("JS thua không mở truyện ẩn", tr.co_su_kien.includes("mo_truyen_an_c2"), false);
 
     tr = mkTran();
@@ -1640,12 +1644,14 @@ for (const did of ["c2_p24"]) {
     check("JS thắng mở truyện ẩn", tr.co_su_kien.includes("mo_truyen_an_c2"), true);
 
     tr = mkTran();
-    Engine.chon(tr, 1);
+    const kvRut = Engine.chon(tr, 1);
+    check("JS đang đánh thì cho rút lui", kvRut.tran_truyen.co_the_rut, true);
     Engine.tl_tran_rut(tr);
     const daRut = tr.tran_truyen.rut_lui;
-    Engine.tl_tran_tiep(tr, "di");
-    check("JS rút lui tính là thua", daRut, true);
-    check("JS rút lui sang nhánh thua", tr.doan_hien_tai, "c2_p10b_thua");
+    const kqRut = Engine.tl_tran_tiep(tr, "di");
+    check("JS rút lui ghi cờ rut_lui", daRut, true);
+    check("JS rút lui sang c2_p10b_thua", tr.doan_hien_tai, "c2_p10b_thua");
+    check("JS rút lui báo đúng lời rút lui", kqRut.thong_bao[0].toLowerCase().includes("rút lui"), true);
     check("JS rút lui không mở truyện ẩn", tr.co_su_kien.includes("mo_truyen_an_c2"), false);
   }
 

@@ -4,6 +4,17 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-12** (ảnh cảnh hết mờ: hiện bản nhỏ rồi thay bản gốc · `nho/` đồng bộ + `?v=` chống cache · Xưởng hết treo ⏳, chọn lại được ảnh · màn Vào game có hiệu ứng Cách 1 · Xưởng nhớ ảnh đang chờ · tự báo khi ảnh vào game · prompt bán thực tế · sự cố Pages)
 
+## ✅ XONG 2026-12-12 — Tách nhánh thua và nhánh rút lui (c2_p10)
+
+- [x] `tran_dau` ở c2_p10: `thua: c2_p11b`, `rut_lui: c2_p10b_thua` (đã đồng bộ sang
+      `docs/game/du-lieu/chuong2.json`).
+- [x] `engine.js` + `engine.py`: `rut_lui_den`, `tl_tran_tiep("di")` rẽ đúng 2 nhánh,
+      thông báo/nhật ký tách lời, `co_the_rut` tính cả nhánh rút lui, `kiem_chuong` kiểm khoá mới.
+- [x] Banner `play.html` đã đúng ngữ cảnh (rút lui: "Đã rút lui an toàn!"), không phải sửa.
+- [x] Test 2 nhánh trong `_test_api.py` và `_test_engine.js`.
+- **Lệnh đo:** `node game/_test_engine.js` · `python3 game/_test_api.py` ·
+      `python3 tools/dong_bo_du_lieu.py --check`
+
 ## ✅ XONG 2026-12-12 — Khung trống + sprite toàn thân lao tới/rung
 
 - [x] Khung sàn Bát Quái trống 672×1451; thêm `nv_nguoi_choi_san.png` (770×936),

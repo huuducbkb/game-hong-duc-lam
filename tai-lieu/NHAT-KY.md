@@ -6,6 +6,27 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-12 · Tách nhánh thua (hết máu) và nhánh rút lui ở trận c2_p10
+
+- Trước: `tran_dau.thua` của lựa chọn solo ở `c2_p10` là `c2_p10b_thua`, nên **thua vì
+  hết máu** và **bỏ trận giữa chừng** cùng rơi vào một cảnh.
+- Nay dữ liệu (`game/chapters/chuong2.json`, chép sang `docs/game/du-lieu/chuong2.json`):
+  `{"doi_thu":"ta_tu_tang8","thang":"c2_p10b","thua":"c2_p11b","rut_lui":"c2_p10b_thua"}`.
+- `engine.js` + `engine.py` (hai bản phải khớp nhau):
+  - `_bat_dau_tran` giữ `rut_lui_den` từ `cau_hinh.rut_lui`; đánh lại giữ nguyên nhánh này.
+  - `tl_tran_tiep("di")`: rút lui (`rut_lui`) ưu tiên `rut_lui_den`, chưa khai mới lùi về
+    `thua_den`; hết máu (`HP = 0`, `rut_lui = false`) đi `thua_den`.
+  - Thông báo và nhật ký tách lời: "Ngươi rút lui — đi tiếp." / "Ngươi thua — đi tiếp…".
+  - `co_the_rut` (JS) = có `thua_den` **hoặc** `rut_lui_den`; `tl_tran_rut` (Python) đi
+    `rut_lui_den` trước, thiếu mới lùi về `thua_den`.
+  - `kiem_chuong` kiểm thêm khoá `rut_lui` khi có khai.
+- `play.html`: banner đã đúng ngữ cảnh từ trước — thắng "Đại thắng!", rút lui "Đã rút lui
+  an toàn!", hết máu "Thất bại! Trọng thương…" — không phải sửa.
+- Test: thêm điều kiện cho cả hai nhánh ở `_test_api.py` và `_test_engine.js`
+  (hết máu → `c2_p11b`, rút lui → `c2_p10b_thua`, lời thông báo khác nhau, không mở truyện ẩn).
+- `tools/tao_so_do_chuong2.py`: bảng nhánh tách 2 dòng (thua hết máu → `c2_p11b`, rút lui →
+  `c2_p10b_thua`), chú thích lại; số đoạn/lựa chọn lấy động thay vì viết cứng 26/33.
+
 ## 2026-12-12 · Tách nhân vật khỏi sàn: khung trống + 2 sprite toàn thân
 
 - Khung `docs/assets/ui/chien_dau_khung.jpg` thay bằng bản **sàn Bát Quái trống**

@@ -2640,7 +2640,8 @@ _lc10 = _ch2d["c2_p10"]["lua_chon"][1]
 check("c2_p10 có trận solo với tà tu tầng 8",
       _lc10.get("tran_dau", {}).get("doi_thu"), "ta_tu_tang8")
 check("thắng c2_p10 sang c2_p10b", _lc10["tran_dau"]["thang"], "c2_p10b")
-check("thua c2_p10 sang c2_p10b_thua", _lc10["tran_dau"]["thua"], "c2_p10b_thua")
+check("thua c2_p10 (hết máu) sang c2_p11b", _lc10["tran_dau"]["thua"], "c2_p11b")
+check("rút lui c2_p10 sang c2_p10b_thua", _lc10["tran_dau"]["rut_lui"], "c2_p10b_thua")
 check("tà tu tầng 8 có trong bảng đối thủ", "ta_tu_tang8" in _E.TL_DOI_THU, True)
 check("tà tu tầng 8 là Luyện Khí tầng 8", _E.TL_DOI_THU["ta_tu_tang8"]["bac"], 8)
 check("c2_p10b mở cờ truyện ẩn",
@@ -2741,13 +2742,16 @@ check("đánh lại hồi đầy máu", _tr4["tran_truyen"]["hp_minh"], _tr4["tr
 check("đánh lại trả lại bùa", _E._tl_co(_tr4, "Bạo Viêm Phù"), 1)
 check("đánh lại hồi sinh lực", _tr4["chi_so"]["sinh_luc"]["hien"] > _sl_truoc, True)
 
-# Thua rồi đi tiếp: sang nhánh thua, không mở truyện ẩn.
+# Thua vì hết máu rồi đi tiếp: sang c2_p11b, không mở truyện ẩn.
 _tr5 = _tran_mk()
 _E.chon(_tr5, 1)
+check("trận c2_p10 có nhánh rút lui riêng", _tr5["tran_truyen"]["rut_lui_den"], "c2_p10b_thua")
 _tr5["tran_truyen"]["hp_minh"] = 1
 _E.tl_tran_danh(_tr5)
+check("hết máu thì rut_lui = false", _tr5["tran_truyen"]["rut_lui"], False)
 _k = _E.tl_tran_tiep(_tr5, "di")
-check("thua đi tiếp sang c2_p10b_thua", _tr5["doan_hien_tai"], "c2_p10b_thua")
+check("thua hết máu đi tiếp sang c2_p11b", _tr5["doan_hien_tai"], "c2_p11b")
+check("thua hết máu báo đúng lời thua", "thua" in _k["thong_bao"][0].lower(), True)
 check("thua không mở truyện ẩn", "mo_truyen_an_c2" in _tr5["co_su_kien"], False)
 
 # Thắng rồi đi tiếp: sang c2_p10b, mở truyện ẩn.
@@ -2761,11 +2765,15 @@ _E.tl_tran_tiep(_tr6, "di")
 check("thắng đi tiếp sang c2_p10b", _tr6["doan_hien_tai"], "c2_p10b")
 check("thắng mở truyện ẩn", "mo_truyen_an_c2" in _tr6["co_su_kien"], True)
 
-# Rút lui: sang nhánh thua, không mở truyện ẩn.
+# Rút lui: sang nhánh rut_lui riêng (khác nhánh hết máu), không mở truyện ẩn.
 _tr7 = _tran_mk()
-_E.chon(_tr7, 1)
-_E.tl_tran_rut(_tr7)
-check("rút lui sang nhánh thua", _tr7["doan_hien_tai"], "c2_p10b_thua")
+_kv7 = _E.chon(_tr7, 1)
+check("trận c2_p10 khai nhánh rút lui riêng",
+      _kv7["tran_truyen"]["rut_lui_den"], "c2_p10b_thua")
+_k = _E.tl_tran_rut(_tr7)
+check("rút lui sang c2_p10b_thua", _tr7["doan_hien_tai"], "c2_p10b_thua")
+check("rút lui đóng trạng thái trận", "tran_truyen" in _tr7, False)
+check("rút lui báo đúng lời rút lui", "rút lui" in _k["thong_bao"][0].lower(), True)
 check("rút lui không mở truyện ẩn", "mo_truyen_an_c2" in _tr7["co_su_kien"], False)
 
 print("\n=== VL. Viết lại chương 2 — sổ tiến độ khớp JSON thật ===")

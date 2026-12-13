@@ -1345,7 +1345,9 @@
       xong: !!b.xong,
       thang: b.thang,
       rut_lui: !!b.rut_lui,
-      vat: _tran_vat_trong_tui(state), don_hiep: b.don_hiep || [], doi_thu: b.doi_thu || "", co_the_rut: !!b.thua_den,
+      rut_lui_den: b.rut_lui_den || "",
+      vat: _tran_vat_trong_tui(state), don_hiep: b.don_hiep || [], doi_thu: b.doi_thu || "",
+      co_the_rut: !!(b.thua_den || b.rut_lui_den),
     };
   }
 
@@ -1390,6 +1392,7 @@
       buff_dich: { lam_cham: 0 },
       thang_den: cau_hinh.thang,
       thua_den: cau_hinh.thua,
+      rut_lui_den: cau_hinh.rut_lui || "",
       snapshot: {
         sinh_luc: _tran_copy(state.chi_so.sinh_luc),
         linh_luc: _tran_copy(state.chi_so.linh_luc),
@@ -1744,11 +1747,11 @@
     const b = state.tran_truyen;
     if (!b) return { loi: "Không có trận đang đánh" };
     if (b.xong) return { loi: "Trận đã kết thúc" };
-    if (!b.thua_den) return { loi: "Trận này không có nhánh thua" };
+    if (!b.thua_den && !b.rut_lui_den) return { loi: "Trận này không có nhánh thua" };
     _tran_ket_thuc(state, b, false, true);
     _ghi_nhat_ky(state, `Rút lui khỏi trận với ${b.ten}`);
     const kq = _goi_y(state);
-    kq.thong_bao = ["Ngươi rút lui — trận tính là thua, phần thưởng ẩn sẽ khoá nếu đi tiếp."];
+    kq.thong_bao = ["Ngươi rút lui khỏi trận — phần thưởng ẩn đã khoá."];
     return kq;
   }
 
@@ -1762,22 +1765,27 @@
       const doi_thu = TL_DOI_THU[b.doi_thu];
       if (!doi_thu) return { loi: "Không tìm thấy đối thủ để đánh lại" };
       state.tran_truyen = _bat_dau_tran(state,
-        { thang: b.thang_den, thua: b.thua_den }, doi_thu);
+        { thang: b.thang_den, thua: b.thua_den, rut_lui: b.rut_lui_den }, doi_thu);
       const kq = _goi_y(state);
       kq.thong_bao = ["Đánh lại từ đầu — máu và đồ đã trở về như trước trận."];
       return kq;
     }
     if (lua_chon === "di") {
-      const den = b.thang ? b.thang_den : b.thua_den;
+      const rutLui = !b.thang && !!b.rut_lui;
+      const den = b.thang ? b.thang_den
+        : (rutLui && b.rut_lui_den ? b.rut_lui_den : b.thua_den);
       if (!den) return { loi: "Trận này không có cảnh để đi tiếp" };
       if (!b.thang) {
-        _ghi_nhat_ky(state, `Thua ${b.ten} — bỏ qua phần thưởng ẩn`);
+        _ghi_nhat_ky(state, rutLui
+          ? `Rút lui khỏi trận với ${b.ten} — bỏ qua phần thưởng ẩn`
+          : `Thua ${b.ten} — bỏ qua phần thưởng ẩn`);
         if (b.doan === "c2_p10") _mat_phan_thuong_an(state);
       }
       delete state.tran_truyen;
       _chuyen_doan(state, den);
       const kq = _goi_y(state);
       kq.thong_bao = b.thang ? ["Ngươi thắng — đi tiếp."]
+        : rutLui ? ["Ngươi rút lui — đi tiếp."]
         : ["Ngươi thua — đi tiếp, phần thưởng ẩn đã khoá."];
       return kq;
     }
@@ -2885,8 +2893,9 @@
       for (const lc of d.lua_chon || []) {
         // Lựa chọn có `tran_dau` thì rẽ theo thắng/thua, không có `den`.
         if (lc.tran_dau) {
-          for (const khoa of ["thang", "thua"]) {
+          for (const khoa of ["thang", "thua", "rut_lui"]) {
             const dich = lc.tran_dau[khoa];
+            if (khoa === "rut_lui" && (dich === undefined || dich === null)) continue;
             if (!co.has(dich)) {
               loi.push(`${d.id} → tran_dau.${khoa} '${dich}' không có đoạn này`);
             }
