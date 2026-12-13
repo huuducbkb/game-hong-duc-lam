@@ -1,6 +1,6 @@
 {
- "v": "a268ba6ac5",
- "so_anh": 76,
+ "v": "b84009e092",
+ "so_anh": 78,
  "nguon": {
   "bc_binh_minh_ngoc_cot.jpg": "822afb9d7a",
   "bc_c2_p01_roi_mon.jpg": "a8620e4a92",
@@ -67,8 +67,10 @@
   "nv_han_lap_hoi_nguoc.jpg": "6666e6bed9",
   "nv_han_lap_mau.jpg": "75e0795397",
   "nv_han_lap_that.jpg": "b77f85f9b9",
+  "nv_nguoi_choi_san.png": "5a97773206",
   "nv_nguoi_choi_tran.png": "f9ed3e16f6",
   "nv_ta_tu_cam_dau.png": "a1e7102d3e",
+  "nv_ta_tu_san.png": "0847f23546",
   "nv_tuyet_co.jpg": "8613cbecab",
   "nv_tuyet_co_canh_giac.jpg": "7d727db935",
   "nv_tuyet_co_dieu_kien.jpg": "1f1a3a984a",

@@ -6,6 +6,26 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-12 · Tách nhân vật khỏi sàn: khung trống + 2 sprite toàn thân
+
+- Khung `docs/assets/ui/chien_dau_khung.jpg` thay bằng bản **sàn Bát Quái trống**
+  (672×1451) — 2 nhân vật không còn nằm trong ảnh nền.
+- Thêm 2 sprite toàn thân nền trong suốt: `nv_nguoi_choi_san.png` (770×936) và
+  `nv_ta_tu_san.png` (796×817). Nhân vật giờ là phần tử DOM thật nên **lao tới và
+  rung lắc được**.
+- `.sprite`: `top: 38.5%`, `width: 45%`, `height: 26.5%`; `.sprite img` dùng
+  `max-width/max-height: 100%`, `object-fit: contain`,
+  `filter: drop-shadow(0 4px 5px rgba(20, 14, 8, 0.28))` — **bỏ** `mask-image` bầu dục
+  và `mix-blend-mode: multiply` vì ảnh đã có nền trong suốt.
+- `.f-ava img` giữ `object-fit: cover; object-position: 50% 18%` (avatar bán thân).
+- JS lao tới/rung vẫn khoá theo `hiệp + số dòng nhật ký`, địch trễ 220ms khi cả hai
+  cùng đánh; `tlManTranTruyen(t, nav)`, `hanh()`, `tlTuDanhBuoc` không đổi.
+- `tools/tao_anh_nho.py`: tạo 2 ảnh nhỏ mới (78 ảnh gốc), dấu `v=b84009e092`,
+  `--kiem-tra` 0 chỗ lệch.
+- Kiểm: harness 23 điều kiện (CSS avatar/sprite/ảnh sprite, 2 sprite trỏ đúng tệp,
+  float vẫn trong sprite, trình tự lao tới → rung, trễ 220ms, không diễn lại) + ảnh
+  chụp màn hình: 2 nhân vật đứng đúng trên vòng Bát Quái của khung trống.
+
 ## 2026-12-12 · Thay 3 ảnh gốc màn chiến đấu + avatar cắt `cover`
 
 - Nhận 3 ảnh gốc qua link Google Drive (bản đính kèm trong chat chỉ là ảnh thu nhỏ

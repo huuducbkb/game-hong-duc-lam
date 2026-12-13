@@ -4,6 +4,16 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-12** (ảnh cảnh hết mờ: hiện bản nhỏ rồi thay bản gốc · `nho/` đồng bộ + `?v=` chống cache · Xưởng hết treo ⏳, chọn lại được ảnh · màn Vào game có hiệu ứng Cách 1 · Xưởng nhớ ảnh đang chờ · tự báo khi ảnh vào game · prompt bán thực tế · sự cố Pages)
 
+## ✅ XONG 2026-12-12 — Khung trống + sprite toàn thân lao tới/rung
+
+- [x] Khung sàn Bát Quái trống 672×1451; thêm `nv_nguoi_choi_san.png` (770×936),
+      `nv_ta_tu_san.png` (796×817) nền trong suốt.
+- [x] `.sprite` top 38.5% / cao 26.5%; `.sprite img` contain + drop-shadow, bỏ mask
+      và mix-blend-mode. Avatar bán thân vẫn `cover / 50% 18%`.
+- [x] Ảnh nhỏ + dấu `?v=` (`v=b84009e092`), `--kiem-tra` 0 chỗ lệch / 78 ảnh.
+- **Lệnh đo:** `node game/_test_engine.js` · `python3 game/_test_api.py` ·
+      `python3 tools/dong_bo_du_lieu.py --check` · `python3 tools/tao_anh_nho.py --kiem-tra`
+
 ## ✅ XONG 2026-12-12 — Thay 3 ảnh gốc màn chiến đấu
 
 - [x] Khung `chien_dau_khung.jpg` 672×1451, 2 avatar 864×1152 nền trong suốt (ảnh gốc
