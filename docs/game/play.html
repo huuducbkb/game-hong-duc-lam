@@ -3783,7 +3783,7 @@ function hienTuVong(kq) {
   xoaPhien();
   const ten = $("#tuVongTen"), tuoi = $("#tuVongTuoi"), ke = $("#tuVongKe");
   if (ten) ten.textContent = (kq.trang_thai && kq.trang_thai.ten_nhan_vat) || "—";
-  if (tuoi) tuoi.textContent = (kq.tuoi ?? 120) + " tuổi";
+  if (tuoi) tuoi.textContent = Math.floor(kq.tuoi_chinh_xac ?? kq.tuoi ?? 120) + " tuổi";
   if (ke) ke.textContent = kq.ke || "Thọ nguyên đã cạn.";
   const e = $("#tuVong");
   if (e) e.classList.add("on");
@@ -3974,15 +3974,32 @@ function veKyNang() {
   }
 }
 
+const TUOI_MAC_DINH = 16;
+
+// Một chữ số thập phân là đủ để thấy thời gian trôi; số nguyên thì bỏ ".0".
+function soNam(x) {
+  const n = Math.round((Number(x) || 0) * 10) / 10;
+  return Number.isInteger(n) ? String(n) : n.toFixed(1);
+}
+
+// Tuổi/thọ lấy từ engine để khỏi lệch: `tt` có thể là bản gọn cũ thiếu trường,
+// khi đó tính lại từ `st`.
+function tuoiThoHienTai(tt) {
+  const c = st && st.tu_luyen ? Engine._tl_chi_so(st) : null;
+  const tuoi = tt.tuoi_chinh_xac ?? (c ? c.tuoi_chinh_xac : tt.tuoi) ?? TUOI_MAC_DINH;
+  const tho = tt.tho_nguyen ?? (c ? c.tho_nguyen : 120);
+  const con = tt.nam_con ?? (c ? c.nam_con : Math.max(0, tho - tuoi));
+  return { tuoi: tuoi, tho: tho, con: con };
+}
+
 function capNhatTrangThai(tt) {
   if (!tt) return;
   // Nút trong ngăn kéo phải hiện số ngày ngay khi mở bảng, không đợi bấm vào
   // màn tu luyện rồi mới có số.
   const nutNgay = $("#tlNutNgay");
   if (nutNgay && st && st.tu_luyen) {
-    const tuoi = Math.floor(st.tuoi || 0);
-    const conLai = Math.max(0, Math.floor(st.tho_nguyen - tuoi));
-    nutNgay.textContent = "Tuổi " + tuoi + " · còn " + conLai + " năm";
+    const t = tuoiThoHienTai(tt);
+    nutNgay.textContent = "Tuổi " + Math.floor(t.tuoi) + " · còn " + soNam(t.con) + " năm";
   }
   // Động phủ chỉ mở từ đoạn truyện mà cốt truyện cho phép cày. Khoá nút cho khớp
   // với `vao_dong`, không thì người chơi bấm rồi mới biết là chưa tới lúc.
@@ -4010,8 +4027,9 @@ function capNhatTrangThai(tt) {
   $("#dCanhGioi").textContent = tt.canh_gioi;
   $("#dCanhGioi2").textContent = tt.canh_gioi;
   const ngayTu = Math.round(tt.ngay_da_dung || 0);
-  $("#dTuoi").textContent = (tt.tuoi ?? 16) + " tuổi";
-  $("#dThoNguyen").textContent = (tt.tho_nguyen ?? 120) + " năm";
+  const tts = tuoiThoHienTai(tt);
+  $("#dTuoi").textContent = Math.floor(tts.tuoi) + " / " + tts.tho + " năm";
+  $("#dThoNguyen").textContent = "còn " + soNam(tts.con) + " năm";
   $("#dTuHanh").textContent = Math.floor(ngayTu / 360) + " năm " +
     Math.floor((ngayTu % 360) / 30) + " tháng " + (ngayTu % 30) + " ngày";
   const hopCanhBao = $("#dCanhBaoTho");
@@ -4550,7 +4568,7 @@ function tlNap() {
   $("#tlTen").textContent = st.ten_nhan_vat;
   $("#tlGioi").textContent = v.chi_so.canh_gioi +
     (v.chi_so.tran ? " · trần chương: " + v.chi_so.tran : "");
-  $("#tlNgay").textContent = v.chi_so.tuoi + "/" + v.chi_so.tho_nguyen;
+  $("#tlNgay").textContent = "Tuổi " + v.chi_so.tuoi + " / " + v.chi_so.tho_nguyen;
   const nhanNgay = $("#tlNgayNhan");
   if (nhanNgay) nhanNgay.textContent = "tuổi / thọ";
   tlVe(v);
@@ -4838,6 +4856,8 @@ let autoLog = [];
 let autoTc = { bo_qua_tinh_anh: false, bo_qua_yeu_vuong: false, tu_nghi: false };
 
 function autoThemLog(ds) {
+  // Chuỗi phải là MỘT dòng: duyệt thẳng chuỗi thì mỗi ký tự thành một dòng log.
+  if (typeof ds === "string") ds = [ds];
   for (const t of ds || []) autoLog.unshift(t);
   if (autoLog.length > 60) autoLog = autoLog.slice(0, 60);
 }

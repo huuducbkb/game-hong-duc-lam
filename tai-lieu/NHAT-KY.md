@@ -6,6 +6,38 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-13 · Tuổi đứng yên ở lưu cũ · thọ nguyên không tăng khi đột phá · log Auto mỗi dòng một ký tự
+
+Ba lỗi báo sau khi chơi thử bản "thời gian = tuổi + thọ nguyên".
+
+- **Tuổi đứng yên**: `state.tuoi` chỉ được cộng trong `_tl_ghi`, nên bản lưu cũ (đã tu
+  1800 ngày mà `tuoi` vẫn 16) không bao giờ đuổi kịp. Nay tuổi **suy ra** từ số ngày:
+  `_tuoi_chinh_xac(state) = TUOI_DAU + ngay_da_dung / 360`; `_tl()` gán lại mỗi lần đọc.
+  Đo: lưu cũ 1800 ngày → tuổi **21** (trước: 16).
+- **Thọ nguyên không tăng khi đột phá**: thêm bảng `THO_NGUYEN_THEO_CANH_GIOI`
+  (Phàm nhân 80 · Luyện Khí 120 · Trúc Cơ 250 · Kết Đan 500 · Nguyên Anh 1000 ·
+  Hóa Thần 2000). `_cap_nhat_tho_nguyen` chỉ nâng, không hạ; gọi trong `_thang_cap`
+  (kèm dòng "☯ Thọ nguyên tăng: 120 → 250 năm") và trong `_tl()` để lưu cũ tự nhận mốc
+  mới. Bỏ ngoại lệ "Trúc Cơ không chết vì thọ" trong `_kiem_tra_tho` — nay thọ Trúc Cơ
+  là 250 năm nên không cần ngoại lệ.
+- **Log Auto săn mỗi dòng một ký tự**: `autoThemLog(ds)` duyệt thẳng chuỗi, nên
+  `autoThemLog("▶ Treo liên tục")` đẻ 15 dòng, mỗi dòng 1 ký tự (log 60 dòng toàn ký
+  tự). Nay chuỗi được bọc thành mảng một phần tử.
+- Hiển thị thống nhất một kiểu: thanh động phủ "Tuổi 17 / 120", thẻ Thân phận
+  "17 / 120 năm" + "còn 103 năm", nút ngăn kéo "Tuổi 17 · còn 103 năm". Số lẻ một chữ
+  số thập phân, số nguyên thì bỏ ".0" (`soNam`).
+- Chạm vào `capNhatTrangThai` là hỏng cả bảng Hệ Thống nếu gọi `Engine.tl_chi_so`
+  (không tồn tại — chỉ có `Engine._tl_chi_so`): nay đi qua `tuoiThoHienTai(tt)`.
+  Đo: `#dTen` từ "—" thành "Thu", `#dTuoi` = "16 / 120 năm".
+
+Đo: `node game/_test_engine.js` 335/0 · `python3 game/_test_api.py` 593/1 (chỉ khối
+bàn giao lúc chưa ghi sổ) · Chromium 390×844: bế quan 1 năm → "Tuổi 17 / 120",
+log 60 dòng đều là câu đầy đủ, khung log rộng 340px.
+
+**Chưa chốt:** con số thọ theo cảnh giới (250/500/1000/2000) là mốc canon *Phàm Nhân
+Tu Tiên*, người dùng chưa xác nhận — sửa một chỗ trong `THO_NGUYEN_THEO_CANH_GIOI`
+(`docs/game/engine.js` và `game/engine.py`).
+
 ## 2026-12-13 · Thời gian chỉ còn TUỔI + THỌ NGUYÊN, bế quan/auto, cân bằng kinh tế
 
 Người dùng yêu cầu: bỏ kiểu "mỗi chương 60 ngày" (cày hết là kẹt, phải sang chương

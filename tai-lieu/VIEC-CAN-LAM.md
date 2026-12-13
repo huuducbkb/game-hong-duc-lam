@@ -2,7 +2,18 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-13** (thời gian = tuổi + thọ nguyên, bỏ trần 60 ngày/chương · bế quan/auto/tọa hóa · cân bằng giá bán – tỉ lệ rơi · RNG murmur3 · port Python)
+> Cập nhật lần cuối: **2026-12-13** (sửa tuổi đứng yên ở lưu cũ · thọ nguyên tăng theo cảnh giới · log Auto hết mỗi dòng một ký tự)
+
+## ✅ XONG 2026-12-13 — Ba lỗi sau khi chơi thử bản tuổi + thọ nguyên
+
+- [x] Tuổi suy ra từ `ngay_da_dung` (`_tuoi_chinh_xac`), `_tl()` gán lại mỗi lần đọc →
+      lưu cũ 1800 ngày hiện tuổi **21** thay vì đứng ở 16.
+- [x] `THO_NGUYEN_THEO_CANH_GIOI` + `_cap_nhat_tho_nguyen` (chỉ nâng): Trúc Cơ 250,
+      Kết Đan 500, Nguyên Anh 1000, Hóa Thần 2000; báo "☯ Thọ nguyên tăng: 120 → 250 năm".
+- [x] `autoThemLog` nhận chuỗi là **một** dòng (trước đây mỗi ký tự một dòng).
+- [x] Thống nhất nhãn tuổi/thọ ở thanh động phủ, thẻ Thân phận, nút ngăn kéo.
+- **Còn chờ người dùng chốt:** con số thọ theo cảnh giới (250/500/1000/2000).
+- **Lệnh đo:** `node game/_test_engine.js` · `python3 game/_test_api.py`
 
 ## ✅ XONG 2026-12-13 — Thời gian = TUỔI + THỌ NGUYÊN (bỏ trần 60 ngày/chương)
 

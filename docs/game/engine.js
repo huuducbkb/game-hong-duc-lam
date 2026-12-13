@@ -1921,11 +1921,40 @@
   }
 
   // ------------------------------------------------------------ tuổi / thọ nguyên
+  // Thọ nguyên theo cảnh giới: đột phá là tăng thọ, đúng kiểu tu tiên. Đây là
+  // mốc của truyện nên chỉ nâng, không bao giờ hạ.
+  const THO_NGUYEN_THEO_CANH_GIOI = {
+    "Phàm Nhân": 80,
+    "Luyện Khí": THO_NGUYEN_LUYEN_KHI,
+    "Trúc Cơ": 250,
+    "Kết Đan": 500,
+    "Nguyên Anh": 1000,
+    "Hóa Thần": 2000,
+  };
+
+  function _tho_nguyen_theo_canh_gioi(canhGioi) {
+    return THO_NGUYEN_THEO_CANH_GIOI[_canh_gioi_goc(canhGioi)] || THO_NGUYEN_LUYEN_KHI;
+  }
   function _tho_nguyen(state) {
     return parseInt(state.tho_nguyen, 10) || THO_NGUYEN_LUYEN_KHI;
   }
+  // Nâng thọ nguyên lên mốc cảnh giới mới; trả {cu, moi} khi có nâng.
+  function _cap_nhat_tho_nguyen(state) {
+    const moi = _tho_nguyen_theo_canh_gioi(state.canh_gioi);
+    const cu = _tho_nguyen(state);
+    if (moi <= cu) return null;
+    state.tho_nguyen = moi;
+    return { cu: cu, moi: moi };
+  }
+  // Tuổi suy ra từ số ngày đã tu hành chứ không cộng dồn tay: bản lưu cũ (tuổi
+  // đứng yên ở 16) tự khớp lại, và không đường nào trôi thời gian mà quên tuổi.
+  function _tuoi_chinh_xac(state) {
+    const tl = state.tu_luyen;
+    const ngay = tl ? Number(tl.ngay_da_dung) || 0 : 0;
+    return TUOI_DAU + ngay / NGAY_MOI_NAM;
+  }
   function _nam_con(state) {
-    return Math.max(0, _tho_nguyen(state) - (Number(state.tuoi) || TUOI_DAU));
+    return Math.max(0, _tho_nguyen(state) - _tuoi_chinh_xac(state));
   }
   function _da_chet(state) {
     return !!state.chet;
@@ -1949,10 +1978,9 @@
   // Tọa hóa khi hết thọ nguyên mà chưa Trúc Cơ. Gọi sau mỗi lần thời gian trôi.
   function _kiem_tra_tho(state) {
     if (state.chet) return true;
-    const tho = _tho_nguyen(state);
-    const tuoi = Number(state.tuoi) || TUOI_DAU;
-    if (tuoi < tho) return false;
-    if (_thu_hang_canh_gioi(state.canh_gioi) >= _thu_hang_canh_gioi("Trúc Cơ")) return false;
+    const tuoi = _tuoi_chinh_xac(state);
+    state.tuoi = tuoi;
+    if (tuoi < _tho_nguyen(state)) return false;
     state.chet = true;
     state.ket_thuc = true;
     state.nguyen_nhan_chet = "tọa hóa";
@@ -1967,7 +1995,8 @@
     if (tl.ngay_da_dung === undefined) tl.ngay_da_dung = 0;
     if (!tl.nhat_ky) tl.nhat_ky = [];
     if (state.tho_nguyen === undefined) state.tho_nguyen = THO_NGUYEN_LUYEN_KHI;
-    if (state.tuoi === undefined) state.tuoi = TUOI_DAU + tl.ngay_da_dung / NGAY_MOI_NAM;
+    _cap_nhat_tho_nguyen(state);
+    state.tuoi = _tuoi_chinh_xac(state);
     tl.ngay_con = Math.max(0, Math.round(_nam_con(state) * NGAY_MOI_NAM));
     _chuan_hoa_tu_vi(state);
     return tl;
@@ -2008,7 +2037,7 @@
     const tl = _tl(state);
     if (ngay > 0) {
       tl.ngay_da_dung += ngay;
-      state.tuoi = TUOI_DAU + tl.ngay_da_dung / NGAY_MOI_NAM;
+      state.tuoi = _tuoi_chinh_xac(state);
       tl.ngay_con = Math.max(0, Math.round(_nam_con(state) * NGAY_MOI_NAM));
     }
     tl.nhat_ky.push(`Ngày ${Math.round(tl.ngay_da_dung)}: ${viec}`);
@@ -2071,8 +2100,9 @@
     return {
       ngay_con: tl.ngay_con,
       ngay_da_dung: tl.ngay_da_dung,
-      tuoi: Math.floor(Number(state.tuoi) || TUOI_DAU),
-      tuoi_le: Math.round(((Number(state.tuoi) || TUOI_DAU) % 1) * 360),
+      tuoi: Math.floor(_tuoi_chinh_xac(state)),
+      tuoi_chinh_xac: _tuoi_chinh_xac(state),
+      tuoi_le: Math.round((_tuoi_chinh_xac(state) % 1) * NGAY_MOI_NAM),
       tho_nguyen: _tho_nguyen(state),
       nam_con: _nam_con(state),
       canh_bao_tho: _nam_con(state) <= CANH_BAO_THO_NAM,
@@ -3280,6 +3310,8 @@
       }
       const can_cu = tv.max;
       state.canh_gioi = CANH_GIOI[idx + 1];
+      const tho = _cap_nhat_tho_nguyen(state);
+      if (tho) tb.push(`☯ Thọ nguyên tăng: ${tho.cu} → ${tho.moi} năm`);
       tv.max = _tu_vi_can(state);
       tv.hien = Math.max(0, tv.hien - can_cu);
       const cs = state.chi_so;
@@ -3491,7 +3523,8 @@
       cho_phep_tu_do: false,
       ket_thuc: true,
       chet: true,
-      tuoi: Math.floor(Number(state.tuoi) || TUOI_DAU),
+      tuoi: Math.floor(_tuoi_chinh_xac(state)),
+      tuoi_chinh_xac: _tuoi_chinh_xac(state),
       tho_nguyen: _tho_nguyen(state),
       thong_bao: [],
       trang_thai: _trang_thai_gon(state),
@@ -3562,7 +3595,8 @@
       xuat_than: state.xuat_than,
       nhom_xuat_than: state.nhom_xuat_than || "",
       canh_gioi: state.canh_gioi,
-      tuoi: Math.floor(Number(state.tuoi) || TUOI_DAU),
+      tuoi: Math.floor(_tuoi_chinh_xac(state)),
+      tuoi_chinh_xac: _tuoi_chinh_xac(state),
       tho_nguyen: _tho_nguyen(state),
       nam_con: _nam_con(state),
       canh_bao_tho: _nam_con(state) <= CANH_BAO_THO_NAM,
@@ -3815,7 +3849,8 @@
     TL_VIEC, TL_YEU_THU, TL_CONG_THUC, TL_CHO_HANG, TL_BAN_GIA, TL_TU_VI_THUA, TRAN_CANH_GIOI,
     NGAY_MOI_NAM, THANG_MOI_NAM, NGAY_MOI_THANG,
     TUOI_DAU, THO_NGUYEN_LUYEN_KHI, CANH_BAO_THO_NAM,
-    _nam_con, _tho_nguyen, _tu_vi_can, _gia_ban, TL_BAN_HE_SO, TL_PHAM_ROI_THEO_HANG,
+    THO_NGUYEN_THEO_CANH_GIOI, _tho_nguyen_theo_canh_gioi, _cap_nhat_tho_nguyen,
+    _tuoi_chinh_xac, _nam_con, _tho_nguyen, _tu_vi_can, _gia_ban, TL_BAN_HE_SO, TL_PHAM_ROI_THEO_HANG,
     TL_TU_VI_DA_TOA, _hat_giong, _ngau_nhien,
     PHIEN_BAN_TIEN, CHUONG_CO_LINH_THACH, TL_ROI_LINH_THACH, TL_TA_TU_LINH_THACH,
     _tien_cua, _ten_tien, _vi_ban,

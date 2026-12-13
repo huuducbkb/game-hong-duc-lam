@@ -947,12 +947,44 @@ def tl_moi() -> dict:
 
 
 # ------------------------------------------------------------ tuổi / thọ nguyên
+# Thọ nguyên theo cảnh giới: đột phá là tăng thọ, đúng kiểu tu tiên. Mốc của
+# truyện nên chỉ nâng, không bao giờ hạ.
+THO_NGUYEN_THEO_CANH_GIOI = {
+    "Phàm nhân": 80,
+    "Luyện Khí": THO_NGUYEN_LUYEN_KHI,
+    "Trúc Cơ": 250,
+    "Kết Đan": 500,
+    "Nguyên Anh": 1000,
+    "Hóa Thần": 2000,
+}
+
+
+def _tho_nguyen_theo_canh_gioi(canh_gioi: str | None) -> int:
+    return THO_NGUYEN_THEO_CANH_GIOI.get(_canh_gioi_goc(canh_gioi), THO_NGUYEN_LUYEN_KHI)
+
+
 def _tho_nguyen(state: dict) -> int:
     return int(state.get("tho_nguyen") or THO_NGUYEN_LUYEN_KHI)
 
 
+def _cap_nhat_tho_nguyen(state: dict) -> tuple[int, int] | None:
+    """Nâng thọ nguyên lên mốc cảnh giới mới; trả (cũ, mới) khi có nâng."""
+    moi = _tho_nguyen_theo_canh_gioi(state.get("canh_gioi"))
+    cu = _tho_nguyen(state)
+    if moi <= cu:
+        return None
+    state["tho_nguyen"] = moi
+    return cu, moi
+
+
+def _tuoi_chinh_xac(state: dict) -> float:
+    """Tuổi suy ra từ số ngày đã tu hành, không cộng dồn tay."""
+    tl = state.get("tu_luyen") or {}
+    return TUOI_DAU + float(tl.get("ngay_da_dung") or 0) / NGAY_MOI_NAM
+
+
 def _nam_con(state: dict) -> float:
-    return max(0.0, _tho_nguyen(state) - float(state.get("tuoi") or TUOI_DAU))
+    return max(0.0, _tho_nguyen(state) - _tuoi_chinh_xac(state))
 
 
 def _da_chet(state: dict) -> bool:
@@ -983,9 +1015,9 @@ def _kiem_tra_tho(state: dict) -> bool:
     """Tọa hóa khi hết thọ nguyên mà chưa Trúc Cơ. Gọi sau mỗi lần thời gian trôi."""
     if state.get("chet"):
         return True
-    if float(state.get("tuoi") or TUOI_DAU) < _tho_nguyen(state):
-        return False
-    if _thu_hang_canh_gioi(state["canh_gioi"]) >= _thu_hang_canh_gioi("Trúc Cơ"):
+    tuoi = _tuoi_chinh_xac(state)
+    state["tuoi"] = tuoi
+    if tuoi < _tho_nguyen(state):
         return False
     state["chet"] = True
     state["ket_thuc"] = True
@@ -1002,8 +1034,8 @@ def _tl(state: dict) -> dict:
     tl.setdefault("ngay_da_dung", 0)
     tl.setdefault("nhat_ky", [])
     state.setdefault("tho_nguyen", THO_NGUYEN_LUYEN_KHI)
-    if state.get("tuoi") is None:
-        state["tuoi"] = TUOI_DAU + tl["ngay_da_dung"] / NGAY_MOI_NAM
+    _cap_nhat_tho_nguyen(state)
+    state["tuoi"] = _tuoi_chinh_xac(state)
     tl["ngay_con"] = max(0, int(round(_nam_con(state) * NGAY_MOI_NAM)))
     _chuan_hoa_tu_vi(state)
     return tl
@@ -1035,7 +1067,7 @@ def _tl_ghi(state: dict, viec: str, ngay: float) -> None:
     tl = _tl(state)
     if ngay > 0:
         tl["ngay_da_dung"] += ngay
-        state["tuoi"] = TUOI_DAU + tl["ngay_da_dung"] / NGAY_MOI_NAM
+        state["tuoi"] = _tuoi_chinh_xac(state)
         tl["ngay_con"] = max(0, int(round(_nam_con(state) * NGAY_MOI_NAM)))
     tl["nhat_ky"].append(f"Ngày {int(round(tl['ngay_da_dung']))}: {viec}")
     if len(tl["nhat_ky"]) > 40:
@@ -1084,7 +1116,8 @@ def _tl_chi_so(state: dict) -> dict:
     return {
         "ngay_con": tl["ngay_con"],
         "ngay_da_dung": tl["ngay_da_dung"],
-        "tuoi": int(float(state.get("tuoi") or TUOI_DAU)),
+        "tuoi": int(_tuoi_chinh_xac(state)),
+        "tuoi_chinh_xac": _tuoi_chinh_xac(state),
         "tho_nguyen": _tho_nguyen(state),
         "nam_con": _nam_con(state),
         "canh_bao_tho": _nam_con(state) <= CANH_BAO_THO_NAM,
@@ -3147,6 +3180,9 @@ def _thang_cap(state: dict, tb: list[str]) -> None:
             break
         can_cu = tv["max"]
         state["canh_gioi"] = CANH_GIOI[idx + 1]
+        tho = _cap_nhat_tho_nguyen(state)
+        if tho:
+            tb.append(f"☯ Thọ nguyên tăng: {tho[0]} → {tho[1]} năm")
         tv["max"] = _tu_vi_can(state)
         tv["hien"] = max(0, tv["hien"] - can_cu)
         cs = state["chi_so"]
@@ -3388,7 +3424,8 @@ def _man_tu_vong(state: dict) -> dict:
         "cho_phep_tu_do": False,
         "ket_thuc": True,
         "chet": True,
-        "tuoi": int(float(state.get("tuoi") or TUOI_DAU)),
+        "tuoi": int(_tuoi_chinh_xac(state)),
+        "tuoi_chinh_xac": _tuoi_chinh_xac(state),
         "tho_nguyen": _tho_nguyen(state),
         "thong_bao": [],
         "trang_thai": _trang_thai_gon(state),
@@ -3456,6 +3493,10 @@ def _trang_thai_gon(state: dict) -> dict:
         "xuat_than": state["xuat_than"],
         "nhom_xuat_than": state.get("nhom_xuat_than", ""),
         "canh_gioi": state["canh_gioi"],
+        "tuoi": int(_tuoi_chinh_xac(state)),
+        "tuoi_chinh_xac": _tuoi_chinh_xac(state),
+        "tho_nguyen": _tho_nguyen(state),
+        "nam_con": _nam_con(state),
         "tu_vi": dict(state["tu_vi"]),
         "sinh_luc": dict(cs["sinh_luc"]),
         "linh_luc": dict(cs["linh_luc"]),
