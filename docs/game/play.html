@@ -1468,6 +1468,7 @@ body{
       <h3>Thân phận</h3>
       <div class="sys-row"><span class="k">Xuất thân</span><span class="v" id="dXuatThan">—</span></div>
       <div class="sys-row"><span class="k">Cảnh giới</span><span class="v" id="dCanhGioi2">—</span></div>
+      <div class="sys-row"><span class="k">Linh căn</span><span class="v" id="dLinhCan">—</span></div>
       <div class="sys-row"><span class="k">Tuổi</span><span class="v" id="dTuoi">—</span></div>
       <div class="sys-row"><span class="k">Thọ nguyên</span><span class="v" id="dThoNguyen">—</span></div>
       <div class="sys-row"><span class="k">Tu hành</span><span class="v" id="dTuHanh">—</span></div>
@@ -4026,6 +4027,17 @@ function capNhatTrangThai(tt) {
   $("#dTen").textContent = tt.ten_nhan_vat;
   $("#dCanhGioi").textContent = tt.canh_gioi;
   $("#dCanhGioi2").textContent = tt.canh_gioi;
+  const elLc = $("#dLinhCan");
+  if (elLc) {
+    const lc = tt.linh_can;
+    if (lc && lc.ten) {
+      const heTxt = (lc.loai && lc.loai !== "ngu_hanh" && lc.he)
+        ? " · Hệ " + (TL_NHAN_HE[lc.he] || lc.he) : "";
+      elLc.textContent = lc.ten + heTxt + " (×" + (lc.he_so ?? 0.6) + ")";
+      } else {
+      elLc.textContent = "Ngũ Hành Tạp Linh Căn (×0.6)";
+    }
+  }
   const ngayTu = Math.round(tt.ngay_da_dung || 0);
   const tts = tuoiThoHienTai(tt);
   $("#dTuoi").textContent = Math.floor(tts.tuoi) + " / " + tts.tho + " năm";
