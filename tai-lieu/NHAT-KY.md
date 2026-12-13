@@ -6,6 +6,28 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-12 · Chiến đấu: bỏ ảnh đại diện trên thẻ, thêm hiệu ứng lao tới / rung
+
+- Hai thẻ `.f-card.mc` / `.f-card.en` bỏ hẳn khối `.f-ava`: đầu thẻ chỉ còn **Tên +
+  Cảnh giới** (căn giữa) và 3 thanh Sinh Lực / Linh Lực / Thể Lực; 2 nhân vật vẫn
+  đứng đối đầu ở sàn Bát Quái bên dưới. Xoá luôn CSS `.f-ava` không còn dùng.
+- Trước đây lớp `lunge-r` / `lunge-l` / `shake` gắn ngay trong chuỗi HTML nên **không
+  bao giờ chạy** (phần tử mới tạo đã mang sẵn transform, không có mốc để transition).
+  Nay sprite có id `#tlSpriteMc` / `#tlSpriteEn` và JS trong `tlManTranTruyen(t, nav)`
+  chạy theo trình tự: lao tới 150ms → bỏ lớp → rung 340ms.
+  - Mình đánh (`phe` khác `dich`/`minh_nhan`, không phải `hoi_mau`): mình `lunge-r`,
+    địch `shake`.
+  - Địch đánh (`phe` = `dich` hoặc `minh_nhan`): địch `lunge-l`, mình `shake`; nếu cả
+    hai cùng đánh trong một hiệp thì địch trễ 220ms.
+  - Khoá chống lặp: `_tlDonAnimKey = hiệp + "|" + số dòng nhật ký` — mở/đóng khay
+    pháp bảo vẽ lại khung mà không diễn lại đòn cũ.
+- `c2_p10b`: lựa chọn 2 đổi thành "Thấy thế địch còn hung, không dám mạo hiểm theo
+  lời Tuyết Cơ mà thu kiếm lùi về thế thủ" (vẫn → `c2_p11b`), sửa cả hai tệp dữ liệu.
+  Sơ đồ nhánh và 2 thẻ ảnh mới trong Xưởng giữ nguyên.
+- Kiểm: harness 22 điều kiện (bố cục thẻ, thứ tự lao tới → rung, trễ 220ms khi cả hai
+  cùng đánh, không lặp khi vẽ lại, hồi máu không tính là đòn) + đo `getComputedStyle`
+  thật trên trình duyệt: `lunge-r` → `matrix(1.04,0,0,1.04,18,0)`, `shake` → `tlHitShake`.
+
 ## 2026-12-12 · Nhận bàn giao 3 đầu việc (Ban_Giao_Ai_Agent_Github.md)
 
 ### 1. Giao diện chiến đấu cốt truyện — áp thiết kế `demo_chien_dau_v6`

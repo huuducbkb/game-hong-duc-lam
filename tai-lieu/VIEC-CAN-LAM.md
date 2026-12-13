@@ -4,6 +4,15 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-12** (ảnh cảnh hết mờ: hiện bản nhỏ rồi thay bản gốc · `nho/` đồng bộ + `?v=` chống cache · Xưởng hết treo ⏳, chọn lại được ảnh · màn Vào game có hiệu ứng Cách 1 · Xưởng nhớ ảnh đang chờ · tự báo khi ảnh vào game · prompt bán thực tế · sự cố Pages)
 
+## ✅ XONG 2026-12-12 — Thẻ chiến đấu gọn + hiệu ứng đòn đánh
+
+- [x] Bỏ 2 khối `.f-ava` trong thẻ thông số: chỉ còn Tên + Cảnh giới + 3 thanh.
+- [x] Hiệu ứng lao tới 150ms → rung 340ms theo `don_hiep`, khoá theo hiệp + nhật ký,
+      địch trễ 220ms khi cả hai cùng đánh (trước đây lớp gắn sẵn nên không chạy).
+- [x] `c2_p10b` lựa chọn 2 đổi câu chữ (vẫn → `c2_p11b`), đồng bộ 2 tệp dữ liệu.
+- **Lệnh đo:** `node game/_test_engine.js` · `python3 game/_test_api.py` ·
+      `python3 tools/dong_bo_du_lieu.py --check`
+
 ## ✅ XONG 2026-12-12 — Nhận bàn giao 3 đầu việc
 
 - [x] **Giao diện chiến đấu v6**: thay CSS `.tran-*` → `.tran-board` + viết lại

@@ -366,35 +366,16 @@ body{
 
 .tran-board .f-top {
   display: flex;
-  gap: 4px;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
   height: 49%;
   min-height: 0;
-}
-.tran-board .f-card.en .f-top {
-  flex-direction: row-reverse;
-  text-align: right;
-}
-
-.tran-board .f-ava {
-  width: 47%;
-  height: 100%;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-.tran-board .f-ava img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center bottom;
-  mix-blend-mode: multiply;
-  filter: contrast(1.08) sepia(0.08);
+  text-align: center;
 }
 
 .tran-board .f-meta {
-  flex: 1;
   min-width: 0;
-  padding-top: 2px;
+  padding: 0 2px;
 }
 .tran-board .f-name {
   font-size: clamp(10px, 2.7vw, 12px);
@@ -3480,6 +3461,7 @@ let tlTranCheDo = null;
 let tlHanhDongVuaBam = null;
 
 let _tlTranTrayMo = false;
+let _tlDonAnimKey = "";
 let _tlTranAutoScroll = true;
 
 // Thanh chỉ số nét mực: viewBox rộng 200 nên phần trăm phải nhân 2.
@@ -3528,16 +3510,13 @@ function tlManTranTruyen(t, nav) {
   // Số sát thương bay: phe "minh" đánh ra thì hiện bên địch, "dich" đánh ra thì hiện bên mình.
   const dsDon = Array.isArray(t.don_hiep) ? t.don_hiep : [];
   let floatMc = { cls: "norm", html: "" }, floatEn = { cls: "norm", html: "" };
-  let mcDanh = false, enDanh = false, mcTrung = false, enTrung = false;
   dsDon.forEach((d) => {
     if (!d) return;
     const info = _tlLopSatThuong(d);
     if (d.loai === "hoi_mau") { floatMc = info; return; }
-    if (d.phe === "dich") { floatMc = info; mcTrung = true; enDanh = true; }
-    else { floatEn = info; enTrung = true; mcDanh = true; }
+    if (d.phe === "dich") floatMc = info;
+    else floatEn = info;
   });
-  const lopMc = (mcDanh ? " lunge-r" : "") + (mcTrung ? " shake" : "");
-  const lopEn = (enDanh ? " lunge-l" : "") + (enTrung ? " shake" : "");
 
   // Khay: hết trận thì nút đi tiếp; đang đánh thì danh sách võ kỹ / pháp thuật / bùa / đan.
   let trayHtml = "";
@@ -3583,7 +3562,6 @@ function tlManTranTruyen(t, nav) {
       '</clipPath></defs></svg>' +
 
     '<div class="f-card mc"><div class="f-top">' +
-      '<div class="f-ava"><img src="' + avtMc + '" onerror="this.src=\'../assets/scene/nv_han_lap.jpg\'" alt="' + tenMc + '" /></div>' +
       '<div class="f-meta"><div class="f-name">' + tenMc + '</div><span class="f-realm">' + canhMc + '</span></div>' +
     '</div><div class="f-bars">' +
       '<div class="b-row"><div class="b-lbl"><span>Sinh Lực</span><span>' + (t.hp_minh || 0) + '/' + (t.max_minh || 0) + '</span></div>' +
@@ -3597,7 +3575,6 @@ function tlManTranTruyen(t, nav) {
     '<div class="round-seal">Hiệp ' + (t.hiep || 1) + '</div>' +
 
     '<div class="f-card en"><div class="f-top">' +
-      '<div class="f-ava"><img src="' + avtDich + '" onerror="this.src=\'../assets/scene/nv_ta_tu_cam_dau.png\'" alt="' + tenDich + '" /></div>' +
       '<div class="f-meta"><div class="f-name">' + tenDich + '</div><span class="f-realm">' + canhDich + '</span></div>' +
     '</div><div class="f-bars">' +
       '<div class="b-row"><div class="b-lbl"><span>Sinh Lực</span><span>' + (t.hp_dich || 0) + '/' + (t.max_dich || 0) + '</span></div>' +
@@ -3610,11 +3587,11 @@ function tlManTranTruyen(t, nav) {
 
     '<div class="arena-caption">' + danTran + '</div>' +
 
-    '<div class="sprite mc' + lopMc + '">' +
+    '<div class="sprite mc" id="tlSpriteMc">' +
       '<div class="dmg-float ' + floatMc.cls + (floatMc.html ? " pop" : "") + '">' + floatMc.html + '</div>' +
       '<img src="' + avtMc + '" onerror="this.src=\'../assets/scene/nv_han_lap.jpg\'" alt="' + tenMc + '" />' +
     '</div>' +
-    '<div class="sprite en' + lopEn + '">' +
+    '<div class="sprite en" id="tlSpriteEn">' +
       '<div class="dmg-float ' + floatEn.cls + (floatEn.html ? " pop" : "") + '">' + floatEn.html + '</div>' +
       '<img src="' + avtDich + '" onerror="this.src=\'../assets/scene/nv_ta_tu_cam_dau.png\'" alt="' + tenDich + '" />' +
     '</div>' +
@@ -3634,6 +3611,39 @@ function tlManTranTruyen(t, nav) {
   '</div>';
 
   nav.innerHTML = h;
+
+  // Hiệu ứng đòn mới: khoá theo hiệp + số dòng nhật ký để không chạy lại khi chỉ vẽ lại khay.
+  const khoaDon = String(t.hiep || 1) + "|" + (t.nhat_ky || []).length;
+  if (khoaDon !== _tlDonAnimKey) {
+    _tlDonAnimKey = khoaDon;
+    let mcDanh = false, enDanh = false;
+    dsDon.forEach((d) => {
+      if (!d) return;
+      if (d.phe === "dich" || d.phe === "minh_nhan") enDanh = true;
+      else if (!d.hoi_mau) mcDanh = true;
+    });
+    const spMc = document.getElementById("tlSpriteMc");
+    const spEn = document.getElementById("tlSpriteEn");
+    const lao = (el, lop) => {
+      if (!el) return;
+      el.classList.add(lop);
+      setTimeout(() => el.classList.remove(lop), 150);
+    };
+    const rung = (el) => {
+      if (!el) return;
+      el.classList.remove("shake");
+      void el.offsetWidth;
+      el.classList.add("shake");
+      setTimeout(() => el.classList.remove("shake"), 340);
+    };
+    if (mcDanh) { lao(spMc, "lunge-r"); setTimeout(() => rung(spEn), 150); }
+    if (enDanh) {
+      const laoDich = () => { lao(spEn, "lunge-l"); setTimeout(() => rung(spMc), 150); };
+      const tre = mcDanh ? 220 : 0;
+      if (tre) setTimeout(laoDich, tre); else laoDich();
+    }
+  }
+
   const logEl = document.getElementById("tlTranLogBody");
   if (logEl && _tlTranAutoScroll) logEl.scrollTop = logEl.scrollHeight;
 
