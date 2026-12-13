@@ -366,16 +366,35 @@ body{
 
 .tran-board .f-top {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  gap: 4px;
+  align-items: flex-start;
   height: 49%;
   min-height: 0;
-  text-align: center;
+}
+.tran-board .f-card.en .f-top {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.tran-board .f-ava {
+  width: 47%;
+  height: 100%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.tran-board .f-ava img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  mix-blend-mode: multiply;
+  filter: contrast(1.08) sepia(0.08);
 }
 
 .tran-board .f-meta {
+  flex: 1;
   min-width: 0;
-  padding: 0 2px;
+  padding-top: 2px;
 }
 .tran-board .f-name {
   font-size: clamp(10px, 2.7vw, 12px);
@@ -480,17 +499,6 @@ body{
 }
 .tran-board .sprite.mc { left: 3%; }
 .tran-board .sprite.en { left: 52%; }
-.tran-board .sprite img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-  filter: contrast(1.18) brightness(1.06);
-  -webkit-mask-image: radial-gradient(ellipse 72% 74% at 50% 52%, #000 50%, transparent 90%);
-  mask-image: radial-gradient(ellipse 72% 74% at 50% 52%, #000 50%, transparent 90%);
-  pointer-events: none;
-}
-
 .tran-board .sprite.lunge-r { transform: translateX(18px) scale(1.04); }
 .tran-board .sprite.lunge-l { transform: translateX(-18px) scale(1.04); }
 .tran-board .sprite.shake { animation: tlHitShake 0.34s ease; }
@@ -3562,6 +3570,7 @@ function tlManTranTruyen(t, nav) {
       '</clipPath></defs></svg>' +
 
     '<div class="f-card mc"><div class="f-top">' +
+      '<div class="f-ava"><img src="' + avtMc + '" onerror="this.src=\'../assets/scene/nv_han_lap.jpg\'" alt="' + tenMc + '" /></div>' +
       '<div class="f-meta"><div class="f-name">' + tenMc + '</div><span class="f-realm">' + canhMc + '</span></div>' +
     '</div><div class="f-bars">' +
       '<div class="b-row"><div class="b-lbl"><span>Sinh Lực</span><span>' + (t.hp_minh || 0) + '/' + (t.max_minh || 0) + '</span></div>' +
@@ -3575,6 +3584,7 @@ function tlManTranTruyen(t, nav) {
     '<div class="round-seal">Hiệp ' + (t.hiep || 1) + '</div>' +
 
     '<div class="f-card en"><div class="f-top">' +
+      '<div class="f-ava"><img src="' + avtDich + '" onerror="this.src=\'../assets/scene/nv_ta_tu_cam_dau.png\'" alt="' + tenDich + '" /></div>' +
       '<div class="f-meta"><div class="f-name">' + tenDich + '</div><span class="f-realm">' + canhDich + '</span></div>' +
     '</div><div class="f-bars">' +
       '<div class="b-row"><div class="b-lbl"><span>Sinh Lực</span><span>' + (t.hp_dich || 0) + '/' + (t.max_dich || 0) + '</span></div>' +
@@ -3589,11 +3599,9 @@ function tlManTranTruyen(t, nav) {
 
     '<div class="sprite mc" id="tlSpriteMc">' +
       '<div class="dmg-float ' + floatMc.cls + (floatMc.html ? " pop" : "") + '">' + floatMc.html + '</div>' +
-      '<img src="' + avtMc + '" onerror="this.src=\'../assets/scene/nv_han_lap.jpg\'" alt="' + tenMc + '" />' +
     '</div>' +
     '<div class="sprite en" id="tlSpriteEn">' +
       '<div class="dmg-float ' + floatEn.cls + (floatEn.html ? " pop" : "") + '">' + floatEn.html + '</div>' +
-      '<img src="' + avtDich + '" onerror="this.src=\'../assets/scene/nv_ta_tu_cam_dau.png\'" alt="' + tenDich + '" />' +
     '</div>' +
 
     trayHtml +

@@ -6,6 +6,23 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-12 · Trả avatar về thẻ, bỏ ảnh nhân vật ở sàn Bát Quái
+
+- Khôi phục `.f-ava` trong `.f-card.mc` / `.f-card.en`: thẻ đầu màn lại đủ
+  **Avatar + Tên + Cảnh giới + 3 thanh** Sinh Lực / Linh Lực / Thể Lực (CSS `.f-ava`,
+  `.f-ava img`, `.f-top` và nhánh `.f-card.en .f-top` trả về như cũ).
+- Bỏ hẳn 2 thẻ `<img>` bên trong `.sprite.mc` / `.sprite.en`: ảnh nền
+  `chien_dau_khung.jpg` đã vẽ sẵn 2 nhân vật thủ thế trên sàn Bát Quái, để `<img>`
+  là bị đè 2 lớp người lên nhau. Hai div `.sprite` giữ nguyên (kèm id
+  `tlSpriteMc` / `tlSpriteEn`) làm mốc vị trí cho `.dmg-float` — số sát thương 4 màu
+  vẫn bay đúng chỗ. Xoá luôn CSS `.sprite img` không còn dùng.
+- Hiệu ứng lao tới / rung vẫn chạy trên 2 mốc `.sprite` (giờ là div rỗng) nên số sát
+  thương vẫn giật theo nhịp đòn; `tlTuDanhBuoc`, `hanh()`, chữ ký `tlManTranTruyen(t, nav)`
+  không đổi.
+- Kiểm: harness 18 điều kiện (avatar trở lại, sprite rỗng không còn `<img>`, float vẫn
+  nằm trong sprite, thứ tự lao tới → rung, trễ 220ms, không diễn lại khi vẽ lại khay)
+  + ảnh chụp màn hình: sàn chỉ còn 2 nhân vật của ảnh nền, thẻ có avatar.
+
 ## 2026-12-12 · Chiến đấu: bỏ ảnh đại diện trên thẻ, thêm hiệu ứng lao tới / rung
 
 - Hai thẻ `.f-card.mc` / `.f-card.en` bỏ hẳn khối `.f-ava`: đầu thẻ chỉ còn **Tên +

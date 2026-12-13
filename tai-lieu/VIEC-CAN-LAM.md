@@ -4,6 +4,14 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-12** (ảnh cảnh hết mờ: hiện bản nhỏ rồi thay bản gốc · `nho/` đồng bộ + `?v=` chống cache · Xưởng hết treo ⏳, chọn lại được ảnh · màn Vào game có hiệu ứng Cách 1 · Xưởng nhớ ảnh đang chờ · tự báo khi ảnh vào game · prompt bán thực tế · sự cố Pages)
 
+## ✅ XONG 2026-12-12 — Trả avatar về thẻ, sàn Bát Quái chỉ còn ảnh nền
+
+- [x] Khôi phục `.f-ava` trong 2 thẻ: Avatar + Tên + Cảnh giới + 3 thanh.
+- [x] Bỏ 2 `<img>` trong `.sprite.mc` / `.sprite.en` (ảnh nền đã vẽ sẵn 2 nhân vật),
+      giữ 2 div rỗng làm mốc cho `.dmg-float`; xoá CSS `.sprite img` thừa.
+- **Lệnh đo:** `node game/_test_engine.js` · `python3 game/_test_api.py` ·
+      `python3 tools/dong_bo_du_lieu.py --check`
+
 ## ✅ XONG 2026-12-12 — Thẻ chiến đấu gọn + hiệu ứng đòn đánh
 
 - [x] Bỏ 2 khối `.f-ava` trong thẻ thông số: chỉ còn Tên + Cảnh giới + 3 thanh.
