@@ -756,7 +756,7 @@ TL_PHAP_BAO = [
      "mo_ta": "Chùy sấm, xuyên kháng hệ phụ."},
     # Vũ khí nặng của phường thị chương 2. Tấn công cao, đổi lại không có
     # bạo kích/tốc độ — đây là món để người chơi đủ sức đối đầu tà tu tầng 8.
-    {"ma": "pha_giap_dao", "ten": "Phá Giáp Đao", "he": "kim", "gia": 30,
+    {"ma": "pha_giap_dao", "ten": "Phá Giáp Đao", "he": "kim", "gia": 40,
      "cap": 2, "canh_gioi_can": "Luyện Khí", "tan_cong": 22, "xuyen_giap": 25,
      "mo_ta": "Đao nặng chuyên bổ giáp, lực chém lớn nhưng chậm."},
     {"ma": "phong_van_dai", "ten": "Phong Vân Đái", "he": "phong", "gia": 24,
