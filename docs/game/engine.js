@@ -690,7 +690,7 @@
     { ma: "loi_dinh_chuy", ten: "Lôi Đình Chùy", he: "loi", gia: 30, cap: 2,
       canh_gioi_can: "Luyện Khí", tan_cong: 7, xuyen_giap: 25,
       mo_ta: "Chùy sấm, xuyên kháng hệ phụ." },
-    { ma: "pha_giap_dao", ten: "Phá Giáp Đao", he: "kim", gia: 30, cap: 2,
+    { ma: "pha_giap_dao", ten: "Phá Giáp Đao", he: "kim", gia: 40, cap: 2,
       canh_gioi_can: "Luyện Khí", tan_cong: 22, xuyen_giap: 25,
       mo_ta: "Đao nặng chuyên bổ giáp, lực chém lớn nhưng chậm." },
     { ma: "phong_van_dai", ten: "Phong Vân Đái", he: "phong", gia: 24, cap: 2,
