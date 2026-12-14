@@ -1447,13 +1447,6 @@ body{
                aria-label="Âm lượng tiếng phông cảnh">
         <span class="so" id="canhVolSo">100%</span>
         </div>
-        <button class="nut-canh bat" type="button" id="nutBgm2" aria-label="Tắt nhạc nền Chương 2">
-          <span>
-            <span>Nhạc nền Chương 2</span>
-            <span class="tt" id="bgm2MoTa">Đang bật — đàn tranh ngũ cung cổ phong (từ Chương 2)</span>
-          </span>
-          <span class="ic" id="bgm2Icon">🎵</span>
-        </button>
     </div>
     <div class="sys-card">
       <div class="char-head">
@@ -1761,8 +1754,6 @@ function batTatTieng() {
   if (tiengBat) { moKhoaTieng(); keTieng("bam"); }
   // Tắt tiếng chính thì phông cảnh cũng phải im, nếu không người chơi tưởng nút hỏng.
   if (!tiengBat) { if (typeof dungCanh === "function") dungCanh(); }
-      if (typeof capNhatBgm2 === "function") capNhatBgm2();
-      if (typeof capNhatNutBgm2 === "function") capNhatNutBgm2();
   else if (typeof doiCanhTieng === "function") {
     const im = document.getElementById("sceneImg");
     if (im && im.getAttribute("src")) { canhLoai = ""; doiCanhTieng(im.getAttribute("src")); }
@@ -1821,14 +1812,13 @@ function moKhoaTieng() {
 // từ trong một cú chạm của người dùng. Không có chỗ này thì tiếng câm luôn.
 function thucDayTieng() {
   if (!tiengBat) return;
-  if (!ctxTieng) { taoCtxTieng(); if (typeof capNhatBgm2 === "function") capNhatBgm2(); return; }
+  if (!ctxTieng) { taoCtxTieng(); return; }
   // Dựng lại phông cảnh nếu đáng lẽ phải đang chạy mà không chạy — kiểm tra này
   // phải làm ở MỌI cú chạm, không chỉ khi context đang ngủ. Bản trước chỉ dựng
   // lại bên trong nhánh `state !== "running"`, nên nếu nền chết trong lúc context
   // vẫn "running" thì không có gì chữa: người chơi bật phông cảnh, thấy im, và
   // mọi cú chạm sau đều không làm nó sống lại.
   const canDungLai = () => {
-        if (typeof capNhatBgm2 === "function") capNhatBgm2();
     // Phát xong 10 giây là hết; đừng dựng lại chỉ vì người chơi chạm màn hình.
     if (!canhBat || canhDaHet || canhDangChay || typeof doiCanhTieng !== "function") return;
     const im = document.getElementById("sceneImg");
@@ -2950,16 +2940,6 @@ function keTiengMoRong(loai, t, ra) {
       if (loai === "thua") { [220, 174.61, 146.83, 110].forEach((f, i) => not(f, f * 0.96, t + i * 0.1, 0.42, "triangle", 0.11, 1100)); return true; }
       return false;
     }
-    const KHOA_BGM2 = "hdttl_bgm2";
-    let bgm2Bat = true, bgm2DangChay = false, bgm2Hen = null, bgm2Gain = null, bgm2Nen = [];
-    function napBgm2() { try { const v = localStorage.getItem(KHOA_BGM2); bgm2Bat = (v !== "0"); } catch (e) { bgm2Bat = true; } capNhatNutBgm2(); }
-    function capNhatNutBgm2() { const n = document.getElementById("nutBgm2"), mt = document.getElementById("bgm2MoTa"), ic = document.getElementById("bgm2Icon"); if (!n) return; const hoatDong = bgm2Bat && tiengBat; n.classList.toggle("bat", hoatDong); n.setAttribute("aria-label", hoatDong ? "Tắt nhạc nền Chương 2" : "Bật nhạc nền Chương 2"); if (ic) ic.textContent = hoatDong ? "🎵" : "🚫"; if (mt) { if (!tiengBat) mt.textContent = "Đang tạm tắt theo Tiếng bấm — bật Tiếng bấm để nghe"; else if (bgm2Bat) mt.textContent = "Đang bật — đàn tranh ngũ cung cổ phong (tự phát từ Chương 2)"; else mt.textContent = "Đang tắt — nhạc nền ngũ cung cổ phong cho Chương 2+"; } }
-    function dungBgm2() { if (bgm2Hen) { clearInterval(bgm2Hen); bgm2Hen = null; } if (!bgm2DangChay) return; bgm2DangChay = false; const nenCu = bgm2Nen; bgm2Nen = []; const gCu = bgm2Gain; bgm2Gain = null; if (ctxTieng && gCu) { const t = ctxTieng.currentTime; try { gCu.gain.cancelScheduledValues(t); gCu.gain.setValueAtTime(Math.max(0.0001, gCu.gain.value || 0.001), t); gCu.gain.exponentialRampToValueAtTime(0.0001, t + 0.4); } catch (e) {} setTimeout(() => { nenCu.forEach(o => { try { o.stop(); o.disconnect(); } catch (e) {} }); try { gCu.disconnect(); } catch (e) {} }, 450); } else { nenCu.forEach(o => { try { o.stop(); o.disconnect(); } catch (e) {} }); } }
-    function gayDanTranh(f, tre) { if (!bgm2DangChay || !ctxTieng || !bgm2Gain) return; const t = ctxTieng.currentTime + (tre || 0); const loc = ctxTieng.createBiquadFilter(); loc.type = "lowpass"; loc.frequency.setValueAtTime(Math.min(3200, f * 4.5), t); loc.frequency.exponentialRampToValueAtTime(Math.max(450, f * 1.4), t + 1.35); loc.connect(bgm2Gain); const g = ctxTieng.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.055, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.45); g.connect(loc); const o1 = ctxTieng.createOscillator(); o1.type = "triangle"; o1.frequency.setValueAtTime(f, t); o1.connect(g); o1.start(t); o1.stop(t + 1.5); const o2 = ctxTieng.createOscillator(); o2.type = "sine"; o2.frequency.setValueAtTime(f * 2, t); const g2 = ctxTieng.createGain(); g2.gain.setValueAtTime(0.0001, t); g2.gain.linearRampToValueAtTime(0.016, t + 0.008); g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.6); o2.connect(g2); g2.connect(loc); o2.start(t); o2.stop(t + 0.65); }
-    function batDauBgm2() { if (bgm2DangChay || !tiengBat || !bgm2Bat || !daMoKhoa) return; if (!taoCtxTieng()) return; if (ctxTieng.state === "suspended") ctxTieng.resume().catch(() => {}); bgm2DangChay = true; const t = ctxTieng.currentTime; const g = ctxTieng.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.7, t + 0.6); g.connect(loaTieng || ctxTieng.destination); bgm2Gain = g; [146.83, 220].forEach((f, idx) => { const o = ctxTieng.createOscillator(); o.type = "sine"; o.frequency.setValueAtTime(f, t); const gn = ctxTieng.createGain(); gn.gain.setValueAtTime(idx === 0 ? 0.022 : 0.014, t); o.connect(gn); gn.connect(g); o.start(t); bgm2Nen.push(o); }); const nguCung = [293.66, 329.63, 392.00, 440.00, 493.88, 587.33, 659.25, 783.99, 880.00]; let buoc = 0; const mau = [2, 3, 5, 4, 3, 2, 0, 1, 2, 4, 5, 7, 5, 4, 3, 2]; gayDanTranh(nguCung[mau[0]], 0.05); bgm2Hen = setInterval(() => { if (!bgm2DangChay || !tiengBat || !bgm2Bat) return; buoc = (buoc + 1) % mau.length; const f = nguCung[mau[buoc]]; gayDanTranh(f, 0); if (buoc % 4 === 2 && Math.random() < 0.55) gayDanTranh(nguCung[(mau[buoc] + 2) % nguCung.length], 0.28); }, 780); }
-    function capNhatBgm2() { const c = (typeof st !== "undefined" && st) ? (parseInt(st.chuong, 10) || 1) : 1; if (tiengBat && bgm2Bat && daMoKhoa && c >= 2) batDauBgm2(); else dungBgm2(); }
-    function batTatBgm2() { bgm2Bat = !bgm2Bat; try { localStorage.setItem(KHOA_BGM2, bgm2Bat ? "1" : "0"); } catch (e) {} if (bgm2Bat && tiengBat) { moKhoaTieng(); keTieng("chon"); } capNhatNutBgm2(); capNhatBgm2(); }
-    function ganNutBgm2() { const n = document.getElementById("nutBgm2"); if (n) n.onclick = batTatBgm2; capNhatNutBgm2(); }
     let dangCho = false;
 let coAI = false;      // key Gemini nhập + gọi được
 let keAI = true;       // AI kể lại đoạn truyện; nhớ trong localStorage
@@ -4148,7 +4128,6 @@ function capNhatTrangThai(tt) {
   $("#dCanhGioi").textContent = tt.canh_gioi;
       if (window._hdCgTen && tt.canh_gioi && tt.canh_gioi !== window._hdCgTen && Number(st.canh_gioi || 0) >= Number(window._hdCgSo || 0)) { if (typeof keTieng === "function") keTieng("dot_pha"); }
       window._hdCgTen = tt.canh_gioi; window._hdCgSo = Number(st.canh_gioi || 0);
-      if (typeof capNhatBgm2 === "function") capNhatBgm2();
   $("#dCanhGioi2").textContent = tt.canh_gioi;
   const elLc = $("#dLinhCan");
   if (elLc) {
