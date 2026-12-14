@@ -5108,13 +5108,24 @@ function tlManCho() {
         ? '<span class="tl-bac pc-tag pc-' + esc(v.pham_chat) + '">' +
           esc(v.pham_chat_ten) + "</span>" : "";
       // Bán món đang mặc là mất chỉ số ngay — phải nói trước khi bấm.
+      const buoc = v.buoc || 1;
+      const soBanHet = Math.floor(v.so / buoc) * buoc;
+      const tienHet = Math.floor((soBanHet / buoc) * v.gia);
+      const duLo = v.so >= buoc;
+      const tenTien = v.tien === "linh_thach" ? "linh thạch" : "bạc";
+      const tenTienNgan = v.tien === "linh_thach" ? "LT" : "bạc";
       const canh = laDangMac ? " · ĐANG MẶC, bán là mất chỉ số" : "";
       h += '<button class="tl-viec ban' + (laDangMac ? " nguy-hiem" : "") +
-        '" data-ban="' + esc(v.ten) + '" data-pc="' + esc(v.pham_chat || "") + '">' +
+        '" data-ban="' + esc(v.ten) + '" data-so="' + buoc +
+        '" data-pc="' + esc(v.pham_chat || "") + '"' + (duLo ? "" : " disabled") + '">' +
         '<span class="trai"><span class="ten">' + esc(v.ten) + pcNhan + " ×" + v.so + "</span>" +
-        '<span class="ghi">Bán 1 cái' + esc(canh) + "</span></span>" +
-        '<span class="gia">Không tốn ngày · +' + v.gia + " " +
-        (v.tien === "linh_thach" ? "linh thạch" : "bạc") + "</span></button>";
+        '<span class="ghi">Bán ' + buoc + " cái" + esc(canh) + "</span></span>" +
+        '<span class="gia">Không tốn ngày · +' + v.gia + " " + tenTien + "</span></button>";
+      if (soBanHet > buoc) {
+        h += '<button class="tl-nut" data-ban-het="' + esc(v.ten) +
+          '" data-so-het="' + soBanHet + '" data-pc="' + esc(v.pham_chat || "") +
+          '">Bán hết (' + soBanHet + " cái · +" + tienHet + " " + tenTienNgan + ")</button>";
+      }
     }
   } else {
     h += '<div class="tl-nhat">Túi chưa có gì bán được. Săn yêu thú để lấy nguyên liệu.</div>';
@@ -5145,7 +5156,17 @@ function tlGanCho() {
   });
   document.querySelectorAll("#tlThan [data-ban]").forEach(b => {
     b.onclick = () => {
-      const r = Engine.tl_ban(st, b.dataset.ban, 1, b.dataset.pc || null);
+      const so = Number(b.dataset.so) || 1;
+      const r = Engine.tl_ban(st, b.dataset.ban, so, b.dataset.pc || null);
+      if (r.loi) { $("#tlChoKq").innerHTML = '<div class="tl-loi">' + esc(r.loi) + "</div>"; return; }
+      tlKqHtml = '<div class="tl-kq">' + tlThongBao(r.thong_bao) + "</div>";
+      tlCapNhat(); tlNap();
+    };
+  });
+  document.querySelectorAll("#tlThan [data-ban-het]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const r = Engine.tl_ban(st, b.dataset.banHet, Number(b.dataset.soHet), b.dataset.pc || null);
       if (r.loi) { $("#tlChoKq").innerHTML = '<div class="tl-loi">' + esc(r.loi) + "</div>"; return; }
       tlKqHtml = '<div class="tl-kq">' + tlThongBao(r.thong_bao) + "</div>";
       tlCapNhat(); tlNap();
