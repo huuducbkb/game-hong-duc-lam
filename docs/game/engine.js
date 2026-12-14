@@ -3115,6 +3115,25 @@
     });
     return ra;
   }
+  function tl_vut_bo(state, ten, so, pham_chat) {
+    const pc = pham_chat || null;
+    if (!state || !Array.isArray(state.tui_do)) {
+      return { loi: `Không có ${ten} trong túi` };
+    }
+    const hien_co = _tl_co(state, ten, pc);
+    if (hien_co <= 0) {
+      return { loi: `Không có ${ten} trong túi` };
+    }
+    let so_vut;
+    if (so === undefined || so === null || so === "") {
+      so_vut = hien_co;
+    } else {
+      const n = parseInt(so, 10);
+      so_vut = Number.isNaN(n) ? hien_co : Math.max(1, Math.min(hien_co, n));
+    }
+    _tl_bot(state, ten, so_vut, pc);
+    return { thong_bao: ["Đã vứt bỏ " + so_vut + " " + ten] };
+  }
 
   function tl_ban_duoc(state) {
     const ra = [];
@@ -4102,7 +4121,7 @@
     bat_dau, goi_y_hien_tai, chon, sang_chuong, hanh_dong_tu_do,
     tl_moi, tl_trang_thai, tl_da_toa, tl_san, tl_dau, tl_danh, tl_cong_thuc,
     tl_be_quan, tl_bo_qua, tl_auto_buoc, TL_TU_VI_CAN,
-    tl_luyen_dan, tl_cho, tl_mua, tl_ban, tl_ban_duoc, tl_nghi, vao_dong, ra_dong,
+    tl_luyen_dan, tl_cho, tl_mua, tl_ban, tl_ban_duoc, tl_vut_bo, tl_nghi, vao_dong, ra_dong,
     tl_tran_danh, tl_tran_dung, tl_tran_rut, tl_tran_tiep, tl_tran_vat,
     tl_tran_ky_nang, tl_tran_thu, tl_tran_tu_danh, _bat_dau_tran,
     TL_PHAM_GIAI, TL_THANH_THUC, TL_CONG_PHAP, TL_VO_KY, TL_PHAP_THUAT,
