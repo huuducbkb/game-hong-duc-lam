@@ -2973,6 +2973,25 @@ def tl_vat_chi_tiet(state: dict, ten: str, pham_chat: str | None = None) -> dict
     ra["tien_ban"] = _vi_ban(state, ten)
     return ra
 
+def tl_vut_bo(state: dict, ten: str, so: int | None = None, pham_chat: str | None = None) -> dict:
+    """Vứt bỏ vật phẩm khỏi túi (không tốn ngày, không cộng tiền)."""
+    pc = pham_chat or None
+    if not state.get("tui_do"):
+        return {"loi": f"Không có {ten} trong túi"}
+    hien_co = _tl_co(state, ten, pc)
+    if hien_co <= 0:
+        return {"loi": f"Không có {ten} trong túi"}
+    if so is None:
+        so_vut = hien_co
+    else:
+        try:
+            so_vut = int(so)
+        except (TypeError, ValueError):
+            so_vut = hien_co
+        so_vut = max(1, min(hien_co, so_vut))
+    _tl_bot(state, ten, so_vut, pc)
+    return {"thong_bao": [f"Đã vứt bỏ {so_vut} {ten}"]}
+
 
 def tl_ban_duoc(state: dict) -> list[dict]:
     """Những thứ trong túi mà chợ thu, kèm giá — để giao diện hiện trước khi bấm."""
