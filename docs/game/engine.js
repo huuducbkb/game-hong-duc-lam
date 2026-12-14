@@ -2070,20 +2070,20 @@
 
   const TL_CONG_THUC = [
     {
-      ma: "tu_khi_dan", ten: "Tụ Khí Đan", ngay: 1, bac: 2, ti_le: 70,
+      ma: "tu_khi_dan", ten: "Tụ Khí Đan", ngay: 1, bac: 2, linh_thach: 4, ti_le: 45,
       canh_gioi_can: "Luyện Khí",
       can: { "Nanh sói": 1, "Linh thảo": 2 }, tu_vi: 400, gia: 12,
       tu_vi_pham: [250, 400, 600, 850],
       mo_ta: "Đan dược cơ bản, tụ khí vào đan điền.",
     },
     {
-      ma: "hoi_luc_dan", ten: "Hồi Lực Đan", ngay: 1, bac: 3, ti_le: 65,
+      ma: "hoi_luc_dan", ten: "Hồi Lực Đan", ngay: 1, bac: 3, linh_thach: 6, ti_le: 40,
       canh_gioi_can: "Luyện Khí",
       can: { "Mật xà": 1, "Linh thảo": 1 }, sinh_luc: 12, gia: 16,
       mo_ta: "Hồi sinh lực, dùng được sau khi bị thương.",
     },
     {
-      ma: "truc_co_dan", ten: "Trúc Cơ Đan", ngay: 2, bac: 6, ti_le: 45,
+      ma: "truc_co_dan", ten: "Trúc Cơ Đan", ngay: 2, bac: 6, linh_thach: 38, ti_le: 25,
       canh_gioi_can: "Trúc Cơ",
       can: { "Linh thảo": 4, "Mật xà": 2 }, tu_vi: 1500, gia: 70,
       mo_ta: "Đan nén đạo cơ, chỉ Trúc Cơ kỳ mới chịu nổi dược lực.",
@@ -2732,8 +2732,8 @@
       muc_tieu_sau: { ten: goi_y.ten, hang: goi_y.hang, ti_le: _ti_le_thang(state, goi_y) } };
   }
 
-  function tl_cong_thuc(state) {
-    const mienBac = (parseInt(state.chuong, 10) || 1) >= CHUONG_CO_LINH_THACH;
+  function _ti_le_luyen_dan(state, ct) { const lc = _dam_bao_linh_can(state); const bonus = (lc.loai !== "ngu_hanh" && (lc.he === "hoa" || lc.he === "moc")) ? 5 : 0; return Math.min(100, (ct.ti_le || 0) + bonus); } function tl_cong_thuc(state) {
+    const dungLt = (parseInt(state.chuong, 10) || 1) >= CHUONG_CO_LINH_THACH; const coLt = _so_tien(state, "linh_thach");
     const ra = [];
     for (const ct of TL_CONG_THUC) {
       const can = [];
@@ -2745,8 +2745,8 @@
         if (co < so) { du = false; thieu.push(`Thiếu ${ten} (cần ${so}, có ${co})`); }
         can.push({ ten, can: so, co });
       }
-      const phiBac = mienBac ? 0 : ct.bac; if (!mienBac && state.bac < phiBac) { du = false; thieu.push(`Thiếu ${phiBac - state.bac} bạc (cần ${phiBac}, có ${state.bac})`); }
-      ra.push(Object.assign({}, ct, { can_chi_tiet: can, duoc: du, bac: phiBac, bac_hien: phiBac, ly_do_khoa: du ? "" : thieu.join(" · ") }));
+      const phiBac = dungLt ? 0 : ct.bac; const phiLt = dungLt ? (ct.linh_thach || 0) : 0; if (!dungLt && state.bac < phiBac) { du = false; thieu.push(`Thiếu ${phiBac - state.bac} bạc (cần ${phiBac}, có ${state.bac})`); } if (dungLt && coLt < phiLt) { du = false; thieu.push(`Thiếu ${phiLt - coLt} linh thạch (cần ${phiLt}, có ${coLt})`); }
+      ra.push(Object.assign({}, ct, { can_chi_tiet: can, duoc: du, bac: phiBac, bac_hien: phiBac, linh_thach: phiLt, ti_le: _ti_le_luyen_dan(state, ct), ly_do_khoa: du ? "" : thieu.join(" · ") }));
     }
     return ra;
   }
@@ -2760,22 +2760,22 @@
         return { loi: `Thiếu ${ten} (cần ${ct.can[ten]}, có ${_tl_co(state, ten)})` };
       }
     }
-    const mienBac = (parseInt(state.chuong, 10) || 1) >= CHUONG_CO_LINH_THACH; const phiBac = mienBac ? 0 : ct.bac; if (phiBac > 0 && state.bac < phiBac) return { loi: `Không đủ bạc (cần ${phiBac})` };
+    const dungLt = (parseInt(state.chuong, 10) || 1) >= CHUONG_CO_LINH_THACH; const phiBac = dungLt ? 0 : ct.bac; const phiLt = dungLt ? (ct.linh_thach || 0) : 0; if (phiBac > 0 && state.bac < phiBac) return { loi: `Không đủ bạc (cần ${phiBac})` }; if (phiLt > 0 && _so_tien(state, "linh_thach") < phiLt) return { loi: `Không đủ linh thạch (cần ${phiLt})` };
     for (const ten of Object.keys(ct.can)) _tl_bot(state, ten, ct.can[ten]);
-    if (phiBac > 0) state.bac -= phiBac;
+    if (phiBac > 0) state.bac -= phiBac; if (phiLt > 0) _tru_tien(state, "linh_thach", phiLt);
     _tl_ghi(state, `luyện ${ct.ten}`, ct.ngay);
-    if (_tl_ngau(state) * 100 < ct.ti_le) {
+    const tiLe = _ti_le_luyen_dan(state, ct); if (_tl_ngau(state) * 100 < tiLe) { const rPc = _tl_ngau(state) * 100; const phamChat = rPc < 70 ? "ha" : (rPc < 95 ? "trung" : "thuong"); const tenPc = _pc_ten(phamChat);
       // Ra lò thì đan NẰM TRONG TÚI, chưa cộng gì — uống mới có tác dụng.
-      _ap_hieu_ung(state, { them_vat: [{ ten: ct.ten, so: 1 }] });
+      _ap_hieu_ung(state, { them_vat: [{ ten: ct.ten, so: 1, pham_chat: phamChat }] });
       return {
-        ok: true, thanh_cong: true,
-        thong_bao: [`Ra lò ${ct.ten}! Đan đã vào túi — uống mới có tác dụng.`],
+        ok: true, thanh_cong: true, pham_chat: phamChat,
+        thong_bao: [`Ra lò ${ct.ten} (${tenPc})! Đan đã vào túi — uống mới có tác dụng.`],
         chi_so: _tl_chi_so(state),
       };
     }
     return {
       ok: true, thanh_cong: false,
-      thong_bao: [`Mẻ ${ct.ten} hỏng — mất nguyên liệu`], chi_so: _tl_chi_so(state),
+      ...((_tl_ngau(state) * 100 < 15) ? (() => { const tt = 2 + Math.floor(_tl_ngau(state) * 3); if (state.chi_so && state.chi_so.sinh_luc) state.chi_so.sinh_luc.hien = Math.max(1, state.chi_so.sinh_luc.hien - tt); return { no_lo: true, ton_thuong: tt, thong_bao: [`Nổ lò! Mẻ ${ct.ten} hỏng — mất nguyên liệu, tổn thương ${tt} sinh lực.`] }; })() : { no_lo: false, thong_bao: [`Mẻ ${ct.ten} hỏng — mất nguyên liệu và chi phí.`] }), chi_so: _tl_chi_so(state),
     };
   }
 
