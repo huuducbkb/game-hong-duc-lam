@@ -313,6 +313,7 @@ body{
   color:var(--seal-dam);font-weight:600}
 .tl-nut:active{transform:scale(.98)}
 .tl-nut[disabled]{opacity:.45}
+.tl-nut.tl-vut{border:1px solid rgba(150,40,30,.38);background:rgba(150,40,30,.07);color:#8a2a1e}
 .tl-loi{font-size:12.5px;color:#8a2a1e;background:rgba(150,40,30,.10);
   border:1px solid rgba(150,40,30,.28);border-radius:8px;padding:8px 10px;margin-bottom:9px}
 .tl-kq{font-size:12.5px;background:rgba(255,253,246,.85);border:1px solid var(--edge);
@@ -5182,6 +5183,11 @@ function tlManCho() {
         '<span class="trai"><span class="ten">' + esc(v.ten) + pcNhan + " ×" + v.so + "</span>" +
         '<span class="ghi">Bán ' + buoc + " cái" + esc(canh) + "</span></span>" +
         '<span class="gia">Không tốn ngày · +' + v.gia + " " + tenTien + "</span></button>";
+      if (!duLo) {
+        h += '<button class="tl-nut tl-vut" data-vut="' + esc(v.ten) +
+          '" data-so-vut="' + v.so + '" data-pc="' + esc(v.pham_chat || "") +
+          '">Vứt bỏ (' + v.so + " cái)</button>";
+      }
       if (soBanHet > buoc) {
         h += '<button class="tl-nut" data-ban-het="' + esc(v.ten) +
           '" data-so-het="' + soBanHet + '" data-pc="' + esc(v.pham_chat || "") +
@@ -5239,6 +5245,22 @@ function tlGanCho() {
   });
   document.querySelectorAll("#tlThan [data-ban]").forEach(b => {
     b.onclick = () => giaoDich(b, () => Engine.tl_ban(st, b.dataset.ban, Number(b.dataset.so) || 1, b.dataset.pc || null));
+  });
+  document.querySelectorAll("#tlThan [data-vut]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const r = Engine.tl_vut_bo(st, b.dataset.vut, Number(b.dataset.soVut), b.dataset.pc || null);
+      if (r.loi) {
+        rungNut(b);
+        baoNhanh(r.loi, "loi");
+        $("#tlChoKq").innerHTML = '<div class="tl-loi">' + esc(r.loi) + "</div>";
+        return;
+      }
+      tlKqHtml = '<div class="tl-kq">' + tlThongBao(r.thong_bao) + "</div>";
+      tlCapNhat(); tlNap();
+      const tomTat = Array.isArray(r.thong_bao) ? r.thong_bao[0] : (r.thong_bao || "Đã vứt bỏ");
+      baoNhanh(tomTat, "xong");
+    };
   });
   document.querySelectorAll("#tlThan [data-ban-het]").forEach(b => {
     b.onclick = (e) => {
