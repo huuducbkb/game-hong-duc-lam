@@ -257,7 +257,7 @@ body{
 .tl-ngay .so{font-size:19px;font-weight:600;color:var(--seal);line-height:1.1}
 .tl-ngay .nhan{font-size:10px;letter-spacing:1.2px;color:var(--ink-faint);text-transform:uppercase}
 .tl-than{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  padding:10px 13px calc(env(safe-area-inset-bottom) + 14px)}
+  padding:10px 13px 0} .tl-day-noi{position:sticky;bottom:0;z-index:5;margin:14px -13px 0;padding:10px 13px calc(env(safe-area-inset-bottom) + 12px);background:rgba(246,240,226,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-top:1px solid var(--edge);box-shadow:0 -4px 12px rgba(40,30,15,.08)} .tl-day-noi .tl-nut{margin-top:0}
 .tl-o{background:rgba(255,253,246,.72);border:1px solid var(--edge);border-radius:11px;
   padding:10px 11px;margin-bottom:9px}
 .tl-o .top{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px}
@@ -4663,7 +4663,7 @@ function tlVe(v) {
     h += '<div class="tl-nhat">' + c.nhat_ky.map(t => "<div>" + esc(t) + "</div>").join("") + "</div>";
   }
 
-  h += '<button class="tl-nut chinh" id="tlXuatDong">Xuất động — về truyện</button>';
+  h += '<div class="tl-day-noi"><button class="tl-nut chinh" id="tlXuatDong">Xuất động · Về truyện</button></div>';
   o.innerHTML = h;
 
   gan("#tlXuatDong", "onclick", tlXuatDong);
@@ -4735,7 +4735,7 @@ function tlManSan() {
 
   return dau + ghiThua + '<div id="tlTran">' + tlKqHtml + "</div>" +
     (t.loi || biThuong ? "" : tlKhoiTrangBi()) + auto +
-    '<button class="tl-nut" id="tlQuay">← Quay lại động phủ</button>';
+    '<div class="tl-day-noi"><button class="tl-nut" id="tlQuay">← Quay lại Động phủ</button></div>';
 }
 
 function tlKhoiTrangBi() {
@@ -4959,7 +4959,7 @@ function tlManDan(v) {
     (c.tu_vi ? " (+" + c.tu_vi + " tu vi)" : "") +
     (c.sinh_luc ? " (+" + c.sinh_luc + " sinh lực)" : "") + "</div>").join("") + "</div>";
   h += '<div id="tlDanKq">' + tlKqHtml + "</div>";
-  h += '<button class="tl-nut" id="tlQuay">← Quay lại động phủ</button>';
+  h += '<div class="tl-day-noi"><button class="tl-nut" id="tlQuay">← Quay lại Động phủ</button></div>';
   return h;
 }
 
@@ -4998,7 +4998,7 @@ function tlManUong() {
       '<span class="gia">uống</span></button>';
   }
   h += '<div id="tlUongKq">' + tlKqHtml + "</div>";
-  h += '<button class="tl-nut" id="tlQuay">← Quay lại động phủ</button>';
+  h += '<div class="tl-day-noi"><button class="tl-nut" id="tlQuay">← Quay lại Động phủ</button></div>';
   return h;
 }
 
@@ -5131,7 +5131,7 @@ function tlManCho() {
     h += '<div class="tl-nhat">Túi chưa có gì bán được. Săn yêu thú để lấy nguyên liệu.</div>';
   }
   h += '<div id="tlChoKq">' + tlKqHtml + "</div>";
-  h += '<button class="tl-nut" id="tlQuay">← Quay lại động phủ</button>';
+  h += '<div class="tl-day-noi"><button class="tl-nut" id="tlQuay">← Quay lại Động phủ</button></div>';
   return h;
 }
 
