@@ -5011,7 +5011,7 @@ function tlManDan(v) {
     h += '<button class="tl-viec' + (ct.duoc ? "" : " khoa") + '" data-dan="' + ct.ma + '"' + (ct.duoc ? "" : ' data-ly-do="' + esc(ct.ly_do_khoa || "") + '"') + ">" +
       '<span class="trai"><span class="ten">' + esc(ct.ten) + "</span>" +
       '<span class="ghi">' + can + " · " + ct.ti_le + "% thành công</span></span>" +
-      '<span class="gia">' + (ct.bac > 0 ? "1 ngày · " + ct.bac + " bạc" : "1 ngày · Miễn bạc") + "</span></button>";
+      '<span class="gia">' + (ct.ngay || 1) + " ngày · " + (ct.linh_thach > 0 ? ct.linh_thach + " linh thạch" : (ct.bac > 0 ? ct.bac + " bạc" : "Miễn phí")) + "</span></button>";
   }
   h += '<div class="tl-nhat">' + ds.map(c => "<div>· " + esc(c.ten) + ": " + esc(c.mo_ta) +
     (c.tu_vi ? " (+" + c.tu_vi + " tu vi)" : "") +
@@ -5025,10 +5025,10 @@ function tlGanDan() {
   gan("#tlQuay", "onclick", () => { tlManCon = null; tlKqHtml = ""; tlNap(); });
   document.querySelectorAll("#tlThan [data-dan]").forEach(b => {
     b.onclick = () => {
-      if (b.classList.contains("khoa")) { rungNut(b); baoNhanh(b.dataset.lyDo || "Chưa đủ nguyên liệu luyện đan", "loi"); return; } const r = Engine.tl_luyen_dan(st, b.dataset.dan);
+      if (b.classList.contains("khoa")) { rungNut(b); baoNhanh(b.dataset.lyDo || "Chưa đủ nguyên liệu luyện đan", "loi"); return; } const rect = b.getBoundingClientRect(); const ltTruoc = Number((st && st.linh_thach) || 0); const bacTruoc = Number((st && st.bac) || 0); const r = Engine.tl_luyen_dan(st, b.dataset.dan);
       if (r.loi) { rungNut(b); baoNhanh(r.loi, "loi"); $("#tlDanKq").innerHTML = '<div class="tl-loi">' + esc(r.loi) + "</div>"; return; }
       tlKqHtml = '<div class="tl-kq">' + tlThongBao(r.thong_bao) + "</div>";
-      tlCapNhat(); tlNap(); baoNhanh((r.thong_bao || []).join(" · "), "xong");
+      tlCapNhat(); tlNap(); const dLt = Number((st && st.linh_thach) || 0) - ltTruoc; const dBac = Number((st && st.bac) || 0) - bacTruoc; if (dLt !== 0) { baySo(rect, (dLt > 0 ? "+" : "") + dLt + " linh thạch", dLt > 0); nhayPhanTu(document.querySelector("#tlThan .tl-cho-quy .so-lt")); } if (dBac !== 0) { baySo(rect, (dBac > 0 ? "+" : "") + dBac + " bạc", dBac > 0); nhayPhanTu(document.querySelector("#tlThan .tl-cho-quy .so-bac")); } baoNhanh((r.thong_bao || []).join(" · "), r.thanh_cong ? "xong" : "loi");
     };
   });
 }
