@@ -2207,17 +2207,22 @@ def tl_ta_tu_ti_le(state: dict) -> int:
 def tl_cong_thuc(state: dict) -> list[dict]:
     """Danh sách công thức kèm nguyên liệu ĐANG CÓ / CẦN, để bấm là biết ngay."""
     ra = []
+    mien_bac = int(state.get("chuong", 1) or 1) >= CHUONG_CO_LINH_THACH
     for ct in TL_CONG_THUC:
+        phi_bac = 0 if mien_bac else ct["bac"]
+        thieu = []
         can = []
         du = True
         for ten, so in ct["can"].items():
             co = _tl_co(state, ten)
             if co < so:
                 du = False
+                thieu.append(f"Thiếu {ten} (cần {so}, có {co})")
             can.append({"ten": ten, "can": so, "co": co})
-        if _tl_co(state, "Bạc vụn") < ct["bac"] and state["bac"] < ct["bac"]:
+        if not mien_bac and state["bac"] < phi_bac:
             du = False
-        ra.append({**ct, "can_chi_tiet": can, "duoc": du})
+            thieu.append(f"Thiếu {phi_bac - state['bac']} bạc (cần {phi_bac}, có {state['bac']})")
+        ra.append({**ct, "bac": phi_bac, "bac_hien": phi_bac, "can_chi_tiet": can, "duoc": du, "ly_do_khoa": "" if du else " · ".join(thieu)})
     return ra
 
 
@@ -2230,11 +2235,14 @@ def tl_luyen_dan(state: dict, ma: str) -> dict:
     for ten, so in ct["can"].items():
         if _tl_co(state, ten) < so:
             return {"loi": f"Thiếu {ten} (cần {so}, có {_tl_co(state, ten)})"}
-    if state["bac"] < ct["bac"]:
-        return {"loi": f"Không đủ bạc (cần {ct['bac']})"}
+    mien_bac = int(state.get("chuong", 1) or 1) >= CHUONG_CO_LINH_THACH
+    phi_bac = 0 if mien_bac else ct["bac"]
+    if phi_bac > 0 and state["bac"] < phi_bac:
+        return {"loi": f"Không đủ bạc (cần {phi_bac})"}
     for ten, so in ct["can"].items():
         _tl_bot(state, ten, so)
-    state["bac"] -= ct["bac"]
+    if phi_bac > 0:
+        state["bac"] -= phi_bac
     _tl_ghi(state, f"luyện {ct['ten']}", ct["ngay"])
     if _tl_ngau(state) * 100 < ct["ti_le"]:
         # Ra lò thì đan NẰM TRONG TÚI, chưa cộng gì. Phải uống mới có tác dụng
