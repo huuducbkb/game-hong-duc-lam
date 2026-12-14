@@ -211,16 +211,16 @@
       vo_ky: ["that_huyen_quyen"], phap_thuat: ["bang_cham_thuat"], trong_so: 240 },
     // --- Quái bậc 7–13 ---
     { ma: "huyet_ho_vuong", ten: "Huyết Hổ Vương", hang: "yeu_vuong", bac: 7, vat: "Nanh sói", so_vat: 7,
-      tu_vi: 680, nguy_hiem: 68, he: "hoa", sinh_luc: 145, tan_cong: 17, phong_thu: 10, toc_do: 17, bao_kich: 100,
+      tu_vi: 680, nguy_hiem: 68, he: "hoa", sinh_luc: 126, tan_cong: 17, phong_thu: 9, toc_do: 17, bao_kich: 100,
       vo_ky: ["pha_son_quyen"], phap_thuat: ["hoa_cau_thuat"], trong_so: 6 },
     { ma: "liet_diem_su", ten: "Liệt Diễm Sư", hang: "tinh_anh", bac: 8, vat: "Nanh sói", so_vat: 5,
-      tu_vi: 320, nguy_hiem: 70, he: "hoa", sinh_luc: 155, tan_cong: 18, phong_thu: 11, toc_do: 16, bao_kich: 90,
+      tu_vi: 320, nguy_hiem: 70, he: "hoa", sinh_luc: 142, tan_cong: 18, phong_thu: 10, toc_do: 16, bao_kich: 90,
       phap_thuat: ["hoa_cau_thuat"], trong_so: 5 },
     { ma: "loi_ung_vuong", ten: "Lôi Ưng Vương", hang: "yeu_vuong", bac: 9, vat: "Linh thảo", so_vat: 8,
-      tu_vi: 900, nguy_hiem: 75, he: "loi", sinh_luc: 175, tan_cong: 21, phong_thu: 12, toc_do: 22, bao_kich: 110,
+      tu_vi: 900, nguy_hiem: 75, he: "loi", sinh_luc: 150, tan_cong: 21, phong_thu: 10, toc_do: 22, bao_kich: 110,
       vo_ky: ["luu_van_chuong"], phap_thuat: ["loi_dien_thuat"], trong_so: 4 },
     { ma: "huyen_bang_giao", ten: "Huyền Băng Giao", hang: "tinh_anh", bac: 10, vat: "Mật xà", so_vat: 6,
-      tu_vi: 420, nguy_hiem: 78, he: "bang", sinh_luc: 195, tan_cong: 22, phong_thu: 14, toc_do: 18, bao_kich: 100,
+      tu_vi: 420, nguy_hiem: 78, he: "bang", sinh_luc: 185, tan_cong: 22, phong_thu: 13, toc_do: 18, bao_kich: 100,
       phap_thuat: ["bang_cham_thuat"], trong_so: 4 },
     { ma: "kim_cuong_vien_vuong", ten: "Kim Cương Viên Vương", hang: "yeu_vuong", bac: 11, vat: "Linh thảo", so_vat: 9,
       tu_vi: 1150, nguy_hiem: 82, he: "kim", sinh_luc: 230, tan_cong: 25, phong_thu: 18, toc_do: 16, bao_kich: 110,
@@ -859,7 +859,7 @@
     goc *= (100 - Math.min(80, khang)) / 100;
     // Phòng thủ giảm theo tỉ lệ; trừ thẳng thì đòn nhỏ luôn về 1.
     const pt = (cs_pt.phong_thu || 0) * (1 - (cs_tc.xuyen_giap || 0) / 100);
-    goc *= 100 / (100 + pt * 10);
+    goc *= 100 / (100 + pt * 8);
     goc *= _he_he_so(he_tc, he_pt);
     if (cs_tc.linh_can && he_tc) {
       const lc = cs_tc.linh_can;
@@ -870,8 +870,11 @@
   }
 
   function _danh_mot_don(cs_tc, cs_pt, ngau) {
+    const ne = Math.max(3, Math.min(25, 5 + ((cs_pt.toc_do || 0) - (cs_tc.toc_do || 0))));
+    if (ngau() * 100 < ne) return 0;
     const he = cs_tc.he || cs_tc.he_tan_cong || "";
     let st = _sat_thuong(cs_tc, cs_pt, he);
+    st = Math.max(1, Math.round(st * (0.85 + ngau() * 0.3)));
     if (ngau() * 1000 < (cs_tc.bao_kich || 0)) {
       st = st * 2 + (cs_tc.chi_mang || 0);
     }
@@ -888,6 +891,19 @@
     const minh_truoc = (cs_minh.toc_do || 0) >= (cs_dich.toc_do || 0);
     let them_minh = cs_minh.sat_thuong_mot_lan || 0;
     let them_dich = cs_dich.sat_thuong_mot_lan || 0;
+    let linh_minh = (cs_minh.linh_luc && typeof cs_minh.linh_luc === "object")
+      ? (cs_minh.linh_luc.hien !== undefined ? cs_minh.linh_luc.hien : (cs_minh.linh_luc.max || 0))
+      : (cs_minh.linh_luc || 0);
+    let the_minh = (cs_minh.the_luc && typeof cs_minh.the_luc === "object")
+      ? (cs_minh.the_luc.hien !== undefined ? cs_minh.the_luc.hien : (cs_minh.the_luc.max || 0))
+      : (cs_minh.the_luc || 0);
+    const vk_minh = Array.isArray(cs_minh.vo_ky)
+      ? cs_minh.vo_ky
+      : (cs_minh.vo_ky && typeof cs_minh.vo_ky === "object" ? Object.keys(cs_minh.vo_ky) : []);
+    const pt_minh = Array.isArray(cs_minh.phap_thuat)
+      ? cs_minh.phap_thuat
+      : (cs_minh.phap_thuat && typeof cs_minh.phap_thuat === "object" ? Object.keys(cs_minh.phap_thuat) : []);
+    let pt_buff_minh = 0;
     let linh_dich = cs_dich.linh_luc || 0;
     let the_dich = cs_dich.the_luc || 0;
     const vk_dich = Array.isArray(cs_dich.vo_ky) ? cs_dich.vo_ky : [];
@@ -900,15 +916,82 @@
       for (const ben of thu_tu) {
         if (hp_minh <= 0 || hp_dich <= 0) break;
         if (ben === "minh") {
+          pt_buff_minh = 0;
           const cs_dich_ht = pt_buff_dich
             ? Object.assign({}, cs_dich, { phong_thu: Math.round((cs_dich.phong_thu || 0) * (1 + pt_buff_dich / 100)) })
             : cs_dich;
-          const st = _danh_mot_don(cs_minh, cs_dich_ht, ngau) + them_minh;
-          them_minh = 0;
-          hp_dich -= st;
-          dong.push(`Hiệp ${hiep}: ngươi đánh trúng, ${st} sát thương (địch còn ${Math.max(0, hp_dich)})`);
+          const thu_pt_truoc = hiep % 2 === 0;
+          const thu_vk_minh = () => {
+            if (!vk_minh.length) return false;
+            const ma = vk_minh[(hiep - 1) % vk_minh.length];
+            const kn = _ky_nang_theo_ma("vo_ky", ma);
+            if (!kn) return false;
+            const idx = (!Array.isArray(cs_minh.vo_ky) && cs_minh.vo_ky && cs_minh.vo_ky[ma])
+              ? _chi_so_cap(cs_minh.vo_ky[ma]) : 0;
+            const ton = Array.isArray(kn.the_luc) ? (kn.the_luc[idx] ?? kn.the_luc[0]) : (kn.the_luc || 0);
+            if (the_minh < ton) return false;
+            the_minh -= ton;
+            const he_so = Array.isArray(kn.sat_thuong) ? (kn.sat_thuong[idx] ?? kn.sat_thuong[0]) : (kn.sat_thuong || 1);
+            const st_goc = _danh_mot_don(Object.assign({}, cs_minh, { he: kn.he || cs_minh.he }), cs_dich_ht, ngau);
+            const st = st_goc === 0 ? 0 : Math.max(1, Math.round(st_goc * he_so)) + them_minh;
+            if (st > 0) them_minh = 0;
+            hp_dich -= st;
+            dong.push(st === 0
+              ? `Hiệp ${hiep}: ngươi thi triển ${kn.ten}, địch né được`
+              : `Hiệp ${hiep}: ngươi thi triển ${kn.ten}, ${st} sát thương (địch còn ${Math.max(0, hp_dich)})`);
+            return true;
+          };
+          const thu_pt_minh = () => {
+            if (!pt_minh.length) return false;
+            const ma = pt_minh[(hiep - 1) % pt_minh.length];
+            const kn = _ky_nang_theo_ma("phap_thuat", ma);
+            if (!kn) return false;
+            const idx = (!Array.isArray(cs_minh.phap_thuat) && cs_minh.phap_thuat && cs_minh.phap_thuat[ma])
+              ? _chi_so_cap(cs_minh.phap_thuat[ma]) : 0;
+            const ton = Array.isArray(kn.linh_luc) ? (kn.linh_luc[idx] ?? kn.linh_luc[0]) : (kn.linh_luc || 0);
+            if (linh_minh < ton) return false;
+            if (kn.hoi_mau_pct) {
+              if (hp_minh >= max_minh) return false;
+              linh_minh -= ton;
+              const pct = Array.isArray(kn.hoi_mau_pct) ? (kn.hoi_mau_pct[idx] ?? kn.hoi_mau_pct[0]) : kn.hoi_mau_pct;
+              const hoi = Math.max(1, Math.round(max_minh * pct / 100));
+              hp_minh = Math.min(max_minh, hp_minh + hoi);
+              dong.push(`Hiệp ${hiep}: ngươi thi triển ${kn.ten}, hồi ${hoi} sinh lực (ngươi còn ${hp_minh})`);
+              return true;
+            }
+            if (kn.phong_thu_pct) {
+              linh_minh -= ton;
+              const pct = Array.isArray(kn.phong_thu_pct) ? (kn.phong_thu_pct[idx] ?? kn.phong_thu_pct[0]) : kn.phong_thu_pct;
+              pt_buff_minh = pct;
+              dong.push(`Hiệp ${hiep}: ngươi thi triển ${kn.ten}, tăng ${pct}% phòng thủ`);
+              return true;
+            }
+            linh_minh -= ton;
+            const he_so = Array.isArray(kn.sat_thuong) ? (kn.sat_thuong[idx] ?? kn.sat_thuong[0]) : (kn.sat_thuong || 1);
+            const st_goc = _danh_mot_don(Object.assign({}, cs_minh, { he: kn.he || cs_minh.he }), cs_dich_ht, ngau);
+            const st = st_goc === 0 ? 0 : Math.max(1, Math.round(st_goc * he_so)) + them_minh;
+            if (st > 0) them_minh = 0;
+            hp_dich -= st;
+            dong.push(st === 0
+              ? `Hiệp ${hiep}: ngươi thi triển ${kn.ten}, địch né được`
+              : `Hiệp ${hiep}: ngươi thi triển ${kn.ten}, ${st} sát thương (địch còn ${Math.max(0, hp_dich)})`);
+            return true;
+          };
+          const da_dung_kn = thu_pt_truoc ? (thu_pt_minh() || thu_vk_minh()) : (thu_vk_minh() || thu_pt_minh());
+          if (!da_dung_kn) {
+            const st_goc = _danh_mot_don(cs_minh, cs_dich_ht, ngau);
+            const st = st_goc === 0 ? 0 : st_goc + them_minh;
+            if (st > 0) them_minh = 0;
+            hp_dich -= st;
+            dong.push(st === 0
+              ? `Hiệp ${hiep}: ngươi đánh trượt (địch né được)`
+              : `Hiệp ${hiep}: ngươi đánh trúng, ${st} sát thương (địch còn ${Math.max(0, hp_dich)})`);
+          }
         } else {
           pt_buff_dich = 0;
+          const cs_minh_ht = pt_buff_minh
+            ? Object.assign({}, cs_minh, { phong_thu: Math.round((cs_minh.phong_thu || 0) * (1 + pt_buff_minh / 100)) })
+            : cs_minh;
           const thu_pt_truoc = hiep % 2 === 0;
           const thu_vk = () => {
             if (!vk_dich.length) return false;
@@ -919,11 +1002,13 @@
             if (the_dich < ton) return false;
             the_dich -= ton;
             const he_so = Array.isArray(kn.sat_thuong) ? kn.sat_thuong[0] : (kn.sat_thuong || 1);
-            const st_goc = _danh_mot_don(Object.assign({}, cs_dich, { he: kn.he || cs_dich.he }), cs_minh, ngau);
-            const st = Math.max(1, Math.round(st_goc * he_so)) + them_dich;
-            them_dich = 0;
+            const st_goc = _danh_mot_don(Object.assign({}, cs_dich, { he: kn.he || cs_dich.he }), cs_minh_ht, ngau);
+            const st = st_goc === 0 ? 0 : Math.max(1, Math.round(st_goc * he_so)) + them_dich;
+            if (st > 0) them_dich = 0;
             hp_minh -= st;
-            dong.push(`Hiệp ${hiep}: địch thi triển ${kn.ten}, ${st} sát thương (ngươi còn ${Math.max(0, hp_minh)})`);
+            dong.push(st === 0
+              ? `Hiệp ${hiep}: địch thi triển ${kn.ten}, ngươi né được`
+              : `Hiệp ${hiep}: địch thi triển ${kn.ten}, ${st} sát thương (ngươi còn ${Math.max(0, hp_minh)})`);
             return true;
           };
           const thu_pt = () => {
@@ -948,19 +1033,24 @@
               return true;
             }
             const he_so = Array.isArray(kn.sat_thuong) ? kn.sat_thuong[0] : (kn.sat_thuong || 1);
-            const st_goc = _danh_mot_don(Object.assign({}, cs_dich, { he: kn.he || cs_dich.he }), cs_minh, ngau);
-            const st = Math.max(1, Math.round(st_goc * he_so)) + them_dich;
-            them_dich = 0;
+            const st_goc = _danh_mot_don(Object.assign({}, cs_dich, { he: kn.he || cs_dich.he }), cs_minh_ht, ngau);
+            const st = st_goc === 0 ? 0 : Math.max(1, Math.round(st_goc * he_so)) + them_dich;
+            if (st > 0) them_dich = 0;
             hp_minh -= st;
-            dong.push(`Hiệp ${hiep}: địch thi triển ${kn.ten}, ${st} sát thương (ngươi còn ${Math.max(0, hp_minh)})`);
+            dong.push(st === 0
+              ? `Hiệp ${hiep}: địch thi triển ${kn.ten}, ngươi né được`
+              : `Hiệp ${hiep}: địch thi triển ${kn.ten}, ${st} sát thương (ngươi còn ${Math.max(0, hp_minh)})`);
             return true;
           };
           const da_dung_kn = thu_pt_truoc ? (thu_pt() || thu_vk()) : (thu_vk() || thu_pt());
           if (!da_dung_kn) {
-            const st = _danh_mot_don(cs_dich, cs_minh, ngau) + them_dich;
-            them_dich = 0;
+            const st_goc = _danh_mot_don(cs_dich, cs_minh_ht, ngau);
+            const st = st_goc === 0 ? 0 : st_goc + them_dich;
+            if (st > 0) them_dich = 0;
             hp_minh -= st;
-            dong.push(`Hiệp ${hiep}: địch đánh trúng, ${st} sát thương (ngươi còn ${Math.max(0, hp_minh)})`);
+            dong.push(st === 0
+              ? `Hiệp ${hiep}: địch đánh trượt (ngươi né được)`
+              : `Hiệp ${hiep}: địch đánh trúng, ${st} sát thương (ngươi còn ${Math.max(0, hp_minh)})`);
           }
         }
       }
@@ -1033,6 +1123,12 @@
         cs.sinh_luc.max);
     }
     cs.mau = cs.sinh_luc.max * TL_MAU_HE_SO;
+    cs.vo_ky = Array.isArray(state.vo_ky)
+      ? state.vo_ky.slice()
+      : (state.vo_ky && typeof state.vo_ky === "object" ? Object.assign({}, state.vo_ky) : {});
+    cs.phap_thuat = Array.isArray(state.phap_thuat)
+      ? state.phap_thuat.slice()
+      : (state.phap_thuat && typeof state.phap_thuat === "object" ? Object.assign({}, state.phap_thuat) : {});
     return cs;
   }
 
