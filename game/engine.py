@@ -283,16 +283,16 @@ TL_YEU_THU = [
      "vo_ky": ["that_huyen_quyen"], "phap_thuat": ["bang_cham_thuat"], "trong_so": 240},
     # --- Quái bậc 7–13 ---
     {"ma": "huyet_ho_vuong", "ten": "Huyết Hổ Vương", "hang": "yeu_vuong", "bac": 7, "vat": "Nanh sói", "so_vat": 7,
-     "tu_vi": 680, "nguy_hiem": 68, "he": "hoa", "sinh_luc": 145, "tan_cong": 17, "phong_thu": 10, "toc_do": 17, "bao_kich": 100,
+     "tu_vi": 680, "nguy_hiem": 68, "he": "hoa", "sinh_luc": 126, "tan_cong": 17, "phong_thu": 9, "toc_do": 17, "bao_kich": 100,
      "vo_ky": ["pha_son_quyen"], "phap_thuat": ["hoa_cau_thuat"], "trong_so": 6},
     {"ma": "liet_diem_su", "ten": "Liệt Diễm Sư", "hang": "tinh_anh", "bac": 8, "vat": "Nanh sói", "so_vat": 5,
-     "tu_vi": 320, "nguy_hiem": 70, "he": "hoa", "sinh_luc": 155, "tan_cong": 18, "phong_thu": 11, "toc_do": 16, "bao_kich": 90,
+     "tu_vi": 320, "nguy_hiem": 70, "he": "hoa", "sinh_luc": 142, "tan_cong": 18, "phong_thu": 10, "toc_do": 16, "bao_kich": 90,
      "phap_thuat": ["hoa_cau_thuat"], "trong_so": 5},
     {"ma": "loi_ung_vuong", "ten": "Lôi Ưng Vương", "hang": "yeu_vuong", "bac": 9, "vat": "Linh thảo", "so_vat": 8,
-     "tu_vi": 900, "nguy_hiem": 75, "he": "loi", "sinh_luc": 175, "tan_cong": 21, "phong_thu": 12, "toc_do": 22, "bao_kich": 110,
+     "tu_vi": 900, "nguy_hiem": 75, "he": "loi", "sinh_luc": 150, "tan_cong": 21, "phong_thu": 10, "toc_do": 22, "bao_kich": 110,
      "vo_ky": ["luu_van_chuong"], "phap_thuat": ["loi_dien_thuat"], "trong_so": 4},
     {"ma": "huyen_bang_giao", "ten": "Huyền Băng Giao", "hang": "tinh_anh", "bac": 10, "vat": "Mật xà", "so_vat": 6,
-     "tu_vi": 420, "nguy_hiem": 78, "he": "bang", "sinh_luc": 195, "tan_cong": 22, "phong_thu": 14, "toc_do": 18, "bao_kich": 100,
+     "tu_vi": 420, "nguy_hiem": 78, "he": "bang", "sinh_luc": 185, "tan_cong": 22, "phong_thu": 13, "toc_do": 18, "bao_kich": 100,
      "phap_thuat": ["bang_cham_thuat"], "trong_so": 4},
     {"ma": "kim_cuong_vien_vuong", "ten": "Kim Cương Viên Vương", "hang": "yeu_vuong", "bac": 11, "vat": "Linh thảo", "so_vat": 9,
      "tu_vi": 1150, "nguy_hiem": 82, "he": "kim", "sinh_luc": 230, "tan_cong": 25, "phong_thu": 18, "toc_do": 16, "bao_kich": 110,
@@ -534,7 +534,7 @@ def _sat_thuong(cs_tc: dict, cs_pt: dict, he_tc: str) -> int:
     # 2. Phòng thủ giảm theo tỉ lệ (không trừ thẳng, nếu trừ thẳng thì đòn nhỏ
     #    luôn về 1 và chỉ số phòng thủ thành vô nghĩa). Xuyên giáp bỏ qua một phần.
     pt = cs_pt.get("phong_thu", 0) * (1 - cs_tc.get("xuyen_giap", 0) / 100)
-    goc *= 100 / (100 + pt * 10)
+    goc *= 100 / (100 + pt * 8)
     # 3. Khắc hệ.
     goc *= _he_he_so(he_tc, he_pt)
     lc = cs_tc.get("linh_can")
@@ -547,8 +547,12 @@ def _sat_thuong(cs_tc: dict, cs_pt: dict, he_tc: str) -> int:
 
 def _danh_mot_don(cs_tc: dict, cs_pt: dict, ngau) -> int:
     """Một đòn, có thể bạo kích. `ngau` là hàm trả số [0,1)."""
+    ne = max(3, min(25, 5 + (cs_pt.get("toc_do", 0) - cs_tc.get("toc_do", 0))))
+    if ngau() * 100 < ne:
+        return 0
     he = cs_tc.get("he") or cs_tc.get("he_tan_cong") or ""
     st = _sat_thuong(cs_tc, cs_pt, he)
+    st = max(1, _lam_tron(st * (0.85 + ngau() * 0.3)))
     if ngau() * 1000 < cs_tc.get("bao_kich", 0):
         st = st * 2 + cs_tc.get("chi_mang", 0)
     return st
@@ -570,6 +574,15 @@ def _mo_phong_tran(cs_minh: dict, cs_dich: dict, ngau) -> dict:
     # Bùa/đan dùng một lần: cộng vào đòn ĐẦU TIÊN, không cộng vào cả trận.
     them_minh = cs_minh.get("sat_thuong_mot_lan", 0)
     them_dich = cs_dich.get("sat_thuong_mot_lan", 0)
+    ll_m = cs_minh.get("linh_luc", 0)
+    linh_minh = (ll_m.get("max") or ll_m.get("hien") or 0) if isinstance(ll_m, dict) else (ll_m or 0)
+    tl_m = cs_minh.get("the_luc", 0)
+    the_minh = (tl_m.get("max") or tl_m.get("hien") or 0) if isinstance(tl_m, dict) else (tl_m or 0)
+    vk_minh_raw = cs_minh.get("vo_ky") or {}
+    pt_minh_raw = cs_minh.get("phap_thuat") or {}
+    vk_minh = list(vk_minh_raw.keys()) if isinstance(vk_minh_raw, dict) else list(vk_minh_raw)
+    pt_minh = list(pt_minh_raw.keys()) if isinstance(pt_minh_raw, dict) else list(pt_minh_raw)
+    pt_buff_minh = 0
     linh_dich = cs_dich.get("linh_luc", 0)
     the_dich = cs_dich.get("the_luc", 0)
     vk_dich = list(cs_dich.get("vo_ky") or [])
@@ -583,17 +596,101 @@ def _mo_phong_tran(cs_minh: dict, cs_dich: dict, ngau) -> dict:
             if hp_minh <= 0 or hp_dich <= 0:
                 break
             if ben == "minh":
+                pt_buff_minh = 0
                 cs_dich_ht = (
                     {**cs_dich, "phong_thu": _lam_tron(cs_dich.get("phong_thu", 0) * (1 + pt_buff_dich / 100))}
                     if pt_buff_dich else cs_dich
                 )
-                st = _danh_mot_don(cs_minh, cs_dich_ht, ngau) + them_minh
-                them_minh = 0
-                hp_dich -= st
-                dong.append(f"Hiệp {hiep}: ngươi đánh trúng, {st} sát thương "
-                            f"(địch còn {max(0, hp_dich)})")
+                thu_pt_truoc_m = (hiep % 2 == 0)
+
+                def thu_vk_m() -> bool:
+                    nonlocal hp_dich, them_minh, the_minh
+                    if not vk_minh:
+                        return False
+                    ma = vk_minh[(hiep - 1) % len(vk_minh)]
+                    kn = _ky_nang_theo_ma("vo_ky", ma)
+                    if not kn:
+                        return False
+                    idx_kn = _chi_so_cap(vk_minh_raw[ma]) if isinstance(vk_minh_raw, dict) else 0
+                    tl_val = kn.get("the_luc", 0)
+                    ton = tl_val[min(idx_kn, len(tl_val) - 1)] if isinstance(tl_val, list) else (tl_val or 0)
+                    if the_minh < ton:
+                        return False
+                    the_minh -= ton
+                    st_val = kn.get("sat_thuong", 1)
+                    he_so = st_val[min(idx_kn, len(st_val) - 1)] if isinstance(st_val, list) else (st_val or 1)
+                    st_goc = _danh_mot_don({**cs_minh, "he": kn.get("he") or cs_minh.get("he", "")}, cs_dich_ht, ngau)
+                    if st_goc == 0:
+                        dong.append(f"Hiệp {hiep}: ngươi thi triển {kn['ten']}, địch né được")
+                        return True
+                    st = max(1, _lam_tron(st_goc * he_so)) + them_minh
+                    them_minh = 0
+                    hp_dich -= st
+                    dong.append(f"Hiệp {hiep}: ngươi thi triển {kn['ten']}, {st} sát thương "
+                                f"(địch còn {max(0, hp_dich)})")
+                    return True
+
+                def thu_pt_m() -> bool:
+                    nonlocal hp_minh, hp_dich, them_minh, linh_minh, pt_buff_minh
+                    if not pt_minh:
+                        return False
+                    ma = pt_minh[(hiep - 1) % len(pt_minh)]
+                    kn = _ky_nang_theo_ma("phap_thuat", ma)
+                    if not kn:
+                        return False
+                    idx_kn = _chi_so_cap(pt_minh_raw[ma]) if isinstance(pt_minh_raw, dict) else 0
+                    ll_val = kn.get("linh_luc", 0)
+                    ton = ll_val[min(idx_kn, len(ll_val) - 1)] if isinstance(ll_val, list) else (ll_val or 0)
+                    if linh_minh < ton:
+                        return False
+                    if kn.get("hoi_mau_pct"):
+                        if hp_minh >= max_minh:
+                            return False
+                        linh_minh -= ton
+                        hm = kn["hoi_mau_pct"]
+                        pct = hm[min(idx_kn, len(hm) - 1)] if isinstance(hm, list) else hm
+                        hoi = max(1, _lam_tron(max_minh * pct / 100))
+                        hp_minh = min(max_minh, hp_minh + hoi)
+                        dong.append(f"Hiệp {hiep}: ngươi thi triển {kn['ten']}, hồi {hoi} sinh lực "
+                                    f"(ngươi còn {hp_minh})")
+                        return True
+                    linh_minh -= ton
+                    if kn.get("phong_thu_pct"):
+                        ptp = kn["phong_thu_pct"]
+                        pct = ptp[min(idx_kn, len(ptp) - 1)] if isinstance(ptp, list) else ptp
+                        pt_buff_minh = pct
+                        dong.append(f"Hiệp {hiep}: ngươi thi triển {kn['ten']}, tăng {pct}% phòng thủ")
+                        return True
+                    st_val = kn.get("sat_thuong", 1)
+                    he_so = st_val[min(idx_kn, len(st_val) - 1)] if isinstance(st_val, list) else (st_val or 1)
+                    st_goc = _danh_mot_don({**cs_minh, "he": kn.get("he") or cs_minh.get("he", "")}, cs_dich_ht, ngau)
+                    if st_goc == 0:
+                        dong.append(f"Hiệp {hiep}: ngươi thi triển {kn['ten']}, địch né được")
+                        return True
+                    st = max(1, _lam_tron(st_goc * he_so)) + them_minh
+                    them_minh = 0
+                    hp_dich -= st
+                    dong.append(f"Hiệp {hiep}: ngươi thi triển {kn['ten']}, {st} sát thương "
+                                f"(địch còn {max(0, hp_dich)})")
+                    return True
+
+                da_dung_m = (thu_pt_m() or thu_vk_m()) if thu_pt_truoc_m else (thu_vk_m() or thu_pt_m())
+                if not da_dung_m:
+                    st_goc = _danh_mot_don(cs_minh, cs_dich_ht, ngau)
+                    if st_goc == 0:
+                        dong.append(f"Hiệp {hiep}: ngươi đánh hụt (địch né được)")
+                    else:
+                        st = st_goc + them_minh
+                        them_minh = 0
+                        hp_dich -= st
+                        dong.append(f"Hiệp {hiep}: ngươi đánh trúng, {st} sát thương "
+                                    f"(địch còn {max(0, hp_dich)})")
             else:
                 pt_buff_dich = 0
+                cs_minh_ht = (
+                    {**cs_minh, "phong_thu": _lam_tron(cs_minh.get("phong_thu", 0) * (1 + pt_buff_minh / 100))}
+                    if pt_buff_minh else cs_minh
+                )
                 thu_pt_truoc = (hiep % 2 == 0)
 
                 def thu_vk() -> bool:
@@ -611,7 +708,10 @@ def _mo_phong_tran(cs_minh: dict, cs_dich: dict, ngau) -> dict:
                     the_dich -= ton
                     st_val = kn.get("sat_thuong", 1)
                     he_so = st_val[0] if isinstance(st_val, list) else (st_val or 1)
-                    st_goc = _danh_mot_don({**cs_dich, "he": kn.get("he") or cs_dich.get("he", "")}, cs_minh, ngau)
+                    st_goc = _danh_mot_don({**cs_dich, "he": kn.get("he") or cs_dich.get("he", "")}, cs_minh_ht, ngau)
+                    if st_goc == 0:
+                        dong.append(f"Hiệp {hiep}: địch thi triển {kn['ten']}, ngươi né được")
+                        return True
                     st = max(1, _lam_tron(st_goc * he_so)) + them_dich
                     them_dich = 0
                     hp_minh -= st
@@ -648,7 +748,10 @@ def _mo_phong_tran(cs_minh: dict, cs_dich: dict, ngau) -> dict:
                         return True
                     st_val = kn.get("sat_thuong", 1)
                     he_so = st_val[0] if isinstance(st_val, list) else (st_val or 1)
-                    st_goc = _danh_mot_don({**cs_dich, "he": kn.get("he") or cs_dich.get("he", "")}, cs_minh, ngau)
+                    st_goc = _danh_mot_don({**cs_dich, "he": kn.get("he") or cs_dich.get("he", "")}, cs_minh_ht, ngau)
+                    if st_goc == 0:
+                        dong.append(f"Hiệp {hiep}: địch thi triển {kn['ten']}, ngươi né được")
+                        return True
                     st = max(1, _lam_tron(st_goc * he_so)) + them_dich
                     them_dich = 0
                     hp_minh -= st
@@ -658,11 +761,15 @@ def _mo_phong_tran(cs_minh: dict, cs_dich: dict, ngau) -> dict:
 
                 da_dung_kn = (thu_pt() or thu_vk()) if thu_pt_truoc else (thu_vk() or thu_pt())
                 if not da_dung_kn:
-                    st = _danh_mot_don(cs_dich, cs_minh, ngau) + them_dich
-                    them_dich = 0
-                    hp_minh -= st
-                    dong.append(f"Hiệp {hiep}: địch đánh trúng, {st} sát thương "
-                                f"(ngươi còn {max(0, hp_minh)})")
+                    st_goc = _danh_mot_don(cs_dich, cs_minh_ht, ngau)
+                    if st_goc == 0:
+                        dong.append(f"Hiệp {hiep}: địch đánh hụt (ngươi né được)")
+                    else:
+                        st = st_goc + them_dich
+                        them_dich = 0
+                        hp_minh -= st
+                        dong.append(f"Hiệp {hiep}: địch đánh trúng, {st} sát thương "
+                                    f"(ngươi còn {max(0, hp_minh)})")
     if hp_dich <= 0:
         thang = True
     elif hp_minh <= 0:
@@ -720,6 +827,8 @@ def _cs_hieu_dung(state: dict) -> dict:
         cs["sinh_luc"]["hien"] = min(cs["sinh_luc"]["hien"] + giap.get("sinh_luc", 0),
                                      cs["sinh_luc"]["max"])
     cs["mau"] = cs["sinh_luc"]["max"] * TL_MAU_HE_SO
+    cs["vo_ky"] = dict(state.get("vo_ky") or {})
+    cs["phap_thuat"] = dict(state.get("phap_thuat") or {})
     return cs
 
 
