@@ -1182,21 +1182,21 @@ TL_VAT_COT_TRUYEN = [
 # Công thức luyện đan. `can` là nguyên liệu, `bac` là tiền, `ti_le` là % thành công.
 TL_CONG_THUC = [
     {
-        "ma": "tu_khi_dan", "ten": "Tụ Khí Đan", "ngay": 1, "bac": 2, "ti_le": 70,
+        "ma": "tu_khi_dan", "ten": "Tụ Khí Đan", "ngay": 1, "bac": 2, "linh_thach": 4, "ti_le": 45,
         "canh_gioi_can": "Luyện Khí",
         "can": {"Nanh sói": 1, "Linh thảo": 2}, "tu_vi": 400, "gia": 12,
         "tu_vi_pham": [250, 400, 600, 850],
         "mo_ta": "Đan dược cơ bản, tụ khí vào đan điền.",
     },
     {
-        "ma": "hoi_luc_dan", "ten": "Hồi Lực Đan", "ngay": 1, "bac": 3, "ti_le": 65,
+        "ma": "hoi_luc_dan", "ten": "Hồi Lực Đan", "ngay": 1, "bac": 3, "linh_thach": 6, "ti_le": 40,
         "canh_gioi_can": "Luyện Khí",
         "can": {"Mật xà": 1, "Linh thảo": 1}, "sinh_luc": 12, "gia": 16,
         "mo_ta": "Hồi sinh lực, dùng được sau khi bị thương.",
     },
     # Đan của TRÚC CƠ — để luật cảnh giới có cái chứng minh ở chợ.
     {
-        "ma": "truc_co_dan", "ten": "Trúc Cơ Đan", "ngay": 2, "bac": 6, "ti_le": 45,
+        "ma": "truc_co_dan", "ten": "Trúc Cơ Đan", "ngay": 2, "bac": 6, "linh_thach": 38, "ti_le": 25,
         "canh_gioi_can": "Trúc Cơ",
         "can": {"Linh thảo": 4, "Mật xà": 2}, "tu_vi": 1500, "gia": 70,
         "mo_ta": "Đan nén đạo cơ, chỉ Trúc Cơ kỳ mới chịu nổi dược lực.",
@@ -2204,12 +2204,18 @@ def tl_ta_tu_ti_le(state: dict) -> int:
     return _ti_le_thang(state, TL_TA_TU_TANG8)
 
 
+def _ti_le_luyen_dan(state: dict, ct: dict) -> int:
+    lc = _dam_bao_linh_can(state)
+    return ct["ti_le"] + (5 if lc["loai"] != "ngu_hanh" and lc["he"] in ("hoa", "moc") else 0)
+
+
 def tl_cong_thuc(state: dict) -> list[dict]:
     """Danh sách công thức kèm nguyên liệu ĐANG CÓ / CẦN, để bấm là biết ngay."""
     ra = []
     mien_bac = int(state.get("chuong", 1) or 1) >= CHUONG_CO_LINH_THACH
     for ct in TL_CONG_THUC:
         phi_bac = 0 if mien_bac else ct["bac"]
+        phi_lt = ct.get("linh_thach", 0) if mien_bac else 0
         thieu = []
         can = []
         du = True
@@ -2219,10 +2225,15 @@ def tl_cong_thuc(state: dict) -> list[dict]:
                 du = False
                 thieu.append(f"Thiếu {ten} (cần {so}, có {co})")
             can.append({"ten": ten, "can": so, "co": co})
-        if not mien_bac and state["bac"] < phi_bac:
+        if mien_bac:
+            lt_hien = state.get("linh_thach", 0)
+            if lt_hien < phi_lt:
+                du = False
+                thieu.append(f"Thiếu {phi_lt - lt_hien} linh thạch (cần {phi_lt}, có {lt_hien})")
+        elif state["bac"] < phi_bac:
             du = False
             thieu.append(f"Thiếu {phi_bac - state['bac']} bạc (cần {phi_bac}, có {state['bac']})")
-        ra.append({**ct, "bac": phi_bac, "bac_hien": phi_bac, "can_chi_tiet": can, "duoc": du, "ly_do_khoa": "" if du else " · ".join(thieu)})
+        ra.append({**ct, "bac": phi_bac, "bac_hien": phi_bac, "linh_thach": phi_lt, "ti_le": _ti_le_luyen_dan(state, ct), "can_chi_tiet": can, "duoc": du, "ly_do_khoa": "" if du else " · ".join(thieu)})
     return ra
 
 
@@ -2237,22 +2248,37 @@ def tl_luyen_dan(state: dict, ma: str) -> dict:
             return {"loi": f"Thiếu {ten} (cần {so}, có {_tl_co(state, ten)})"}
     mien_bac = int(state.get("chuong", 1) or 1) >= CHUONG_CO_LINH_THACH
     phi_bac = 0 if mien_bac else ct["bac"]
+    phi_lt = ct.get("linh_thach", 0) if mien_bac else 0
+    if phi_lt > 0 and state.get("linh_thach", 0) < phi_lt:
+        return {"loi": f"Không đủ linh thạch (cần {phi_lt})"}
     if phi_bac > 0 and state["bac"] < phi_bac:
         return {"loi": f"Không đủ bạc (cần {phi_bac})"}
     for ten, so in ct["can"].items():
         _tl_bot(state, ten, so)
     if phi_bac > 0:
         state["bac"] -= phi_bac
+    if phi_lt > 0:
+        state["linh_thach"] = state.get("linh_thach", 0) - phi_lt
     _tl_ghi(state, f"luyện {ct['ten']}", ct["ngay"])
-    if _tl_ngau(state) * 100 < ct["ti_le"]:
+    ti_le = _ti_le_luyen_dan(state, ct)
+    if _tl_ngau(state) * 100 < ti_le:
         # Ra lò thì đan NẰM TRONG TÚI, chưa cộng gì. Phải uống mới có tác dụng
         # (tl_uong) — trước đây ra lò là cộng tu vi ngay, không mang theo được.
-        _nhan_vat(state, {"ten": ct["ten"], "so": 1, "mo_ta": ct.get("mo_ta", "")})
+        r_pc = _tl_ngau(state) * 100
+        pc = "ha" if r_pc < 70 else ("trung" if r_pc < 95 else "thuong")
+        _nhan_vat(state, {"ten": ct["ten"], "so": 1, "mo_ta": ct.get("mo_ta", ""), "pham_chat": pc})
         return {"ok": True, "thanh_cong": True,
-                "thong_bao": [f"Ra lò {ct['ten']}! Đan đã vào túi — uống mới có tác dụng."],
+                "thong_bao": [f"Ra lò {ct['ten']} ({_pc_ten(pc)})! Đan đã vào túi — uống mới có tác dụng."],
+                "chi_so": _tl_chi_so(state)}
+    if _tl_ngau(state) * 100 < 15:
+        ton_thuong = 2 + int(_tl_ngau(state) * 3)
+        sl = state["chi_so"]["sinh_luc"]
+        sl["hien"] = max(1, sl["hien"] - ton_thuong)
+        return {"ok": True, "thanh_cong": False,
+                "thong_bao": [f"Nổ lò! Mẻ {ct['ten']} hỏng — mất nguyên liệu, tổn thương {ton_thuong} sinh lực."],
                 "chi_so": _tl_chi_so(state)}
     return {"ok": True, "thanh_cong": False,
-            "thong_bao": [f"Mẻ {ct['ten']} hỏng — mất nguyên liệu"], "chi_so": _tl_chi_so(state)}
+            "thong_bao": [f"Mẻ {ct['ten']} hỏng — mất nguyên liệu và chi phí."], "chi_so": _tl_chi_so(state)}
 
 
 def _tl_dan_theo_ten(ten: str) -> dict | None:
