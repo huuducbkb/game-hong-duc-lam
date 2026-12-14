@@ -2733,18 +2733,20 @@
   }
 
   function tl_cong_thuc(state) {
+    const mienBac = (parseInt(state.chuong, 10) || 1) >= CHUONG_CO_LINH_THACH;
     const ra = [];
     for (const ct of TL_CONG_THUC) {
       const can = [];
+      const thieu = [];
       let du = true;
       for (const ten of Object.keys(ct.can)) {
         const so = ct.can[ten];
         const co = _tl_co(state, ten);
-        if (co < so) du = false;
+        if (co < so) { du = false; thieu.push(`Thiếu ${ten} (cần ${so}, có ${co})`); }
         can.push({ ten, can: so, co });
       }
-      if (state.bac < ct.bac) du = false;
-      ra.push(Object.assign({}, ct, { can_chi_tiet: can, duoc: du }));
+      const phiBac = mienBac ? 0 : ct.bac; if (!mienBac && state.bac < phiBac) { du = false; thieu.push(`Thiếu ${phiBac - state.bac} bạc (cần ${phiBac}, có ${state.bac})`); }
+      ra.push(Object.assign({}, ct, { can_chi_tiet: can, duoc: du, bac: phiBac, bac_hien: phiBac, ly_do_khoa: du ? "" : thieu.join(" · ") }));
     }
     return ra;
   }
@@ -2758,9 +2760,9 @@
         return { loi: `Thiếu ${ten} (cần ${ct.can[ten]}, có ${_tl_co(state, ten)})` };
       }
     }
-    if (state.bac < ct.bac) return { loi: `Không đủ bạc (cần ${ct.bac})` };
+    const mienBac = (parseInt(state.chuong, 10) || 1) >= CHUONG_CO_LINH_THACH; const phiBac = mienBac ? 0 : ct.bac; if (phiBac > 0 && state.bac < phiBac) return { loi: `Không đủ bạc (cần ${phiBac})` };
     for (const ten of Object.keys(ct.can)) _tl_bot(state, ten, ct.can[ten]);
-    state.bac -= ct.bac;
+    if (phiBac > 0) state.bac -= phiBac;
     _tl_ghi(state, `luyện ${ct.ten}`, ct.ngay);
     if (_tl_ngau(state) * 100 < ct.ti_le) {
       // Ra lò thì đan NẰM TRONG TÚI, chưa cộng gì — uống mới có tác dụng.
