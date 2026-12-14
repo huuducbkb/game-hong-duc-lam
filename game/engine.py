@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 import os
 import random
 import re
@@ -235,7 +236,7 @@ def _hop_canh_gioi(mon: dict, state: dict) -> bool:
 
 TL_VIEC = {
     "da_toa": {"ten": "Đả tọa", "ngay": 1},
-    "san": {"ten": "Săn yêu thú", "ngay": 1},
+    "san": {"ten": "Săn yêu thú", "ngay": 3},
     "luyen_dan": {"ten": "Luyện đan", "ngay": 1},
     "cho": {"ten": "Đi phường thị", "ngay": 0},
 }
@@ -2981,7 +2982,14 @@ def tl_ban_duoc(state: dict) -> list[dict]:
         gia_goc = TL_BAN_GIA.get(ten)
         if gia_goc is not None and so > 0:
             pc = v.get("pham_chat")
-            ra.append({"ten": ten, "so": so, "gia": _gia_theo_pham(gia_goc, pc),
+            gia_don_vi = _gia_ban(gia_goc, pc)
+            if 0 < gia_don_vi < 1:
+                buoc = math.ceil(1 / gia_don_vi)
+                gia = _lam_tron(gia_don_vi * buoc)
+            else:
+                buoc = 1
+                gia = int(gia_don_vi)
+            ra.append({"ten": ten, "so": so, "gia": gia, "buoc": buoc,
                        "tien": _vi_ban(state, ten),
                        "pham_chat": pc, "pham_chat_ten": _pc_ten(pc) if pc else None})
     return ra
