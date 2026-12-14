@@ -164,7 +164,7 @@
 
   const TL_VIEC = {
     da_toa: { ten: "Đả tọa", ngay: 1 },
-    san: { ten: "Săn yêu thú", ngay: 1 },
+    san: { ten: "Săn yêu thú", ngay: 3 },
     luyen_dan: { ten: "Luyện đan", ngay: 1 },
     cho: { ten: "Đi phường thị", ngay: 0 },
     uong_dan: { ten: "Uống đan", ngay: 0 },
@@ -3122,7 +3122,10 @@
       const ten = v.ten, so = v.so || 0;
       const gia_goc = TL_BAN_GIA[ten];
       if (gia_goc !== undefined && so > 0) {
-        ra.push({ ten: ten, so: so, gia: _gia_theo_pham(gia_goc, v.pham_chat),
+        const giaDonVi = _gia_ban(gia_goc, v.pham_chat);
+        const buoc = giaDonVi > 0 && giaDonVi < 1 ? Math.ceil(1 / giaDonVi) : 1;
+        const gia = giaDonVi > 0 && giaDonVi < 1 ? Math.round(giaDonVi * buoc) : giaDonVi;
+        ra.push({ ten: ten, so: so, gia: gia, buoc: buoc,
           tien: _vi_ban(state, ten),
           pham_chat: v.pham_chat,
           pham_chat_ten: v.pham_chat ? _pc_ten(v.pham_chat) : null });
