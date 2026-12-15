@@ -23,6 +23,9 @@ chọn file ở trên trước" — mà ô đó không tồn tại.
   Gửi **tắt** cho tới khi chọn file (trước đây bấm vào chỉ ra câu cảnh báo).
 - **Canh**: `game/_test_api.py` thêm 2 check — thẻ cảnh nào cũng có `data-chon`, và
   ô đó nằm trong vùng chạm `.tha-am`.
+- **Dọn**: tệp thử `docs/xuong-am/_thu_kt.html` lỡ lọt vào commit fb2b95f, đã bỏ ở
+  commit d178d84. Từ nay dựng trang thử trong `/tmp` rồi trỏ `<base>`, không đặt
+  trong `docs/`.
 
 Đo trên Chromium (iframe 390 px, chọn file thật bằng `DataTransfer`): 70 ô chọn
 (1/thẻ); chạm vùng chạm → click tới được input (`true`); chọn file xong: nút Gửi từ

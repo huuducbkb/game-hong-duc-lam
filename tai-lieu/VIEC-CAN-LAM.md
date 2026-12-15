@@ -10,6 +10,7 @@
       `the_canh()` (`game/tao_xuong_am.py`) + thanh tiến độ `data-thanh`.
 - [x] Nút "📤 Gửi file này" tắt cho tới khi chọn file; chọn xong mới bật.
 - [x] 2 check mới trong `_test_api.py`: mỗi thẻ có ô chọn file, ô nằm trong `.tha-am`.
+- [x] Bỏ tệp thử lỡ lọt vào commit fb2b95f (`docs/xuong-am/_thu_kt.html`).
 - **Còn chờ người dùng:** thử gửi 1 file thật từ iPhone để chốt luồng token → inbox.
 
 ## ✅ XONG 2026-12-15 — Prompt tiếng Chương 2 giống Chương 1, đưa vào nguồn sinh trang
