@@ -701,6 +701,13 @@ check("trang Xưởng sinh đủ mọi cảnh trong nguồn",
 check("trang Xưởng không có thẻ cảnh ngoài nguồn",
       sorted(set(re.findall(r'data-ma="([a-z0-9_]+)"', _xuong))
              - {c["ma"] for c in _A.CANH}), [])
+# Ô chọn file từng biến mất khỏi mẫu trang (chỉ còn nút Gửi), người dùng không có
+# chỗ nào bấm để chọn file. Canh cả hai mảnh: input và vùng chạm bọc nó.
+_the = _xuong.split('<article class="canh')[1:]
+check("thẻ cảnh nào cũng có ô chọn file gửi",
+      [i + 1 for i, t in enumerate(_the) if "data-chon" not in t], [])
+check("ô chọn file nằm trong vùng chạm .tha-am",
+      [i + 1 for i, t in enumerate(_the) if 'class="tha-am"' not in t], [])
 check("prompt tiếng mở bằng số giây như Chương 1",
       [k for k, v in _P.PROMPT.items() if not re.match(r"^\d+-second", v)], [])
 check("prompt tiếng cảnh có thoại đều có câu 「」",

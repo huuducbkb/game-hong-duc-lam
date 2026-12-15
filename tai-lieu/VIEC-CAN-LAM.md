@@ -4,6 +4,14 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-15** (prompt tiếng Chương 2 viết lại theo khuôn Chương 1 · đưa 28 cảnh Chương 2 vào nguồn sinh trang)
 
+## ✅ XONG 2026-12-15 — Xưởng âm thanh thiếu ô chọn file
+
+- [x] Trả lại `<label class="tha-am"><input type="file" data-chon>` trong
+      `the_canh()` (`game/tao_xuong_am.py`) + thanh tiến độ `data-thanh`.
+- [x] Nút "📤 Gửi file này" tắt cho tới khi chọn file; chọn xong mới bật.
+- [x] 2 check mới trong `_test_api.py`: mỗi thẻ có ô chọn file, ô nằm trong `.tha-am`.
+- **Còn chờ người dùng:** thử gửi 1 file thật từ iPhone để chốt luồng token → inbox.
+
 ## ✅ XONG 2026-12-15 — Prompt tiếng Chương 2 giống Chương 1, đưa vào nguồn sinh trang
 
 - [x] 28 prompt Chương 2 viết lại theo khuôn bốn phần (mở bằng số giây, tả liền mạch,

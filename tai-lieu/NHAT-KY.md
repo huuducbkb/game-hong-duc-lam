@@ -6,6 +6,30 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-15 · Xưởng âm thanh không có ô chọn file — chỉ còn nút Gửi
+
+Người dùng báo "không thấy chỗ bấm úp". Đúng: trong mỗi thẻ cảnh chỉ có hai nút
+📤 Gửi / 🔄 Kiểm tra, **không có ô chọn file nào**. Bấm Gửi thì trang báo "Chạm ô
+chọn file ở trên trước" — mà ô đó không tồn tại.
+
+- **Nguyên nhân**: `the_canh()` trong `game/tao_xuong_am.py` mất khối
+  `<label class="tha-am"><input type="file" data-chon>`; CSS `.tha-am`/`.thanh` và
+  JS `hop.querySelector('[data-chon]')` vẫn còn nhưng không có phần tử nào để bắt.
+  Đo: `type="file"` trong trang sinh ra = **0**; `data-chon` chỉ xuất hiện 1 lần, ở
+  chính mã JS. Lỗi có từ trước (bản 9b4a758 cũng 0), chỉ lộ ra khi trang được sinh
+  lại đúng từ mẫu thay vì bản dán tay.
+- **Sửa**: trả lại vùng chạm `.tha-am` bọc `<input type="file" data-chon
+  accept="audio/*,video/*">`, thêm thanh tiến độ `data-thanh`/`data-ruot`, và để nút
+  Gửi **tắt** cho tới khi chọn file (trước đây bấm vào chỉ ra câu cảnh báo).
+- **Canh**: `game/_test_api.py` thêm 2 check — thẻ cảnh nào cũng có `data-chon`, và
+  ô đó nằm trong vùng chạm `.tha-am`.
+
+Đo trên Chromium (iframe 390 px, chọn file thật bằng `DataTransfer`): 70 ô chọn
+(1/thẻ); chạm vùng chạm → click tới được input (`true`); chọn file xong: nút Gửi từ
+**tắt → bật**, chữ đổi thành tên file + số MB, `co-file` bật, dòng trạng thái "Đã
+chọn file…", `hop._tep` giữ đúng tệp. `python3 game/_test_api.py` **584 đạt / 16
+hỏng** (16 lỗi cân bằng có sẵn).
+
 ## 2026-12-15 · Prompt tiếng Chương 2 viết lại theo khuôn Chương 1 · đưa 28 cảnh vào nguồn sinh trang
 
 Bối cảnh: 28 thẻ Chương 2 trong Xưởng âm thanh là **bản dán tay vào HTML** (commit

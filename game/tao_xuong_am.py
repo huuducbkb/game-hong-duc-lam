@@ -199,8 +199,14 @@ def the_canh(n, i):
 
   <div class="gui" data-gui data-file="{n['file']}" data-ma="{ma}">
     <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
+    <label class="tha-am">
+      <input type="file" data-chon accept="audio/*,video/*">
+      <span class="tha-am-icon">🎧</span>
+      <span class="tha-am-chu">Chạm để chọn file gửi<small>tự nén và đưa lên</small></span>
+    </label>
+    <div class="thanh" data-thanh hidden><div class="thanh-ruot" data-ruot></div></div>
     <div class="row">
-      <button type="button" class="gui-kt" data-gui-kt>📤 Gửi file này</button>
+      <button type="button" class="gui-kt" data-gui-kt disabled>📤 Gửi file này</button>
       <button type="button" class="gui-kt phu" data-kiem>🔄 Kiểm tra</button>
     </div>
     <div class="gui-tt" data-tt hidden></div>
