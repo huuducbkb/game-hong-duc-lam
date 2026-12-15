@@ -6,6 +6,32 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-15 · Gửi 242 KB báo lỗi: bot chạy xong, Pages deploy hỏng
+
+Người dùng gửi `Ancient-Courtyard-Approved-Final-10s.mp3` (242 KB) cho
+`c2_p01_roi_mon`, trang báo "⏳ Lâu hơn thường lệ. Bản mới CHƯA thấy trên trang."
+
+- **File ĐÃ vào main**: `docs/assets/am/c2_p01_roi_mon.mp3`, commit 07f4e94, lượt chạy
+  49559732035 job `xu-ly` **success**. Không phải lỗi mạng của máy, cũng không phải
+  mã trang sai.
+- **Bệnh thật: job `deploy` hỏng** — `Fetching artifact metadata failed` /
+  `No artifacts named "github-pages"` (API artifact phía GitHub), thử 3 lượt vẫn hỏng,
+  nên trang vẫn là bản cũ. Đo: `GET /assets/am/c2_p01_roi_mon.mp3` = **404** dù file
+  có trong main.
+- **Hai lỗi phụ**: (1) mỗi lần gửi sinh 2 push (file rồi `_xong.json`) nên 2 lượt
+  chạy; lượt đầu xoá nhánh, lượt sau `git fetch` nhánh đã mất → đỏ oan. (2) 25 nhánh
+  `kho-tam-*` rác tích lại vì lượt hỏng không chạy bước xoá nhánh.
+- **Sửa**: checkout nhánh tạm `continue-on-error` + bước giải thích khi nhánh đã bị
+  xoá; `upload-pages-artifact` v3 → **v4**; 3 lượt deploy hỏng thì
+  `gh workflow run pages.yml` đẩy hộ (thêm quyền `actions: write`); bước dọn nhánh
+  tạm quá 3 giờ chạy `always()`; trang chờ **20 lượt (5 phút)** thay vì 10, hết lượt
+  thì hỏi thẳng repo xem bot đã commit chưa để báo đúng bệnh.
+- **Dọn**: xoá 25 nhánh `kho-tam-*` rác.
+
+Đo: hai nhánh thông báo mới chạy đúng (Chromium, `fetch` giả + thời gian ảo):
+"⚠️ Bot đã ghép xong nhưng trang chưa cập nhật (deploy chậm)…" khi repo đã có file, và
+"⏳ Lâu hơn thường lệ, bot chưa đưa bản mới lên…" khi repo chưa có.
+
 ## 2026-12-15 · Gửi .mp3 không được — thêm đuôi tệp cho iOS và tem bản sinh
 
 Người dùng báo "không thể up file .mp3" sau khi ô chọn file đã có.

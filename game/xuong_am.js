@@ -302,7 +302,8 @@ async function kiemTraMot(hop, banTruoc){
 
 async function theoDoi(hop, banTruoc){
   const tt = hop.querySelector('[data-tt]');
-  for(let lan = 1; lan <= 10; lan++){
+  const SO_LAN = 20;
+  for(let lan = 1; lan <= SO_LAN; lan++){
     await new Promise(r => setTimeout(r, 15000));
     const kq = await kiemTraMot(hop, banTruoc);
     // Chỉ dừng khi bản trên trang THẬT SỰ khác bản trước khi gửi. Trước đây
@@ -310,11 +311,25 @@ async function theoDoi(hop, banTruoc){
     // là tiếng cũ.
     if(kq.co && kq.moi) return;
     if(kq.co === null) return;
-    if(lan < 10) ghHienTT(tt,'muted',
-      `⏳ Bot đang xử lý… tự kiểm tra lại sau 15 giây (lần ${lan}/10). Cứ để trang mở.`);
+    if(lan < SO_LAN) ghHienTT(tt,'muted',
+      `⏳ Bot đang xử lý… (lần ${lan}/${SO_LAN}, chừng ${Math.ceil(lan * 15 / 60)} phút). Cứ để trang mở.`);
   }
-  ghHienTT(tt,'warn','⏳ Lâu hơn thường lệ. Bản mới CHƯA thấy trên trang. '
-    + 'Bấm 🔄 Kiểm tra để thử lại, hoặc mở tab Xem trước để biết bot chạy tới đâu.');
+  // Hết lượt chờ thì hỏi thẳng repo: bot đã commit chưa? Câu trả lời tách được
+  // "bot chưa xong" với "bot xong rồi nhưng trang chưa deploy" — hai bệnh khác
+  // nhau, trước đây gộp làm một nên người dùng tưởng lần gửi hỏng.
+  let daCommit = null;
+  try{
+    await XG.api('/repos/' + XG.REPO + '/contents/docs/' + AM_DIR
+                 + hop.dataset.file + '?ref=' + XG.MAIN);
+    daCommit = true;
+  }catch(e){
+    if(e.status === 404) daCommit = false;
+  }
+  ghHienTT(tt,'warn', daCommit === true
+    ? '⚠️ Bot đã ghép xong nhưng trang chưa cập nhật (deploy chậm). '
+      + 'Chờ 1–2 phút rồi bấm 🔄 Kiểm tra.'
+    : '⏳ Lâu hơn thường lệ, bot chưa đưa bản mới lên. Bấm 🔄 Kiểm tra để thử lại, '
+      + 'hoặc mở tab Xem trước để biết bot chạy tới đâu.');
 }
 
 async function guiMot(hop){

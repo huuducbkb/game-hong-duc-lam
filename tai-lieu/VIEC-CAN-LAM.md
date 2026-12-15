@@ -4,6 +4,18 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-15** (prompt tiếng Chương 2 viết lại theo khuôn Chương 1 · đưa 28 cảnh Chương 2 vào nguồn sinh trang)
 
+## ✅ XONG 2026-12-15 — Trang báo lỗi sau khi gửi file 242 KB
+
+- [x] Truy ra: bot xử lý **xong** (file đã vào main), chỉ job deploy Pages hỏng
+      (API artifact phía GitHub) nên trang chưa có tiếng mới.
+- [x] Workflow: checkout nhánh tạm không còn làm đỏ lượt chạy thứ hai; artifact
+      `upload-pages-artifact` v4; deploy hỏng 3 lượt thì tự nhờ `pages.yml`; dọn
+      nhánh `kho-tam-*` quá 3 giờ.
+- [x] Trang: chờ 5 phút thay vì 2,5; hết lượt thì hỏi repo để tách "bot xong, trang
+      chậm" với "bot chưa xong".
+- [x] Xoá 25 nhánh tạm rác.
+- **Còn chờ:** Pages của GitHub đang hỏng liên tiếp — phải đẩy lại tới khi lên trang.
+
 ## ✅ XONG 2026-12-15 — Gửi .mp3: thêm đuôi tệp + tem bản sinh
 
 - [x] `accept` ghi rõ đuôi tệp (`.mp3`, `.wav`, `.m4a`, `.aac`, `.ogg`, `.flac`,

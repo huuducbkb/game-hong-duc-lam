@@ -24,6 +24,7 @@ permissions:
   issues: write
   pages: write
   id-token: write
+  actions: write
 
 concurrency:
   group: xuong-am
@@ -50,10 +51,19 @@ jobs:
 
       - name: Lấy tiếng từ nhánh tạm
         if: startsWith(github.ref, 'refs/heads/kho-tam-')
+        id: lay_nhanh
+        continue-on-error: true
         uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
           path: .kho-tam
+
+      # Mỗi lần gửi sinh hai push (file rồi _xong.json) nên có hai lượt chạy. Lượt
+      # đầu xử lý xong và xoá nhánh; lượt sau vào đây thì nhánh đã biến mất. Đó là
+      # việc bình thường, không phải lỗi — trước đây nó làm cả lượt chạy đỏ.
+      - name: Nhánh tạm đã được lượt trước xử lý
+        if: startsWith(github.ref, 'refs/heads/kho-tam-') && steps.lay_nhanh.outcome == 'failure'
+        run: echo "Nhánh ${{ github.ref_name }} đã bị xoá — hộp nhận này xử lý xong rồi, không có gì để làm."
 
       - uses: actions/setup-python@v5
         with:
@@ -222,7 +232,7 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: docs
       # deploy-pages hỏng tạm thời khá thường: "Fetching artifact metadata
@@ -248,8 +258,32 @@ jobs:
         id: deployment3
         uses: actions/deploy-pages@v4
         continue-on-error: true
-      - name: Báo lỗi nếu vẫn không deploy được
+      # Ba lượt đều hỏng thì nhờ workflow Triển khai GitHub Pages đẩy hộ: nó chạy
+      # độc lập nên khi API artifact của lượt này hỏng, lượt khác vẫn lên được.
+      - name: Nhờ workflow Triển khai đẩy hộ
         if: steps.deployment.outcome == 'failure' && steps.deployment2.outcome == 'failure' && steps.deployment3.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          echo "::error::Deploy Pages hỏng 3 lượt. Chạy lại workflow này, hoặc chạy Triển khai GitHub Pages."
-          exit 1
+          echo "::warning::Deploy Pages hỏng 3 lượt — chuyển sang workflow Triển khai GitHub Pages."
+          gh workflow run pages.yml --ref main && echo "đã đặt lịch deploy qua pages.yml"
+
+      - name: Dọn nhánh tạm còn sót
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Nhánh tạm chỉ có nghĩa trong lúc chờ bot. Lượt chạy hỏng giữa đường để
+          # lại nhánh, lâu dần thành hàng chục nhánh rác — dọn những nhánh quá 3 giờ.
+          han=$(date -u -d '3 hours ago' +%s)
+          gh api --paginate "repos/${{ github.repository }}/git/matching-refs/heads/kho-tam-" \
+            --jq '.[].ref' 2>/dev/null | sed 's|refs/heads/||' | while read -r n; do
+            [ -n "$n" ] || continue
+            luc=$(gh api "repos/${{ github.repository }}/commits/$n" --jq '.commit.committer.date' 2>/dev/null || true)
+            [ -n "$luc" ] || continue
+            t=$(date -u -d "$luc" +%s 2>/dev/null || echo 0)
+            if [ "$t" -lt "$han" ]; then
+              gh api -X DELETE "repos/${{ github.repository }}/git/refs/heads/$n" >/dev/null 2>&1 \
+                && echo "xoá nhánh cũ $n" || echo "không xoá được $n"
+            fi
+          done
