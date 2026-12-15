@@ -6,6 +6,24 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-15 · Gửi .mp3 không được — thêm đuôi tệp cho iOS và tem bản sinh
+
+Người dùng báo "không thể up file .mp3" sau khi ô chọn file đã có.
+
+- **Chạy lại toàn bộ luồng gửi** trong Chromium, thay `fetch` bằng hàm giả để không
+  tạo nhánh thật: chọn mp3 → `GET /git/ref/heads/main` → `POST /git/refs` →
+  `PUT xuong-am-inbox/<mã>/<mã>.mp3` → `PUT xuong-am-inbox/_xong.json` → hiện
+  "✅ Đã gửi. Bot cắt/nén rồi đưa vào game". **Mã trang không sai.**
+- **Ba nghi phạm phía máy người dùng**: (a) Safari còn giữ trang cũ trong bộ nhớ đệm
+  (Pages cho giữ 10 phút) — bản cũ **không có** ô chọn file; (b) chưa dán token nên
+  bấm Gửi chỉ ra câu cảnh báo; (c) iOS làm mờ tệp khi `accept` chỉ ghi `audio/*`.
+- **Sửa**: `accept` thêm đuôi cụ thể `.mp3,.wav,.m4a,.aac,.ogg,.flac,.mp4,.mov,.webm`;
+  footer in **tem bản sinh** lấy mtime mới nhất của 6 tệp nguồn, để nhìn một cái là
+  biết đang xem bản mới hay bản trong bộ nhớ đệm.
+
+Đo: trang 412 676 byte, 70 ô chọn, tem hiện "Bản sinh từ nguồn cập nhật 15/12/2026
+13:47"; `python3 game/_test_api.py` **585 đạt / 16 hỏng** (16 lỗi cân bằng có sẵn).
+
 ## 2026-12-15 · Xưởng âm thanh không có ô chọn file — chỉ còn nút Gửi
 
 Người dùng báo "không thấy chỗ bấm úp". Đúng: trong mỗi thẻ cảnh chỉ có hai nút

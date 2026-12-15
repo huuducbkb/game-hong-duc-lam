@@ -14,6 +14,7 @@ không sửa mẫu trang.
 gửi file tiếng, mọi thay đổi tay sẽ mất. Muốn đổi cảnh/prompt thì sửa
 `du_lieu_am*.py` và `prompt_am*.py` rồi chạy lại script.
 """
+import datetime
 import html
 import io
 import os
@@ -200,7 +201,7 @@ def the_canh(n, i):
   <div class="gui" data-gui data-file="{n['file']}" data-ma="{ma}">
     <p class="muted" style="margin:0 0 8px">Chọn file rồi bấm Gửi — trang tự đưa lên, bot tự cắt và nén.</p>
     <label class="tha-am">
-      <input type="file" data-chon accept="audio/*,video/*">
+      <input type="file" data-chon accept="audio/*,video/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.mp4,.mov,.webm">
       <span class="tha-am-icon">🎧</span>
       <span class="tha-am-chu">Chạm để chọn file gửi<small>tự nén và đưa lên</small></span>
     </label>
@@ -271,6 +272,20 @@ def khoi_chuong():
     return "\n".join(khoi)
 
 
+NGUON_TEM = ("du_lieu_am.py", "du_lieu_am_ch2.py", "prompt_am.py",
+             "prompt_am_ch2.py", "tao_xuong_am.py", "xuong_am.js")
+
+
+def tem_ban():
+    """Mốc mtime mới nhất của các tệp nguồn — để biết trang đang xem là bản nào."""
+    moc = 0
+    for ten in NGUON_TEM:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), ten)
+        if os.path.exists(p):
+            moc = max(moc, os.path.getmtime(p))
+    return datetime.datetime.fromtimestamp(moc).strftime("%d/%m/%Y %H:%M")
+
+
 def sinh():
     ds = khoi_chuong()
     so = len(CANH)
@@ -278,6 +293,7 @@ def sinh():
     js = io.open(JS, encoding="utf-8").read()
     js = (js.replace("__REPO__", "huuducbkb/game-hong-duc-lam")
             .replace("__DIR__", DUONG))
+    tem = tem_ban()
     return f"""<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -483,6 +499,8 @@ footer{{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
 
 <footer>
   Trang này sinh tự động từ <code>game/du_lieu_am.py</code>.<br>
+  Bản sinh từ nguồn cập nhật <b>{tem}</b> — nếu thấy ngày cũ hơn bản mới nhất
+  thì Safari đang giữ bản trong bộ nhớ đệm, mở lại kèm <code>?v=2</code>.<br>
   Tiếng do AI tạo (OpenHands) soạn prompt; bản ghi là do anh tạo và tải lên.<br>
   Nén mp3 trong trình duyệt dùng <a href="lamejs.NOTICE.txt">lamejs</a> (LAME, LGPL-3.0).
 </footer>

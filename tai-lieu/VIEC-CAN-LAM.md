@@ -4,6 +4,15 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-15** (prompt tiếng Chương 2 viết lại theo khuôn Chương 1 · đưa 28 cảnh Chương 2 vào nguồn sinh trang)
 
+## ✅ XONG 2026-12-15 — Gửi .mp3: thêm đuôi tệp + tem bản sinh
+
+- [x] `accept` ghi rõ đuôi tệp (`.mp3`, `.wav`, `.m4a`, `.aac`, `.ogg`, `.flac`,
+      `.mp4`, `.mov`, `.webm`) — iOS hay làm mờ tệp khi chỉ có `audio/*`.
+- [x] Footer in tem bản sinh từ mtime nguồn, phân biệt bản mới với bản cache.
+- [x] Chạy lại cả luồng gửi bằng `fetch` giả: tạo nhánh → đẩy inbox → báo xong, đúng.
+- **Còn chờ người dùng:** mở trang kèm `?v=2`, đọc tem ở chân trang rồi báo lại
+      đúng hiện tượng (không thấy ô chọn / chọn được mà báo lỗi gì / nút Gửi im).
+
 ## ✅ XONG 2026-12-15 — Xưởng âm thanh thiếu ô chọn file
 
 - [x] Trả lại `<label class="tha-am"><input type="file" data-chon>` trong
