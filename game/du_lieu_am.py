@@ -10,11 +10,14 @@ Mỗi cảnh có hai bộ từ khoá, phục vụ hai việc khác nhau:
   `mo_ta` — cụm tiếng Anh mô tả chính âm thanh đó, để dán vào Google khi cần
             tìm hiểu hoặc tìm nguồn khác.
 
-Không còn prompt: hiện chưa có công cụ nào tạo được âm thanh môi trường đúng
-kiểu này từ prompt, nên giữ lại chỉ làm rối trang.
+Prompt tạo tiếng nằm ở `prompt_am.py` (Chương 1) và `prompt_am_ch2.py`
+(Chương 2) — trang Xưởng ghép hai nguồn đó với danh sách cảnh ở đây, nên cảnh
+mới phải khai ở cả hai chỗ: thiếu prompt là thẻ cảnh mất ô prompt, thiếu cảnh
+là prompt mồ côi (test canh đúng).
 
-`nhom` là nhóm cũ, dùng làm đường lùi: cảnh chưa có file riêng thì game dùng
-file nhóm nếu nhóm đó đã có.
+`nhom` là đề mục trong Xưởng; Chương 2 dùng đề mục riêng khai trong
+`du_lieu_am_ch2.py`. Không còn nhóm cũ làm đường lùi: cảnh chưa có file riêng
+thì im, không mượn tiếng cảnh khác.
 
 ĐỘ DÀI KHÔNG CỐ ĐỊNH. Mỗi cảnh có trường `giay` riêng: cảnh bối cảnh 10 giây,
 cảnh có thoại 3–6 giây tuỳ độ dài câu nói. Trước đây mọi cảnh đều 10 giây vì
@@ -25,6 +28,8 @@ không có chỗ trong khuôn đó.
 import glob
 import json
 import os
+
+from du_lieu_am_ch2 import CHUONG as CHUONG2, MOI_CH2, NHOM_CH2
 
 # Độ dài mặc định cho cảnh không ghi rõ. Cảnh có thoại phải ghi `giay` riêng.
 GIAY_MAC_DINH = 10
@@ -397,6 +402,11 @@ MOI = [
      "rất nhẹ.", 5),
 ]
 
+# Chương 2 khai trong `du_lieu_am_ch2.py` để tệp này khỏi dài gấp đôi; vẫn cùng
+# một khuôn dữ liệu, cùng đi qua bộ lọc ảnh dưới đây.
+MOI = MOI + MOI_CH2
+
+
 # Chỉ giữ cảnh tiếng có ảnh còn thật trong truyện hiện tại. Nhờ vậy xoá một
 # nhánh truyện là Xưởng tự bỏ cảnh tiếng của nhánh đó, không để lại thẻ mồ côi.
 def _anh_dang_dung():
@@ -441,6 +451,14 @@ NHOM = [
     ("gap", "Gặp gỡ — cảnh có lời thoại"),
 ]
 TEN_NHOM = dict(NHOM)
+TEN_NHOM.update(dict(NHOM_CH2))
+
+# Trang Xưởng chia theo chương: (mã khối, tên khối, tiền tố đề mục, đề mục).
+# Tiền tố chỉ dùng cho <h2> của chương sau, để mục lục vẫn gọn tên đề mục.
+CHUONG = [
+    ("chuong-1", "Chương 1 — Khởi đầu & Tu luyện", "", [ma for ma, _ in NHOM]),
+    (CHUONG2[0], CHUONG2[1], "Chương 2: ", [ma for ma, _ in NHOM_CH2]),
+]
 
 def canh_theo_nhom(nhom):
     return [c for c in CANH if c["nhom"] == nhom]

@@ -2,7 +2,20 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-13** (sửa tuổi đứng yên ở lưu cũ · thọ nguyên tăng theo cảnh giới · log Auto hết mỗi dòng một ký tự)
+> Cập nhật lần cuối: **2026-12-15** (prompt tiếng Chương 2 viết lại theo khuôn Chương 1 · đưa 28 cảnh Chương 2 vào nguồn sinh trang)
+
+## ✅ XONG 2026-12-15 — Prompt tiếng Chương 2 giống Chương 1, đưa vào nguồn sinh trang
+
+- [x] 28 prompt Chương 2 viết lại theo khuôn bốn phần (mở bằng số giây, tả liền mạch,
+      thoại 「」, thẻ chất âm chốt), đo 279–417 ký tự.
+- [x] Thoại lấy từ truyện: Tuyết Cơ, Hàn Lập, nhân vật chính, tán tu, lão họ Tôn, sư
+      huynh trực bàn — đúng tuổi/giới/chất giọng `GIONG_NPC.md`.
+- [x] `du_lieu_am_ch2.py` + `prompt_am_ch2.py` là nguồn thật; `tao_xuong_am.py` sinh
+      lại được cả hai chương (accordion, bộ đếm, mục lục 2 nhóm, thanh cảnh thiếu).
+- [x] Giữ thời lượng cũ: 10 giây cảnh nền, 6 giây cảnh thoại ngắn.
+- [x] 5 check mới trong `_test_api.py` canh trang sinh khớp nguồn + khuôn prompt.
+- **Còn chờ người dùng:** nghe thử file tiếng đầu tiên của Chương 2, chốt chất giọng
+      Tuyết Cơ / Hàn Lập có khớp Chương 1 không.
 
 ## ✅ XONG 2026-12-13 — Ba lỗi sau khi chơi thử bản tuổi + thọ nguyên
 

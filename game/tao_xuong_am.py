@@ -5,6 +5,14 @@ Ra:   docs/xuong-am/index.html
 
 Trang sinh sẵn (không gọi API lúc dựng) để mở được cả khi chưa có mạng, và để
 workflow chỉ cần chạy lại script này khi thêm nhóm tiếng mới.
+
+Trang chia theo chương: mỗi chương một khối gấp/mở, trong đó chia đề mục.
+Danh sách chương lấy từ `du_lieu_am.CHUONG`, nên thêm chương là thêm dữ liệu,
+không sửa mẫu trang.
+
+ĐỪNG SỬA TAY docs/xuong-am/index.html: workflow chạy lại script này sau mỗi lần
+gửi file tiếng, mọi thay đổi tay sẽ mất. Muốn đổi cảnh/prompt thì sửa
+`du_lieu_am*.py` và `prompt_am*.py` rồi chạy lại script.
 """
 import html
 import io
@@ -13,7 +21,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from du_lieu_am import CANH, NHOM, TEN_NHOM, canh_theo_nhom
+from du_lieu_am import CANH, CHUONG, NHOM, TEN_NHOM, canh_theo_nhom
 from prompt_am import PROMPT
 
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -200,19 +208,65 @@ def the_canh(n, i):
 </article>"""
 
 
-def sinh():
-    dem = 0
-    phan = []
-    for ma_nhom, ten_nhom in NHOM:
-        ds_nhom = canh_theo_nhom(ma_nhom)
-        if not ds_nhom:
+# Khối chương (accordion) + thanh "cảnh chưa có tiếng" thêm sau này. Để ngoài
+# f-string: CSS/JS đầy dấu ngoặc nhọn, nhét vào f-string thì phải nhân đôi từng cái.
+THEM_CSS = """.chuong{background:#0e1726;border:1px solid var(--line);border-radius:12px;margin:16px 0}.chuong-dau{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent;user-select:none}.chuong-dau::-webkit-details-marker{display:none}.chuong-dau::before{content:"▸";color:var(--jade);font-size:15px;line-height:1;transition:transform .15s;display:inline-block}.chuong[open]>.chuong-dau::before{transform:rotate(90deg)}.chuong[open]>.chuong-dau{border-bottom:1px solid var(--line)}.chuong-ten{font-size:15.5px;font-weight:700;color:var(--gold)}.chuong-dem{font-size:12px;color:var(--jade);background:#0a1220;border:1px solid var(--line);padding:2px 9px;border-radius:99px;margin-left:auto;font-variant-numeric:tabular-nums}.chuong-than{padding:4px 12px 12px}.chuong-than>h2:first-child{margin-top:14px}.chuong-nut{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.chuong-nut button{font-size:12px;padding:5px 11px}.ml{display:flex;flex-direction:column;gap:7px;margin:10px 0 0}.ml-nhom{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ml-nhan{font-size:11.5px;color:var(--gold);font-weight:600;margin-right:2px}.thieu-nhanh{background:#0e1726;border:1px solid #4a3525;border-radius:12px;padding:11px 14px;margin:12px 0}.thieu-tieu{font-size:12.5px;color:var(--warn);font-weight:600;margin-bottom:7px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.thieu-tieu.du{color:#7fe0a8;margin-bottom:0}.thieu-ds{display:flex;flex-wrap:wrap;gap:6px}.thieu-nut{font-size:11.5px;padding:4px 9px;border-radius:99px;background:#1b1612;border:1px solid #593b27;color:var(--warn);cursor:pointer;font-family:ui-monospace,Menlo,monospace}.thieu-nut:hover{background:#2b211a;border-color:var(--warn)}.canh.noi-bat{outline:2px solid var(--gold);box-shadow:0 0 0 4px rgba(255,217,138,.25);transition:outline .2s,box-shadow .2s}"""
+
+THEM_JS = """function moTatCaChuong(mo){document.querySelectorAll('details.chuong').forEach(d=>{d.open=!!mo;});}function moChuongChua(el){const d=el&&el.closest('details.chuong');if(d&&!d.open)d.open=true;}document.querySelectorAll('.ml a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);const muc=document.getElementById(id);if(!muc)return;e.preventDefault();moChuongChua(muc);requestAnimationFrame(()=>muc.scrollIntoView({behavior:'smooth',block:'start'}));});});function capNhatChuongVaThieu(){document.querySelectorAll('details.chuong').forEach(d=>{const ds=d.querySelectorAll('article.canh');const co=d.querySelectorAll('article.canh[data-co="1"]').length;const dem=d.querySelector('[data-chuong-dem]');if(dem)dem.textContent=`${co} / ${ds.length} đã có`;});const thieu=[...document.querySelectorAll('article.canh[data-co="0"]')];const hop=document.getElementById('thieu-nhanh');if(!hop)return;hop.innerHTML='';const tieu=document.createElement('div');tieu.className=thieu.length?'thieu-tieu':'thieu-tieu du';tieu.textContent=thieu.length?`⚠️ Chưa có âm thanh (${thieu.length} cảnh):`:'✅ Đã đủ âm thanh cho tất cả các cảnh!';hop.appendChild(tieu);if(!thieu.length)return;const ds=document.createElement('div');ds.className='thieu-ds';thieu.forEach(a=>{const so=a.querySelector('.so')?.textContent?.trim()||'';const ma=a.querySelector('header code')?.textContent?.trim()||a.id.replace(/^c-/,'');const nut=document.createElement('button');nut.type='button';nut.className='thieu-nut';nut.textContent=`${so}. ${ma}`;nut.addEventListener('click',()=>{moChuongChua(a);requestAnimationFrame(()=>{a.scrollIntoView({behavior:'smooth',block:'center'});a.classList.add('noi-bat');clearTimeout(a._nbTimer);a._nbTimer=setTimeout(()=>a.classList.remove('noi-bat'),2000);});});ds.appendChild(nut);});hop.appendChild(ds);}const _tdCo=new MutationObserver(muts=>{if(muts.some(m=>m.attributeName==='data-co'))capNhatChuongVaThieu();});document.querySelectorAll('article.canh').forEach(a=>_tdCo.observe(a,{attributes:true,attributeFilter:['data-co']}));capNhatChuongVaThieu();
+
+"""
+
+
+def muc_luc():
+    """Mục lục chia theo chương: mỗi chương một dòng, mỗi đề mục một nút nhảy."""
+    dong = []
+    for _, ten_chuong, _, ds_nhom in CHUONG:
+        nut = [f'<a href="#n-{ma}">{esc(TEN_NHOM[ma])}</a>'
+               for ma in ds_nhom if canh_theo_nhom(ma)]
+        if not nut:
             continue
-        phan.append(f'<h2 id="n-{ma_nhom}">{esc(ten_nhom)}'
-                    f'<span class="dem">{len(ds_nhom)} cảnh</span></h2>')
-        for n in ds_nhom:
-            dem += 1
-            phan.append(the_canh(n, dem))
-    ds = "\n".join(phan)
+        nhan = ten_chuong.split(" — ")[0] + ":"
+        dong.append(f'<div class="ml-nhom"><span class="ml-nhan">{esc(nhan)}</span>'
+                    + "".join(nut) + "</div>")
+    return "".join(dong)
+
+
+def khoi_chuong():
+    """Từng chương là một khối gấp/mở được, đếm số cảnh đã có tiếng."""
+    da_co = danh_sach()
+    dem = 0
+    khoi = []
+    for ma_chuong, ten_chuong, tien_to, ds_nhom in CHUONG:
+        phan = []
+        so_canh = 0
+        so_co = 0
+        for ma_nhom in ds_nhom:
+            ds_nhom_canh = canh_theo_nhom(ma_nhom)
+            if not ds_nhom_canh:
+                continue
+            phan.append(f'<h2 id="n-{ma_nhom}">{esc(tien_to + TEN_NHOM[ma_nhom])}'
+                        f'<span class="dem">{len(ds_nhom_canh)} cảnh</span></h2>')
+            for n in ds_nhom_canh:
+                dem += 1
+                so_canh += 1
+                so_co += 1 if n["ma"] in da_co else 0
+                phan.append(the_canh(n, dem))
+        if not phan:
+            continue
+        # Mở sẵn chương mới nhất: người dùng đang làm chương đó, khỏi phải bấm.
+        mo = "" if ma_chuong == CHUONG[0][0] else " open"
+        khoi.append(
+            f'<details class="chuong" id="{ma_chuong}"{mo}>'
+            f'<summary class="chuong-dau">'
+            f'<span class="chuong-ten">{esc(ten_chuong)}</span>'
+            f'<span class="chuong-dem" data-chuong-dem="{ma_chuong}">'
+            f'{so_co} / {so_canh} đã có</span></summary>'
+            f'<div class="chuong-than">\n' + "\n".join(phan) + "\n</div></details>")
+    return "\n".join(khoi)
+
+
+def sinh():
+    ds = khoi_chuong()
     so = len(CANH)
 
     js = io.open(JS, encoding="utf-8").read()
@@ -348,6 +402,7 @@ footer{{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   font-size:20px;line-height:1;text-decoration:none;background:rgba(29,43,69,.92);border:1px solid #4a628c;
   color:#ffd98a;box-shadow:0 2px 10px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent}}
 .nav-noi a:active{{background:#2b3d5c}}
+{THEM_CSS}
 </style>
 </head>
 <body>
@@ -360,9 +415,8 @@ footer{{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   <b>{so} cảnh, mỗi cảnh một file riêng.</b> Mỗi ảnh trong game là một cảnh, có tiếng
   riêng, prompt riêng và đoạn truyện riêng để anh đọc trước khi làm. Cảnh nào chưa có
   file thì im — không lấy tiếng của cảnh khác, không chèn nhạc tổng hợp.
-  <div class="ml">
-    {"".join(f'<a href="#n-{ma}">{esc(ten)}</a>' for ma, ten in NHOM if canh_theo_nhom(ma))}
-  </div>
+  <div class="chuong-nut"><button type="button" onclick="moTatCaChuong(true)">Mở tất cả</button><button type="button" onclick="moTatCaChuong(false)">Thu gọn tất cả</button></div>
+  <div class="ml">{muc_luc()}</div>
 </div>
 
 <h2>Cách làm</h2>
@@ -417,6 +471,8 @@ footer{{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </p>
 </div>
 
+<div class="thieu-nhanh" id="thieu-nhanh"></div>
+
 {ds}
 
 <footer>
@@ -447,6 +503,7 @@ function dongAnh(){{
 }}
 document.addEventListener('keydown', e => {{ if(e.key === 'Escape') dongAnh(); }});
 {js}
+{THEM_JS}
 </script>
 <div class="nav-noi">
   <a href="#" onclick="window.scrollTo({{top:0,behavior:'smooth'}});return false" title="Lên đầu trang" aria-label="Lên đầu trang">⬆︎</a>

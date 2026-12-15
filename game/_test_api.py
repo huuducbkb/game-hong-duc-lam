@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Bộ kiểm thử toàn diện qua API thật (chạy khi server đang chạy)."""
-import json, os, sys, urllib.request, urllib.error, http.cookiejar as cj
+import json, os, re, sys, urllib.request, urllib.error, http.cookiejar as cj
 
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = os.environ.get("GAME_URL", "http://127.0.0.1:12001")
@@ -693,6 +693,20 @@ check("nguồn prompt tiếng khớp đúng cảnh hiện tại",
       sorted(set(_P.PROMPT) ^ {c["ma"] for c in _A.CANH}), [])
 check("Xưởng âm thanh chỉ còn cảnh có ảnh trong truyện",
       [c["ma"] for c in _A.CANH if os.path.splitext(c["anh"])[0] not in _anh_truyen], [])
+# Trang sinh sẵn, nhưng từng bị sửa tay: 28 thẻ Chương 2 dán thẳng vào HTML,
+# lần chạy lại script sau đó là mất sạch. Canh để chuyện đó không lặp.
+_xuong = open(os.path.join(GOC, "docs/xuong-am/index.html"), encoding="utf-8").read()
+check("trang Xưởng sinh đủ mọi cảnh trong nguồn",
+      [c["ma"] for c in _A.CANH if f'data-ma="{c["ma"]}"' not in _xuong], [])
+check("trang Xưởng không có thẻ cảnh ngoài nguồn",
+      sorted(set(re.findall(r'data-ma="([a-z0-9_]+)"', _xuong))
+             - {c["ma"] for c in _A.CANH}), [])
+check("prompt tiếng mở bằng số giây như Chương 1",
+      [k for k, v in _P.PROMPT.items() if not re.match(r"^\d+-second", v)], [])
+check("prompt tiếng cảnh có thoại đều có câu 「」",
+      [k for k in _P.PROMPT if k.startswith("c2_") and "「" not in _P.PROMPT[k]], [])
+check("prompt tiếng không quá 450 ký tự",
+      [k for k, v in _P.PROMPT.items() if len(v) > 450], [])
 _tep_cu = []
 for _k in _old_anh:
     for _p in (f"docs/assets/scene/{_k}.jpg", f"docs/assets/scene/nho/{_k}.jpg"):

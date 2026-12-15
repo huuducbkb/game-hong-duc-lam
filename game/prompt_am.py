@@ -376,6 +376,11 @@ PROMPT = {
     ),
 }
 
+# Chương 2 viết trong `prompt_am_ch2.py`, cùng khuôn bốn phần như trên.
+from prompt_am_ch2 import PROMPT_CH2  # noqa: E402
+
+PROMPT.update(PROMPT_CH2)
+
 # Chỉ giữ prompt của cảnh tiếng còn thật trong truyện hiện tại.
 try:
     from du_lieu_am import THEO_MA as _THEO_MA

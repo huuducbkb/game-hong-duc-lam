@@ -6,6 +6,43 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-15 · Prompt tiếng Chương 2 viết lại theo khuôn Chương 1 · đưa 28 cảnh vào nguồn sinh trang
+
+Bối cảnh: 28 thẻ Chương 2 trong Xưởng âm thanh là **bản dán tay vào HTML** (commit
+58d1e77), prompt là danh sách từ khoá ngăn bằng dấu phẩy, không có câu thoại nào.
+
+- **Viết lại 28 prompt** trong `game/prompt_am_ch2.py` (mới), đúng khuôn bốn phần của
+  Chương 1: mở bằng "N-second …", tả liền mạch có gần/xa, 1–2 câu thoại tiếng Hoa
+  trong 「」 lấy từ chính đoạn truyện, kèm tuổi + giới + chất giọng theo
+  `game/GIONG_NPC.md`, chốt bằng thẻ chất âm riêng cảnh. Đo: **279–417 ký tự** (trần
+  450), **28/28** mở bằng số giây, **28/28** có 「」, **0** lần "xianxia" và "no vocals"
+  (bản cũ: 16 và 2).
+- **Đưa cảnh vào nguồn**: `game/du_lieu_am_ch2.py` (mới) khai 28 cảnh (mã, tên, đề mục,
+  ảnh, từ khoá, mô tả, số giây) + `CHUONG`/`NHOM_CH2`; `game/du_lieu_am.py` gộp `MOI_CH2`
+  và thêm `CHUONG` (2 chương); `game/prompt_am.py` gọi `PROMPT.update(PROMPT_CH2)`
+  trước bộ lọc cảnh-còn-thật. Giữ thời lượng cũ: **15 cảnh 10 giây, 13 cảnh 6 giây**.
+- **Sinh trang theo chương**: `game/tao_xuong_am.py` nay tự dựng khối gấp/mở
+  `<details class="chuong">`, bộ đếm "x / y đã có", mục lục hai nhóm, nút Mở/Thu gọn
+  tất cả, thanh "cảnh chưa có tiếng", kèm CSS và JS tương ứng. Trước đây mấy thứ này
+  chỉ tồn tại trong HTML dán tay nên lần sinh sau là mất.
+- **Vì sao phải đưa vào nguồn**: workflow `xuong-am.yml` chạy `python3
+  game/tao_xuong_am.py` sau **mỗi** lần gửi file tiếng. Đo trước khi sửa: chạy lại
+  script, trang còn **0** thẻ ch2 (84 = 42 cảnh × 2) — lần gửi tiếng kế tiếp là mất
+  sạch 28 thẻ, cả ô prompt lẫn ô gửi file.
+- **Canh để không lặp**: `game/_test_api.py` thêm 5 check — trang sinh đủ mọi cảnh
+  trong nguồn, trang không có thẻ cảnh ngoài nguồn, prompt mở bằng số giây, cảnh
+  Chương 2 có 「」, không prompt nào quá 450 ký tự.
+
+Đo: trang **70 thẻ** (140 `data-ma`), đánh số **1→70 liên tục**, 2 khối chương đếm
+"41 / 42" và "0 / 28"; 28 thẻ ch2 có ảnh + khối cốt truyện + prompt; iframe 390 px:
+`clientWidth = scrollWidth = 390`, **không** phần tử nào tràn; `python3
+game/_test_api.py` **582 đạt / 17 hỏng** — 16 hỏng y hệt bản gốc 9b4a758 (đo trên
+worktree sạch: 578/16), 1 hỏng là khối bàn giao lúc chưa ghi sổ; `node
+game/_test_engine.js` **321/14**, giống bản gốc.
+
+Ghi chú: trang sinh lại lấy đoạn truyện hiện tại của `chuong1.json` — **1/42** khối
+cốt truyện chương 1 khác bản cũ (bản cũ sinh từ JSON trước commit 2aa996d).
+
 ## 2026-12-13 · Tuổi đứng yên ở lưu cũ · thọ nguyên không tăng khi đột phá · log Auto mỗi dòng một ký tự
 
 Ba lỗi báo sau khi chơi thử bản "thời gian = tuổi + thọ nguyên".
