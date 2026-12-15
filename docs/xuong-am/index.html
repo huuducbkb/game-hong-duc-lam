@@ -128,7 +128,7 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   font-size:20px;line-height:1;text-decoration:none;background:rgba(29,43,69,.92);border:1px solid #4a628c;
   color:#ffd98a;box-shadow:0 2px 10px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent}
 .nav-noi a:active{background:#2b3d5c}
-</style>
+.chuong{background:#0e1726;border:1px solid var(--line);border-radius:12px;margin:16px 0}.chuong-dau{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 14px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent;user-select:none}.chuong-dau::-webkit-details-marker{display:none}.chuong-dau::before{content:"▸";color:var(--jade);font-size:15px;line-height:1;transition:transform .15s;display:inline-block}.chuong[open]>.chuong-dau::before{transform:rotate(90deg)}.chuong[open]>.chuong-dau{border-bottom:1px solid var(--line)}.chuong-ten{font-size:15.5px;font-weight:700;color:var(--gold)}.chuong-dem{font-size:12px;color:var(--jade);background:#0a1220;border:1px solid var(--line);padding:2px 9px;border-radius:99px;margin-left:auto;font-variant-numeric:tabular-nums}.chuong-than{padding:4px 12px 12px}.chuong-than>h2:first-child{margin-top:14px}.chuong-nut{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.chuong-nut button{font-size:12px;padding:5px 11px}.ml{display:flex;flex-direction:column;gap:7px;margin:10px 0 0}.ml-nhom{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ml-nhan{font-size:11.5px;color:var(--gold);font-weight:600;margin-right:2px}.thieu-nhanh{background:#0e1726;border:1px solid #4a3525;border-radius:12px;padding:11px 14px;margin:12px 0}.thieu-tieu{font-size:12.5px;color:var(--warn);font-weight:600;margin-bottom:7px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.thieu-tieu.du{color:#7fe0a8;margin-bottom:0}.thieu-ds{display:flex;flex-wrap:wrap;gap:6px}.thieu-nut{font-size:11.5px;padding:4px 9px;border-radius:99px;background:#1b1612;border:1px solid #593b27;color:var(--warn);cursor:pointer;font-family:ui-monospace,Menlo,monospace}.thieu-nut:hover{background:#2b211a;border-color:var(--warn)}.canh.noi-bat{outline:2px solid var(--gold);box-shadow:0 0 0 4px rgba(255,217,138,.25);transition:outline .2s,box-shadow .2s}</style>
 </head>
 <body>
 
@@ -140,8 +140,8 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   <b>70 cảnh, mỗi cảnh một file riêng.</b> Mỗi ảnh trong game là một cảnh, có tiếng
   riêng, prompt riêng và đoạn truyện riêng để anh đọc trước khi làm. Cảnh nào chưa có
   file thì im — không lấy tiếng của cảnh khác, không chèn nhạc tổng hợp.
-  <div class="ml">
-    <a href="#n-tran">Trận chiến</a><a href="#n-nui">Núi</a><a href="#n-san">Sân tập</a><a href="#n-vuon">Vườn thuốc</a><a href="#n-dem">Đêm</a><a href="#n-lang">Làng</a><a href="#n-gap">Gặp gỡ — cảnh có lời thoại</a><a href="#n-c2-roi-mon">Rời môn &amp; Miếu hoang</a><a href="#n-c2-thai-nam">Thái Nam Sơn Cốc &amp; Chợ phiên</a><a href="#n-c2-phuc-kich">Phục kích &amp; Rừng thông</a><a href="#n-c2-khe-nui">Khe núi &amp; Quyết đấu Tà tu</a><a href="#n-c2-dong-phu">Động phủ &amp; Ngã rẽ Tông môn</a>
+  <div class="chuong-nut"><button type="button" onclick="moTatCaChuong(true)">Mở tất cả</button><button type="button" onclick="moTatCaChuong(false)">Thu gọn tất cả</button></div><div class="ml"><div class="ml-nhom"><span class="ml-nhan">Chương 1:</span>
+    <a href="#n-tran">Trận chiến</a><a href="#n-nui">Núi</a><a href="#n-san">Sân tập</a><a href="#n-vuon">Vườn thuốc</a><a href="#n-dem">Đêm</a><a href="#n-lang">Làng</a><a href="#n-gap">Gặp gỡ — cảnh có lời thoại</a></div><div class="ml-nhom"><span class="ml-nhan">Chương 2:</span><a href="#n-c2-roi-mon">Rời môn &amp; Miếu hoang</a><a href="#n-c2-thai-nam">Thái Nam Sơn Cốc &amp; Chợ phiên</a><a href="#n-c2-phuc-kich">Phục kích &amp; Rừng thông</a><a href="#n-c2-khe-nui">Khe núi &amp; Quyết đấu Tà tu</a><a href="#n-c2-dong-phu">Động phủ &amp; Ngã rẽ Tông môn</a></div>
   </div>
 </div>
 
@@ -197,7 +197,7 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </p>
 </div>
 
-<h2 id="n-tran">Trận chiến<span class="dem">6 cảnh</span></h2>
+<div class="thieu-nhanh" id="thieu-nhanh"></div><details class="chuong" id="chuong-1"><summary class="chuong-dau"><span class="chuong-ten">Chương 1 — Khởi đầu &amp; Tu luyện</span><span class="chuong-dem" data-chuong-dem="chuong-1">41 / 42 đã có</span></summary><div class="chuong-than"><h2 id="n-tran">Trận chiến<span class="dem">6 cảnh</span></h2>
 
 <article class="canh done" id="c-cong_dong_doi_mat" data-ma="cong_dong_doi_mat" data-file="cong_dong_doi_mat.mp3" data-co="1" data-ban="2c4d0a38">
   <header>
@@ -2570,7 +2570,7 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 </article>
 
-<h2 id="n-c2-roi-mon">Chương 2: Rời môn &amp; Miếu hoang<span class="dem">4 cảnh</span></h2>
+</div></details><details class="chuong" id="chuong-2" open><summary class="chuong-dau"><span class="chuong-ten">Chương 2 — Tiểu hội Thái Nam Sơn Cốc</span><span class="chuong-dem" data-chuong-dem="chuong-2">0 / 28 đã có</span></summary><div class="chuong-than"><h2 id="n-c2-roi-mon">Chương 2: Rời môn &amp; Miếu hoang<span class="dem">4 cảnh</span></h2>
 
 <article class="canh" id="c-c2_p01_roi_mon" data-ma="c2_p01_roi_mon" data-file="c2_p01_roi_mon.mp3" data-co="0" data-ban="">
   <header>
@@ -3420,7 +3420,7 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   </div>
 </article>
 
-<footer>
+</div></details><footer>
   Trang này sinh tự động từ <code>game/du_lieu_am.py</code>.<br>
   Tiếng do AI tạo (OpenHands) soạn prompt; bản ghi là do anh tạo và tải lên.<br>
   Nén mp3 trong trình duyệt dùng <a href="lamejs.NOTICE.txt">lamejs</a> (LAME, LGPL-3.0).
@@ -3924,7 +3924,7 @@ function datNgheSan(hop){
   if(chua) chua.hidden = true;
 }
 
-ghKhoiPhuc();
+ghKhoiPhuc();function moTatCaChuong(mo){document.querySelectorAll('details.chuong').forEach(d=>{d.open=!!mo;});}function moChuongChua(el){const d=el&&el.closest('details.chuong');if(d&&!d.open)d.open=true;}document.querySelectorAll('.ml a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);const muc=document.getElementById(id);if(!muc)return;e.preventDefault();moChuongChua(muc);requestAnimationFrame(()=>muc.scrollIntoView({behavior:'smooth',block:'start'}));});});function capNhatChuongVaThieu(){document.querySelectorAll('details.chuong').forEach(d=>{const ds=d.querySelectorAll('article.canh');const co=d.querySelectorAll('article.canh[data-co="1"]').length;const dem=d.querySelector('[data-chuong-dem]');if(dem)dem.textContent=`${co} / ${ds.length} đã có`;});const thieu=[...document.querySelectorAll('article.canh[data-co="0"]')];const hop=document.getElementById('thieu-nhanh');if(!hop)return;hop.innerHTML='';const tieu=document.createElement('div');tieu.className=thieu.length?'thieu-tieu':'thieu-tieu du';tieu.textContent=thieu.length?`⚠️ Chưa có âm thanh (${thieu.length} cảnh):`:'✅ Đã đủ âm thanh cho tất cả các cảnh!';hop.appendChild(tieu);if(!thieu.length)return;const ds=document.createElement('div');ds.className='thieu-ds';thieu.forEach(a=>{const so=a.querySelector('.so')?.textContent?.trim()||'';const ma=a.querySelector('header code')?.textContent?.trim()||a.id.replace(/^c-/,'');const nut=document.createElement('button');nut.type='button';nut.className='thieu-nut';nut.textContent=`${so}. ${ma}`;nut.addEventListener('click',()=>{moChuongChua(a);requestAnimationFrame(()=>{a.scrollIntoView({behavior:'smooth',block:'center'});a.classList.add('noi-bat');clearTimeout(a._nbTimer);a._nbTimer=setTimeout(()=>a.classList.remove('noi-bat'),2000);});});ds.appendChild(nut);});hop.appendChild(ds);}const _tdCo=new MutationObserver(muts=>{if(muts.some(m=>m.attributeName==='data-co'))capNhatChuongVaThieu();});document.querySelectorAll('article.canh').forEach(a=>_tdCo.observe(a,{attributes:true,attributeFilter:['data-co']}));capNhatChuongVaThieu();
 
 </script>
 <div class="nav-noi">
