@@ -1460,41 +1460,13 @@ Hai lỗi đã mắc, đừng mắc lại:
    - Câu nhân vật chính: đứng sau `— ta nói`, `— ta đáp`, `— ta quát`, `— ta hỏi`.
    - Suy nghĩ trong đầu: đứng một mình sau `*...*`. Bỏ — không ai nói ra.
 
-**Lời nhân vật chính có giọng riêng, không bỏ.** Người dùng chốt: nhân vật chính là
-**nam 16 tuổi, giọng trầm ấm nghe dễ chịu**. Cảnh chỉ có nhân vật chính nói thì vẫn
-phải có câu của nhân vật chính — từng bỏ sót nên `vuon_thuoc_im` mất hẳn câu
-`「多谢前辈。」` dù truyện có thoại, người chơi nghe im lặng ở đúng chỗ đang nói:
+**Lời nhân vật chính có giọng riêng, không bỏ.** Cảnh chỉ có nhân vật chính nói thì vẫn phải có câu của nhân vật chính — từng bỏ sót nên `vuon_thuoc_im` mất hẳn câu `「多谢前辈。」` dù truyện có thoại, người chơi nghe im lặng ở đúng chỗ đang nói.
 
-```
-A boy's voice, sixteen, low and warm, pleasant
-```
+**Chuẩn giọng 3 nhân vật chính (Boba AI):** Bảng giọng đầy đủ (13 NPC + nhân vật chính `nvc`) ở `game/GIONG_NPC.md`; câu thoại dài thì tách thành hai đoạn `「…」` để máy ngắt đúng chỗ.
 
-**Mỗi câu thoại phải ghi tuổi và giới của người nói.** Không ghi thì máy tự đoán,
-mỗi cảnh ra một người khác nhau. Bảng giọng (13 NPC + nhân vật chính `nvc`) ở
-`game/GIONG_NPC.md`; câu thoại dài thì tách thành hai đoạn `「…」 then 「…」` để máy
-ngắt đúng chỗ.
-
-**Tuyết Cơ là ngoại lệ quan trọng — giọng riêng, không dùng khuôn chung.** Người
-dùng đã sửa hai lần, chốt: **nữ 18 tuổi, ngọt ngào, gợi cảm, lẳng lơ, thích trêu
-đùa**. Câu chuẩn, áp cho cả 20 cảnh có nàng nói:
-
-```
-A girl's voice, eighteen, sweet and sultry, breathy, teasing, a little flirtatious
-```
-
-Bốn chữ không được bỏ: `sweet` (ngọt), `sultry` (gợi cảm), `breathy` (giọng hơi,
-thở nhẹ), `teasing` (trêu). Thiếu `teasing` là ra cô gái nghiêm túc; thiếu `breathy`
-là ra giọng trẻ con trong trẻo. Đổi phần đuôi theo tình huống (`pleased, teasing` /
-`sweet but urgent` / `sweet and delighted` / `sweet and lazy, almost fond` /
-`sweet and breathy, trembling`).
-
-**Đừng viết `cold` cho Tuyết Cơ.** Bản đầu em ghi `soft and silky with cold
-underneath` và `cold as ice` — người dùng chê vì ra giọng bà cô lạnh lùng, mất hết
-tính trêu đùa. Cái lạnh chỉ hiện khi nàng nổi giận: viết `sweet but cool and
-displeased, the teasing gone`.
-
-**Đừng dùng `woman's voice` hay `around twenty`** cho nàng — đã bị sửa hai lần, chốt
-là `girl's voice, eighteen`.
+- **Người chơi (`nvc`)**: 18 tuổi, nam, ấm, nhiệt huyết — `zh-CN-YunxiNeural`, Rate `0%`, Pitch `+6Hz`.
+- **Hàn Lập (`han_lap`)**: 20 tuổi, nam, lạnh lùng, đề phòng — `zh-CN-YunjianNeural`, Rate `-5%`, Pitch `-2Hz`.
+- **Tuyết Cơ (`tuyet_co`)**: 25 tuổi, nữ, lẳng lơ, ma mị, gái hư — `zh-CN-XiaoxiaoNeural`, Rate `-10%`, Pitch `-8Hz`.
 
 Cảnh chỉ có giọng Hệ thống (máy, vô cảm) thì **không** thêm thoại: `cho_03`,
 `duong_mon_nui`, `khe_nui_dem`, `mieu_hoang`, `san_sau_anh_sang`, `mieu_trong`.
@@ -1537,18 +1509,12 @@ paces off, … Far behind, …`), KHÔNG viết thành danh sách có dấu hai 
 Bài học từ bản Gemini mà người dùng khen: câu chảy, mỗi câu một tầng, kết bằng một
 thẻ chất âm. Đó là khuôn mẫu, không phải danh sách gạch đầu dòng.
 
-**Trần 450 ký tự.** Ô prompt của ElevenLabs Sound Effects chỉ nhận 450 ký tự —
-dài hơn thì trang báo lỗi và không cho tạo, không phải lỗi nội dung. Prompt cũ dài
-508 ký tự nên bị chặn. Mọi prompt phải dưới 450; trang Xưởng có bộ đếm để thấy ngay.
+**Chuyển từ ElevenLabs (giới hạn 450 ký tự) sang Boba AI (không giới hạn ký tự).** Trước đây ô prompt của ElevenLabs Sound Effects bị chặn ở 450 ký tự; nay pipeline giọng đã chuyển sang **Boba AI** (không giới hạn ký tự; chuẩn chi tiết xem `game/GIONG_NPC.md`).
 
-Đã tái phạm: hai prompt cảnh nghỉ đêm thêm sau đó dài 602 và 582 ký tự, vượt trần
-mà không ai thấy, vì bộ đếm trên trang chỉ **tô đỏ con số** — vẫn phải tự nhìn vào
-mới biết. Giờ `game/_test_api.py` có phép kiểm canh trần, chạy là báo ngay.
-
-Rút prompt mà không mất tầng âm: bỏ chữ trùng nghĩa trước ("at night, just before
-dawn" khi đã có "before dawn"), bỏ tính từ chồng ("pleasant, quiet", "cramped,
-exhausted", "hollow with a faint eerie ring"), gộp "Further out" thành "A few paces
-off". Đừng cắt câu thoại hay cắt tầng khoảng cách — đó là phần tai nghe ra khác biệt.
+**Quy tắc bất biến cho pipeline giọng Boba AI:**
+- `Pitch` luôn dùng đơn vị `Hz`, `Rate` luôn dùng `%`.
+- Không chỉnh pitch hậu kỳ; giữ giọng gốc không EQ / reverb / gain.
+- Xuất master 48 kHz stereo qua `lamejs 1.2.1` ở 192 kbps.
 
 **Tránh chữ dễ bị bộ lọc chặn:** không tả thương tích, không tả xác, không lồng
 tiếng trẻ con, không dùng "violent", "dead", "weeping". Tả ĐỘNG TÁC cụ thể (a blade
