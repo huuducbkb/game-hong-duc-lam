@@ -9,15 +9,15 @@ Bảng này gồm hai loại: NPC và nhân vật chính (`nvc`). Cả hai đề
 
 | Mã | Nhân vật | Tuổi | Giới | Chất giọng | Câu tiếng Hoa |
 |---|---|---|---|---|---|
-| `tuyet_co` | Tuyết Cơ | **18** | nữ | **ngọt ngào, gợi cảm, lẳng lơ, hay trêu** — giọng thở nhẹ, kéo dài cuối câu, cười cợt như đang đùa; lả lơi có chủ đích kiểu kỹ nữ dụ dỗ, không buông thả. Khi nổi giận hoặc nghiêm túc thì ngọt mà lạnh, mất hẳn vẻ trêu đùa. | 我先问你——你是谁？ |
-| `nvc` | Nhân vật chính (người chơi) | **16** | nam | **trầm ấm, nghe dễ chịu** — không lạnh, không khoe, nói chậm vừa. Đây là giọng người chơi nghe suốt chương, phải cùng một người ở mọi cảnh. | 多谢前辈。 |
+| `tuyet_co` | Tuyết Cơ | **25** | nữ | **lẳng lơ, ma mị, gái hư** — giọng thở nhẹ, kéo dài cuối câu, cười cợt như đang đùa; lả lơi có chủ đích kiểu kỹ nữ dụ dỗ, không buông thả. Khi nổi giận hoặc nghiêm túc thì ngọt mà lạnh, mất hẳn vẻ trêu đùa. | 我先问你——你是谁？ |
+| `nvc` | Nhân vật chính (người chơi) | **18** | nam | **ấm, nhiệt huyết** — không lạnh, không khoe, nói rõ ràng. Đây là giọng người chơi nghe suốt chương, phải cùng một người ở mọi cảnh. | 多谢前辈。 |
 | `kiem_linh` | Kiếm Linh (Hồng Trần) | **30** | nam | trầm, trững trạc, phẳng, băng giá, rõ, hơi vang ma quái | 若我想杀你，你碰到盒子的那一刻就已经死了。 |
-| `han_lap` | Hàn Lập | **18** | nam | điềm đạm, trầm, đều, không vội, phẳng lì, ít lộ cảm xúc | 今晚谁都有秘密。我不问你，你也别问我。 |
+| `han_lap` | Hàn Lập | **20** | nam | **lạnh lùng, đề phòng** — điềm đạm, trầm, ít lộ cảm xúc | 今晚谁都有秘密。我不问你，你也别问我。 |
 | `do_tam` | Đỗ Tam | ~40 | nam | khàn, thô, lớn, chậm, có mối đe dọa dưới | 又来一只老鼠。 |
 | `mac_dai_phu` | Mạc Đại Phu | ~60 | nam | già, khàn nhẹ, chậm rãi, điềm tĩnh | 你…和他们不一样。 |
 | `he_thong` | Hệ thống | — | máy | vô cảm, đều như máy, không ngữ điệu | — |
 | `an_may_que` | Lão ăn mày què | ~60 | nam | lẩm bẩm, khàn, thì thào | — |
-| `an_may_khac` | Gã ăn mày khác | ~35 | nam | cười gằn, chua chát | （chưa lên tiếng — cảnh `cho_02` chỉ lấy lời lão què) |
+| `an_may_khac` | Gã ăn mày khác | ~35 | nam | cười gằn, chua chát | （chưa lên tiếng — cảnh `cho_02` chỉ lấy lời lão què） |
 | `phu_khuan_vac` | Phu khuân vác | ~35 | nam | quát to, gắt, hụt hơi | — |
 | `su_huynh_to` | Sư huynh to con | ~25 | nam | oang oang, khoe khoang, độc địa | — |
 | `hung_ba` | Hùng Bá | ~45 | nam | khàn, từ xa vọng lại, nặng | — |
@@ -29,7 +29,7 @@ Bảng này gồm hai loại: NPC và nhân vật chính (`nvc`). Cả hai đề
 ## Quy tắc chọn câu thoại
 
 **Lấy lời của cả NPC và nhân vật chính.** Cảnh có lời ai nói thì prompt phải có tiếng
-người đó. Riêng câu của nhân vật chính đọc bằng giọng `nvc` (nam 16, trầm ấm) — vẫn
+người đó. Riêng câu của nhân vật chính đọc bằng giọng `nvc` (nam 18, ấm, nhiệt huyết) — vẫn
 là thoại thật, không bỏ.
 
 Chỉ bỏ khi câu đó là **suy nghĩ trong đầu**, không phải lời nói ra.
@@ -51,8 +51,7 @@ từng bị bỏ sót, làm cảnh `vuon_thuoc_im` mất hẳn câu 「多谢前
 Nếu cảnh không có lời ai nói (chỉ tả cảnh, hoặc chỉ có suy nghĩ) thì **không thêm
 thoại**. Prompt vẫn tả tiếng không gian bình thường.
 
-**Mỗi câu phải ghi tuổi và giới của người nói.** `A young woman's voice, around
-twenty` — không ghi thì máy tự đoán, mỗi cảnh ra một người khác.
+**Mỗi câu phải ghi tuổi và giới của người nói.** `A woman's voice, twenty-five` – không ghi thì máy tự đoán, mỗi cảnh ra một người khác.
 
 ## Ba giọng người dùng đã chốt
 
@@ -60,39 +59,75 @@ Người dùng chốt tuổi và chất giọng, dùng đúng một kiểu cho m
 
 | Vai | Cách viết trong prompt |
 |---|---|
-| Nhân vật chính | `A boy's voice, sixteen, low and warm, pleasant` |
-| Hàn Lập | `A young man's voice, eighteen, cold and level` |
+| Nhân vật chính | `A young man's voice, eighteen, warm and passionate` |
+| Hàn Lập | `A young man's voice, twenty, cold and guarded` |
 | Kiếm Linh | `A man's voice, thirty, deep and grave, flat and icy` |
 
-## Tuyết Cơ — quy tắc riêng
+## Tuyết Cơ – quy tắc riêng
 
-Người dùng chốt: Tuyết Cơ là **nữ 18 tuổi, giọng ngọt ngào, gợi cảm, lẳng lơ, thích
-trêu đùa**; lả lơi có chủ đích kiểu kỹ nữ dụ dỗ, **không buông thả**. Đây là NPC quan
-trọng nhất của chương một, xuất hiện trong **20 cảnh** — dùng đúng một câu mô tả cho
-tất cả, đừng mỗi cảnh một kiểu:
+Người dùng chốt: Tuyết Cơ là **nữ 25 tuổi, giọng lẳng lơ, ma mị, gái hư**; lả lơi có chủ đích kiểu kỹ nữ dụ dỗ, **không buông thả**. Đây là NPC quan trọng nhất của chương một, xuất hiện trong **20 cảnh** – dùng đúng một câu mô tả cho tất cả, đừng mỗi cảnh một kiểu:
 
 ```
-A girl's voice, eighteen, sweet and sultry, breathy, teasing, a little flirtatious
+A woman's voice, twenty-five, flirtatious, bewitching, bad girl
 ```
 
-Biến thể theo tình huống, giữ nguyên "girl's voice, eighteen, sweet…":
+Biến thể theo tình huống, giữ nguyên "woman's voice, twenty-five...":
 
 | Tình huống | Cách viết |
 |---|---|
-| Bình thường, trêu đùa | `sweet and sultry, breathy, teasing, a little flirtatious` |
-| Khen ngợi | `sweet and sultry, pleased, teasing` |
-| Nghiêm túc, cảnh báo | `sweet but cool and displeased, the teasing gone` |
-| Sốt ruột, gấp | `sweet but urgent, then fading` |
-| Mừng, ngạc nhiên | `sweet and delighted, teasing` |
-| Yếu, vừa tỉnh | `sweet and lazy, almost fond` |
-| Trong lúc song tu | `sweet and breathy, trembling, teasing` |
-| Dẫn dụ, thử lòng | `sweet and sultry, breathy, teasing, deliberately seductive` |
+| Bình thường, trêu đùa | `flirtatious, bewitching, bad girl, breathy, teasing` |
+| Khen ngợi | `flirtatious, bewitching, pleased, teasing` |
+| Nghiêm túc, cảnh báo | `bewitching, cool and displeased, the teasing gone` |
+| Sốt ruột, gấp | `bewitching, urgent, then fading` |
+| Mừng, ngạc nhiên | `flirtatious, delighted, teasing` |
+| Yếu, vừa tỉnh | `bewitching, lazy, almost fond` |
+| Trong lúc song tu | `flirtatious, breathy, trembling, teasing` |
+| Dẫn dụ, thử lòng | `flirtatious, bewitching, bad girl, deliberately seductive` |
 
-**Lả lơi là vũ khí có chủ đích.** Khi trêu hoặc dẫn dụ: giọng ngọt, chậm, thở nhẹ, kéo
-dài cuối câu, cười khẽ. Khi dạy hoặc chiến đấu: bỏ hẳn vẻ trêu, giọng lạnh và ngắn.
-Đừng viết nàng thành cô giáo lạnh suốt cảnh, cũng đừng viết thành kẻ buông thả vô não.
+**Lả lơi là vũ khí có chủ đích.** Khi trêu hoặc dẫn dụ: giọng chậm, thở nhẹ, kéo dài cuối câu, cười khẽ. Khi dạy hoặc chiến đấu: bỏ hẳn vẻ trêu, giọng lạnh và ngắn. Đừng viết nàng thành cô giáo lạnh suốt cảnh, cũng đừng viết thành kẻ buông thả vô não.
 
-**Đừng dùng** `woman's voice` hay `around twenty` — người dùng đã sửa hai lần, chốt
-là **girl, eighteen**. Cũng đừng dùng `cold as ice` / `cold underneath`: chất giọng
-nền là ngọt và trêu, cái lạnh chỉ hiện ra khi nàng nổi giận, viết bằng
-`the teasing gone`.
+Không dùng `cold as ice` / `cold underneath`: chất giọng nền là lẳng lơ, ma mị, cái lạnh chỉ hiện ra khi nàng nổi giận, viết bằng `the teasing gone`.
+
+## Chuẩn Pipeline Boba AI (Chính thức)
+
+### 1. Thông số giọng (TTS gốc)
+
+- Người chơi (`nvc`): `zh-CN-YunxiNeural` (rate `0%`, pitch `+6Hz`)
+- Hàn Lập (`han_lap`): `zh-CN-YunjianNeural` (rate `-5%`, pitch `-2Hz`)
+- Tuyết Cơ (`tuyet_co`): `zh-CN-XiaoxiaoNeural` (rate `-10%`, pitch `-8Hz`)
+- SSML chuẩn:
+  ```xml
+  <speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="zh-CN"><voice name="[ID]"><prosody rate="[r]%" pitch="[p]Hz">[thoại]</prosody></voice></speak>
+  ```
+- Output: MP3 24 kHz mono (~48 kbps), không hậu kỳ.
+
+### 2. Thông số xử lý theo cảnh
+
+- **"Trong đầu / ma mị" (miếu hoang):**
+  - Dry gain: `1,12`, master: `0,8`
+  - Reverb: IR noise stereo 2 kênh độc lập, làm tối impulse, `1,6 giây`, wet `0,28`
+  - Detune `+5 cent`, gain `0,16`, delay `18 ms`, pan `+0,25`
+- **"Sân ngoài nhẹ" (tang lễ):**
+  - IR `0,32 giây`, wet `0,16`, gain giọng `0,7`, không EQ.
+
+### 3. Thông số xuất file (master)
+
+- `OfflineAudioContext` `48.000 Hz` stereo (`10 giây` = `480.000 mẫu/kênh`)
+- Encoder: `lamejs 1.2.1`, `192 kbps`, Xing/LAME gapless metadata (delay `576`, padding `960`)
+- Peak `< 1` (`0,42–0,70`)
+
+### 4. Thông số cân nền tham chiếu (miếu hoang, RMS + pan)
+
+- Gió: `0,075` / `-0,15`
+- Suối: `0,040` / `+0,30`
+- Dế: `0,009` / `-0,55`
+- Lửa: `0,019` / `+0,15`
+- Cửa (1 lần): `0,040` / `-0,35`
+- Fade lớp: in `120 ms` / out `180 ms`
+- Fade toàn bản: `9,8–10 giây`
+
+### 5. Quy tắc bất biến
+
+- Pitch luôn `Hz`, rate luôn `%`; không pitch `%`, không chỉnh pitch hậu kỳ.
+- Giọng gốc không EQ / reverb / gain.
+- So tai với `player_yunxi.mp3`, `hanlip_yunjian.mp3`, `tuyetco_v2_xiaoxiao_deep.mp3`.
