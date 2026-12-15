@@ -1086,6 +1086,12 @@ Quy tắc: nếu trang đã biết dữ liệu lúc dựng, đừng hỏi lại 
 Đã từng mất bản sửa token vì lý do này. Sửa JS ở `game/xuong_am.js`, sửa HTML ở
 `game/tao_xuong_am.py`, rồi chạy `python3 game/tao_xuong_am.py`.
 
+Thêm cảnh tiếng = sửa `game/du_lieu_am.py` (Chương 1) hoặc `game/du_lieu_am_ch2.py`
+(Chương 2), prompt ở `game/prompt_am.py` / `game/prompt_am_ch2.py`. Ngày 2026-12-15
+đã có 28 thẻ Chương 2 bị dán tay vào HTML như vậy — chạy lại script là mất sạch.
+Nay `game/_test_api.py` canh: trang sinh phải đủ mọi cảnh trong nguồn và không có
+thẻ cảnh ngoài nguồn.
+
 ### Trạng thái lưu trong localStorage phải KHÔI PHỤC lên giao diện
 
 Token Xưởng âm thanh lưu đúng vào `localStorage` và việc gửi file vẫn chạy, nhưng
