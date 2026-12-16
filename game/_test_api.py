@@ -1243,14 +1243,14 @@ check("hành động lạ: bị chặn", _r.get("_http"), 400)
 _r = call(_o, "/api/tu_luyen", {"hanh": "ra"})
 check("xuất động: trả về đoạn truyện", bool(_r.get("doan_id")), True)
 
-print("\n=== TL1b. Yêu thú: 10 con, không kẹt đúng con vừa thua (lỗi báo 2026-11-28) ===")
+print("\n=== TL1b. Yêu thú: 17 con, không kẹt đúng con vừa thua (lỗi báo 2026-11-28) ===")
 from game import engine as _E
 _cai_chuong_tam()
 _t = _E.TL_YEU_THU
-check("có 10 yêu thú", len(_t), 10)
+check("có 17 yêu thú", len(_t), 17)
 check("có 5 con hạng thường", len([x for x in _t if x["hang"] == "thuong"]), 5)
-check("có 3 con tinh anh", len([x for x in _t if x["hang"] == "tinh_anh"]), 3)
-check("có 2 yêu vương", len([x for x in _t if x["hang"] == "yeu_vuong"]), 2)
+check("có 6 con tinh anh", len([x for x in _t if x["hang"] == "tinh_anh"]), 6)
+check("có 6 yêu vương", len([x for x in _t if x["hang"] == "yeu_vuong"]), 6)
 
 _sk = _E.trang_thai_moi("Kẹt", "môn phái", "mon_phai")
 _sk["chuong"] = 2
@@ -1301,13 +1301,14 @@ print("\n=== TL1c. Chống bế tắc: tu vi và sinh lực đã đủ để tho
 _dt = _E.trang_thai_moi("DaToa2", "môn phái", "mon_phai")
 _dt["chuong"] = 2
 _moc_tang6 = None
-for _i in range(4000):
+for _i in range(6000):
     _E.tl_da_toa(_dt)
     if _dt["canh_gioi"] == "Luyện Khí tầng 6" and _moc_tang6 is None:
         _moc_tang6 = _ngay_da(_dt)
         break
 check("đả tọa chay LÊN ĐƯỢC tầng 6", _dt["canh_gioi"], "Luyện Khí tầng 6")
-check("lên tầng 6 mất ~3350 ngày (~9,3 năm)", 3340 <= (_moc_tang6 or 0) <= 3360, True)
+# Ngũ Hành Tạp Linh Căn ×0,6 → 6 tu vi/ngày; 33 500 tu vi ÷ 6 ≈ 5 583 ngày.
+check("lên tầng 6 mất ~5583 ngày (~15,5 năm)", 5570 <= (_moc_tang6 or 0) <= 5600, True)
 check("tầng 6 cần 15525 tu vi", _dt["tu_vi"]["max"], 15525)
 
 _tong = 0
@@ -1429,7 +1430,14 @@ def _san_thuan(_ten, _chuong=1):
 # Trần chương 1 là tầng 3 — đúng nguyên văn ("ngươi đã lên Luyện Khí tầng ba").
 _vans = [_san_thuan(f"SanThuan{i}", 1) for i in range(40)]
 _len = sum(1 for _v in _vans if _v["canh_gioi"] != "Luyện Khí tầng 1")
-check("30 ngày săn thuần lên tầng ở ÍT NHẤT 30/40 ván", _len >= 30, True)
+# 2026-12 nới mốc tu vi (2 800/4 200/6 200/8 800/11 500) nhưng thưởng săn giữ
+# nguyên: 60 ngày săn thuần chỉ được ~700–1 100 tu vi, KHÔNG đủ mốc 2 800 của
+# tầng 2. Điều còn kiểm được: săn vẫn cho tu vi đều và không vượt trần chương.
+_tv_san = sorted(_v["tu_vi"]["hien"] for _v in _vans)
+check("60 ngày săn thuần vẫn được tu vi (trung vị ≥ 500)",
+      _tv_san[len(_tv_san) // 2] >= 500, True)
+print(f"  … săn thuần 60 ngày: {_tv_san[0]}–{_tv_san[-1]} tu vi "
+      f"(mốc tầng 2 = {_E.TL_TU_VI_CAN[0]})")
 check("chương 1 không ván nào vượt quá tầng 3",
       all(_v["canh_gioi"] in ("Luyện Khí tầng 1", "Luyện Khí tầng 2",
                               "Luyện Khí tầng 3") for _v in _vans), True)
@@ -1792,9 +1800,16 @@ _that = {"n": 0}
 def _ngau_cao():
     _that["n"] += 1
     return 0.0
+# _danh_mot_don gọi ngẫu ba lần: né → dao động sát thương → bạo kích. Hàm ngẫu
+# trả 0,0 cho cả ba (như bản cũ) thì đòn đầu bị NÉ, sát thương bằng 0.
+def _ngau_dam(*_gt):
+    _it = iter(_gt)
+    return lambda: next(_it, 0.99)
 check("bạo kích 100%: đòn to hơn đòn thường",
-      _E._danh_mot_don(dict(_E._cs_hieu_dung(_cd1), bao_kich=1000), _pt, _ngau_cao)
-      > _E._danh_mot_don(dict(_E._cs_hieu_dung(_cd1), bao_kich=0), _pt, _ngau_cao), True)
+      _E._danh_mot_don(dict(_E._cs_hieu_dung(_cd1), bao_kich=1000), _pt,
+                       _ngau_dam(0.99, 0.5, 0.0))
+      > _E._danh_mot_don(dict(_E._cs_hieu_dung(_cd1), bao_kich=0), _pt,
+                         _ngau_dam(0.99, 0.5, 0.99)), True)
 
 # Không ai chết: máu về 0 thì chỉ bị thương
 _cd3 = _E.trang_thai_moi("CD3", "môn phái", "mon_phai")
@@ -1841,7 +1856,16 @@ _mau_thuong = [t["sinh_luc"] for t in _E.TL_YEU_THU if t["hang"] == "thuong"]
 _mau_tinh_anh = [t["sinh_luc"] for t in _E.TL_YEU_THU if t["hang"] == "tinh_anh"]
 _mau_vuong = [t["sinh_luc"] for t in _E.TL_YEU_THU if t["hang"] == "yeu_vuong"]
 check("tinh anh trâu hơn thú thường", min(_mau_tinh_anh) > max(_mau_thuong), True)
-check("yêu vương trâu hơn tinh anh", min(_mau_vuong) > max(_mau_tinh_anh), True)
+# Chương 2 xếp lại: `bac` mới là trục sức mạnh (1→13), `hang` chỉ chia độ khó.
+# Nên yêu vương bậc 5 không còn phải trâu hơn tinh anh bậc 8 — điều phải giữ là
+# bậc cao thì máu không thấp hơn bậc thấp.
+_mau_bac = {}
+for _x in _E.TL_YEU_THU:
+    _mau_bac.setdefault(_x["bac"], []).append(_x["sinh_luc"])
+_bac_tang = [max(v) for _b, v in sorted(_mau_bac.items())]
+check("máu không giảm khi bậc tăng", _bac_tang == sorted(_bac_tang), True)
+check("yêu vương nặng ký hơn tinh anh (trung bình)",
+      sum(_mau_vuong) / len(_mau_vuong) > sum(_mau_tinh_anh) / len(_mau_tinh_anh), True)
 # Trong cùng một bậc máu được phép khác nhau (Thanh Xà 32 > Bạch Thố 30) — chỉ
 # yêu cầu TRUNG BÌNH theo bậc không giảm, tức thú bậc cao hơn không yếu đi.
 _theo_bac = {}
@@ -1898,6 +1922,10 @@ _cd8 = _E.trang_thai_moi("CD8", "môn phái", "mon_phai")
 _cd8["chuong"] = 2
 _mo_dong(_cd8)
 _cd8["canh_gioi"] = "Luyện Khí tầng 6"
+# Tỉ lệ rơi thật là 9%/trận nên 80 trận vẫn có lúc không rơi món nào — bài test
+# không được đỏ vì xui. Ghim 100% trong lúc kiểm, xong trả lại như cũ.
+_roi_cu = _E.TL_TI_LE_ROI["yeu_vuong"]["do"]
+_E.TL_TI_LE_ROI["yeu_vuong"]["do"] = 100
 _tu_mac = _co_roi = False
 for _i in range(80):
     _cd8["tu_luyen"]["ngay_con"] = 99
@@ -1915,6 +1943,7 @@ for _i in range(80):
             _co_roi = True
         if "đã tự trang bị" in _d:
             _tu_mac = True
+_E.TL_TI_LE_ROI["yeu_vuong"]["do"] = _roi_cu
 check("yêu vương có lúc rơi pháp bảo", _co_roi, True)
 check("rơi đồ khi tay trống thì tự mặc kèm câu báo", _tu_mac, True)
 
@@ -2352,7 +2381,8 @@ check("uống đan không có: báo lỗi",
 # Luyện đan ra lò phải vào TÚI, chưa cộng tu vi
 _cd13 = _E.trang_thai_moi("CD13", "môn phái", "mon_phai")
 _cd13["chuong"] = 2
-_cd13["bac"] = 10  # công thức cần 2 bạc; mon_phai khởi đầu 1 bạc
+_cd13["bac"] = 10  # dưới chương 2 công thức trả bằng linh thạch, không phải bạc
+_cd13["linh_thach"] = 60
 _mo_dong(_cd13)
 _E._nhan_vat(_cd13, {"ten": "Nanh sói", "so": 5})
 _E._nhan_vat(_cd13, {"ten": "Linh thảo", "so": 10})
@@ -2437,8 +2467,13 @@ check("bảng rơi phủ đủ 10 con",
 check("yêu vương rơi chắc chắn 100%",
       all(_E.TL_ROI_LINH_THACH[x["ma"]][0] == 100 for x in _E.TL_YEU_THU
           if x["hang"] == "yeu_vuong"), True)
-check("mọi con đều rơi 1 linh thạch/trận",
-      {_E.TL_ROI_LINH_THACH[x["ma"]][1] for x in _E.TL_YEU_THU}, {1})
+check("mọi con đều rơi ít nhất 1 linh thạch/trận",
+      all(_E.TL_ROI_LINH_THACH[x["ma"]][1] >= 1 for x in _E.TL_YEU_THU), True)
+check("yêu vương rơi nhiều linh thạch hơn thú thường (trung bình)",
+      sum(_E.TL_ROI_LINH_THACH[x["ma"]][1] for x in _E.TL_YEU_THU
+          if x["hang"] == "yeu_vuong") / 6
+      > sum(_E.TL_ROI_LINH_THACH[x["ma"]][1] for x in _E.TL_YEU_THU
+            if x["hang"] == "thuong") / 5, True)
 check("yêu vương rơi chắc chắn, thú thường rơi hiếm",
       _E.TL_ROI_LINH_THACH["hac_xa_vuong"][0] >= 100 and
       max(_E.TL_ROI_LINH_THACH[x["ma"]][0] for x in _E.TL_YEU_THU
@@ -2623,9 +2658,9 @@ check("bảng tu vi tầng 1–5", _E.TL_TU_VI_CAN,
 check("tổng lên tầng 6 = 33500", sum(_E.TL_TU_VI_CAN), 33500)
 _d30 = _E.trang_thai_moi("D30", "môn phái", "mon_phai")
 _d30["chuong"] = 2
-for _ in range(3350):
+for _ in range(5600):
     _E.tl_da_toa(_d30)
-check("3350 ngày (~9,3 năm) đả tọa lên đúng tầng 6", _d30["canh_gioi"], "Luyện Khí tầng 6")
+check("5600 ngày (~15,5 năm) đả tọa lên đúng tầng 6", _d30["canh_gioi"], "Luyện Khí tầng 6")
 _dtoc = _E.trang_thai_moi("Toc", "môn phái", "mon_phai")
 _dtoc["canh_gioi"] = "Luyện Khí tầng 1"
 _dtoc["tu_vi"]["hien"] = _dtoc["tu_vi"]["max"]
@@ -2727,10 +2762,20 @@ def _tran_do(canh_gioi, pham_vu_khi, pham_giap):
     _E.tl_mac_o(_s, "giap", "giap_da_thu", pham_giap)
     return _s
 
-check("máu boss sau cân bằng", _E._cs_cua_thu(_E.TL_TA_TU_TANG8)["mau"], 810)
-_ti_le_cb = _E.tl_ta_tu_ti_le(
-    _tran_do("Luyện Khí tầng 6", "thuong", "thuong"))
-check("cân bằng: tầng 6 + đồ thượng thắng 65-90%", 65 <= _ti_le_cb <= 90, True)
+check("máu boss sau cân bằng", _E._cs_cua_thu(_E.TL_TA_TU_TANG8)["mau"], 990)
+# Gán thẳng canh_gioi thì chỉ số vẫn ở mức tầng 1 (bậc không tự cộng), tỉ lệ ra 0
+# và bài test tự lừa mình. Phải lên tầng thật rồi mới đo.
+_cb = _E.trang_thai_moi("CanBang", "môn phái", "mon_phai")
+_cb["chuong"] = 2
+for _ in range(5):
+    _cb["tu_vi"]["hien"] = _cb["tu_vi"]["max"]
+    _E._thang_cap(_cb, [])
+_cb["tui_do"] += [{"ten": "Phá Giáp Đao", "so": 1, "pham_chat": "thuong"},
+                  {"ten": "Giáp da thú", "so": 1, "pham_chat": "thuong"}]
+_E.tl_mac(_cb, "pha_giap_dao", "thuong")
+_E.tl_mac_o(_cb, "giap", "giap_da_thu", "thuong")
+_ti_le_cb = _E.tl_ta_tu_ti_le(_cb)
+check("cân bằng: tầng 6 + đồ thượng thắng 45-70%", 45 <= _ti_le_cb <= 70, True)
 
 _tr = _tran_mk()
 _E.chon(_tr, 1)

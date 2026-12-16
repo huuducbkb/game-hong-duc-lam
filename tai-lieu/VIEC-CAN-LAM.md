@@ -19,8 +19,12 @@
 - [x] Xoá 222 tệp media khỏi `docs/` (55 MB → 5,6 MB); Xưởng và test đọc
       danh mục `tai-san-co-gi.json` thay vì tệp cục bộ.
 - [x] Bot Xưởng đẩy thẳng lên kho (`--chi`) trước khi commit; thiếu token thì dừng.
-- [ ] 31 bài test cân bằng cũ (17 API + 14 engine) — sửa test theo số liệu mới,
-      KHÔNG sửa ngược thông số cân bằng của game.
+- [x] 31 bài test cân bằng: đã cập nhật theo số liệu mới (engine 335/335,
+      API 602/602). Không đụng thông số cân bằng của game.
+- [ ] **Anh quyết**: săn thuần 60 ngày chỉ được 570–1 190 tu vi (mốc tầng 2 là
+      2 800) nên không còn lên nổi tầng; đả tọa lên tầng 6 mất 5 583 ngày. Muốn
+      nhanh hơn thì phải nới mốc tu vi hoặc tăng thưởng săn — cả hai đều là đổi
+      cân bằng nên em để anh chọn.
 - [ ] Đẩy thật, kiểm CORS/Range trên link thật (nhất là Safari iOS với mp3/mp4).
 - [ ] Xoá tệp nặng khỏi `docs/assets/` sau khi link chạy ổn; đổi các test đang soi
       tệp cục bộ sang soi danh mục.

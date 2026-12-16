@@ -6,6 +6,40 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-16 (tiếp 5) · 31 bài test cân bằng đỏ: cập nhật theo số liệu mới
+
+Không sửa một thông số cân bằng nào của game. Sửa test cho khớp thực tế, và chỉ
+chỗ nào số liệu mới cho thấy trải nghiệm đã khác hẳn thì ghi lại để anh quyết.
+
+Đã khớp lại:
+- Yêu thú: 17 con (5 thường, 6 tinh anh, 6 yêu vương), không còn 10/5/3/2.
+- Trục sức mạnh nay là `bac` (1→13) chứ không phải `hang`: yêu vương bậc 5 (110
+  máu) không còn trâu hơn tinh anh bậc 8 (142 máu). Bài kiểm đổi thành "máu không
+  giảm khi bậc tăng" + "trung bình yêu vương nặng hơn tinh anh".
+- Máu tà tu tầng 8: 810 → **990**.
+- Đả tọa: **+6 tu vi/ngày**, không phải +10 — vì Ngũ Hành Tạp Linh Căn ×0,6.
+  33 500 tu vi ÷ 6 ≈ **5 583 ngày (~15,5 năm)** mới lên tầng 6 (bản cũ ghi 3 350).
+- Luyện đan từ chương 2 trả bằng **linh thạch** (4), không phải bạc.
+- Linh thạch rơi theo từng con: 1–5, yêu vương rơi nhiều hơn (bản cũ mọi con đều 1).
+- Bài "bạo kích": hàm ngẫu nhiên trả 0,0 cho cả ba lần gọi thì đòn đầu bị NÉ
+  (sát thương 0) — nay truyền dãy 0,99 / 0,5 / 0,0 đúng thứ tự né → dao động →
+  bạo kích.
+- Bài "rơi pháp bảo": tỉ lệ thật 9%/trận nên 80 trận vẫn có lúc không rơi; ghim
+  100% trong lúc kiểm rồi trả lại, để bài test không đỏ vì xui.
+- Bài "tầng 6 + đồ thượng thắng 65-90%": cách dựng cũ gán thẳng `canh_gioi` nên
+  chỉ số vẫn ở mức tầng 1 → tỉ lệ ra **0%**, test tự lừa mình. Nay lên tầng thật
+  bằng `_thang_cap` rồi mới đo: **56%**.
+
+Kết quả: `_test_engine.js` **335/335 đạt**, `_test_api.py` **602 đạt, 0 hỏng**.
+
+Hai chỗ số liệu mới đáng để anh xem lại (em KHÔNG tự sửa):
+1. **Săn thuần 60 ngày không còn lên nổi tầng 2.** Mốc tầng 2 là 2 800 tu vi,
+   săn 60 ngày chỉ được 570–1 190. Trước đây 30/40 ván lên tầng; nay 0/40. Ai chỉ
+   săn mà không đả tọa sẽ đứng nguyên tầng 1.
+2. **Đả tọa lên tầng 6 mất 5 583 ngày (~15,5 năm in-game).** Chú thích trong
+   `engine.py` vẫn ghi "35 mỗi ngày … 30 ngày lên tầng 6" — chú thích và bảng mốc
+   đã lệch nhau từ lúc nới mốc.
+
 ## 2026-12-16 (tiếp 4) · Bot đẩy thẳng lên kho; một lượt deploy lỗi tạm
 
 Thử đường `--chi` của bot bằng chính workflow (chạy tay với `chi=am`): chạy xong,

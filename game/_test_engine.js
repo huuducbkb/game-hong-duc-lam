@@ -717,8 +717,8 @@ for (const did of ["c2_p24"]) {
   {
     const s = stTL();
     const r = Engine.tl_da_toa(s);
-    check("đả tọa +10 tu vi (2% Hô hấp pháp làm tròn = 0)", s.tu_vi.hien, 20);
-    check("đả tọa báo đúng tu vi thực nhận", r.thong_bao.join(" ").includes("Tu vi +10"), true);
+    check("đả tọa +6 tu vi (10 × linh căn tạp ×0,6)", s.tu_vi.hien, 16);
+    check("đả tọa báo đúng tu vi thực nhận", r.thong_bao.join(" ").includes("Tu vi +6"), true);
   }
 
   // Chống bế tắc: 60 ngày × 35 tu vi phải đưa người chơi lên đúng tầng 6.
@@ -726,12 +726,13 @@ for (const did of ["c2_p24"]) {
     const s = stTL();
     s.chuong = 2;
     let moc = 0;
-    for (let i = 0; i < 4000; i++) {
+    for (let i = 0; i < 6000; i++) {
       Engine.tl_da_toa(s);
       if (s.canh_gioi === "Luyện Khí tầng 6") { moc = ngayDa(s); break; }
     }
     check("đả tọa chay LÊN ĐƯỢC tầng 6", s.canh_gioi, "Luyện Khí tầng 6");
-    check("lên tầng 6 mất ~3350 ngày (~9,3 năm)", moc >= 3340 && moc <= 3360, true);
+    // Linh căn tạp ×0,6 → 6 tu vi/ngày; 33 500 tu vi ÷ 6 ≈ 5 583 ngày.
+    check("lên tầng 6 mất ~5583 ngày (~15,5 năm)", moc >= 5570 && moc <= 5600, true);
   }
 
   // Chống bế tắc: phải đánh được NHIỀU hơn 1 trận trước khi kiệt sức.
@@ -854,8 +855,12 @@ for (const did of ["c2_p24"]) {
     };
     const vans = [];
     for (let i = 0; i < 40; i++) vans.push(sanThuan("SanThuan" + i, 1));
-    const lenTang = vans.filter(v => v.canh_gioi !== "Luyện Khí tầng 1").length;
-    check("30 ngày săn thuần lên tầng ở ÍT NHẤT 30/40 ván", lenTang >= 30, true);
+    // 2026-12 nới mốc tu vi (2 800 … 11 500) nhưng thưởng săn giữ nguyên: 60
+    // ngày săn thuần chỉ được ~600–1 200 tu vi, không đủ mốc 2 800 của tầng 2.
+    // Điều còn kiểm được: săn vẫn cho tu vi đều, không mất trắng.
+    const tvSan = vans.map(v => v.tu_vi.hien).sort((a, b) => a - b);
+    check("60 ngày săn thuần vẫn được tu vi (trung vị ≥ 500)",
+      tvSan[Math.floor(tvSan.length / 2)] >= 500, true);
     check("chương 1 không vượt quá tầng 3", vans.every(v =>
       ["Luyện Khí tầng 1", "Luyện Khí tầng 2", "Luyện Khí tầng 3"].includes(v.canh_gioi)), true);
     check("chương 1 có trần cảnh giới tầng 3",
@@ -934,10 +939,10 @@ for (const did of ["c2_p24"]) {
         Engine._ngau_nhien(Engine._hat_giong("Hồng Đức", 7), 2));
 
   // --- Lỗi báo 2026-11-28: kẹt đúng con vừa thua ---
-  check("có 10 yêu thú", Engine.TL_YEU_THU.length, 10);
+  check("có 17 yêu thú", Engine.TL_YEU_THU.length, 17);
   check("có 5 con hạng thường", Engine.TL_YEU_THU.filter(t => t.hang === "thuong").length, 5);
-  check("có 3 con tinh anh", Engine.TL_YEU_THU.filter(t => t.hang === "tinh_anh").length, 3);
-  check("có 2 yêu vương", Engine.TL_YEU_THU.filter(t => t.hang === "yeu_vuong").length, 2);
+  check("có 6 con tinh anh", Engine.TL_YEU_THU.filter(t => t.hang === "tinh_anh").length, 6);
+  check("có 6 yêu vương", Engine.TL_YEU_THU.filter(t => t.hang === "yeu_vuong").length, 6);
 
   // --- Hồi quy: tinh anh không được yếu hơn thú thường ---
   // Người chơi báo: "tinh anh luyện khí tầng 4 mà hiện 100% thắng" khi đang tầng 1.
@@ -947,8 +952,17 @@ for (const did of ["c2_p24"]) {
     const mau = (hang) => Engine.TL_YEU_THU.filter(t => t.hang === hang).map(t => t.sinh_luc);
     check("JS tinh anh trâu hơn thú thường",
       Math.min(...mau("tinh_anh")) > Math.max(...mau("thuong")), true);
-    check("JS yêu vương trâu hơn tinh anh",
-      Math.min(...mau("yeu_vuong")) > Math.max(...mau("tinh_anh")), true);
+    // Chương 2 xếp lại theo `bac` (1→13); `hang` chỉ chia độ khó, nên yêu vương
+    // bậc 5 không còn phải trâu hơn tinh anh bậc 8. Giữ điều đúng: bậc cao thì
+    // máu không thấp hơn.
+    const theoBac = {};
+    Engine.TL_YEU_THU.forEach(t => {
+      (theoBac[t.bac] = theoBac[t.bac] || []).push(t.sinh_luc);
+    });
+    const bacTang = Object.keys(theoBac).sort((a, b) => a - b)
+      .map(b => Math.max(...theoBac[b]));
+    check("JS máu không giảm khi bậc tăng",
+      JSON.stringify(bacTang) === JSON.stringify([...bacTang].sort((a, b) => a - b)), true);
     const s = Engine.trang_thai_moi("M1", "mon_phai", "mon_phai");
     s.chuong = 1;
     const cao = Engine.TL_YEU_THU.filter(t => t.hang !== "thuong");
@@ -1040,7 +1054,8 @@ for (const did of ["c2_p24"]) {
   // Đủ nguyên liệu thì trừ đúng và ra đan hoặc hỏng, cả hai đều tốn ngày.
   {
     const s = stTL();
-    s.bac = 10; // công thức cần 2 bạc; mon_phai khởi đầu chỉ 1 bạc
+    s.bac = 10;
+    s.linh_thach = 60; // chương 2 trả công thức bằng linh thạch, không phải bạc
     s.tui_do.push({ ten: "Nanh sói", so: 2 }, { ten: "Linh thảo", so: 4 });
     const ngayTruoc = ngayDa(s);
     const r = Engine.tl_luyen_dan(s, "tu_khi_dan");
@@ -1570,11 +1585,22 @@ for (const did of ["c2_p24"]) {
       return s;
     };
     check("JS máu boss sau cân bằng",
-      Engine._cs_cua_thu(Engine.TL_TA_TU_TANG8).mau, 810);
-    const tiLeCb = Engine.tl_ta_tu_ti_le(
-      mkDo("Luyện Khí tầng 6", "thuong", "thuong"));
-    check("JS cân bằng: tầng 6 + đồ thượng thắng 65-90%",
-      65 <= tiLeCb && tiLeCb <= 90, true);
+      Engine._cs_cua_thu(Engine.TL_TA_TU_TANG8).mau, 990);
+    // Gán thẳng canh_gioi thì chỉ số vẫn ở mức tầng 1 → tỉ lệ 0. Phải lên tầng
+    // thật (qua _thang_cap) rồi mới đo.
+    const cb = Engine.trang_thai_moi("CanBang", "", "mon_phai");
+    cb.chuong = 2;
+    for (let i = 0; i < 5; i++) {
+      cb.tu_vi.hien = cb.tu_vi.max;
+      Engine._thang_cap(cb, []);
+    }
+    cb.tui_do.push({ ten: "Phá Giáp Đao", so: 1, pham_chat: "thuong" },
+                   { ten: "Giáp da thú", so: 1, pham_chat: "thuong" });
+    Engine.tl_mac(cb, "pha_giap_dao", "thuong");
+    Engine.tl_mac_o(cb, "giap", "giap_da_thu", "thuong");
+    const tiLeCb = Engine.tl_ta_tu_ti_le(cb);
+    check("JS cân bằng: tầng 6 + đồ thượng thắng 45-70%",
+      45 <= tiLeCb && tiLeCb <= 70, true);
     let tr = mkTran();
     Engine.chon(tr, 1);
     check("JS c2_p10 mở trận, không nhảy cảnh", tr.doan_hien_tai, "c2_p10");
