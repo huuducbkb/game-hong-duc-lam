@@ -33,6 +33,10 @@ JS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "xuong_am.js")
 DUONG = "assets/am/"
 # Ảnh cảnh trong game, bản thu nhỏ 300px (gốc 900px nặng gấp 10 lần).
 ANH = "/assets/scene/nho/"
+# Ảnh xem trước lấy từ gốc tài nguyên (Hugging Face khi đã chuyển), còn tên
+# file hiển thị trong <code> giữ nguyên dạng đường dẫn trong repo.
+from tai_san import duong as _duong_tai_san
+ANH_URL = _duong_tai_san("scene/nho/")
 
 
 _DS = None
@@ -178,7 +182,7 @@ def the_canh(n, i):
   </header>
 
   <figure class="anh-mot" onclick="xemAnh(this)">
-    <img loading="lazy" src="..{ANH}{esc(anh)}" alt="{esc(n['ten'])}">
+    <img loading="lazy" src="{ANH_URL}{esc(anh)}" alt="{esc(n['ten'])}">
     <figcaption>{esc(anh)} — bấm để xem to</figcaption>
   </figure>
 

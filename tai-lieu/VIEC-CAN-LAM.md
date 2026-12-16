@@ -4,6 +4,22 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-15** (prompt tiếng Chương 2 viết lại theo khuôn Chương 1 · đưa 28 cảnh Chương 2 vào nguồn sinh trang)
 
+## 🔄 ĐANG LÀM 2026-12-16 — Chuyển tài nguyên nặng sang Hugging Face
+
+- [x] Gốc tài nguyên dùng chung: `docs/assets/tai-san.js` + `game/tai_san.py`.
+- [x] Nối vào game thật (`docs/game/play.html`), Xưởng ảnh, Xưởng âm thanh, Xưởng video.
+- [x] `tools/day_len_hf.py`: đẩy lên Dataset, `--thu` (230 tệp / 46,9 MB), `--goc`,
+      kiểm CORS + Range trên `resolve/main`, token chỉ đọc từ `HF_TOKEN`.
+- [x] Đo bằng gốc giả có CORS: ảnh + tiếng tải được, 0 lỗi JS; trả gốc rỗng thì
+      trang sinh giống hệt bản cũ. Test không hỏng thêm (584/17, 321/14).
+- [ ] **Chờ**: tên tài khoản HF + token Write (đăng ký thành secret `HF_TOKEN`).
+- [ ] Đẩy thật, kiểm CORS/Range trên link thật (nhất là Safari iOS với mp3/mp4).
+- [ ] Xoá tệp nặng khỏi `docs/assets/` sau khi link chạy ổn; đổi các test đang soi
+      tệp cục bộ sang soi danh mục.
+- [ ] Bot (Xưởng ảnh/âm thanh/video) hiện commit media vào `docs/` — phải đổi sang
+      đẩy lên HF, nếu không mỗi lần nhận tệp lại nặng thêm.
+- [ ] Quyết định: có viết lại lịch sử git để `.git` nhỏ lại không (phải hỏi trước).
+
 ## ✅ XONG 2026-12-15 — Trang báo lỗi sau khi gửi file 242 KB
 
 - [x] Truy ra: bot xử lý **xong** (file đã vào main), chỉ job deploy Pages hỏng

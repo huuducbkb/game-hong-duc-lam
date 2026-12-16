@@ -1695,12 +1695,14 @@ else:
 check("workflow tạo lại ảnh nhỏ sau khi xử lý ảnh", "tools/tao_anh_nho.py --don-dep" in _wf, True)
 _play = open(os.path.join(GOC, "docs/game/play.html"), encoding="utf-8").read()
 check("play.html gắn ?v= cho ảnh cảnh (nho + gốc)",
-      'coV("../assets/scene/nho/" + ten)' in _play and 'coV("../assets/scene/" + ten)' in _play
+      'coV(taiSan("../assets/scene/nho/" + ten))' in _play
+      and 'coV(taiSan("../assets/scene/" + ten))' in _play
       and 'anh-phien-ban.json' in _play, True)
 check("play.html có hàm coV và biến V_ANH", "function coV(" in _play and "let V_ANH" in _play, True)
 check("ảnh cảnh cuối cùng là bản gốc 900px (hết mờ do phóng bản nhỏ)",
       "img.src = goc" in _play and "tam.onload" in _play
-      and 'img.src = coV("../assets/scene/nho/" + ten)' not in _play, True)
+      and "if (img.getAttribute(\"src\") === nho) img.src = goc;" in _play
+      and 'img.src = coV(taiSan("../assets/scene/nho/" + ten))' not in _play, True)
 
 print("\n=== BM. Ảnh truyện dùng ↔ cảnh Xưởng ảnh (mọi chương) ===")
 import glob as _g2

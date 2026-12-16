@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hồng Đức Tu Tiên Lộ</title>
+<script src="../assets/tai-san.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
@@ -1199,7 +1200,7 @@ body{
    lỗi thì script chính chết, nút sẽ không chạy và người chơi kẹt ở màn bìa.
    Toàn bộ đường đi bìa -> phim -> chọn nhánh nằm trong khối này. */
 (function(){
-  var VIDEO = "../assets/video/intro.mp4";
+  var VIDEO = taiSan("../assets/video/intro.mp4");
   var daBamBia = false, daVaoNhanh = false, henGio = null;
 
   function $(id){ return document.getElementById(id); }
@@ -1233,6 +1234,7 @@ body{
     function loi(){ if (xong) return; xong = true; sangManNhanh(); }
     // Chỉ gán src khi thật sự cần: người chỉ ghé xem không phải tải 14 MB.
     if (!v.getAttribute("src")) v.setAttribute("src", VIDEO);
+    if (!v.getAttribute("poster")) v.setAttribute("poster", taiSan("../assets/video/intro-poster.jpg"));
 
     // Safari trên iPhone chặn tự phát có tiếng: thử phát, không được thì
     // tắt tiếng để phim vẫn chạy, người xem bật lại nếu muốn.
@@ -1319,8 +1321,7 @@ body{
 
 <!-- MÀN PHIM INTRO -->
 <div class="phim-intro" id="phimIntro" style="display:none">
-  <video id="introVideo" playsinline preload="none" webkit-playsinline
-         poster="../assets/video/intro-poster.jpg"></video>
+  <video id="introVideo" playsinline preload="none" webkit-playsinline></video>
   <button class="thoi" type="button" id="phimThoi">Bỏ qua ▸</button>
   <div class="tien"><i id="phimTien"></i></div>
 </div>
@@ -2706,7 +2707,7 @@ function phatFileThat(ma, g, muc) {
   // ?v=<mã băm> để mỗi lần thay nội dung là một địa chỉ mới: GitHub Pages cho
   // giữ file 10 phút (max-age=600), không có mã này thì máy phát bản cũ.
   const vAm = (ds[ma] && ds[ma].v) || "";
-  fetch("../assets/am/" + ten + (vAm ? "?v=" + vAm : ""))
+  fetch(taiSan("../assets/am/" + ten) + (vAm ? "?v=" + vAm : ""))
     .then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("HTTP " + r.status))))
     .then(ab => new Promise((res, rej) => ctxTieng.decodeAudioData(ab, res, rej)))
     .then(buf => {
@@ -3457,8 +3458,8 @@ function datAnhNho(img, ten, khiLoi) {
   // Hiện bản nhỏ ngay cho có hình, rồi thay bằng ảnh gốc khi tải xong: bản nhỏ
   // chỉ rộng 300px mà khung truyện rộng ~330–460 CSS px (×3 trên iPhone), phóng
   // lên là mờ — nên ảnh cuối cùng phải là bản gốc 900px.
-  const nho = coV("../assets/scene/nho/" + ten);
-  const goc = coV("../assets/scene/" + ten);
+  const nho = coV(taiSan("../assets/scene/nho/" + ten));
+  const goc = coV(taiSan("../assets/scene/" + ten));
   function khiHong() {
     if (img.getAttribute("src") !== goc) { img.src = goc; return; }   // thiếu bản nhỏ
     img.onerror = null;
@@ -3475,7 +3476,7 @@ function datAnhNho(img, ten, khiLoi) {
 function moAnhLon(nguon) {
   let src = (nguon && nguon.src) || document.getElementById("sceneImg").src;
   if (!src) return;
-  src = src.replace("/assets/scene/nho/", "/assets/scene/");
+  src = src.replace("/scene/nho/", "/scene/");
   document.getElementById("sceneLbImg").src = src;
   document.getElementById("sceneLb").classList.add("on");
 }
@@ -3617,10 +3618,10 @@ function tlManTranTruyen(t, nav) {
   const canhDich = t.bac ? "Luyện Khí tầng " + esc(String(t.bac)) : "Tu sĩ";
   const laYeuThu = String(t.doi_thu || "").indexOf("yeu_thu") >= 0;
   const mpDichLbl = laYeuThu ? "Yêu Lực" : "Linh Lực";
-  const avtMc = "../assets/scene/nv_nguoi_choi_tran.png";
+  const avtMc = taiSan("../assets/scene/nv_nguoi_choi_tran.png");
   const avtDich = String(t.doi_thu || "").indexOf("han_lap") >= 0
-    ? "../assets/scene/nv_han_lap.jpg"
-    : "../assets/scene/nv_ta_tu_cam_dau.png";
+    ? taiSan("../assets/scene/nv_han_lap.jpg")
+    : taiSan("../assets/scene/nv_ta_tu_cam_dau.png");
 
   let danTran = "Lựa chọn chiêu thức cho <strong>Hiệp " + (t.hiep || 1) + "</strong>.";
   if (t.xong) {
@@ -3684,7 +3685,7 @@ function tlManTranTruyen(t, nav) {
       '</clipPath></defs></svg>' +
 
     '<div class="f-card mc"><div class="f-top">' +
-      '<div class="f-ava"><img src="' + avtMc + '" onerror="this.src=\'../assets/scene/nv_han_lap.jpg\'" alt="' + tenMc + '" /></div>' +
+      '<div class="f-ava"><img src="' + avtMc + '" onerror="this.src=taiSan(\'../assets/scene/nv_han_lap.jpg\')" alt="' + tenMc + '" /></div>' +
       '<div class="f-meta"><div class="f-name">' + tenMc + '</div><span class="f-realm">' + canhMc + '</span></div>' +
     '</div><div class="f-bars">' +
       '<div class="b-row"><div class="b-lbl"><span>Sinh Lực</span><span>' + (t.hp_minh || 0) + '/' + (t.max_minh || 0) + '</span></div>' +
@@ -3698,7 +3699,7 @@ function tlManTranTruyen(t, nav) {
     '<div class="round-seal">Hiệp ' + (t.hiep || 1) + '</div>' +
 
     '<div class="f-card en"><div class="f-top">' +
-      '<div class="f-ava"><img src="' + avtDich + '" onerror="this.src=\'../assets/scene/nv_ta_tu_cam_dau.png\'" alt="' + tenDich + '" /></div>' +
+      '<div class="f-ava"><img src="' + avtDich + '" onerror="this.src=taiSan(\'../assets/scene/nv_ta_tu_cam_dau.png\')" alt="' + tenDich + '" /></div>' +
       '<div class="f-meta"><div class="f-name">' + tenDich + '</div><span class="f-realm">' + canhDich + '</span></div>' +
     '</div><div class="f-bars">' +
       '<div class="b-row"><div class="b-lbl"><span>Sinh Lực</span><span>' + (t.hp_dich || 0) + '/' + (t.max_dich || 0) + '</span></div>' +
@@ -3713,11 +3714,11 @@ function tlManTranTruyen(t, nav) {
 
     '<div class="sprite mc" id="tlSpriteMc">' +
       '<div class="dmg-float ' + floatMc.cls + (floatMc.html ? " pop" : "") + '">' + floatMc.html + '</div>' +
-      '<img src="../assets/scene/nv_nguoi_choi_san.png" alt="' + tenMc + '" />' +
+      '<img src="' + taiSan("../assets/scene/nv_nguoi_choi_san.png") + '" alt="' + tenMc + '" />' +
     '</div>' +
     '<div class="sprite en" id="tlSpriteEn">' +
       '<div class="dmg-float ' + floatEn.cls + (floatEn.html ? " pop" : "") + '">' + floatEn.html + '</div>' +
-      '<img src="../assets/scene/nv_ta_tu_san.png" alt="' + tenDich + '" />' +
+      '<img src="' + taiSan("../assets/scene/nv_ta_tu_san.png") + '" alt="' + tenDich + '" />' +
     '</div>' +
 
     trayHtml +
@@ -4335,7 +4336,7 @@ function anhXuatThan(ma) {
     const ch = Engine.load_chuong(1);
     const d = id && ch && ch._theo_id ? ch._theo_id[id] : null;
     const a = d && d.hinh_anh && d.hinh_anh.anh;
-    return a ? "../assets/scene/" + a : "";
+    return a ? taiSan("../assets/scene/" + a) : "";
   } catch (e) { return ""; }
 }
 

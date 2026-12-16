@@ -6,6 +6,45 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-16 · Chuẩn bị chuyển tài nguyên nặng sang Hugging Face Dataset
+
+Đo trước khi làm: repo 90 MB (`.git` 77 MB pack), `docs/` 55 MB, riêng
+`docs/assets/` **46,9 MB / 230 tệp** (scene 18 MB, video 22 MB, am 4,8 MB,
+ui 1,4 MB, bia.jpg 2,2 MB). Chưa gần trần 1 GB, nhưng mỗi lần deploy Pages phải
+đăng lại cả 55 MB nên chậm — đó mới là cái đáng sửa.
+
+Đã dựng đường dẫn tài nguyên dùng chung, một chỗ duy nhất:
+
+- `docs/assets/tai-san.js`: `window.TAI_SAN_GOC` + `taiSan("..\/assets/…")`.
+  Gốc rỗng thì trả nguyên đường dẫn cũ, nên chưa đổi gì trên trang đang chạy.
+- `game/tai_san.py`: đọc lại đúng dòng đó cho các trang sinh tự động.
+- Đã nối vào `docs/game/play.html` (ảnh cảnh, ảnh nhân vật, tiếng cảnh, video
+  intro + poster), Xưởng ảnh, Xưởng âm thanh, Xưởng video.
+- `tools/day_len_hf.py`: đẩy `scene/ ui/ video/ am/ library/ bia.jpg` lên Dataset
+  giữ nguyên cấu trúc; `--thu` chỉ liệt kê (230 tệp, 46,9 MB); `--goc <url>` ghi
+  địa chỉ gốc; sau khi đẩy thì tự kiểm `resolve/main` (mã trả về, content-type,
+  CORS, Range) và tự ghi gốc. Token chỉ đọc từ `HF_TOKEN`, không nằm trong repo.
+
+Giữ cục bộ (cố ý): `docs/assets/ui/`, `bia.jpg`, `video/v14_nen_tieu_de.jpg` —
+ba thứ này nằm trong CSS `url()`, không đổi được bằng JS; `am/danh-sach.json` và
+`anh-phien-ban.json` cũng để cục bộ vì là danh mục nhỏ, phải tươi.
+
+Đo: dựng một gốc giả (máy chủ nội bộ có CORS, phục vụ `docs/assets`), đặt
+`TAI_SAN_GOC` vào đó rồi mở `game/play.html` trong Chromium: ảnh cảnh tải được
+(300 px), `fetch` tiếng trả 200 đủ 120 729 byte, 0 lỗi JS; ba trang Xưởng sinh ra
+70 + 15 + 8 chỗ trỏ về gốc giả, không còn đường dẫn `../assets/scene|video|am`
+nào sót. Trả gốc về rỗng thì trang sinh lại **giống hệt** bản cũ (không đổi gì).
+
+Test: `_test_api.py` **584 đạt / 17 hỏng** (đúng 17 lỗi cân bằng có sẵn),
+`_test_engine.js` **321/14** (y như trước khi sửa), `dong_bo_du_lieu.py --check`
+báo đồng bộ. Hai test soi `play.html` được cập nhật theo dạng mới
+(`coV(taiSan(...))`), vẫn giữ ý cũ: ảnh cuối cùng phải là bản gốc 900 px.
+
+**Chưa làm được**: chưa có tên tài khoản HF và token Write (đề bài để chỗ trống),
+nên chưa đẩy, chưa kiểm CORS/Range thật, và **chưa xoá tệp nặng** khỏi `docs/`.
+Xoá tệp khỏi cây làm việc không thu nhỏ `.git` (77 MB pack) — muốn nhỏ thật thì
+phải viết lại lịch sử, việc đó phải hỏi trước.
+
 ## 2026-12-15 · Gửi 242 KB báo lỗi: bot chạy xong, Pages deploy hỏng
 
 Người dùng gửi `Ancient-Courtyard-Approved-Final-10s.mp3` (242 KB) cho

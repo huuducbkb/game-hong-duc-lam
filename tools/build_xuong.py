@@ -16,6 +16,10 @@ import os
 import sys
 import urllib.parse
 
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parent.parent / "game"))
+from tai_san import duong as duong_tai_san  # gốc tài nguyên nặng
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
@@ -165,14 +169,15 @@ def _the_mau(a: dict) -> str:
     co = co_anh(a)
     k, sid = a["key"], "mau-" + a["key"]
     ten = TS.ANH_MAU_TEN.get(a["key"], ten_sach(a))
-    anh = (f'<img class="mau-anh" src="../assets/scene/{a["file"]}" alt="{H.escape(ten)}" loading="lazy">'
+    duong = duong_tai_san("scene/" + a["file"])
+    anh = (f'<img class="mau-anh" src="{duong}" alt="{H.escape(ten)}" loading="lazy">'
            if co else '<div class="mau-anh thieu-anh">chưa có ảnh</div>')
     return f"""
 <article class="mau-the{' thieu' if not co else ''}">
   {anh}
   <div class="mau-than">
     <b>{H.escape(ten)}</b> <span class="muted">{a['file']}</span>
-    <a class="dl" href="../assets/scene/{a['file']}" download="{a['file']}">⬇️ Tải ảnh</a>
+    <a class="dl" href="{duong}" download="{a['file']}">⬇️ Tải ảnh</a>
     <details class="gop">
       <summary>📋 Prompt vẽ lại ảnh mẫu này</summary>
       <textarea readonly rows="7" id="m-{k}" onclick="this.select()">{H.escape(a['prompt'])}</textarea>

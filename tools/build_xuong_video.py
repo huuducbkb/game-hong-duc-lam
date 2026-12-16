@@ -17,6 +17,10 @@ import html as H
 import os
 import sys
 
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parent.parent / "game"))
+from tai_san import duong as duong_tai_san  # gốc tài nguyên nặng
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -55,7 +59,7 @@ def _the_canh(c: dict) -> str:
     aid = sid + "-a"
     nhan = ("<span class='badge chac'>✅ đã có</span>" if co
             else "<span class='badge thieu'>⬜ còn thiếu</span>")
-    anh = (f'<img class="xem" src="../assets/video/{c["file"]}" alt="" loading="lazy">'
+    anh = (f'<img class="xem" src="{duong_tai_san("video/" + c["file"])}" alt="" loading="lazy">'
            if co else "")
     chu = (f'<div class="chu"><span class="k">chữ trên hình</span> {H.escape(c["chu"])}</div>'
            if c.get("chu") else '<div class="chu"><span class="k">chữ trên hình</span> —</div>')
@@ -193,7 +197,7 @@ def _up_video() -> str:
     if co:
         mb = os.path.getsize(INTRO_MP4) / 1024 / 1024
         hien_tai = (f'<div class="phim-xem"><video controls playsinline preload="metadata" '
-                    f'src="../assets/video/intro.mp4"></video></div>'
+                    f'src="{duong_tai_san("video/intro.mp4")}"></video></div>'
                     f'<p class="mota">Đang phát bản <b>{mb:.1f} MB</b> ở đầu game. '
                     f'Chọn video mới để thay.</p>')
     else:
