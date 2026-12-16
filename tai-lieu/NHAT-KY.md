@@ -6,6 +6,24 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-16 (tiếp 2) · Thêm workflow đẩy tài nguyên; secret vẫn thiếu
+
+`.github/workflows/day-hf.yml` (chạy tay, `workflow_dispatch`): kiểm secret →
+đẩy Dataset → kiểm `resolve/main` → ghi gốc vào `tai-san.js` → sinh lại ba trang
+Xưởng → commit. Không xoá tài nguyên khỏi repo.
+
+Chạy thử một lượt để dò secret: dừng ngay ở bước "Kiểm secret" — **repo GitHub
+cũng chưa có `HF_TOKEN`**, không chỉ máy này. Nên cả hai đường đều chưa đẩy được.
+
+`tools/day_len_hf.py`: thêm `--chi` (chỉ đẩy `am`, `scene/nho`, `video`…) để bot
+chỉ đẩy phần mới, và ghi `docs/assets/tai-san-co-gi.json` làm danh mục tệp đã có
+trên kho (bước sau, khi xoá media khỏi repo, Xưởng phải dựa vào danh mục này chứ
+không dựa vào tệp cục bộ nữa).
+
+Còn tồn: workflow "Kiểm thử" đang đỏ từ trước (f2f1419, beeccc0, 7a10ab0…), do
+14 bài engine + 17 bài API hỏng — toàn bài cân bằng/số liệu, không liên quan tài
+nguyên. Trang live: `/`, `/game/play.html`, ba Xưởng, `/assets/tai-san.js` đều 200.
+
 ## 2026-12-16 (tiếp) · Xoá `docs/play.html` bản cũ; token HF chưa vào được máy
 
 `docs/play.html` (227 KB) là bản game cũ, không còn ai trỏ tới: trang chủ chuyển

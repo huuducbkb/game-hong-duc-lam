@@ -13,8 +13,9 @@
 - [x] Đo bằng gốc giả có CORS: ảnh + tiếng tải được, 0 lỗi JS; trả gốc rỗng thì
       trang sinh giống hệt bản cũ. Test không hỏng thêm (584/17, 321/14).
 - [x] Xoá `docs/play.html` bản cũ (227 KB, không ai trỏ tới).
-- [ ] **Chờ**: secret `HF_TOKEN` chưa vào được máy (biến rỗng; secret cũ vẫn vào
-      bình thường) — cần thêm lại, hoặc thêm làm secret của repo GitHub.
+- [x] Workflow `day-hf.yml` đẩy tay + `--chi` + danh mục `tai-san-co-gi.json`.
+- [ ] **Chờ**: `HF_TOKEN` chưa có ở **cả hai** chỗ — máy này (biến rỗng, secret
+      cũ vẫn vào bình thường) và secret của repo (workflow dừng ở bước kiểm).
 - [ ] Đẩy thật, kiểm CORS/Range trên link thật (nhất là Safari iOS với mp3/mp4).
 - [ ] Xoá tệp nặng khỏi `docs/assets/` sau khi link chạy ổn; đổi các test đang soi
       tệp cục bộ sang soi danh mục.
