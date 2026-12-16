@@ -1,6 +1,6 @@
 {
  "goc": "https://huggingface.co/datasets/namvung777/hong-duc-tu-tien-assets/resolve/main/",
- "cap_nhat": "2026-12-16T09:50:48Z",
+ "cap_nhat": "2026-12-16T09:53:45Z",
  "tep": [
   "am/binh_minh_ngoc_cot.mp3",
   "am/c2_p01_roi_mon.mp3",
@@ -231,6 +231,23 @@
   "video/v11_van_kiem.jpg",
   "video/v12_chay.jpg",
   "video/v13_han_lap.jpg",
-  "video/v14_nen_tieu_de.jpg"
+  "video/v14_nen_tieu_de.jpg",
+  "video/video_tam/intro-poster.jpg",
+  "video/video_tam/intro.mp4",
+  "video/video_tam/v01_pham_nhan.jpg",
+  "video/video_tam/v02_nguoc_nhin.jpg",
+  "video/video_tam/v03_do_thi_tan.jpg",
+  "video/video_tam/v04_thuc_tinh.jpg",
+  "video/video_tam/v05_tien_gioi.jpg",
+  "video/video_tam/v06_tong_mon.jpg",
+  "video/video_tam/v07_tu_luyen.jpg",
+  "video/video_tam/v08_dot_pha.jpg",
+  "video/video_tam/v09_ngoc_cot.jpg",
+  "video/video_tam/v10_yeu_thu.jpg",
+  "video/video_tam/v11_van_kiem.jpg",
+  "video/video_tam/v12_chay.jpg",
+  "video/video_tam/v13_han_lap.jpg",
+  "video/video_tam/v14_nen_tieu_de.jpg",
+  "video/xem-truoc.mp4"
  ]
 }
