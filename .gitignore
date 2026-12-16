@@ -54,3 +54,6 @@ docs/assets/scene/*
 docs/assets/video/*
 !docs/assets/video/.gitkeep
 docs/assets/am/*.mp3
+# Bản sao chờ đẩy kho ở gốc repo (xu_ly_am.py ghi cả hai nơi). Pages chỉ phục vụ
+# docs/, thư mục này không lên trang — đừng để git nuốt mp3 vào lịch sử.
+assets/am/*
