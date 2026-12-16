@@ -6,6 +6,33 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-16 (tiếp 8) · Tệp kẹt 30 phút: workflow chết ở bước đẩy kho
+
+Người dùng gửi `c2_p02b_binh_minh` lúc 15:08, đợi 30 phút không thấy lên. Hai lượt
+chạy `xuong-am` (15:08) đều đỏ, cùng một bước: **Đẩy tài nguyên mới lên Hugging Face**.
+Hai lỗi chồng nhau trong workflow:
+
+1. `HF_TOKEN: ${ secrets.HF_TOKEN }` — **một ngoặc** thay vì `${{ }}`. GitHub không
+   hiểu biểu thức nên truyền nguyên chuỗi `${ secrets.HF_TOKEN }` làm token; phép
+   kiểm `-z` thấy "có" nên vượt qua, tới lúc xác thực mới hỏng.
+2. Thiếu `pip install huggingface_hub` → `day_len_hf.py` chết ngay
+   `ModuleNotFoundError`, chưa kịp gọi mạng.
+
+Hậu quả: bot xử lý xong, ghi danh mục, nhưng chết trước bước đẩy kho nên không
+commit gì; tệp nằm lại ở nhánh tạm `kho-tam-mxq9mhsp-z7cv`.
+
+Đã sửa và chạy lại: dựng nhánh `kho-tam-lai-binh-minh` từ `main` (bản workflow đã
+sửa) chứa đúng tệp kẹt, đẩy lên → bot chạy xanh tới hết, tệp lên kho
+(`am/c2_p02b_binh_minh.mp3`, 200), commit `ae48346` cập nhật `danh-sach.json` (48
+mục) + `tai-san-co-gi.json` (49 tệp tiếng) + sinh lại trang. Trang live: 45 thẻ
+"đã có", cả 45 phát từ kho. Đã xoá 3 nhánh tạm.
+
+Lỗi thứ ba phát hiện thêm: `xu_ly_am.py` ghi bản đã xử lý ra **cả** `assets/am/` ở
+gốc repo, thư mục này chưa bị ignore nên bước Commit của bot nuốt mp3 vào lịch sử
+(4 tệp). Đã thêm `assets/am/*` vào `.gitignore` và bỏ theo dõi.
+
+`ghep-video.yml` có y nguyên lỗi token + thiếu thư viện → sửa luôn.
+
 ## 2026-12-16 (tiếp 7) · Xưởng âm thanh: 44 thẻ "đã có" phát ra lỗi 404
 
 Người dùng báo: tiếng đã úp trong Xưởng âm thanh lại báo lỗi. Truy ra: trang sinh
