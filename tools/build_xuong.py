@@ -18,7 +18,7 @@ import urllib.parse
 
 import sys as _sys, pathlib as _pathlib
 _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parent.parent / "game"))
-from tai_san import duong as duong_tai_san  # gốc tài nguyên nặng
+from tai_san import co_gi, duong as duong_tai_san  # gốc tài nguyên nặng
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -38,8 +38,7 @@ TEN_TXT_GOP = {
 
 
 def co_anh(a: dict) -> bool:
-    return os.path.isfile(os.path.join(TS.SCENE_DIR, a["file"])) or \
-        os.path.isfile(os.path.join(TS.UI_DIR, a["file"]))
+    return co_gi("scene/" + a["file"]) or co_gi("ui/" + a["file"])
 
 
 def _the_anh(a: dict) -> str:

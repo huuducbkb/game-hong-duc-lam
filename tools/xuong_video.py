@@ -12,10 +12,14 @@ from __future__ import annotations
 
 import os
 import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CANON_FILE = os.path.join(ROOT, "tai-lieu", "CANON-NHAN-VAT-DO-VAT.md")
 VIDEO_DIR = os.path.join(ROOT, "docs", "assets", "video")
+
+sys.path.insert(0, os.path.join(ROOT, "game"))
+from tai_san import co_gi as CO_GI  # noqa: E402 - tệp cục bộ hoặc đã có trên kho
 TI_LE = "9:16 dọc (1080×1920)"
 TI_LE_EN = "9:16 vertical (1080×1920)"
 KHUNG = (1080, 1920)
@@ -518,7 +522,7 @@ def canh_cua_phan(ma_phan: str) -> list:
 
 
 def da_co(c: dict) -> bool:
-    return os.path.isfile(os.path.join(VIDEO_DIR, c["file"]))
+    return CO_GI("video/" + c["file"])
 
 
 def so_da_co() -> int:

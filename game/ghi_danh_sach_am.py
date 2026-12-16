@@ -55,8 +55,25 @@ def quet(thu_muc):
     return ra
 
 
+def giu_ban_cu(ds: dict) -> dict:
+    """Giữ mục của tệp không còn cục bộ nhưng đã có trên kho (Hugging Face).
+
+    Sau khi tài nguyên chuyển sang kho, máy chỉ còn tệp vừa nhận; quét trơn sẽ
+    xoá sạch danh sách. Mục cũ đã có `v` (mã băm) nên vẫn dùng làm ?v= được.
+    """
+    p = os.path.join(GOC, "docs", "assets", "am", "danh-sach.json")
+    try:
+        with io.open(p, encoding="utf-8") as f:
+            cu = json.load(f)
+    except (OSError, ValueError):
+        return ds
+    if not isinstance(cu, dict):
+        return ds
+    return {**{k: v for k, v in cu.items() if k not in ds}, **ds}
+
+
 if __name__ == "__main__":
-    ds = quet(os.path.join(GOC, "docs", "assets", "am"))
+    ds = giu_ban_cu(quet(os.path.join(GOC, "docs", "assets", "am")))
     chu = json.dumps(ds, ensure_ascii=False, indent=2, sort_keys=True)
     for d in DS:
         p = os.path.join(GOC, d, "danh-sach.json")

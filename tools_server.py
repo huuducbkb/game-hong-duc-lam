@@ -24,6 +24,12 @@ try:
 except Exception:
     NEN = None
 ENV_PATH = f"{ROOT}/.env"
+try:
+    from game.tai_san import co_gi as CO_GI  # tệp cục bộ hoặc đã có trên kho
+except Exception:  # noqa: BLE001 - thiếu module thì chỉ xét tệp cục bộ
+    def CO_GI(ten: str) -> bool:
+        return os.path.isfile(f"{ROOT}/docs/assets/{ten}")
+
 UI_DIR = f"{ROOT}/docs/assets/ui"
 SCENE_DIR = f"{ROOT}/docs/assets/scene"
 FIELDS = ["OPENROUTER_API_KEY", "geminikey", "geminikey1", "geminikey2", "geminikey3"]
@@ -790,7 +796,7 @@ def build_thu_vien_html() -> str:
         a = theo_key.get(k)
         if not a:
             continue
-        co = os.path.isfile(f'{SCENE_DIR}/{a["file"]}')
+        co = CO_GI("scene/" + a["file"])
         nhan = ANH_MAU_TEN.get(k, k)
         nhan_file = ("<span class='badge chac'>đã có</span>" if co
                      else "<span class='badge'>chưa có</span>")

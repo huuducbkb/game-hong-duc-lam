@@ -29,7 +29,7 @@ import xuong_video as V  # noqa: E402
 
 REPO = "huuducbkb/game-hong-duc-lam"
 OUT = os.path.join(ROOT, "docs", "xuong-video", "index.html")
-XEM_TRUOC = os.path.join(ROOT, "docs", "xuong-video", "xem-truoc.mp4")
+XEM_TRUOC = os.path.join(ROOT, "docs", "assets", "video", "xem-truoc.mp4")
 INTRO_MP4 = os.path.join(ROOT, "docs", "assets", "video", "intro.mp4")
 
 
@@ -181,11 +181,11 @@ def _xem_truoc() -> str:
   và có nhạc.</p>
   <video controls playsinline preload="metadata" width="100%"
          style="border-radius:10px;border:1px solid var(--line);display:block;background:#000">
-    <source src="xem-truoc.mp4" type="video/mp4">
-    Trình duyệt không phát được video. <a href="xem-truoc.mp4">Tải về</a>.
+    <source src="{duong_tai_san("video/xem-truoc.mp4")}" type="video/mp4">
+    Trình duyệt không phát được video. <a href="{duong_tai_san("video/xem-truoc.mp4")}">Tải về</a>.
   </video>
   <div class="row">
-    <a class="dl" href="xem-truoc.mp4" download>⬇️ Tải video xem trước</a>
+    <a class="dl" href="{duong_tai_san("video/xem-truoc.mp4")}" download>⬇️ Tải video xem trước</a>
   </div>
 </div>
 """
