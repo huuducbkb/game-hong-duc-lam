@@ -1,0 +1,81 @@
+name: Đẩy tài nguyên lên Hugging Face
+
+# Đẩy ảnh cảnh / video / tiếng / ui / thư viện lên Dataset rồi ghi địa chỉ gốc
+# vào docs/assets/tai-san.js. Chạy tay, không tự chạy theo lịch.
+#
+# Cần secret HF_TOKEN (Settings → Secrets and variables → Actions), quyền Write.
+# Tài nguyên KHÔNG bị xoá khỏi repo ở đây; xoá là việc riêng, phải xem trang
+# chạy được với gốc mới trước đã.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tai_khoan:
+        description: "Tài khoản Hugging Face"
+        required: true
+        default: "namvung777"
+      chi:
+        description: "Chỉ đẩy thư mục này (để trống = đẩy hết)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: day-hf
+  cancel-in-progress: false
+
+jobs:
+  day:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Kiểm secret
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -z "$HF_TOKEN" ]; then
+            echo "::error::Thiếu secret HF_TOKEN. Vào Settings → Secrets and variables → Actions → New repository secret, tên HF_TOKEN, giá trị là token Write của Hugging Face."
+            exit 1
+          fi
+          echo "có token (${#HF_TOKEN} ký tự)"
+
+      - name: Cài thư viện
+        run: pip install --quiet huggingface_hub
+
+      - name: Đẩy lên Dataset
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          CHI=""
+          if [ -n "${{ inputs.chi }}" ]; then CHI="--chi ${{ inputs.chi }}"; fi
+          python3 tools/day_len_hf.py --tai-khoan "${{ inputs.tai_khoan }}" $CHI
+
+      - name: Sinh lại ba trang Xưởng theo gốc mới
+        run: |
+          python3 tools/build_xuong.py
+          python3 game/tao_xuong_am.py
+          python3 tools/build_xuong_video.py
+
+      - name: Commit
+        run: |
+          git config user.name "day-hf-bot"
+          git config user.email "day-hf-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Không có thay đổi."
+            exit 0
+          fi
+          GOC=$(python3 -c "import sys;sys.path.insert(0,'game');import tai_san;print(tai_san.goc() or '(cục bộ)')")
+          git commit -q -m "Tài nguyên: trỏ gốc sang Hugging Face ${GOC}"
+          for lan in 1 2 3; do
+            if git push; then exit 0; fi
+            git pull --rebase --autostash origin main || true
+            sleep $((lan * 5))
+          done
+          echo "::error::Không push được sau 3 lượt."
+          exit 1

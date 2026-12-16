@@ -29,21 +29,49 @@ TEP_LE = ["bia.jpg"]
 MAU_KIEM = ["scene/bc_c2_p01_roi_mon.jpg", "video/intro.mp4", "am/c2_p01_roi_mon.mp3"]
 
 
-def thu_thap() -> list[tuple[Path, str]]:
-    """(đường dẫn trên đĩa, đường dẫn trong kho) cho mọi tệp cần đẩy."""
+def thu_thap(chi: str = "") -> list[tuple[Path, str]]:
+    """(đường dẫn trên đĩa, đường dẫn trong kho) cho mọi tệp cần đẩy.
+
+    `chi` = "am" hay "scene/nho" thì chỉ lấy phần đó (bot chỉ có tệp mới).
+    """
     ra: list[tuple[Path, str]] = []
     for ten in THU_MUC:
+        if chi and not (ten == chi or chi.startswith(ten + "/") or ten.startswith(chi + "/")):
+            continue
         d = ASSETS / ten
         if not d.is_dir():
             continue
         for p in sorted(d.rglob("*")):
-            if p.is_file():
+            if p.is_file() and not p.name.startswith("."):
                 ra.append((p, p.relative_to(ASSETS).as_posix()))
     for ten in TEP_LE:
+        if chi and chi not in ten:
+            continue
         p = ASSETS / ten
         if p.is_file():
             ra.append((p, ten))
     return ra
+
+
+def ghi_danh_muc(ds: list[tuple[Path, str]], url: str) -> None:
+    """Danh mục tệp đã có trên kho — để bot và test biết tệp nào không còn cục bộ."""
+    import json
+    import time
+
+    p = ASSETS / "tai-san-co-gi.json"
+    cu: list[str] = []
+    if p.is_file():
+        try:
+            cu = json.loads(p.read_text(encoding="utf-8")).get("tep", [])
+        except ValueError:
+            cu = []
+    tep = sorted(set(cu) | {ten for _, ten in ds})
+    p.write_text(json.dumps({
+        "goc": url,
+        "cap_nhat": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "tep": tep,
+    }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"đã ghi danh mục {p.name}: {len(tep)} tệp")
 
 
 def goc_url(tai_khoan: str, dataset: str) -> str:
@@ -85,11 +113,13 @@ def main() -> int:
     ap.add_argument("--token", default=os.environ.get("HF_TOKEN", ""),
                     help="token quyền Write; mặc định lấy từ HF_TOKEN")
     ap.add_argument("--thu", action="store_true", help="chỉ liệt kê, không đẩy")
+    ap.add_argument("--chi", default="",
+                    help="chỉ đẩy một phần, vd: am · scene/nho · video")
     ap.add_argument("--goc", default=None,
                     help="ghi địa chỉ gốc vào docs/assets/tai-san.js (rỗng = cục bộ)")
     a = ap.parse_args()
 
-    ds = thu_thap()
+    ds = thu_thap(a.chi)
     tong = sum(p.stat().st_size for p, _ in ds)
     print(f"{len(ds)} tệp, {tong / 1048576:.1f} MB")
 
@@ -117,6 +147,9 @@ def main() -> int:
     print(f"kho: {a.tai_khoan}/{a.dataset}")
 
     for ten in THU_MUC:
+        if a.chi and not (ten == a.chi or a.chi.startswith(ten + "/")
+                          or ten.startswith(a.chi + "/")):
+            continue
         d = ASSETS / ten
         if not d.is_dir():
             continue
@@ -128,6 +161,8 @@ def main() -> int:
             commit_message=f"tài nguyên {ten}/ từ game-hong-duc-lam",
         )
     for ten in TEP_LE:
+        if a.chi and a.chi not in ten:
+            continue
         p = ASSETS / ten
         if p.is_file():
             print(f"đẩy {ten} …")
@@ -136,6 +171,8 @@ def main() -> int:
                             commit_message=f"tài nguyên {ten}")
 
     url = goc_url(a.tai_khoan, a.dataset)
+    if not a.chi:
+        ghi_danh_muc(ds, url)
     print("kiểm link trực tiếp:")
     kiem_link(url)
     if a.goc is None:
