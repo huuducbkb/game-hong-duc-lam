@@ -24,11 +24,10 @@
 - [x] **Đã chốt 2026-12-16**: đả tọa 10 tu vi/ngày với linh căn khởi đầu →
       Luyện Khí 1→6 đúng 3 349 ngày (~9,3 năm, trong khung 8–10 năm). Thưởng săn
       giữ nguyên; đã bỏ trần 60 ngày nên không cần săn thuần lên tầng.
-- [ ] Đẩy thật, kiểm CORS/Range trên link thật (nhất là Safari iOS với mp3/mp4).
-- [ ] Xoá tệp nặng khỏi `docs/assets/` sau khi link chạy ổn; đổi các test đang soi
-      tệp cục bộ sang soi danh mục.
-- [ ] Bot (Xưởng ảnh/âm thanh/video) hiện commit media vào `docs/` — phải đổi sang
-      đẩy lên HF, nếu không mỗi lần nhận tệp lại nặng thêm.
+- [x] Đẩy thật, kiểm CORS/Range trên link thật (247/247 tệp trả 206; Safari iOS
+      phát được mp4 H.264 và mp3).
+- [x] Xoá tệp nặng khỏi `docs/assets/` sau khi link chạy ổn; test đọc danh mục.
+- [x] Bot Xưởng không còn commit media vào `docs/` — đẩy lên HF trước khi commit.
 - [ ] Quyết định: có viết lại lịch sử git để `.git` nhỏ lại không (phải hỏi trước).
 
 ## ✅ XONG 2026-12-15 — Trang báo lỗi sau khi gửi file 242 KB
