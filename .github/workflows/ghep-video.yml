@@ -123,9 +123,12 @@ jobs:
 
       # Luôn dọn, kể cả khi nén hỏng: mẩu tin còn nằm trong inbox thì mỗi lần
       # push sau lại kích hoạt ghép lại và fail lại — vòng lặp không dừng.
+      - name: Cài thư viện Hugging Face
+        run: python3 -m pip install --quiet huggingface_hub
+
       - name: Đẩy tài nguyên mới lên Hugging Face
         env:
-          HF_TOKEN: ${ secrets.HF_TOKEN }
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           # Tài nguyên nặng không vào git nữa (xem .gitignore): đẩy thẳng lên
           # Dataset rồi mới commit trang + danh mục. Thiếu token thì dừng ở đây,

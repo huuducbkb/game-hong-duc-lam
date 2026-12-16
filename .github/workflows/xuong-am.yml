@@ -103,9 +103,14 @@ jobs:
           # vẫn ẩn. Sinh lại ở đây để trang khớp danh sách vừa ghi.
           python3 game/tao_xuong_am.py
 
+      # Thiếu bước này thì day_len_hf.py chết ngay: ModuleNotFoundError
+      # huggingface_hub — lỗi ngày 2026-12-16 làm 2 tệp kẹt 30 phút.
+      - name: Cài thư viện Hugging Face
+        run: python3 -m pip install --quiet huggingface_hub
+
       - name: Đẩy tài nguyên mới lên Hugging Face
         env:
-          HF_TOKEN: ${ secrets.HF_TOKEN }
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           # Tài nguyên nặng không vào git nữa (xem .gitignore): đẩy thẳng lên
           # Dataset rồi mới commit trang + danh mục. Thiếu token thì dừng ở đây,
