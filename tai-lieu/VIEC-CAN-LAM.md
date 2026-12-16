@@ -14,8 +14,13 @@
       trang sinh giống hệt bản cũ. Test không hỏng thêm (584/17, 321/14).
 - [x] Xoá `docs/play.html` bản cũ (227 KB, không ai trỏ tới).
 - [x] Workflow `day-hf.yml` đẩy tay + `--chi` + danh mục `tai-san-co-gi.json`.
-- [ ] **Chờ**: `HF_TOKEN` chưa có ở **cả hai** chỗ — máy này (biến rỗng, secret
-      cũ vẫn vào bình thường) và secret của repo (workflow dừng ở bước kiểm).
+- [x] Đẩy 231 tệp lên Hugging Face; kiểm 247/247 tệp trả 206, CORS `*`,
+      Range 206 — cả trong trình duyệt (ảnh, tiếng, 12/12 ảnh Xưởng).
+- [x] Xoá 222 tệp media khỏi `docs/` (55 MB → 5,6 MB); Xưởng và test đọc
+      danh mục `tai-san-co-gi.json` thay vì tệp cục bộ.
+- [x] Bot Xưởng đẩy thẳng lên kho (`--chi`) trước khi commit; thiếu token thì dừng.
+- [ ] 31 bài test cân bằng cũ (17 API + 14 engine) — sửa test theo số liệu mới,
+      KHÔNG sửa ngược thông số cân bằng của game.
 - [ ] Đẩy thật, kiểm CORS/Range trên link thật (nhất là Safari iOS với mp3/mp4).
 - [ ] Xoá tệp nặng khỏi `docs/assets/` sau khi link chạy ổn; đổi các test đang soi
       tệp cục bộ sang soi danh mục.

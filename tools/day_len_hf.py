@@ -171,8 +171,7 @@ def main() -> int:
                             commit_message=f"tài nguyên {ten}")
 
     url = goc_url(a.tai_khoan, a.dataset)
-    if not a.chi:
-        ghi_danh_muc(ds, url)
+    ghi_danh_muc(ds, url)
     print("kiểm link trực tiếp:")
     kiem_link(url)
     if a.goc is None:

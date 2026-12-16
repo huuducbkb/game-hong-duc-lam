@@ -123,6 +123,19 @@ jobs:
 
       # Luôn dọn, kể cả khi nén hỏng: mẩu tin còn nằm trong inbox thì mỗi lần
       # push sau lại kích hoạt ghép lại và fail lại — vòng lặp không dừng.
+      - name: Đẩy tài nguyên mới lên Hugging Face
+        env:
+          HF_TOKEN: ${ secrets.HF_TOKEN }
+        run: |
+          # Tài nguyên nặng không vào git nữa (xem .gitignore): đẩy thẳng lên
+          # Dataset rồi mới commit trang + danh mục. Thiếu token thì dừng ở đây,
+          # hộp nhận còn nguyên tệp để chạy lại.
+          if [ -z "$HF_TOKEN" ]; then
+            echo "::error::Thiếu secret HF_TOKEN — chưa đẩy được tài nguyên, giữ nguyên hộp nhận."
+            exit 1
+          fi
+          python3 tools/day_len_hf.py --tai-khoan namvung777 --chi video
+
       - name: Dọn mảnh trong inbox
         if: always() && steps.ghep.outputs.co == '1'
         run: git rm -q -r --ignore-unmatch xuong-video-inbox || true

@@ -10,9 +10,11 @@ try:
     import sys as _sys
     _sys.path.insert(0, GOC)
     from game import nen_anh as _NEN
+    from game import tai_san as _TSAN
     NEN_OK = _NEN.co_pillow()
 except Exception:
     NEN_OK = False
+    from game import tai_san as _TSAN
 
 def mk():
     return urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj.CookieJar()))
@@ -723,7 +725,10 @@ for _ma in _old_audio:
     _p = f"docs/assets/am/{_ma}.mp3"
     if os.path.exists(os.path.join(GOC, _p)):
         _tep_cu.append(_p)
-check("tệp ảnh/tiếng tán tu đã xoá hết", _tep_cu, [])
+_con_tren_kho = sorted(t for t in _TSAN.danh_muc()
+                       if any(t.split("/")[-1] == f"{k}.jpg" for k in _old_anh)
+                       or any(t.split("/")[-1] == f"{m}.mp3" for m in _old_audio))
+check("tệp ảnh/tiếng tán tu đã xoá hết (cả trên kho)", _tep_cu + _con_tren_kho, [])
 for _p in ("docs/xuong/index.html", "docs/xuong-am/index.html"):
     _txt = open(os.path.join(GOC, _p), encoding="utf-8").read().lower()
     check(f"{_p} không còn chữ tán tu", "tán tu" in _txt, False)
@@ -1676,13 +1681,21 @@ check("trang Xưởng đã dựng lại theo bản mới",
 
 print("\n=== BL. Ảnh nhỏ (nho/) khớp ảnh gốc + ?v= chống cache ===")
 import glob as _glob, subprocess as _sp
-_scene = sorted(os.path.basename(p) for p in _glob.glob(os.path.join(GOC, "docs/assets/scene/*"))
-                if os.path.isfile(p))
-_nho = sorted(os.listdir(os.path.join(GOC, "docs/assets/scene/nho")))
+# Tài nguyên nặng nằm trên Hugging Face; danh mục docs/assets/tai-san-co-gi.json
+# là nguồn sự thật về tệp nào có, không phải đĩa.
+_dm = _TSAN.danh_muc()
+_scene = sorted(t.split("/")[1] for t in _dm if t.startswith("scene/") and t.count("/") == 1)
+_nho = sorted(t.split("/")[2] for t in _dm if t.startswith("scene/nho/") and t.count("/") == 2)
 check("mỗi ảnh cảnh có đúng một ảnh nhỏ", _nho, _scene)
-_nang = [f for f in _nho if os.path.getsize(os.path.join(GOC, "docs/assets/scene/nho", f))
-         >= os.path.getsize(os.path.join(GOC, "docs/assets/scene", f))]
-check("ảnh nhỏ nào cũng nhẹ hơn ảnh gốc", _nang, [])
+_cuc_bo = [f for f in _nho
+           if os.path.isfile(os.path.join(GOC, "docs/assets/scene/nho", f))
+           and os.path.isfile(os.path.join(GOC, "docs/assets/scene", f))]
+if _cuc_bo:
+    _nang = [f for f in _cuc_bo if os.path.getsize(os.path.join(GOC, "docs/assets/scene/nho", f))
+             >= os.path.getsize(os.path.join(GOC, "docs/assets/scene", f))]
+    check("ảnh nhỏ nào cũng nhẹ hơn ảnh gốc", _nang, [])
+else:
+    bo_qua_do("ảnh nhỏ nhẹ hơn ảnh gốc")
 _pb = json.load(open(os.path.join(GOC, "docs/assets/anh-phien-ban.json"), encoding="utf-8"))
 check("có dấu phiên bản ảnh cho ?v=", isinstance(_pb.get("v"), str) and len(_pb["v"]) >= 8, True)
 check("dấu phiên bản ghi đủ ảnh gốc", sorted((_pb.get("nguon") or {}).keys()), _scene)
@@ -1737,8 +1750,7 @@ check("mọi cảnh Xưởng có prompt vẽ lại",
 # Ảnh khai trước rồi vẽ sau là quy ước của dự án: chỉ đỏ khi ảnh còn thiếu mà
 # Xưởng cũng không có cảnh nào để vẽ — lúc đó ô ảnh trống mà không ai biết vì sao.
 _chua_ve = sorted(_k for _k in _anh_dung
-                  if not any(os.path.exists(os.path.join(GOC, "docs/assets/scene", _k + _d))
-                             for _d in (".jpg", ".png")))
+                  if not any(_TSAN.co_gi("scene/" + _k + _d) for _d in (".jpg", ".png")))
 check("ảnh truyện khai mà chưa vẽ đều có cảnh chờ trong Xưởng",
       sorted(_k for _k in _chua_ve if _k not in _canh_xuong), [])
 if _chua_ve:

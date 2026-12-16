@@ -6,6 +6,51 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-16 (tiếp 3) · Tài nguyên nặng đã sang Hugging Face, docs/ còn 5,6 MB
+
+Đẩy xong: 231 tệp / 51,6 MB lên `namvung777/hong-duc-tu-tien-assets` (Dataset công
+khai). Gốc ghi trong `docs/assets/tai-san.js`:
+`https://huggingface.co/datasets/namvung777/hong-duc-tu-tien-assets/resolve/main/`.
+
+Kiểm link thật, không phải kiểm mẫu: **cả 247 tệp trong danh mục đều trả 206**
+(kèm `accept-ranges: bytes`), ba mẫu kiểm đủ kiểu nội dung — `image/jpeg`,
+`video/mp4`, `audio/mpeg`. Hugging Face trả 302 sang CDN `us.gcp.cdn.hf.co`; đầu
+cuối CDN gửi `access-control-allow-origin: *` nên `fetch()` từ trang GitHub Pages
+đọc được. Range 0-1023 trả đúng 1024 byte, `content-range: bytes 0-1023/14222573`
+— Safari iOS tua video được.
+
+Trong trình duyệt (Chromium headless, khung 390×844, tải từ gốc HF thật): ảnh cảnh
+300×400 nạp được, tiếng 200 / 120 729 byte, 12/12 ảnh lấy từ trang Xưởng nạp được,
+0 lỗi JS. Riêng `loadedmetadata` của video không bắn — vì Chromium mã nguồn mở
+không giải mã H.264 (tệp là `avc1`+`mp4a`); Safari giải mã sẵn, và Range đã kiểm
+riêng nên đây là giới hạn của Chromium, không phải của kho.
+
+Xoá khỏi repo: 222 tệp (scene 18 MB, video 22 MB, am 5 MB). `docs/` từ 55 MB còn
+**5,6 MB**. Giữ lại cục bộ: `ui/` 1,4 MB và `bia.jpg` 2,2 MB (CSS trỏ thẳng, để
+nguyên cho khỏi FOUC), `am/danh-sach.json`, `library/index.json`.
+
+Đổi theo để không phụ thuộc tệp cục bộ:
+- `game/tai_san.py`: `danh_muc()` + `co_gi()` — "có tệp" = có cục bộ HOẶC có
+  trong `docs/assets/tai-san-co-gi.json` (247 mục).
+- `tools_server.py`, `tools/xuong_video.py`, `tools/build_xuong.py`: ba Xưởng xét
+  `co_gi()` thay vì `os.path.isfile` — nếu không thì xoá media là cả ba báo thiếu.
+- `game/ghi_danh_sach_am.py`: giữ mục cũ trong `danh-sach.json` (đã có `v` để
+  chống cache) cho tệp không còn cục bộ.
+- `.gitignore`: chặn `scene/`, `video/`, `am/*.mp3` quay lại repo.
+- Bot Xưởng (`xuong-anh`, `xuong-am`, `nen-video`, `ghep-video`): thêm bước đẩy
+  `--chi` lên kho TRƯỚC khi dọn hộp nhận/commit; thiếu token thì dừng, hộp nhận
+  còn nguyên tệp. `docs/xuong-video/xem-truoc.mp4` (4,7 MB) dời vào
+  `assets/video/` và trỏ qua `duong_tai_san()`.
+- Test: danh sách ảnh/tiếng lấy từ danh mục thay vì `os.listdir` (bài "mỗi ảnh
+  cảnh có đúng một ảnh nhỏ", "ảnh tán tu đã xoá hết" — nay kiểm cả trên kho,
+  "ảnh khai mà chưa vẽ"). Bài so dung lượng ảnh nhỏ/ảnh gốc bỏ qua khi không còn
+  tệp cục bộ.
+
+Test sau khi xoá: `_test_api.py` **583 đạt, 17 hỏng** — đúng 17 bài cân bằng cũ
+(10 yêu thú, 3 tinh anh, 2 yêu vương, tầng 6, máu boss, luyện đan, rơi đồ, bạo
+kích) cộng bài bàn giao (sẽ xanh sau khi ghi nhật ký này). `_test_engine.js`
+321/14, không đổi.
+
 ## 2026-12-16 (tiếp 2) · Thêm workflow đẩy tài nguyên; secret vẫn thiếu
 
 `.github/workflows/day-hf.yml` (chạy tay, `workflow_dispatch`): kiểm secret →

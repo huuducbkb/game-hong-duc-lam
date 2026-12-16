@@ -103,6 +103,19 @@ jobs:
           # vẫn ẩn. Sinh lại ở đây để trang khớp danh sách vừa ghi.
           python3 game/tao_xuong_am.py
 
+      - name: Đẩy tài nguyên mới lên Hugging Face
+        env:
+          HF_TOKEN: ${ secrets.HF_TOKEN }
+        run: |
+          # Tài nguyên nặng không vào git nữa (xem .gitignore): đẩy thẳng lên
+          # Dataset rồi mới commit trang + danh mục. Thiếu token thì dừng ở đây,
+          # hộp nhận còn nguyên tệp để chạy lại.
+          if [ -z "$HF_TOKEN" ]; then
+            echo "::error::Thiếu secret HF_TOKEN — chưa đẩy được tài nguyên, giữ nguyên hộp nhận."
+            exit 1
+          fi
+          python3 tools/day_len_hf.py --tai-khoan namvung777 --chi am
+
       - name: Dọn hộp nhận
         env:
           INBOX: xuong-am-inbox

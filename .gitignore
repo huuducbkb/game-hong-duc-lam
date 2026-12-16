@@ -45,3 +45,12 @@ xuong-video-inbox/*
 
 # Nhánh tạm của Xưởng, checkout ra để đọc file người dùng gửi
 .kho-tam/
+
+# Tài nguyên nặng nằm trên Hugging Face Dataset, không đưa lại vào repo.
+# docs/assets/tai-san.js ghi địa chỉ gốc; tai-san-co-gi.json là danh mục tệp có trên kho.
+# Xưởng (bot) vẫn nhận tệp mới: đẩy thẳng lên kho rồi chỉ commit danh mục + trang.
+docs/assets/scene/*
+!docs/assets/scene/.gitkeep
+docs/assets/video/*
+!docs/assets/video/.gitkeep
+docs/assets/am/*.mp3
