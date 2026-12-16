@@ -1,12 +1,13 @@
 {
  "goc": "https://huggingface.co/datasets/namvung777/hong-duc-tu-tien-assets/resolve/main/",
- "cap_nhat": "2026-12-16T15:26:48Z",
+ "cap_nhat": "2026-12-16T15:36:14Z",
  "tep": [
   "am/binh_minh_ngoc_cot.mp3",
   "am/c2_p01_roi_mon.mp3",
   "am/c2_p02_mieu_hoang.mp3",
   "am/c2_p02a_song_tu.mp3",
   "am/c2_p02b_binh_minh.mp3",
+  "am/c2_p03_hem_nui.mp3",
   "am/cong_dong_doi_mat.mp3",
   "am/cong_dong_giau.mp3",
   "am/cong_dong_hung_ba.mp3",
