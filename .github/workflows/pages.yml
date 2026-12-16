@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.url.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Đồng bộ dữ liệu chương từ game/ sang docs/
@@ -32,5 +32,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: docs
+      # GitHub thỉnh thoảng trả "Fetching artifact metadata failed" ngay ở bước
+      # deploy (đã gặp 2 lần trong ngày 2026-12-16, phải dispatch lại tay). Thử
+      # lại một lần ngay trong cùng run thay vì bắt người dùng bấm re-run.
       - id: deployment
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Thử deploy lại (lỗi tạm của GitHub)
+        if: steps.deployment.outcome == 'failure'
+        id: deployment2
+        uses: actions/deploy-pages@v4
+      - name: Chốt URL trang
+        id: url
+        run: |
+          u="${{ steps.deployment2.outputs.page_url }}"
+          if [ -z "$u" ]; then u="${{ steps.deployment.outputs.page_url }}"; fi
+          echo "page_url=$u" >> "$GITHUB_OUTPUT"
