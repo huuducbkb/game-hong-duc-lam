@@ -3,7 +3,7 @@
 //   https://huggingface.co/datasets/<tài khoản>/hong-duc-tu-tien-assets/resolve/main/
 // tools/day_len_hf.py --goc <url> ghi đúng dòng dưới đây, các trang sinh ra
 // (Xưởng ảnh, Xưởng âm thanh, Xưởng video) đọc lại giá trị này lúc dựng trang.
-window.TAI_SAN_GOC = "";
+window.TAI_SAN_GOC = "https://huggingface.co/datasets/namvung777/hong-duc-tu-tien-assets/resolve/main/";
 
 // "../assets/scene/x.jpg" -> "<gốc>scene/x.jpg"; gốc rỗng thì giữ nguyên.
 // Nhận cả đường dẫn đã có gốc (gọi hai lần không sao).
