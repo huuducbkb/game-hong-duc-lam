@@ -38,6 +38,12 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
         continue-on-error: true
+      # Phải CHỜ mới thử lại: lỗi "Fetching artifact metadata failed" là do
+      # GitHub chưa kịp thấy artifact vừa upload (artifact có thật, hỏi API vẫn
+      # thấy). Thử lại ngay lập tức thì hỏng y như lần đầu.
+      - name: Chờ GitHub ổn định rồi thử deploy lại
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 45
       - name: Thử deploy lại (lỗi tạm của GitHub)
         if: steps.deployment.outcome == 'failure'
         id: deployment2
