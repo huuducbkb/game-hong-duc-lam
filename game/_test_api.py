@@ -710,6 +710,18 @@ check("thẻ cảnh nào cũng có ô chọn file gửi",
       [i + 1 for i, t in enumerate(_the) if "data-chon" not in t], [])
 check("ô chọn file nằm trong vùng chạm .tha-am",
       [i + 1 for i, t in enumerate(_the) if 'class="tha-am"' not in t], [])
+# 2026-12-16: tiếng đã chuyển lên kho nhưng trang vẫn ghép `../assets/am/<file>`
+# lúc chạy → 44 thẻ "đã có" phát ra lỗi 404. Trang phải nạp tai-san.js và lấy
+# đường dẫn qua danh mục, không tự ghép vào assets/am/ nữa.
+check("Xưởng âm thanh nạp tai-san.js", "assets/tai-san.js" in _xuong, True)
+check("Xưởng âm thanh phát tiếng qua danh mục, không ghép tay assets/am",
+      "function duongAm(" in _xuong and "new URL('../' + AM_DIR" not in _xuong, True)
+check("Xưởng âm thanh đọc danh-sach.json để biết cảnh nào có tiếng",
+      "danh-sach.json" in _xuong, True)
+_video_xuong = open(os.path.join(GOC, "docs/xuong-video/index.html"),
+                    encoding="utf-8").read()
+check("Xưởng video không trỏ tệp cục bộ",
+      re.findall(r'src="(?:\.\./)?assets/(?:video|scene)/', _video_xuong), [])
 check("prompt tiếng mở bằng số giây như Chương 1",
       [k for k, v in _P.PROMPT.items() if not re.match(r"^\d+-second", v)], [])
 check("prompt tiếng cảnh có thoại đều có câu 「」",

@@ -4508,7 +4508,7 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
 
 <footer>
   Trang này sinh tự động từ <code>game/du_lieu_am.py</code>.<br>
-  Bản sinh từ nguồn cập nhật <b>16/12/2026 10:04</b> — nếu thấy ngày cũ hơn bản mới nhất
+  Bản sinh từ nguồn cập nhật <b>16/12/2026 12:52</b> — nếu thấy ngày cũ hơn bản mới nhất
   thì Safari đang giữ bản trong bộ nhớ đệm, mở lại kèm <code>?v=2</code>.<br>
   Tiếng do AI tạo (OpenHands) soạn prompt; bản ghi là do anh tạo và tải lên.<br>
   Nén mp3 trong trình duyệt dùng <a href="lamejs.NOTICE.txt">lamejs</a> (LAME, LGPL-3.0).
@@ -4520,6 +4520,7 @@ footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   <div class="chu" id="xem-anh-chu"></div>
 </div>
 
+<script src="../assets/tai-san.js"></script>
 <script src="../assets/xuong-gui.js"></script>
 <script src="lamejs.js"></script>
 <script>
@@ -4587,6 +4588,58 @@ const GH_REPO = 'huuducbkb/game-hong-duc-lam';
 const GH_BRANCH = 'main';
 const GH_LS = 'hdttl_gh_token';
 const AM_DIR = 'assets/am/';
+
+// Bản thu KHÔNG nằm trong repo nữa: đã đẩy lên Hugging Face (xem .gitignore), nên
+// `assets/am/<file>` trên Pages trả 404 — đó là lý do các thẻ "đã có" vẫn báo lỗi.
+// Mọi đường dẫn phải đi qua danh mục `assets/am/danh-sach.json` + taiSan().
+let AM_DS = null;
+
+function duongAm(file, moi){
+  const ma = String(file || '').replace(/\.mp3$/i, '');
+  const muc = AM_DS && AM_DS[ma];
+  const ten = (muc && muc.file) || file;
+  const goc = window.taiSan ? window.taiSan('assets/am/' + ten) : ('../' + AM_DIR + ten);
+  const u = new URL(goc, location.href);
+  // ?v= là mã băm nội dung: đổi bản là đổi URL, không phải phá bộ nhớ đệm.
+  u.searchParams.set('v', moi ? Date.now() : ((muc && muc.v) || Date.now()));
+  return u.href;
+}
+
+async function napDanhSachAm(){
+  try{
+    const r = await fetch('../' + AM_DIR + 'danh-sach.json?v=' + Date.now(), {cache:'no-store'});
+    if(r.ok) AM_DS = await r.json();
+  }catch(e){ /* mất mạng: coi như chưa có danh mục */ }
+  if(!AM_DS) AM_DS = {};
+  apDungAm();
+}
+
+// Trạng thái thẻ lấy từ DANH MỤC, không tin dấu "đã có" đóng cứng lúc sinh trang:
+// bản thu có thể đã chuyển lên kho, hoặc chưa từng tồn tại (26 cảnh như vậy).
+function apDungAm(){
+  document.querySelectorAll('article.canh[data-file]').forEach(the => {
+    const file = the.dataset.file;
+    const ma = String(file || '').replace(/\.mp3$/i, '');
+    const co = !!(AM_DS && AM_DS[ma]);
+    const audio = the.querySelector('[data-audio]');
+    const chua = the.querySelector('[data-chua]');
+    const nhan = the.querySelector('[data-badge]');
+    if(audio){
+      if(co){ audio.src = duongAm(file); audio.hidden = false; }
+      else { audio.removeAttribute('src'); audio.hidden = true; }
+    }
+    if(chua){
+      chua.hidden = co;
+      if(!co) chua.textContent = '⬜ Chưa có tiếng — cảnh này đang im. Gửi file ở dưới để thêm.';
+    }
+    if(nhan){
+      nhan.className = co ? 'badge chac' : 'badge thieu';
+      nhan.textContent = co ? '✅ đã có' : '⬜ chưa có';
+    }
+    the.dataset.co = co ? '1' : '0';
+    the.classList.toggle('done', co);
+  });
+}
 
 function ghToken(){ return localStorage.getItem(GH_LS) || ''; }
 
@@ -4767,9 +4820,7 @@ async function bamNoiDung(duong){
 // Bản đang có trên trang lúc này, rỗng nếu chưa có file.
 async function bamHienTai(hop){
   try{
-    const duong = new URL('../' + AM_DIR + hop.dataset.file, location.href);
-    duong.searchParams.set('v', Date.now());
-    const kq = await bamNoiDung(duong.href);
+    const kq = await bamNoiDung(duongAm(hop.dataset.file, true));
     return kq.ok ? kq.bam : '';
   }catch(e){ return ''; }
 }
@@ -4790,9 +4841,8 @@ async function kiemTraMot(hop, banTruoc){
     // nghe vẫn ra tiếng cũ.
     // ?v= đổi mỗi lần: GitHub Pages giữ file 10 phút, không có mã này thì đọc
     // phải bản cũ trong bộ nhớ đệm.
-    const duong = new URL('../' + AM_DIR + file, location.href);
-    duong.searchParams.set('v', Date.now());
-    const kq = await bamNoiDung(duong.href);
+    const duong = duongAm(file, true);
+    const kq = await bamNoiDung(duong);
     if(!kq.ok){
       if(kq.status === 403){
         ghHienTT(tt,'warn','⚠️ Trang chưa cho xem file này. Chờ ~1–2 phút rồi bấm lại.');
@@ -4803,7 +4853,7 @@ async function kiemTraMot(hop, banTruoc){
       ghHienTT(tt,'muted','⬜ Chưa thấy trên trang. Bot cần ~1–2 phút sau khi gửi; chờ rồi bấm 🔄 Kiểm tra lại.');
       return {co:false};
     }
-    audio.src = duong.href;
+    audio.src = duong;
     audio.hidden = false;
     chua.hidden = true;
     the.classList.add('done');
@@ -4854,16 +4904,19 @@ async function theoDoi(hop, banTruoc){
   // Hết lượt chờ thì hỏi thẳng repo: bot đã commit chưa? Câu trả lời tách được
   // "bot chưa xong" với "bot xong rồi nhưng trang chưa deploy" — hai bệnh khác
   // nhau, trước đây gộp làm một nên người dùng tưởng lần gửi hỏng.
+  // Bản thu không còn trong repo nên hỏi thẳng danh mục: mã này đã có `v` khác
+  // bản lúc bấm gửi nghĩa là bot đã xử lý xong và đã đẩy lên kho.
   let daCommit = null;
   try{
-    await XG.api('/repos/' + XG.REPO + '/contents/docs/' + AM_DIR
-                 + hop.dataset.file + '?ref=' + XG.MAIN);
-    daCommit = true;
-  }catch(e){
-    if(e.status === 404) daCommit = false;
-  }
+    const r = await fetch('../' + AM_DIR + 'danh-sach.json?v=' + Date.now(), {cache:'no-store'});
+    if(r.ok){
+      const ds = await r.json();
+      const muc = ds && ds[hop.dataset.ma];
+      daCommit = !!muc && muc.v !== banTruoc;
+    }
+  }catch(e){ /* không kết luận được */ }
   ghHienTT(tt,'warn', daCommit === true
-    ? '⚠️ Bot đã ghép xong nhưng trang chưa cập nhật (deploy chậm). '
+    ? '⚠️ Bot đã xử lý xong nhưng bản trên trang chưa đổi (kho/CDN chậm). '
       + 'Chờ 1–2 phút rồi bấm 🔄 Kiểm tra.'
     : '⏳ Lâu hơn thường lệ, bot chưa đưa bản mới lên. Bấm 🔄 Kiểm tra để thử lại, '
       + 'hoặc mở tab Xem trước để biết bot chạy tới đâu.');
@@ -5011,23 +5064,24 @@ document.querySelectorAll('[data-gui]').forEach(hop => {
 // nên GitHub trả 403 và mọi cảnh hiện như chưa có tiếng.
 function datNgheSan(hop){
   const the = hop.closest('article');
-  if(!the || the.dataset.co !== '1') return;
+  if(!the) return;
+  const ma = String(hop.dataset.file || '').replace(/\.mp3$/i, '');
+  const co = !!(AM_DS && AM_DS[ma]);
   const oNghe = the.querySelector('[data-nghe]');
   if(!oNghe) return;
   const audio = oNghe.querySelector('[data-audio]');
   const chua = oNghe.querySelector('[data-chua]');
-  if(audio){
-    // ?v= đổi mỗi lần mở trang: GitHub Pages cho giữ file 10 phút, không có mã
-    // này thì nghe lại bản cũ dù đã tải lên bản mới.
-    const duongNghe = new URL('../' + AM_DIR + hop.dataset.file, location.href);
-    duongNghe.searchParams.set('v', Date.now());
-    audio.src = duongNghe.href;
-    audio.hidden = false;
+  if(co){
+    if(audio){ audio.src = duongAm(hop.dataset.file); audio.hidden = false; }
+    if(chua) chua.hidden = true;
+  }else{
+    if(audio){ audio.removeAttribute('src'); audio.hidden = true; }
+    if(chua) chua.hidden = false;
   }
-  if(chua) chua.hidden = true;
 }
 
 ghKhoiPhuc();
+napDanhSachAm();
 
 function moTatCaChuong(mo){document.querySelectorAll('details.chuong').forEach(d=>{d.open=!!mo;});}function moChuongChua(el){const d=el&&el.closest('details.chuong');if(d&&!d.open)d.open=true;}document.querySelectorAll('.ml a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);const muc=document.getElementById(id);if(!muc)return;e.preventDefault();moChuongChua(muc);requestAnimationFrame(()=>muc.scrollIntoView({behavior:'smooth',block:'start'}));});});function capNhatChuongVaThieu(){document.querySelectorAll('details.chuong').forEach(d=>{const ds=d.querySelectorAll('article.canh');const co=d.querySelectorAll('article.canh[data-co="1"]').length;const dem=d.querySelector('[data-chuong-dem]');if(dem)dem.textContent=`${co} / ${ds.length} đã có`;});const thieu=[...document.querySelectorAll('article.canh[data-co="0"]')];const hop=document.getElementById('thieu-nhanh');if(!hop)return;hop.innerHTML='';const tieu=document.createElement('div');tieu.className=thieu.length?'thieu-tieu':'thieu-tieu du';tieu.textContent=thieu.length?`⚠️ Chưa có âm thanh (${thieu.length} cảnh):`:'✅ Đã đủ âm thanh cho tất cả các cảnh!';hop.appendChild(tieu);if(!thieu.length)return;const ds=document.createElement('div');ds.className='thieu-ds';thieu.forEach(a=>{const so=a.querySelector('.so')?.textContent?.trim()||'';const ma=a.querySelector('header code')?.textContent?.trim()||a.id.replace(/^c-/,'');const nut=document.createElement('button');nut.type='button';nut.className='thieu-nut';nut.textContent=`${so}. ${ma}`;nut.addEventListener('click',()=>{moChuongChua(a);requestAnimationFrame(()=>{a.scrollIntoView({behavior:'smooth',block:'center'});a.classList.add('noi-bat');clearTimeout(a._nbTimer);a._nbTimer=setTimeout(()=>a.classList.remove('noi-bat'),2000);});});ds.appendChild(nut);});hop.appendChild(ds);}const _tdCo=new MutationObserver(muts=>{if(muts.some(m=>m.attributeName==='data-co'))capNhatChuongVaThieu();});document.querySelectorAll('article.canh').forEach(a=>_tdCo.observe(a,{attributes:true,attributeFilter:['data-co']}));capNhatChuongVaThieu();
 

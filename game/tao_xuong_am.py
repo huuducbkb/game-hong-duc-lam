@@ -515,6 +515,7 @@ footer{{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
   <div class="chu" id="xem-anh-chu"></div>
 </div>
 
+<script src="../assets/tai-san.js"></script>
 <script src="../assets/xuong-gui.js"></script>
 <script src="lamejs.js"></script>
 <script>

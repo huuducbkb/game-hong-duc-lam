@@ -6,6 +6,31 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-16 (tiếp 7) · Xưởng âm thanh: 44 thẻ "đã có" phát ra lỗi 404
+
+Người dùng báo: tiếng đã úp trong Xưởng âm thanh lại báo lỗi. Truy ra: trang sinh
+ra `<audio>` rỗng, rồi **lúc chạy** mới ghép `../assets/am/<file>` (hàm `datNgheSan`).
+Sau khi media chuyển lên Hugging Face thì `docs/assets/am/` chỉ còn `.gitkeep` →
+mọi thẻ có tiếng đều 404, Safari hiện "không phát được".
+
+Số liệu: 70 cảnh có nút nghe, 44 cảnh có bản thu (47 mục trong `danh-sach.json`,
+3 mục là nhóm `nui/san/tran`), 26 cảnh chưa từng có bản thu. Cả 44 cảnh đều lỗi;
+26 cảnh kia cũng hiện sai (thẻ bảo "chưa có" nhưng vẫn có nút phát rỗng).
+
+Sửa tận gốc ở bộ sinh, không vá HTML (HTML bị sinh lại mỗi lần bot chạy):
+- `game/xuong_am.js`: thêm `duongAm()` lấy đường dẫn qua `danh-sach.json` +
+  `taiSan()`, và `napDanhSachAm()` đối chiếu từng thẻ với danh mục — có thì trỏ
+  lên kho, không có thì ẩn nút phát và ghi "chưa có". Trạng thái thẻ không còn
+  tin dấu "đã có" đóng cứng lúc sinh trang.
+- Nút 🔄 Kiểm tra và vòng theo dõi sau khi gửi cũng đọc kho thay vì tìm file
+  trong repo (file đó không còn được commit nên luôn 404).
+- `game/tao_xuong_am.py`: nạp `../assets/tai-san.js` trước JS của Xưởng.
+
+Xưởng **ảnh** và Xưởng **video** KHÔNG bị: hai trang đó nhúng thẳng URL kho lúc
+sinh trang (0 đường dẫn cục bộ). Thêm 4 bài test canh để lỗi này không tái diễn
+(trang phải nạp `tai-san.js`, phải dùng `duongAm()`, phải đọc `danh-sach.json`,
+và Xưởng video không được trỏ tệp cục bộ).
+
 ## 2026-12-16 (tiếp 6) · Chốt 10 tu vi/ngày: lên tầng 6 đúng 3 349 ngày
 
 Anh chốt: giữ khung 8–10 năm cho Luyện Khí 1→6, nên đả tọa phải cho **10 tu

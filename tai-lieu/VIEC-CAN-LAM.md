@@ -21,6 +21,8 @@
 - [x] Bot Xưởng đẩy thẳng lên kho (`--chi`) trước khi commit; thiếu token thì dừng.
 - [x] 31 bài test cân bằng: đã cập nhật theo số liệu mới (engine 335/335,
       API 602/602). Không đụng thông số cân bằng của game.
+- [x] **2026-12-16**: Xưởng âm thanh hết lỗi 404 — trang lấy tiếng qua
+      `danh-sach.json` + `tai-san.js` thay vì ghép `assets/am/` lúc chạy.
 - [x] **Đã chốt 2026-12-16**: đả tọa 10 tu vi/ngày với linh căn khởi đầu →
       Luyện Khí 1→6 đúng 3 349 ngày (~9,3 năm, trong khung 8–10 năm). Thưởng săn
       giữ nguyên; đã bỏ trần 60 ngày nên không cần săn thuần lên tầng.
