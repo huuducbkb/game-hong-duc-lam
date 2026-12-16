@@ -6,6 +6,21 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-16 (tiếp) · Xoá `docs/play.html` bản cũ; token HF chưa vào được máy
+
+`docs/play.html` (227 KB) là bản game cũ, không còn ai trỏ tới: trang chủ chuyển
+sang `game/play.html`, `game_server.py` phục vụ `/game` từ `docs/game/play.html`,
+không workflow/test nào nhắc tới tệp cũ. Đã xoá.
+
+Token: anh báo đã thêm secret `HF_TOKEN`, nhưng trong máy này biến rỗng — đo lại
+thì `geminikey` (secret có từ trước) vẫn vào bình thường (53 ký tự), còn `HF_TOKEN`
+và 9 tên gần giống đều rỗng, `env` cũng không có biến nào chứa "HF". Nghĩa là
+secret chưa được lưu vào đúng chỗ runtime đọc, chứ không phải em gõ sai. Chưa đẩy
+được tệp nào lên Hugging Face, nên **chưa xoá media** và **chưa đổi bot**.
+
+Test sau khi xoá tệp: `_test_api.py` 584/17, `_test_engine.js` 321/14, dữ liệu
+chương đồng bộ — y như trước.
+
 ## 2026-12-16 · Chuẩn bị chuyển tài nguyên nặng sang Hugging Face Dataset
 
 Đo trước khi làm: repo 90 MB (`.git` 77 MB pack), `docs/` 55 MB, riêng

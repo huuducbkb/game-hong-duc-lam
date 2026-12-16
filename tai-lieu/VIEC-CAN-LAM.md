@@ -12,7 +12,9 @@
       kiểm CORS + Range trên `resolve/main`, token chỉ đọc từ `HF_TOKEN`.
 - [x] Đo bằng gốc giả có CORS: ảnh + tiếng tải được, 0 lỗi JS; trả gốc rỗng thì
       trang sinh giống hệt bản cũ. Test không hỏng thêm (584/17, 321/14).
-- [ ] **Chờ**: tên tài khoản HF + token Write (đăng ký thành secret `HF_TOKEN`).
+- [x] Xoá `docs/play.html` bản cũ (227 KB, không ai trỏ tới).
+- [ ] **Chờ**: secret `HF_TOKEN` chưa vào được máy (biến rỗng; secret cũ vẫn vào
+      bình thường) — cần thêm lại, hoặc thêm làm secret của repo GitHub.
 - [ ] Đẩy thật, kiểm CORS/Range trên link thật (nhất là Safari iOS với mp3/mp4).
 - [ ] Xoá tệp nặng khỏi `docs/assets/` sau khi link chạy ổn; đổi các test đang soi
       tệp cục bộ sang soi danh mục.
