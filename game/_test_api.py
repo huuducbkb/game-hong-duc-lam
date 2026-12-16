@@ -1301,14 +1301,14 @@ print("\n=== TL1c. Chống bế tắc: tu vi và sinh lực đã đủ để tho
 _dt = _E.trang_thai_moi("DaToa2", "môn phái", "mon_phai")
 _dt["chuong"] = 2
 _moc_tang6 = None
-for _i in range(6000):
+for _i in range(4000):
     _E.tl_da_toa(_dt)
     if _dt["canh_gioi"] == "Luyện Khí tầng 6" and _moc_tang6 is None:
         _moc_tang6 = _ngay_da(_dt)
         break
 check("đả tọa chay LÊN ĐƯỢC tầng 6", _dt["canh_gioi"], "Luyện Khí tầng 6")
 # Ngũ Hành Tạp Linh Căn ×0,6 → 6 tu vi/ngày; 33 500 tu vi ÷ 6 ≈ 5 583 ngày.
-check("lên tầng 6 mất ~5583 ngày (~15,5 năm)", 5570 <= (_moc_tang6 or 0) <= 5600, True)
+check("lên tầng 6 mất ~3349 ngày (~9,3 năm)", 3340 <= (_moc_tang6 or 0) <= 3360, True)
 check("tầng 6 cần 15525 tu vi", _dt["tu_vi"]["max"], 15525)
 
 _tong = 0
@@ -1430,9 +1430,9 @@ def _san_thuan(_ten, _chuong=1):
 # Trần chương 1 là tầng 3 — đúng nguyên văn ("ngươi đã lên Luyện Khí tầng ba").
 _vans = [_san_thuan(f"SanThuan{i}", 1) for i in range(40)]
 _len = sum(1 for _v in _vans if _v["canh_gioi"] != "Luyện Khí tầng 1")
-# 2026-12 nới mốc tu vi (2 800/4 200/6 200/8 800/11 500) nhưng thưởng săn giữ
-# nguyên: 60 ngày săn thuần chỉ được ~700–1 100 tu vi, KHÔNG đủ mốc 2 800 của
-# tầng 2. Điều còn kiểm được: săn vẫn cho tu vi đều và không vượt trần chương.
+# Thưởng săn giữ nguyên (chốt 2026-12-16): không cần săn thuần 60 ngày lên được
+# tầng 2 vì đã bỏ trần 60 ngày — săn là đường lấy nguyên liệu và tu vi đều, lên
+# tầng là việc của đả tọa. Điều phải giữ: săn vẫn cho tu vi, không mất trắng.
 _tv_san = sorted(_v["tu_vi"]["hien"] for _v in _vans)
 check("60 ngày săn thuần vẫn được tu vi (trung vị ≥ 500)",
       _tv_san[len(_tv_san) // 2] >= 500, True)
@@ -2658,9 +2658,9 @@ check("bảng tu vi tầng 1–5", _E.TL_TU_VI_CAN,
 check("tổng lên tầng 6 = 33500", sum(_E.TL_TU_VI_CAN), 33500)
 _d30 = _E.trang_thai_moi("D30", "môn phái", "mon_phai")
 _d30["chuong"] = 2
-for _ in range(5600):
+for _ in range(3350):
     _E.tl_da_toa(_d30)
-check("5600 ngày (~15,5 năm) đả tọa lên đúng tầng 6", _d30["canh_gioi"], "Luyện Khí tầng 6")
+check("3350 ngày (~9,3 năm) đả tọa lên đúng tầng 6", _d30["canh_gioi"], "Luyện Khí tầng 6")
 _dtoc = _E.trang_thai_moi("Toc", "môn phái", "mon_phai")
 _dtoc["canh_gioi"] = "Luyện Khí tầng 1"
 _dtoc["tu_vi"]["hien"] = _dtoc["tu_vi"]["max"]

@@ -74,6 +74,17 @@ def _dam_bao_linh_can(state: dict) -> dict:
         "mo_ta": tt["mo_ta"],
     }
 
+def _tu_vi_da_toa(state: dict) -> int:
+    """Tu vi một ngày đả tọa: 10 với linh căn khởi đầu, cao hơn với linh căn tốt.
+
+    TL_TU_VI_DA_TOA là mức của linh căn khởi đầu, còn `he_so` trong TL_LINH_CAN là
+    hệ số tương đối — chia cho hệ số khởi đầu để mốc 10 tu vi/ngày (3 350 ngày cho
+    33 500 tu vi) không bị nhân đôi lần nữa thành 6.
+    """
+    lc = _dam_bao_linh_can(state)
+    return _lam_tron(TL_TU_VI_DA_TOA * lc["he_so"] / TL_LINH_CAN["ngu_hanh"]["he_so"])
+
+
 TINH_CACH_PATH = os.path.join(ROOT, "game", "tinh_cach.json")
 _tinh_cach_cache: dict | None = None
 
@@ -241,9 +252,11 @@ TL_VIEC = {
     "cho": {"ten": "Đi phường thị", "ngay": 0},
 }
 
-# 35 mỗi ngày là mức ĐO ĐƯỢC để 30 ngày đả tọa đưa người chơi từ tầng 1 lên
-# đúng tầng 6: 30 × 35 + 10 = 1060, vượt mốc 992 của tầng 6. Mức 31 chỉ tới
-# tầng 5 (940/992) — đã kiểm bằng mô phỏng, nên không dùng 31.
+# 10 tu vi/ngày là mức của LINH CĂN KHỞI ĐẦU (Ngũ Hành Tạp Linh Căn, ×0,6 trong
+# TL_LINH_CAN). Linh căn tốt hơn vẫn nhân lên theo tỉ lệ cũ, nên đây là mốc chuẩn:
+# 33 500 tu vi của Luyện Khí 1→6 ÷ 10 = 3 350 ngày (~9,3 năm) — vừa một phần tư
+# thọ nguyên 120 năm. Chú thích cũ ("35/ngày, 30 ngày lên tầng 6, mốc 992") đã
+# sai từ lúc bảng mốc nới lên 2 800…11 500, xoá đi để không ai đọc nhầm.
 TL_TU_VI_DA_TOA = 10
 # Mốc tu vi của từng tầng (chỉ số = tầng hiện tại - 1). Tầng 6 trở đi giữ nhịp
 # ×1,35 cũ để chương sau không phải sửa lại bảng.
@@ -1558,8 +1571,7 @@ def tl_da_toa(state: dict) -> dict:
     if loi:
         return loi
     _tl_ghi(state, "đả tọa", TL_VIEC["da_toa"]["ngay"])
-    lc = _dam_bao_linh_can(state)
-    goc = _lam_tron(TL_TU_VI_DA_TOA * lc["he_so"])
+    goc = _tu_vi_da_toa(state)
     tb = _ap_hieu_ung(state, {"tu_vi": goc})
     return {"ok": True, "thong_bao": tb or [f"Tu vi +{goc}"],
             "chi_so": _tl_chi_so(state)}
@@ -3076,8 +3088,7 @@ def tl_be_quan(state: dict, so_ngay: int) -> dict:
     if _da_chet(state):
         return {"loi": "Đã tọa hóa — không tu luyện được nữa"}
     so_ngay = max(1, int(so_ngay or 1))
-    lc = _dam_bao_linh_can(state)
-    goc = _lam_tron(TL_TU_VI_DA_TOA * lc["he_so"])
+    goc = _tu_vi_da_toa(state)
     cp = _cong_phap_cong(state)
     moi_ngay = goc + _lam_tron(goc * cp.get("tu_vi_pct", 0) / 100)
     tb = []

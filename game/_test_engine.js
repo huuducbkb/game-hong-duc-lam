@@ -717,8 +717,8 @@ for (const did of ["c2_p24"]) {
   {
     const s = stTL();
     const r = Engine.tl_da_toa(s);
-    check("đả tọa +6 tu vi (10 × linh căn tạp ×0,6)", s.tu_vi.hien, 16);
-    check("đả tọa báo đúng tu vi thực nhận", r.thong_bao.join(" ").includes("Tu vi +6"), true);
+    check("đả tọa +10 tu vi (mốc của linh căn khởi đầu)", s.tu_vi.hien, 20);
+    check("đả tọa báo đúng tu vi thực nhận", r.thong_bao.join(" ").includes("Tu vi +10"), true);
   }
 
   // Chống bế tắc: 60 ngày × 35 tu vi phải đưa người chơi lên đúng tầng 6.
@@ -726,13 +726,13 @@ for (const did of ["c2_p24"]) {
     const s = stTL();
     s.chuong = 2;
     let moc = 0;
-    for (let i = 0; i < 6000; i++) {
+    for (let i = 0; i < 4000; i++) {
       Engine.tl_da_toa(s);
       if (s.canh_gioi === "Luyện Khí tầng 6") { moc = ngayDa(s); break; }
     }
     check("đả tọa chay LÊN ĐƯỢC tầng 6", s.canh_gioi, "Luyện Khí tầng 6");
-    // Linh căn tạp ×0,6 → 6 tu vi/ngày; 33 500 tu vi ÷ 6 ≈ 5 583 ngày.
-    check("lên tầng 6 mất ~5583 ngày (~15,5 năm)", moc >= 5570 && moc <= 5600, true);
+    // 10 tu vi/ngày với linh căn khởi đầu; 33 500 ÷ 10 = 3 350 ngày (~9,3 năm).
+    check("lên tầng 6 mất ~3349 ngày (~9,3 năm)", moc >= 3340 && moc <= 3360, true);
   }
 
   // Chống bế tắc: phải đánh được NHIỀU hơn 1 trận trước khi kiệt sức.
@@ -855,9 +855,8 @@ for (const did of ["c2_p24"]) {
     };
     const vans = [];
     for (let i = 0; i < 40; i++) vans.push(sanThuan("SanThuan" + i, 1));
-    // 2026-12 nới mốc tu vi (2 800 … 11 500) nhưng thưởng săn giữ nguyên: 60
-    // ngày săn thuần chỉ được ~600–1 200 tu vi, không đủ mốc 2 800 của tầng 2.
-    // Điều còn kiểm được: săn vẫn cho tu vi đều, không mất trắng.
+    // Thưởng săn giữ nguyên (chốt 2026-12-16): không cần săn thuần 60 ngày lên
+    // được tầng 2 vì đã bỏ trần 60 ngày. Điều phải giữ: săn vẫn cho tu vi đều.
     const tvSan = vans.map(v => v.tu_vi.hien).sort((a, b) => a - b);
     check("60 ngày săn thuần vẫn được tu vi (trung vị ≥ 500)",
       tvSan[Math.floor(tvSan.length / 2)] >= 500, true);

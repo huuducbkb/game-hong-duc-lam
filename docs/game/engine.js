@@ -170,8 +170,9 @@
     uong_dan: { ten: "Uống đan", ngay: 0 },
   };
 
-  // 10 tu vi/ngày: leo hết 33.500 tu vi của Luyện Khí 1→6 mất ~9,3 năm tu hành
-  // (3350 ngày) — vừa một phần tư thọ nguyên 120 năm.
+  // 10 tu vi/ngày là mức của LINH CĂN KHỞI ĐẦU (Ngũ Hành Tạp Linh Căn, ×0,6).
+  // Linh căn tốt hơn nhân lên theo tỉ lệ cũ, nên đây là mốc chuẩn: 33.500 tu vi
+  // của Luyện Khí 1→6 ÷ 10 = 3.350 ngày (~9,3 năm) — một phần tư thọ nguyên.
   const TL_TU_VI_DA_TOA = 10;
   // Mốc tu vi của từng tầng (chỉ số = tầng hiện tại - 1). Tầng 6 trở đi giữ
   // nhịp ×1,35 cũ để chương sau không phải sửa lại bảng.
@@ -2419,12 +2420,18 @@
     return null;
   }
 
+  // TL_TU_VI_DA_TOA là mức của linh căn khởi đầu, `he_so` là hệ số tương đối —
+  // chia cho hệ số khởi đầu để 10 tu vi/ngày không bị nhân thêm lần nữa thành 6.
+  function _tu_vi_da_toa(state) {
+    const lc = _dam_bao_linh_can(state);
+    return Math.round(TL_TU_VI_DA_TOA * lc.he_so / TL_LINH_CAN.ngu_hanh.he_so);
+  }
+
   function tl_da_toa(state) {
     const loi = _tl_kiem_tra(state, "da_toa");
     if (loi) return loi;
     _tl_ghi(state, "đả tọa", TL_VIEC.da_toa.ngay);
-    const lc = _dam_bao_linh_can(state);
-    const goc = Math.round(TL_TU_VI_DA_TOA * lc.he_so);
+    const goc = _tu_vi_da_toa(state);
     const cp = _cong_phap_cong(state);
     const them = Math.round(goc * cp.tu_vi_pct / 100);
     const tb = _ap_hieu_ung(state, { tu_vi: goc + them });
@@ -2441,8 +2448,7 @@
   function tl_be_quan(state, so_ngay) {
     if (_da_chet(state)) return { loi: "Đã tọa hóa — không tu luyện được nữa" };
     so_ngay = Math.max(1, parseInt(so_ngay, 10) || 1);
-    const lc = _dam_bao_linh_can(state);
-    const goc = Math.round(TL_TU_VI_DA_TOA * lc.he_so);
+    const goc = _tu_vi_da_toa(state);
     const cp = _cong_phap_cong(state);
     const moi_ngay = goc + Math.round(goc * cp.tu_vi_pct / 100);
     const tb = [];

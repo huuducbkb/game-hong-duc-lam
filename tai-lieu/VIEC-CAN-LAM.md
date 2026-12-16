@@ -21,10 +21,9 @@
 - [x] Bot Xưởng đẩy thẳng lên kho (`--chi`) trước khi commit; thiếu token thì dừng.
 - [x] 31 bài test cân bằng: đã cập nhật theo số liệu mới (engine 335/335,
       API 602/602). Không đụng thông số cân bằng của game.
-- [ ] **Anh quyết**: săn thuần 60 ngày chỉ được 570–1 190 tu vi (mốc tầng 2 là
-      2 800) nên không còn lên nổi tầng; đả tọa lên tầng 6 mất 5 583 ngày. Muốn
-      nhanh hơn thì phải nới mốc tu vi hoặc tăng thưởng săn — cả hai đều là đổi
-      cân bằng nên em để anh chọn.
+- [x] **Đã chốt 2026-12-16**: đả tọa 10 tu vi/ngày với linh căn khởi đầu →
+      Luyện Khí 1→6 đúng 3 349 ngày (~9,3 năm, trong khung 8–10 năm). Thưởng săn
+      giữ nguyên; đã bỏ trần 60 ngày nên không cần săn thuần lên tầng.
 - [ ] Đẩy thật, kiểm CORS/Range trên link thật (nhất là Safari iOS với mp3/mp4).
 - [ ] Xoá tệp nặng khỏi `docs/assets/` sau khi link chạy ổn; đổi các test đang soi
       tệp cục bộ sang soi danh mục.

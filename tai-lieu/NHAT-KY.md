@@ -6,6 +6,27 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-16 (tiếp 6) · Chốt 10 tu vi/ngày: lên tầng 6 đúng 3 349 ngày
+
+Anh chốt: giữ khung 8–10 năm cho Luyện Khí 1→6, nên đả tọa phải cho **10 tu
+vi/ngày** với nhân vật khởi đầu. Gốc lỗi: `TL_TU_VI_DA_TOA` vốn đã là 10 nhưng
+`_lam_tron(TL_TU_VI_DA_TOA * lc["he_so"])` nhân thêm ×0,6 của Ngũ Hành Tạp Linh
+Căn, ra 6. Hai chú thích (Python và JS) đều đã ghi "10 tu vi/ngày … 3 350 ngày"
+trong khi code chạy 6 — chú thích đúng ý, code sai.
+
+Sửa: `TL_TU_VI_DA_TOA` nay là mức của **linh căn khởi đầu**, chia cho hệ số khởi
+đầu để lấy mốc chuẩn (`_tu_vi_da_toa()` trong `engine.py`, `_tu_vi_da_toa()` trong
+`docs/game/engine.js`, dùng chung cho cả đả tọa và bế quan). Tỉ lệ giữa các linh
+căn không đổi: tạp 10, chân 18, địa 25, thiên 33 tu vi/ngày.
+
+Đo lại: 33 500 tu vi ÷ 10 = **3 349 ngày (~9,3 năm)**, đúng khung đã chốt. Săn yêu
+thú **giữ nguyên thưởng** — không cần săn 60 ngày lên tầng 2 vì trần 60 ngày đã
+bỏ; săn là đường lấy nguyên liệu và tu vi đều, lên tầng là việc của đả tọa.
+
+Chú thích cũ trong `engine.py` ("35 mỗi ngày … 30 ngày lên tầng 6, mốc 992") đã
+xoá — nó sai từ lúc bảng mốc nới lên 2 800…11 500. Test cập nhật theo: engine
+**335/335**, API **602/602**.
+
 ## 2026-12-16 (tiếp 5) · 31 bài test cân bằng đỏ: cập nhật theo số liệu mới
 
 Không sửa một thông số cân bằng nào của game. Sửa test cho khớp thực tế, và chỉ
@@ -17,8 +38,9 @@ chỗ nào số liệu mới cho thấy trải nghiệm đã khác hẳn thì gh
   máu) không còn trâu hơn tinh anh bậc 8 (142 máu). Bài kiểm đổi thành "máu không
   giảm khi bậc tăng" + "trung bình yêu vương nặng hơn tinh anh".
 - Máu tà tu tầng 8: 810 → **990**.
-- Đả tọa: **+6 tu vi/ngày**, không phải +10 — vì Ngũ Hành Tạp Linh Căn ×0,6.
-  33 500 tu vi ÷ 6 ≈ **5 583 ngày (~15,5 năm)** mới lên tầng 6 (bản cũ ghi 3 350).
+- Đả tọa: thực nhận chỉ **6 tu vi/ngày** vì `TL_TU_VI_DA_TOA = 10` còn bị nhân
+  tiếp ×0,6 của Ngũ Hành Tạp Linh Căn → 33 500 tu vi mất 5 583 ngày. (Đã chốt sửa
+  lại ngay sau mục này, xem "Chốt 10 tu vi/ngày".)
 - Luyện đan từ chương 2 trả bằng **linh thạch** (4), không phải bạc.
 - Linh thạch rơi theo từng con: 1–5, yêu vương rơi nhiều hơn (bản cũ mọi con đều 1).
 - Bài "bạo kích": hàm ngẫu nhiên trả 0,0 cho cả ba lần gọi thì đòn đầu bị NÉ
@@ -32,13 +54,8 @@ chỗ nào số liệu mới cho thấy trải nghiệm đã khác hẳn thì gh
 
 Kết quả: `_test_engine.js` **335/335 đạt**, `_test_api.py` **602 đạt, 0 hỏng**.
 
-Hai chỗ số liệu mới đáng để anh xem lại (em KHÔNG tự sửa):
-1. **Săn thuần 60 ngày không còn lên nổi tầng 2.** Mốc tầng 2 là 2 800 tu vi,
-   săn 60 ngày chỉ được 570–1 190. Trước đây 30/40 ván lên tầng; nay 0/40. Ai chỉ
-   săn mà không đả tọa sẽ đứng nguyên tầng 1.
-2. **Đả tọa lên tầng 6 mất 5 583 ngày (~15,5 năm in-game).** Chú thích trong
-   `engine.py` vẫn ghi "35 mỗi ngày … 30 ngày lên tầng 6" — chú thích và bảng mốc
-   đã lệch nhau từ lúc nới mốc.
+Hai chỗ số liệu mới đáng để anh xem lại (em KHÔNG tự sửa) — anh đã chốt ngay sau
+đó, xem mục "Chốt 10 tu vi/ngày" bên dưới.
 
 ## 2026-12-16 (tiếp 4) · Bot đẩy thẳng lên kho; một lượt deploy lỗi tạm
 
