@@ -6,6 +6,22 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-16 (tiếp 4) · Bot đẩy thẳng lên kho; một lượt deploy lỗi tạm
+
+Thử đường `--chi` của bot bằng chính workflow (chạy tay với `chi=am`): chạy xong,
+danh mục vẫn 247 tệp, không mất mục nào — đường dùng cho bot đã đúng.
+
+Deploy `2d3f12a` hỏng hai lượt ở `actions/deploy-pages@v4`: "Fetching artifact
+metadata failed" dù artifact `github-pages` đã upload xong (4 MB, ID 16984808315),
+Pages/Actions đều báo operational. Đẩy lại bằng `workflow_dispatch` thì xanh —
+lỗi phía GitHub, không phải phía mình. Bài học: deploy hỏng kiểu "không thấy
+artifact" thì chạy lại workflow, đừng đi sửa nội dung.
+
+Bản `docs/xuong/index.html` trong `2d3f12a` ghi sai "đã có 8/81 ảnh" (lúc dựng,
+danh mục đọc ra rỗng nên chỉ còn 8 ảnh `ui/` có sẵn trên đĩa). Lượt workflow sau
+dựng lại đúng 81/81 và commit đè lên. Từ nay `co_gi()` là nguồn duy nhất, đã kiểm
+lại trên máy không còn tệp nào: 81/81.
+
 ## 2026-12-16 (tiếp 3) · Tài nguyên nặng đã sang Hugging Face, docs/ còn 5,6 MB
 
 Đẩy xong: 231 tệp / 51,6 MB lên `namvung777/hong-duc-tu-tien-assets` (Dataset công
