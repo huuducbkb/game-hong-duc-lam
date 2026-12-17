@@ -6,8 +6,9 @@ Khuôn bốn phần, y như `prompt_am.py`:
 2. Tả tiếng trong câu liền mạch, khoảng cách gắn tự nhiên vào câu.
 3. Chèn 1–2 câu thoại tiếng Hoa trong ngoặc 「」, kèm tuổi + giới + chất giọng,
    lấy từ chính đoạn truyện của cảnh (`game/chapters/chuong2.json`).
-4. Chốt bằng một thẻ chất âm ngắn, riêng cho cảnh đó. Dùng Boba AI (không giới hạn
-   ký tự) theo chuẩn `game/GIONG_NPC.md`.
+4. Chốt bằng một thẻ chất âm ngắn, riêng cho cảnh đó. Dùng ElevenLabs Sound
+   Effects (tối đa 450 ký tự/prompt) theo chuẩn `game/GIONG_NPC.md`, giữ
+   quy tắc diễn xuất 3 lớp.
 
 Giọng lấy theo `game/GIONG_NPC.md`: Tuyết Cơ `A woman's voice, twenty-five,
 flirtatious, bewitching, breathy, teasing`; Hàn Lập `young man's voice, twenty,
@@ -31,34 +32,28 @@ PROMPT_CH2 = {
     ),
 
     "c2_p02_mieu_hoang": (
-        "10-second cold, lonely ambience in a ruined wayside shrine at night. Mountain "
-        "wind works at the broken roof, a stream runs close by, one dry wooden door "
-        "creaks, crickets in the grass, a small fire ticks. Then a woman's voice, "
-        "25 to 30, experienced and worldly, sweet and clear, sultry, breathy, coyly "
-        "inviting and flirtatious like a courtesan, speaking in a soft hushed voice "
-        "directly in the head, low volume, slow unhurried teasing pace, in Mandarin: "
-        "「照这样练，十年也开不了一重经脉。」 Eerie, hushed, hollow stone-and-wood "
-        "field recording."
+        "10-second cold ambience in a ruined shrine at night. Wind works the broken "
+        "roof, stream nearby, dry door creaks, crickets, small fire ticks. A woman's "
+        "voice, 25 to 30, experienced, sweet and clear, sultry, breathy, flirtatious, "
+        "soft hushed voice in the head, low volume, slow teasing pace, in Mandarin: "
+        "「照这样练，十年也开不了一重经脉。」 Eerie, hollow stone-and-wood field recording."
     ),
 
     "c2_p02a_song_tu": (
-        "10-second hushed, intimate ambience in a ruined shrine at deep night. Thin mist "
-        "moving, a robe sliding over stone, slow close breathing, water lapping outside, "
-        "a faint jade hum. A woman's voice, 25 to 30, experienced and worldly, sweet and "
-        "clear, sultry, breathy, coyly inviting and flirtatious like a courtesan, "
-        "deliberately seductive, whispering barely audibly right at the ear, very low "
-        "volume, slow lingering breath, in Mandarin: 「坐好，手放在膝上——乖。」 then, "
-        "softer: 「别怕，我不咬人。」 Warm, breath-held, dangerous intimate field recording."
+        "10-second hushed intimate ambience in a ruined shrine at night. Thin mist, "
+        "robe over stone, slow close breathing, water outside, faint jade hum. A "
+        "woman's voice, 25 to 30, experienced, sweet and clear, sultry, breathy, "
+        "flirtatious, whispering right at the ear, very low volume, slow lingering "
+        "breath, in Mandarin: 「坐好，手放在膝上——乖。」 softer: 「别怕，我不咬人。」 "
+        "Warm, dangerous intimate field recording."
     ),
 
     "c2_p02b_binh_minh": (
-        "10-second pale, cold ambience at a ruined shrine at first light. Early birds "
-        "calling thin and far, a stream running low, frost-brittle grass, wind moving "
-        "through pine tops, ash shifting in a dead fire. A woman's voice, 25 to 30, "
-        "experienced and worldly, sweet and clear, starting drowsy and cool, the teasing "
-        "gone, soft low volume directly in the head, steady measured pace, in Mandarin: "
-        "「你怕我，还是怕那个代价？」 Grey, watchful, almost colourless mountain dawn "
-        "field recording."
+        "10-second pale, cold ambience at a ruined shrine at dawn. Distant birds, "
+        "low stream, frost-brittle grass, wind in pines, ash shifting. A woman's "
+        "voice, 25 to 30, experienced, sweet and clear, drowsy and cool, no teasing, "
+        "soft low volume in the head, steady measured pace, in Mandarin: "
+        "「你怕我，还是怕那个代价？」 Grey, watchful mountain dawn field recording."
     ),
 
     # ---------------- Thái Nam Sơn Cốc & Chợ phiên ----------------
@@ -180,13 +175,12 @@ PROMPT_CH2 = {
     ),
 
     "c2_p10b_doc_chien": (
-        "6-second fast, ragged ambience in a dark ravine. Blades cut air and ring off rock, "
-        "a shockwave thumps the wall and drops gravel, boots slide, breath comes hard. A "
-        "woman's voice, 25 to 30, experienced and worldly, sweet and clear, cool and "
-        "sharp, speaking in a tight hushed whisper directly in the head, low controlled "
-        "volume, never raised or shouted, urgent yet tightly breath-held and rapid, in "
-        "Mandarin: 「他真气聚在肩井穴——直刺左肩，别犹豫！」 Then, closer: 「别让他来得及"
-        "转刀！」 Tight, breathless, echoing ravine field recording."
+        "6-second fast ambience in a dark ravine. Blades ring off rock, shockwave "
+        "thumps, gravel drops, boots slide, hard breath. A woman's voice, 25 to 30, "
+        "experienced, sweet and clear, cool and sharp, tight hushed whisper in the "
+        "head, low controlled volume, never shouted, urgent yet breath-held, in "
+        "Mandarin: 「他真气聚在肩井穴——直刺左肩，别犹豫！」 closer: 「别让他来得及转刀！」 "
+        "Tight, echoing ravine field recording."
     ),
 
     "c2_p10b_thua": (
@@ -198,13 +192,12 @@ PROMPT_CH2 = {
     ),
 
     "c2_p11_thang_ta_tu": (
-        "6-second short, brutal ambience in a dark ravine. A blade passes close, cloth "
-        "tears, then sword qi punches through with a low boom and a body folds onto stone. "
-        "A young man's voice, twenty, cold and guarded, unimpressed, low level volume "
-        "close by, steady breath, in Mandarin: 「你下手比我以为的干脆。」 Then a young "
-        "man's voice, eighteen, warm and passionate, quiet close volume, catching his "
-        "breath, measured pace: 「我学这个，只为保命。」 Cold, final, fog-bound ravine "
-        "field recording."
+        "6-second brutal ambience in a dark ravine. Blade passes, cloth tears, sword "
+        "qi booms, a body folds onto stone. A young man's voice, twenty, cold and "
+        "guarded, unimpressed, low level volume close by, steady breath, in Mandarin: "
+        "「你下手比我以为的干脆。」 Then a young man's voice, eighteen, warm and "
+        "passionate, quiet close volume, catching his breath, measured pace: "
+        "「我学这个，只为保命。」 Cold, fog-bound ravine field recording."
     ),
 
     "c2_p11a_chia_chien_loi": (
@@ -226,13 +219,12 @@ PROMPT_CH2 = {
     # ---------------- Động phủ & Ngã rẽ Tông môn ----------------
 
     "c2_p12_dong_phu": (
-        "10-second dry, enclosed ambience in a hidden rock cave. Water ticks into a shallow "
-        "pool, a candle flame gutters and spits, breath slows and evens, cloth shifts on "
-        "stone, the rock answers with a soft echo. A woman's voice, 25 to 30, experienced "
-        "and worldly, sweet and clear, businesslike on the surface with a coy teasing edge "
-        "underneath, quiet close volume, steady unhurried pace, in Mandarin: 「调息双修，"
-        "帮你通第三脉、合上伤口——不是你想的那件事。」 Hushed, mineral, close cave field "
-        "recording."
+        "10-second dry ambience in a hidden rock cave. Water ticks in a pool, "
+        "candle spits, breath evens, cloth on stone, soft echo. A woman's voice, "
+        "25 to 30, experienced, sweet and clear, businesslike with a coy teasing "
+        "edge, quiet close volume, steady unhurried pace, in Mandarin: 「调息双修，"
+        "帮你通第三脉、合上伤口——不是你想的那件事。」 Hushed, mineral cave "
+        "field recording."
     ),
 
     "c2_p13_nga_re": (
