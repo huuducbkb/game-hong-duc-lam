@@ -1466,8 +1466,9 @@ Hai lỗi đã mắc, đừng mắc lại:
 
 - **Người chơi (`nvc`)**: 18 tuổi, nam, ấm, nhiệt huyết — `zh-CN-YunxiNeural`, Rate `0%`, Pitch `+6Hz`.
 - **Hàn Lập (`han_lap`)**: 20 tuổi, nam, lạnh lùng, đề phòng — `zh-CN-YunjianNeural`, Rate `-5%`, Pitch `-2Hz`.
-- **Tuyết Cơ (`tuyet_co`)**: 25 tuổi, nữ, lẳng lơ, ma mị, gái hư — `zh-CN-XiaoxiaoNeural`, Rate `-10%`, Pitch `-8Hz`.
-
+- **Tuyết Cơ (`tuyet_co`)**: 25–30 tuổi, nữ, phụ nữ từng trải, nhiều kinh nghiệm — giọng ngọt ngào, trong trẻo, lẳng lơ, dâm dục, thích chào mời đàn ông giống kỹ nữ lầu xanh — `zh-CN-XiaoxiaoNeural`, Rate `-10%`, Pitch `-8Hz`.
+**Quy tắc diễn xuất 3 lớp cho mọi prompt có thoại:** (1) trạng thái nền & chuyển biến cảm xúc, (2) âm lượng & khoảng cách bắt buộc (`hushed whisper, very low volume, never raised or shouted` cho cảnh lén lút/ẩn nấp), (3) nhịp nói & hơi thở (chi tiết xem `game/GIONG_NPC.md`).
+  
 Cảnh chỉ có giọng Hệ thống (máy, vô cảm) thì **không** thêm thoại: `cho_03`,
 `duong_mon_nui`, `khe_nui_dem`, `mieu_hoang`, `san_sau_anh_sang`, `mieu_trong`.
 
