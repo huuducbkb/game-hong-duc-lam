@@ -5,7 +5,7 @@ Mỗi prompt làm bốn việc:
 1. Mở bằng một câu khai báo đầy đủ: dài bao lâu, chất âm gì, không khí gì, ở đâu.
 2. Tả tiếng trong câu liền mạch, khoảng cách gắn tự nhiên vào câu.
 3. Chốt bằng một thẻ chất âm ngắn, riêng cho cảnh đó.
-4. Tạo tiếng bằng Boba AI theo Quy tắc diễn xuất 3 lớp (trạng thái/chuyển biến, âm lượng/khoảng cách, nhịp nói/hơi thở) — xem `game/GIONG_NPC.md`.
+4. Tạo tiếng bằng ElevenLabs Sound Effects (tối đa 450 ký tự/prompt) theo Quy tắc diễn xuất 3 lớp (trạng thái/chuyển biến, âm lượng/khoảng cách, nhịp nói/hơi thở) — xem `game/GIONG_NPC.md`.
 
 CẢNH CÓ THOẠI: mọi cảnh mà đoạn truyện có lời ai đó nói đều phải có 1–2 câu tiếng
 Hoa trong ngoặc 「」, kèm tuổi, giới và chất giọng. Không chỉ 21 cảnh nhóm "gap" —
@@ -27,71 +27,60 @@ PROMPT = {
     # --------------------------- CHÁY / TRẬN ---------------------------
 
     "cong_dong_doi_mat": (
-        "10-second tense, near-silent ambience at a broken gate in the instant "
-        "before blades meet. Close at the ear, slow breath and cloth shifting as "
-        "weight settles. A few paces ahead, their breathing, a boot scuffing "
-        "stone, a blade drawn an inch. A woman's voice, 25 to 30, experienced "
-        "and worldly, sweet and clear, sultry, breathy, coyly inviting and "
-        "flirtatious like a courtesan, low quiet whisper in the head, slow "
-        "unhurried breathy pace, speaks in Mandarin: 「选吧。但记住我的规矩。」 "
-        "Cold, coiled, intimate stone field recording."
+        "10-second tense, near-silent ambience at a broken gate before blades meet. "
+        "Close at the ear, slow breath and cloth shifting; a few paces ahead, "
+        "breathing, boot scuffing stone, a blade drawn an inch. A woman's voice, "
+        "25 to 30, experienced, sweet and clear, sultry, breathy, coyly inviting, "
+        "low quiet whisper in the head, slow breathy pace, in Mandarin: "
+        "「选吧。但记住我的规矩。」 Cold, coiled, intimate stone field recording."
     ),
 
     "cong_dong_giau": (
-        "10-second controlled, suppressed ambience at a gate. Close in, fast "
-        "shallow breathing, a blade turned aside, boots sliding backwards on "
-        "stone, cloth snapping, a short grunt. A woman's voice, 25 to 30, "
-        "experienced and worldly, sweet and clear, sultry, breathy, coyly "
-        "inviting and flirtatious like a courtesan, low hushed whisper in the "
-        "head, slow breathy pace, speaks in Mandarin: 「这就对了。」 then "
-        "「藏好。活过今晚比赢更重要。」 Stone walls close on both sides, so small "
-        "sounds come back doubled. Restrained, dry, enclosed stone field recording."
+        "10-second suppressed ambience at a walled gate. Close in, fast shallow "
+        "breathing, blade turned aside, boots sliding on stone, cloth snapping, "
+        "short grunt. A woman's voice, 25 to 30, experienced, sweet and clear, "
+        "sultry, breathy, coyly inviting, low hushed whisper in the head, slow "
+        "breathy pace, in Mandarin: 「这就对了。」 then 「藏好。活过今晚比赢更重要。」 "
+        "Small sounds echo off close stone. Restrained, dry stone field recording."
     ),
 
     "cong_dong_toan_luc": (
-        "10-second sudden, loud ambience at a gate. Close in, one heavy impact, "
-        "air torn, gravel thrown, stone struck, breath bursting out. A young "
-        "man's hushed voice, around twenty-five, startled, in Mandarin: 「你……"
-        "用的是什么？」 Then a woman's voice, 25 to 30, experienced and worldly, "
-        "sweet and clear, cool and displeased, the teasing gone, low quiet "
-        "volume directly in the head, sharp steady pace, in Mandarin: "
-        "「快是快，可你露了。记住：有人开始注意你了。」 Punchy, physical, enclosed "
-        "stone field recording."
-    ),
-
-    "cong_dong_quyen": (
-        "10-second dry, close bare-handed combat ambience at a gate. Right at "
-        "the ear, a fist strikes a chest, a forearm blocks, sleeves snap, feet "
-        "pivot and stamp stone, steady breathing through the nose. A woman's "
-        "voice, 25 to 30, experienced and worldly, sweet and clear, sultry, "
-        "breathy, coyly inviting and flirtatious like a courtesan, pleased and "
-        "teasing, low whisper in the head, slow unhurried breathy pace, speaks "
-        "in Mandarin: 「不错。凡人的武功用对地方，就是最好的盾。」 Tight, dry, "
+        "10-second sudden, loud ambience at a gate. Close in, heavy impact, air "
+        "torn, gravel thrown, stone struck, breath bursting. A young man's "
+        "hushed voice, ~25, startled, in Mandarin: 「你……用的是什么？」 Then a "
+        "woman's voice, 25 to 30, experienced, sweet and clear, cool and "
+        "displeased, no teasing, low quiet volume in the head, sharp steady "
+        "pace, in Mandarin: 「快是快，可你露了。记住：有人开始注意你了。」 Punchy, "
         "enclosed stone field recording."
     ),
 
+    "cong_dong_quyen": (
+        "10-second dry bare-handed combat ambience at a gate. At the ear, fist "
+        "strikes chest, forearm blocks, sleeves snap, feet pivot on stone, "
+        "steady nose breathing. A woman's voice, 25 to 30, experienced, sweet "
+        "and clear, sultry, breathy, coyly inviting, pleased and teasing, low "
+        "whisper in the head, slow breathy pace, in Mandarin: "
+        "「不错。凡人的武功用对地方，就是最好的盾。」 Tight, dry stone field recording."
+    ),
+
     "cong_dong_hung_ba": (
-        "10-second courtyard ambience built on one shout and its echo. Close at "
-        "the ear, one breath held. A wordless shout goes out and comes back off "
-        "the far wall, then everything stops. From deep in the dark, a hoarse "
-        "heavy male voice, a man around forty-five, answers, far off, in Mandarin: 「谁敢直呼我的名字？」 "
-        "A woman's voice, 25 to 30, experienced and worldly, sweet and clear, "
-        "sultry, breathy, coyly inviting and flirtatious like a courtesan, "
-        "amused and teasing, low quiet whisper in the head, slow unhurried pace, "
-        "in Mandarin: 「胆子不小。不过好。」 "
-        "Tense, wide, open stone courtyard field recording."
+        "10-second courtyard ambience built on one shout and echo. At the ear, "
+        "breath held; a wordless shout echoes off the far wall, then silence. "
+        "From deep dark, a hoarse heavy man's voice, ~45, far off, in Mandarin: "
+        "「谁敢直呼我的名字？」 A woman's voice, 25 to 30, experienced, sweet and "
+        "clear, sultry, breathy, coyly inviting, amused and teasing, low quiet "
+        "whisper in the head, slow pace, in Mandarin: 「胆子不小。不过好。」 Tense, "
+        "open stone courtyard field recording."
     ),
 
     "hoa_truong_cuu": (
-        "10-second urgent ambience inside a burning building. Fire close and "
-        "filling the space: roaring, crackling, timber snapping, embers falling. "
-        "At the ear, heavy effort breathing, wood levered and thrown aside. A "
-        "boy's voice, around fourteen, thin and broken, gasps close in Mandarin: "
-        "「师兄……谢谢你……」 then a woman's voice, 25 to 30, experienced and "
-        "worldly, sweet and clear, firm and serious, the teasing gone, low "
-        "urgent volume directly in the head, clipped steady pace, in Mandarin: "
-        "「够了。你已经救到人了。现在顾自己的命。」 Thick, smoke-damped, "
-        "claustrophobic field recording."
+        "10-second urgent ambience in a burning hall. Close fire roaring, "
+        "crackling, timber snapping, embers falling. At the ear, heavy "
+        "breathing, wood thrown aside. A boy's voice, ~14, thin and broken, "
+        "gasps in Mandarin: 「师兄……谢谢你……」 then a woman's voice, 25 to 30, "
+        "experienced, sweet and clear, firm and serious, low urgent volume "
+        "in the head, clipped steady pace, in Mandarin: 「够了。你已经救到人了。现在顾自己的命。」 "
+        "Smoke-damped field recording."
     ),
 
     # ------------------------ NÚI / KHE NÚI ------------------------
@@ -164,14 +153,12 @@ PROMPT = {
     ),
 
     "san_sau_chon_lai": (
-        "10-second hurried ambience of digging in a back yard at night. Close "
-        "in, a small shovel bites soft earth, soil pours out, roots snap, leaves "
-        "pushed aside, breathing quickens. A woman's voice, 25 to 30, "
-        "experienced and worldly, sweet and clear, sultry, breathy, coyly "
-        "inviting and flirtatious like a courtesan, dreamy and coaxing, low "
-        "faint whisper in the head, slow unhurried breathy pace, drifts in "
-        "Mandarin: 「你……已经碰过我了。别把我丢下。」 Soft earth swallows the "
-        "digging. Muffled, secretive, close night field recording."
+        "10-second hurried digging ambience in a night yard. Close in, a small "
+        "shovel bites soft earth, soil pours, roots snap, leaves rustle, "
+        "breathing quickens. A woman's voice, 25 to 30, experienced, sweet and "
+        "clear, sultry, breathy, coyly inviting, dreamy and coaxing, low faint "
+        "whisper in the head, slow breathy pace, in Mandarin: "
+        "「你……已经碰过我了。别把我丢下。」 Muffled, secretive night field recording."
     ),
 
     # --------------------------- VƯỜN THUỐC ---------------------------
@@ -196,12 +183,11 @@ PROMPT = {
 
     "vuon_thuoc_im": (
         "10-second deliberate stillness in a walled herb garden. Close at the "
-        "ear, a bundle of dried herbs is handled and quiet breathing. Then a "
-        "young man's voice, eighteen, warm and passionate, low quiet volume, "
-        "unhurried, speaks in Mandarin: 「多谢前辈。」 Leaves move in a light "
-        "wind, insects, one bird far away, then long quiet stretches open "
-        "between each small sound. The wall holds everything in, so the quiet "
-        "has an edge. Warm, still, walled-in garden field recording."
+        "ear, dried herbs handled and quiet breathing. Then a young man's "
+        "voice, 18, warm and passionate, low quiet volume, unhurried, in "
+        "Mandarin: 「多谢前辈。」 Light wind in leaves, insects, distant bird, "
+        "then long quiet stretches inside the walls. Warm, still, walled-in "
+        "garden field recording."
     ),
 
     "vuon_thuoc_ngoc": (
@@ -224,25 +210,21 @@ PROMPT = {
     # ---------------------------- TÂN XÁ ----------------------------
 
     "tan_xa_dem": (
-        "10-second small, dry ambience of a cramped wooden dormitory at night, "
-        "someone lying awake. Close at the ear, a bed frame creaks under small "
-        "movement, cloth shifts, breathing stays slow. A woman's voice, 25 to "
-        "30, experienced and worldly, sweet and clear, sultry, breathy, coyly "
-        "inviting and flirtatious like a courtesan, lazy and teasing, faint low "
-        "whisper as if from far inside the head, slow unhurried breathy pace, "
-        "in Mandarin: 「坐好。我教你合欢宗的呼吸法。」 Dry, hushed, intimate "
-        "room field recording."
+        "10-second dry ambience in a cramped wooden dorm at night. Close at "
+        "the ear, a bed frame creaks, cloth shifts, slow breathing. A woman's "
+        "voice, 25 to 30, experienced, sweet and clear, sultry, breathy, coyly "
+        "inviting, lazy and teasing, faint low whisper inside the head, slow "
+        "breathy pace, in Mandarin: 「坐好。我教你合欢宗的呼吸法。」 Dry, hushed, "
+        "intimate room field recording."
     ),
 
     "dem_tap_kich": (
-        "10-second ambience that turns from quiet night into chaos. Inside a "
-        "wooden dormitory, close at the ear, insects, a bed frame, quiet "
-        "breathing. Then a horn cuts in from the forest and everything breaks at "
-        "once: fire igniting, blades, running feet, a gate slamming. A woman's "
-        "voice, 25 to 30, experienced and worldly, sweet and clear, sharp with "
-        "quiet alarm, low urgent whisper in the head, never shouted, quick "
-        "held-breath pace, in Mandarin: 「野狼帮来得比我预想的早。」 "
-        "Tense, cinematic night field recording."
+        "10-second ambience turning from quiet night to chaos. In a wooden "
+        "dorm, insects, bed frame, quiet breathing; then a forest horn cuts in "
+        "and fire ignites, blades clash, running feet, gate slamming. A woman's "
+        "voice, 25 to 30, experienced, sweet and clear, sharp with quiet alarm, "
+        "low urgent whisper in the head, never shouted, quick held-breath pace, "
+        "in Mandarin: 「野狼帮来得比我预想的早。」 Tense night field recording."
     ),
 
     "tan_xa_sang": (
@@ -263,13 +245,11 @@ PROMPT = {
     ),
 
     "tan_xa_song_tu": (
-        "10-second extremely quiet, intimate ambience of lying still in a dark "
-        "room at night. At the ear, slow breathing, a pulse, cloth shifting, and "
-        "a faint hum that seems to come from inside the room. A woman's voice, "
-        "25 to 30, experienced and worldly, sweet and clear, sultry, breathy, "
-        "coyly inviting and flirtatious like a courtesan, trembling and "
-        "teasing, very low hushed whisper close to the ear in the head, slow "
-        "breathy pace, in Mandarin: 「别怕。只是借一点。」 Private, close, still, "
+        "10-second quiet, intimate ambience in a dark room at night. At the "
+        "ear, slow breathing, pulse, cloth shifting, faint inner hum. A woman's "
+        "voice, 25 to 30, experienced, sweet and clear, sultry, breathy, coyly "
+        "inviting, trembling and teasing, very low hushed whisper in the head, "
+        "slow breathy pace, in Mandarin: 「别怕。只是借一点。」 Private, close, "
         "intimate room field recording."
     ),
 
@@ -284,40 +264,33 @@ PROMPT = {
     ),
 
     "tan_xa_suyt_lo": (
-        "10-second tight, tense ambience of held breath in a dark dormitory. "
-        "Close in, breath held, then released very carefully. Outside the door "
-        "on the wooden walkway, slow footsteps come closer, pause, then fade. A "
-        "woman's voice, 25 to 30, experienced and worldly, sweet and clear, "
-        "barely audible hushed whisper directly in the head, very low volume, "
-        "never raised or shouted, urgent yet tightly breath-held and rapid, in "
-        "Mandarin: 「让我来。」 then fading, weaker, slower, barely a breath: "
-        "「不妙。我得睡一阵子。别叫我。」 Tight, hushed, intimate room field "
-        "recording."
+        "10-second tight, tense ambience of held breath in a dark dorm. Close "
+        "in, breath held then released carefully. Outside on the wooden "
+        "walkway, slow footsteps approach, pause, fade. A woman's voice, 25 to "
+        "30, experienced, sweet and clear, barely audible hushed whisper in "
+        "the head, very low volume, never shouted, urgent yet breath-held, in "
+        "Mandarin: 「让我来。」 then fading, weaker, slower: 「不妙。我得睡一阵子。别叫我。」 "
+        "Tight, hushed room field recording."
     ),
 
     "tan_xa_nghi_dem": (
-        "10-second quiet damaged dormitory before dawn. Close at the ear, a "
-        "tired body settling onto a wooden step, a long sigh, cloth shifting. A "
-        "few paces off, wind through a broken roof, faint murmurs down the room. "
-        "A woman's voice, 25 to 30, experienced and worldly, sweet and clear, "
-        "sultry, breathy, coyly inviting and flirtatious like a courtesan, low "
-        "quiet whisper in the head, slow unhurried breathy pace, speaks in "
-        "Mandarin: 「坐那干什么？」 then 「刚才那个瘦子往后山去了。他看过你。」 "
-        "A young man's voice, eighteen, warm and passionate, low quiet volume, "
-        "unhurried, speaks in Mandarin: 「我知道了。」 Silence returns. Cold "
-        "room field recording."
+        "10-second quiet dorm before dawn. At the ear, tired body on wood, "
+        "long sigh, cloth shifting; wind through broken roof. A woman's voice, "
+        "25 to 30, experienced, sweet and clear, sultry, breathy, coyly "
+        "inviting, low quiet whisper in the head, slow breathy pace, in "
+        "Mandarin: 「坐那干什么？」 then 「刚才那个瘦子往后山去了。他看过你。」 A young man's "
+        "voice, 18, warm and passionate, low quiet volume, unhurried, in "
+        "Mandarin: 「我知道了。」 Cold room field recording."
     ),
 
     "tan_xa_dot_pha": (
-        "10-second deep, sub-heavy ambience of a closed room under pressure. A "
-        "low rumble rises out of silence, holds at its peak with a faint "
-        "shimmer, then settles. Close at the ear, one held breath, then a slow "
-        "release. A woman's voice, 25 to 30, experienced and worldly, sweet and "
-        "clear, starting groggy, drowsy, slow and half-asleep as if just waking "
-        "up, soft low volume in the head, then pausing sharply, catching her "
-        "breath and shifting into bright genuine surprise with a faint teasing "
+        "10-second deep, sub-heavy room under pressure. A low rumble rises, "
+        "holds with shimmer, settles; held breath, slow release. A woman's "
+        "voice, 25 to 30, experienced, sweet and clear, groggy drowsy "
+        "half-asleep just waking, soft low volume in the head, pausing "
+        "sharply, catching breath into bright genuine surprise and faint "
         "smile, in Mandarin: 「你上了一个台阶。炼气二层。半个月。比我预想的快。」 "
-        "Deep, enclosed, low-frequency room ambience."
+        "Deep low-frequency room ambience."
     ),
 
     "mon_phai_tan_hoang": (
@@ -330,26 +303,23 @@ PROMPT = {
     ),
 
     "binh_minh_ngoc_cot": (
-        "10-second high, clean dawn ambience at the mountain gate of a martial "
-        "sect. Close at the ear, cloth flaps on a pole and breathing stays "
-        "quiet. Far down the valley, a temple bell is struck once and rings "
-        "away. A woman's voice, 25 to 30, experienced and worldly, sweet and "
-        "clear, drowsy, languid and sweet, just waking up, soft low volume, "
-        "almost fond, slow unhurried pace, in Mandarin: 「你活过了第一夜。」 "
-        "then cooler, steady, hushed: 「在这武林里，你的修为是死罪。藏深一点。」 "
-        "Clean, high, open mountain field recording."
+        "10-second high, clean dawn ambience at a mountain sect gate. Close at "
+        "the ear, cloth flaps, quiet breathing; far down the valley, a temple "
+        "bell strikes once. A woman's voice, 25 to 30, experienced, sweet and "
+        "clear, drowsy, languid and sweet, just waking, soft low volume, slow "
+        "pace, in Mandarin: 「你活过了第一夜。」 then cooler, steady, hushed: "
+        "「在这武林里，你的修为是死罪。藏深一点。」 Clean, open mountain field recording."
     ),
 
     # ---------------------- CẢNH NHÓM "GAP" ----------------------
 
     "ngoc_cot": (
-        "6-second scene in a small wooden room at night, very still. Close at "
-        "the ear, a tiny oil-lamp flame ticks, breathing stays slow, a straw mat "
-        "shifts once. Then a woman's voice, 25 to 30, experienced and worldly, "
-        "sweet and clear, sultry, breathy, coyly inviting and flirtatious like a "
-        "courtesan, low quiet whisper close to the ear, slow unhurried breathy "
-        "pace, in Mandarin: 「你……终于来了。」 The glowing jade itself makes no "
-        "sound at all. Warm, hushed, intimate room field recording."
+        "6-second still scene in a small wooden room at night. At the ear, "
+        "oil-lamp flame ticks, slow breathing, straw mat shifts. A woman's "
+        "voice, 25 to 30, experienced, sweet and clear, sultry, breathy, coyly "
+        "inviting, low quiet whisper close to the ear, slow breathy pace, in "
+        "Mandarin: 「你……终于来了。」 The glowing jade makes no sound. Warm, hushed, "
+        "intimate room field recording."
     ),
 
     "tuyet_co": (
@@ -389,13 +359,12 @@ PROMPT = {
     ),
 
     "tuyet_co_do_du": (
-        "5-second scene in a night room, a breath held. Close at the ear, breath "
-        "stops and releases slowly, a tiny oil-lamp flame ticks, one dry wooden "
-        "joint creaks. A woman's voice, 25 to 30, experienced and worldly, "
-        "sweet and clear, sultry, breathy, coyly inviting and flirtatious like a "
-        "courtesan, light as if it hardly matters, low whisper close to the ear, "
-        "slow unhurried breathy pace, speaks in Mandarin: 「一部分阳气。」 Tense "
-        "but nothing loud. Warm, hushed, suspended intimate room field recording."
+        "5-second scene in a night room, breath held. At the ear, breath stops "
+        "and releases slowly, oil-lamp flame ticks, dry wood creaks. A woman's "
+        "voice, 25 to 30, experienced, sweet and clear, sultry, breathy, coyly "
+        "inviting, light, low whisper close to the ear, slow breathy pace, in "
+        "Mandarin: 「一部分阳气。」 Tense, nothing loud. Warm, hushed room field "
+        "recording."
     ),
 
     "tuyet_co_khe_uoc": (
