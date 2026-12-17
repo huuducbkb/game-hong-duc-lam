@@ -40,12 +40,7 @@ PROMPT_CH2 = {
     ),
 
     "c2_p02a_song_tu": (
-        "10-second hushed intimate ambience in a ruined shrine at night. Thin mist, "
-        "robe over stone, slow close breathing, water outside, faint jade hum. A "
-        "woman's voice, 25 to 30, experienced, sweet and clear, sultry, breathy, "
-        "flirtatious, whispering right at the ear, very low volume, slow lingering "
-        "breath, in Mandarin: 「坐好，手放在膝上——乖。」 softer: 「别怕，我不咬人。」 "
-        "Warm, dangerous intimate field recording."
+        "10-second hushed night shrine ambience: robe sliding on stone, slow breath. A woman's voice, 25 to 30, experienced, sweet and clear, sultry, teasing, coaxing low whisper close to the ear, slow breath: 「放松肩膀，你这么紧绷，我抚着也没意思。」 A young man's voice, 18, warm, stiffly trying to sound calm, quiet low volume: 「我正放松着。」 She gives a soft clear bell-like laugh, playfully seductive: 「你都在咬牙了。别怕，我不咬人——就算咬，也只会轻轻咬。」 Warm, intimate field recording."
     ),
 
     "c2_p02b_binh_minh": (
