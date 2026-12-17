@@ -2625,8 +2625,11 @@ function napAmThat(lai) {
 
 // Đệm file đã giải mã, để quay lại cảnh cũ không phải tải lại.
 const demAmThat = {};
-
+  var KHOA_AM_CANH_C1_C2 = true;
+  var AM_CANH_KHOA_C1_C2 = new Set(["c2_p01_roi_mon","c2_p02_mieu_hoang","c2_p02a_song_tu","c2_p02b_binh_minh","c2_p03_hem_nui","c2_p03a_gap_han_lap","c2_p03b_hoi_tin","c2_p04_cho_phien","cong_dong_doi_mat","cong_dong_giau","cong_dong_hung_ba","cong_dong_quyen","cong_dong_toan_luc","tan_xa_dem","tan_xa_dot_pha","tan_xa_kho_tu","tan_xa_nghi_dem","tan_xa_sang","tan_xa_song_tu","tan_xa_suyt_lo","san","san_sau_anh_sang","san_sau_chon_lai","san_sau_luyen_dem","san_tap_cai_lai","san_tap_chen_ep","san_tap_ngay","vuon_thuoc_dem","vuon_thuoc_gap","vuon_thuoc_hoi","vuon_thuoc_im","vuon_thuoc_ngoc","khe_nui_chon","khe_nui_dem","nui","binh_minh_ngoc_cot","dem_tap_kich","hoa_truong_cuu","mon_phai_tan_hoang","quan_nuoc","tran","han_lap_bau_nuoc","han_lap_cuoi_tru","han_lap_gap","han_lap_hoi_nguoc","han_lap_that","tuyet_co","tuyet_co_canh_giac","tuyet_co_dieu_kien","tuyet_co_do_du","tuyet_co_khe_uoc","tuyet_co_than_phan"]);
+  function laAmCanhKhoaC1C2(ma) { return KHOA_AM_CANH_C1_C2 && !!ma && (AM_CANH_KHOA_C1_C2.has(ma) || ma.indexOf("c2_") === 0); }
 function phatFileThat(ma, g, muc) {
+  if (laAmCanhKhoaC1C2(ma)) return null;
   const ds = amThat || {};
   if (!ds[ma]) return null;
   const ten = (ds[ma] && ds[ma].file) || (ma + ".mp3");
