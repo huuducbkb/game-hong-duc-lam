@@ -168,7 +168,7 @@
 <body>
 <div class="khung"><div class="to">
   <h1>Gia phả cốt truyện — Hồng Đức Tu Tiên Lộ</h1>
-  <p class="phu">Một link chung cho cả hai chương · dữ liệu đọc từ GitHub Pages · bấm một nút để đọc hoặc sửa toàn văn</p>
+  <p class="phu">Một link chung cho cả ba chương · dữ liệu đọc từ GitHub Pages · bấm một nút để đọc hoặc sửa toàn văn</p>
 
   <details class="token" id="tokenBox">
     <summary>Mã quyền GitHub <span id="tokenState">(chưa kiểm tra)</span></summary>
@@ -186,6 +186,7 @@
   <div class="tabs" id="tabs">
     <button type="button" data-ch="1" class="active">Chương 1 — Đại chiến Dã Lang Bang<small id="sub1">Đang tải…</small></button>
     <button type="button" data-ch="2">Chương 2 — Tiểu hội Thái Nam Sơn Cốc<small id="sub2">Đang tải…</small></button>
+    <button type="button" data-ch="3">Chương 3 — Sơ nhập Hoàng Phong, Tán tu cầu sinh<small id="sub3">Đang tải…</small></button>
   </div>
 
   <div class="thanh">
@@ -253,7 +254,8 @@
 
   var CH = {
     1: {file: "../game/du-lieu/chuong1.json", ten: "Chương 1 — Đại chiến Dã Lang Bang"},
-    2: {file: "../game/du-lieu/chuong2.json", ten: "Chương 2 — Tiểu hội Thái Nam Sơn Cốc"}
+    2: {file: "../game/du-lieu/chuong2.json", ten: "Chương 2 — Tiểu hội Thái Nam Sơn Cốc"},
+    3: {file: "../game/du-lieu/chuong3.json", ten: "Chương 3 — Sơ nhập Hoàng Phong, Tán tu cầu sinh"}
   };
   var dataCache = {};
   var rawCache = {};
@@ -690,6 +692,26 @@
         if (b.level == null || b.level < lv) { b.level = lv; changed = true; }
       });
     }
+    var orphanChanged = true, orphanGuard = 0;
+    while (orphanChanged && orphanGuard++ < 50) {
+      orphanChanged = false;
+      Object.keys(nodes).forEach(function(k){
+        var n = nodes[k];
+        if (n.level != null) return;
+        var minChild = null;
+        edges.forEach(function(e){
+          if (e.from !== k) return;
+          var ch = nodes[e.to];
+          if (ch && ch.level != null) {
+            if (minChild == null || ch.level < minChild) minChild = ch.level;
+          }
+        });
+        if (minChild != null) {
+          n.level = Math.max(0, minChild - 1);
+          orphanChanged = true;
+        }
+      });
+    }
     Object.keys(nodes).forEach(function(k){ if (nodes[k].level == null) nodes[k].level = 0; });
 
     var levels = {};
@@ -706,7 +728,7 @@
     return {nodes: nodes, edges: edges, levels: levels, starts: starts, data: data};
   }
 
-  var NW = 218, NH = 66, GX = 84, GY = 26;
+  var NW = 218, NH = 66, GX = 84, GY = 52;
 
   function veCay(g){
     currentGraph = g;
@@ -716,14 +738,41 @@
       maxLevel = Math.max(maxLevel, parseInt(lv, 10));
       maxCount = Math.max(maxCount, levels[lv].length);
     });
+    var parentsMap = {};
+    g.edges.forEach(function(e){
+      if (!parentsMap[e.to]) parentsMap[e.to] = [];
+      parentsMap[e.to].push(e.from);
+    });
+    var sortedLvs = Object.keys(levels).sort(function(a, b){ return parseInt(a, 10) - parseInt(b, 10); });
+    sortedLvs.forEach(function(lv){
+      var arr = levels[lv];
+      arr.forEach(function(n){
+        var ps = (parentsMap[n.id] || []).map(function(pid){ return g.nodes[pid]; }).filter(Boolean);
+        if (ps.length) {
+          var sum = 0;
+          ps.forEach(function(p){ sum += p.idx; });
+          n._sortKey = sum / ps.length;
+        } else {
+          n._sortKey = n.order;
+        }
+      });
+      arr.sort(function(a, b){
+        if (a._sortKey !== b._sortKey) return a._sortKey - b._sortKey;
+        return a.order - b.order;
+      });
+      arr.forEach(function(n, i){ n.idx = i; });
+    });
+    var maxCols = Math.max(1, maxCount);
     var pos = {};
     Object.keys(levels).forEach(function(lv){
       var arr = levels[lv];
       arr.forEach(function(n, idx){
         if (currentMode === "ngang") {
-          pos[n.id] = {x: 30 + parseInt(lv, 10) * (NW + GX), y: 30 + idx * (NH + GY)};
+          var offsetY = ((maxCols - arr.length) * (NH + GY)) / 2;
+          pos[n.id] = {x: 30 + parseInt(lv, 10) * (NW + GX), y: 30 + offsetY + idx * (NH + GY)};
         } else {
-          pos[n.id] = {x: 30 + idx * (NW + GX), y: 30 + parseInt(lv, 10) * (NH + GY)};
+          var offsetX = ((maxCols - arr.length) * (NW + GX)) / 2;
+          pos[n.id] = {x: 30 + offsetX + idx * (NW + GX), y: 30 + parseInt(lv, 10) * (NH + GY)};
         }
       });
     });
@@ -747,7 +796,7 @@
       } else {
         var vx1 = a.x + NW / 2, vy1 = a.y + NH;
         var vx2 = b.x + NW / 2, vy2 = b.y;
-        var dy = Math.max(30, (vy2 - vy1) / 2);
+        var dy = Math.min(44, Math.max(22, Math.abs(vy2 - vy1) * 0.45));
         p = "M" + vx1 + "," + vy1 + " C" + vx1 + "," + (vy1 + dy) + " " + vx2 + "," + (vy2 - dy) + " " + vx2 + "," + vy2;
         mx = (vx1 + 3 * vx1 + 3 * vx2 + vx2) / 8;
         my = (vy1 + 3 * (vy1 + dy) + 3 * (vy2 - dy) + vy2) / 8;
@@ -925,13 +974,14 @@
 
   var q = new URLSearchParams(location.search);
   var qch = parseInt(q.get("chuong"), 10);
-  if (qch === 1 || qch === 2) currentCh = qch;
+  if (CH[qch]) currentCh = qch;
   pendingNode = q.get("node") || null;
 
   // Tải trước cả hai chương để biết số đoạn, rồi vẽ chương đang chọn.
-  Promise.all([layDuLieu(1), layDuLieu(2)]).then(function(){
+  Promise.all([layDuLieu(1), layDuLieu(2), layDuLieu(3)]).then(function(){
     document.getElementById("sub1").textContent = (dataCache[1].doan || []).length + " đoạn";
     document.getElementById("sub2").textContent = (dataCache[2].doan || []).length + " đoạn";
+    document.getElementById("sub3").textContent = (dataCache[3].doan || []).length + " đoạn";
     chonChuong(currentCh, false);
   }).catch(function(e){
     empty.textContent = e.message || "Không tải được dữ liệu.";
