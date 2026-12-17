@@ -9,7 +9,7 @@ Bảng này gồm hai loại: NPC và nhân vật chính (`nvc`). Cả hai đề
 
 | Mã | Nhân vật | Tuổi | Giới | Chất giọng | Câu tiếng Hoa |
 |---|---|---|---|---|---|
-| `tuyet_co` | Tuyết Cơ | **25** | nữ | **lẳng lơ, ma mị, gái hư** — giọng thở nhẹ, kéo dài cuối câu, cười cợt như đang đùa; lả lơi có chủ đích kiểu kỹ nữ dụ dỗ, không buông thả. Khi nổi giận hoặc nghiêm túc thì ngọt mà lạnh, mất hẳn vẻ trêu đùa. | 我先问你——你是谁？ |
+| `tuyet_co` | Tuyết Cơ | **25–30** | nữ | **người phụ nữ từng trải, nhiều kinh nghiệm — giọng ngọt ngào, trong trẻo, lẳng lơ, dâm dục, thích chào mời đàn ông giống kỹ nữ lầu xanh.** Khi nghiêm túc/dạy/chiến đấu hoặc vừa tỉnh ngủ vẫn giữ chất giọng trong trẻo 25–30 tuổi, thay đổi sắc thái theo tình huống. | 我先问你——你是谁？ |
 | `nvc` | Nhân vật chính (người chơi) | **18** | nam | **ấm, nhiệt huyết** — không lạnh, không khoe, nói rõ ràng. Đây là giọng người chơi nghe suốt chương, phải cùng một người ở mọi cảnh. | 多谢前辈。 |
 | `kiem_linh` | Kiếm Linh (Hồng Trần) | **30** | nam | trầm, trững trạc, phẳng, băng giá, rõ, hơi vang ma quái | 若我想杀你，你碰到盒子的那一刻就已经死了。 |
 | `han_lap` | Hàn Lập | **20** | nam | **lạnh lùng, đề phòng** — điềm đạm, trầm, ít lộ cảm xúc | 今晚谁都有秘密。我不问你，你也别问我。 |
@@ -51,7 +51,7 @@ từng bị bỏ sót, làm cảnh `vuon_thuoc_im` mất hẳn câu 「多谢前
 Nếu cảnh không có lời ai nói (chỉ tả cảnh, hoặc chỉ có suy nghĩ) thì **không thêm
 thoại**. Prompt vẫn tả tiếng không gian bình thường.
 
-**Mỗi câu phải ghi tuổi và giới của người nói.** `A woman's voice, twenty-five` – không ghi thì máy tự đoán, mỗi cảnh ra một người khác.
+**Mỗi câu phải ghi tuổi và giới của người nói.** `A woman's voice, 25 to 30` – không ghi thì máy tự đoán, mỗi cảnh ra một người khác.
 
 ## Ba giọng người dùng đã chốt
 
@@ -65,28 +65,36 @@ Người dùng chốt tuổi và chất giọng, dùng đúng một kiểu cho m
 
 ## Tuyết Cơ – quy tắc riêng
 
-Người dùng chốt: Tuyết Cơ là **nữ 25 tuổi, giọng lẳng lơ, ma mị, gái hư**; lả lơi có chủ đích kiểu kỹ nữ dụ dỗ, **không buông thả**. Đây là NPC quan trọng nhất của chương một, xuất hiện trong **20 cảnh** – dùng đúng một câu mô tả cho tất cả, đừng mỗi cảnh một kiểu:
+Người dùng chốt: Tuyết Cơ là **nữ 25–30 tuổi, người phụ nữ từng trải, nhiều kinh nghiệm — giọng ngọt ngào, trong trẻo, lẳng lơ, dâm dục, thích chào mời đàn ông giống kỹ nữ lầu xanh.** Khi nghiêm túc/dạy/chiến đấu hoặc vừa tỉnh ngủ vẫn giữ chất giọng trong trẻo 25–30 tuổi, thay đổi sắc thái theo tình huống. Đây là NPC quan trọng nhất của chương một, xuất hiện trong **20 cảnh** – dùng đúng một khuôn mô tả cho tất cả, đừng mỗi cảnh một kiểu:
 
 ```
-A woman's voice, twenty-five, flirtatious, bewitching, bad girl
+A woman's voice, 25 to 30, experienced and worldly, sweet and clear, sultry, breathy, coyly inviting and flirtatious like a courtesan
 ```
 
-Biến thể theo tình huống, giữ nguyên "woman's voice, twenty-five...":
+Biến thể theo tình huống, giữ nguyên "woman's voice, 25 to 30, experienced, sweet and clear...":
 
 | Tình huống | Cách viết |
 |---|---|
-| Bình thường, trêu đùa | `flirtatious, bewitching, bad girl, breathy, teasing` |
-| Khen ngợi | `flirtatious, bewitching, pleased, teasing` |
-| Nghiêm túc, cảnh báo | `bewitching, cool and displeased, the teasing gone` |
-| Sốt ruột, gấp | `bewitching, urgent, then fading` |
-| Mừng, ngạc nhiên | `flirtatious, delighted, teasing` |
-| Yếu, vừa tỉnh | `bewitching, lazy, almost fond` |
-| Trong lúc song tu | `flirtatious, breathy, trembling, teasing` |
-| Dẫn dụ, thử lòng | `flirtatious, bewitching, bad girl, deliberately seductive` |
+| Bình thường, trêu đùa | `experienced, sweet and clear, sultry, breathy, flirtatious, teasing` |
+| Khen ngợi | `experienced, sweet and clear, flirtatious, pleased, teasing` |
+| Nghiêm túc, cảnh báo | `experienced, sweet and clear, cool and displeased, the teasing gone` |
+| Sốt ruột, gấp | `experienced, sweet and clear, urgent, then fading` |
+| Mừng, ngạc nhiên | `experienced, sweet and clear, flirtatious, delighted, teasing` |
+| Yếu, vừa tỉnh | `experienced, sweet and clear, lazy, almost fond` |
+| Ngái ngủ -> kinh ngạc | `experienced, sweet and clear, groggy and sleepy at first, then suddenly pausing in genuine surprise` |
+| Gấp gáp nhưng thì thầm nhỏ tiếng | `experienced, sweet and clear, urgent, hurried, barely audible hushed whisper, very low volume, close to the ear, breathy, never raised or shouted` |
+| Trong lúc song tu | `experienced, sweet and clear, flirtatious, breathy, trembling, teasing` |
+| Dẫn dụ, thử lòng | `experienced, sweet and clear, flirtatious, sultry, coyly inviting, deliberately seductive` |
 
-**Lả lơi là vũ khí có chủ đích.** Khi trêu hoặc dẫn dụ: giọng chậm, thở nhẹ, kéo dài cuối câu, cười khẽ. Khi dạy hoặc chiến đấu: bỏ hẳn vẻ trêu, giọng lạnh và ngắn. Đừng viết nàng thành cô giáo lạnh suốt cảnh, cũng đừng viết thành kẻ buông thả vô não.
+**Lả lơi là vũ khí có chủ đích.** Khi trêu hoặc dẫn dụ: giọng chậm, thở nhẹ, kéo dài cuối câu, cười khẽ. Khi dạy hoặc chiến đấu: bỏ hẳn vẻ trêu, giọng lạnh và ngắn, nhưng vẫn giữ chất giọng trong trẻo 25–30 tuổi. Đừng viết nàng thành cô giáo lạnh suốt cảnh, cũng đừng viết thành kẻ buông thả vô não.
 
-Không dùng `cold as ice` / `cold underneath`: chất giọng nền là lẳng lơ, ma mị, cái lạnh chỉ hiện ra khi nàng nổi giận, viết bằng `the teasing gone`.
+Không dùng `cold as ice` / `cold underneath`: chất giọng nền là ngọt ngào, trong trẻo, lẳng lơ kiểu kỹ nữ lầu xanh, cái lạnh chỉ hiện ra khi nàng nổi giận, viết bằng `the teasing gone`.
+
+## Quy tắc diễn xuất 3 lớp cho mọi prompt có thoại
+
+- **Lớp 1 — Trạng thái nền & chuyển biến cảm xúc**: phải ghi rõ diễn biến nếu có (vd: ngái ngủ/lờ đờ lúc đầu → khựng lại bật vẻ kinh ngạc, không chỉ ghi 1 cảm xúc phẳng).
+- **Lớp 2 — Âm lượng & khoảng cách bắt buộc**: cảnh lén lút/nguy hiểm/trong đầu phải khóa rõ (`barely audible hushed whisper, very low volume, close to the ear, never raised or shouted`).
+- **Lớp 3 — Nhịp nói & hơi thở**: ghi rõ tốc độ và cách nén/nhả hơi (vd: gấp gáp nhưng nén hơi, nói nhanh ngắt quãng).
 
 ## Chuẩn Pipeline Boba AI (Chính thức)
 
