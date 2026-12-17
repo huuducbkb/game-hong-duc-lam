@@ -1,0 +1,580 @@
+{
+  "chuong": 3,
+  "ten": "Sơ nhập Hoàng Phong, Tán tu cầu sinh",
+  "tom_tat": "Rời Tiểu hội Thái Nam, hai con đường mở ra: một bên cúi đầu sống sót trong Hoàng Phong Cốc cạnh ánh mắt lạnh của Hàn Lập, một bên lẻ loi bước vào Hắc Phong Phường giữa luật rừng của giới tán tu.",
+  "doan_dau_theo_nhom": {
+    "mon_phai": "c3_p01"
+  },
+  "doan": [
+    {
+      "id": "c3_p01",
+      "loai": "cot_truyen",
+      "ghi_chu": "Mở đầu Chương 3: nối 3 ngã rẽ cuối Chương 2 sang 2 tuyến Hoàng Phong Cốc (A) và Tán tu (B)",
+      "mo_tu_luyen": true,
+      "hoi": "Mở",
+      "boi_canh": "Đường rời Thái Nam Sơn Cốc – bình minh sương lạnh",
+      "hinh_anh": {
+        "anh": "bc_c3_p01_hai_loi.jpg",
+        "tags": ["thái nam", "rẽ nhánh", "bình minh", "ngã rẽ"]
+      },
+      "ke": "Khói sương của Tiểu hội Thái Nam dần tan lại phía sau lưng. Từ đây không còn tường cao của phàm nhân che chắn, chỉ còn luật mạnh ăn yếu của giới tu tiên. Trong lồng ngực, khối ngọc cốt khẽ ấm lên — Tuyết Cơ vẫn đang thu liễm hơi thở chờ ngươi bước tiếp.\n\nBa lựa chọn cuối Thái Nam giờ chia thành hai con đường rõ rệt: theo đoàn Hoàng Phong Cốc bước vào sơn môn, hay quay lưng ẩn thân làm một kẻ tán tu không chỗ dựa.",
+      "npc": ["Tuyết Cơ"],
+      "lua_chon": [
+        {
+          "chu": "Theo ngã rẽ đệ tử ngoại vi — tiến lên trắc linh đài Hoàng Phong Sơn",
+          "den": "c3_a01a",
+          "hieu_ung": { "co_su_kien": ["c3_tuyen_hoang_phong", "c3_vao_ngoai_vi"] }
+        },
+        {
+          "chu": "Đi tiếp cùng đoàn xe vật tư Hoàng Phong Cốc (gần Hàn Lập)",
+          "den": "c3_a01b",
+          "hieu_ung": { "co_su_kien": ["c3_tuyen_hoang_phong", "c3_vao_tuy_tung"] }
+        },
+        {
+          "chu": "Rẽ vào rừng sâu rời Thái Nam — tự sinh tồn theo hướng tán tu",
+          "den": "c3_b01",
+          "hieu_ung": { "co_su_kien": ["c3_tuyen_tan_tu"] }
+        }
+      ]
+    },
+    {
+      "id": "c3_a01a",
+      "loai": "cot_truyen",
+      "ghi_chu": "Tuyến A mở đầu 1: từ c2_p14a (đệ tử ngoại vi)",
+      "hoi": "A1 – Sơn môn Hoàng Phong",
+      "boi_canh": "Trắc linh đài dưới chân Hoàng Phong Sơn",
+      "hinh_anh": {
+        "anh": "bc_c3_a01a_trac_linh_dai.jpg",
+        "tags": ["hoàng phong cốc", "trắc linh đài", "ngũ linh căn", "mã sư huynh"]
+      },
+      "ke": "Sương sớm trên triền Hoàng Phong Sơn lạnh buốt. Đứng trước trắc linh đài bằng đá xanh, ta đặt tay lên quả cầu thủy tinh lần thứ hai. Năm luồng ánh sáng mỏng như tơ vương vừa lóe lên đã tắt ngấm, khiến hàng đệ tử xung quanh bật cười khẽ.\n\nMã sư huynh ngồi sau bàn gỗ, mắt chẳng thèm ngước khỏi quyển sổ dày, bút lông quẹt một nét dứt khoát: “Ngũ Linh Căn. Ngoại môn tạp dịch, phân về sườn bắc Bách Dược Viên. Nơi đó linh khí loãng, tháng nộp đủ ba bó Hoàng Tinh Thảo thì sống yên; thiếu một gốc thì tự đi mà chịu phạt.”\n\nTrong lồng ngực, khối ngọc cốt ấm lên một thoáng. Giọng Tuyết Cơ mảnh như tơ, mang theo chút cười khẽ lả lơi ngay trong thức hải: *“Nhìn cái mặt khinh khỉnh của hắn kìa… Hay là đêm nay ta chỉ ngươi vài chiêu, để tên họ Mã biết mùi?”* Rồi chưa đầy một nhịp thở, giọng nàng chợt lạnh hẳn lại, gọn và sắc: *“Đừng lộ. Càng bị xem là phế vật, ngươi càng dễ giấu thần thức gấp hai mươi lần kia. Nhớ mà cúi đầu cho thật giống.”*",
+      "npc": ["Tuyết Cơ", "Mã sư huynh"],
+      "lua_chon": [
+        {
+          "chu": "Cúi đầu nhận lệnh bài sườn bắc, giả vẻ khúm núm để không ai để mắt",
+          "den": "c3_a02",
+          "hieu_ung": { "co_su_kien": ["c3_giau_thuc_luc_a"] }
+        },
+        {
+          "chu": "Lặng lẽ đặt hai khối linh thạch hạ phẩm dưới mép sổ, hỏi lệ ngầm ở Bách Dược Viên",
+          "den": "c3_a02",
+          "hieu_ung": { "co_su_kien": ["c3_hoi_lo_ma_su_huynh"] }
+        }
+      ]
+    },
+    {
+      "id": "c3_a01b",
+      "loai": "cot_truyen",
+      "ghi_chu": "Tuyến A mở đầu 2: từ c2_p14b (tùy tùng áp tải cùng Hàn Lập)",
+      "hoi": "A1 – Sơn môn Hoàng Phong",
+      "boi_canh": "Hẻm núi trên đường áp tải vật tư về Hoàng Phong Sơn",
+      "hinh_anh": {
+        "anh": "bc_c3_a01b_phuc_kich_doan_xe.jpg",
+        "tags": ["áp tải", "hàn lập", "phục kích", "hoàng phong sơn"]
+      },
+      "ke": "Con đường mòn sát sườn Hoàng Phong còn cách sơn môn chừng một ngày đường thì mùi máu tanh bỗng trộn lẫn vào gió lạnh. Hai mũi phi kiếm rỉ sét xé bụi cây lao thẳng vào bánh xe chở vật tư phía trước — đám tán tu đói ăn đánh hơi thấy mùi linh dược rẻ tiền trên xe áp tải.\n\nHàng tùy tùng phía trước nháo nhác rút bùa hộ thân. Chỉ có Hàn Lập, lúc này đã mang lệnh bài đệ tử mới trên đai lưng, là vẫn lùi hẳn nửa bước về phía vách đá, ánh mắt lạnh lẽo quét dọc tán cây chứ không hề vội ra tay.\n\nHắn nghiêng đầu sang ta, giọng đều và ngắn: “Ba tên Luyện Khí tầng năm ở tả dực, một tên tầng sáu núp trên cây. Xe hàng cháy mất, tiền công của ngươi cũng bay theo. Muốn vào ngoại môn thì tự giữ lấy mạng và lấy công trước đã — ta không rảnh dọn thay.”\n\nTuyết Cơ khẽ hừ một tiếng trong ngọc cốt: *“Tên họ Hàn này khôn như cáo. Hắn đang lấy ngươi ra thử thực lực đối phương đấy.”*",
+      "npc": ["Hàn Lập", "Tuyết Cơ"],
+      "lua_chon": [
+        {
+          "chu": "Ra tay dứt khoát vừa đủ ở tả dực, lấy công bảo vệ xe hàng để chen vào ngoại môn",
+          "den": "c3_a02",
+          "hieu_ung": { "co_su_kien": ["c3_cong_ap_tai"] }
+        },
+        {
+          "chu": "Giả lúng túng lui về vách đá, khóa chặt tên tầng sáu trên cây chờ sơ hở mới ra đòn",
+          "den": "c3_a02",
+          "hieu_ung": { "co_su_kien": ["c3_an_bai_truoc_han_lap"] }
+        }
+      ]
+    },
+    {
+      "id": "c3_a02",
+      "loai": "cot_truyen",
+      "ghi_chu": "Nhập nhánh Tuyến A: chèn ép giai cấp trong ngoại môn",
+      "hoi": "A1 – Sơn môn Hoàng Phong",
+      "boi_canh": "Sườn bắc Bách Dược Viên – động phủ tạp dịch",
+      "hinh_anh": {
+        "anh": "bc_c3_a02_bach_duoc_vien.jpg",
+        "tags": ["bách dược viên", "chèn ép", "triệu khải", "tạp dịch"]
+      },
+      "ke": "Nửa tháng đầu trôi qua trong mùi bùn ẩm và hơi đất lạnh của sườn bắc. Động phủ tạp dịch chỉ là một hốc đá hẹp vừa đủ ngồi xếp bằng, công pháp phát xuống là bản rút gọn đầy sơ hở.\n\nChưa kịp yên ổn, Triệu Khải — một đệ tử thế gia Luyện Khí tầng tám — đã dẫn hai tên tùy tùng chặn trước cửa vườn. Hắn hất hàm chỉ vào tờ nhiệm vụ hái linh thảo ở rìa Hắc Phong Lâm: “Đám Ngũ Linh Căn các ngươi nuôi cũng tốn cơm tông môn. Tháng này nộp thêm hai viên linh thạch phí bảo hộ, không thì thay ta đi chuyến Hắc Phong Lâm.”\n\nCả khu tạp dịch im phăng phắc, chẳng ai dám mở lời. Ở Hoàng Phong Cốc, luật tông môn chỉ che cho kẻ có thực lực và chỗ dựa.",
+      "npc": ["Triệu Khải"],
+      "lua_chon": [
+        {
+          "chu": "Cúi đầu nộp hai viên linh thạch để mua yên ổn ngắn hạn",
+          "den": "c3_a03",
+          "hieu_ung": { "co_su_kien": ["c3_nhin_nhuc_trieu_khai"] }
+        },
+        {
+          "chu": "Lặng lẽ nhận phần đi Hắc Phong Lâm nhưng ghi nhớ kỹ mặt từng kẻ trong nhóm Triệu Khải",
+          "den": "c3_a03",
+          "hieu_ung": { "co_su_kien": ["c3_nhan_nhiem_vu_hac_phong"] }
+        }
+      ]
+    },
+    {
+      "id": "c3_a03",
+      "loai": "cot_truyen",
+      "ghi_chu": "Gài bẫy giao dịch & thông tin giả tại phường ngoại môn",
+      "hoi": "A2 – Bẫy giao dịch",
+      "boi_canh": "Sạp đan dược ngoại môn – buổi chiều sương mỏng",
+      "hinh_anh": {
+        "anh": "bc_c3_a03_phuong_ngoai_mon.jpg",
+        "tags": ["đan dược", "gài bẫy", "bùa lỗi", "thần thức"]
+      },
+      "ke": "Trước khi ra khỏi cốc làm nhiệm vụ, ta ghé khu trao đổi của đệ tử ngoại môn tìm mua ít đan hồi khí và bùa hộ thân. Một gã bán hàng mặt sẹo niềm nở đẩy tới hai lọ đan rẻ hơn thị trường ba phần cùng xấp Kim Cương Phù vàng óng.\n\nTa không vội trả tiền, chỉ phóng một sợi thần thức gấp hai mươi lần người thường lướt khẽ qua nắp bình. Dưới lớp mùi thuốc thơm nồng là vệt độc khí cực mảnh ăn mòn đan điền; ngay cả đường chu sa trên lá phù cũng bị vẽ đứt một nét kín — khi kích hoạt giữa trận sẽ tự vỡ vụn.",
+      "npc": ["Tuyết Cơ"],
+      "lua_chon": [
+        {
+          "chu": "Im lặng bỏ đi nhưng giữ nhớ gã mặt sẹo, chuyển sang sạp đắt hơn mua đồ sạch",
+          "den": "c3_a04",
+          "hieu_ung": { "co_su_kien": ["c3_tranh_bay_dan_doc"] }
+        },
+        {
+          "chu": "Cố ý mua lại đống bùa lỗi giá rẻ để làm mồi gài ngược kẻ địch sau này",
+          "den": "c3_a04",
+          "hieu_ung": { "co_su_kien": ["c3_giu_bua_loi_lam_moi"] }
+        }
+      ]
+    },
+    {
+      "id": "c3_a04",
+      "loai": "cot_truyen",
+      "ghi_chu": "Gặp lại Hàn Lập — giao dịch lợi ích lạnh lùng",
+      "hoi": "A2 – Bẫy giao dịch",
+      "boi_canh": "Lối mòn sau Bách Dược Viên – chập tối",
+      "hinh_anh": {
+        "anh": "bc_c3_a04_gap_han_lap.jpg",
+        "tags": ["hàn lập", "giao dịch", "lợi ích", "hoàng phong cốc"]
+      },
+      "ke": "Trời vừa sụp tối, bóng dáng quen thuộc xuất hiện bên tường đá rêu phong. Hàn Lập không chào hỏi dài dòng, mắt lướt nhanh quanh khu vườn kiểm tra không có tai mắt rồi mới nói: “Nghe nói ngươi sắp phải đi Hắc Phong Lâm cùng nhóm Triệu Khải. Trong đó có một khe đá mọc Huyết Sâm dại — ta cần đúng hai gốc, đổi lại ta đưa ngươi hai lá phù phòng thân chuẩn và một bình đan sạch.”\n\nHắn ngừng lại nửa nhịp: “Tất nhiên, nếu gặp nguy, ta không đi cứu. Ngươi tự lượng sức.”\n\nTrong ngọc cốt, Tuyết Cơ cười khẽ: *“Người này chưa bao giờ chịu lỗ. Nhưng đồ từ tay hắn ít khi có độc.”*",
+      "npc": ["Hàn Lập", "Tuyết Cơ"],
+      "lua_chon": [
+        {
+          "chu": "Nhận giao kèo gọn gàng, giấu bớt thông tin về thực lực thật của mình",
+          "den": "c3_a05",
+          "hieu_ung": { "co_su_kien": ["c3_hop_tac_han_lap_c3"] }
+        },
+        {
+          "chu": "Từ chối khéo để không bị cuốn vào tính toán của Hàn Lập",
+          "den": "c3_a05",
+          "hieu_ung": { "co_su_kien": ["c3_tu_choi_han_lap_c3"] }
+        }
+      ]
+    },
+    {
+      "id": "c3_a05",
+      "loai": "cot_truyen",
+      "ghi_chu": "Tổ đội tạm bợ đi Hắc Phong Lâm",
+      "hoi": "A3 – Hắc Phong Lâm",
+      "boi_canh": "Rìa Hắc Phong Lâm – sương độc và tiếng sói xa",
+      "hinh_anh": {
+        "anh": "bc_c3_a05_hac_phong_lam.jpg",
+        "tags": ["hắc phong lâm", "tổ đội", "liên minh tạm", "phòng bị"]
+      },
+      "ke": "Tổ đội bốn người tiến sâu vào Hắc Phong Lâm dưới màn sương đục ngầu. Triệu Khải đi giữa cười nói hào sảng, nhưng thần thức của ta sớm bắt được bàn tay hắn luôn kẹp sẵn một lá phi kiếm phù trong tay áo.\n\nBên cạnh là Lâm Uyển — một nữ đệ tử tầng bảy vẻ mặt căng thẳng, mắt thi thoảng liếc về phía vách đá nơi bụi linh thảo trăm năm tỏa hương. Trong đội, ai cũng nói chuyện chia phần công bằng, nhưng chẳng ai dám quay lưng lại phía người còn lại.",
+      "npc": ["Triệu Khải", "Lâm Uyển"],
+      "lua_chon": [
+        {
+          "chu": "Cố ý tụt lại nửa bước phía sau, giữ tầm nhìn bao quát cả Triệu Khải lẫn cửa rút",
+          "den": "c3_a06",
+          "hieu_ung": { "co_su_kien": ["c3_de_phong_trieu_khai"] }
+        },
+        {
+          "chu": "Lặng lẽ dùng truyền âm mỏng nhắc Lâm Uyển cẩn thận sau lưng",
+          "den": "c3_a06",
+          "hieu_ung": { "co_su_kien": ["c3_canh_bao_lam_uyen"] }
+        }
+      ]
+    },
+    {
+      "id": "c3_a06",
+      "loai": "cot_truyen",
+      "ghi_chu": "Phản bội & cướp công giữa rừng sâu",
+      "hoi": "A3 – Hắc Phong Lâm",
+      "boi_canh": "Khe đá Hắc Phong Lâm – sát cục lộ diện",
+      "hinh_anh": {
+        "anh": "bc_c3_a06_phan_boi.jpg",
+        "tags": ["phản bội", "giết người đoạt bảo", "yêu lang", "quyết định"]
+      },
+      "ke": "Vừa chạm tay tới khóm linh thảo trăm năm, con Yêu Lang nấp trong hốc đá lao vụt ra. Cùng khoảnh khắc đó, Triệu Khải không hề đỡ đòn cho đồng đội — hắn tung thẳng một lá hỏa phù chặn đường lui của Lâm Uyển rồi cười lạnh: “Cầm chân nó một khắc đi. Linh thảo này về tay ta, phần của các ngươi ta nhớ trong lòng!”\n\nTên tùy tùng còn lại ngơ ngác chưa kịp phản ứng đã bị móng sói quét văng vào vách đá. Thế cờ đổ sụp chỉ trong chớp mắt.",
+      "npc": ["Triệu Khải", "Lâm Uyển", "Tuyết Cơ"],
+      "lua_chon": [
+        {
+          "chu": "Ra tay cứu Lâm Uyển, dùng thần thức ×20 đánh úp Triệu Khải rồi hủy thi diệt tích",
+          "den": "c3_a06a",
+          "hieu_ung": { "co_su_kien": ["c3_giet_trieu_khai_cuu_nguoi"] }
+        },
+        {
+          "chu": "Lùi vào bóng tối chờ Triệu Khải và Yêu Lang lưỡng bại câu thương rồi vét sạch",
+          "den": "c3_a06b",
+          "hieu_ung": { "co_su_kien": ["c3_ngu_ong_dac_loi_c3a"] }
+        },
+        {
+          "chu": "Giả thua rút chạy nhưng cài dấu vết để Chấp Pháp Đường nghi ngờ Triệu Khải",
+          "den": "c3_a06c",
+          "hieu_ung": { "co_su_kien": ["c3_do_toi_trieu_khai"] }
+        }
+      ]
+    },
+    {
+      "id": "c3_a06a",
+      "loai": "cot_truyen",
+      "ghi_chu": "Nhánh cứu người và phản sát Triệu Khải",
+      "hoi": "A3 – Hắc Phong Lâm",
+      "boi_canh": "Khe đá đẫm máu sau trận phản sát",
+      "hinh_anh": {
+        "anh": "bc_c3_a06a_phan_sat.jpg",
+        "tags": ["phản sát", "hủy thi diệt tích", "đoạt bảo"]
+      },
+      "ke": "Một mũi thần thức mảnh như kim châm đâm thẳng vào thức hải Triệu Khải khiến hắn khựng cứng đúng nửa nhịp. Bấy nhiêu là quá đủ. Phù lôi xé gió, cộng thêm một đòn dứt khoát từ bên sườn của Lâm Uyển, mọi tiếng cười kiêu ngạo tắt lịm dưới làn khói xám.\n\nTa lạnh lùng thu túi trữ vật, gom hết dấu vết pháp khí rồi thiêu sạch hiện trường bằng hỏa phù — biến toàn bộ thành một vụ yêu thú cắn chết gọn gàng. Lâm Uyển mặt trắng bệch nhìn ngọn lửa, giọng run nhưng dứt khoát: “Chuyện hôm nay ta không thấy gì. Ngươi giữ mạng cho ta, món nợ này ta sẽ trả.”",
+      "npc": ["Lâm Uyển"],
+      "lua_chon": [
+        {
+          "chu": "Lập lời thề tâm ma giữ kín bí mật rồi chia nhau rút về cốc",
+          "den": "c3_a07",
+          "hieu_ung": { "co_su_kien": ["c3_khe_uoc_lam_uyen"] }
+        }
+      ]
+    },
+    {
+      "id": "c3_a06b",
+      "loai": "cot_truyen",
+      "ghi_chu": "Nhánh ngư ông đắc lợi",
+      "hoi": "A3 – Hắc Phong Lâm",
+      "boi_canh": "Màn sương yên lặng sau khi yêu lang gục xuống",
+      "hinh_anh": {
+        "anh": "bc_c3_a06b_ngu_ong.jpg",
+        "tags": ["ngư ông", "sát khí", "đoạt bảo"]
+      },
+      "ke": "Ta nín thở sau phiến đá rêu, mặc kệ tiếng hét và tiếng binh khí vang dội cả khe núi. Đến khi con Yêu Lang gục xuống và Triệu Khải ôm bụng đầy máu loạng choạng bước tới gốc linh thảo, ta mới rời bóng tối.\n\nMọi thứ kết thúc gọn gàng đến lạnh người. Chiến lợi phẩm rơi trọn vào tay ta, không sót một nhân chứng nào — nhưng giữa ngực cũng lắng lại một tầng sát ý khó tan.",
+      "npc": ["Tuyết Cơ"],
+      "lua_chon": [
+        {
+          "chu": "Xóa sạch hiện trường rồi lặng lẽ quay về Hoàng Phong Cốc",
+          "den": "c3_a07",
+          "hieu_ung": { "co_su_kien": ["c3_tang_sat_khi_c3a"] }
+        }
+      ]
+    },
+    {
+      "id": "c3_a06c",
+      "loai": "cot_truyen",
+      "ghi_chu": "Nhánh nhẫn nhịn giữ mình và đổ tội",
+      "hoi": "A3 – Hắc Phong Lâm",
+      "boi_canh": "Lối tắt rời Hắc Phong Lâm",
+      "hinh_anh": {
+        "anh": "bc_c3_a06c_do_toi.jpg",
+        "tags": ["nhẫn nhịn", "đổ tội", "chấp pháp đường"]
+      },
+      "ke": "Thay vì liều mạng giữa rừng, ta ném lại một mảnh ngọc bội khắc gia huy của Triệu Khải ngay cạnh gốc linh thảo rồi lặng lẽ rút lui. Vài ngày sau, khi thi thể đồng đội được tuần sơn phát hiện, kẻ phải đau đầu đối chất với Chấp Pháp Đường không phải là ta.\n\nThu hoạch tuy ít hơn, nhưng bản thân sạch sẽ không dính lấy một giọt máu thừa.",
+      "lua_chon": [
+        {
+          "chu": "Thu liễm khí tức trở về động phủ dưỡng sức",
+          "den": "c3_a07"
+        }
+      ]
+    },
+    {
+      "id": "c3_a07",
+      "loai": "cot_truyen",
+      "ghi_chu": "Dư chấn trong cốc và bịt kín dấu vết",
+      "hoi": "A4 – Ngưỡng tầng chín",
+      "boi_canh": "Cổng phụ Bách Dược Viên – đêm mưa nhẹ",
+      "hinh_anh": {
+        "anh": "bc_c3_a07_du_chan.jpg",
+        "tags": ["hoàng phong cốc", "nghi ngờ", "bịt miệng"]
+      },
+      "ke": "Trở về cốc, tin tức về chuyến đi Hắc Phong Lâm nhanh chóng bị dìm xuống dưới xấp hồ sơ của ngoại môn. Có người đánh hơi được điều khác thường, nhưng giữa một kẻ tạp dịch Ngũ Linh Căn lúc nào cũng cúi đầu và đống linh thạch vừa đủ lót tay cho chấp sự, chẳng ai rảnh đào sâu thêm.\n\nNếu trước đây có hẹn với Hàn Lập, ta kín đáo giao đúng hai gốc Huyết Sâm sạch sẽ qua ô cửa nhỏ — cả hai không nói thừa nửa chữ.",
+      "npc": ["Hàn Lập"],
+      "lua_chon": [
+        {
+          "chu": "Đóng kín cửa động phủ, bắt đầu bế quan tiêu hóa tài nguyên",
+          "den": "c3_a08"
+        }
+      ]
+    },
+    {
+      "id": "c3_a08",
+      "loai": "cot_truyen",
+      "ghi_chu": "Bế quan và song tu ẩn dụ với Tuyết Cơ — chạm Luyện Khí tầng 9",
+      "mo_tu_luyen": true,
+      "hoi": "A4 – Ngưỡng tầng chín",
+      "boi_canh": "Động phủ kín sương ngọc cốt – đêm khuya",
+      "hinh_anh": {
+        "anh": "bc_c3_a08_song_tu_tang9.jpg",
+        "tags": ["song tu", "tuyết cơ", "luyện khí tầng 9", "ẩn dụ"]
+      },
+      "ke": "Linh dược từ chuyến đi biến thành từng luồng linh khí nóng rực chảy dọc kinh mạch, đẩy tu vi ta từ Luyện Khí tầng sáu chậm rãi vượt qua tầng bảy rồi tầng tám. Khi bình cảnh cuối cùng trước tầng chín cứng lại như vách đá, màn sương trắng từ khối ngọc cốt khẽ lan khắp động phủ.\n\nBóng dáng Tuyết Cơ hiện ra mờ ảo giữa hơi lạnh dịu nhẹ. Giọng nàng ngọt ngào, hơi kéo dài đầy vẻ trêu chọc: *“Mới đi có một chuyến mà khí thế đã cứng cáp thế này rồi… Đêm nay lại mượn một chút hơi ấm của ngươi để vá lại thần hồn thôi, đừng căng thẳng.”*\n\nMột đêm dài trôi qua trong im lặng và nhịp thở đan xen, âm dương giao hòa như nước gặp lửa giữa màn sương mờ. Đến khi ánh sáng đầu tiên lọt qua khe đá, bình cảnh tầng chín đã vỡ tan một cách trầm ổn — nhưng Tuyết Cơ cũng lập tức thu giọng về lạnh lẽo: *“Dừng ở đây. Trước khi căn cơ đủ dày, cưỡng ép lên cao chỉ tự hại mình.”*",
+      "npc": ["Tuyết Cơ"],
+      "lua_chon": [
+        {
+          "chu": "Ổn định cảnh giới Luyện Khí tầng 9, bước ra ngoài nghe tin biến động trong cốc",
+          "den": "c3_a09a",
+          "hieu_ung": { "co_su_kien": ["c3_dat_tang_9"] }
+        }
+      ]
+    },
+    {
+      "id": "c3_a09a",
+      "loai": "ket_chuong",
+      "ghi_chu": "Kết Tuyến A (Hoàng Phong Cốc) -> mở sang Chương 4 Huyết Sắc Thí Luyện",
+      "hoi": "Kết",
+      "boi_canh": "Bảng nhiệm vụ Hoàng Phong Cốc – tin Huyết Sắc Thí Luyện",
+      "hinh_anh": {
+        "anh": "bc_c3_a09a_bang_nhiem_vu.jpg",
+        "tags": ["huyết sắc thí luyện", "hoàng phong cốc", "kết chương"]
+      },
+      "ket_thuc": true,
+      "ke": "Trước bảng nhiệm vụ ngoại môn, đám đông bỗng xôn xao khác thường. Tấm lệnh bài đỏ thẫm vừa được dán lên đầu bảng: **Huyết Sắc Thí Luyện** sắp mở cửa.\n\nGiữa đám đệ tử đang hăm hở bàn tán, ta thoáng thấy bóng áo xanh bình thản của Hàn Lập đứng cuối hàng, ánh mắt lặng lẽ cân nhắc thiệt hơn. Với ta, chỗ đứng trong Hoàng Phong Cốc coi như đã giữ được — nhưng muốn chạm tới Trúc Cơ, bí cảnh đầy máu sắp tới là cửa ải không thể tránh.",
+      "npc": ["Hàn Lập"],
+      "lua_chon": [
+        {
+          "chu": "Khép lại Chương 3 — chuẩn bị bước vào Chương 4",
+          "den": "__ket_thuc__"
+        }
+      ]
+    },
+    {
+      "id": "c3_b01",
+      "loai": "cot_truyen",
+      "ghi_chu": "Tuyến B mở đầu: từ c2_p14c (tán tu rời Thái Nam)",
+      "hoi": "B1 – Rừng đêm truy sát",
+      "boi_canh": "Rừng sâu ngoài Thái Nam Sơn Cốc – đêm sương đặc",
+      "hinh_anh": {
+        "anh": "bc_c3_b01_duoi_bam_rung_dem.jpg",
+        "tags": ["tán tu", "rừng đêm", "trận kỳ", "tuyết cơ"]
+      },
+      "ke": "Trời vừa sập tối, mùi ẩm mốc của rừng già đặc quánh lại sau lưng Thái Nam Sơn Cốc. Ta cố ý đi vòng qua ba con suối để xóa dấu giày, nhưng ngay khi ngọn lửa trại giả vừa nhen lên dưới hốc đá, Tuyết Cơ đã cắt ngang bằng giọng lạnh như băng — sạch bóng vẻ trêu chọc thường ngày:\n\n*“Ngừng thở. Cách đây tám mươi trượng về hướng đông bắc có hai luồng khí tức Luyện Khí tầng sáu và tầng bảy. Chúng không chỉ bám theo túi trữ vật của ngươi — dưới lá mục còn có mùi trận kỳ phòng vây. Đi thêm ba bước nữa là hết đường lui.”*\n\nTa nhắm mắt lại một nhịp, phóng thần thức gấp hai mươi lần người thường lướt êm qua màn sương đêm. Hai bóng áo xám đang nín thở sau thân cổ thụ hiện ra rõ mồn một — một gã cầm lá trận kỳ rẻ tiền run nhẹ tay, gã kia đã kẹp sẵn hai lá Hỏa Đạn Phù chờ hiệu lệnh.",
+      "npc": ["Tuyết Cơ"],
+      "lua_chon": [
+        {
+          "chu": "Không đợi chúng khép trận, lặng lẽ vòng ra sau đánh phủ đầu gã cầm trận kỳ",
+          "den": "c3_b02",
+          "hieu_ung": { "co_su_kien": ["c3_danh_phu_dau_tran_ky"] }
+        },
+        {
+          "chu": "Ném túi đồ giả làm mồi nhử, dụ hai tên lệch vị trí rồi tách từng kẻ ra xử lý",
+          "den": "c3_b02",
+          "hieu_ung": { "co_su_kien": ["c3_chia_re_tan_tu"] }
+        }
+      ]
+    },
+    {
+      "id": "c3_b02",
+      "loai": "cot_truyen",
+      "ghi_chu": "Chiến lợi phẩm đầu tay, hủy thi diệt tích & manh mối Hắc Phong Phường",
+      "hoi": "B1 – Rừng đêm truy sát",
+      "boi_canh": "Bãi lá mục sau trận phục kích",
+      "hinh_anh": {
+        "anh": "bc_c3_b02_chien_loi_pham.jpg",
+        "tags": ["chiến lợi phẩm", "hủy thi diệt tích", "ngọc giản", "hắc phong phường"]
+      },
+      "ke": "Dưới đêm đen, kẻ chậm hơn nửa nhịp chính là kẻ nằm xuống. Chỉ trong vài hơi thở ngắn ngủi, ta giải quyết gọn cả hai kẻ bám đuôi, thu sạch túi trữ vật rồi thiêu rụi hiện trường để xóa dấu vết.\n\nLần đầu sống đúng theo luật tán tu, cổ họng khẽ khô lại. Bên trong túi tên cầm đầu có một mảnh ngọc giản ghi tọa độ **Hắc Phong Phường** — một phường thị ngầm không có tông môn quản thúc — cùng mẩu giấy úa nhắc đến một lô đan dược sắp giao dịch.",
+      "lua_chon": [
+        {
+          "chu": "Thay đổi y phục, men theo mảnh ngọc giản tìm đến Hắc Phong Phường",
+          "den": "c3_b03"
+        }
+      ]
+    },
+    {
+      "id": "c3_b03",
+      "loai": "cot_truyen",
+      "ghi_chu": "Hắc Phong Phường — luật rừng & bóng dáng Hắc Sát Giáo",
+      "hoi": "B2 – Hắc Phong Phường",
+      "boi_canh": "Ngõ tối Hắc Phong Phường – đèn lồng lờ mờ",
+      "hinh_anh": {
+        "anh": "bc_c3_b03_hac_phong_phuong.jpg",
+        "tags": ["hắc phong phường", "phường thị ngầm", "áo đen", "tán tu"]
+      },
+      "ke": "Hắc Phong Phường nằm ẩn trong một khe núi quanh năm không thấy nắng. Ở đây không ai hỏi ngươi từ đâu tới, chỉ hỏi trong túi có đủ linh thạch hay không.\n\nTa lặng lẽ đẩy bớt pháp khí cũ lấy linh thạch, mắt quét quanh chợ. Trong góc tối gần tửu lâu, mấy bóng áo đen đội nón rộng đang thu mua số lượng lớn linh dược hệ âm và máu yêu thú — cách làm việc lạnh lẽo, gọn gàng đến kỳ lạ, khiến ta thoáng thấy mùi của một thế lực ngầm đang âm thầm lớn lên sau lưng chính đạo.",
+      "lua_chon": [
+        {
+          "chu": "Ghé quầy bản đồ và thông tin của gã tán tu già tên Mặc Lão",
+          "den": "c3_b04"
+        }
+      ]
+    },
+    {
+      "id": "c3_b04",
+      "loai": "cot_truyen",
+      "ghi_chu": "Sát cục bản đồ — thông tin giả",
+      "hoi": "B2 – Hắc Phong Phường",
+      "boi_canh": "Quầy hàng tồi tàn cuối Hắc Phong Phường",
+      "hinh_anh": {
+        "anh": "bc_c3_b04_mac_lao_ban_do.jpg",
+        "tags": ["mặc lão", "bản đồ giả", "sát cục", "thần thức"]
+      },
+      "ke": "Mặc Lão — một gã tán tu già mắt đục nhưng giọng khéo léo — kéo ta lại thì thầm, trải ra một tấm da thú cũ: “Động phủ cổ tu mới lộ ngoài hẻm núi phía tây, ta già rồi không dám vào. Chỉ lấy mười khối linh thạch.”\n\nThần thức gấp hai mươi lần quét qua bề mặt tấm da: mực còn vương mùi hỏa dầu mới pha, trên góc có ký hiệu dẫn đường của đám cướp chuyên đánh úp con mồi ngoài phường. Thông tin giả — nhưng nếu theo ngược lại hướng dấu mực, ta sẽ biết chính xác hang ổ của chúng nằm ở đâu.",
+      "npc": ["Mặc Lão", "Tuyết Cơ"],
+      "lua_chon": [
+        {
+          "chu": "Giả vờ mắc bẫy mua bản đồ, nhưng âm thầm bám ngược lại hang ổ đám cướp",
+          "den": "c3_b05",
+          "hieu_ung": { "co_su_kien": ["c3_lat_keo_mac_lao"] }
+        },
+        {
+          "chu": "Bỏ đi không mua, chỉ tự lần theo khí tức vết mực trong đêm",
+          "den": "c3_b05"
+        }
+      ]
+    },
+    {
+      "id": "c3_b05",
+      "loai": "cot_truyen",
+      "ghi_chu": "Phế tích ngoài phường: ẩn nấp nghe lén, phản bội & đoạt bảo (để trống đoạn theo thống nhất tác giả)",
+      "hoi": "B3 – Phế tích trong đêm",
+      "boi_canh": "Phế tích đá ngoài rìa Hắc Phong Phường – đêm trăng mờ",
+      "hinh_anh": {
+        "anh": "bc_c3_b05_phe_tich_dem.jpg",
+        "tags": ["phế tích", "ẩn nấp", "phản bội", "đoạt bảo"]
+      },
+      "ke": "Nấp sau một tảng đá lớn phủ rêu ngoài phế tích, ta nín thở lắng nghe. Dưới bãi đất trống bên dưới không phải cổ tu động phủ nào cả, mà là nơi một gã tán tu mặt lạnh từng đứng cùng nhóm cướp đang trở mặt khống chế chính đồng bạn nữ của mình bằng phù trói linh.\n\nGiọng gã từ tốn đến rợn người trong đêm tĩnh: “Bí pháp và túi trữ vật giao ra đây, đừng để ta phí công.” Nàng kia bị khống chế không nói được lời nào, chỉ trừng mắt đầy oán hận.\n\n[Chỗ trống tác giả tự điền]\n\nNgay sau đó, gã nam tử giật được một chiếc túi trữ vật nhỏ rồi cúi xuống dốc ngược, lục lọi điên cuồng từng bình đan và hộp ngọc bên trong để tìm món bảo vật bí mật nào đó — tạm quên cả việc đề phòng bóng tối xung quanh.",
+      "npc": ["Tuyết Cơ"],
+      "lua_chon": [
+        {
+          "chu": "Lợi dụng khoảnh khắc hắn sơ hở, phóng thần thức đánh úp giải cứu nữ tán tu",
+          "den": "c3_b05a",
+          "hieu_ung": { "co_su_kien": ["c3_cuu_nu_tan_tu"] }
+        },
+        {
+          "chu": "Lặng lẽ đứng ngoài bóng tối, chờ hắn thu gom xong và sơ hở mới ra tay đoạt bảo",
+          "den": "c3_b05b",
+          "hieu_ung": { "co_su_kien": ["c3_cho_co_hoi_doat_bao"] }
+        }
+      ]
+    },
+    {
+      "id": "c3_b05a",
+      "loai": "cot_truyen",
+      "ghi_chu": "Nhánh cứu nữ tán tu — liên minh thực dụng",
+      "hoi": "B3 – Phế tích trong đêm",
+      "boi_canh": "Bãi đá phế tích sau khi giải vây",
+      "hinh_anh": {
+        "anh": "bc_c3_b05a_cuu_nguoi.jpg",
+        "tags": ["giải cứu", "tán tu", "manh mối"]
+      },
+      "ke": "Một mũi thần thức sắc lẹm đánh thẳng vào tâm trí gã kia đúng lúc hắn mất cảnh giác, tiếp nối bằng hai lá phù công kích chuẩn xác. Trận chiến khép lại chóng vánh khi gã gục xuống cạnh tảng đá.\n\nCắt đứt phù trói linh, nữ tán tu lập tức lùi lại ba bước đầy cảnh giác — đúng bản năng sống sót của dân tán tu. Nàng không nói lời sáo rỗng, chỉ ném lại một mảnh ngọc giản ghi đường tắt tránh tai mắt Hắc Sát Giáo và manh mối về một kho đan gần đó rồi biến mất vào rừng đêm.",
+      "lua_chon": [
+        {
+          "chu": "Kiểm tra số chiến lợi phẩm và lọ Huyết Linh Đan thu được",
+          "den": "c3_b06"
+        }
+      ]
+    },
+    {
+      "id": "c3_b05b",
+      "loai": "cot_truyen",
+      "ghi_chu": "Nhánh không cứu — lạnh lùng chờ cơ hội đoạt bảo",
+      "hoi": "B3 – Phế tích trong đêm",
+      "boi_canh": "Bóng tối sau tảng đá phế tích",
+      "hinh_anh": {
+        "anh": "bc_c3_b05b_doat_bao.jpg",
+        "tags": ["lạnh lùng", "đoạt bảo", "tán tu"]
+      },
+      "ke": "Ta chọn im lặng tuyệt đối — giữa giới tán tu, lòng thương hại không đúng lúc thường phải trả giá bằng chính mạng sống mình. Chuyển qua một khắc dài tĩnh lặng, đợi đến lúc gã kia lảo đảo bước ra khỏi phế tích mang theo chiến lợi phẩm trong tay, ta mới ra tay dứt khoát từ phía sau.\n\nCái túi trữ vật nặng trĩu về tay ta mà không lộ thân phận với ai, dù trong lòng lạnh hẳn đi một phần.",
+      "lua_chon": [
+        {
+          "chu": "Rút sâu vào hốc đá vắng, kiểm tra lọ Huyết Linh Đan vừa cướp được",
+          "den": "c3_b06"
+        }
+      ]
+    },
+    {
+      "id": "c3_b06",
+      "loai": "cot_truyen",
+      "ghi_chu": "Cám dỗ tâm ma — Huyết Linh Đan và lựa chọn lợi ích ngắn hạn",
+      "mo_tu_luyen": true,
+      "hoi": "B3 – Cám dỗ tâm ma",
+      "boi_canh": "Hốc đá kín gió ngoài Hắc Phong Phường",
+      "hinh_anh": {
+        "anh": "bc_c3_b06_huyet_linh_dan.jpg",
+        "tags": ["huyết linh đan", "tà đan", "tâm ma", "song tu"]
+      },
+      "ke": "Trong chiếc hộp ngọc là ba viên Huyết Linh Đan đỏ sẫm như máu khô. Hơi thuốc nồng tanh khiến linh lực trong đan điền khẽ rung lên.\n\nTuyết Cơ hiện ra bên ánh lửa yếu, vẻ trêu đùa tan biến: *“Đồ ma đạo đấy. Nuốt vào thì phá thẳng lên tầng chín trong vài đêm, nhưng kinh mạch nhiễm sát khí, về sau đột phá Trúc Cơ sẽ đau gấp bội. Còn bán cho đám áo đen ở Hắc Phong Phường thì kiếm bộn linh thạch — đổi lại tên ngươi sớm muộn cũng lọt vào sổ của chúng.”*",
+      "npc": ["Tuyết Cơ"],
+      "lua_chon": [
+        {
+          "chu": "Uống liều Huyết Linh Đan để bứt phá thần tốc lên Luyện Khí tầng 9",
+          "den": "c3_b07",
+          "hieu_ung": { "co_su_kien": ["c3_uong_huyet_dan", "c3_dat_tang_9"] }
+        },
+        {
+          "chu": "Từ bỏ tà đan, dùng linh dược sạch cùng Tuyết Cơ song tu ổn định tầng 8–9",
+          "den": "c3_b07",
+          "hieu_ung": { "co_su_kien": ["c3_can_co_vung", "c3_dat_tang_9"] }
+        },
+        {
+          "chu": "Bán lại Huyết Linh Đan cho người áo đen để lấy vốn và dây dưa ngầm với Hắc Sát Giáo",
+          "den": "c3_b07",
+          "hieu_ung": { "co_su_kien": ["c3_day_dua_hac_sat_giao", "c3_dat_tang_9"] }
+        }
+      ]
+    },
+    {
+      "id": "c3_b07",
+      "loai": "cot_truyen",
+      "ghi_chu": "Bịt miệng và cắt đuôi khỏi Hắc Phong Phường",
+      "hoi": "B4 – Rời khỏi phường ngầm",
+      "boi_canh": "Cổng sau Hắc Phong Phường – rạng sáng",
+      "hinh_anh": {
+        "anh": "bc_c3_b07_cat_duoi.jpg",
+        "tags": ["bịt miệng", "cắt đuôi", "rời phường"]
+      },
+      "ke": "Vài ngày sau, ta nghe phong thanh có kẻ sống sót định bán tin về một tán tu mang thần thức dị thường quanh Hắc Phong Phường. Ở nơi này, bị nhớ mặt cũng nguy hiểm ngang với trọng thương.\n\nTa lập tức xóa dấu chân ở nơi ở cũ, tung tin giả đổ mọi chuyện sang một băng cướp đối thủ khiến hai nhóm trong phường tự nghi kỵ và cắn xé nhau, rồi lặng lẽ rút xa khỏi vùng núi u ám đó.",
+      "lua_chon": [
+        {
+          "chu": "Tìm nơi yên tĩnh củng cố tu vi và nghe ngóng biến động đại phái",
+          "den": "c3_b08"
+        }
+      ]
+    },
+    {
+      "id": "c3_b08",
+      "loai": "cot_truyen",
+      "ghi_chu": "Nghe tin Huyết Sắc Thí Luyện sắp mở từ phía tán tu",
+      "hoi": "B4 – Rời khỏi phường ngầm",
+      "boi_canh": "Quán trà ven lộ chân núi – sương sớm",
+      "hinh_anh": {
+        "anh": "bc_c3_b08_tin_thi_luyen.jpg",
+        "tags": ["huyết sắc thí luyện", "tán tu", "tin tức"]
+      },
+      "ke": "Khi cảnh giới đã ổn định ở ngưỡng Luyện Khí tầng chín, tin tức từ thất đại phái cuối cùng cũng lan tới tai giới tán tu: **Huyết Sắc Thí Luyện** sắp sửa mở ra.\n\nĐệ tử tông môn vào bằng lệnh bài chính thức; còn với kẻ đứng ngoài như ta, chỉ có một con đường hẹp — lùng mua lệnh bài phụ từ chợ đen hoặc lần theo lối tắt bị lãng quên ở rìa cấm địa.",
+      "lua_chon": [
+        {
+          "chu": "Chốt mục tiêu hướng về phía cấm địa, chuẩn bị cho Chương 4",
+          "den": "c3_b09b"
+        }
+      ]
+    },
+    {
+      "id": "c3_b09b",
+      "loai": "ket_chuong",
+      "ghi_chu": "Kết Tuyến B (Tán tu) -> mở sang Chương 4 Huyết Sắc Thí Luyện",
+      "hoi": "Kết",
+      "boi_canh": "Mỏm đá nhìn về dãy Hoàng Phong từ xa",
+      "hinh_anh": {
+        "anh": "bc_c3_b09b_nhin_hoang_phong.jpg",
+        "tags": ["tán tu", "kết chương", "huyết sắc thí luyện"]
+      },
+      "ket_thuc": true,
+      "ke": "Đứng trên mỏm đá cao nhìn dãy núi Hoàng Phong ẩn hiện giữa mây mù, ta khẽ siết khối ngọc cốt trong lòng bàn tay. Không cần sơn môn che chở, ta vẫn tự mình bò tới ngưỡng Luyện Khí tầng chín.\n\nPhía trước là **Huyết Sắc Thí Luyện** — nơi chính đạo và bóng tối sẽ lại va chạm nhau lần nữa.",
+      "npc": ["Tuyết Cơ"],
+      "lua_chon": [
+        {
+          "chu": "Khép lại Chương 3 — chuẩn bị bước vào Chương 4",
+          "den": "__ket_thuc__"
+        }
+      ]
+    }
+  ],
+  "ket": {
+    "boi_canh": "Chương 3 – hết",
+    "ke": "Dù đứng trong sân môn Hoàng Phong Cốc hay lặn lội giữa luật rừng tán tu, con đường bước tới Huyết Sắc Thí Luyện đã chính thức mở ra.",
+    "hinh_anh": {
+      "tags": ["chương 3", "hoàng phong", "tán tu", "kết chương"]
+    },
+    "chuong_sau": 4
+  }
+}
