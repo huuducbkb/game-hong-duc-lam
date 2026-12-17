@@ -46,7 +46,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
+          fetch-depth: 1
 
       # Trang Xưởng đẩy ảnh lên nhánh tạm "kho-tam-*"; lấy nhánh đó ra một
       # thư mục riêng để không lẫn vào bản main đang làm việc.
@@ -116,8 +116,9 @@ jobs:
           python3 tools/build_xuong_video.py
 
       - name: Đẩy tài nguyên mới lên Hugging Face
+        if: steps.chua_xong.outputs.bo_qua != '1'
         env:
-          HF_TOKEN: ${ secrets.HF_TOKEN }
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           # Tài nguyên nặng không vào git nữa (xem .gitignore): đẩy thẳng lên
           # Dataset rồi mới commit trang + danh mục. Thiếu token thì dừng ở đây,
