@@ -96,46 +96,7 @@ Không dùng `cold as ice` / `cold underneath`: chất giọng nền là ngọt 
 - **Lớp 2 — Âm lượng & khoảng cách bắt buộc**: cảnh lén lút/nguy hiểm/trong đầu phải khóa rõ (`barely audible hushed whisper, very low volume, close to the ear, never raised or shouted`).
 - **Lớp 3 — Nhịp nói & hơi thở**: ghi rõ tốc độ và cách nén/nhả hơi (vd: gấp gáp nhưng nén hơi, nói nhanh ngắt quãng).
 
-## Chuẩn Pipeline Boba AI (Chính thức)
+## Công cụ tạo âm thanh
 
-### 1. Thông số giọng (TTS gốc)
-
-- Người chơi (`nvc`): `zh-CN-YunxiNeural` (rate `0%`, pitch `+6Hz`)
-- Hàn Lập (`han_lap`): `zh-CN-YunjianNeural` (rate `-5%`, pitch `-2Hz`)
-- Tuyết Cơ (`tuyet_co`): `zh-CN-XiaoxiaoNeural` (rate `-10%`, pitch `-8Hz`)
-- SSML chuẩn:
-  ```xml
-  <speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="zh-CN"><voice name="[ID]"><prosody rate="[r]%" pitch="[p]Hz">[thoại]</prosody></voice></speak>
-  ```
-- Output: MP3 24 kHz mono (~48 kbps), không hậu kỳ.
-
-### 2. Thông số xử lý theo cảnh
-
-- **"Trong đầu / ma mị" (miếu hoang):**
-  - Dry gain: `1,12`, master: `0,8`
-  - Reverb: IR noise stereo 2 kênh độc lập, làm tối impulse, `1,6 giây`, wet `0,28`
-  - Detune `+5 cent`, gain `0,16`, delay `18 ms`, pan `+0,25`
-- **"Sân ngoài nhẹ" (tang lễ):**
-  - IR `0,32 giây`, wet `0,16`, gain giọng `0,7`, không EQ.
-
-### 3. Thông số xuất file (master)
-
-- `OfflineAudioContext` `48.000 Hz` stereo (`10 giây` = `480.000 mẫu/kênh`)
-- Encoder: `lamejs 1.2.1`, `192 kbps`, Xing/LAME gapless metadata (delay `576`, padding `960`)
-- Peak `< 1` (`0,42–0,70`)
-
-### 4. Thông số cân nền tham chiếu (miếu hoang, RMS + pan)
-
-- Gió: `0,075` / `-0,15`
-- Suối: `0,040` / `+0,30`
-- Dế: `0,009` / `-0,55`
-- Lửa: `0,019` / `+0,15`
-- Cửa (1 lần): `0,040` / `-0,35`
-- Fade lớp: in `120 ms` / out `180 ms`
-- Fade toàn bản: `9,8–10 giây`
-
-### 5. Quy tắc bất biến
-
-- Pitch luôn `Hz`, rate luôn `%`; không pitch `%`, không chỉnh pitch hậu kỳ.
-- Giọng gốc không EQ / reverb / gain.
-- So tai với `player_yunxi.mp3`, `hanlip_yunjian.mp3`, `tuyetco_v2_xiaoxiao_deep.mp3`.
+- Công cụ tạo âm thanh hiện dùng: **ElevenLabs Sound Effects (giới hạn tối đa 450 ký tự/prompt)**.
+- Ưu tiên câu tiếng Anh súc tích, vẫn giữ đủ diễn xuất 3 lớp và câu thoại tiếng Hoa `「...」`.
