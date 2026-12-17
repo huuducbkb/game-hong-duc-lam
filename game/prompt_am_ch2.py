@@ -34,7 +34,9 @@ PROMPT_CH2 = {
         "10-second cold, lonely ambience in a ruined wayside shrine at night. Mountain "
         "wind works at the broken roof, a stream runs close by, one dry wooden door "
         "creaks, crickets in the grass, a small fire ticks. Then a woman's voice, "
-        "twenty-five, flirtatious, bewitching, breathy, teasing, speaks in the head in Mandarin: "
+        "25 to 30, experienced and worldly, sweet and clear, sultry, breathy, coyly "
+        "inviting and flirtatious like a courtesan, speaking in a soft hushed voice "
+        "directly in the head, low volume, slow unhurried teasing pace, in Mandarin: "
         "「照这样练，十年也开不了一重经脉。」 Eerie, hushed, hollow stone-and-wood "
         "field recording."
     ),
@@ -42,18 +44,21 @@ PROMPT_CH2 = {
     "c2_p02a_song_tu": (
         "10-second hushed, intimate ambience in a ruined shrine at deep night. Thin mist "
         "moving, a robe sliding over stone, slow close breathing, water lapping outside, "
-        "a faint jade hum. A woman's voice, twenty-five, flirtatious, bewitching, breathy, "
-        "teasing, deliberately seductive, whispers close to the ear in Mandarin: 「坐好，手放在膝上"
-        "——乖。」 then, softer: 「别怕，我不咬人。」 Warm, breath-held, dangerous "
-        "intimate field recording."
+        "a faint jade hum. A woman's voice, 25 to 30, experienced and worldly, sweet and "
+        "clear, sultry, breathy, coyly inviting and flirtatious like a courtesan, "
+        "deliberately seductive, whispering barely audibly right at the ear, very low "
+        "volume, slow lingering breath, in Mandarin: 「坐好，手放在膝上——乖。」 then, "
+        "softer: 「别怕，我不咬人。」 Warm, breath-held, dangerous intimate field recording."
     ),
 
     "c2_p02b_binh_minh": (
         "10-second pale, cold ambience at a ruined shrine at first light. Early birds "
         "calling thin and far, a stream running low, frost-brittle grass, wind moving "
-        "through pine tops, ash shifting in a dead fire. A woman's voice, twenty-five, "
-        "sweet but cool and sharp, the teasing gone, speaks in the head in Mandarin: 「你怕我，还是怕那个"
-        "代价？」 Grey, watchful, almost colourless mountain dawn field recording."
+        "through pine tops, ash shifting in a dead fire. A woman's voice, 25 to 30, "
+        "experienced and worldly, sweet and clear, starting drowsy and cool, the teasing "
+        "gone, soft low volume directly in the head, steady measured pace, in Mandarin: "
+        "「你怕我，还是怕那个代价？」 Grey, watchful, almost colourless mountain dawn "
+        "field recording."
     ),
 
     # ---------------- Thái Nam Sơn Cốc & Chợ phiên ----------------
@@ -62,24 +67,24 @@ PROMPT_CH2 = {
         "10-second closed, foggy ambience at the mouth of a mountain gorge. Cold wind "
         "hisses between wet rock walls, water threads down stone, a muffled footfall on "
         "gravel, cloth shifting as someone stops. A young man's voice, twenty, cold and "
-        "guarded, level, speaks from a few paces off in Mandarin: 「一个人？」 "
-        "Grey, muffled, walled-in gorge field recording."
+        "guarded, level, low even volume from a few paces off, calm unhurried breath, in "
+        "Mandarin: 「一个人？」 Grey, muffled, walled-in gorge field recording."
     ),
 
     "c2_p03a_gap_han_lap": (
         "6-second sparse ambience on a misty mountain gravel path. Two sets of footsteps "
         "part and fade in opposite directions, cloth brushing, light wind in wet pines. A "
-        "young man's voice, eighteen, warm and passionate, speaks once in Mandarin: "
-        "「那就集市上见。」 No answer comes back. Thin, open, fog-damp mountain field "
-        "recording."
+        "young man's voice, eighteen, warm and passionate, moderate open volume, easy "
+        "breath, steady pace, speaks once in Mandarin: 「那就集市上见。」 No answer comes "
+        "back. Thin, open, fog-damp mountain field recording."
     ),
 
     "c2_p03b_hoi_tin": (
         "6-second dry, guarded ambience on a misty valley road. One short gust, a robe "
         "settling, a jade token clicking against a belt, gravel under a boot. A young "
-        "man's voice, twenty, cold and guarded, clipped, speaks in Mandarin: 「东门老王家的"
-        "兑钱摊，抽头最少。进去之后，各走各的。」 Restrained, close, fog-blurred "
-        "field recording."
+        "man's voice, twenty, cold and guarded, clipped, low close volume, brisk measured "
+        "pace with minimal breath, in Mandarin: 「东门老王家的兑钱摊，抽头最少。进去之后，"
+        "各走各的。」 Restrained, close, fog-blurred field recording."
     ),
 
     "c2_p04_cho_phien": (
@@ -109,17 +114,17 @@ PROMPT_CH2 = {
     "c2_p06a_tranh_doat": (
         "6-second sudden, airless ambience at a market stall. The market noise drops away, "
         "a low spiritual pressure hums, a sword shifts a hair in its sheath, cloth "
-        "tightens. A young man's voice, twenty, cold and guarded, flat, speaks close in "
-        "Mandarin: 「你出手比我预想的快。」 Everything held still. Sharp, dry, dangerous "
-        "stall field recording."
+        "tightens. A young man's voice, twenty, cold and guarded, flat, low tight volume "
+        "close by, controlled steady breath, in Mandarin: 「你出手比我预想的快。」 "
+        "Everything held still. Sharp, dry, dangerous stall field recording."
     ),
 
     "c2_p06b_giao_dich": (
         "6-second even, careful ambience at a market stall. Spirit stones knocked together "
         "once, a drawstring pulled tight, a box set down on cloth, a light afternoon wind. "
-        "A young man's voice, twenty, cold and guarded, level, speaks in Mandarin: 「这件东"
-        "西，算我记下了。往后别挡我的路，我也不动你的。」 Dry, balanced, watchful stall "
-        "field recording."
+        "A young man's voice, twenty, cold and guarded, level, quiet even volume close by, "
+        "slow deliberate pace, in Mandarin: 「这件东西，算我记下了。往后别挡我的路，我也不"
+        "动你的。」 Dry, balanced, watchful stall field recording."
     ),
 
     # ---------------- Phục kích & Rừng thông ----------------
@@ -169,16 +174,19 @@ PROMPT_CH2 = {
         "6-second explosive ambience in a dark ravine. Talismans ignite with a roar, "
         "fireballs tear down through the fog, sword qi whistles past rock, impacts crack "
         "and gravel scatters. A young man's voice, twenty, cold and guarded, sharp across "
-        "the noise, in Mandarin: 「左边三个我来，那个受伤的头目你自己解决！」 Then, "
-        "closer: 「小心，他们还有同伙！」 Dry, violent, fog-split ravine field recording."
+        "the noise, raised controlled volume, brisk urgent pace with steady breath, in "
+        "Mandarin: 「左边三个我来，那个受伤的头目你自己解决！」 Then, closer, lower: "
+        "「小心，他们还有同伙！」 Dry, violent, fog-split ravine field recording."
     ),
 
     "c2_p10b_doc_chien": (
         "6-second fast, ragged ambience in a dark ravine. Blades cut air and ring off rock, "
         "a shockwave thumps the wall and drops gravel, boots slide, breath comes hard. A "
-        "woman's voice, twenty-five, cool and urgent, the teasing gone, in the head in Mandarin: 「他真气聚在肩"
-        "井穴——直刺左肩，别犹豫！」 Then, closer: 「别让他来得及转刀！」 Tight, "
-        "breathless, echoing ravine field recording."
+        "woman's voice, 25 to 30, experienced and worldly, sweet and clear, cool and "
+        "sharp, speaking in a tight hushed whisper directly in the head, low controlled "
+        "volume, never raised or shouted, urgent yet tightly breath-held and rapid, in "
+        "Mandarin: 「他真气聚在肩井穴——直刺左肩，别犹豫！」 Then, closer: 「别让他来得及"
+        "转刀！」 Tight, breathless, echoing ravine field recording."
     ),
 
     "c2_p10b_thua": (
@@ -192,17 +200,20 @@ PROMPT_CH2 = {
     "c2_p11_thang_ta_tu": (
         "6-second short, brutal ambience in a dark ravine. A blade passes close, cloth "
         "tears, then sword qi punches through with a low boom and a body folds onto stone. "
-        "A young man's voice, twenty, cold and guarded, unimpressed, in Mandarin: 「你下手比"
-        "我以为的干脆。」 Then a young man's voice, eighteen, warm and passionate, quiet: 「我学这个，只"
-        "为保命。」 Cold, final, fog-bound ravine field recording."
+        "A young man's voice, twenty, cold and guarded, unimpressed, low level volume "
+        "close by, steady breath, in Mandarin: 「你下手比我以为的干脆。」 Then a young "
+        "man's voice, eighteen, warm and passionate, quiet close volume, catching his "
+        "breath, measured pace: 「我学这个，只为保命。」 Cold, final, fog-bound ravine "
+        "field recording."
     ),
 
     "c2_p11a_chia_chien_loi": (
         "6-second quiet, grim ambience in a ravine after a fight. Wind moves through the "
         "gap, embers tick, a boot pushes something aside, spirit stones click together in "
-        "a palm, a drawstring is pulled. A woman's voice, twenty-five, flirtatious, "
-        "bewitching, pleased, teasing, in the head in Mandarin: 「知道跟那个多疑的家伙联手保命，你脑子不笨嘛。」 "
-        "Cold, spent, ash-smelling ravine field recording."
+        "a palm, a drawstring is pulled. A woman's voice, 25 to 30, experienced and "
+        "worldly, sweet and clear, sultry, pleased and teasing, soft low volume in the "
+        "head, relaxed unhurried pace, in Mandarin: 「知道跟那个多疑的家伙联手保命，你脑子"
+        "不笨嘛。」 Cold, spent, ash-smelling ravine field recording."
     ),
 
     "c2_p11b_trong_thuong": (
@@ -217,17 +228,20 @@ PROMPT_CH2 = {
     "c2_p12_dong_phu": (
         "10-second dry, enclosed ambience in a hidden rock cave. Water ticks into a shallow "
         "pool, a candle flame gutters and spits, breath slows and evens, cloth shifts on "
-        "stone, the rock answers with a soft echo. A woman's voice, twenty-five, "
-        "flirtatious and businesslike, teasing under it, in Mandarin: 「调息双修，帮你通第三脉、合上伤口"
-        "——不是你想的那件事。」 Hushed, mineral, close cave field recording."
+        "stone, the rock answers with a soft echo. A woman's voice, 25 to 30, experienced "
+        "and worldly, sweet and clear, businesslike on the surface with a coy teasing edge "
+        "underneath, quiet close volume, steady unhurried pace, in Mandarin: 「调息双修，"
+        "帮你通第三脉、合上伤口——不是你想的那件事。」 Hushed, mineral, close cave field "
+        "recording."
     ),
 
     "c2_p13_nga_re": (
         "10-second wide, open ambience on a hilltop above a misty valley at dawn. Wind runs "
         "over grass, early birds call far below, a bronze bell tolls once from the valley, "
         "mist shifts and thins. A young man's voice, around twenty, casual, in Mandarin: "
-        "「今年宗门连外门弟子也收吗？」 Then a young man's voice, eighteen, warm and passionate: "
-        "「我还在考虑。」 Cold, bright, high-open hill field recording."
+        "「今年宗门连外门弟子也收吗？」 Then a young man's voice, eighteen, warm and "
+        "passionate, quiet reflective volume close by, unhurried breath: 「我还在考虑。」 "
+        "Cold, bright, high-open hill field recording."
     ),
 
     "c2_p14a_tong_mon": (
@@ -242,15 +256,17 @@ PROMPT_CH2 = {
         "6-second measured, dusty ambience behind a sect procession. Boots strike stone "
         "steps in step, jade pendants and sheathed flying swords chime, cart wheels grind, "
         "dust hisses. A man's voice, around thirty, flat and suspicious, in Mandarin: "
-        "「你跟着队伍做什么？」 Then a young man's voice, eighteen, warm and passionate: 「我走我的路，"
-        "只是借个方向。」 Dry, marching, road-dust field recording."
+        "「你跟着队伍做什么？」 Then a young man's voice, eighteen, warm and passionate, "
+        "calm even volume, steady unhurried breath: 「我走我的路，只是借个方向。」 Dry, "
+        "marching, road-dust field recording."
     ),
 
     "c2_p14c_an_than": (
         "10-second hushed, empty ambience on a deep forest path leaving a valley. Dry "
         "leaves crush under a slow boot, wind moves high in old trees, birds call and fall "
-        "silent, the last bell fades behind. A woman's voice, twenty-five, flirtatious, "
-        "light, curious, in the head in Mandarin: 「你选了条没有宗门庇护的孤路？」 Solitary, "
+        "silent, the last bell fades behind. A woman's voice, 25 to 30, experienced and "
+        "worldly, sweet and clear, light, languid and curious, soft low volume in the "
+        "head, unhurried pace, in Mandarin: 「你选了条没有宗门庇护的孤路？」 Solitary, "
         "green, fading-away forest field recording."
     ),
 }
