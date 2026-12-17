@@ -707,6 +707,22 @@ không hợp giọng tu tiên. Đã đổi thành **"phàm vật"**.
 
 **Nhánh môn phái đã xong (chuẩn mẫu).** 3 nhánh dược đồng / gia tộc / hắc đạo đã gỡ —
 xem `tai-lieu/Y-TUONG-3-NHANH-CHUA-XAY.md`.
+## Nguyên tắc viết cốt truyện & lộ trình Chương 3–7 (chốt 2026-12-17)
+- **Cốt truyện là gốc:** Game ưu tiên chiều sâu cốt truyện và trải nghiệm nhập vai. Độ dài mỗi chương **linh động**, tuyệt đối không ép chỉ tiêu số đoạn hay cắt chữ, viết máy móc khiến cốt truyện khó hiểu hoặc đi vào ngõ cụt. Mọi tình tiết phải có logic nhân quả rõ ràng, mạch văn tự nhiên.
+- **Lộ trình phát triển từ tốn (không nhảy cóc):**
+  -   **Chương 1–2:** Khởi đầu & Tiểu hội Thái Nam Sơn Cốc (đã xong, trần Luyện Khí tầng 6).
+  -   **Chương 3 — “Sơ nhập Hoàng Phong, Tán tu cầu sinh”:** Nối 3 nhánh cuối Chương 2 thành 2 tuyến song song (**Hoàng Phong Cốc** từ `c2_p14a`/`c2_p14b`, **Tán tu** từ `c2_p14c`); trần tu vi **Luyện Khí tầng 9**.
+  -   **Chương 4:** Quá trình tu luyện tích lũy thực lực → **Huyết Sắc Thí Luyện**.
+  -   **Chương 5:** Sau thí luyện — quá trình **đột phá lên Trúc Cơ**.
+  -   **Chương 6:** Sau Trúc Cơ — **tìm kiếm cơ duyên**, nâng cao thực lực.
+  -   **Chương 7:** **Biến cố Hoàng Cung — diệt Hắc Sát Giáo** (đại cao trào sau khi người chơi đã có thực lực).
+- **Sắc thái tu tiên đen tối & thực dụng:** Nhân vật hành xử theo lợi ích và sinh tồn; mọi lựa chọn đều có cái giá. Cần khai thác đầy đủ các yếu tố sau:
+  - **Gài bẫy bằng giao dịch & thông tin giả:** Đan dược độn độc, bùa chú lỗi, bản đồ/manh mối bí cảnh có cài sẵn sát cục của kẻ bán.
+    -   **Chèn ép giai cấp & cướp công:** Đệ tử thế gia / chấp sự ngoại môn ép giao linh thảo, gán việc nguy hiểm cho người Ngũ Linh Căn; kẻ mạnh lợi dụng luật tông môn để hợp pháp hóa việc cướp đoạt.
+    -   **Phản bội & liên minh tạm thời:** Lập tổ đội đi săn yêu/làm nhiệm vụ nhưng ai cũng thủ sẵn lá bài phòng bị, sẵn sàng bỏ mặc hoặc đâm sau lưng khi thấy bảo vật.
+    -   **Tàn nhẫn để giữ bí mật:** Bị nhìn thấy thần thức x20 hay dấu vết Tuyết Cơ → phải chọn giữa bịt miệng, đổ tội cho kẻ khác, hoặc lập khế ước ràng buộc; xử lý sạch dấu vết (hủy thi diệt tích, đổi túi trữ vật) nếu không muốn bị truy sát.
+    -   **Cám dỗ tâm ma & lợi ích ngắn hạn:** Tài nguyên nhanh (huyết đan, công pháp tà môn, giao dịch với tu sĩ Hắc Sát Giáo) giúp lên cấp nhanh nhưng kèm di chứng hoặc bị thế lực chính đạo để mắt.
+- **Văn phong ẩn dụ, tiết chế:** Giữ đúng phong cách tiên hiệp cổ điển (kiểu *Phàm Nhân Tu Tiên*). Các tình tiết nhạy cảm, nguy cơ với nhân vật nữ hay cảnh song tu/tình cảm được gợi qua không khí, ẩn dụ, động cơ và lựa chọn của nhân vật (cứu hay bỏ mặc, giữ bí mật hay đánh đổi lợi ích) — **không miêu tả trần trụi/dung tục**.
 
 ## Cần làm tiếp
 
@@ -732,7 +748,7 @@ xem `tai-lieu/Y-TUONG-3-NHANH-CHUA-XAY.md`.
    **Cổng mở động phủ**: Chương 2 mở ngay từ `c2_p01`; có dòng nhắc một lần
    (nút ×, tự tắt sau 5 giây). Chương 1 đã đóng hẳn, kể cả bản lưu cũ.
    Chi tiết: `tai-lieu/NHAT-KY.md`.
-5. Chương 3 (đêm đại chiến Hoàng Cung — diệt Hắc Sát Giáo)
+5. Chương 3 ("Sơ nhập Hoàng Phong, Tán tu cầu sinh" — 2 tuyến song song Hoàng Phong Cốc & Tán tu, trần Luyện Khí tầng 9) → Chương 4–7 (Huyết Sắc Thí Luyện → đột phá Trúc Cơ → tìm cơ duyên → biến cố Hoàng Cung — diệt Hắc Sát Giáo; xem mục *Nguyên tắc viết cốt truyện & lộ trình Chương 3–7*)
 6. **Vẽ lại ảnh chương 1** bằng prompt thủy mặc mới. Đo 2026-11-17: **60/66 ảnh loang**,
    trung vị 0.279, tệ nhất `nv_han_lap` 0.477; chỉ 6 ảnh đạt (ngưỡng ≤ 0.15)
 7. Video ngắn (chuỗi ảnh + hiệu ứng) — chương 1 hiện **0 đoạn có video**
