@@ -1462,11 +1462,11 @@ Hai lỗi đã mắc, đừng mắc lại:
 
 **Lời nhân vật chính có giọng riêng, không bỏ.** Cảnh chỉ có nhân vật chính nói thì vẫn phải có câu của nhân vật chính — từng bỏ sót nên `vuon_thuoc_im` mất hẳn câu `「多谢前辈。」` dù truyện có thoại, người chơi nghe im lặng ở đúng chỗ đang nói.
 
-**Chuẩn giọng 3 nhân vật chính (Boba AI):** Bảng giọng đầy đủ (13 NPC + nhân vật chính `nvc`) ở `game/GIONG_NPC.md`; câu thoại dài thì tách thành hai đoạn `「…」` để máy ngắt đúng chỗ.
+**Chuẩn giọng 3 nhân vật chính:** Bảng giọng đầy đủ (13 NPC + nhân vật chính `nvc`) ở `game/GIONG_NPC.md`; câu thoại dài thì tách thành hai đoạn `「…」` để máy ngắt đúng chỗ.
 
-- **Người chơi (`nvc`)**: 18 tuổi, nam, ấm, nhiệt huyết — `zh-CN-YunxiNeural`, Rate `0%`, Pitch `+6Hz`.
-- **Hàn Lập (`han_lap`)**: 20 tuổi, nam, lạnh lùng, đề phòng — `zh-CN-YunjianNeural`, Rate `-5%`, Pitch `-2Hz`.
-- **Tuyết Cơ (`tuyet_co`)**: 25–30 tuổi, nữ, phụ nữ từng trải, nhiều kinh nghiệm — giọng ngọt ngào, trong trẻo, lẳng lơ, dâm dục, thích chào mời đàn ông giống kỹ nữ lầu xanh — `zh-CN-XiaoxiaoNeural`, Rate `-10%`, Pitch `-8Hz`.
+- **Người chơi (`nvc`)**: 18 tuổi, nam, ấm, nhiệt huyết.
+- **Hàn Lập (`han_lap`)**: 20 tuổi, nam, lạnh lùng, đề phòng.
+- **Tuyết Cơ (`tuyet_co`)**: 25–30 tuổi, nữ, phụ nữ từng trải, nhiều kinh nghiệm — giọng ngọt ngào, trong trẻo, lẳng lơ, dâm dục, thích chào mời đàn ông giống kỹ nữ lầu xanh.
 **Quy tắc diễn xuất 3 lớp cho mọi prompt có thoại:** (1) trạng thái nền & chuyển biến cảm xúc, (2) âm lượng & khoảng cách bắt buộc (`hushed whisper, very low volume, never raised or shouted` cho cảnh lén lút/ẩn nấp), (3) nhịp nói & hơi thở (chi tiết xem `game/GIONG_NPC.md`).
   
 Cảnh chỉ có giọng Hệ thống (máy, vô cảm) thì **không** thêm thoại: `cho_03`,
@@ -1510,12 +1510,7 @@ paces off, … Far behind, …`), KHÔNG viết thành danh sách có dấu hai 
 Bài học từ bản Gemini mà người dùng khen: câu chảy, mỗi câu một tầng, kết bằng một
 thẻ chất âm. Đó là khuôn mẫu, không phải danh sách gạch đầu dòng.
 
-**Chuyển từ ElevenLabs (giới hạn 450 ký tự) sang Boba AI (không giới hạn ký tự).** Trước đây ô prompt của ElevenLabs Sound Effects bị chặn ở 450 ký tự; nay pipeline giọng đã chuyển sang **Boba AI** (không giới hạn ký tự; chuẩn chi tiết xem `game/GIONG_NPC.md`).
-
-**Quy tắc bất biến cho pipeline giọng Boba AI:**
-- `Pitch` luôn dùng đơn vị `Hz`, `Rate` luôn dùng `%`.
-- Không chỉnh pitch hậu kỳ; giữ giọng gốc không EQ / reverb / gain.
-- Xuất master 48 kHz stereo qua `lamejs 1.2.1` ở 192 kbps.
+**Công cụ tạo âm thanh hiện dùng: ElevenLabs Sound Effects (giới hạn tối đa 450 ký tự/prompt).**
 
 **Tránh chữ dễ bị bộ lọc chặn:** không tả thương tích, không tả xác, không lồng
 tiếng trẻ con, không dùng "violent", "dead", "weeping". Tả ĐỘNG TÁC cụ thể (a blade
