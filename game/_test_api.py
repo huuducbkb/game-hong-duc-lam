@@ -1685,7 +1685,7 @@ _xu = open(os.path.join(GOC, "docs/xuong/index.html"), encoding="utf-8").read()
 check("workflow bỏ lượt thiếu _xong.json",
       "Nhánh tạm chưa đẩy xong thì dừng" in _wf and "bo_qua=1" in _wf, True)
 check("workflow: mọi bước sau đều canh bo_qua",
-      _wf.count("steps.chua_xong.outputs.bo_qua != '1'") == 11, True)
+      _wf.count("steps.chua_xong.outputs.bo_qua != '1'") == 12, True)
 check("workflow commit không nuốt lỗi (báo đỏ thật)",
       "git rebase --abort 2>/dev/null || true" in _wf and "::error::Không đẩy được lên main" in _wf
       and 'if [ "$da_commit" != "1" ]; then' in _wf, True)

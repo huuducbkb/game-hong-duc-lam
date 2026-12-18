@@ -6,6 +6,21 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+### Ghi thêm sau khi rebase
+
+Trong lúc làm, nhánh `main` có 32 commit mới (Chương 3, prompt ElevenLabs, sửa
+`HF_TOKEN`). Đã rebase lên đầu. Hai việc phát sinh:
+
+- `tai-san-co-gi.json` có 4 tệp tiếng mới (`am/c2_p03_hem_nui.mp3`,
+  `c2_p03a_gap_han_lap`, `c2_p03b_hoi_tin`, `c2_p04_cho_phien`) do lượt chạy cũ
+  đẩy lên mà chưa có dấu `bam` → lấy dấu từ API danh sách của kho, giờ 252/252.
+- Số bước canh `bo_qua` trong `xuong-anh.yml` là 12 (bản cũ 10, thêm bước cài
+  thư viện và bước dựng lại sau khi đẩy kho) → sửa bài thử cho khớp.
+
+Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không liên quan việc này:
+`game/chapters/chuong3.json` dùng 25 cảnh `bc_c3_*` mà Xưởng ảnh chưa có thẻ
+(chưa viết prompt) — cần viết prompt 25 cảnh đó ở phiên sau.
+
 ## 2026-12-16 (tiếp 9) · Xưởng ảnh/video: bấm "Kiểm tra" hết 404
 
 Người dùng báo: vào Xưởng ảnh bấm "🔄 Kiểm tra" thì báo không tìm thấy ảnh. Nguyên
