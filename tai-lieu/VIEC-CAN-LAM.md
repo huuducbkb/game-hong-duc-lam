@@ -24,6 +24,8 @@
 - [ ] **Cần làm**: Chương 3 dùng 25 cảnh `bc_c3_*` mà Xưởng ảnh chưa có thẻ —
       phải viết prompt + thêm vào `tools_server.NHOM_CANH`/`ASSETS` thì 2 bài thử
       "ảnh truyện dùng đều có cảnh trong Xưởng" mới xanh.
+- [x] **2026-12-16**: Xưởng video hiện lại khối "Xem trước" + "Video intro" (kiểm
+      kho thay vì kiểm đĩa).
 - [x] **2026-12-16**: Xưởng ảnh/video đọc danh mục kho thay vì hỏi git (hết 404
       khi bấm Kiểm tra), danh mục thêm dấu nội dung `bam`, sửa token + thiếu
       `huggingface_hub` trong `xuong-anh.yml`, `nen-video.yml`.

@@ -17,6 +17,10 @@ Trong lúc làm, nhánh `main` có 32 commit mới (Chương 3, prompt ElevenLab
 - Số bước canh `bo_qua` trong `xuong-anh.yml` là 12 (bản cũ 10, thêm bước cài
   thư viện và bước dựng lại sau khi đẩy kho) → sửa bài thử cho khớp.
 
+- `build_xuong_video.py` còn hai chỗ chỉ kiểm đĩa nên **mất cả khối "Xem trước"** và
+  khối "Video intro": `xem-truoc.mp4` với `intro.mp4` giờ chỉ có trên kho → đổi sang
+  `co_gi("video/…")`. Trang video có lại trình phát bản nháp 72s và video intro.
+
 Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không liên quan việc này:
 `game/chapters/chuong3.json` dùng 25 cảnh `bc_c3_*` mà Xưởng ảnh chưa có thẻ
 (chưa viết prompt) — cần viết prompt 25 cảnh đó ở phiên sau.

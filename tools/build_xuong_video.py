@@ -19,7 +19,7 @@ import sys
 
 import sys as _sys, pathlib as _pathlib
 _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parent.parent / "game"))
-from tai_san import duong as duong_tai_san  # gốc tài nguyên nặng
+from tai_san import co_gi, duong as duong_tai_san  # gốc tài nguyên nặng
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -167,8 +167,11 @@ def _con_thieu() -> str:
 
 
 def _xem_truoc() -> str:
-    """Khối xem trước: video dựng tự động từ 14 ảnh, chỉ hiện khi đã có file."""
-    if not os.path.exists(XEM_TRUOC):
+    """Khối xem trước: video dựng tự động từ 14 ảnh — có trên kho là hiện.
+
+    Không kiểm mỗi đĩa: từ bản chuyển kho, `docs/assets/video/` trong git rỗng.
+    """
+    if not co_gi("video/xem-truoc.mp4"):
         return ""
     if not all(V.da_co(c) for c in V.CANH_VIDEO):
         return ""
@@ -193,12 +196,16 @@ def _xem_truoc() -> str:
 
 def _up_video() -> str:
     """Gửi video intro ngay trên trang: cắt mảnh 8 MB, đẩy lên nhánh tạm."""
-    co = os.path.exists(INTRO_MP4)
-    if co:
+    if os.path.exists(INTRO_MP4):
         mb = os.path.getsize(INTRO_MP4) / 1024 / 1024
         hien_tai = (f'<div class="phim-xem"><video controls playsinline preload="metadata" '
                     f'src="{duong_tai_san("video/intro.mp4")}"></video></div>'
                     f'<p class="mota">Đang phát bản <b>{mb:.1f} MB</b> ở đầu game. '
+                    f'Chọn video mới để thay.</p>')
+    elif co_gi("video/intro.mp4"):
+        hien_tai = (f'<div class="phim-xem"><video controls playsinline preload="metadata" '
+                    f'src="{duong_tai_san("video/intro.mp4")}"></video></div>'
+                    f'<p class="mota">Đang phát bản trên kho ở đầu game. '
                     f'Chọn video mới để thay.</p>')
     else:
         hien_tai = ('<p class="mota">Chưa có video. Chọn video là game tự phát ở màn '
