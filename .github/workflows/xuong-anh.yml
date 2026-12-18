@@ -115,6 +115,11 @@ jobs:
           python3 tools/build_xuong.py
           python3 tools/build_xuong_video.py
 
+      # Thiếu bước này thì day_len_hf.py chết ngay: ModuleNotFoundError
+      # huggingface_hub (đã làm ảnh kẹt ở bước đẩy kho ngày 2026-12-16).
+      - name: Cài thư viện Hugging Face
+        run: python3 -m pip install --quiet huggingface_hub
+
       - name: Đẩy tài nguyên mới lên Hugging Face
         if: steps.chua_xong.outputs.bo_qua != '1'
         env:
@@ -128,6 +133,14 @@ jobs:
             exit 1
           fi
           python3 tools/day_len_hf.py --tai-khoan namvung777 --chi scene
+
+      # Dựng lại sau khi đẩy kho: danh mục tai-san-co-gi.json vừa đổi (thêm dấu
+      # nội dung), Xưởng ghi trạng thái ✅/⬜ ngay lúc dựng nên phải dựng lại.
+      - name: Dựng lại Xưởng sau khi kho có tệp mới
+        if: steps.chua_xong.outputs.bo_qua != '1'
+        run: |
+          python3 tools/build_xuong.py
+          python3 tools/build_xuong_video.py
 
       - name: Commit + đẩy lên main
         id: commit

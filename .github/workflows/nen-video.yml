@@ -75,12 +75,12 @@ jobs:
             echo "đã tạo ảnh bìa"
           fi
 
-      - name: Dựng lại Xưởng video
-        run: python3 tools/build_xuong_video.py
+      - name: Cài thư viện Hugging Face
+        run: python3 -m pip install --quiet huggingface_hub
 
       - name: Đẩy tài nguyên mới lên Hugging Face
         env:
-          HF_TOKEN: ${ secrets.HF_TOKEN }
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           # Tài nguyên nặng không vào git nữa (xem .gitignore): đẩy thẳng lên
           # Dataset rồi mới commit trang + danh mục. Thiếu token thì dừng ở đây,
@@ -90,6 +90,10 @@ jobs:
             exit 1
           fi
           python3 tools/day_len_hf.py --tai-khoan namvung777 --chi video
+
+      # Dựng sau khi đẩy kho: danh mục vừa đổi nên trạng thái ✅/⬜ phải tính lại.
+      - name: Dựng lại Xưởng video sau khi kho có tệp mới
+        run: python3 tools/build_xuong_video.py
 
       - name: Commit + đẩy lên main
         env:

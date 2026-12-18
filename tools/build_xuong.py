@@ -528,6 +528,7 @@ __KHOI__
   <div class="ds-mau">__THUVIEN__</div>
 </div>
 
+<script src="../assets/tai-san.js"></script>
 <script src="../assets/xuong-gui.js"></script>
 <script>
 function cpText(id, btn){
@@ -705,26 +706,48 @@ async function ghPutAnh(duong, b64, thayThe){
   inp.addEventListener('change',()=>{ if(inp.files&&inp.files[0]) gui(inp.files[0]); });
 })();
 
-/* ---- Kiểm tra ảnh đã vào game chưa (không cần tải lại trang) ---- */
-function thuMucAnh(tenFile){
-  return /^(bc_|vt_|nv_)/.test(tenFile) ? 'docs/assets/scene/' : 'docs/assets/ui/';
+/* ---- Kiểm tra ảnh đã vào game chưa (không cần tải lại trang) ----
+   Nguồn sự thật là danh mục trên kho (docs/assets/tai-san-co-gi.json), không
+   phải git: từ 2026-12-16 ảnh cảnh nằm trên Hugging Face, docs/assets/scene/
+   trong git chỉ còn .gitkeep nên hỏi GitHub Contents API là 404 hết. */
+const DANH_MUC='../assets/tai-san-co-gi.json';
+const TS={tep:new Set(), bam:{}, cap_nhat:''};
+let tsLuc=0;
+
+/* taiSan() chỉ đổi gốc khi đường dẫn có "assets/" — nên luôn dựng từ đó. */
+function taiSanDuong(trongAssets){
+  const duong='assets/'+trongAssets;
+  return window.taiSan ? window.taiSan(duong) : '../'+duong;
+}
+/* Ảnh cảnh (bc_, vt_, nv_) lên kho ở scene/; còn lại là ảnh giao diện nằm
+   ngay trong repo ở docs/assets/ui/ (Pages phục vụ trực tiếp, khỏi qua kho). */
+function laAnhCanh(tenFile){ return /^(bc_|vt_|nv_)/.test(tenFile); }
+
+async function napDanhMuc(batBuoc){
+  if(!batBuoc && tsLuc && Date.now()-tsLuc<3000) return TS;
+  const r=await fetch(`${DANH_MUC}?v=${Date.now()}`,{cache:'no-store'});
+  if(!r.ok) throw new Error(`HTTP ${r.status} khi đọc danh mục`);
+  const d=await r.json();
+  TS.tep=new Set(d.tep||[]);
+  TS.bam=d.bam||{};
+  TS.cap_nhat=d.cap_nhat||'';
+  tsLuc=Date.now();
+  return TS;
 }
 
+/* Giữ dạng trả về cũ ({sha, ngay}) để phần theo dõi không phải sửa.
+   `sha` là dấu nội dung tệp trên kho (bam) — đổi khi ảnh được thay bản mới. */
 async function ghCommitAnh(tenFile){
-  const duong=thuMucAnh(tenFile)+tenFile;
-  const t=ghToken();
-  const hd={'Accept':'application/vnd.github+json'};
-  if(t) hd['Authorization']=`Bearer ${t}`;
-  const ck=await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${duong}?ref=main`,{headers:hd});
-    if(ck.status===404) return null;
-    if(ck.status===403 || ck.status===429) throw new Error('GitHub tạm giới hạn lượt gọi – chờ chút rồi thử lại');
-    if(!ck.ok) throw new Error(`HTTP ${ck.status}`);
-    const r=await fetch(`https://api.github.com/repos/${GH_REPO}/commits?path=${duong}&per_page=1`,{headers:hd});
-  if(r.status===403 || r.status===429) throw new Error('GitHub tạm giới hạn lượt gọi — chờ chút rồi thử lại');
-  if(!r.ok) throw new Error(`HTTP ${r.status}`);
-  const ds=await r.json();
-  if(!Array.isArray(ds) || !ds.length) return null;   // file chưa có
-  return {sha:ds[0].sha, ngay:ds[0].commit.author.date};
+  await napDanhMuc();
+  if(!laAnhCanh(tenFile)){
+    const duong='../assets/ui/'+tenFile;
+    const r=await fetch(duong,{method:'HEAD',cache:'no-store'});
+    return r.ok ? {sha:'cuc-bo', ngay:'', duong:duong} : null;
+  }
+  const trong='scene/'+tenFile;
+  if(!TS.tep.has(trong)) return null;
+  return {sha: TS.bam[trong] || TS.cap_nhat || 'co', ngay: TS.cap_nhat,
+          duong: taiSanDuong(trong)};
 }
 
 async function kiemTraAnh(hop, imLang){
@@ -733,7 +756,7 @@ async function kiemTraAnh(hop, imLang){
   const nut=hop.querySelector('.gui-kt');
   const im=hop.querySelector('.gui-game');
   if(nut){ nut.classList.add('dang'); }
-  if(!imLang) ghHienTT(tt,'muted','Đang kiểm tra trên GitHub…');
+  if(!imLang) ghHienTT(tt,'muted','Đang đọc danh mục tài nguyên…');
   try{
     const kq=await ghCommitAnh(tenFile);
     if(!kq){
@@ -742,7 +765,7 @@ async function kiemTraAnh(hop, imLang){
       return {co:false};
     }
     im.dataset.sha=kq.sha;
-    im.src=`https://raw.githubusercontent.com/${GH_REPO}/${kq.sha}/${thuMucAnh(tenFile)}${tenFile}`;
+    im.src=kq.duong+(kq.sha && kq.sha!=='cuc-bo' ? '?v='+kq.sha : '');
     im.hidden=false;
     // Đổi nhãn trên thẻ cho khớp (không cần tải lại trang).
     const the=hop.closest('article');
@@ -751,10 +774,14 @@ async function kiemTraAnh(hop, imLang){
       const nh=the.querySelector('header .badge');
       if(nh){ nh.className='badge chac'; nh.textContent='✅ đã có'; }
     }
+    if(kq.sha==='cuc-bo'){
+      ghHienTT(tt,'ok','✅ Đã có trong game — ảnh giao diện nằm trong repo, không qua kho.');
+      return {co:true, sha:kq.sha};
+    }
     const khi=new Date(kq.ngay);
     const gio=isNaN(khi)?kq.ngay:khi.toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',
       day:'2-digit',month:'2-digit'});
-    ghHienTT(tt,'ok',`✅ Đã vào game · ${gio} · <code>${kq.sha.slice(0,7)}</code> — ảnh dưới là bản trong game.`);
+    ghHienTT(tt,'ok',`✅ Đã vào game · ${gio} · <code>${kq.sha}</code> — ảnh dưới là bản trên kho.`);
     return {co:true, sha:kq.sha};
   }catch(e){
     ghHienTT(tt,'warn',`⚠️ Không kiểm tra được: ${e}`);
@@ -762,6 +789,22 @@ async function kiemTraAnh(hop, imLang){
   }finally{
     if(nut) nut.classList.remove('dang');
   }
+}
+
+/* Mở trang là chỉnh nhãn ✅/⬜ theo danh mục thật, khỏi phải bấm từng thẻ. */
+async function capNhatNhan(){
+  try{ await napDanhMuc(true); }catch(e){ return; }
+  document.querySelectorAll('article .gui-o[data-file]').forEach(hop=>{
+    const ten=hop.dataset.file;
+    if(!laAnhCanh(ten)) return;
+    const the=hop.closest('article');
+    const nh=the && the.querySelector('header .badge');
+    if(!nh) return;
+    const co=TS.tep.has('scene/'+ten);
+    the.classList.toggle('done',co);
+    nh.className='badge '+(co?'chac':'thieu');
+    nh.textContent=co?'✅ đã có':'⬜ còn thiếu';
+  });
 }
 
 /* ---- Nhớ ảnh đang chờ: mở lại trang là biết kết quả, kể cả đã đóng tab ---- */
@@ -931,6 +974,7 @@ async function theoDoiNhom(tt, hops, shasTruoc){
 }
 
 function khoiTaoO(){
+  capNhatNhan();
   kiemChoCu();
   document.querySelectorAll('.gui-kt').forEach(kt=>{
     const hop=kt.closest('.gui-o');

@@ -6,6 +6,37 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-16 (tiếp 9) · Xưởng ảnh/video: bấm "Kiểm tra" hết 404
+
+Người dùng báo: vào Xưởng ảnh bấm "🔄 Kiểm tra" thì báo không tìm thấy ảnh. Nguyên
+nhân: trang vẫn hỏi git — `api.github.com/.../contents/docs/assets/scene/<tệp>` rồi
+dựng ảnh từ `raw.githubusercontent.com` — trong khi từ bản chuyển kho (16-12) thư
+mục đó **chỉ còn `.gitkeep`**. Mọi ảnh vì thế trả 404, trang hiểu thành "chưa có".
+
+Đo thật: `bc_c2_p10b_thua.jpg`, `nv_chinh_mau.jpg`, `vt_ngoc_cot_mau.jpg`… GitHub
+Contents API 404, raw 404, kho Hugging Face 200. Xưởng video dính y hệt
+(`docs/assets/video/` cũng rỗng). Xưởng âm thanh thì đã sửa từ trước nên không sao.
+
+Cách sửa: cả hai Xưởng giờ đọc `docs/assets/tai-san-co-gi.json` (`cache:'no-store'`,
+kèm `?v=`), dựng URL bằng `taiSan()` — cùng đường với Xưởng âm thanh. Ảnh giao diện
+(`ui/`) nằm trong repo nên kiểm bằng HEAD cục bộ và xem trực tiếp `../assets/ui/…`.
+
+- Danh mục có thêm `bam`: dấu nội dung từng tệp (sha256[:10]). Xưởng gắn vào `?v=`
+  nên thay ảnh là thấy bản mới ngay, và so dấu để biết ảnh vừa gửi đã lên chưa.
+  `day_len_hf.py` ghi dấu lúc đẩy; 248 tệp cũ đã lấy dấu từ API danh sách của kho.
+- Mở trang là chỉnh nhãn ✅/⬜ theo danh mục thật, khỏi bấm từng thẻ.
+
+Workflow: `xuong-anh.yml` và `nen-video.yml` mang đúng hai lỗi đã sửa cho Xưởng âm
+thanh (token `${ secrets.HF_TOKEN }` thiếu ngoặc, thiếu `pip install huggingface_hub`)
+→ sửa cả hai, và thêm bước dựng lại Xưởng **sau** khi đẩy kho để trạng thái khớp
+danh mục mới. `tao_anh_nho.py` vẫn chạy trước bước đẩy nên ảnh nhỏ `scene/nho/` lên
+kho cùng lượt.
+
+Kiểm bằng trình duyệt thật (chromium headless, iframe 390px): bấm Kiểm tra ở thẻ
+`bc_tan_xa_sang` → `…/resolve/main/scene/bc_tan_xa_sang.jpg?v=179a646239`, ảnh tải
+được 900×1200; thẻ ảnh giao diện `bg-main` → `../assets/ui/bg-main.jpg` 820×1457;
+tệp không có trong danh mục → báo "chưa có" đúng.
+
 ## 2026-12-16 (tiếp 8) · Tệp kẹt 30 phút: workflow chết ở bước đẩy kho
 
 Người dùng gửi `c2_p02b_binh_minh` lúc 15:08, đợi 30 phút không thấy lên. Hai lượt

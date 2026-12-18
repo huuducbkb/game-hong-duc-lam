@@ -1132,11 +1132,16 @@ A nearly empty vertical sheet of smooth handmade mulberry paper filling the fram
   </ul>
 </div>
 
+<script src="../assets/tai-san.js"></script>
 <script src="../assets/xuong-gui.js"></script>
 <script>
 /* ===== Gửi ảnh/video lên nhánh tạm (XG) ===== */
 const GH_REPO='huuducbkb/game-hong-duc-lam';
-const VIDEO_DIR='docs/assets/video/';
+/* Nguồn sự thật là danh mục trên kho, không phải git: từ 2026-12-16
+   video nằm trên Hugging Face, docs/assets/video/ trong git chỉ còn .gitkeep. */
+const DANH_MUC='../assets/tai-san-co-gi.json';
+const TS={tep:new Set(), bam:{}, cap_nhat:''};
+let tsLuc=0;
 
 function cpText(id, btn){
   const ta=document.getElementById(id);
@@ -1173,27 +1178,41 @@ function ghHienTT(el, loai, html){
   el.innerHTML = `<span class="${loai}">${html}</span>`;
 }
 
+/* taiSan() chỉ đổi gốc khi đường dẫn có "assets/" — nên luôn dựng từ đó. */
+function taiSanDuong(trongAssets){
+  const duong='assets/'+trongAssets;
+  return window.taiSan ? window.taiSan(duong) : '../'+duong;
+}
+
+async function napDanhMuc(batBuoc){
+  if(!batBuoc && tsLuc && Date.now()-tsLuc<3000) return TS;
+  const r=await fetch(`${DANH_MUC}?v=${Date.now()}`,{cache:'no-store'});
+  if(!r.ok) throw new Error(`HTTP ${r.status} khi đọc danh mục`);
+  const d=await r.json();
+  TS.tep=new Set(d.tep||[]);
+  TS.bam=d.bam||{};
+  TS.cap_nhat=d.cap_nhat||'';
+  tsLuc=Date.now();
+  return TS;
+}
+
 async function kiemTraAnh(hop, imLang){
   const tenFile=hop.dataset.file;
   const tt=hop.querySelector('.gui-tt');
   const nut=hop.querySelector('.gui-kt');
   const im=hop.querySelector('.gui-game');
   if(nut) nut.classList.add('dang');
-  if(!imLang) ghHienTT(tt,'muted','Đang kiểm tra trên GitHub…');
+  if(!imLang) ghHienTT(tt,'muted','Đang đọc danh mục tài nguyên…');
   try{
-    const r=await fetch(
-      `https://api.github.com/repos/${GH_REPO}/commits?path=${VIDEO_DIR}${tenFile}&per_page=1`,
-      {headers:{'Accept':'application/vnd.github+json'}});
-    if(r.status===403 || r.status===429) throw new Error('GitHub tạm giới hạn lượt gọi — chờ chút rồi thử lại');
-    if(!r.ok) throw new Error(`HTTP ${r.status}`);
-    const ds=await r.json();
-    if(!Array.isArray(ds) || !ds.length){
+    await napDanhMuc();
+    const trong='video/'+tenFile;
+    if(!TS.tep.has(trong)){
       im.hidden=true; im.removeAttribute('src');
       ghHienTT(tt,'muted','⬜ Chưa có trên trang. Chọn ảnh để gửi — trang tự báo khi ảnh lên (bot cần ~1–2 phút).');
       return {co:false};
     }
-    const sha=ds[0].sha;
-    im.src=`https://raw.githubusercontent.com/${GH_REPO}/${sha}/${VIDEO_DIR}${tenFile}`;
+    const bam=TS.bam[trong]||TS.cap_nhat||'';
+    im.src=taiSanDuong(trong)+(bam?'?v='+bam:'');
     im.hidden=false;
     const the=hop.closest('article');
     if(the){
@@ -1201,10 +1220,7 @@ async function kiemTraAnh(hop, imLang){
       const nh=the.querySelector('header .badge');
       if(nh){ nh.className='badge chac'; nh.textContent='✅ đã có'; }
     }
-    const khi=new Date(ds[0].commit.author.date);
-    const gio=isNaN(khi)?ds[0].commit.author.date
-      :khi.toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
-    ghHienTT(tt,'ok',`✅ Đã lên trang · ${gio} · <code>${sha.slice(0,7)}</code> — ảnh dưới là bản đang dùng.`);
+    ghHienTT(tt,'ok',`✅ Đã lên trang · <code>${bam}</code> — ảnh dưới là bản trên kho.`);
     return {co:true};
   }catch(e){
     ghHienTT(tt,'warn',`⚠️ Không kiểm tra được: ${e}`);
@@ -1212,6 +1228,20 @@ async function kiemTraAnh(hop, imLang){
   }finally{
     if(nut) nut.classList.remove('dang');
   }
+}
+
+/* Mở trang là chỉnh nhãn ✅/⬜ theo danh mục thật. */
+async function capNhatNhan(){
+  try{ await napDanhMuc(true); }catch(e){ return; }
+  document.querySelectorAll('article .gui-o[data-file]').forEach(hop=>{
+    const the=hop.closest('article');
+    const nh=the && the.querySelector('header .badge');
+    if(!nh) return;
+    const co=TS.tep.has('video/'+hop.dataset.file);
+    the.classList.toggle('done',co);
+    nh.className='badge '+(co?'chac':'thieu');
+    nh.textContent=co?'✅ đã có':'⬜ còn thiếu';
+  });
 }
 
 function ghToken(){ return XG.token(); }
@@ -1349,14 +1379,9 @@ const HAN_THEO_DOI = 10*60*1000;   // 10 phút
 function demGiay(bd){ return Math.round((Date.now()-bd)/1000); }
 
 async function shaTep(tenFile){
-  const hd={'Accept':'application/vnd.github+json'};
-  const t=ghToken(); if(t) hd['Authorization']=`Bearer ${t}`;
-  try{
-    const r=await fetch(`https://api.github.com/repos/${GH_REPO}/commits?path=${VIDEO_DIR}${tenFile}&per_page=1`,{headers:hd});
-    if(!r.ok) return '';
-    const ds=await r.json();
-    return Array.isArray(ds)&&ds[0]?ds[0].sha:'';
-  }catch(e){ return ''; }
+  try{ await napDanhMuc(); }catch(e){ return ''; }
+  const trong='video/'+tenFile;
+  return TS.tep.has(trong) ? (TS.bam[trong]||TS.cap_nhat||'co') : '';
 }
 
 async function theoDoiMot(hop, shaTruoc){
@@ -1392,6 +1417,7 @@ async function theoDoiNhom(tt, hops, shasTruoc){
 }
 
 function khoiTaoKiemTra(){
+  capNhatNhan();
   kiemChoCu();
   document.querySelectorAll('[data-kiem]').forEach(nut=>{
     nut.addEventListener('click',()=>kiemTraAnh(nut.closest('.gui-o'), false));

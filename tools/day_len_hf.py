@@ -15,6 +15,7 @@ Tài khoản lấy từ --tai-khoan hoặc biến HF_TAI_KHOAN; tên kho từ --
 from __future__ import annotations
 
 import argparse
+import hashlib
 import os
 import sys
 import urllib.request
@@ -53,23 +54,45 @@ def thu_thap(chi: str = "") -> list[tuple[Path, str]]:
     return ra
 
 
+def _bam(p: Path) -> str:
+    h = hashlib.sha256()
+    with p.open("rb") as f:
+        for khuc in iter(lambda: f.read(1 << 20), b""):
+            h.update(khuc)
+    return h.hexdigest()[:10]
+
+
 def ghi_danh_muc(ds: list[tuple[Path, str]], url: str) -> None:
-    """Danh mục tệp đã có trên kho — để bot và test biết tệp nào không còn cục bộ."""
+    """Danh mục tệp đã có trên kho — nguồn sự thật cho Xưởng và test.
+
+    `bam` là dấu nội dung từng tệp: Xưởng gắn vào `?v=` để không dính bản cũ
+    trong bộ nhớ đệm, và so dấu để biết ảnh vừa gửi đã thay bản cũ chưa.
+    """
     import json
     import time
 
     p = ASSETS / "tai-san-co-gi.json"
-    cu: list[str] = []
+    cu_tep: list[str] = []
+    cu_bam: dict[str, str] = {}
     if p.is_file():
         try:
-            cu = json.loads(p.read_text(encoding="utf-8")).get("tep", [])
+            cu = json.loads(p.read_text(encoding="utf-8"))
+            cu_tep = cu.get("tep", [])
+            cu_bam = cu.get("bam", {}) or {}
         except ValueError:
-            cu = []
-    tep = sorted(set(cu) | {ten for _, ten in ds})
+            pass
+    tep = sorted(set(cu_tep) | {ten for _, ten in ds})
+    bam = dict(cu_bam)
+    for duong, ten in ds:
+        try:
+            bam[ten] = _bam(duong)
+        except OSError:
+            continue
     p.write_text(json.dumps({
         "goc": url,
         "cap_nhat": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "tep": tep,
+        "bam": dict(sorted(bam.items())),
     }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"đã ghi danh mục {p.name}: {len(tep)} tệp")
 

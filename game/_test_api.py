@@ -1684,8 +1684,8 @@ _bx = open(os.path.join(GOC, "tools/build_xuong.py"), encoding="utf-8").read()
 _xu = open(os.path.join(GOC, "docs/xuong/index.html"), encoding="utf-8").read()
 check("workflow bỏ lượt thiếu _xong.json",
       "Nhánh tạm chưa đẩy xong thì dừng" in _wf and "bo_qua=1" in _wf, True)
-check("workflow: 10 bước sau đều canh bo_qua",
-      _wf.count("steps.chua_xong.outputs.bo_qua != '1'") == 10, True)
+check("workflow: mọi bước sau đều canh bo_qua",
+      _wf.count("steps.chua_xong.outputs.bo_qua != '1'") == 11, True)
 check("workflow commit không nuốt lỗi (báo đỏ thật)",
       "git rebase --abort 2>/dev/null || true" in _wf and "::error::Không đẩy được lên main" in _wf
       and 'if [ "$da_commit" != "1" ]; then' in _wf, True)
@@ -1698,6 +1698,33 @@ check("JS: phân loại lỗi + kiểm trạng thái bot",
       and "NHIP_CHAM=30000" in _bx, True)
 check("trang Xưởng đã dựng lại theo bản mới",
       "function phanLoaiLoi" in _xu and "dangGui='1'" in _xu and "\x08" not in _xu, True)
+
+print("\n=== BK2. Xưởng ảnh/video đọc danh mục kho, không hỏi git ===")
+for _ten, _tep, _trong in [("Xưởng ảnh", "tools/build_xuong.py", "docs/xuong/index.html"),
+                           ("Xưởng video", "tools/build_xuong_video.py", "docs/xuong-video/index.html")]:
+    _nguon = open(os.path.join(GOC, _tep), encoding="utf-8").read()
+    _trang = open(os.path.join(GOC, _trong), encoding="utf-8").read()
+    check(f"{_ten}: không còn hỏi git tìm tệp đã đẩy kho",
+          "raw.githubusercontent" in _nguon or "commits?path=" in _nguon, False)
+    check(f"{_ten}: đọc danh mục tài nguyên trên kho",
+          "tai-san-co-gi.json" in _nguon and "cache:'no-store'" in _nguon, True)
+    check(f"{_ten}: nạp tai-san.js để dựng URL kho",
+          '<script src="../assets/tai-san.js"></script>' in _trang, True)
+    check(f"{_ten}: gắn ?v= dấu nội dung cho ảnh xem trước",
+          "?v='+kq.sha" in _nguon or "?v='+bam" in _nguon, True)
+    check(f"{_ten}: trang đã dựng lại theo bản mới",
+          "tai-san-co-gi.json" in _trang and "raw.githubusercontent" not in _trang, True)
+_dm2 = json.load(open(os.path.join(GOC, "docs/assets/tai-san-co-gi.json"), encoding="utf-8"))
+check("danh mục kho có dấu nội dung cho mọi tệp",
+      [t for t in _dm2["tep"] if t not in (_dm2.get("bam") or {})], [])
+for _wf2 in ["xuong-anh.yml", "nen-video.yml"]:
+    _w = open(os.path.join(GOC, ".github/workflows", _wf2), encoding="utf-8").read()
+    check(f"{_wf2}: token Hugging Face đúng cú pháp 2 ngoặc",
+          "${{ secrets.HF_TOKEN }}" in _w and "${ secrets." not in _w, True)
+    check(f"{_wf2}: cài huggingface_hub trước khi đẩy kho",
+          _w.index("pip install --quiet huggingface_hub") < _w.index("tools/day_len_hf.py"), True)
+    check(f"{_wf2}: dựng lại Xưởng sau khi đẩy kho",
+          _w.rindex("Dựng lại Xưởng") > _w.index("tools/day_len_hf.py"), True)
 
 print("\n=== BL. Ảnh nhỏ (nho/) khớp ảnh gốc + ?v= chống cache ===")
 import glob as _glob, subprocess as _sp

@@ -21,6 +21,9 @@
 - [x] Bot Xưởng đẩy thẳng lên kho (`--chi`) trước khi commit; thiếu token thì dừng.
 - [x] 31 bài test cân bằng: đã cập nhật theo số liệu mới (engine 335/335,
       API 602/602). Không đụng thông số cân bằng của game.
+- [x] **2026-12-16**: Xưởng ảnh/video đọc danh mục kho thay vì hỏi git (hết 404
+      khi bấm Kiểm tra), danh mục thêm dấu nội dung `bam`, sửa token + thiếu
+      `huggingface_hub` trong `xuong-anh.yml`, `nen-video.yml`.
 - [x] **2026-12-16**: Sửa workflow đẩy kho (token sai ngoặc + thiếu
       `huggingface_hub`), lấy lại tệp kẹt `c2_p02b_binh_minh`, xoá 3 nhánh tạm,
       ignore `assets/am/` ở gốc repo.
