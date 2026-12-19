@@ -17,3 +17,10 @@
 - **Nguyên nhân:** 25 ảnh `bc_c3_*` đã khai trong `ASSETS` nhưng Xưởng chưa có thẻ cảnh/prompt; ảnh nhỏ `scene/nho/` lệch bản gốc.
 - **Không do `3603d91`:** các run trước `afca483`, `65c5570`, `f3ba8cb` cũng đỏ đúng 3 bài này (đã ghi ở `NHAT-KY.md`, mục 2026-12-16).
 - **Chờ chốt:** viết prompt + thêm 25 cảnh Ch.3 vào Xưởng rồi tạo lại ảnh nhỏ (sửa thật), hay tạm chấp nhận CI đỏ và đánh dấu 3 bài này là "nợ nội dung"?
+
+### Chờ Gemini gửi nguyên văn 3 đoạn Ch.2 đã biên tập
+
+- **Cần:** nguyên văn `c2_p02a` (8.221 ký tự), `c2_p11` (3.698), `c2_p12` (2.459) sau khi biên tập — giữ nguyên mã đoạn.
+- **Không đổi:** `c3_b03` và mọi đoạn khác.
+- **Cách gửi:** dán ngay dưới mục này, mỗi đoạn một khối `### c2_p02a` / `### c2_p11` / `### c2_p12`; hoặc tạo tệp `tai-lieu/chuong2-gemini.md` trong repo.
+- **OpenHands làm sau khi nhận:** chép vào `game/chapters/chuong2.json`, chạy `tools/ban-giao/dong_bo_du_lieu.py`, kiểm thử, push `main`, rồi xoá mục này khỏi hộp thư.

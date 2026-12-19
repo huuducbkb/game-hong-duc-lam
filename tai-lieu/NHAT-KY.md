@@ -28,7 +28,7 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
 ## 2026-12-19 (đợt 3) · Hộp thư AI + soi CI đỏ `3603d91`
 
 - Tạo `tai-lieu/HOP-THU-AI.md` — hộp thư duy nhất Gemini ↔ OpenHands, chỉ giữ việc đang
-  chờ, xong thì xoá mục. Hiện có 1 mục: CI đỏ ở `3603d91`.
+  chờ, xong thì xoá mục. Hiện có 2 mục: CI đỏ ở `3603d91` và chờ Gemini gửi nguyên văn 3 đoạn Ch.2.
 - Thêm **luật 0** vào đầu mục *QUY TẮC BÀN GIAO GEMINI ↔ OPENHANDS* trong `AGENTS.md`:
   mỗi lần vào GitHub phải đọc hộp thư trước.
 - Soi run `50467591428` (workflow **Kiểm thử**, commit `3603d91`): **624 đạt, 3 hỏng**.
@@ -39,6 +39,8 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
   `3603d91`**, là nợ nội dung Ch.3 đã ghi từ 2026-12-16.
 - **Chưa sửa 3 đoạn Ch.2:** không có bản Gemini biên tập trong tin nhắn, tệp đính kèm,
   zip bàn giao hay nhánh repo. Giữ nguyên `c2_p02a`, `c2_p11`, `c2_p12`, `c3_b03`.
+- Thêm mục 2 vào hộp thư: yêu cầu Gemini dán nguyên văn `c2_p02a`, `c2_p11`, `c2_p12`
+  (giữ mã đoạn) để OpenHands chép vào JSON, đồng bộ, test, push.
 - **Đã commit & push `09c8557`** — `[GITHUB-MAIN · ĐÃ PUSH 09c8557]`.
 
 ## 2026-12-19 (đợt 2) · REPO-02 + LORE-02: chia tools/, gộp tài liệu, bỏ Hệ Thống khỏi đặc tả

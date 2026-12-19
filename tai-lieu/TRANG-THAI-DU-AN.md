@@ -18,7 +18,7 @@
 | `REPO-02` | Gộp các file báo cáo/kế hoạch trùng lặp & chia gọn `tools/` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 44466e5]` 3 kế hoạch cũ + 2 file ý tưởng → `tai-lieu/luu-tru/` (bản gộp `tai-lieu/Y-TUONG-VA-GOP-Y.md`); `PIC-IN-GAME-report.md`, `PROMPT-VIDEO-INTRO.md` → `tai-lieu/xuong/`; `TAI_LIEU_GIONG_NPC_6_MUC.md` → `tai-lieu/`. Chia `tools/` thành `xuong/` (12), `cot-truyen/` (17), `ban-giao/` (6) và cập nhật mọi đường dẫn. Không xoá 6 link bảo vệ, `demo/hybrid-1col.html`, `tools/luu-tru/chuong2-cu/` |
 | `AI-01` | Gắn quy tắc giao tiếp Gemini ↔ OpenHands vào đầu `AGENTS.md` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 65c5570]` Đã dán khối 6 quy tắc ngay sau phần giới thiệu (dòng 8), trước mục `## 0️⃣` |
 | `DOC-01` | Đặt 4 tài liệu bàn giao vào repo | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 65c5570]` `BAN-DO-DU-AN.md` ở gốc; `GIAO-TIEP-GEMINI-OPENHANDS.md`, `TRANG-THAI-DU-AN.md`, `HUONG-DAN-RA-SOAT-CHUONG-2-3.md` trong `tai-lieu/` |
-| `DOC-02` | Tạo hộp thư AI dùng chung `tai-lieu/HOP-THU-AI.md` + luật cứng đọc trước khi làm việc | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 09c8557]` Đã tạo hộp thư (1 mục đang chờ) và thêm luật 0 vào đầu mục quy tắc `AGENTS.md` |
+| `DOC-02` | Tạo hộp thư AI dùng chung `tai-lieu/HOP-THU-AI.md` + luật cứng đọc trước khi làm việc | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 09c8557]` Đã tạo hộp thư (2 mục đang chờ) và thêm luật 0 vào đầu mục quy tắc `AGENTS.md` |
 | `CI-01` | Soi dấu X đỏ của workflow **Kiểm thử** ở commit `3603d91` | OpenHands → sếp/Gemini | `CHỜ CHỐT` | Run `50467591428`: `624 đạt, 3 hỏng` — 3 bài ảnh (`ảnh nhỏ khớp ảnh gốc`, 2 bài cảnh `bc_c3_*`). **Không do `3603d91`**: các run trước cũng đỏ đúng 3 bài. Chờ chốt sửa hay chấp nhận nợ nội dung |
 | `VID-01` | *(Mẫu)* Kiểm tra chất lượng video mới xuất từ xưởng | Gemini | `CHỜ` | Khi có video mới, OpenHands đổi trạng thái thành `CHỜ GEMINI XEM VIDEO` và ghi link video ở cột này |
 
@@ -70,7 +70,7 @@
 - **Đã commit & push `44466e5` lên `main`** — `[GITHUB-MAIN · ĐÃ PUSH 44466e5]`.
 
 ## Ghi chú phiên 2026-12-19 — đợt 3 (OpenHands)
-- Tạo `tai-lieu/HOP-THU-AI.md`: hộp thư duy nhất, chỉ giữ việc đang chờ; xong thì xoá mục. Hiện có 1 mục: CI đỏ ở `3603d91`.
+- Tạo `tai-lieu/HOP-THU-AI.md`: hộp thư duy nhất, chỉ giữ việc đang chờ; xong thì xoá mục. Hiện có 2 mục: CI đỏ ở `3603d91` và chờ Gemini gửi nguyên văn 3 đoạn Ch.2.
 - Thêm **luật 0** vào đầu mục *QUY TẮC BÀN GIAO GEMINI ↔ OPENHANDS* trong `AGENTS.md`: bắt buộc đọc hộp thư trước khi làm việc.
 - **CI `3603d91`:** workflow **Kiểm thử** đỏ vì 3 bài ảnh có sẵn — `ảnh nhỏ khớp ảnh gốc (--kiem-tra)` (mong đợi 1, nhận 0), `mọi ảnh truyện dùng đều có cảnh trong Xưởng ảnh` và `ảnh truyện khai mà chưa vẽ đều có cảnh chờ trong Xưởng` (thiếu 25 cảnh `bc_c3_*`). Các run `afca483`, `65c5570`, `f3ba8cb` cũng đỏ đúng 3 bài → không phải hồi quy của đợt này.
 - **Chưa sửa 3 đoạn Ch.2:** không tìm thấy bản Gemini biên tập trong tin nhắn, tệp đính kèm, zip bàn giao hay nhánh nào của repo. Giữ nguyên `c2_p02a`, `c2_p11`, `c2_p12` và `c3_b03`; chờ sếp gửi nguyên văn.

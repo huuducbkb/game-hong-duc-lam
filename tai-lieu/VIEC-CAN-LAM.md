@@ -6,11 +6,11 @@
 
 ## ⏳ 2026-12-19 (đợt 3) — Hộp thư AI + CI
 
-- [x] Tạo `tai-lieu/HOP-THU-AI.md` (1 mục đang chờ: CI đỏ `3603d91`).
+- [x] Tạo `tai-lieu/HOP-THU-AI.md` (2 mục: CI đỏ `3603d91` + chờ Gemini gửi 3 đoạn Ch.2).
 - [x] Thêm luật 0 vào đầu mục quy tắc `AGENTS.md`: đọc hộp thư trước khi làm việc.
 - [x] Soi CI `3603d91`: 3 bài ảnh có sẵn, không do commit này.
 - [ ] **Đang chờ**: nguyên văn 3 đoạn `c2_p02a`, `c2_p11`, `c2_p12` do Gemini biên tập —
-      chưa có trong tin nhắn/tệp đính kèm/zip/nhánh repo.
+      đã ghi yêu cầu vào `tai-lieu/HOP-THU-AI.md` để Gemini dán vào.
 - [ ] **Chờ chốt**: sửa 25 cảnh `bc_c3_*` + tạo lại ảnh nhỏ, hay chấp nhận CI đỏ.
 - [x] Đã commit & push `09c8557` lên `main` (2026-12-19).
 
