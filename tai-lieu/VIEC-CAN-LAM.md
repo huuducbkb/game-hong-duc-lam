@@ -15,7 +15,7 @@
 - [x] Bỏ Hệ Thống / bàn tay vàng khỏi `SPEC.md`, `AGENTS.md`; đổi nhãn UI "Hệ Thống" → "Nhân vật".
 - [x] Thêm hồ sơ `nvc` vào `game/tinh_cach.json` + đồng bộ bản web.
 - [ ] **Cần làm**: Gemini biên tập 3 đoạn Ch.2 và `c3_b03` (nguyên văn ở cuối báo cáo).
-- [ ] **Cần làm**: commit + push đợt này.
+- [x] Đã commit & push `44466e5` lên `main` (2026-12-19).
 
 ## ✅ XONG 2026-12-19 — Nhận bàn giao Gemini (Chương 1 + tài liệu + dọn trang test)
 

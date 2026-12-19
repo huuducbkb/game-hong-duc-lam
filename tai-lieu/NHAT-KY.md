@@ -65,7 +65,7 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
   thiếu `Pillow`, `numpy`, `scipy`, `imageio_ffmpeg`.
 - Lỗi có sẵn: `kiem_cum_chuong2.py` báo `Hồng Trần` thiếu hồ sơ; `tao_chuong2.py --kiem`
   báo Ch.2 LỆCH; `sua_gia_dinh.py` assert `c2_p04_0`.
-- **Chưa commit, chưa push** — `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- **Đã commit & push `44466e5`** lên `main` — `[GITHUB-MAIN · ĐÃ PUSH 44466e5]`.
 
 ## 2026-12-19 · Nhận bàn giao Gemini: Chương 1 sạch Hệ Thống, dọn 1 trang test
 

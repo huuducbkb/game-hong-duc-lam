@@ -1,7 +1,7 @@
 # BẢNG TRẠNG THÁI DỰ ÁN — HỒNG ĐỨC TU TIÊN LỘ
 
 > **Một nơi duy nhất** để **sếp**, **Gemini**, và **OpenHands** nhìn vào là biết ngay việc gì xong, việc gì đang dở, AI nào đang chạy ở đâu.
-> Cập nhật lần cuối: `2026-12-19` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+> Cập nhật lần cuối: `2026-12-19` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 44466e5]`).
 
 | Mã việc | Nội dung công việc | Phụ trách | Trạng thái | Nơi chạy / Ghi chú |
 | :--- | :--- | :--- | :--- | :--- |
@@ -12,10 +12,10 @@
 | `C3-01` | Sửa 2 lỗi đã xác minh ở `c3_p01` — thiếu cách sau dấu chấm & lệch ngôi kể | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 65c5570]` Đã sửa `lưng.Bước` → `lưng. Bước` và `chờ ngươi bước tiếp` → `chờ ta bước tiếp`; đã đồng bộ sang `docs/game/du-lieu/chuong3.json` |
 | `C3-02` | Xác nhận nghi vấn ngôi kể ở `c3_b03` (*"không ai hỏi ngươi từ đâu tới"*) | Gemini | `CHỜ` | Nhiều khả năng là "ngươi" phiếm chỉ (không phải lệch ngôi) — cần Gemini đọc và chốt giữ hay đổi |
 | `LORE-01` | Sửa chú thích cũ của Tuyết Cơ trong `docs/game/ai.js` (dòng 223–225: *"dạy bằng sự thật phũ phàng"*) | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 65c5570]` Đã đổi sang hồ sơ 2026-12-06 (*ngọt ngào ma mị có chủ đích, chỉ lạnh và sắc khi dạy hoặc chiến đấu*); sửa luôn docstring tương ứng trong `game/ai.py` |
-| `LORE-02` | Bổ sung hồ sơ tính cách chuẩn cho `nvc` vào `game/tinh_cach.json` & xoá nhắc Hệ Thống trong `SPEC.md` / `AGENTS.md` | OpenHands | `XONG — CHỜ PUSH` | `[SERVER-OPENHANDS · CHƯA PUSH]` Đã xoá/sửa mọi chỗ nhắc Hệ Thống / bàn tay vàng trong `SPEC.md` và `AGENTS.md`; đổi tên bảng "Hệ Thống" thành "Nhân vật" trong `docs/game/play.html` cho khớp. Đã thêm hồ sơ `nvc` (18 tuổi, nam, ấm, nhiệt huyết, giấu bí mật xuyên không, biết tính đường sống) và đồng bộ sang bản web |
+| `LORE-02` | Bổ sung hồ sơ tính cách chuẩn cho `nvc` vào `game/tinh_cach.json` & xoá nhắc Hệ Thống trong `SPEC.md` / `AGENTS.md` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 44466e5]` Đã xoá/sửa mọi chỗ nhắc Hệ Thống / bàn tay vàng trong `SPEC.md` và `AGENTS.md`; đổi tên bảng "Hệ Thống" thành "Nhân vật" trong `docs/game/play.html` cho khớp. Đã thêm hồ sơ `nvc` (18 tuổi, nam, ấm, nhiệt huyết, giấu bí mật xuyên không, biết tính đường sống) và đồng bộ sang bản web |
 | `DATA-02` | Bổ sung `chuong3.json` vào script đồng bộ dữ liệu | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 65c5570]` Trước đây `tools/ban-giao/dong_bo_du_lieu.py` chỉ chép Ch.1–2, nên sửa Ch.3 không lên bản web; đã thêm vào `CAP`, `--check` kiểm luôn Ch.3 |
 | `REPO-01` | Xoá trang test cũ `docs/game/thu-chuong2-7k3m9q.html` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 65c5570]` Đã xoá đúng 1 file được duyệt; không đụng 6 link bảo vệ, không xoá file nào khác |
-| `REPO-02` | Gộp các file báo cáo/kế hoạch trùng lặp & chia gọn `tools/` | OpenHands | `XONG — CHỜ PUSH` | `[SERVER-OPENHANDS · CHƯA PUSH]` 3 kế hoạch cũ + 2 file ý tưởng → `tai-lieu/luu-tru/` (bản gộp `tai-lieu/Y-TUONG-VA-GOP-Y.md`); `PIC-IN-GAME-report.md`, `PROMPT-VIDEO-INTRO.md` → `tai-lieu/xuong/`; `TAI_LIEU_GIONG_NPC_6_MUC.md` → `tai-lieu/`. Chia `tools/` thành `xuong/` (12), `cot-truyen/` (17), `ban-giao/` (6) và cập nhật mọi đường dẫn. Không xoá 6 link bảo vệ, `demo/hybrid-1col.html`, `tools/luu-tru/chuong2-cu/` |
+| `REPO-02` | Gộp các file báo cáo/kế hoạch trùng lặp & chia gọn `tools/` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 44466e5]` 3 kế hoạch cũ + 2 file ý tưởng → `tai-lieu/luu-tru/` (bản gộp `tai-lieu/Y-TUONG-VA-GOP-Y.md`); `PIC-IN-GAME-report.md`, `PROMPT-VIDEO-INTRO.md` → `tai-lieu/xuong/`; `TAI_LIEU_GIONG_NPC_6_MUC.md` → `tai-lieu/`. Chia `tools/` thành `xuong/` (12), `cot-truyen/` (17), `ban-giao/` (6) và cập nhật mọi đường dẫn. Không xoá 6 link bảo vệ, `demo/hybrid-1col.html`, `tools/luu-tru/chuong2-cu/` |
 | `AI-01` | Gắn quy tắc giao tiếp Gemini ↔ OpenHands vào đầu `AGENTS.md` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 65c5570]` Đã dán khối 6 quy tắc ngay sau phần giới thiệu (dòng 8), trước mục `## 0️⃣` |
 | `DOC-01` | Đặt 4 tài liệu bàn giao vào repo | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 65c5570]` `BAN-DO-DU-AN.md` ở gốc; `GIAO-TIEP-GEMINI-OPENHANDS.md`, `TRANG-THAI-DU-AN.md`, `HUONG-DAN-RA-SOAT-CHUONG-2-3.md` trong `tai-lieu/` |
 | `VID-01` | *(Mẫu)* Kiểm tra chất lượng video mới xuất từ xưởng | Gemini | `CHỜ` | Khi có video mới, OpenHands đổi trạng thái thành `CHỜ GEMINI XEM VIDEO` và ghi link video ở cột này |
@@ -64,4 +64,5 @@
 - **LORE-02:** `SPEC.md` và `AGENTS.md` không còn chỗ nào nhắc Hệ Thống / bàn tay vàng (chỉ còn dòng ghi chốt 2026-12-19). `docs/game/play.html`: nút và tiêu đề "Hệ Thống" đổi thành "Nhân vật". `game/tinh_cach.json` có thêm hồ sơ `nvc`; test đổi kỳ vọng thành 3 hồ sơ.
 - **Lưu ý khi chạy lại `tao_tai_lieu_giong_npc.py`:** Chương 1 viết lại không còn `bien_the` theo 6 mức hảo cảm, nên script chỉ sinh được phần đầu (787 ký tự). Đã **giữ nguyên bản cũ** `tai-lieu/TAI_LIEU_GIONG_NPC_6_MUC.md` và chỉ sửa dòng đường dẫn công cụ.
 - **Lỗi có sẵn, không do đợt này:** `kiem_cum_chuong2.py` báo `Hồng Trần` thiếu hồ sơ (cum cũ còn nhắc kiếm linh); `tao_chuong2.py --kiem` báo Ch.2 LỆCH; `sua_gia_dinh.py` assert `c2_p04_0` (dữ liệu Ch.2 đã đổi); máy này thiếu `Pillow`, `numpy`, `scipy`, `imageio_ffmpeg` nên 3 script xưởng ảnh/video không chạy được.
-- **Kiểm:** `node game/_test_engine.js` 335/335; `dong_bo_du_lieu.py --check` khớp; `kiem_ban_giao.py` sẽ xanh sau khi commit kèm nhật ký + sổ việc.
+- **Kiểm:** `node game/_test_engine.js` 335/335; `dong_bo_du_lieu.py --check` khớp; `kiem_ban_giao.py` xanh.
+- **Đã commit & push `44466e5` lên `main`** — `[GITHUB-MAIN · ĐÃ PUSH 44466e5]`.
