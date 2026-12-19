@@ -12,6 +12,7 @@
 - [ ] **Đang chờ**: nguyên văn 3 đoạn `c2_p02a`, `c2_p11`, `c2_p12` do Gemini biên tập —
       chưa có trong tin nhắn/tệp đính kèm/zip/nhánh repo.
 - [ ] **Chờ chốt**: sửa 25 cảnh `bc_c3_*` + tạo lại ảnh nhỏ, hay chấp nhận CI đỏ.
+- [x] Đã commit & push `09c8557` lên `main` (2026-12-19).
 
 ## ✅ XONG 2026-12-19 (đợt 2) — REPO-02 + LORE-02
 

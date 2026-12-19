@@ -39,6 +39,7 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
   `3603d91`**, là nợ nội dung Ch.3 đã ghi từ 2026-12-16.
 - **Chưa sửa 3 đoạn Ch.2:** không có bản Gemini biên tập trong tin nhắn, tệp đính kèm,
   zip bàn giao hay nhánh repo. Giữ nguyên `c2_p02a`, `c2_p11`, `c2_p12`, `c3_b03`.
+- **Đã commit & push `09c8557`** — `[GITHUB-MAIN · ĐÃ PUSH 09c8557]`.
 
 ## 2026-12-19 (đợt 2) · REPO-02 + LORE-02: chia tools/, gộp tài liệu, bỏ Hệ Thống khỏi đặc tả
 
