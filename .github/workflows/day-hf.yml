@@ -53,13 +53,13 @@ jobs:
         run: |
           CHI=""
           if [ -n "${{ inputs.chi }}" ]; then CHI="--chi ${{ inputs.chi }}"; fi
-          python3 tools/day_len_hf.py --tai-khoan "${{ inputs.tai_khoan }}" $CHI
+          python3 tools/ban-giao/day_len_hf.py --tai-khoan "${{ inputs.tai_khoan }}" $CHI
 
       - name: Sinh lại ba trang Xưởng theo gốc mới
         run: |
-          python3 tools/build_xuong.py
+          python3 tools/xuong/build_xuong.py
           python3 game/tao_xuong_am.py
-          python3 tools/build_xuong_video.py
+          python3 tools/xuong/build_xuong_video.py
 
       - name: Commit
         run: |

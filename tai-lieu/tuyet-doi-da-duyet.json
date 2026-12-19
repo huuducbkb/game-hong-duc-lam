@@ -1,5 +1,5 @@
 {
-  "ghi_chu": "Dẫn chứng cho câu tuyệt đối — xem tools/kiem_tuyet_doi.py và tiêu chí #21. Mỗi mục: 'doan' = mã đoạn, 'trich' = đoạn trích phải nằm nguyên trong câu thật, 'ly_do' = vì sao câu đúng, 'canon' = dòng trong CANON-THE-GIOI.md chống lưng.",
+  "ghi_chu": "Dẫn chứng cho câu tuyệt đối — xem tools/cot-truyen/kiem_tuyet_doi.py và tiêu chí #21. Mỗi mục: 'doan' = mã đoạn, 'trich' = đoạn trích phải nằm nguyên trong câu thật, 'ly_do' = vì sao câu đúng, 'canon' = dòng trong CANON-THE-GIOI.md chống lưng.",
   "cau": [
     {
       "doan": "c2_d11",

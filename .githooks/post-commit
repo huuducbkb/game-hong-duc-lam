@@ -19,15 +19,15 @@ PY=python3
 command -v $PY >/dev/null 2>&1 || PY=python
 
 # 1. Commit vừa rồi có kèm nhật ký + sổ việc chưa?
-if ! $PY tools/kiem_ban_giao.py 2>/dev/null; then
+if ! $PY tools/ban-giao/kiem_ban_giao.py 2>/dev/null; then
     echo ""
     echo "⚠ Commit vừa rồi THIẾU bàn giao (xem lỗi ở trên)."
 fi
 
 # 2. In năm link cố định, gọi thử từng cái.
 echo ""
-$PY tools/ban_giao.py 2>/dev/null || \
-    echo "⚠ Chạy tay: python3 tools/ban_giao.py"
+$PY tools/ban-giao/ban_giao.py 2>/dev/null || \
+    echo "⚠ Chạy tay: python3 tools/ban-giao/ban_giao.py"
 
 echo ""
 echo "→ Gửi NGUYÊN danh sách trên cho người dùng trong câu trả lời cuối."

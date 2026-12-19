@@ -2,7 +2,20 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-19** (nhận bàn giao Gemini: Chương 1 sạch Hệ Thống, đặt 4 tài liệu, xoá 1 trang test)
+> Cập nhật lần cuối: **2026-12-19** (đợt 2: REPO-02 chia tools/ + gộp tài liệu, LORE-02 bỏ Hệ Thống + thêm hồ sơ nvc)
+
+## ✅ XONG 2026-12-19 (đợt 2) — REPO-02 + LORE-02
+
+- [x] Gộp 3 kế hoạch cũ vào `tai-lieu/luu-tru/`; chép phần còn dùng vào `TRANG-THAI-DU-AN.md`.
+- [x] Gộp `GOP-Y-BAN-THAO.md` + `Y-TUONG-3-NHANH-CHUA-XAY.md` → `tai-lieu/Y-TUONG-VA-GOP-Y.md`.
+- [x] Chuyển `PIC-IN-GAME-report.md`, `PROMPT-VIDEO-INTRO.md` → `tai-lieu/xuong/`;
+      `TAI_LIEU_GIONG_NPC_6_MUC.md` → `tai-lieu/`.
+- [x] Chia `tools/` thành `xuong/`, `cot-truyen/`, `ban-giao/`; cập nhật `AGENTS.md`,
+      `.githooks/`, 7 workflow, `tools_server.py`, `xuong_tu_dong.py`, `game/_test_api.py`.
+- [x] Bỏ Hệ Thống / bàn tay vàng khỏi `SPEC.md`, `AGENTS.md`; đổi nhãn UI "Hệ Thống" → "Nhân vật".
+- [x] Thêm hồ sơ `nvc` vào `game/tinh_cach.json` + đồng bộ bản web.
+- [ ] **Cần làm**: Gemini biên tập 3 đoạn Ch.2 và `c3_b03` (nguyên văn ở cuối báo cáo).
+- [ ] **Cần làm**: commit + push đợt này.
 
 ## ✅ XONG 2026-12-19 — Nhận bàn giao Gemini (Chương 1 + tài liệu + dọn trang test)
 

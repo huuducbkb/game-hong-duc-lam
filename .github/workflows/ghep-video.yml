@@ -105,7 +105,7 @@ jobs:
       - name: Nén và đưa vào game
         if: steps.ghep.outputs.co == '1'
         run: |
-          python3 tools/nen_video.py "${{ steps.ghep.outputs.file }}" \
+          python3 tools/xuong/nen_video.py "${{ steps.ghep.outputs.file }}" \
             docs/assets/video/intro.mp4 \
             --muc-tieu-mb "${{ github.event.inputs.muc_tieu_mb || 14 }}"
           ls -la docs/assets/video/intro.mp4
@@ -119,7 +119,7 @@ jobs:
 
       - name: Dựng lại Xưởng video
         if: steps.ghep.outputs.co == '1'
-        run: python3 tools/build_xuong_video.py
+        run: python3 tools/xuong/build_xuong_video.py
 
       # Luôn dọn, kể cả khi nén hỏng: mẩu tin còn nằm trong inbox thì mỗi lần
       # push sau lại kích hoạt ghép lại và fail lại — vòng lặp không dừng.
@@ -137,7 +137,7 @@ jobs:
             echo "::error::Thiếu secret HF_TOKEN — chưa đẩy được tài nguyên, giữ nguyên hộp nhận."
             exit 1
           fi
-          python3 tools/day_len_hf.py --tai-khoan namvung777 --chi video
+          python3 tools/ban-giao/day_len_hf.py --tai-khoan namvung777 --chi video
 
       - name: Dọn mảnh trong inbox
         if: always() && steps.ghep.outputs.co == '1'

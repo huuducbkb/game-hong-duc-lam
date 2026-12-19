@@ -19,7 +19,7 @@ jobs:
           node-version: "20"
 
       - name: Kiểm tra dữ liệu chương khớp bản web
-        run: python3 tools/dong_bo_du_lieu.py --check
+        run: python3 tools/ban-giao/dong_bo_du_lieu.py --check
 
       - name: Kiểm tra cú pháp Python
         run: python3 -m compileall -q game tools game_server.py

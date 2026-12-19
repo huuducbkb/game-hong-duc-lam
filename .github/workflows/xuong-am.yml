@@ -87,12 +87,12 @@ jobs:
         run: |
           if [ -s /tmp/issue-am.md ] && grep -qE 'https?://[^ ]*(user-attachments|githubusercontent)' /tmp/issue-am.md; then
             echo "Nguồn: file trong Issue"
-            python3 tools/xu_ly_am.py --urls-file /tmp/issue-am.md --report /tmp/bao-cao-am.json || true
+            python3 tools/xuong/xu_ly_am.py --urls-file /tmp/issue-am.md --report /tmp/bao-cao-am.json || true
           else
             INBOX=xuong-am-inbox
             if [ -d .kho-tam/xuong-am-inbox ]; then INBOX=.kho-tam/xuong-am-inbox; fi
             echo "Nguồn: thư mục $INBOX"
-            python3 tools/xu_ly_am.py --inbox "$INBOX" --report /tmp/bao-cao-am.json || true
+            python3 tools/xuong/xu_ly_am.py --inbox "$INBOX" --report /tmp/bao-cao-am.json || true
           fi
 
       - name: Ghi danh sách
@@ -119,7 +119,7 @@ jobs:
             echo "::error::Thiếu secret HF_TOKEN — chưa đẩy được tài nguyên, giữ nguyên hộp nhận."
             exit 1
           fi
-          python3 tools/day_len_hf.py --tai-khoan namvung777 --chi am
+          python3 tools/ban-giao/day_len_hf.py --tai-khoan namvung777 --chi am
 
       - name: Dọn hộp nhận
         env:

@@ -382,19 +382,19 @@ ASSETS = [
     },
 ]
 
-# Nhánh môn phái: mỗi đoạn một cảnh riêng (xem tools/xuong_monphai.py).
+# Nhánh môn phái: mỗi đoạn một cảnh riêng (xem tools/xuong/xuong_monphai.py).
 import importlib.util as _ilu
 _mp_spec = _ilu.spec_from_file_location(
-    "xuong_monphai", os.path.join(ROOT, "tools", "xuong_monphai.py"))
+    "xuong_monphai", os.path.join(ROOT, "tools", "xuong", "xuong_monphai.py"))
 MP = _ilu.module_from_spec(_mp_spec)
 _mp_spec.loader.exec_module(MP)
 ASSETS.extend(MP.assets(STYLE_MAU))
 
-# Chương 2 hiện hành: mỗi đoạn một cảnh riêng (xem tools/xuong_chuong2.py).
+# Chương 2 hiện hành: mỗi đoạn một cảnh riêng (xem tools/xuong/xuong_chuong2.py).
 # Bộ cảnh cũ (70 cảnh trỏ vào đoạn đã xoá) vẫn nằm ở tools/luu-tru/chuong2-cu/,
 # không nạp — nạp là Xưởng ảnh hiện cảnh mồ côi.
 _c2_spec = _ilu.spec_from_file_location(
-    "xuong_chuong2", os.path.join(ROOT, "tools", "xuong_chuong2.py"))
+    "xuong_chuong2", os.path.join(ROOT, "tools", "xuong", "xuong_chuong2.py"))
 C2 = _ilu.module_from_spec(_c2_spec)
 _c2_spec.loader.exec_module(C2)
 ASSETS.extend(C2.assets(STYLE_MAU))
@@ -1269,7 +1269,7 @@ def luu_loat_va_ghep(ds: list, day: bool = False) -> dict:
 def _dung_lai_xuong() -> str:
     """Dựng lại docs/xuong/index.html để trạng thái ảnh đúng ngay."""
     try:
-        from tools import build_xuong as BX  # noqa: PLC0415
+        from tools.xuong import build_xuong as BX  # noqa: PLC0415
         BX.build_va_ghi()
         return "ok"
     except Exception as e:  # noqa: BLE001

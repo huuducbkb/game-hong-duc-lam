@@ -160,7 +160,7 @@ function blobB64(blob){
    (nhân Safari của iPhone): cả .mp4 và .mov đều ra đúng số giây. Không cần
    thẻ <video> cũng không cần MediaRecorder. */
 const DUOI_VIDEO = ['mp4','mov','m4v','webm','mkv','avi','3gp','mpg','mpeg','wmv'];
-const GIAY_LAY = 12;        // phải khớp GIAY_LAY trong tools/xu_ly_am.py
+const GIAY_LAY = 12;        // phải khớp GIAY_LAY trong tools/xuong/xu_ly_am.py
 const TRAN_VIDEO_MB = 5;    // video lớn hơn mức này thì giải mã trên điện thoại quá chậm
 
 function laVideo(f){

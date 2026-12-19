@@ -28,8 +28,8 @@ Bước cuối mà chỉ dựa vào trí nhớ thì sẽ quên lại.
 # 1. Ghi nhật ký: tai-lieu/NHAT-KY.md  (mục mới nhất trên cùng, có SỐ ĐO)
 # 2. Cập nhật:    tai-lieu/VIEC-CAN-LAM.md  (việc mới + lệnh kiểm)
 # 3. Kiểm rồi mới báo xong:
-python3 tools/kiem_ban_giao.py --cay    # thiếu bàn giao → exit 1, chưa được báo
-python3 tools/ban_giao.py --tu HEAD~N   # in SÁU LINK, gọi thử từng cái
+python3 tools/ban-giao/kiem_ban_giao.py --cay    # thiếu bàn giao → exit 1, chưa được báo
+python3 tools/ban-giao/ban_giao.py --tu HEAD~N   # in SÁU LINK, gọi thử từng cái
 ```
 
 Rồi **gửi nguyên sáu link** trong câu trả lời cuối. Chi tiết + mẫu khối link:
@@ -39,7 +39,7 @@ xem mục **🔁 BÀN GIAO** ở dưới.
 
 | Chốt | Bắt được gì |
 |---|---|
-| `tools/kiem_ban_giao.py` | Kiểm cây làm việc **và** commit có kèm `NHAT-KY.md` + `VIEC-CAN-LAM.md` |
+| `tools/ban-giao/kiem_ban_giao.py` | Kiểm cây làm việc **và** commit có kèm `NHAT-KY.md` + `VIEC-CAN-LAM.md` |
 | `game/_test_api.py` khối **BG** | `python3 game/_test_api.py` **hỏng** nếu quên bàn giao — chặn trước khi báo xong |
 | `.githooks/post-commit` | Sau mỗi commit tự in khối sáu link. Bật một lần mỗi máy: `git config core.hooksPath .githooks` |
 
@@ -53,7 +53,7 @@ qua nhiều phiên chat và chat cũ có thể lỗi — nhật ký là thứ gi
 ngày · người dùng yêu cầu gì · đã sửa file nào · **số đo kiểm chứng** · chưa làm gì.
 Đừng ghi "đã làm đẹp hơn" — ghi cái đo được.
 
-## 🚧 ĐANG VIẾT LẠI CHƯƠNG 2 — viết theo cụm, đọc `tai-lieu/CO-2-CHUONG2.md` trước
+## 🚧 ĐANG VIẾT LẠI CHƯƠNG 2 — viết theo cụm, đọc `tai-lieu/luu-tru/CO-2-CHUONG2.md` trước
 
 Việc **đang dở** tính đến 2026-11-17: viết lại chương 2 **theo cụm 4 đoạn**, mỗi
 đoạn qua **24 tiêu chí** (`tai-lieu/20-TIEU-CHI.md`). **Sếp chốt 2026-11-17
@@ -62,17 +62,17 @@ Việc **đang dở** tính đến 2026-11-17: viết lại chương 2 **theo c�
 
 **Trước khi sửa bất cứ đoạn nào của chương 2, phải:**
 
-1. Mở `tai-lieu/CO-2-CHUONG2.md` — bản đồ cốt truyện, biết đoạn đó dẫn tới đâu.
+1. Mở `tai-lieu/luu-tru/CO-2-CHUONG2.md` — bản đồ cốt truyện, biết đoạn đó dẫn tới đâu.
 2. Mở cụm đang viết trong `tools/chuong2/` — mỗi cụm một tệp, khai `DOAN`.
-3. Chạy `python3 tools/kiem_cum_chuong2.py` — máy kiểm 16 tiêu chí mỗi cụm.
+3. Chạy `python3 tools/cot-truyen/kiem_cum_chuong2.py` — máy kiểm 16 tiêu chí mỗi cụm.
 
 **Cách viết một cụm:**
 
 - Viết đoạn trong `tools/chuong2/cum_<mã>.py` (không sửa JSON tay).
-- Thêm tệp cụm vào `CUM` của `tools/tao_chuong2.py`.
-- Chạy `python3 tools/tao_chuong2.py` — sinh **cả hai nguồn** `game/chapters/` và
+- Thêm tệp cụm vào `CUM` của `tools/cot-truyen/tao_chuong2.py`.
+- Chạy `python3 tools/cot-truyen/tao_chuong2.py` — sinh **cả hai nguồn** `game/chapters/` và
   `docs/game/du-lieu/`, md5 phải khớp.
-- Chạy `python3 tools/kiem_cum_chuong2.py` rồi `python3 game/_test_api.py`.
+- Chạy `python3 tools/cot-truyen/kiem_cum_chuong2.py` rồi `python3 game/_test_api.py`.
 
 **Sổ tiến độ cũ `tai-lieu/VIET-LAI-CHUONG2.md` đã lưu trữ** (của bản 166 đoạn đã
 xoá) — xem `tai-lieu/luu-tru/VIET-LAI-CHUONG2-cu.md`, đừng dùng để đối chiếu nữa.
@@ -81,9 +81,9 @@ xoá) — xem `tai-lieu/luu-tru/VIET-LAI-CHUONG2-cu.md`, đừng dùng để đ�
 
 | Lớp | File / tool | Tác dụng |
 |---|---|---|
-| 1 | `tools/kiem_cum_chuong2.py` | 16 tiêu chí mỗi cụm — chạy trước khi ghép |
-| 2 | `tools/tao_chuong2.py` | Sinh cả hai nguồn, chặn lệch md5 |
-| 3 | `tai-lieu/CO-2-CHUONG2.md` | Bản đồ cốt truyện viết TRƯỚC, khỏi lạc |
+| 1 | `tools/cot-truyen/kiem_cum_chuong2.py` | 16 tiêu chí mỗi cụm — chạy trước khi ghép |
+| 2 | `tools/cot-truyen/tao_chuong2.py` | Sinh cả hai nguồn, chặn lệch md5 |
+| 3 | `tai-lieu/luu-tru/CO-2-CHUONG2.md` | Bản đồ cốt truyện viết TRƯỚC, khỏi lạc |
 | 4 | mục này trong `AGENTS.md` | Nạp tự động mỗi phiên |
 | 5 | `game/_test_api.py` khối **S** | Test đỏ khi cảnh trỏ đoạn không có thật |
 
@@ -100,7 +100,7 @@ Người dùng chốt: Tuyết Cơ là **yêu nữ Hợp Hoan Tông**, không ph
 - **Khi dạy hoặc chiến đấu:** bỏ hẳn vẻ trêu, giọng lạnh, ngắn, dứt khoát.
 - **Nguồn chuẩn:** `game/tinh_cach.json` cho AI kể chuyện; `game/GIONG_NPC.md` cho âm
   thanh. Bản web `docs/game/du-lieu/tinh_cach.json` phải khớp nguồn qua
-  `python3 tools/dong_bo_du_lieu.py`.
+  `python3 tools/ban-giao/dong_bo_du_lieu.py`.
 - **Không tự sửa lại Chương 2:** người dùng tự sửa cốt truyện. Chỉ áp dụng hồ sơ này
   cho chương mới. Nếu chương mới viết Tuyết Cơ lạnh như cô giáo suốt cảnh → sai hồ sơ.
 
@@ -149,7 +149,7 @@ phải đóng gói đủ để một AI khác (hoặc chính mình ở chat mớ
 ### Ba bước, làm đủ, không bỏ bước nào
 
 > **Đã quên hai lần** (2026-11-27, 2026-11-28) nên nay có chốt chặn kỹ thuật:
-> `tools/kiem_ban_giao.py` + khối **BG** trong `game/_test_api.py` +
+> `tools/ban-giao/kiem_ban_giao.py` + khối **BG** trong `game/_test_api.py` +
 > `.githooks/post-commit`. Xem mục **0️⃣** ở đầu file.
 
 **1. Ghi việc vào `tai-lieu/NHAT-KY.md`** — mục mới nhất trên cùng. Phải có:
@@ -159,7 +159,7 @@ Ghi cái đo được, không ghi "đã làm đẹp hơn".
 **2. Cập nhật `tai-lieu/VIEC-CAN-LAM.md`** — việc mới vào mục 🔴 ĐANG LÀM,
 kèm **lệnh đo được** để phiên sau biết khi nào xong.
 
-**3. Chạy `python3 tools/ban_giao.py --tu HEAD~N`** rồi **gửi nguyên danh sách link
+**3. Chạy `python3 tools/ban-giao/ban_giao.py --tu HEAD~N`** rồi **gửi nguyên danh sách link
 cho người dùng trong câu trả lời cuối**. Đây là bước hay bị quên nhất.
 
 Danh sách là **sáu link cố định**, đúng thứ tự này, không phải "mọi trang vừa đổi":
@@ -181,7 +181,7 @@ là trả lời sai câu hỏi. Script đã in sẵn sáu link kèm mã HTTP.
 > có năm link. Đừng bỏ mục 6 khi dọn lại file này.
 
 ```bash
-python3 tools/ban_giao.py --tu HEAD~3   # N = số commit của phiên này
+python3 tools/ban-giao/ban_giao.py --tu HEAD~3   # N = số commit của phiên này
 ```
 
 Script in ra: **sáu link cố định** (gọi thử từng cái), link commit trên GitHub, và
@@ -226,7 +226,7 @@ làm cho câu đó **đúng** — nhật ký không có mục mới nhất thì 
 quy trình PIC-IN-GAME.** Không tự nghĩ cách khác.
 
 - Skill: `.agents/skills/pic-in-game/SKILL.md`
-- Báo cáo đầy đủ: `tai-lieu/PIC-IN-GAME-report.md`
+- Báo cáo đầy đủ: `tai-lieu/xuong/PIC-IN-GAME-report.md`
 
 Tóm tắt 5 bước: **① PROMPT** (viết prompt gửi AI ngoài) → **② NHẬN ẢNH** (kiểm kê, giữ bản gốc)
 → **③ ĐO** (Pillow: độ dày viền, ruột sáng/tối, vị trí ấn son) → **④ GHÉP** (`border-image`
@@ -342,7 +342,7 @@ Người dùng **chỉ cần up ảnh** — không cần đặt tên, không c�
 - **KHÔNG gửi `Authorization` khi tải ảnh từ CDN GitHub.** Ảnh đính kèm trong Issue nằm
   trên `github.com/user-attachments/...` và `*.githubusercontent.com` — URL đã ký sẵn;
   gửi kèm `Bearer <token>` sẽ bị trả **400 Bad Request**. Chỉ gửi token cho
-  `api.github.com`. (Sự cố đã gặp: `_tai` trong `tools/xu_ly_inbox.py` gửi token cho
+  `api.github.com`. (Sự cố đã gặp: `_tai` trong `tools/xuong/xu_ly_inbox.py` gửi token cho
   MỌI link chứa chữ "github" → ảnh Issue tải thất bại, bot im lặng bỏ qua, báo
   "Không tìm thấy ảnh nào" dù Issue có ảnh và workflow vẫn "success". Đã sửa: chỉ gửi
   token cho `api.github.com`, và ghi log ra stderr khi tải thất bại thay vì nuốt lỗi.)
@@ -381,14 +381,14 @@ giá trị slice đo **trên ảnh đã resize**, không phải ảnh gốc:
 
 ## Giao diện đã chốt: **1 CỘT** (`demo/hybrid-1col.html`)
 
-Thứ tự dọc: thanh trên (avatar + tiêu đề + nút Hệ Thống) → bảng truyện (cuộn bên trong)
+Thứ tự dọc: thanh trên (avatar + tiêu đề + nút Nhân vật) → bảng truyện (cuộn bên trong)
 → 3 nút lựa chọn. `max-width:520px`, ưu tiên iPhone 11.
 `demo/hybrid.html` là bản 2 cột cũ, giữ để tham khảo.
 
 **Màn chính KHÔNG có khối thân phận** — chỉ số nhân vật nằm trong **tab "Nhân vật"**
-của bảng Hệ Thống, để bảng truyện rộng tối đa.
+của bảng Nhân vật, để bảng truyện rộng tối đa.
 
-Bảng Hệ Thống là **drawer trượt từ phải**, có 4 tab: Nhân vật · Kỹ năng · Túi · **NPC**.
+Bảng Nhân vật là **drawer trượt từ phải**, có 4 tab: Nhân vật · Kỹ năng · Túi · **NPC**.
 Tab đầu gồm thẻ nhân vật (avatar + thanh Tu vi/Khí huyết/Thần thức) và bảng Thân phận.
 Avatar đổi ở thanh trên thì **đồng bộ** sang thẻ nhân vật trong tab.
 
@@ -461,8 +461,8 @@ Nguồn chuẩn là `game/chapters/`, `game/tinh_cach.json`, `game/xuat_than.jso
 Bản web `docs/game/du-lieu/` chỉ là bản chép. Sau khi sửa nguồn, chạy:
 
 ```bash
-python3 tools/dong_bo_du_lieu.py          # chép sang docs
-python3 tools/dong_bo_du_lieu.py --check  # kiểm, lệch thì exit 1
+python3 tools/ban-giao/dong_bo_du_lieu.py          # chép sang docs
+python3 tools/ban-giao/dong_bo_du_lieu.py --check  # kiểm, lệch thì exit 1
 ```
 
 Máy tự chạy `.github/workflows/kiem-thu.yml` sẽ kiểm việc này mỗi lần lưu thay đổi.
@@ -519,9 +519,9 @@ Xuất đoạn kể ra văn bản để người dùng đọc. **Mỗi xuất th
 xuất thành FILE RIÊNG** (không nối các nhánh vào một file):
 
 ```bash
-python3 tools/export_ban_thao.py                      # mọi chương, mọi nhánh
-python3 tools/export_ban_thao.py 1                    # Chương 1, mọi nhánh
-python3 tools/export_ban_thao.py 1 --nhanh mon_phai   # CHỈ nhánh môn phái
+python3 tools/cot-truyen/export_ban_thao.py                      # mọi chương, mọi nhánh
+python3 tools/cot-truyen/export_ban_thao.py 1                    # Chương 1, mọi nhánh
+python3 tools/cot-truyen/export_ban_thao.py 1 --nhanh mon_phai   # CHỈ nhánh môn phái
 ```
 
 Mã nhánh: `mon_phai` (kèm nhóm ẩn `tuyet_co` bị khóa — xem mục "Phạm vi xây dựng").
@@ -542,15 +542,15 @@ vật đi HẾT các đường liên tiếp (đã từng bị báo lỗi này). 
 - in **sơ đồ nhánh** ở đầu file (①②③ + tên lựa chọn + danh sách đoạn + điểm hội tụ);
 - gắn nhãn `· **[ĐƯỜNG ①]**` vào tiêu đề mỗi đoạn riêng của đường.
 
-Không hard-code — hàm `phan_tich_nhanh()` trong `tools/export_ban_thao.py` tự suy
+Không hard-code — hàm `phan_tich_nhanh()` trong `tools/cot-truyen/export_ban_thao.py` tự suy
 ra từ liên kết, nên tự đúng cho mọi nhánh.
 
 ## Kế hoạch & đặc tả
 
 - `SPEC.md` — đặc tả game (Chương 1–3)
-- `tai-lieu/KE-HOACH-CHI-TIET.md` — **kế hoạch chi tiết đã chốt với người dùng**:
+- `tai-lieu/luu-tru/KE-HOACH-CHI-TIET.md` — **kế hoạch chi tiết đã chốt với người dùng**:
   cơ chế "chương + đoạn" chống lặp/quên, bảng chỉ số (10 chỉ số + tấn công/kháng phép
-  9 hệ), thần niệm, thư viện ảnh/video, chi phí token, tab Hệ Thống, nghề phụ + kinh tế.
+  9 hệ), thần niệm, thư viện ảnh/video, chi phí token, bảng Nhân vật, nghề phụ + kinh tế.
 
 ### Thuật ngữ quan trọng
 - **"Đoạn"** = giai đoạn nhỏ trong chương (KHÔNG phải nút bấm). Chương = chuỗi đoạn.
@@ -659,10 +659,10 @@ Mỗi xuất thân KHÔNG chỉ là nhãn — nó quyết định **hành trình
 riêng, lỗi canon `linh thảo`/`Trúc Cơ`, từng dùng chung đoạn kết cũ). Gỡ để
 người chơi không gặp truyện lỗi.
 
-- **Ý tưởng + bản thảo cũ giữ ở** `tai-lieu/Y-TUONG-3-NHANH-CHUA-XAY.md`
+- **Ý tưởng + bản thảo cũ giữ ở** `tai-lieu/Y-TUONG-VA-GOP-Y.md`
   và `tai-lieu/chuong1-3-nhanh-chua-xay.json` — để **xây lại sau**.
 - **Bật lại:** thêm nhóm vào `game/xuat_than.json` + thêm đoạn vào `chuong1.json`
-  (theo đúng 4 bước cơ duyên + quy tắc hệ thống ở dưới) + thêm test.
+  (theo đúng 4 bước cơ duyên ở dưới) + thêm test.
 
 ## CƠ DUYÊN — mỗi nhánh một cơ duyên (BẮT BUỘC)
 
@@ -683,16 +683,13 @@ tu luyện. Cơ duyên KHÔNG được rơi vào tay người chơi một cách 
      "linh hồn xuyên không".
    → sau đó mới **tu luyện** và **kết chương**.
 
-## HỆ THỐNG & BÍ MẬT XUYÊN KHÔNG (BẮT BUỘC)
+## BÍ MẬT XUYÊN KHÔNG (BẮT BUỘC)
 
-- **Nhánh môn phái** đều **xuyên không** → có **HỆ THỐNG** + biết mình
-  xuyên không. (Nhánh **bản địa** — dược đồng, gia tộc, hắc đạo — nếu xây lại thì
-  **KHÔNG có hệ thống**, KHÔNG biết gì về xuyên không.)
-- **Giọng hệ thống** luôn viết đúng định dạng: `👁️‍🗨️ 【Hệ thống】“…”`
-  Lần đầu xuất hiện (`c1_p01`) phải **giới thiệu rõ**: dòng chữ lơ lửng
-  `👁️‍🗨️ 【 Hệ Thống · Nghịch Chuyển Càn Khôn 】 đã kích hoạt.` + giọng máy móc
-  "Từ nay ta là hệ thống của ngươi" + người chơi liên tưởng tới trò chơi ở thế giới cũ.
-  KHÔNG viết kiểu mơ hồ ("giọng nói lạnh lùng vang lên") khiến người đọc tưởng độc thoại.
+- **Nhánh môn phái** đều **xuyên không** → biết mình xuyên không. (Nhánh **bản địa** —
+  dược đồng, gia tộc, hắc đạo — nếu xây lại thì KHÔNG biết gì về xuyên không.)
+- **Chỗ dựa của nhân vật chính:** ký ức về nguyên tác + thần thức mạnh gấp 20 lần
+  người thường. Mọi suy luận, gợi ý đều là **nội tâm nhân vật**; không có giọng máy
+  nào dẫn đường, không có bảng nhiệm vụ tự hiện.
 - **Xuyên không là BÍ MẬT.** Người chơi **không tự khai** với người bản địa.
   Người bản địa có thể **cảm nhận hồn phách khác thường** (Tuyết Cơ, kiếm linh) —
   nhưng **không biết** "xuyên không" là gì. Người chơi né tránh ("không nhớ rõ").
@@ -717,7 +714,7 @@ không hợp giọng tu tiên. Đã đổi thành **"phàm vật"**.
 | **Môn phái** | Ngọc cốt bí ẩn (đào ở vườn thuốc, Mạc Đại Phu để ý) | Hấp thu **linh khí** nhanh gấp mấy lần; giấu kín vì môn võ lâm | ✅ `c1_p19` |
 
 **Nhánh môn phái đã xong (chuẩn mẫu).** 3 nhánh dược đồng / gia tộc / hắc đạo đã gỡ —
-xem `tai-lieu/Y-TUONG-3-NHANH-CHUA-XAY.md`.
+xem `tai-lieu/Y-TUONG-VA-GOP-Y.md`.
 ## Nguyên tắc viết cốt truyện & lộ trình Chương 3–7 (chốt 2026-12-17)
 - **Cốt truyện là gốc:** Game ưu tiên chiều sâu cốt truyện và trải nghiệm nhập vai. Độ dài mỗi chương **linh động**, tuyệt đối không ép chỉ tiêu số đoạn hay cắt chữ, viết máy móc khiến cốt truyện khó hiểu hoặc đi vào ngõ cụt. Mọi tình tiết phải có logic nhân quả rõ ràng, mạch văn tự nhiên.
 - **Lộ trình phát triển từ tốn (không nhảy cóc):**
@@ -749,7 +746,7 @@ xem `tai-lieu/Y-TUONG-3-NHANH-CHUA-XAY.md`.
    **Còn thiếu ảnh**: Nhánh môn phái **56 đoạn chưa có cảnh** —
    xem `tai-lieu/VIEC-CAN-LAM.md`.
 4b. ~~**"Tiến vào tu luyện"** (RPG cày cuốc)~~ ✅ **XONG 2026-11-28**, cập nhật
-   **2026-12-07** — nút trong ngăn Hệ Thống mở màn toàn khổ; **4 việc**
+   **2026-12-07** — nút trong ngăn Nhân vật mở màn toàn khổ; **4 việc**
    (đả tọa **1 ngày** · săn 2 ngày · luyện đan 1 ngày · chợ **0 ngày**) + nghỉ;
    **không còn Dò la**; ngân sách **30 ngày dùng chung cả chương**;
    trần **Luyện Khí tầng 6** ở chương 2; xuất/nhập file save.
@@ -811,7 +808,7 @@ Các khối hiện tại trong `tools_server.py`:
 - Bộ trộn nhiều phong cách dựa trên `a["prompt"].startswith(STYLE_MAU)` — không dùng
   `STYLE_UI`.
 
-**Chặn tái phạm:** `python3 tools/kiem_prompt_anh.py` phải in `SACH`. Test trong
+**Chặn tái phạm:** `python3 tools/xuong/kiem_prompt_anh.py` phải in `SACH`. Test trong
 `game/_test_api.py` cũng chặn: *"không prompt ảnh nào chứa từ gây loang"* — danh sách
 `_LOANG` gồm cả `wet ink bleeding`, `dry brush`, `paper fiber`, `rough handmade`,
 `suggested loosely`, `ink splash`, `blotchy`, `wobbly edges`.
@@ -822,7 +819,7 @@ ink strokes` / `faces not detailed` từng nằm trong 5 cảnh + 2 prompt môn 
 
 ### Đo chất lượng mực
 
-`python3 tools/do_net_anh.py` — ba đại lượng, ngưỡng lấy từ ảnh tổng hợp chứ không đoán:
+`python3 tools/xuong/do_net_anh.py` — ba đại lượng, ngưỡng lấy từ ảnh tổng hợp chứ không đoán:
 
 | Đại lượng | Đo gì | Ngưỡng |
 |---|---|---|
@@ -842,7 +839,7 @@ dung (`nv_han_lap` 0.477). Sửa prompt **không chữa được ảnh cũ** —
 Xưởng ảnh giờ chạy **trên GitHub**, không cần agent:
 
 - **Xưởng tĩnh** (prompt + nút copy + trạng thái ảnh): `docs/xuong/index.html`,
-  dựng bằng `python3 tools/build_xuong.py`. Bố cục **3 tầng**: PHẦN (dùng chung giao diện /
+  dựng bằng `python3 tools/xuong/build_xuong.py`. Bố cục **3 tầng**: PHẦN (dùng chung giao diện /
   nhánh môn phái) → NHÓM CẢNH (cảnh liên tiếp trong truyện) → TỪNG ẢNH.
   Dữ liệu bố cục: `XUONG_PHAN` + `NHOM_CANH` trong `tools_server.py`. Ảnh mẫu để riêng
   ở thư viện (`THU_VIEN_THU_TU`), không đánh số trùng.
@@ -861,7 +858,7 @@ Xưởng ảnh giờ chạy **trên GitHub**, không cần agent:
 - **Người dùng làm**: copy prompt → vẽ → **bấm nút 📤 ngay trên thẻ** (ảnh) hoặc **📤 cả nhóm**.
   Nút mở Issue **điền sẵn dòng `mã-ảnh: <key>`** (một dòng mỗi ảnh, đúng thứ tự) nên bot gán
   thẳng theo mã, **không cần AI đoán**. Không bỏ ảnh vào `xuong-inbox/` nữa (đã chặn).
-  - `ma_anh_trong()` trong `tools/xu_ly_inbox.py` đọc các dòng `mã-ảnh:`; `tai_tu_urls()`
+  - `ma_anh_trong()` trong `tools/xuong/xu_ly_inbox.py` đọc các dòng `mã-ảnh:`; `tai_tu_urls()`
     gán mã theo thứ tự URL. Thừa URL thì bot tự đoán như cũ.
 - **GitHub Action** `.github/workflows/xuong-anh.yml` tự: nhận diện → nén → lưu
   (`assets/` + `docs/assets/`) → ghép vào đúng đoạn `chuong1.json` → cập nhật thư viện →
@@ -869,9 +866,9 @@ Xưởng ảnh giờ chạy **trên GitHub**, không cần agent:
 
 Các mô-đun:
 - `xuong_tu_dong.py` — luồng xử lý: `nhan_dien()` → `luu_va_ghep()`.
-- `tools/xu_ly_inbox.py` — CLI: `--inbox xuong-inbox` hoặc `--urls-file <issue.md>`.
-- `tools/bao_cao_issue.py` — sinh bình luận báo cáo trong Issue.
-- `tools/build_xuong.py` — dựng Xưởng tĩnh.
+- `tools/xuong/xu_ly_inbox.py` — CLI: `--inbox xuong-inbox` hoặc `--urls-file <issue.md>`.
+- `tools/ban-giao/bao_cao_issue.py` — sinh bình luận báo cáo trong Issue.
+- `tools/xuong/build_xuong.py` — dựng Xưởng tĩnh.
 - `tools_server.py` — thêm `DOAN_CUA_ANH` (ảnh → đoạn), `XUONG_PHAN` + `NHOM_CANH`
   (bố cục Xưởng), `ma_anh()`; `ROOT` động; `load_env()` đọc cả biến môi trường.
 
@@ -881,10 +878,10 @@ Các mô-đun:
 
 ## Xưởng video (trailer intro)
 
-Trang `docs/xuong-video/index.html`, dựng bằng `python3 tools/build_xuong_video.py`
+Trang `docs/xuong-video/index.html`, dựng bằng `python3 tools/xuong/build_xuong_video.py`
 (gọi được bằng hàm `build_va_ghi()`).
 
-- Dữ liệu: `CANH_VIDEO` trong `tools/xuong_video.py` — 14 cảnh `v01`…`v14`, tổng **72 giây**.
+- Dữ liệu: `CANH_VIDEO` trong `tools/xuong/xuong_video.py` — 14 cảnh `v01`…`v14`, tổng **72 giây**.
   Timecode **tự tính** từ `giay` của từng cảnh (`moc_thoi_gian()`, `tong_giay()`, `mmss()`),
   không hardcode — sửa độ dài một cảnh là cả bảng và prompt tổng tự cập nhật.
 - Ảnh trailer là khung **9:16 (1080×1920)**, KHÁC ảnh game (thẻ 3:4 chừa chỗ chữ).
@@ -918,7 +915,7 @@ giết ngươi, không phải đêm nay. Nhưng từ giờ, ta sẽ để mắt 
 
 **Chữ trên hình là lớp ghép riêng, không nằm trong ảnh.** Mọi prompt đều cấm chữ
 (`no text, no letters`) vì AI vẽ chữ tiếng Việt sai dấu. Chữ lưu ở `CANH_VIDEO[i]["chu"]`,
-ghép ở CapCut, và `tools/dung_video_xem_truoc.py` vẽ bằng DejaVuSerif-Bold (đủ glyph tiếng Việt;
+ghép ở CapCut, và `tools/xuong/dung_video_xem_truoc.py` vẽ bằng DejaVuSerif-Bold (đủ glyph tiếng Việt;
 `fc-list :lang=vi` để kiểm tra font khác).
 
 **Sinh ảnh bằng Gemini: model ảnh bị chặn ở free tier.** `gemini-3-pro-image`,
@@ -1031,7 +1028,7 @@ chỗ là lệch:
 
 1. `game/du_lieu_am.py` — nguồn duy nhất.
 2. `game/ghi_danh_sach_am.py` — ghi `giay` vào `danh-sach.json`; game đọc từ đó.
-3. `tools/xu_ly_am.py` — `giay_canh(ma)` cắt file tải lên đúng độ dài cảnh.
+3. `tools/xuong/xu_ly_am.py` — `giay_canh(ma)` cắt file tải lên đúng độ dài cảnh.
 
 Trong `play.html`, việc vào dần / tắt dần do chính lớp file lo (`datAmLuong` +
 `hen()`), tính theo **độ dài thật** của buffer. Đừng đặt lại mốc cứng: bản cũ
@@ -1071,7 +1068,7 @@ làm tiếng quay lại, cả ba đều phải bịt:
 3. **`thucDayTieng` dựng lại nền** — đây là lỗi người dùng nghe thấy thật, và nó
    không nằm ở chỗ phát file. Hàm này chạy ở **mọi cú chạm** và mọi lần tab hiện
    lại. Sau 10 giây tiếng đã tắt nên `canhDangChay === null`; hàm tưởng nền chết
-   và dựng lại từ đầu. Người chơi bấm mở bảng Hệ Thống sau giây thứ 10 là nghe
+   và dựng lại từ đầu. Người chơi bấm mở bảng Nhân vật sau giây thứ 10 là nghe
    lại tiếng cảnh — lặp vô hạn theo số lần chạm.
 
    Cờ `canhDaHet` chặn việc này: đặt khi hết 10 giây hoặc khi cảnh không có file;
@@ -1246,7 +1243,7 @@ Bốn điều đã trả giá để biết, đừng làm lại:
    nhưng đó là đường phụ.
 2. **`loudnorm` một lượt đo sai trên file ngắn.** Đặt `I=-23` mà đo lại ra −24.3 dBTP
    (nhỏ hơn cả đỉnh mục tiêu). Phải đo trước bằng `print_format=json` rồi áp
-   `measured_I/measured_TP/measured_LRA/measured_thresh`. Đã sửa trong `tools/xu_ly_am.py`.
+   `measured_I/measured_TP/measured_LRA/measured_thresh`. Đã sửa trong `tools/xuong/xu_ly_am.py`.
 3. **Mục tiêu −18 LUFS, không phải −23.** −23 là chuẩn phát thanh cho nghe bằng tai
    nghe; tiếng nền phát qua loa điện thoại ở mức đó nghe như không có.
 4. **Sinh trang HTML thì phải kiểm thẻ `<script>` còn hay không.** Đã từng ghép JS vào
@@ -1306,7 +1303,7 @@ Bốn điều dễ làm sai:
    chừng, không phải nơi chốn mới. Cắt nền ở đó nghe như tiếng hỏng đúng lúc đang đọc.
 3. **Đừng đặt nút mới lên thanh trên.** Đo trên màn 320px: thêm một nút làm thanh cao thêm
    52px, khung truyện còn 238px. Game đọc chữ nên đây là hồi quy thật. Nút phụ để trong bảng
-   Hệ Thống.
+   Nhân vật.
 4. **Tiếng nền phải nhỏ hơn tiếng thao tác khoảng 10 lần.** Đo được: nền 0.023–0.043, tiếng bấm
    0.333. Nếu để nền to hơn thì người chơi tắt tiếng và mất luôn tiếng bấm.
 
@@ -1496,7 +1493,7 @@ Hai lỗi đã mắc, đừng mắc lại:
 - **Tuyết Cơ (`tuyet_co`)**: 25–30 tuổi, nữ, phụ nữ từng trải, nhiều kinh nghiệm — giọng ngọt ngào, trong trẻo, lẳng lơ, dâm dục, thích chào mời đàn ông giống kỹ nữ lầu xanh.
 **Quy tắc diễn xuất 3 lớp cho mọi prompt có thoại:** (1) trạng thái nền & chuyển biến cảm xúc, (2) âm lượng & khoảng cách bắt buộc (`hushed whisper, very low volume, never raised or shouted` cho cảnh lén lút/ẩn nấp), (3) nhịp nói & hơi thở (chi tiết xem `game/GIONG_NPC.md`).
   
-Cảnh chỉ có giọng Hệ thống (máy, vô cảm) thì **không** thêm thoại: `cho_03`,
+Cảnh chỉ có tiếng nền, không có thoại thì **không** thêm lời: `cho_03`,
 `duong_mon_nui`, `khe_nui_dem`, `mieu_hoang`, `san_sau_anh_sang`, `mieu_trong`.
 
 **Sửa prompt xong thì phải rà lại TOÀN BỘ, không chỉ cảnh vừa sửa.** Lần chốt ba
@@ -1657,7 +1654,7 @@ cảnh mới:
 4. Thêm mục trong `game/du_lieu_am.py` (mã tiếng = key bỏ tiền tố `bc_`).
 5. Thêm prompt trong `game/prompt_am.py` — **đúng số câu thoại** trong cảnh và
    **đúng tuổi + giới** theo `game/GIONG_NPC.md`.
-6. `python3 tools/build_xuong.py` rồi `python3 game/ghi_danh_sach_am.py`.
+6. `python3 tools/xuong/build_xuong.py` rồi `python3 game/ghi_danh_sach_am.py`.
 
 Kiểm nhanh lỗi lệch thoại (số câu tiếng phải bằng số câu thoại trong cảnh):
 
@@ -1715,7 +1712,7 @@ thanh) đều là file tĩnh sinh ra, **không đọc dữ liệu lúc chạy**.
 lỗi. Phải chạy:
 
 ```bash
-python3 tools/build_xuong.py        # xưởng ảnh
+python3 tools/xuong/build_xuong.py        # xưởng ảnh
 python3 game/tao_xuong_am.py        # xưởng âm thanh
 python3 game/ghi_danh_sach_am.py    # danh sách tiếng
 ```
@@ -1850,7 +1847,7 @@ Bỏ Pillow thì bộ Python chỉ còn 178 phép kiểm (hai phép ảnh bị b
 
 ### Trang đọc truyện: hai lối vào in riêng, mạch chung in MỘT lần
 
-`docs/nhap/cot-truyen-chuong2.html` sinh từ `tools/tao_trang_cot_truyen.py`.
+`docs/nhap/cot-truyen-chuong2.html` sinh từ `tools/cot-truyen/tao_trang_cot_truyen.py`.
 Lần đầu viết, trang in trọn mạch chung cho cả hai nhánh: 105 đoạn, cao 76.000 px,
 dài gấp đôi cần thiết. Nguyên nhân: đoạn rẽ cuối mỗi lối vào ("Xuống thung lũng")
 dẫn thẳng vào mạch chung, nên hàm in chuỗi rẽ chạy tuốt qua cả chương còn lại.
@@ -1874,7 +1871,7 @@ hai id kết xấu có mặt trên trang.
 
 ### Sơ đồ cốt truyện: mỗi hành động một thẻ
 
-`docs/nhap/so-do-cot-truyen.html` sinh từ `tools/tao_so_do_cot_truyen.py`, đọc
+`docs/nhap/so-do-cot-truyen.html` sinh từ `tools/cot-truyen/tao_so_do_cot_truyen.py`, đọc
 thẳng `game/chapters/chuong1.json` + `chuong2.json`. Cùng lỗi in trùng như trên
 đã tái diễn ở đây: 137 thẻ nhưng chỉ 125 đoạn, vì khối "mạch chung" tự dò lại
 mạch chính từ đầu thay vì nhận danh sách đoạn đã in. Cách sửa: `sinh_nhanh()`
@@ -1896,7 +1893,7 @@ sách id trong JSON của cả hai chương — phải ra **125 / 125 / 0 thiế
 
 ### Báo cáo / trang đọc cho người dùng
 - `docs/nhap/chuong2-canon.html` — báo cáo sửa Chương 2 (ảnh chụp trong `docs/nhap/chuong2-canon/`).
-- `docs/nhap/cot-truyen-chuong2.html` — toàn văn Chương 2, sinh bằng `python3 tools/tao_trang_cot_truyen.py`.
+- `docs/nhap/cot-truyen-chuong2.html` — toàn văn Chương 2, sinh bằng `python3 tools/cot-truyen/tao_trang_cot_truyen.py`.
 - Trang báo cáo mới luôn đặt trong `docs/nhap/`, tiếng Việt, khổ 390px.
 
 ## Vào thẳng một chương để thử: `?chuong=N`
@@ -2037,14 +2034,14 @@ nhận biết hàng giả) thì đừng đưa chết chóc, mất mạng, nhục
 
 ## Tài liệu giọng NPC sinh từ dữ liệu, không sửa tay
 
-`TAI_LIEU_GIONG_NPC_6_MUC.md` do `tools/tao_tai_lieu_giong_npc.py` sinh. Sửa truyện xong
+`tai-lieu/TAI_LIEU_GIONG_NPC_6_MUC.md` do `tools/cot-truyen/tao_tai_lieu_giong_npc.py` sinh. Sửa truyện xong
 thì chạy lại tool. File `.md` 4 mức cũ đã xoá — đừng khôi phục.
 
 ## Trạng thái duyệt nội dung (2026-11-27)
 
 Chương 1 và chương 2 đã được **người dùng duyệt là đạt** về cốt truyện và giọng kể NPC.
 Đừng tự ý viết lại văn bản đã duyệt. Chỉ sửa khi người dùng chỉ ra đúng câu, đúng đoạn.
-Sửa xong thì chạy lại `tools/tao_tai_lieu_giong_npc.py` và `tools/tao_so_do_cot_truyen.py`.
+Sửa xong thì chạy lại `tools/cot-truyen/tao_tai_lieu_giong_npc.py` và `tools/cot-truyen/tao_so_do_cot_truyen.py`.
 
 ## Lựa chọn khác nhau phải ra cảnh khác nhau (2026-11-27)
 
@@ -2072,11 +2069,11 @@ Quy tắc khi viết chương mới:
   khác).
 - Giữ nguyên biến thể, ảnh, hiệu ứng của lựa chọn gốc khi tách cảnh.
 
-Công cụ trong `tools/`:
-- `tach_canh.py` — chèn cảnh riêng theo định nghĩa trong `canh_c2_*.py`.
-- `kiem_dau.py` — soát lỗi dấu tiếng Việt (dùng kho ngữ liệu đã duyệt làm từ điển).
-- `kiem_noi_tiep.py` — soát đầu ra trùng nhau giữa các lựa chọn.
-- `sua_gia_dinh.py` — làm trung tính các câu mở đầu giả định hành động trước đó.
+Công cụ trong `tools/` (chia 3 ngăn: `xuong/`, `cot-truyen/`, `ban-giao/`):
+- `cot-truyen/tach_canh.py` — chèn cảnh riêng theo định nghĩa trong `canh_c2_*.py`.
+- `cot-truyen/kiem_dau.py` — soát lỗi dấu tiếng Việt (dùng kho ngữ liệu đã duyệt làm từ điển).
+- `cot-truyen/kiem_noi_tiep.py` — soát đầu ra trùng nhau giữa các lựa chọn.
+- `cot-truyen/sua_gia_dinh.py` — làm trung tính các câu mở đầu giả định hành động trước đó.
 
 Test chặn tái phát — **đã có thật**, chạy được, và đã thử cố tình tạo lỗi để xem
 nó có bắt không:
@@ -2151,7 +2148,7 @@ Khi thêm cảnh làm tăng số nhánh, coi chừng **bộ test treo** chứ kh
 cảm ở mục L từng đệ quy không có tập đã thăm, thêm vài nhánh là số đường nổ theo cấp số
 nhân (đo được >5 triệu lần gọi). Đã đổi sang duyệt theo cặp `(đoạn, hảo cảm)` đã thăm.
 
-### Bẫy khi chạy lại `tools/tach_canh.py`
+### Bẫy khi chạy lại `tools/cot-truyen/tach_canh.py`
 
 Script này **không idempotent**: chạy hai lần lên cùng dữ liệu sẽ tạo cảnh lồng
 nhau (`c2_p27_0_0`). Trước khi chạy lại phải `git checkout game/chapters/*.json`
@@ -2162,7 +2159,7 @@ lặp `.json` hai lần dạng `_0_0`.
 
 Hai lỗi độc lập, cộng lại làm **toàn bộ đường up ảnh của Chương 2 vô dụng**:
 
-1. **Không có ánh xạ ảnh → đoạn.** `tools/xuong_chuong2.py` có prompt nhưng không có
+1. **Không có ánh xạ ảnh → đoạn.** `tools/xuong/xuong_chuong2.py` có prompt nhưng không có
    `doan_cua_anh()`, và `tools_server.py` chỉ nạp ánh xạ của nhánh môn phái chương 1.
    Up ảnh xong file nằm trong `assets/scene/` nhưng **không đoạn nào nhận ảnh**.
 2. **`xuong_tu_dong.CHUONG_FILES` chỉ có `chuong1.json`.** Kể cả có ánh xạ, ảnh cũng
@@ -2183,7 +2180,7 @@ Quy tắc từ nay (đã có test chặn, khối **S** trong `game/_test_api.py`
 ```bash
 python3 -c "
 import json, importlib.util as u
-s=u.spec_from_file_location('c2','tools/xuong_chuong2.py'); m=u.module_from_spec(s); s.loader.exec_module(m)
+s=u.spec_from_file_location('c2','tools/xuong/xuong_chuong2.py'); m=u.module_from_spec(s); s.loader.exec_module(m)
 d=json.load(open('game/chapters/chuong2.json',encoding='utf-8'))
 thieu={x['id'] for x in d['doan'] if x['id'].startswith('c2_p') and not (x.get('hinh_anh') or {}).get('anh')}
 print(len(thieu - {c['doan'] for c in m.SCENES}), len(m.SCENES))"
@@ -2192,7 +2189,7 @@ print(len(thieu - {c['doan'] for c in m.SCENES}), len(m.SCENES))"
 ### Mã ảnh dài làm bảng Xưởng tràn ngang
 
 Thêm 58 mã mới (dài nhất `nv_c2_han_lap_ban_hang`) làm bảng "danh sách ảnh" rộng ra
-6px ở khổ 390. Sửa trong CSS của `tools/build_xuong.py`: `table-layout:fixed` +
+6px ở khổ 390. Sửa trong CSS của `tools/xuong/build_xuong.py`: `table-layout:fixed` +
 `overflow-wrap:anywhere` cho `th,td`. Đo lại bằng iframe 390px (Chromium headless bỏ
 qua `--window-size` nên **phải đo trong iframe**, đừng tin `--window-size`):
 

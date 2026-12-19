@@ -62,7 +62,7 @@ jobs:
 
       - name: Nén
         run: |
-          python3 tools/nen_video.py "$FILE" docs/assets/video/intro.mp4 \
+          python3 tools/xuong/nen_video.py "$FILE" docs/assets/video/intro.mp4 \
             --muc-tieu-mb "${{ github.event.inputs.muc_tieu_mb || 14 }}"
           ls -la docs/assets/video/intro.mp4
 
@@ -89,11 +89,11 @@ jobs:
             echo "::error::Thiếu secret HF_TOKEN — chưa đẩy được tài nguyên, giữ nguyên hộp nhận."
             exit 1
           fi
-          python3 tools/day_len_hf.py --tai-khoan namvung777 --chi video
+          python3 tools/ban-giao/day_len_hf.py --tai-khoan namvung777 --chi video
 
       # Dựng sau khi đẩy kho: danh mục vừa đổi nên trạng thái ✅/⬜ phải tính lại.
       - name: Dựng lại Xưởng video sau khi kho có tệp mới
-        run: python3 tools/build_xuong_video.py
+        run: python3 tools/xuong/build_xuong_video.py
 
       - name: Commit + đẩy lên main
         env:

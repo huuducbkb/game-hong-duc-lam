@@ -64,7 +64,7 @@ body{
   .avatar-wrap{width:42px;height:42px}
   .titles{order:0;flex:1 1 0;min-width:0}
   /* Bốn nút nằm trong MỘT khối chiếm trọn hàng dưới. Trước đây mỗi nút tự co
-     giãn nên ở 414–430px nút "Hệ Thống" chen lên hàng của tiêu đề (chương 2
+     giãn nên ở 414–430px nút "Nhân vật" chen lên hàng của tiêu đề (chương 2
      có nhãn dài hơn nên lệch hẳn lên trên so với chương 1). */
   .topbar-nut{order:1;flex:1 1 100%;display:flex;gap:9px;align-items:center}
   .topbar .sys-btn{flex:1 1 0;min-width:0;padding:8px 6px;font-size:11.5px;white-space:nowrap}
@@ -92,7 +92,7 @@ body{
 .canh-am .so{font-size:11.5px;color:var(--ink);flex:0 0 auto;min-width:38px;text-align:right;
   font-variant-numeric:tabular-nums}
 
-/* nút phông cảnh: nằm trong bảng Hệ Thống, không chiếm chỗ khung truyện */
+/* nút phông cảnh: nằm trong bảng Nhân vật, không chiếm chỗ khung truyện */
 .nut-canh{display:flex;align-items:center;justify-content:space-between;gap:10px;
   width:100%;margin-top:9px;padding:11px 12px;font-family:var(--serif);font-size:13px;
   color:var(--ink);background:rgba(255,255,255,.28);border:1px solid var(--edge);
@@ -103,7 +103,7 @@ body{
 /* ---------- KHUNG VẼ TAY ---------- */
 .frame{border-style:solid;border-color:transparent;background-color:transparent;position:relative}
 
-/* --- thẻ nhân vật (nằm trong tab Hệ Thống) --- */
+/* --- thẻ nhân vật (nằm trong tab Nhân vật) --- */
 .char-head{display:flex;align-items:center;gap:11px;margin-bottom:10px}
 .char-avatar{position:relative;width:50px;height:50px;flex:0 0 auto}
 .char-avatar .av{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#d9cfb6;display:block}
@@ -121,7 +121,7 @@ body{
 .dbar{height:4px;border-radius:99px;background:rgba(40,34,26,.14);overflow:hidden;margin-top:2px}
 .dbar i{display:block;height:100%;background:linear-gradient(90deg,#5a5040,#1b1915)}
 
-/* --- tab trong bảng Hệ Thống --- */
+/* --- tab trong bảng Nhân vật --- */
 .tabs-bar{display:flex;gap:4px;margin-bottom:11px;border-bottom:1px solid var(--edge)}
 .tabs-bar .tab{flex:1;font-family:var(--serif);font-size:12px;color:var(--ink-faint);
   background:transparent;border:0;border-bottom:2px solid transparent;padding:8px 2px 7px;letter-spacing:.3px}
@@ -182,7 +182,7 @@ body{
 .undo-btn:disabled{opacity:.45}
 .undo-ghi{font-size:11px;color:var(--ink-faint)}
 
-/* ---------- NGĂN HỆ THỐNG (ẩn) ---------- */
+/* ---------- NGĂN NHÂN VẬT (ẩn) ---------- */
 .scrim{position:fixed;inset:0;z-index:5;background:rgba(30,26,20,.45);
   opacity:0;pointer-events:none;transition:opacity .25s}
 .scrim.on{opacity:1;pointer-events:auto}
@@ -1364,7 +1364,7 @@ body{
       <div class="sub" id="chuongSub">Chương 1 · Đại chiến Dã Lang Bang</div>
     </div>
     <div class="topbar-nut">
-      <button class="sys-btn" id="openSys">Hệ Thống</button>
+      <button class="sys-btn" id="openSys">Nhân vật</button>
       <button class="sys-btn" id="nutKeAI" title="Bật/tắt AI kể lại đoạn truyện">AI kể: Bật</button>
       <button class="sys-btn" id="openReset">Chơi lại</button>
       <button class="sys-btn tieng" id="nutTieng" aria-label="Tắt tiếng">🔊</button>
@@ -1372,7 +1372,7 @@ body{
   </header>
 
   <div class="nhac-dong-phu" id="nhacDongPhu" role="status" aria-live="polite">
-    <span class="noi-dung">Động phủ đã mở — mở <b>Hệ Thống</b> rồi bấm <b>🧘 Vào động phủ</b> để tu luyện.</span>
+    <span class="noi-dung">Động phủ đã mở — mở <b>Nhân vật</b> rồi bấm <b>🧘 Vào động phủ</b> để tu luyện.</span>
     <button class="tat" type="button" id="dongNhacDongPhu" aria-label="Tắt nhắc">✕</button>
   </div>
 
@@ -1412,7 +1412,7 @@ body{
 
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer">
-  <h2>Hệ Thống</h2>
+  <h2>Nhân vật</h2>
   <div class="cap">Bảng điều khiển tu sĩ</div>
 
   <button class="nut-tu-luyen" id="moTuLuyen">
@@ -1664,7 +1664,7 @@ body{
   </div>
 </div>
 
-<!-- MÀN VÀO ĐỘNG PHỦ: chiếm toàn khổ, mở từ ngăn Hệ Thống -->
+<!-- MÀN VÀO ĐỘNG PHỦ: chiếm toàn khổ, mở từ ngăn Nhân vật -->
 <div class="tuluyen" id="tuLuyen" role="dialog" aria-modal="true" aria-label="Vào động phủ">
   <div class="tl-dau">
     <div>
@@ -1867,7 +1867,7 @@ function keTieng(loai) {
     lat:    { f0: 1500, f1: 900, dur: 0.16, vol: 0.075, loc: 2400, nhieu: 0.75 },
     // lùi hành động: trầm, đi xuống
     lui:    { f0: 420, f1: 210, dur: 0.19, vol: 0.13, loc: 1600 },
-    // mở bảng Hệ Thống: trầm và dày hơn
+    // mở bảng Nhân vật: trầm và dày hơn
     mo:     { f0: 300, f1: 420, dur: 0.14, vol: 0.12, loc: 1200 },
     // điểm nhấn khi hiện ảnh nhân vật / vật: một nốt trầm ngắn, khác hẳn tiếng bấm
     diem:   { f0: 520, f1: 260, dur: 0.42, vol: 0.075, loc: 1100 },
@@ -1932,7 +1932,7 @@ let canhDangChay = null;      // lớp nền đang phát
 let canhLoai = "";            // nhóm của cảnh hiện tại
 // Cảnh này đã phát xong 10 giây rồi. Mỗi cú chạm gọi thucDayTieng(); nếu không
 // có cờ này thì nó thấy canhDangChay = null, tưởng nền chết và phát lại từ đầu —
-// người chơi bấm mở bảng Hệ Thống là nghe lại tiếng cảnh lần nữa.
+// người chơi bấm mở bảng Nhân vật là nghe lại tiếng cảnh lần nữa.
 let canhDaHet = false;
 let canhMa = "";          // mã cảnh đang phát, để không bỏ qua cảnh NPC kế tiếp
 
@@ -3449,7 +3449,7 @@ function esc(s) {
 function dinhDang(p) {
   return esc(p).replace(/\*([^*]+)\*/g, '<em class="noi-tam">$1</em>');
 }
-// Dấu phiên bản ảnh: tools/tao_anh_nho.py ghi vào assets/anh-phien-ban.json,
+// Dấu phiên bản ảnh: tools/xuong/tao_anh_nho.py ghi vào assets/anh-phien-ban.json,
 // nạp lúc khởi động. Gắn vào địa chỉ ảnh để Safari không dùng bản cũ (Pages cho
 // phép cache 10 phút) sau khi ảnh vừa được thay.
 let V_ANH = "";
@@ -5368,7 +5368,7 @@ function tlLam(ma) {
   o.insertBefore(hop, o.firstChild);
 }
 
-// Đóng ngăn Hệ Thống — cả lúc vào lẫn lúc ra, không thì ngăn kéo nằm đè lên
+// Đóng ngăn Nhân vật — cả lúc vào lẫn lúc ra, không thì ngăn kéo nằm đè lên
 // màn truyện và người chơi tưởng game treo.
 function tlDongNganKeo() {
   const dr = $("#drawer"), sc = $("#scrim");
@@ -5415,7 +5415,7 @@ function tlDong() {
   if (e) e.classList.remove("on");
 }
 
-// Sau mỗi hành động: vẽ lại bảng Hệ Thống để chỉ số khớp ngay
+// Sau mỗi hành động: vẽ lại bảng Nhân vật để chỉ số khớp ngay
 function tlCapNhat() {
   if (st) capNhatTrangThai(Engine._trang_thai_gon(st));
   luuPhien();
@@ -5446,7 +5446,7 @@ gan("#dongNhacDongPhu", "onclick", dongNhacDongPhu);
 
 // ---------------------------------------------------------- xuất / nhập file save
 // Chỉ là tải một tệp JSON về máy — không cần máy chủ, không cần tài khoản.
-// Dòng nhắc trong bảng Hệ Thống là thứ quan trọng: người chơi không bấm nút nếu
+// Dòng nhắc trong bảng Nhân vật là thứ quan trọng: người chơi không bấm nút nếu
 // không được nhắc rằng xoá dữ liệu trình duyệt là mất tiến trình.
 function xuatSave() {
   if (!st) return;

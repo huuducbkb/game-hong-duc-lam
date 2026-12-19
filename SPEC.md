@@ -18,7 +18,7 @@
 | Nền tảng | Web (chạy trên trình duyệt) |
 | Ngôn ngữ | Tiếng Việt, phong cách tiên hiệp |
 | Đối tượng | Người đã biết/đang đọc Phàm Nhân Tu Tiên |
-| Người dẫn truyện | AI (Gemini / OpenRouter) đóng vai "Hệ Thống" + dẫn truyện |
+| Người dẫn truyện | AI (Gemini / OpenRouter) kể chuyện và diễn đạt nội tâm nhân vật chính |
 
 ---
 
@@ -30,7 +30,7 @@
   để né hiểm, giành cơ duyên, kết giao đúng người.
 - **Bám sát nguyên tác (canon)**: các sự kiện lớn của truyện **không thể bị thay đổi**.
   Người chơi chen vào **khoảng trống** giữa các sự kiện đó.
-- Có **"Hệ Thống"** hỗ trợ: hiển thị chỉ số, gợi ý nhiệm vụ, nhắc mốc thời gian.
+- **Bảng nhân vật** hiển thị chỉ số; gợi ý tình huống dựa trên ký ức nguyên tác của nhân vật chính.
 
 ---
 
@@ -74,7 +74,7 @@ người chơi chạm tới đúng sự kiện canon (xem "Dòng thời gian s�
 ## 4. Nhân vật người chơi
 
 - Là người hiện đại **xuyên không** vào thân xác một người trong thế giới Phàm Nhân.
-- **Có "Hệ Thống"** (bàn tay vàng) — khác với Hàn Lập (chỉ có Tiểu Bình).
+- **Chỗ dựa:** ký ức về nguyên tác và thần thức mạnh gấp 20 lần người thường — khác Hàn Lập (chỉ có Tiểu Bình).
 - **Quan hệ với Hàn Lập: do người chơi chọn** — đồng minh / đối thủ / người dưng.
 - Người chơi đặt tên nhân vật khi bắt đầu.
 - **Linh căn cố định: Ngũ Linh Căn** (5 hệ Kim – Mộc – Thủy – Hỏa – Thổ, tư chất tạp chất chậm nhất).
@@ -85,20 +85,20 @@ Người chơi **tự nhập xuất thân** bằng chữ, không bị giới h�
 Ví dụ (chỉ để gợi ý, không bắt buộc): tạp dịch đệ tử môn phái khác,
 con nhà nông, đệ tử bang hội, thương nhân, thợ săn, dược đồng…
 
-Hệ thống sẽ **tự suy luận** từ mô tả xuất thân để quyết định:
+AI dẫn truyện sẽ **tự suy luận** từ mô tả xuất thân để quyết định:
 - Điểm khởi đầu (nơi ở, tài nguyên ban đầu)
 - Cách người chơi gặp Hàn Lập về sau
 - Ưu/nhược riêng
 
-> Ghi chú kỹ thuật: ô nhập xuất thân là **văn bản tự do**; AI + Hệ thống diễn giải.
+> Ghi chú kỹ thuật: ô nhập xuất thân là **văn bản tự do**; AI dẫn truyện diễn giải.
 > Nếu bỏ trống, mặc định là " tu vô danh".
 
 ---
 
-## 5. Hệ thống (bàn tay vàng)
+## 5. Bảng nhân vật & gợi ý
 
 - Hiển thị **bảng chỉ số** (cảnh giới, tu vi, HP, linh thạch, túi đồ).
-- **Nhiệm vụ / gợi ý** theo mốc canon (ví dụ: "3 ngày nữa Hoàng Phong Cốc khai mở…").
+- **Gợi ý tình huống** theo mốc canon, dựa trên ký ức nguyên tác của nhân vật chính (ví dụ: "3 ngày nữa Hoàng Phong Cốc khai mở…").
 - **Cảnh báo nguy hiểm** dựa trên meta-knowledge.
 - Không cho phép phá vỡ canon (xem mục 7).
 
@@ -107,11 +107,11 @@ Hệ thống sẽ **tự suy luận** từ mô tả xuất thân để quyết �
 ## 6. Cơ chế chơi (game loop)
 
 ```
-[Hệ thống gợi ý tình huống]
+[Gợi ý tình huống]
         ↓
 Người chơi chọn:  (a) gõ hành động tự do   (b) bấm lựa chọn A/B/C
         ↓
-AI (Hệ thống) kể diễn biến + quyết định kết quả
+AI dẫn truyện kể diễn biến + quyết định kết quả
         ↓
 Cập nhật chỉ số (tu vi, HP, linh thạch, vật phẩm)
         ↓
@@ -194,7 +194,7 @@ Có sẵn **chế độ không AI** để chơi thử miễn phí.
 ┌──────────────┬───────────────────────────┬──────────────────┐
 │  NHÂN VẬT    │        CÂU CHUYỆN          │   HÌNH ẢNH       │
 │  Tên, danh   │  Khung truyện cuộn        │  Ảnh bối cảnh    │
-│  hiệu        │  (Hệ thống kể lại)        │  (SVG)           │
+│  hiệu        │  (người kể chuyện)        │  (SVG)           │
 │  Cảnh giới   │                           │                  │
 │  Tu vi bar   │  ─ Ô nhập hành động ─     │  Video ngắn      │
 │  HP bar      │  ─ Nút chọn A/B/C ─       │  (cinematic)     │
@@ -229,7 +229,7 @@ Nguyên tắc: làm từng chương một, chơi thử xong mới sang chương 
 
 **Chương 1 — Khởi nguyên & gặp Hàn Lập** *(MVP)*
 - Tạo nhân vật: đặt tên + **nhập xuất thân tự do**
-- Bảng chỉ số + Hệ Thống + cảnh giới chuẩn nguyên tác (Luyện Khí 13 tầng…)
+- Bảng chỉ số + bảng nhân vật + cảnh giới chuẩn nguyên tác (Luyện Khí 13 tầng…)
 - Cơ chế chơi: gõ tự do **+** chọn A/B/C
 - AI dẫn truyện + ảnh SVG mỗi lượt
 - **Sự kiện: Đại chiến Dã Lang Bang** → lần đầu chạm mặt Hàn Lập

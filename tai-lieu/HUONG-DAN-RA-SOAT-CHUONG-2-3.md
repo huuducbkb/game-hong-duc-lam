@@ -45,5 +45,5 @@ EOF
 
 ## 3. Quy trình sửa an toàn
 1. **Không sửa đè ID đoạn (`id`), ảnh (`anh`), nhánh lựa chọn (`den`), cờ sự kiện (`co_su_kien`)** để không làm hỏng engine hay 52 file `.mp3` Ch.1–2 đã khóa.
-2. Sau khi sửa xong bất kỳ file nào trong `game/chapters/`, nhớ chạy script đồng bộ `tools/dong_bo_du_lieu.py` để cập nhật sang `docs/game/du-lieu/`.
+2. Sau khi sửa xong bất kỳ file nào trong `game/chapters/`, nhớ chạy script đồng bộ `tools/ban-giao/dong_bo_du_lieu.py` để cập nhật sang `docs/game/du-lieu/`.
 3. Báo lại đúng định dạng `[SERVER-OPENHANDS · CHƯA PUSH]` hoặc `[GITHUB-MAIN · ĐÃ PUSH <hash>]` và cập nhật `tai-lieu/TRANG-THAI-DU-AN.md`.

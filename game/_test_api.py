@@ -1,10 +1,19 @@
 # -*- coding: utf-8 -*-
 """Bộ kiểm thử toàn diện qua API thật (chạy khi server đang chạy)."""
-import json, os, re, sys, urllib.request, urllib.error, http.cookiejar as cj
+import json, os, re, sys, importlib.util, urllib.request, urllib.error, http.cookiejar as cj
 
 GOC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = os.environ.get("GAME_URL", "http://127.0.0.1:12001")
 ok = fail = 0
+
+
+def _nap_tool(ten, *phan):
+    """Nạp module công cụ theo đường dẫn — tên thư mục có dấu gạch nối nên không import thường được."""
+    duong = os.path.join(GOC, "tools", *phan)
+    spec = importlib.util.spec_from_file_location(ten, duong)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 try:
     import sys as _sys
@@ -873,7 +882,7 @@ check("khoá cache không có NPC vẫn ổn định",
 
 # Hồ sơ tính cách chỉ còn hai nhân vật đang dùng; Mạc Đại Phu và Kiếm Linh đã bỏ.
 _ho_so = {n["ten"]: n for n in _E2.load_tinh_cach()["nhan_vat"]}
-check("hồ sơ tính cách có đủ 2 NPC", sorted(_ho_so), ["Hàn Lập", "Tuyết Cơ"])
+check("hồ sơ tính cách có đủ 3 nhân vật (2 NPC + nvc)", sorted(_ho_so), ["Hàn Lập", "Tuyết Cơ", "nvc"])
 check("mỗi hồ sơ có tính cách và cách nói",
       [t for t, n in _ho_so.items() if not n.get("tinh_cach") or not n.get("cach_noi")], [])
 check("Tuyết Cơ có giọng tri kỷ riêng",
@@ -1634,15 +1643,15 @@ print("\n=== BG. Bàn giao: commit mới nhất phải kèm nhật ký + sổ vi
 # Chốt chặn cho lỗi "làm xong mà quên bàn giao" — đã lặp lại 2 lần. Kiểm ở đây
 # để nó hỏng NGAY lúc chạy test, trước khi kịp báo xong cho người dùng.
 try:
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-    from tools.kiem_ban_giao import thieu_trong_cay, thieu_ban_giao
+    _kbg = _nap_tool("kbg", "ban-giao", "kiem_ban_giao.py")
+    thieu_trong_cay, thieu_ban_giao = _kbg.thieu_trong_cay, _kbg.thieu_ban_giao
     # Khi chạy tay: kiểm CÂY LÀM VIỆC để bắt lỗi quên bàn giao trước khi commit.
     # Trong máy tự kiểm tra: cây có thể bẩn do chính bài thử ghi tệp tạm, nên
     # kiểm commit HEAD thay vì cây.
     _thieu = thieu_ban_giao("HEAD") if os.environ.get("CI") else thieu_trong_cay()
     check("bàn giao: nhật ký + sổ việc đã cập nhật", _thieu, [])
 except ImportError:
-    check("nhập được tools.kiem_ban_giao", False, True)
+    check("nhập được tools/ban-giao/kiem_ban_giao.py", False, True)
 
 print("\n=== WF. Workflow đẩy ảnh phải kích hoạt deploy Pages ===")
 # Push bằng GITHUB_TOKEN không kích hoạt workflow khác. Bot commit ảnh có
@@ -1681,7 +1690,7 @@ check("bìa: tôn trọng giảm chuyển động",
 
 print("\n=== BK. Xưởng: chống chạy 2 lượt, không nuốt lỗi, không treo ⏳ ===")
 _wf = open(os.path.join(GOC, ".github/workflows/xuong-anh.yml"), encoding="utf-8").read()
-_bx = open(os.path.join(GOC, "tools/build_xuong.py"), encoding="utf-8").read()
+_bx = open(os.path.join(GOC, "tools/xuong/build_xuong.py"), encoding="utf-8").read()
 _xu = open(os.path.join(GOC, "docs/xuong/index.html"), encoding="utf-8").read()
 check("workflow bỏ lượt thiếu _xong.json",
       "Nhánh tạm chưa đẩy xong thì dừng" in _wf and "bo_qua=1" in _wf, True)
@@ -1691,7 +1700,7 @@ check("workflow commit không nuốt lỗi (báo đỏ thật)",
       "git rebase --abort 2>/dev/null || true" in _wf and "::error::Không đẩy được lên main" in _wf
       and 'if [ "$da_commit" != "1" ]; then' in _wf, True)
 check("workflow dựng lại trên origin/main khi xung đột",
-      "git reset --hard -q origin/main" in _wf and "python3 tools/build_xuong.py" in _wf.split("Commit + đẩy lên main")[-1], True)
+      "git reset --hard -q origin/main" in _wf and "python3 tools/xuong/build_xuong.py" in _wf.split("Commit + đẩy lên main")[-1], True)
 check("JS: nhả ô chọn trong finally + cờ chống gửi trùng",
       "hop.dataset.dangGui='1'" in _bx and "finally{" in _bx and "if(inp) inp.value='';" in _bx, True)
 check("JS: phân loại lỗi + kiểm trạng thái bot",
@@ -1701,8 +1710,8 @@ check("trang Xưởng đã dựng lại theo bản mới",
       "function phanLoaiLoi" in _xu and "dangGui='1'" in _xu and "\x08" not in _xu, True)
 
 print("\n=== BK2. Xưởng ảnh/video đọc danh mục kho, không hỏi git ===")
-for _ten, _tep, _trong in [("Xưởng ảnh", "tools/build_xuong.py", "docs/xuong/index.html"),
-                           ("Xưởng video", "tools/build_xuong_video.py", "docs/xuong-video/index.html")]:
+for _ten, _tep, _trong in [("Xưởng ảnh", "tools/xuong/build_xuong.py", "docs/xuong/index.html"),
+                           ("Xưởng video", "tools/xuong/build_xuong_video.py", "docs/xuong-video/index.html")]:
     _nguon = open(os.path.join(GOC, _tep), encoding="utf-8").read()
     _trang = open(os.path.join(GOC, _trong), encoding="utf-8").read()
     check(f"{_ten}: không còn hỏi git tìm tệp đã đẩy kho",
@@ -1726,9 +1735,9 @@ for _wf2 in ["xuong-anh.yml", "nen-video.yml"]:
     check(f"{_wf2}: token Hugging Face đúng cú pháp 2 ngoặc",
           "${{ secrets.HF_TOKEN }}" in _w and "${ secrets." not in _w, True)
     check(f"{_wf2}: cài huggingface_hub trước khi đẩy kho",
-          _w.index("pip install --quiet huggingface_hub") < _w.index("tools/day_len_hf.py"), True)
+          _w.index("pip install --quiet huggingface_hub") < _w.index("tools/ban-giao/day_len_hf.py"), True)
     check(f"{_wf2}: dựng lại Xưởng sau khi đẩy kho",
-          _w.rindex("Dựng lại Xưởng") > _w.index("tools/day_len_hf.py"), True)
+          _w.rindex("Dựng lại Xưởng") > _w.index("tools/ban-giao/day_len_hf.py"), True)
 
 print("\n=== BL. Ảnh nhỏ (nho/) khớp ảnh gốc + ?v= chống cache ===")
 import glob as _glob, subprocess as _sp
@@ -1753,10 +1762,10 @@ check("dấu phiên bản ghi đủ ảnh gốc", sorted((_pb.get("nguon") or {}
 if not NEN_OK:
     bo_qua_do("ảnh nhỏ khớp ảnh gốc (--kiem-tra)")
 else:
-    _p = _sp.run([sys.executable, "tools/tao_anh_nho.py", "--kiem-tra"], cwd=GOC,
+    _p = _sp.run([sys.executable, "tools/xuong/tao_anh_nho.py", "--kiem-tra"], cwd=GOC,
                  capture_output=True, text=True)
     check("ảnh nhỏ khớp ảnh gốc (--kiem-tra)", _p.returncode, 0)
-check("workflow tạo lại ảnh nhỏ sau khi xử lý ảnh", "tools/tao_anh_nho.py --don-dep" in _wf, True)
+check("workflow tạo lại ảnh nhỏ sau khi xử lý ảnh", "tools/xuong/tao_anh_nho.py --don-dep" in _wf, True)
 _play = open(os.path.join(GOC, "docs/game/play.html"), encoding="utf-8").read()
 check("play.html gắn ?v= cho ảnh cảnh (nho + gốc)",
       'coV(taiSan("../assets/scene/nho/" + ten))' in _play
@@ -2683,8 +2692,7 @@ for _c in (1, 2):
     check("chương %d: mọi đoạn có mã" % _c, all(_ids), True)
     check("chương %d: mã đoạn không trùng" % _c, len(_ids), len(set(_ids)))
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from tools.ban_giao import NAM_LINK as _NL
+_NL = _nap_tool("bg", "ban-giao", "ban_giao.py").NAM_LINK
 check("bàn giao: danh sách có 6 link", len(_NL), 6)
 check("bàn giao: link bản thảo nằm cuối",
       [t for t, _ in _NL][-1], "Bản thảo")
@@ -2932,8 +2940,7 @@ try:
     if not os.path.exists(os.path.join(os.path.dirname(os.path.dirname(
             os.path.abspath(__file__))), "tai-lieu", "VIET-LAI-CHUONG2.md")):
         raise ImportError("chưa có sổ viết lại")
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-    from tools.kiem_viet_lai import kiem as _kiem_vl
+    _kiem_vl = _nap_tool("kvl", "cot-truyen", "kiem_viet_lai.py").kiem
     _st, _json_vl, _loi_a, _loi_b, _loi_c = _kiem_vl()
     check("viết lại: sổ có đủ dòng cho mọi đoạn chương 2", _loi_b, [])
     check("viết lại: sổ không có dòng thừa", _loi_c, [])

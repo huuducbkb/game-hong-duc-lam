@@ -95,25 +95,25 @@ jobs:
         run: |
           if [ -s /tmp/issue.md ] && grep -qE 'https?://[^ ]*(user-attachments|user-images\.githubusercontent|\.(png|jpe?g|webp|gif))' /tmp/issue.md; then
             echo "Nguồn: ảnh trong Issue"
-            python3 tools/xu_ly_inbox.py --urls-file /tmp/issue.md --report /tmp/bao-cao.json
+            python3 tools/xuong/xu_ly_inbox.py --urls-file /tmp/issue.md --report /tmp/bao-cao.json
           else
             INBOX=xuong-inbox
             if [ -d .kho-tam/xuong-inbox ]; then INBOX=.kho-tam/xuong-inbox; fi
             echo "Nguồn: thư mục $INBOX"
-            python3 tools/xu_ly_inbox.py --inbox "$INBOX" --report /tmp/bao-cao.json
+            python3 tools/xuong/xu_ly_inbox.py --inbox "$INBOX" --report /tmp/bao-cao.json
           fi
 
       # Ảnh gốc vừa thay mà quên bản nhỏ là game vẫn hiện ảnh cũ (game tải
       # docs/assets/scene/nho/ trước). Tạo lại trước khi dựng Xưởng.
       - name: Tạo lại ảnh nhỏ cho ảnh cảnh (nho/)
         if: steps.chua_xong.outputs.bo_qua != '1'
-        run: python3 tools/tao_anh_nho.py --don-dep
+        run: python3 tools/xuong/tao_anh_nho.py --don-dep
 
       - name: Dựng lại Xưởng tĩnh (cập nhật trạng thái ảnh)
         if: steps.chua_xong.outputs.bo_qua != '1'
         run: |
-          python3 tools/build_xuong.py
-          python3 tools/build_xuong_video.py
+          python3 tools/xuong/build_xuong.py
+          python3 tools/xuong/build_xuong_video.py
 
       # Thiếu bước này thì day_len_hf.py chết ngay: ModuleNotFoundError
       # huggingface_hub (đã làm ảnh kẹt ở bước đẩy kho ngày 2026-12-16).
@@ -132,15 +132,15 @@ jobs:
             echo "::error::Thiếu secret HF_TOKEN — chưa đẩy được tài nguyên, giữ nguyên hộp nhận."
             exit 1
           fi
-          python3 tools/day_len_hf.py --tai-khoan namvung777 --chi scene
+          python3 tools/ban-giao/day_len_hf.py --tai-khoan namvung777 --chi scene
 
       # Dựng lại sau khi đẩy kho: danh mục tai-san-co-gi.json vừa đổi (thêm dấu
       # nội dung), Xưởng ghi trạng thái ✅/⬜ ngay lúc dựng nên phải dựng lại.
       - name: Dựng lại Xưởng sau khi kho có tệp mới
         if: steps.chua_xong.outputs.bo_qua != '1'
         run: |
-          python3 tools/build_xuong.py
-          python3 tools/build_xuong_video.py
+          python3 tools/xuong/build_xuong.py
+          python3 tools/xuong/build_xuong_video.py
 
       - name: Commit + đẩy lên main
         id: commit
@@ -184,9 +184,9 @@ jobs:
             git reset --hard -q origin/main
             cp -a /tmp/giu-anh/. docs/assets/
             if [ -d /tmp/giu-inbox ]; then cp -a /tmp/giu-inbox/. xuong-inbox/; fi
-            python3 tools/tao_anh_nho.py --don-dep
-            python3 tools/build_xuong.py
-            python3 tools/build_xuong_video.py
+            python3 tools/xuong/tao_anh_nho.py --don-dep
+            python3 tools/xuong/build_xuong.py
+            python3 tools/xuong/build_xuong_video.py
             git add -A docs game xuong-inbox
             if git diff --cached --quiet; then
               echo "Dựng lại xong không còn gì để commit."
@@ -230,5 +230,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SO_ISSUE: ${{ github.event.issue.number }}
         run: |
-          python3 tools/bao_cao_issue.py /tmp/bao-cao.json > /tmp/comment.md
+          python3 tools/ban-giao/bao_cao_issue.py /tmp/bao-cao.json > /tmp/comment.md
           gh issue comment "$SO_ISSUE" --body-file /tmp/comment.md

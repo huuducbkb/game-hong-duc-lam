@@ -1,7 +1,7 @@
 // Gốc tài nguyên nặng: ảnh cảnh, video, tiếng.
 // Rỗng = tải cùng trang (GitHub Pages). Khi đã đẩy lên Hugging Face thì đặt:
 //   https://huggingface.co/datasets/<tài khoản>/hong-duc-tu-tien-assets/resolve/main/
-// tools/day_len_hf.py --goc <url> ghi đúng dòng dưới đây, các trang sinh ra
+// tools/ban-giao/day_len_hf.py --goc <url> ghi đúng dòng dưới đây, các trang sinh ra
 // (Xưởng ảnh, Xưởng âm thanh, Xưởng video) đọc lại giá trị này lúc dựng trang.
 window.TAI_SAN_GOC = "https://huggingface.co/datasets/namvung777/hong-duc-tu-tien-assets/resolve/main/";
 

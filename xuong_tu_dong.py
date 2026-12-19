@@ -26,8 +26,8 @@ import tools_server as TS
 from game import nhan_dien_anh as ND
 
 # tools/ chứa xuong_video.py và build_xuong_video.py — thêm vào path để import được
-# dù chạy từ gốc repo (GitHub Action chạy `python3 tools/xu_ly_inbox.py`).
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
+# dù chạy từ gốc repo (GitHub Action chạy `python3 tools/xuong/xu_ly_inbox.py`).
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "xuong"))
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 

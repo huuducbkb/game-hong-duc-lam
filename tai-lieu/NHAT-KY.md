@@ -25,6 +25,48 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
 `game/chapters/chuong3.json` dùng 25 cảnh `bc_c3_*` mà Xưởng ảnh chưa có thẻ
 (chưa viết prompt) — cần viết prompt 25 cảnh đó ở phiên sau.
 
+## 2026-12-19 (đợt 2) · REPO-02 + LORE-02: chia tools/, gộp tài liệu, bỏ Hệ Thống khỏi đặc tả
+
+**REPO-02 — gộp tài liệu**
+- `KE-HOACH-CHI-TIET.md`, `KE-HOACH-JS-PAGES.md`, `CO-2-CHUONG2.md` → `tai-lieu/luu-tru/`.
+  Phần còn dùng (4 luật cứng Ch.2, 2 lối kết tử địch, sổ tay Mạc Đại Phu, quyết định
+  chỉ số / số đoạn / PIC-IN-GAME) đã chép vào `tai-lieu/TRANG-THAI-DU-AN.md`.
+- `GOP-Y-BAN-THAO.md` + `Y-TUONG-3-NHANH-CHUA-XAY.md` → gộp thành
+  `tai-lieu/Y-TUONG-VA-GOP-Y.md` (243 dòng); bản gốc vào `tai-lieu/luu-tru/`.
+- `PIC-IN-GAME-report.md`, `PROMPT-VIDEO-INTRO.md` → `tai-lieu/xuong/`.
+- `TAI_LIEU_GIONG_NPC_6_MUC.md` → `tai-lieu/`; `tao_tai_lieu_giong_npc.py` ghi thẳng vào đó.
+
+**REPO-02 — chia tools/**
+- `tools/xuong/` 12 script, `tools/cot-truyen/` 17 script, `tools/ban-giao/` 6 script.
+  Giữ nguyên `tools/chuong2/` và `tools/luu-tru/chuong2-cu/`.
+- Mọi script bị chuyển thêm một cấp `..` khi tính gốc repo; `sys.path` cho import chéo
+  trỏ về thư mục script. `game/_test_api.py` nạp 3 module `ban-giao` / `cot-truyen`
+  bằng `importlib` vì tên thư mục có dấu gạch nối.
+- Cập nhật đường dẫn trong `AGENTS.md`, `README.md`, `.githooks/post-commit`, 7 workflow,
+  `tools_server.py`, `xuong_tu_dong.py`, `game/_test_api.py` và tài liệu đang dùng.
+
+**LORE-02**
+- `SPEC.md`: sửa 10 chỗ nhắc Hệ Thống / bàn tay vàng (người dẫn truyện, chỗ dựa, mục 5,
+  game loop, sơ đồ giao diện, lộ trình). `grep -i "hệ thống|bàn tay vàng" SPEC.md` → 0.
+- `AGENTS.md`: bỏ mục "HỆ THỐNG & BÍ MẬT XUYÊN KHÔNG", thay bằng "BÍ MẬT XUYÊN KHÔNG";
+  bỏ định dạng `👁️‍🗨️ 【Hệ thống】`; đổi "bảng/ngăn Hệ Thống" → "bảng/ngăn Nhân vật".
+  Chỉ còn dòng ghi chốt 2026-12-19.
+- `docs/game/play.html`: nút + tiêu đề "Hệ Thống" → "Nhân vật"; không còn chuỗi nào.
+- `game/tinh_cach.json`: thêm hồ sơ `nvc` (18 tuổi, nam, ấm, nhiệt huyết, giấu bí mật
+  xuyên không, biết tính đường sống); `ghi_chu` đổi thành "NPC + nhân vật chính".
+  `_test_api.py` đổi kỳ vọng thành 3 hồ sơ.
+
+**Kiểm**
+- `node game/_test_engine.js`: 335/335.
+- `python3 tools/ban-giao/dong_bo_du_lieu.py --check`: khớp nguồn chuẩn.
+- `python3 game/_test_api.py`: 621 đạt, 3 hỏng — 1 là "bàn giao" (chưa cập nhật nhật ký,
+  xanh sau commit này), 2 là lỗi có sẵn `bc_c3_*`.
+- 27/35 script chạy được `--help` hoặc import; 4 script xưởng ảnh/video không chạy vì máy
+  thiếu `Pillow`, `numpy`, `scipy`, `imageio_ffmpeg`.
+- Lỗi có sẵn: `kiem_cum_chuong2.py` báo `Hồng Trần` thiếu hồ sơ; `tao_chuong2.py --kiem`
+  báo Ch.2 LỆCH; `sua_gia_dinh.py` assert `c2_p04_0`.
+- **Chưa commit, chưa push** — `[SERVER-OPENHANDS · CHƯA PUSH]`.
+
 ## 2026-12-19 · Nhận bàn giao Gemini: Chương 1 sạch Hệ Thống, dọn 1 trang test
 
 - Sếp giao 5 tệp trong `ban-giao-game-hong-duc-lam.zip`. Đã chép `chuong1.json`

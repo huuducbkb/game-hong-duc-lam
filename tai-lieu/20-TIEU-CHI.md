@@ -106,7 +106,7 @@ mà vẫn nói một câu sai sự thật về thế giới.
 >    (`tai-lieu/CANON-THE-GIOI.md`). Không có dòng nào → **không được viết**.
 > 2. Hỏi: *kinh nghiệm của nhân vật này có đủ để so không?* Người phong ấn ngàn
 >    năm ở tông môn lớn thì **không** được ngạc nhiên vì một chỗ loãng.
-> 3. Chạy `python3 tools/kiem_tuyet_doi.py` — nó liệt kê mọi câu tuyệt đối kèm
+> 3. Chạy `python3 tools/cot-truyen/kiem_tuyet_doi.py` — nó liệt kê mọi câu tuyệt đối kèm
 >    yêu cầu dẫn chứng.
 >
 > **Phân biệt với câu vô hại**: *"lần đầu tiên ta thấy người ta bay"* — so trong
@@ -194,7 +194,7 @@ sau đó thành hai nút bấm vô nghĩa**.
 > **Phân biệt với câu vô hại**: *"Ta biết."* — hai chữ, là **thoại**, đúng giọng
 > nhân vật. Không phải lỗi. Tool đã bỏ qua câu thoại.
 >
-> Chạy `python3 tools/kiem_van_phong.py` — nó liệt kê mọi câu kết nghi vấn.
+> Chạy `python3 tools/cot-truyen/kiem_van_phong.py` — nó liệt kê mọi câu kết nghi vấn.
 
 ### 23. **Lựa chọn không đủ thông tin để cân**
 
@@ -208,7 +208,7 @@ chọn cái gì** — vì đoạn trước không nói ra nội dung, hậu qu�
 > **Cách kiểm**: đọc nhãn, rồi hỏi *"dựa vào đoạn này, ta có đủ để chọn không?"*
 > Nếu phải đoán → đoạn thiếu thông tin, **không phải nhãn sai** (#10 lo nhãn sai).
 >
-> Chạy `python3 tools/kiem_van_phong.py` — nó báo nhãn nhắc tới vật chưa từng
+> Chạy `python3 tools/cot-truyen/kiem_van_phong.py` — nó báo nhãn nhắc tới vật chưa từng
 > xuất hiện trong chương.
 
 ### 24. Đoạn kể **việc không hề xảy ra** (bịa chi tiết)
@@ -224,7 +224,7 @@ trong lời kể, nhưng chưa từng xảy ra trong truyện**.
 > **Cách kiểm**: mỗi sự việc trong đoạn phải truy được về một đoạn trước **có
 > kể sự việc ấy**. Không truy được → hoặc bỏ, hoặc viết đoạn gieo trước.
 >
-> Chạy `python3 tools/kiem_hai_nhanh.py` để bắt trường hợp nặng hơn: **hai nhánh
+> Chạy `python3 tools/cot-truyen/kiem_hai_nhanh.py` để bắt trường hợp nặng hơn: **hai nhánh
 > dùng chung một cảnh** (quy tắc phụ "Hai dòng thời gian").
 
 ---
@@ -244,10 +244,10 @@ trong lời kể, nhưng chưa từng xảy ra trong truyện**.
 
 1. Viết / sửa đoạn văn.
 2. Chạy đối chiếu **24 tiêu chí** — ghi ra giấy nháp cái nào đã kiểm.
-3. Chạy `python3 tools/kiem_tuyet_doi.py` (câu tuyệt đối, #21) +
-   `python3 tools/kiem_noi_tiep.py` (nối tiếp) +
-   `python3 tools/kiem_van_phong.py` (câu kết trừu tượng #22, lựa chọn thiếu
-   thông tin #23) + `python3 tools/kiem_hai_nhanh.py` (hai nhánh trùng cảnh).
+3. Chạy `python3 tools/cot-truyen/kiem_tuyet_doi.py` (câu tuyệt đối, #21) +
+   `python3 tools/cot-truyen/kiem_noi_tiep.py` (nối tiếp) +
+   `python3 tools/cot-truyen/kiem_van_phong.py` (câu kết trừu tượng #22, lựa chọn thiếu
+   thông tin #23) + `python3 tools/cot-truyen/kiem_hai_nhanh.py` (hai nhánh trùng cảnh).
 4. Chạy test Python + JS.
 5. Kiểm md5 hai nguồn.
 6. Ghi nhật ký `tai-lieu/NHAT-KY.md` (mới nhất trên cùng, **kèm số đo cụ thể**).
@@ -255,4 +255,4 @@ trong lời kể, nhưng chưa từng xảy ra trong truyện**.
 > **Sửa 2026-11-17**: bước 3 trước đây bắt chạy `tools/kiem_chuong.py` — tệp này
 > **chưa từng tồn tại** (`git log --all` rỗng). Chỉ có `Engine.kiem_chuong()` bên
 > JS, và nó chỉ kiểm mã trùng, không kiểm nội dung. Đã thay bằng
-> `tools/kiem_tuyet_doi.py`.
+> `tools/cot-truyen/kiem_tuyet_doi.py`.

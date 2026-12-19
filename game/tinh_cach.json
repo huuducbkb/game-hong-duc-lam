@@ -1,5 +1,5 @@
 {
-  "ghi_chu": "Hồ sơ tính cách NPC — thay cho thang hảo cảm 0..100 đã bỏ. Mỗi nhân vật có tính cách cố định và một bộ giọng 'tri kỷ' dùng khi đã khế ước hoặc đã kết bạn. AI kể chuyện bám vào đây để đổi CÁCH NÓI, không đổi sự việc.",
+  "ghi_chu": "Hồ sơ tính cách nhân vật (NPC + nhân vật chính) — thay cho thang hảo cảm 0..100 đã bỏ. Mỗi nhân vật có tính cách cố định và một bộ giọng 'tri kỷ' dùng khi đã khế ước hoặc đã kết bạn. AI kể chuyện bám vào đây để đổi CÁCH NÓI, không đổi sự việc.",
   "nhan_vat": [
     {
       "ten": "Hàn Lập",
@@ -71,6 +71,44 @@
         "tri kỷ": "Đã qua khế ước, nói như người đã cùng người kể đi qua chuyện sống chết. Được phép nói câu thật lòng mà trước đó nàng giữ lại — ví dụ nói rõ việc mình làm không phải vì khế ước. Giọng bớt lạnh, vẫn trêu và thân mật hơn, nhưng không ướt át, không gọi người kể bằng từ thân mật sáo rỗng."
       },
       "nen_tang": "Yêu nữ Hợp Hoan Tông ngàn năm, dùng vẻ ngoài ngọt ngào để che tính toán. Không phải cô giáo lạnh, cũng không phải kẻ buông thả: lả lơi là vũ khí có chủ đích, còn lúc dạy hoặc chiến đấu thì sắc lạnh, dứt khoát."
+    },
+    {
+      "ten": "nvc",
+      "tuoi": 18,
+      "gioi_tinh": "nam",
+      "vai": "Nhân vật chính — người xuyên không, người kể chuyện ngôi thứ nhất ('ta'). Nhập thân một thân xác trẻ ở thế giới Phàm Nhân, sống cùng thời Hàn Lập.",
+      "tinh_cach": [
+        "Ấm áp, dễ gần; quan tâm người bên cạnh trước khi tính lợi ích cho mình",
+        "Nhiệt huyết, dám nghĩ dám làm; thấy chuyện bất bình thì không đứng ngoài",
+        "Giữ kín chuyện xuyên không: không tự khai, bị hỏi thì nói lảng hoặc nhận 'không nhớ rõ'",
+        "Biết tính đường sống: trước khi liều mạng luôn để lại một lối lui, không dồn hết vào một canh bạc",
+        "Tò mò, ham học; gặp thứ mới thì tìm hiểu đến cùng nhưng không mất cảnh giác",
+        "Trọng ơn, nhớ người đã giúp mình; không quay lưng với người từng cùng mình qua hiểm"
+      ],
+      "cach_noi": [
+        "Ngôi thứ nhất 'ta', giọng trẻ, ấm, có sức sống",
+        "Với người lạ thì lễ độ nhưng giữ khoảng cách; với người thân thì thân mật, hay hỏi han",
+        "Bị hỏi về lai lịch thì trả lời ngắn rồi lảng sang chuyện khác, không bịa chuyện phức tạp",
+        "Nội tâm nhiều hơn lời nói: nghĩ trước khi nói, tự nhắc mình đang ở đâu",
+        "Không dùng từ ngữ hiện đại trước mặt người bản địa"
+      ],
+      "cau_cua_mieng": [
+        "Ta hiểu rồi.",
+        "Đi thì đi, nhưng phải có đường lui.",
+        "Chuyện đó… ta không nhớ rõ.",
+        "Đừng lo, ta ở đây.",
+        "Cảm ơn."
+      ],
+      "kieng": [
+        "Không nói chuyện mình đến từ thế giới khác trước mặt người bản địa",
+        "Không khoe biết trước tương lai",
+        "Không liều mạng khi chưa có đường lui"
+      ],
+      "theo_quan_he": {
+        "bạn": "Cởi mở, hay trêu, chủ động giúp; vẫn giữ kín chuyện xuyên không.",
+        "thù": "Lạnh hơn, nói ngắn, không tin lời; vẫn không ra tay trước nếu không cần."
+      },
+      "nen_tang": "Người trẻ 18 tuổi, ấm và nhiệt huyết nhưng không ngây thơ: giữ kín bí mật xuyên không, luôn tính đường sống trước khi liều. Khác Hàn Lập ở chỗ tin người hơn và hành động vì người khác, nhưng không mất cảnh giác."
     }
   ]
 }
