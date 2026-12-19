@@ -1,7 +1,7 @@
 # BẢNG TRẠNG THÁI DỰ ÁN — HỒNG ĐỨC TU TIÊN LỘ
 
 > **Một nơi duy nhất** để **sếp**, **Gemini**, và **OpenHands** nhìn vào là biết ngay việc gì xong, việc gì đang dở, AI nào đang chạy ở đâu.
-> Cập nhật lần cuối: `2026-12-19` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 09c8557]`).
+> Cập nhật lần cuối: `2026-12-19` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH e06a9db]`).
 
 | Mã việc | Nội dung công việc | Phụ trách | Trạng thái | Nơi chạy / Ghi chú |
 | :--- | :--- | :--- | :--- | :--- |
@@ -19,9 +19,9 @@
 | `AI-01` | Gắn quy tắc giao tiếp Gemini ↔ OpenHands vào đầu `AGENTS.md` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 65c5570]` Đã dán khối 6 quy tắc ngay sau phần giới thiệu (dòng 8), trước mục `## 0️⃣` |
 | `DOC-01` | Đặt 4 tài liệu bàn giao vào repo | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 65c5570]` `BAN-DO-DU-AN.md` ở gốc; `GIAO-TIEP-GEMINI-OPENHANDS.md`, `TRANG-THAI-DU-AN.md`, `HUONG-DAN-RA-SOAT-CHUONG-2-3.md` trong `tai-lieu/` |
 | `DOC-02` | Tạo hộp thư AI dùng chung `tai-lieu/HOP-THU-AI.md` + luật cứng đọc trước khi làm việc | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 09c8557]` Đã tạo hộp thư (2 mục đang chờ) và thêm luật 0 vào đầu mục quy tắc `AGENTS.md` |
-| `CI-01` | Sửa 3 bài kiểm ảnh đỏ ở workflow **Kiểm thử** | OpenHands | `XONG — CHỜ PUSH` | `[SERVER-OPENHANDS · CHƯA PUSH]` Thêm 25 cảnh Ch.3 vào `xuong_chuong3.py`, rebuild Xưởng; bỏ kiểm ảnh nhỏ khi máy không có ảnh gốc (CI). API 624/0, engine 335/0 |
-| `TEXT-02` | Biên tập 3 đoạn Ch.2 `c2_p02a`, `c2_p11`, `c2_p12` | OpenHands | `XONG — CHỜ PUSH` | `[SERVER-OPENHANDS · CHƯA PUSH]` Giữ sự việc/lời thoại; cắt hết gạch ngang dài (42/13/9 → 0); độ dài 8.092 / 3.662 / 2.443 ký tự |
-| `IMG-03` | Đưa 25 cảnh Ch.3 vào Xưởng ảnh | OpenHands | `XONG — CHỜ PUSH` | `[SERVER-OPENHANDS · CHƯA PUSH]` 8 nhóm cảnh, 25 prompt, `T.1`–`T.25`; ảnh gốc vẫn chờ vẽ |
+| `CI-01` | Sửa 3 bài kiểm ảnh đỏ ở workflow **Kiểm thử** | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH e06a9db]` Thêm 25 cảnh Ch.3 vào `xuong_chuong3.py`, rebuild Xưởng; bỏ kiểm ảnh nhỏ khi máy không có ảnh gốc (CI). API 624/0, engine 335/0 |
+| `TEXT-02` | Biên tập 3 đoạn Ch.2 `c2_p02a`, `c2_p11`, `c2_p12` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH e06a9db]` Giữ sự việc/lời thoại; cắt hết gạch ngang dài (42/13/9 → 0); độ dài 8.092 / 3.662 / 2.443 ký tự |
+| `IMG-03` | Đưa 25 cảnh Ch.3 vào Xưởng ảnh | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH e06a9db]` 8 nhóm cảnh, 25 prompt, `T.1`–`T.25`; ảnh gốc vẫn chờ vẽ |
 | `VID-01` | *(Mẫu)* Kiểm tra chất lượng video mới xuất từ xưởng | Gemini | `CHỜ` | Khi có video mới, OpenHands đổi trạng thái thành `CHỜ GEMINI XEM VIDEO` và ghi link video ở cột này |
 
 ## Ghi chú chốt canon (không tự ý đổi)
@@ -76,7 +76,7 @@
 - Thêm **luật 0** vào đầu mục *QUY TẮC BÀN GIAO GEMINI ↔ OPENHANDS* trong `AGENTS.md`: bắt buộc đọc hộp thư trước khi làm việc.
 - **CI `3603d91`:** workflow **Kiểm thử** đỏ vì 3 bài ảnh có sẵn — `ảnh nhỏ khớp ảnh gốc (--kiem-tra)` (mong đợi 1, nhận 0), `mọi ảnh truyện dùng đều có cảnh trong Xưởng ảnh` và `ảnh truyện khai mà chưa vẽ đều có cảnh chờ trong Xưởng` (thiếu 25 cảnh `bc_c3_*`). Các run `afca483`, `65c5570`, `f3ba8cb` cũng đỏ đúng 3 bài → không phải hồi quy của đợt này.
 - **Chưa sửa 3 đoạn Ch.2:** không tìm thấy bản Gemini biên tập trong tin nhắn, tệp đính kèm, zip bàn giao hay nhánh nào của repo. Giữ nguyên `c2_p02a`, `c2_p11`, `c2_p12` và `c3_b03`; chờ sếp gửi nguyên văn.
-- **Đã commit & push `09c8557`** — `[GITHUB-MAIN · ĐÃ PUSH 09c8557]`.
+- **Đã commit & push `09c8557`** — `[GITHUB-MAIN · ĐÃ PUSH e06a9db]`.
 
 ## Ghi chú phiên 2026-12-19 — đợt 4 (OpenHands, theo hộp thư AI)
 - **Hộp thư AI:** đã xử lý cả 2 mục Gemini bàn giao; hộp thư hiện không còn việc chờ.
@@ -85,3 +85,4 @@
 - **CI:** 2 bài "cảnh trong Xưởng" đã xanh. Bài `ảnh nhỏ khớp ảnh gốc` bỏ qua khi máy không có ảnh gốc trong `docs/assets/scene` (CI không tải media từ kho HF).
 - **Kiểm:** engine 335/335; API 624/0; `dong_bo_du_lieu.py --check` khớp; `kiem_ban_giao.py` xanh.
 - **Còn lại:** 25 ảnh `bc_c3_*` đã có prompt nhưng chưa vẽ; workflow `xuong-anh.yml` sẽ tạo lại ảnh nhỏ khi ảnh được xử lý.
+- **Đã push `e06a9db`** — workflow **Kiểm thử** xanh (run `50473975882`).

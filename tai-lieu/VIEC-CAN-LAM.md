@@ -11,6 +11,7 @@
 - [x] Nạp Ch.3 vào `tools_server.py` + rebuild `docs/xuong/index.html` (`T.1`–`T.25`).
 - [x] CI: 2 bài cảnh Xưởng xanh; bỏ kiểm ảnh nhỏ khi máy không có ảnh gốc.
 - [ ] **Còn lại**: vẽ 25 ảnh `bc_c3_*` (đã có prompt trong Xưởng ảnh).
+- [x] Đã push `e06a9db`; CI **Kiểm thử** xanh (run `50473975882`).
 
 ## ⏳ 2026-12-19 (đợt 3) — Hộp thư AI + CI
 

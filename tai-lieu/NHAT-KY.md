@@ -38,6 +38,7 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
   `docs/assets/scene` không có ảnh gốc (CI không tải media từ kho HF).
 - **Kiểm:** engine 335/335; API 624/0; `dong_bo_du_lieu.py --check` khớp.
 - **Còn lại:** 25 ảnh `bc_c3_*` chờ vẽ; `xuong-anh.yml` tự tạo lại ảnh nhỏ khi có ảnh.
+- **Đã push `e06a9db`** — workflow **Kiểm thử** xanh (run `50473975882`).
 
 ## 2026-12-19 (đợt 3) · Hộp thư AI + soi CI đỏ `3603d91`
 
