@@ -70,7 +70,7 @@
 - **Đã commit & push `44466e5` lên `main`** — `[GITHUB-MAIN · ĐÃ PUSH 44466e5]`.
 
 ## Ghi chú phiên 2026-12-19 — đợt 3 (OpenHands)
-- Tạo `tai-lieu/HOP-THU-AI.md`: hộp thư duy nhất, chỉ giữ việc đang chờ; xong thì xoá mục. Hiện có 2 mục: CI đỏ ở `3603d91` và chờ Gemini gửi nguyên văn 3 đoạn Ch.2. Đã soạn `tai-lieu/GUI-GEMINI-3-DOAN.md` để sếp copy gửi Gemini.
+- Tạo `tai-lieu/HOP-THU-AI.md`: hộp thư duy nhất, chỉ giữ việc đang chờ; xong thì xoá mục. Hiện có 2 mục: CI đỏ ở `3603d91` và chờ Gemini gửi nguyên văn 3 đoạn Ch.2. Đã soạn tệp tạm để sếp copy gửi Gemini; tệp đã xoá sau khi dùng xong (game không đọc tệp này).
 - Thêm **luật 0** vào đầu mục *QUY TẮC BÀN GIAO GEMINI ↔ OPENHANDS* trong `AGENTS.md`: bắt buộc đọc hộp thư trước khi làm việc.
 - **CI `3603d91`:** workflow **Kiểm thử** đỏ vì 3 bài ảnh có sẵn — `ảnh nhỏ khớp ảnh gốc (--kiem-tra)` (mong đợi 1, nhận 0), `mọi ảnh truyện dùng đều có cảnh trong Xưởng ảnh` và `ảnh truyện khai mà chưa vẽ đều có cảnh chờ trong Xưởng` (thiếu 25 cảnh `bc_c3_*`). Các run `afca483`, `65c5570`, `f3ba8cb` cũng đỏ đúng 3 bài → không phải hồi quy của đợt này.
 - **Chưa sửa 3 đoạn Ch.2:** không tìm thấy bản Gemini biên tập trong tin nhắn, tệp đính kèm, zip bàn giao hay nhánh nào của repo. Giữ nguyên `c2_p02a`, `c2_p11`, `c2_p12` và `c3_b03`; chờ sếp gửi nguyên văn.

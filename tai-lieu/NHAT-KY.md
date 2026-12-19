@@ -43,6 +43,7 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
   (giữ mã đoạn) để OpenHands chép vào JSON, đồng bộ, test, push.
 - Soạn `tai-lieu/GUI-GEMINI-3-DOAN.md` (15.832 ký tự) gồm lời nhắn + nguyên văn 3 đoạn,
   để sếp copy gửi Gemini vì Gemini không mở được hộp thư AI.
+- Đã xoá tệp tạm đó sau khi sếp copy xong; game không đọc tệp này, nội dung truyện vẫn ở `chuong2.json`.
 - **Đã commit & push `09c8557`** — `[GITHUB-MAIN · ĐÃ PUSH 09c8557]`.
 
 ## 2026-12-19 (đợt 2) · REPO-02 + LORE-02: chia tools/, gộp tài liệu, bỏ Hệ Thống khỏi đặc tả
