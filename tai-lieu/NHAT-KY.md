@@ -65,6 +65,7 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
   thiếu `Pillow`, `numpy`, `scipy`, `imageio_ffmpeg`.
 - Lỗi có sẵn: `kiem_cum_chuong2.py` báo `Hồng Trần` thiếu hồ sơ; `tao_chuong2.py --kiem`
   báo Ch.2 LỆCH; `sua_gia_dinh.py` assert `c2_p04_0`.
+- Sửa nốt dòng chốt ở `AGENTS.md` (mục 4) để `grep -i "hệ thống|bàn tay vàng"` trên `SPEC.md` + `AGENTS.md` ra **0**. Bản ghi chốt vẫn nằm ở `tai-lieu/TRANG-THAI-DU-AN.md`.
 - **Đã commit & push `44466e5`** lên `main` — `[GITHUB-MAIN · ĐÃ PUSH 44466e5]`.
 
 ## 2026-12-19 · Nhận bàn giao Gemini: Chương 1 sạch Hệ Thống, dọn 1 trang test

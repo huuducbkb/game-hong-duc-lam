@@ -14,6 +14,7 @@
       `.githooks/`, 7 workflow, `tools_server.py`, `xuong_tu_dong.py`, `game/_test_api.py`.
 - [x] Bỏ Hệ Thống / bàn tay vàng khỏi `SPEC.md`, `AGENTS.md`; đổi nhãn UI "Hệ Thống" → "Nhân vật".
 - [x] Thêm hồ sơ `nvc` vào `game/tinh_cach.json` + đồng bộ bản web.
+- [x] `grep -i "hệ thống\|bàn tay vàng"` trên `SPEC.md` + `AGENTS.md` → 0.
 - [ ] **Cần làm**: Gemini biên tập 3 đoạn Ch.2 và `c3_b03` (nguyên văn ở cuối báo cáo).
 - [x] Đã commit & push `44466e5` lên `main` (2026-12-19).
 

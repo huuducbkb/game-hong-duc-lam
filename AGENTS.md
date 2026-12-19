@@ -12,7 +12,7 @@ Người dùng chỉ có **Safari (iPad/iPhone), KHÔNG có terminal** → mọi
    - `[GITHUB-MAIN · ĐÃ PUSH <hash>]`
    - `[SANDBOX-GEMINI · FILE BÀN GIAO]`
 3. **Không tự xoá file:** Muốn xoá file phải hỏi sếp và ghi rõ 3 ý: file đó là gì, chức năng gì, xoá có ảnh hưởng game không. Tuyệt đối cấm xoá 6 đường dẫn bảo vệ trong `BAN-DO-DU-AN.md`.
-4. **Cốt truyện:** Đã bỏ hoàn toàn **Hệ Thống** khỏi cốt truyện (chốt 2026-12-19). Ngôi kể thống nhất ngôi thứ nhất (`Ta`).
+4. **Cốt truyện:** nhân vật chính không có trợ lực nào ngoài ký ức xuyên không và thần thức mạnh; mọi gợi ý là nội tâm nhân vật (chốt 2026-12-19). Ngôi kể thống nhất ngôi thứ nhất (`Ta`).
 5. **Phân vai Video:** OpenHands không hiểu video → gắn `CHỜ GEMINI XEM VIDEO` trong `TRANG-THAI-DU-AN.md` và dừng ở đó.
 6. **Cuối phiên:** Cập nhật lại `tai-lieu/TRANG-THAI-DU-AN.md` và ghi rõ: đã xong gì, đang dừng ở đâu, đã push GitHub chưa.
 
