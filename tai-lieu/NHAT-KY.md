@@ -25,6 +25,21 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
 `game/chapters/chuong3.json` dùng 25 cảnh `bc_c3_*` mà Xưởng ảnh chưa có thẻ
 (chưa viết prompt) — cần viết prompt 25 cảnh đó ở phiên sau.
 
+## 2026-12-19 (đợt 3) · Hộp thư AI + soi CI đỏ `3603d91`
+
+- Tạo `tai-lieu/HOP-THU-AI.md` — hộp thư duy nhất Gemini ↔ OpenHands, chỉ giữ việc đang
+  chờ, xong thì xoá mục. Hiện có 1 mục: CI đỏ ở `3603d91`.
+- Thêm **luật 0** vào đầu mục *QUY TẮC BÀN GIAO GEMINI ↔ OPENHANDS* trong `AGENTS.md`:
+  mỗi lần vào GitHub phải đọc hộp thư trước.
+- Soi run `50467591428` (workflow **Kiểm thử**, commit `3603d91`): **624 đạt, 3 hỏng**.
+  Ba bài hỏng đều là ảnh: `ảnh nhỏ khớp ảnh gốc (--kiem-tra)` (mong đợi 1, nhận 0),
+  `mọi ảnh truyện dùng đều có cảnh trong Xưởng ảnh` và `ảnh truyện khai mà chưa vẽ
+  đều có cảnh chờ trong Xưởng` (thiếu 25 cảnh `bc_c3_*`).
+- Đối chiếu run cũ `afca483`, `65c5570`, `f3ba8cb`: cũng đỏ đúng 3 bài → **không do
+  `3603d91`**, là nợ nội dung Ch.3 đã ghi từ 2026-12-16.
+- **Chưa sửa 3 đoạn Ch.2:** không có bản Gemini biên tập trong tin nhắn, tệp đính kèm,
+  zip bàn giao hay nhánh repo. Giữ nguyên `c2_p02a`, `c2_p11`, `c2_p12`, `c3_b03`.
+
 ## 2026-12-19 (đợt 2) · REPO-02 + LORE-02: chia tools/, gộp tài liệu, bỏ Hệ Thống khỏi đặc tả
 
 **REPO-02 — gộp tài liệu**

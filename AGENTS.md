@@ -6,6 +6,7 @@ Người chơi xuyên không vào thế giới đó, sống cùng thời Hàn L�
 Người dùng chỉ có **Safari (iPad/iPhone), KHÔNG có terminal** → mọi thứ phải qua giao diện web.
 
 ## QUY TẮC BÀN GIAO GEMINI ↔ OPENHANDS (BẮT BUỘC)
+0. **Mỗi lần vào GitHub, BẮT BUỘC đọc `tai-lieu/HOP-THU-AI.md` TRƯỚC khi làm bất kỳ việc gì. Làm xong mục nào thì xoá mục đó khỏi file.**
 1. **Đầu phiên:** Đọc `tai-lieu/TRANG-THAI-DU-AN.md` trước khi làm bất kỳ việc gì. Việc nào đang ghi `XONG — ĐÃ LÊN GITHUB` thì TUYỆT ĐỐI không làm lại trừ khi sếp yêu cầu.
 2. **Báo nơi đang chạy:** Mọi câu trả lời có sửa file phải mở đầu bằng 1 trong 3 nhãn:
    - `[SERVER-OPENHANDS · CHƯA PUSH]`

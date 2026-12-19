@@ -2,7 +2,16 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-19** (đợt 2: REPO-02 chia tools/ + gộp tài liệu, LORE-02 bỏ Hệ Thống + thêm hồ sơ nvc)
+> Cập nhật lần cuối: **2026-12-19** (đợt 3: hộp thư AI, soi CI đỏ `3603d91`)
+
+## ⏳ 2026-12-19 (đợt 3) — Hộp thư AI + CI
+
+- [x] Tạo `tai-lieu/HOP-THU-AI.md` (1 mục đang chờ: CI đỏ `3603d91`).
+- [x] Thêm luật 0 vào đầu mục quy tắc `AGENTS.md`: đọc hộp thư trước khi làm việc.
+- [x] Soi CI `3603d91`: 3 bài ảnh có sẵn, không do commit này.
+- [ ] **Đang chờ**: nguyên văn 3 đoạn `c2_p02a`, `c2_p11`, `c2_p12` do Gemini biên tập —
+      chưa có trong tin nhắn/tệp đính kèm/zip/nhánh repo.
+- [ ] **Chờ chốt**: sửa 25 cảnh `bc_c3_*` + tạo lại ảnh nhỏ, hay chấp nhận CI đỏ.
 
 ## ✅ XONG 2026-12-19 (đợt 2) — REPO-02 + LORE-02
 
