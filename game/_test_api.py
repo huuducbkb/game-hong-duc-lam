@@ -843,8 +843,9 @@ for _so, _ds in _ds_theo_chuong.items():
               "{" in _ds[_did]["ke"], True)
 
 # Hai bạn đồng hành đã khế ước phải có lời kể kiểu tri kỷ (câu thật lòng).
+# Bản viết lại 2026-12-19 dùng "chẳng phải vì khế ước" — kiểm cả hai cách nói.
 check("c1_p13: Tuyết Cơ nói câu tri kỷ",
-      "không phải vì khế ước" in _ds1["c1_p13"]["ke"], True)
+      re.search(r"(không|chẳng) phải vì khế ước", _ds1["c1_p13"]["ke"]) is not None, True)
 # Chương 2 đã viết lại: câu tri kỷ cũ ở c2_p08 không còn, nên chỉ kiểm c1_p13.
 
 print("\n=== K. Tính cách NPC vào được tới prompt kể chuyện ===")

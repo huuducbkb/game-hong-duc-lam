@@ -5,6 +5,17 @@ Người chơi xuyên không vào thế giới đó, sống cùng thời Hàn L�
 
 Người dùng chỉ có **Safari (iPad/iPhone), KHÔNG có terminal** → mọi thứ phải qua giao diện web.
 
+## QUY TẮC BÀN GIAO GEMINI ↔ OPENHANDS (BẮT BUỘC)
+1. **Đầu phiên:** Đọc `tai-lieu/TRANG-THAI-DU-AN.md` trước khi làm bất kỳ việc gì. Việc nào đang ghi `XONG — ĐÃ LÊN GITHUB` thì TUYỆT ĐỐI không làm lại trừ khi sếp yêu cầu.
+2. **Báo nơi đang chạy:** Mọi câu trả lời có sửa file phải mở đầu bằng 1 trong 3 nhãn:
+   - `[SERVER-OPENHANDS · CHƯA PUSH]`
+   - `[GITHUB-MAIN · ĐÃ PUSH <hash>]`
+   - `[SANDBOX-GEMINI · FILE BÀN GIAO]`
+3. **Không tự xoá file:** Muốn xoá file phải hỏi sếp và ghi rõ 3 ý: file đó là gì, chức năng gì, xoá có ảnh hưởng game không. Tuyệt đối cấm xoá 6 đường dẫn bảo vệ trong `BAN-DO-DU-AN.md`.
+4. **Cốt truyện:** Đã bỏ hoàn toàn **Hệ Thống** khỏi cốt truyện (chốt 2026-12-19). Ngôi kể thống nhất ngôi thứ nhất (`Ta`).
+5. **Phân vai Video:** OpenHands không hiểu video → gắn `CHỜ GEMINI XEM VIDEO` trong `TRANG-THAI-DU-AN.md` và dừng ở đó.
+6. **Cuối phiên:** Cập nhật lại `tai-lieu/TRANG-THAI-DU-AN.md` và ghi rõ: đã xong gì, đang dừng ở đâu, đã push GitHub chưa.
+
 ## 0️⃣ TRƯỚC KHI BÁO XONG — chạy ba bước, không bỏ bước nào
 
 Đây là mục **đầu tiên** vì đây là chỗ hay hỏng nhất: tôi đã quên gửi danh sách

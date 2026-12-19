@@ -20,6 +20,7 @@ DICH = GOC / "docs" / "game" / "du-lieu"
 CAP = [
     (NGUON / "chapters" / "chuong1.json", DICH / "chuong1.json"),
     (NGUON / "chapters" / "chuong2.json", DICH / "chuong2.json"),
+    (NGUON / "chapters" / "chuong3.json", DICH / "chuong3.json"),
     (NGUON / "tinh_cach.json", DICH / "tinh_cach.json"),
     (NGUON / "xuat_than.json", DICH / "xuat_than.json"),
 ]

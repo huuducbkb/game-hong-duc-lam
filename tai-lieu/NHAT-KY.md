@@ -25,6 +25,33 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
 `game/chapters/chuong3.json` dùng 25 cảnh `bc_c3_*` mà Xưởng ảnh chưa có thẻ
 (chưa viết prompt) — cần viết prompt 25 cảnh đó ở phiên sau.
 
+## 2026-12-19 · Nhận bàn giao Gemini: Chương 1 sạch Hệ Thống, dọn 1 trang test
+
+- Sếp giao 5 tệp trong `ban-giao-game-hong-duc-lam.zip`. Đã chép `chuong1.json`
+  (45/45 đoạn) vào `game/chapters/` rồi chạy `tools/dong_bo_du_lieu.py`;
+  `--check` báo "Dữ liệu chương đã đồng bộ".
+- File bàn giao **thiếu khối `ket`** cuối chương. Đã giữ lại khối `ket` từ bản cũ
+  (khối này không chứa Hệ Thống) để màn kết Chương 1 còn lời kết và `chuong_sau = 2`;
+  toàn bộ 45 đoạn vẫn là bản viết lại của Gemini.
+- Đặt `BAN-DO-DU-AN.md` ở gốc; `GIAO-TIEP-GEMINI-OPENHANDS.md`,
+  `TRANG-THAI-DU-AN.md`, `HUONG-DAN-RA-SOAT-CHUONG-2-3.md` vào `tai-lieu/`.
+  Dán khối 6 quy tắc Gemini ↔ OpenHands vào đầu `AGENTS.md` (dòng 8).
+- Xoá đúng `docs/game/thu-chuong2-7k3m9q.html`; kiểm lại 6 link bảo vệ vẫn còn.
+- Quét Ch.2 (28 đoạn): 0 Hệ Thống, 3 đoạn nhiều gạch ngang — `c2_p02a` (42),
+  `c2_p11` (13), `c2_p12` (9). Quét Ch.3 (25 đoạn): `c3_p01` thiếu cách sau dấu chấm
+  và lệch ngôi "ngươi"; thêm nghi vấn `c3_b03` ("ngươi" phiếm chỉ).
+- Sửa 1 bài thử theo bản viết lại: `c1_p13` giờ dùng "chẳng phải vì khế ước" →
+  regex nhận cả "không/chẳng".
+- Sửa `c3_p01` Chương 3: `lưng.Bước` → `lưng. Bước`, `chờ ngươi bước tiếp` →
+  `chờ ta bước tiếp`. Quét lại Ch.3 chỉ còn nghi vấn `c3_b03` ("ngươi" phiếm chỉ).
+- Sửa chú thích Tuyết Cơ ở `docs/game/ai.js` dòng 223–225 và docstring tương ứng
+  trong `game/ai.py` theo hồ sơ 2026-12-06.
+- `tools/dong_bo_du_lieu.py` trước đây chỉ chép Ch.1–2 → thêm `chuong3.json` vào
+  `CAP`; `--check` giờ kiểm cả Ch.3, `docs/game/du-lieu/chuong3.json` khớp nguồn.
+- Kiểm: `node game/_test_engine.js` 335/335; `game/_test_api.py` 622 đạt, 2 hỏng
+  còn lại là lỗi có sẵn từ commit Chương 3 (25 cảnh `bc_c3_*` chưa có thẻ Xưởng ảnh).
+- **Chưa commit, chưa push** — `[SERVER-OPENHANDS · CHƯA PUSH]`.
+
 ## 2026-12-16 (tiếp 9) · Xưởng ảnh/video: bấm "Kiểm tra" hết 404
 
 Người dùng báo: vào Xưởng ảnh bấm "🔄 Kiểm tra" thì báo không tìm thấy ảnh. Nguyên

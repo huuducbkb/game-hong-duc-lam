@@ -156,8 +156,8 @@ def _phan_tinh_cach(npc) -> str:
     """Khối prompt mô tả tính cách cố định của NPC trong cảnh.
 
     Giọng điệu bám hồ sơ tính cách, không bám điểm số: Hàn Lập lạnh vì hắn là
-    người tính đường lui, Tuyết Cơ dạy bằng sự thật phũ phàng, kiếm linh nói
-    câu châm chọc rồi im. Quan hệ (bạn / thù / tri kỷ) chỉ đổi mức thân mật,
+    người tính đường lui, Tuyết Cơ ngọt ngào ma mị có chủ đích, chỉ lạnh và sắc
+    khi dạy hoặc chiến đấu. Quan hệ (bạn / thù / tri kỷ) chỉ đổi mức thân mật,
     không đổi tính cách.
     """
     if not npc:

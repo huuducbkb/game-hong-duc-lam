@@ -2,7 +2,21 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-15** (prompt tiếng Chương 2 viết lại theo khuôn Chương 1 · đưa 28 cảnh Chương 2 vào nguồn sinh trang)
+> Cập nhật lần cuối: **2026-12-19** (nhận bàn giao Gemini: Chương 1 sạch Hệ Thống, đặt 4 tài liệu, xoá 1 trang test)
+
+## ✅ XONG 2026-12-19 — Nhận bàn giao Gemini (Chương 1 + tài liệu + dọn trang test)
+
+- [x] Chép `chuong1.json` (45/45 đoạn) vào `game/chapters/`, giữ khối `ket` cuối
+      chương từ bản cũ (file bàn giao thiếu), chạy `tools/dong_bo_du_lieu.py`.
+- [x] `BAN-DO-DU-AN.md` ở gốc; 3 tài liệu còn lại trong `tai-lieu/`.
+- [x] Dán khối 6 quy tắc Gemini ↔ OpenHands vào đầu `AGENTS.md`.
+- [x] Xoá `docs/game/thu-chuong2-7k3m9q.html`; 6 link bảo vệ còn nguyên.
+- [x] Quét Ch.2/Ch.3: danh sách lỗi đã ghi vào `tai-lieu/TRANG-THAI-DU-AN.md`.
+- [x] Sửa `c3_p01` Ch.3 (cách sau dấu chấm + ngôi kể) và đồng bộ Ch.3 sang bản web.
+- [x] Sửa chú thích Tuyết Cơ ở `docs/game/ai.js` + `game/ai.py` theo hồ sơ 2026-12-06.
+- [x] Thêm `chuong3.json` vào `tools/dong_bo_du_lieu.py` (trước đây Ch.3 không được chép).
+- [ ] **Cần làm**: Gemini biên tập 3 đoạn Ch.2 nhiều gạch ngang và chốt `c3_b03`.
+- [ ] **Cần làm**: commit + push các thay đổi này lên `main` (hiện `[SERVER-OPENHANDS · CHƯA PUSH]`).
 
 ## 🔄 ĐANG LÀM 2026-12-16 — Chuyển tài nguyên nặng sang Hugging Face
 
