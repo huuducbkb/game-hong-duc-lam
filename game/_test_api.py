@@ -661,13 +661,12 @@ check("mọi prompt ảnh đều cấm chữ",
 print("\n=== X. Xưởng chỉ còn cảnh còn thật trong truyện ===")
 import du_lieu_am as _A
 _anh_truyen = set()
-for _f in ("game/chapters/chuong1.json", "game/chapters/chuong2.json"):
-    _p = os.path.join(GOC, _f)
-    if os.path.exists(_p):
-        for _x in json.load(open(_p, encoding="utf-8")).get("doan", []):
-            _a = (_x.get("hinh_anh") or {}).get("anh")
-            if _a:
-                _anh_truyen.add(os.path.splitext(os.path.basename(_a))[0])
+import glob as _g
+for _p in sorted(_g.glob(os.path.join(GOC, "game/chapters/chuong*.json"))):
+    for _x in json.load(open(_p, encoding="utf-8")).get("doan", []):
+        _a = (_x.get("hinh_anh") or {}).get("anh")
+        if _a:
+            _anh_truyen.add(os.path.splitext(os.path.basename(_a))[0])
 # Avatar trận đang chờ ảnh: cố ý hiện sớm để người dùng tạo ảnh, chưa gắn vào
 # đoạn truyện nên không nằm trong _anh_truyen.
 _luon_hien = {a["key"] for a in _TS.ASSETS if a.get("luon_hien")}
@@ -1759,7 +1758,12 @@ else:
 _pb = json.load(open(os.path.join(GOC, "docs/assets/anh-phien-ban.json"), encoding="utf-8"))
 check("có dấu phiên bản ảnh cho ?v=", isinstance(_pb.get("v"), str) and len(_pb["v"]) >= 8, True)
 check("dấu phiên bản ghi đủ ảnh gốc", sorted((_pb.get("nguon") or {}).keys()), _scene)
-if not NEN_OK:
+# Ảnh gốc đã chuyển sang kho HF; máy CI không có tệp nào trong scene/ thì
+# không có gì để đối chiếu ảnh nhỏ.
+_SCENE_DIR = os.path.join(GOC, "docs/assets/scene")
+_CO_ANH_GOC = os.path.isdir(_SCENE_DIR) and any(
+    f.lower().endswith((".jpg", ".png")) for f in os.listdir(_SCENE_DIR))
+if not NEN_OK or not _CO_ANH_GOC:
     bo_qua_do("ảnh nhỏ khớp ảnh gốc (--kiem-tra)")
 else:
     _p = _sp.run([sys.executable, "tools/xuong/tao_anh_nho.py", "--kiem-tra"], cwd=GOC,

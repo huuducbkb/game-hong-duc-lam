@@ -399,6 +399,13 @@ C2 = _ilu.module_from_spec(_c2_spec)
 _c2_spec.loader.exec_module(C2)
 ASSETS.extend(C2.assets(STYLE_MAU))
 
+# Chương 3: Hoàng Phong Sơn và Hắc Phong Lâm (xem tools/xuong/xuong_chuong3.py).
+_c3_spec = _ilu.spec_from_file_location(
+    "xuong_chuong3", os.path.join(ROOT, "tools", "xuong", "xuong_chuong3.py"))
+C3 = _ilu.module_from_spec(_c3_spec)
+_c3_spec.loader.exec_module(C3)
+ASSETS.extend(C3.assets(STYLE_MAU))
+
 # Ảnh truyện/nhân vật dùng khối bán thực tế thay cho mực đen thuần.
 for _a in ASSETS:
     if _a["key"] in MAU_KEYS and _a["prompt"].startswith(STYLE):
@@ -522,6 +529,8 @@ DOAN_CUA_ANH = {
 DOAN_CUA_ANH.update(MP.doan_cua_anh())
 # ─ Chương 2: mỗi đoạn một cảnh riêng (24 cảnh còn thiếu ảnh) ─
 DOAN_CUA_ANH.update(C2.doan_cua_anh())
+# ─ Chương 3: mỗi đoạn một cảnh riêng (25 cảnh còn thiếu ảnh) ─
+DOAN_CUA_ANH.update(C3.doan_cua_anh())
 
 # Bố cục Xưởng: nhóm theo chương / công dụng để dễ nhìn.
 NHOM_BO_CUC = [
@@ -529,6 +538,7 @@ NHOM_BO_CUC = [
     {"ma": "giao-dien", "ten": "Giao diện", "mota": "Nền, khung, nút, ấn son."},
     {"ma": "c1-mon-phai", "ten": "Chương 1 — nhánh môn phái", "mota": "Sân tập, vườn thuốc, tân xá, ngọc cốt."},
     {"ma": "c2-tieu-hoi", "ten": "Chương 2 — Tiểu hội Thái Nam Sơn Cốc", "mota": "Miếu cũ, hẻm núi, chợ phiên, khe núi, ba lối kết."},
+    {"ma": "c3-hoang-phong", "ten": "Chương 3 — Hoàng Phong Sơn", "mota": "Trắc linh đài, ngoại môn, Hắc Phong Lâm, Hắc Phong Phường, phế tích."},
 ]
 
 # key -> mã nhóm bố cục (mặc định suy theo `nhom`/tiền tố)
@@ -548,6 +558,8 @@ XUONG_PHAN = [
      "mota": "Tân xá đêm, ngọc cốt, Tuyết Cơ."},
     {"ma": "c2-tieu-hoi", "icon": "🏔️", "ten": "Chương 2 · Tiểu hội Thái Nam Sơn Cốc",
      "mota": "Miếu cũ, hẻm núi, chợ phiên, Thăng Tiên Lệnh, ba lối kết."},
+    {"ma": "c3-hoang-phong", "icon": "🌫️", "ten": "Chương 3 · Hoàng Phong Sơn",
+     "mota": "Trắc linh đài, ngoại môn, Hắc Phong Lâm, chợ đen, phế tích."},
 ]
 
 # Nhóm cảnh theo thứ tự truyện. `keys` = ảnh của nhóm; `mau` = ảnh mẫu cần
@@ -560,7 +572,7 @@ NHOM_CANH = [
      "keys": ["bg-main", "panel-character", "panel-story", "avatar-ring",
               "btn-choice", "seal", "divider-ink"],
      "mau": []},
-    ] + MP.NHOM_CANH + C2.NHOM_CANH
+    ] + MP.NHOM_CANH + C2.NHOM_CANH + C3.NHOM_CANH
 
 # Xưởng chỉ được hiện cảnh còn thật trong truyện. Truyện đổi thì Xưởng đổi theo,
 # không để lại thẻ mồ côi khi một nhánh truyện bị xoá.
@@ -620,7 +632,7 @@ def nhom_canh(ma: str) -> dict:
 
 def so_hien_thi() -> dict:
     """key -> nhãn số hiển thị, đánh số tuần tự trong từng phần (C.x, D.x, P.x)."""
-    tien_to = {"chung": "C", "c1-mon-phai": "P", "c2-tieu-hoi": "H"}
+    tien_to = {"chung": "C", "c1-mon-phai": "P", "c2-tieu-hoi": "H", "c3-hoang-phong": "T"}
     dem, kq = {}, {}
     for n in NHOM_CANH:
         for k in n["keys"]:

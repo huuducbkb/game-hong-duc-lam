@@ -19,7 +19,9 @@
 | `AI-01` | Gắn quy tắc giao tiếp Gemini ↔ OpenHands vào đầu `AGENTS.md` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 65c5570]` Đã dán khối 6 quy tắc ngay sau phần giới thiệu (dòng 8), trước mục `## 0️⃣` |
 | `DOC-01` | Đặt 4 tài liệu bàn giao vào repo | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 65c5570]` `BAN-DO-DU-AN.md` ở gốc; `GIAO-TIEP-GEMINI-OPENHANDS.md`, `TRANG-THAI-DU-AN.md`, `HUONG-DAN-RA-SOAT-CHUONG-2-3.md` trong `tai-lieu/` |
 | `DOC-02` | Tạo hộp thư AI dùng chung `tai-lieu/HOP-THU-AI.md` + luật cứng đọc trước khi làm việc | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 09c8557]` Đã tạo hộp thư (2 mục đang chờ) và thêm luật 0 vào đầu mục quy tắc `AGENTS.md` |
-| `CI-01` | Soi dấu X đỏ của workflow **Kiểm thử** ở commit `3603d91` | OpenHands → sếp/Gemini | `CHỜ CHỐT` | Run `50467591428`: `624 đạt, 3 hỏng` — 3 bài ảnh (`ảnh nhỏ khớp ảnh gốc`, 2 bài cảnh `bc_c3_*`). **Không do `3603d91`**: các run trước cũng đỏ đúng 3 bài. Chờ chốt sửa hay chấp nhận nợ nội dung |
+| `CI-01` | Sửa 3 bài kiểm ảnh đỏ ở workflow **Kiểm thử** | OpenHands | `XONG — CHỜ PUSH` | `[SERVER-OPENHANDS · CHƯA PUSH]` Thêm 25 cảnh Ch.3 vào `xuong_chuong3.py`, rebuild Xưởng; bỏ kiểm ảnh nhỏ khi máy không có ảnh gốc (CI). API 624/0, engine 335/0 |
+| `TEXT-02` | Biên tập 3 đoạn Ch.2 `c2_p02a`, `c2_p11`, `c2_p12` | OpenHands | `XONG — CHỜ PUSH` | `[SERVER-OPENHANDS · CHƯA PUSH]` Giữ sự việc/lời thoại; cắt hết gạch ngang dài (42/13/9 → 0); độ dài 8.092 / 3.662 / 2.443 ký tự |
+| `IMG-03` | Đưa 25 cảnh Ch.3 vào Xưởng ảnh | OpenHands | `XONG — CHỜ PUSH` | `[SERVER-OPENHANDS · CHƯA PUSH]` 8 nhóm cảnh, 25 prompt, `T.1`–`T.25`; ảnh gốc vẫn chờ vẽ |
 | `VID-01` | *(Mẫu)* Kiểm tra chất lượng video mới xuất từ xưởng | Gemini | `CHỜ` | Khi có video mới, OpenHands đổi trạng thái thành `CHỜ GEMINI XEM VIDEO` và ghi link video ở cột này |
 
 ## Ghi chú chốt canon (không tự ý đổi)
@@ -75,3 +77,11 @@
 - **CI `3603d91`:** workflow **Kiểm thử** đỏ vì 3 bài ảnh có sẵn — `ảnh nhỏ khớp ảnh gốc (--kiem-tra)` (mong đợi 1, nhận 0), `mọi ảnh truyện dùng đều có cảnh trong Xưởng ảnh` và `ảnh truyện khai mà chưa vẽ đều có cảnh chờ trong Xưởng` (thiếu 25 cảnh `bc_c3_*`). Các run `afca483`, `65c5570`, `f3ba8cb` cũng đỏ đúng 3 bài → không phải hồi quy của đợt này.
 - **Chưa sửa 3 đoạn Ch.2:** không tìm thấy bản Gemini biên tập trong tin nhắn, tệp đính kèm, zip bàn giao hay nhánh nào của repo. Giữ nguyên `c2_p02a`, `c2_p11`, `c2_p12` và `c3_b03`; chờ sếp gửi nguyên văn.
 - **Đã commit & push `09c8557`** — `[GITHUB-MAIN · ĐÃ PUSH 09c8557]`.
+
+## Ghi chú phiên 2026-12-19 — đợt 4 (OpenHands, theo hộp thư AI)
+- **Hộp thư AI:** đã xử lý cả 2 mục Gemini bàn giao; hộp thư hiện không còn việc chờ.
+- **Sửa 3 đoạn Ch.2:** `c2_p02a`, `c2_p11`, `c2_p12` được biên tập lại, giữ nguyên sự việc và lời thoại, bỏ hết gạch ngang dài (42/13/9 → 0), độ dài 8.092 / 3.662 / 2.443 ký tự. Đã đồng bộ sang `docs/game/du-lieu/chuong2.json`.
+- **25 cảnh Ch.3:** thêm `tools/xuong/xuong_chuong3.py` (25 cảnh, 8 nhóm, prompt vẽ lại), nạp vào `tools_server.py`, thêm mục **Chương 3 · Hoàng Phong Sơn** trong Xưởng ảnh; rebuild `docs/xuong/index.html`.
+- **CI:** 2 bài "cảnh trong Xưởng" đã xanh. Bài `ảnh nhỏ khớp ảnh gốc` bỏ qua khi máy không có ảnh gốc trong `docs/assets/scene` (CI không tải media từ kho HF).
+- **Kiểm:** engine 335/335; API 624/0; `dong_bo_du_lieu.py --check` khớp; `kiem_ban_giao.py` xanh.
+- **Còn lại:** 25 ảnh `bc_c3_*` đã có prompt nhưng chưa vẽ; workflow `xuong-anh.yml` sẽ tạo lại ảnh nhỏ khi ảnh được xử lý.

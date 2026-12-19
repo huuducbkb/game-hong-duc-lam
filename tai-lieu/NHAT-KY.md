@@ -25,6 +25,20 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
 `game/chapters/chuong3.json` dùng 25 cảnh `bc_c3_*` mà Xưởng ảnh chưa có thẻ
 (chưa viết prompt) — cần viết prompt 25 cảnh đó ở phiên sau.
 
+## 2026-12-19 (đợt 4) · Xử lý hộp thư AI: sửa 3 đoạn Ch.2 + 25 cảnh Ch.3
+
+- **Hộp thư AI:** Gemini bàn giao 2 việc (không mở được GitHub); OpenHands làm trực tiếp.
+- **Biên tập 3 đoạn Ch.2:** `c2_p02a` (8.092 ký tự), `c2_p11` (3.662), `c2_p12` (2.443).
+  Giữ nguyên sự việc, lời thoại, ngôi `ta`; bỏ hết gạch ngang dài (42/13/9 → 0);
+  sửa câu dịch máy, câu lặp. Không đụng `c3_b03`.
+- **25 cảnh Ch.3:** tạo `tools/xuong/xuong_chuong3.py` — 25 cảnh, 8 nhóm, prompt vẽ lại;
+  nạp vào `tools_server.py` (ASSETS, DOAN_CUA_ANH, NHOM_CANH), thêm phần
+  **Chương 3 · Hoàng Phong Sơn**, đánh số `T.1`–`T.25`; rebuild `docs/xuong/index.html`.
+- **CI:** 2 bài "cảnh trong Xưởng" xanh; bài `ảnh nhỏ khớp ảnh gốc` bỏ qua khi
+  `docs/assets/scene` không có ảnh gốc (CI không tải media từ kho HF).
+- **Kiểm:** engine 335/335; API 624/0; `dong_bo_du_lieu.py --check` khớp.
+- **Còn lại:** 25 ảnh `bc_c3_*` chờ vẽ; `xuong-anh.yml` tự tạo lại ảnh nhỏ khi có ảnh.
+
 ## 2026-12-19 (đợt 3) · Hộp thư AI + soi CI đỏ `3603d91`
 
 - Tạo `tai-lieu/HOP-THU-AI.md` — hộp thư duy nhất Gemini ↔ OpenHands, chỉ giữ việc đang

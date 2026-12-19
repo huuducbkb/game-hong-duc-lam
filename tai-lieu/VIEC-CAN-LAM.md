@@ -4,6 +4,14 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-19** (đợt 3: hộp thư AI, soi CI đỏ `3603d91`)
 
+## ✅ XONG 2026-12-19 (đợt 4) — Hộp thư AI: 3 đoạn Ch.2 + 25 cảnh Ch.3
+
+- [x] Biên tập `c2_p02a`, `c2_p11`, `c2_p12` (bỏ hết gạch ngang dài, giữ sự việc/lời thoại).
+- [x] Thêm `tools/xuong/xuong_chuong3.py`: 25 cảnh, 8 nhóm, prompt vẽ lại.
+- [x] Nạp Ch.3 vào `tools_server.py` + rebuild `docs/xuong/index.html` (`T.1`–`T.25`).
+- [x] CI: 2 bài cảnh Xưởng xanh; bỏ kiểm ảnh nhỏ khi máy không có ảnh gốc.
+- [ ] **Còn lại**: vẽ 25 ảnh `bc_c3_*` (đã có prompt trong Xưởng ảnh).
+
 ## ⏳ 2026-12-19 (đợt 3) — Hộp thư AI + CI
 
 - [x] Tạo `tai-lieu/HOP-THU-AI.md` (2 mục: CI đỏ `3603d91` + chờ Gemini gửi 3 đoạn Ch.2).
