@@ -10,7 +10,8 @@
 - [x] Thêm luật 0 vào đầu mục quy tắc `AGENTS.md`: đọc hộp thư trước khi làm việc.
 - [x] Soi CI `3603d91`: 3 bài ảnh có sẵn, không do commit này.
 - [ ] **Đang chờ**: nguyên văn 3 đoạn `c2_p02a`, `c2_p11`, `c2_p12` do Gemini biên tập —
-      đã ghi yêu cầu vào `tai-lieu/HOP-THU-AI.md` để Gemini dán vào.
+      đã ghi yêu cầu vào `tai-lieu/HOP-THU-AI.md` và soạn sẵn
+      `tai-lieu/GUI-GEMINI-3-DOAN.md` để sếp copy gửi Gemini.
 - [ ] **Chờ chốt**: sửa 25 cảnh `bc_c3_*` + tạo lại ảnh nhỏ, hay chấp nhận CI đỏ.
 - [x] Đã commit & push `09c8557` lên `main` (2026-12-19).
 

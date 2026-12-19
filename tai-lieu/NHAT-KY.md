@@ -41,6 +41,8 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
   zip bàn giao hay nhánh repo. Giữ nguyên `c2_p02a`, `c2_p11`, `c2_p12`, `c3_b03`.
 - Thêm mục 2 vào hộp thư: yêu cầu Gemini dán nguyên văn `c2_p02a`, `c2_p11`, `c2_p12`
   (giữ mã đoạn) để OpenHands chép vào JSON, đồng bộ, test, push.
+- Soạn `tai-lieu/GUI-GEMINI-3-DOAN.md` (15.832 ký tự) gồm lời nhắn + nguyên văn 3 đoạn,
+  để sếp copy gửi Gemini vì Gemini không mở được hộp thư AI.
 - **Đã commit & push `09c8557`** — `[GITHUB-MAIN · ĐÃ PUSH 09c8557]`.
 
 ## 2026-12-19 (đợt 2) · REPO-02 + LORE-02: chia tools/, gộp tài liệu, bỏ Hệ Thống khỏi đặc tả
