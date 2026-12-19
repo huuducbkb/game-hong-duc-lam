@@ -50,7 +50,7 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
   `CAP`; `--check` giờ kiểm cả Ch.3, `docs/game/du-lieu/chuong3.json` khớp nguồn.
 - Kiểm: `node game/_test_engine.js` 335/335; `game/_test_api.py` 622 đạt, 2 hỏng
   còn lại là lỗi có sẵn từ commit Chương 3 (25 cảnh `bc_c3_*` chưa có thẻ Xưởng ảnh).
-- **Chưa commit, chưa push** — `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- **Đã commit & push `65c5570`** lên `main` — `[GITHUB-MAIN · ĐÃ PUSH 65c5570]`.
 
 ## 2026-12-16 (tiếp 9) · Xưởng ảnh/video: bấm "Kiểm tra" hết 404
 

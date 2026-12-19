@@ -16,7 +16,7 @@
 - [x] Sửa chú thích Tuyết Cơ ở `docs/game/ai.js` + `game/ai.py` theo hồ sơ 2026-12-06.
 - [x] Thêm `chuong3.json` vào `tools/dong_bo_du_lieu.py` (trước đây Ch.3 không được chép).
 - [ ] **Cần làm**: Gemini biên tập 3 đoạn Ch.2 nhiều gạch ngang và chốt `c3_b03`.
-- [ ] **Cần làm**: commit + push các thay đổi này lên `main` (hiện `[SERVER-OPENHANDS · CHƯA PUSH]`).
+- [x] Đã commit & push `65c5570` lên `main` (2026-12-19).
 
 ## 🔄 ĐANG LÀM 2026-12-16 — Chuyển tài nguyên nặng sang Hugging Face
 
