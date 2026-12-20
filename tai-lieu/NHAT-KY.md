@@ -45,6 +45,7 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
 - **Sửa nhỏ để qua #23:** thêm câu nhắc 2 linh thạch ở `c3_p01`; đổi nhãn
   `c3_a01a` "nhận lệnh bài" → "nhận phần việc"; reword 3 câu tuyệt đối ở
   `c3_a01b_2`, `c3_a04`, `c3_a05_2`.
+- **Đã push `7557ca6`** — workflow **Kiểm thử** xanh (run `50604373457`).
 
 ## 2026-12-19 (đợt 4) · Xử lý hộp thư AI: sửa 3 đoạn Ch.2 + 25 cảnh Ch.3
 

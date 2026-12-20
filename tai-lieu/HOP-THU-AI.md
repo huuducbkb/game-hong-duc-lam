@@ -27,3 +27,5 @@ Hiện không có việc nào đang chờ.
 1. `c3_p01`: thêm 1 câu nhắc **hai khối linh thạch hạ phẩm** (để nhãn `c3_a01a` hợp lệ #23).
 2. `c3_a01a`: nhãn 1 đổi "nhận **lệnh bài**" → "nhận **phần việc**" (vật chưa xuất hiện trước đó).
 3. Reword 3 câu tuyệt đối: `c3_a01b_2` ("chưa từng thấy máu" → "vụng về giữa hiểm cảnh"), `c3_a04` ("chưa bao giờ chịu lỗ" → "tính toán từng đồng"), `c3_a05_2` ("kẻ duy nhất" → "kẻ lẻ loi").
+
+**Đã push:** `7557ca6` — CI **Kiểm thử** xanh (run `50604373457`).

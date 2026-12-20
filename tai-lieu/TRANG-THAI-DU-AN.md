@@ -1,7 +1,7 @@
 # BẢNG TRẠNG THÁI DỰ ÁN — HỒNG ĐỨC TU TIÊN LỘ
 
 > **Một nơi duy nhất** để **sếp**, **Gemini**, và **OpenHands** nhìn vào là biết ngay việc gì xong, việc gì đang dở, AI nào đang chạy ở đâu.
-> Cập nhật lần cuối: `2026-12-20` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+> Cập nhật lần cuối: `2026-12-20` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 7557ca6]`).
 
 | Mã việc | Nội dung công việc | Phụ trách | Trạng thái | Nơi chạy / Ghi chú |
 | :--- | :--- | :--- | :--- | :--- |
@@ -11,8 +11,8 @@
 | `C2-01` | Rà soát & sửa văn phong dịch máy, bỏ Hệ Thống (nếu còn) trong **Chương 2** (`game/chapters/chuong2.json`) | OpenHands → Gemini | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH e06a9db]` 3 đoạn `c2_p02a`, `c2_p11`, `c2_p12` đã biên tập (42/13/9 → 0 gạch ngang dài); 28 đoạn không còn Hệ Thống |
 | `C3-01` | Sửa 2 lỗi đã xác minh ở `c3_p01` — thiếu cách sau dấu chấm & lệch ngôi kể | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 65c5570]` Đã sửa `lưng.Bước` → `lưng. Bước` và `chờ ngươi bước tiếp` → `chờ ta bước tiếp`; đã đồng bộ sang `docs/game/du-lieu/chuong3.json` |
 | `C3-02` | Xác nhận nghi vấn ngôi kể ở `c3_b03` (*"không ai hỏi ngươi từ đâu tới"*) | Gemini | `CHỜ` | Nhiều khả năng là "ngươi" phiếm chỉ (không phải lệch ngôi) — cần Gemini đọc và chốt giữ hay đổi |
-| `C3-03` | Vá **19 cảnh tách nhánh** cho 9 nút trùng đích Ch.3 | OpenHands | `XONG — CHỜ PUSH` | `[SERVER-OPENHANDS · CHƯA PUSH]` 19 cảnh mới (544–890 ký tự), 9 nút cha đổi `den`, 0 trùng đích, 44/44 đoạn reachable |
-| `DOC-03` | Đổi tên **Bộ tiêu chí viết cốt truyện** và bổ sung Nhóm D #25–#30 | OpenHands | `XONG — CHỜ PUSH` | `[SERVER-OPENHANDS · CHƯA PUSH]` `20-TIEU-CHI.md` → `BO-TIEU-CHI-VIET-COT-TRUYEN.md` (30 tiêu chí); cập nhật `AGENTS.md`, `BAN-DO-DU-AN.md`, `CANON-THE-GIOI.md`, `kiem_hai_nhanh.py`; giữ stub chuyển hướng |
+| `C3-03` | Vá **19 cảnh tách nhánh** cho 9 nút trùng đích Ch.3 | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 7557ca6]` 19 cảnh mới (544–890 ký tự), 9 nút cha đổi `den`, 0 trùng đích, 44/44 đoạn reachable |
+| `DOC-03` | Đổi tên **Bộ tiêu chí viết cốt truyện** và bổ sung Nhóm D #25–#30 | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 7557ca6]` `20-TIEU-CHI.md` → `BO-TIEU-CHI-VIET-COT-TRUYEN.md` (30 tiêu chí); cập nhật `AGENTS.md`, `BAN-DO-DU-AN.md`, `CANON-THE-GIOI.md`, `kiem_hai_nhanh.py`; giữ stub chuyển hướng |
 | `LORE-01` | Sửa chú thích cũ của Tuyết Cơ trong `docs/game/ai.js` (dòng 223–225: *"dạy bằng sự thật phũ phàng"*) | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 65c5570]` Đã đổi sang hồ sơ 2026-12-06 (*ngọt ngào ma mị có chủ đích, chỉ lạnh và sắc khi dạy hoặc chiến đấu*); sửa luôn docstring tương ứng trong `game/ai.py` |
 | `LORE-02` | Bổ sung hồ sơ tính cách chuẩn cho `nvc` vào `game/tinh_cach.json` & xoá nhắc Hệ Thống trong `SPEC.md` / `AGENTS.md` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 44466e5]` Đã xoá/sửa mọi chỗ nhắc Hệ Thống / bàn tay vàng trong `SPEC.md` và `AGENTS.md`; đổi tên bảng "Hệ Thống" thành "Nhân vật" trong `docs/game/play.html` cho khớp. Đã thêm hồ sơ `nvc` (18 tuổi, nam, ấm, nhiệt huyết, giấu bí mật xuyên không, biết tính đường sống) và đồng bộ sang bản web |
 | `DATA-02` | Bổ sung `chuong3.json` vào script đồng bộ dữ liệu | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 65c5570]` Trước đây `tools/ban-giao/dong_bo_du_lieu.py` chỉ chép Ch.1–2, nên sửa Ch.3 không lên bản web; đã thêm vào `CAP`, `--check` kiểm luôn Ch.3 |
@@ -94,3 +94,4 @@
 - **Bộ tiêu chí:** đổi tên thành `tai-lieu/BO-TIEU-CHI-VIET-COT-TRUYEN.md` (30 tiêu chí, thêm Nhóm D #25–#30); giữ `tai-lieu/20-TIEU-CHI.md` làm stub chuyển hướng.
 - **Kiểm:** `kiem_hai_nhanh` 0 lỗi; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 câu Ch.3 (còn 1 CAO cũ `c2_p14a`); `kiem_van_phong` 0 chỗ Ch.3 (còn 1 cũ `c1_p03d`); engine 335/335; API 624/0.
 - **Đường dẫn web:** repo dùng `docs/game/du-lieu/chuong3.json` (không có `docs/game/chapters/`); md5 hai nguồn khớp.
+- **Đã push `7557ca6`** — workflow **Kiểm thử** xanh (run `50604373457`).

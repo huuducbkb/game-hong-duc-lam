@@ -12,6 +12,7 @@
 - [x] Mở rộng `kiem_hai_nhanh.py` (Ch.1–3 + trùng `den`) và `kiem_van_phong.py` (Ch.1–3).
 - [x] Engine 335/335; API 624/0; 0 lỗi mới ở Ch.3.
 - [ ] **Còn lại**: 25 ảnh `bc_c3_*` chờ vẽ; 1 CAO cũ `c2_p14a` + 1 #23 cũ `c1_p03d`.
+- [x] Đã push `7557ca6`; CI **Kiểm thử** xanh (run `50604373457`).
 
 ## ✅ XONG 2026-12-19 (đợt 4) — Hộp thư AI: 3 đoạn Ch.2 + 25 cảnh Ch.3
 
