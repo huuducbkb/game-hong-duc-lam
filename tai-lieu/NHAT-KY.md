@@ -35,6 +35,7 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
 - **Đồng bộ:** `docs/game/du-lieu/chuong3.json` md5 `9f8509a…` khớp nguồn chuẩn.
 - **Kiểm:** `kiem_hai_nhanh` 0 · `kiem_tuyet_doi` 0 CAO (4 THẤP cũ) · `kiem_noi_tiep` 0 ·
   `kiem_van_phong` 1 #23 cũ `c1_p03d` · engine 335/335 · API 624/0.
+- **Đã push `6970972`** — workflow **Kiểm thử** xanh (run `50618143123`).
 
 ## 2026-12-20 (đợt 3) · Vá mối nối c3_b01 → c3_b02 + Tiêu chí #31
 
