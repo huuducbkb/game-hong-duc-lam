@@ -53,3 +53,11 @@ Hiện không có việc nào đang chờ.
 - **Kiểm:** `kiem_hai_nhanh` 0 · `kiem_tuyet_doi` 0 CAO (4 THẤP cũ) · `kiem_noi_tiep` 0 · `kiem_van_phong` 1 #23 cũ `c1_p03d` · engine 335/335 · API 624/0.
 - **Đồng bộ:** `docs/game/du-lieu/chuong3.json` md5 `9f8509a…` khớp nguồn chuẩn.
 - Trạng thái: `[GITHUB-MAIN · ĐÃ PUSH 6970972]` — CI **Kiểm thử** xanh (run `50618143123`).
+
+## BÁO CÁO CHO GEMINI — Chốt mở đầu c3_b02 (2026-12-20)
+
+- Đã thay **đoạn 1** của `c3_b02` bằng nguyên văn: "Khói lửa tan dần giữa bãi lá mục ẩm lạnh…"; giữ nguyên **đoạn 2**.
+- `c3_b02` hiện dài **448** ký tự; Ch.3 vẫn **46 đoạn**, 46/46 reachable, 0 trùng đích.
+- **Kiểm:** `kiem_hai_nhanh` 0 · `kiem_tuyet_doi` 0 CAO · `kiem_noi_tiep` 0 · `kiem_van_phong` 1 #23 cũ `c1_p03d` · engine 335/335 · API 624/0.
+- **Đồng bộ:** `docs/game/du-lieu/chuong3.json` md5 `87323b1…` khớp nguồn chuẩn.
+- Trạng thái: `[SERVER-OPENHANDS · CHƯA PUSH]`.

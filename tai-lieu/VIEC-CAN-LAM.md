@@ -4,6 +4,12 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-19** (đợt 3: hộp thư AI, soi CI đỏ `3603d91`)
 
+## ✅ XONG 2026-12-20 (đợt 5) — Chốt mở đầu c3_b02
+
+- [x] Thay đoạn 1 `c3_b02` bằng nguyên văn Gemini; giữ đoạn 2.
+- [x] Đồng bộ `docs/game/du-lieu/chuong3.json`; md5 khớp; 46/46 reachable.
+- [x] `kiem_hai_nhanh` 0; `kiem_tuyet_doi` 0 CAO; `kiem_noi_tiep` 0; engine 335/335; API 624/0.
+
 ## ✅ XONG 2026-12-20 (đợt 4) — Thay nguyên văn 2 cảnh c3_b01
 
 - [x] Chép đè nguyên văn `c3_b01_1b` (609) và `c3_b01_2b` (638) từ JSON Gemini.

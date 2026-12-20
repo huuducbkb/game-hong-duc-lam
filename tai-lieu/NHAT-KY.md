@@ -25,6 +25,15 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
 `game/chapters/chuong3.json` dùng 25 cảnh `bc_c3_*` mà Xưởng ảnh chưa có thẻ
 (chưa viết prompt) — cần viết prompt 25 cảnh đó ở phiên sau.
 
+## 2026-12-20 (đợt 5) · Chốt nguyên văn đoạn mở đầu c3_b02
+
+- Thay đoạn 1 của `c3_b02` bằng nguyên văn Gemini: "Khói lửa tan dần giữa bãi lá mục ẩm lạnh…";
+  giữ nguyên đoạn 2. `c3_b02` hiện dài **448** ký tự.
+- **Ch.3:** 46 đoạn; 46/46 reachable; 0 trùng đích; 0 Hệ Thống.
+- **Đồng bộ:** `docs/game/du-lieu/chuong3.json` md5 `87323b1…` khớp nguồn chuẩn.
+- **Kiểm:** `kiem_hai_nhanh` 0 · `kiem_tuyet_doi` 0 CAO · `kiem_noi_tiep` 0 ·
+  `kiem_van_phong` 1 #23 cũ `c1_p03d` · engine 335/335 · API 624/0.
+
 ## 2026-12-20 (đợt 4) · Thay nguyên văn 2 cảnh c3_b01 bằng bản Gemini
 
 - Chép đè **nguyên văn** `c3_b01_1b` (**609** ký tự) và `c3_b01_2b` (**638**) từ JSON của Gemini;
