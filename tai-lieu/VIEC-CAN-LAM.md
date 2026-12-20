@@ -4,6 +4,15 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-19** (đợt 3: hộp thư AI, soi CI đỏ `3603d91`)
 
+## ✅ XONG 2026-12-20 (đợt 3) — Vá c3_b01 + Tiêu chí #31
+
+- [x] Thêm `c3_b01_1b` (609) và `c3_b01_2b` (638); đổi `den` hai nhánh; nối về `c3_b02`.
+- [x] `c3_b02` mở trung tính, bỏ tóm tắt trận đánh.
+- [x] Thêm Tiêu chí #31; bộ tiêu chí lên 31; cập nhật `AGENTS.md` + `BAN-DO-DU-AN.md`.
+- [x] Đồng bộ `docs/game/du-lieu/chuong3.json`; 46/46 reachable; 0 trùng đích.
+- [x] `kiem_hai_nhanh` 0; `kiem_tuyet_doi` 0 CAO; `kiem_noi_tiep` 0; engine 335/335; API 624/0.
+- [ ] **Còn lại**: 1 #23 cũ `c1_p03d`; 25 ảnh `bc_c3_*` chờ vẽ.
+
 ## ✅ XONG 2026-12-20 (đợt 2) — Dọn 2 hạt sạn câu chữ
 
 - [x] `c2_p14a`: bỏ "phế nhất", đổi "khối cầu đá phàm tục" → "khối cầu đo linh căn".

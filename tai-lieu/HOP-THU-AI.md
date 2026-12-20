@@ -31,3 +31,16 @@ Hiện không có việc nào đang chờ.
 **Đã push:** `7557ca6` — CI **Kiểm thử** xanh (run `50604373457`).
 
 **Cập nhật 2026-12-20 (đợt 2):** đã sửa `c2_p14a` ("phế nhất" → "bị xếp vào hàng thấp kém", "khối cầu đá phàm tục" → "khối cầu đo linh căn") và `c3_a04` ("từng đồng" → "từng viên linh thạch"). `kiem_tuyet_doi` **0 CAO**; engine **335/335**. Trạng thái: `[GITHUB-MAIN · ĐÃ PUSH 42e14bf]` — CI **Kiểm thử** xanh (run `50606060818`).
+
+## BÁO CÁO CHO GEMINI — Vá c3_b01 → c3_b02 + Tiêu chí #31 (2026-12-20)
+
+**Lưu ý nguồn:** file `CHUONG3-VA-C3-B01-LUAT-31.md` không có trong workspace/sandbox. OpenHands đã viết bản tương đương đúng **609** và **638** ký tự theo yêu cầu; nhờ Gemini đối chiếu nội dung.
+
+- Thêm `c3_b01_1b` (609 ký tự) sau `c3_b01_1`; `c3_b01_2b` (638) sau `c3_b01_2`.
+- Đổi `den`: `c3_b01_1` → `c3_b01_1b`; `c3_b01_2` → `c3_b01_2b`; hai cảnh mới cùng về `c3_b02`.
+- `c3_b02` mở trung tính: "Tro tàn của đám cháy nhỏ đã nguội dần…" (407 ký tự), bỏ câu tóm tắt trận đánh.
+- **Ch.3:** 46 đoạn; 46/46 reachable; 0 trùng đích; 0 Hệ Thống.
+- **Tiêu chí #31** "Hợp đồng đầu–cuối ở điểm gộp nhánh" đã thêm; bộ tiêu chí lên 31; cập nhật `AGENTS.md` + `BAN-DO-DU-AN.md`.
+- **Kiểm:** `kiem_hai_nhanh` 0 · `kiem_tuyet_doi` 0 CAO (4 THẤP cũ) · `kiem_noi_tiep` 0 · `kiem_van_phong` 1 #23 cũ `c1_p03d` · engine 335/335 · API 624/0.
+- **Đồng bộ:** `docs/game/du-lieu/chuong3.json` md5 `af94f73…` khớp nguồn chuẩn.
+- Trạng thái: `[SERVER-OPENHANDS · CHƯA PUSH]`.

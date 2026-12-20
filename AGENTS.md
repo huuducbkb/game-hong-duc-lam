@@ -57,7 +57,7 @@ ngày · người dùng yêu cầu gì · đã sửa file nào · **số đo ki�
 ## 🚧 ĐANG VIẾT LẠI CHƯƠNG 2 — viết theo cụm, đọc `tai-lieu/luu-tru/CO-2-CHUONG2.md` trước
 
 Việc **đang dở** tính đến 2026-11-17: viết lại chương 2 **theo cụm 4 đoạn**, mỗi
-đoạn qua **30 tiêu chí** (`tai-lieu/BO-TIEU-CHI-VIET-COT-TRUYEN.md`). **Sếp chốt 2026-11-17
+đoạn qua **31 tiêu chí** (`tai-lieu/BO-TIEU-CHI-VIET-COT-TRUYEN.md`). **Sếp chốt 2026-11-17
 (phương án B): 2 lối kết mỗi nhánh, cả hai đều tử địch** — bỏ hẳn trục hảo hữu
 (trước đó bản đồ ghi 4 lối, nay thay).
 

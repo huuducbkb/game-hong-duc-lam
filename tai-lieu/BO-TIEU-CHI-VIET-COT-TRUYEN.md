@@ -1,6 +1,6 @@
 # Bộ tiêu chí (luật) khi viết cốt truyện
 
-> **Tệp gốc:** đổi tên từ `tai-lieu/20-TIEU-CHI.md` ngày 2026-12-20 — giữ 24 tiêu chí cũ, thêm Nhóm D #25–#30.
+> **Tệp gốc:** đổi tên từ `tai-lieu/20-TIEU-CHI.md` ngày 2026-12-20 — giữ 24 tiêu chí cũ, thêm Nhóm D #25–#31.
 >
 > **Bắt buộc:** trước khi trình sếp bất kỳ đoạn văn mới hoặc đoạn sửa nào, phải tự đối chiếu đủ các tiêu chí dưới đây và ghi rõ đã kiểm những mục nào.
 
@@ -129,6 +129,10 @@ Khi viết cặp cảnh tách nhánh (để tuân thủ #8), hai cảnh phải k
 ### 30. **Kèm cặp ví dụ ĐẠT / CHƯA ĐẠT trong tài liệu (Few-shot Anchor)**
 Mỗi AI đọc luật trừu tượng vẫn hay trôi văn phong. Trong tài liệu mẫu văn phong (`tai-lieu/MAU-VAN-PHONG.md`), luôn giữ ít nhất 2–3 cặp *"Viết dở → Viết đạt"* lấy thẳng từ lỗi thật của dự án (như ca `c1_d14a`, `c2_p06`, `c3_a01b`). Khi giao việc cho AI khác, bắt buộc đọc cặp mẫu này trước khi viết.
 
+### 31. **Hợp đồng đầu–cuối ở điểm gộp nhánh**
+Khi nhiều nhánh cùng đổ về một đoạn gộp, câu cuối của **mỗi nhánh** phải chốt cùng một trạng thái tối thiểu: vị trí, người còn sống/chết, vật đang giữ, dấu vết để lại. Câu mở đầu đoạn gộp chỉ được dùng những sự thật chung đó, mở trung tính (thời gian, không gian, trạng thái) rồi mới đi tiếp; **không** tóm tắt riêng hành động của một nhánh, không nhắc chi tiết chỉ nhánh kia mới có.
+> **Cách kiểm:** đọc câu cuối từng nhánh + câu đầu đoạn gộp. Nếu đoạn gộp kể lại một trận đánh cụ thể mà nhánh khác không làm theo cách đó → sai. Nếu một nhánh kết ở trạng thái khác (còn địch sống, chưa lấy túi, chưa xoá dấu) mà đoạn gộp vẫn mở như nhau → sai.
+
 ---
 
 ## Quy tắc phụ (bắt buộc theo)
@@ -146,7 +150,7 @@ Mỗi AI đọc luật trừu tượng vẫn hay trôi văn phong. Trong tài li
 ## Quy trình kiểm bắt buộc
 
 1. Viết / sửa đoạn văn.
-2. Tự đối chiếu **30 tiêu chí** (A: #1–#8, #21 · B: #9–#18 · C: #19, #20, #22–#24 · D: #25–#30).
+2. Tự đối chiếu **31 tiêu chí** (A: #1–#8, #21 · B: #9–#18 · C: #19, #20, #22–#24 · D: #25–#31).
 3. Chạy bộ script kiểm tự động:
    - `python3 tools/cot-truyen/kiem_tuyet_doi.py` (câu tuyệt đối, #21)
    - `python3 tools/cot-truyen/kiem_noi_tiep.py` (nối tiếp, #18)

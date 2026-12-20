@@ -34,7 +34,7 @@
    - `tai-lieu/TRANG-THAI-DU-AN.md`: Bảng điều khiển duy nhất để Gemini & OpenHands bàn giao việc.
    - `tai-lieu/GIAO-TIEP-GEMINI-OPENHANDS.md`: Quy tắc phối hợp, báo nơi đang chạy, và xử lý ảnh/video.
    - `tai-lieu/NHAT-KY.md`: Nhật ký ngắn từng phiên làm việc.
-   - `tai-lieu/BO-TIEU-CHI-VIET-COT-TRUYEN.md`: Bộ 30 tiêu chí viết cốt truyện (đổi tên từ `20-TIEU-CHI.md`).
+   - `tai-lieu/BO-TIEU-CHI-VIET-COT-TRUYEN.md`: Bộ 31 tiêu chí viết cốt truyện (đổi tên từ `20-TIEU-CHI.md`).
    - `tai-lieu/CANON-*.md`: Quy tắc thế giới, nhân vật, đồ vật (bỏ Hệ Thống từ 2026-12-19).
 
 ## 3. Bảng đề xuất dọn gọn & xoá (Hỏi ý kiến sếp trước khi xoá)

@@ -25,6 +25,20 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
 `game/chapters/chuong3.json` dùng 25 cảnh `bc_c3_*` mà Xưởng ảnh chưa có thẻ
 (chưa viết prompt) — cần viết prompt 25 cảnh đó ở phiên sau.
 
+## 2026-12-20 (đợt 3) · Vá mối nối c3_b01 → c3_b02 + Tiêu chí #31
+
+- **Nguồn:** file `CHUONG3-VA-C3-B01-LUAT-31.md` không có trong workspace/sandbox;
+  đã viết bản tương đương đúng **609** và **638** ký tự theo yêu cầu, nhờ Gemini đối chiếu.
+- Thêm `c3_b01_1b` (609 ký tự) sau `c3_b01_1`; `c3_b01_2b` (638) sau `c3_b01_2`.
+- Đổi `den`: `c3_b01_1` → `c3_b01_1b`; `c3_b01_2` → `c3_b01_2b`; hai cảnh mới cùng về `c3_b02`.
+- `c3_b02` mở trung tính (407 ký tự), bỏ câu tóm tắt trận đánh; giữ mảnh ngọc giản Hắc Phong Phường.
+- **Ch.3:** 46 đoạn; **46/46 reachable**; **0 trùng đích**; **0 Hệ Thống**.
+- **Tiêu chí #31** "Hợp đồng đầu–cuối ở điểm gộp nhánh" đã thêm; bộ tiêu chí lên **31**;
+  cập nhật `AGENTS.md`, `BAN-DO-DU-AN.md`.
+- **Đồng bộ:** `docs/game/du-lieu/chuong3.json` md5 `af94f73…` khớp nguồn chuẩn.
+- **Kiểm:** `kiem_hai_nhanh` 0 · `kiem_tuyet_doi` 0 CAO (4 THẤP cũ) · `kiem_noi_tiep` 0 ·
+  `kiem_van_phong` 1 #23 cũ `c1_p03d` · engine 335/335 · API 624/0.
+
 ## 2026-12-20 (đợt 2) · Dọn 2 hạt sạn câu chữ Ch.2 & Ch.3
 
 - `c2_p14a`: "phế nhất trong tu tiên giới" → "bị xếp vào hàng thấp kém nơi tu tiên giới";
