@@ -11,6 +11,7 @@
 - [x] Đồng bộ `docs/game/du-lieu/chuong3.json`; md5 khớp; 46/46 reachable; 0 Hệ Thống.
 - [x] `kiem_hai_nhanh` 0; `kiem_tuyet_doi` 0 CAO; `kiem_noi_tiep` 0; engine 335/335; API 624/0.
 - [ ] **Chờ Sếp/Gemini:** điền `[Chỗ trống tác giả tự điền]` trong `c3_b05`.
+- [x] Đã push `6adc531`; CI **Kiểm thử** xanh (run `50633444642`).
 
 ## ✅ XONG 2026-12-20 (đợt 5) — Chốt mở đầu c3_b02
 

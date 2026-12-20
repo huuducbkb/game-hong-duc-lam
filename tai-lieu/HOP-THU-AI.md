@@ -71,4 +71,4 @@ Hiện không có việc nào đang chờ.
 - **Kiểm:** `kiem_hai_nhanh` 0 · `kiem_tuyet_doi` 0 CAO · `kiem_noi_tiep` 0 · `kiem_van_phong` 1 #23 cũ `c1_p03d` · engine 335/335 · API 624/0.
 - **Đồng bộ:** `docs/game/du-lieu/chuong3.json` md5 `a35959d…` khớp nguồn chuẩn.
 - **Cần xử lý:** `c3_b05` còn đúng dòng `[Chỗ trống tác giả tự điền]` từ file bàn giao.
-- Trạng thái: `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- Trạng thái: `[GITHUB-MAIN · ĐÃ PUSH 6adc531]` — CI **Kiểm thử** xanh (run `50633444642`).
