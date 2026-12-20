@@ -9,6 +9,7 @@
 - [x] Thay đoạn 1 `c3_b02` bằng nguyên văn Gemini; giữ đoạn 2.
 - [x] Đồng bộ `docs/game/du-lieu/chuong3.json`; md5 khớp; 46/46 reachable.
 - [x] `kiem_hai_nhanh` 0; `kiem_tuyet_doi` 0 CAO; `kiem_noi_tiep` 0; engine 335/335; API 624/0.
+- [x] Đã push `5324186`; CI **Kiểm thử** xanh (run `50624731928`).
 
 ## ✅ XONG 2026-12-20 (đợt 4) — Thay nguyên văn 2 cảnh c3_b01
 

@@ -60,4 +60,4 @@ Hiện không có việc nào đang chờ.
 - `c3_b02` hiện dài **448** ký tự; Ch.3 vẫn **46 đoạn**, 46/46 reachable, 0 trùng đích.
 - **Kiểm:** `kiem_hai_nhanh` 0 · `kiem_tuyet_doi` 0 CAO · `kiem_noi_tiep` 0 · `kiem_van_phong` 1 #23 cũ `c1_p03d` · engine 335/335 · API 624/0.
 - **Đồng bộ:** `docs/game/du-lieu/chuong3.json` md5 `87323b1…` khớp nguồn chuẩn.
-- Trạng thái: `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- Trạng thái: `[GITHUB-MAIN · ĐÃ PUSH 5324186]` — CI **Kiểm thử** xanh (run `50624731928`).

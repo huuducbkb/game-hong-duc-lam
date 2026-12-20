@@ -33,6 +33,7 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
 - **Đồng bộ:** `docs/game/du-lieu/chuong3.json` md5 `87323b1…` khớp nguồn chuẩn.
 - **Kiểm:** `kiem_hai_nhanh` 0 · `kiem_tuyet_doi` 0 CAO · `kiem_noi_tiep` 0 ·
   `kiem_van_phong` 1 #23 cũ `c1_p03d` · engine 335/335 · API 624/0.
+- **Đã push `5324186`** — workflow **Kiểm thử** xanh (run `50624731928`).
 
 ## 2026-12-20 (đợt 4) · Thay nguyên văn 2 cảnh c3_b01 bằng bản Gemini
 
