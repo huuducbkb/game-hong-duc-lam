@@ -25,6 +25,17 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
 `game/chapters/chuong3.json` dùng 25 cảnh `bc_c3_*` mà Xưởng ảnh chưa có thẻ
 (chưa viết prompt) — cần viết prompt 25 cảnh đó ở phiên sau.
 
+## 2026-12-20 (đợt 4) · Thay nguyên văn 2 cảnh c3_b01 bằng bản Gemini
+
+- Chép đè **nguyên văn** `c3_b01_1b` (**609** ký tự) và `c3_b01_2b` (**638**) từ JSON của Gemini;
+  giữ nguyên `den` về `c3_b02`.
+- **Thiếu:** JSON chỉ có 2 cảnh, không kèm đoạn mở đầu `c3_b02` mới. Đã giữ đoạn 2 và tạm dùng
+  câu mở trung tính: "Rừng đêm tĩnh mịch trở lại…" (đoạn 1+2 dài 371 ký tự).
+- **Ch.3:** 46 đoạn; **46/46 reachable**; **0 trùng đích**; **0 Hệ Thống**.
+- **Đồng bộ:** `docs/game/du-lieu/chuong3.json` md5 `9f8509a…` khớp nguồn chuẩn.
+- **Kiểm:** `kiem_hai_nhanh` 0 · `kiem_tuyet_doi` 0 CAO (4 THẤP cũ) · `kiem_noi_tiep` 0 ·
+  `kiem_van_phong` 1 #23 cũ `c1_p03d` · engine 335/335 · API 624/0.
+
 ## 2026-12-20 (đợt 3) · Vá mối nối c3_b01 → c3_b02 + Tiêu chí #31
 
 - **Nguồn:** file `CHUONG3-VA-C3-B01-LUAT-31.md` không có trong workspace/sandbox;

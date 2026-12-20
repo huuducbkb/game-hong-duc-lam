@@ -792,16 +792,16 @@
     {
       "id": "c3_b01_1b",
       "hoi": "B1 – Rừng đêm truy sát",
-      "boi_canh": "Rừng sâu ngoài Thái Nam Sơn Cốc – ngay dưới tán cổ thụ",
-      "ghi_chu": "Nhánh 1b của c3_b01: dứt điểm hai kẻ phục kích, nối về c3_b02",
+      "boi_canh": "Rừng sâu ngoài Thái Nam Sơn Cốc – giữa ánh lửa bùa phù nổ tung",
+      "ghi_chu": "Kết trận riêng của nhánh đánh phủ đầu trận kỳ (c3_b01_1 → c3_b01_1b → c3_b02)",
       "loai": "cot_truyen",
       "npc": [
         "Tuyết Cơ"
       ],
-      "ke": "Ta lăn qua mép hốc đá, để hai lá Hỏa Đạn Phù nổ tung vào khoảng không sau lưng. Tên tầng bảy còn nheo mắt tìm mục tiêu, ta đã bật dậy áp sát, chém ngang cổ tay cầm phù của hắn. Ta đâm thẳng vào ngực hắn, rồi xoay người đỡ đòn của gã cầm trận kỳ vừa mò được đao. Mất trận kỳ, gã chỉ còn vung đao loạn xạ. Ta lách qua một nhịp, chặt gân tay hắn, kết thúc bằng một nhát vào yết hầu.\n\nTrong rừng chỉ còn tiếng thở. Ta lục hai túi trữ vật, lấy mảnh ngọc giản ghi tọa độ Hắc Phong Phường cùng mẩu giấy úa nhắc lô đan dược, rồi thiêu xác. Ta đứng lại một hơi thở, xác nhận không còn ai, mới men theo lối mòn đi tiếp.",
+      "ke": "Hai lá Hỏa Đạn Phù xé đêm lao tới, hơi nóng táp rát cả gò má. Nhờ thần thức khóa trước đường bay, ta không lùi mà lăn sát thân cổ thụ rồi tung một lá Thủy Tráo Phù vỡ tan đúng lúc hai quả cầu lửa đập vào mặt vỏ cây. Mảnh lửa nổ tung che khuất tầm nhìn của gã tầng bảy đúng một nhịp thở.\n\nTa xuyên thẳng qua làn khói nóng, mũi kiếm lạnh băng đâm gọn vào yết hầu gã trước khi hắn kịp rút lá bùa thứ ba. Cách đó vài bước, tên cầm trận kỳ vừa lồm cồm bò dậy khỏi vũng bùn định chạy thục mạng thì một đạo kiếm khí đã ghim ngang sau lưng. Cả hai thân hình đổ sụp xuống lớp lá mục, không còn hơi thở nào phát ra nữa.",
       "lua_chon": [
         {
-          "chu": "Dập tro, men theo lối mòn rời khỏi hiện trường",
+          "chu": "Thu kiếm, kiểm tra túi trữ vật và xóa dấu vết hiện trường",
           "den": "c3_b02"
         }
       ]
@@ -826,16 +826,16 @@
     {
       "id": "c3_b01_2b",
       "hoi": "B1 – Rừng đêm truy sát",
-      "boi_canh": "Rừng sâu ngoài Thái Nam Sơn Cốc – ngay dưới tán cổ thụ",
-      "ghi_chu": "Nhánh 2b của c3_b01: dứt điểm sau tiếng động nghi binh, nối về c3_b02",
+      "boi_canh": "Rừng sâu ngoài Thái Nam Sơn Cốc – cạnh bãi lá mục phía tây",
+      "ghi_chu": "Kết trận riêng của nhánh ném túi giả chia rẽ (c3_b01_2 → c3_b01_2b → c3_b02)",
       "loai": "cot_truyen",
       "npc": [
         "Tuyết Cơ"
       ],
-      "ke": "Ta chọn gã cầm trận kỳ trước. Hắn mất lá cờ, vòng vây đã rách, lại quay lưng về phía ta nên không kịp trở tay. Một kiếm từ sau lưng xuyên qua vai, ta ghì hắn xuống bùn rồi rút kiếm đỡ cú chém của tên tầng bảy vừa quay lại. Hắn đã ném hết Hỏa Đạn Phù, đao trong tay chỉ còn là thứ vũ khí nặng nề. Ta dụ hắn tiến thêm nửa bước, lách sang bên, để đà chém lún sâu vào thân cây, rồi kết thúc bằng một nhát vào sau gáy.\n\nLục túi hai kẻ, lấy mảnh ngọc giản ghi tọa độ Hắc Phong Phường và mẩu giấy úa nhắc lô đan dược, thiêu xác, đứng nghe ngóng. Rừng đêm im ắng, chỉ còn mùi khét nhẹ. Xác nhận không có ai theo dõi, mới men theo lối mòn đi tiếp.",
+      "ke": "Gã cầm trận kỳ mất chỗ dựa hoảng loạn quơ tay định bóp nát lá cờ truyền tin, nhưng thần thức của ta đã ép chặt xuống khiến cổ tay hắn khựng cứng nửa nhịp. Một đường kiếm ngắn ngang cổ cắt đứt mọi tiếng kêu cứu — gã ngã gục ngay cạnh đống cờ gỗ vỡ vụn.\n\nChưa kịp rút kiếm, gió rít sau lưng đã báo gã tầng bảy vừa phát hiện trúng kế lao ngược lại trong cơn thịnh nộ. Hắn vội vàng ném một lá Hỏa Đạn Phù không kịp nhắm kỹ; ta nghiêng người né sát qua luồng lửa, mượn đà vung kiếm từ dưới lên đánh thẳng vào sườn phải nơi linh lực hắn đang sơ hở. Máu phun nhẹ lên mặt lá khô, tiếng bước chân hỗn loạn tắt hẳn. Rừng đêm lại chìm vào tĩnh mịch.",
       "lua_chon": [
         {
-          "chu": "Thu dọn dấu vết, tiếp tục đi về phía Hắc Phong Phường",
+          "chu": "Ổn định hơi thở, lục túi trữ vật và xóa dấu vết",
           "den": "c3_b02"
         }
       ]
@@ -855,7 +855,7 @@
           "hắc phong phường"
         ]
       },
-      "ke": "Tro tàn của đám cháy nhỏ đã nguội dần trên nền đất ẩm. Ta đứng lại một nhịp, nghe ngóng hơi lạnh trong rừng rồi mới cúi xuống kiểm lại túi trữ vật vừa thu được.\n\nLần đầu sống đúng theo luật tán tu, cổ họng khẽ khô lại. Bên trong túi tên cầm đầu có một mảnh ngọc giản ghi tọa độ **Hắc Phong Phường** — một phường thị ngầm không có tông môn quản thúc — cùng mẩu giấy úa nhắc đến một lô đan dược sắp giao dịch.",
+      "ke": "Rừng đêm tĩnh mịch trở lại. Ta đứng giữa hai thân xác đã lạnh, đợi hơi thở mình chậm lại rồi mới cúi xuống kiểm túi trữ vật.\n\nLần đầu sống đúng theo luật tán tu, cổ họng khẽ khô lại. Bên trong túi tên cầm đầu có một mảnh ngọc giản ghi tọa độ **Hắc Phong Phường** — một phường thị ngầm không có tông môn quản thúc — cùng mẩu giấy úa nhắc đến một lô đan dược sắp giao dịch.",
       "lua_chon": [
         {
           "chu": "Thay đổi y phục, men theo mảnh ngọc giản tìm đến Hắc Phong Phường",

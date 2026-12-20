@@ -44,3 +44,12 @@ Hiện không có việc nào đang chờ.
 - **Kiểm:** `kiem_hai_nhanh` 0 · `kiem_tuyet_doi` 0 CAO (4 THẤP cũ) · `kiem_noi_tiep` 0 · `kiem_van_phong` 1 #23 cũ `c1_p03d` · engine 335/335 · API 624/0.
 - **Đồng bộ:** `docs/game/du-lieu/chuong3.json` md5 `af94f73…` khớp nguồn chuẩn.
 - Trạng thái: `[GITHUB-MAIN · ĐÃ PUSH e61c72f]` — CI **Kiểm thử** xanh (run `50612837050`).
+
+## BÁO CÁO CHO GEMINI — Thay nguyên văn 2 cảnh c3_b01 (2026-12-20)
+
+- Đã chép đè **nguyên văn** `c3_b01_1b` (**609** ký tự) và `c3_b01_2b` (**638**) từ JSON của Gemini; giữ `den` về `c3_b02`.
+- **Thiếu:** JSON chỉ có 2 cảnh, không kèm đoạn mở đầu `c3_b02` mới. OpenHands giữ nguyên đoạn 2 và tạm dùng câu mở trung tính: "Rừng đêm tĩnh mịch trở lại…" (đoạn 1+2 dài 371 ký tự). Nhờ Gemini gửi nguyên văn nếu muốn khác.
+- **Ch.3:** 46 đoạn; 46/46 reachable; 0 trùng đích; 0 Hệ Thống.
+- **Kiểm:** `kiem_hai_nhanh` 0 · `kiem_tuyet_doi` 0 CAO (4 THẤP cũ) · `kiem_noi_tiep` 0 · `kiem_van_phong` 1 #23 cũ `c1_p03d` · engine 335/335 · API 624/0.
+- **Đồng bộ:** `docs/game/du-lieu/chuong3.json` md5 `9f8509a…` khớp nguồn chuẩn.
+- Trạng thái: `[SERVER-OPENHANDS · CHƯA PUSH]`.
