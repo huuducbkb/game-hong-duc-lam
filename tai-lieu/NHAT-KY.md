@@ -25,6 +25,27 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
 `game/chapters/chuong3.json` dùng 25 cảnh `bc_c3_*` mà Xưởng ảnh chưa có thẻ
 (chưa viết prompt) — cần viết prompt 25 cảnh đó ở phiên sau.
 
+## 2026-12-20 · Vá 19 cảnh tách nhánh Ch.3 + đổi tên Bộ tiêu chí viết cốt truyện
+
+- **Ch.3:** áp dụng 19 cảnh mới (544–890 ký tự/cảnh) vào `game/chapters/chuong3.json`;
+  đổi `den` của 9 nút cha (`c3_a01a`, `c3_a01b`, `c3_a02`, `c3_a03`, `c3_a04`,
+  `c3_a05`, `c3_b01`, `c3_b04`, `c3_b06`) sang cảnh riêng. Tổng 44 đoạn;
+  **0 trùng đích `den`**, 44/44 đoạn reachable, **0 Hệ Thống**.
+- **Đồng bộ:** `docs/game/du-lieu/chuong3.json` (md5 `8e31292…` khớp nguồn chuẩn).
+  Repo không có `docs/game/chapters/`; bản web thật nằm ở `docs/game/du-lieu/`.
+- **Bộ tiêu chí:** `tai-lieu/20-TIEU-CHI.md` → `tai-lieu/BO-TIEU-CHI-VIET-COT-TRUYEN.md`
+  (30 tiêu chí: 24 cũ + Nhóm D #25–#30). Cập nhật `AGENTS.md`, `BAN-DO-DU-AN.md`,
+  `tai-lieu/CANON-THE-GIOI.md`, docstring `tools/cot-truyen/kiem_hai_nhanh.py`;
+  giữ `20-TIEU-CHI.md` làm stub chuyển hướng.
+- **Mở rộng tool:** `kiem_hai_nhanh.py` quét mặc định Ch.1–3 và thêm kiểm trùng `den`;
+  `kiem_van_phong.py` quét mặc định Ch.1–3.
+- **Kiểm:** `kiem_hai_nhanh` 0 lỗi · `kiem_noi_tiep` 0 · `kiem_tuyet_doi` 0 câu Ch.3
+  (còn 1 CAO cũ `c2_p14a`) · `kiem_van_phong` 0 chỗ Ch.3 (còn 1 cũ `c1_p03d`) ·
+  engine 335/335 · API 624/0.
+- **Sửa nhỏ để qua #23:** thêm câu nhắc 2 linh thạch ở `c3_p01`; đổi nhãn
+  `c3_a01a` "nhận lệnh bài" → "nhận phần việc"; reword 3 câu tuyệt đối ở
+  `c3_a01b_2`, `c3_a04`, `c3_a05_2`.
+
 ## 2026-12-19 (đợt 4) · Xử lý hộp thư AI: sửa 3 đoạn Ch.2 + 25 cảnh Ch.3
 
 - **Hộp thư AI:** Gemini bàn giao 2 việc (không mở được GitHub); OpenHands làm trực tiếp.

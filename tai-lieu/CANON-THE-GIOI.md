@@ -157,4 +157,4 @@ canon chỉ cho Trúc Cơ ~200 năm, tức gấp đôi — **không đủ** đ�
    không được viết** — hoặc bổ sung dòng vào đây trước, kèm nguồn.
 3. Chạy `python3 tools/cot-truyen/kiem_tuyet_doi.py` để máy liệt kê mọi câu tuyệt đối cần
    dẫn chứng.
-4. Đối chiếu tiêu chí **#21** trong `tai-lieu/20-TIEU-CHI.md`.
+4. Đối chiếu tiêu chí **#21** trong `tai-lieu/BO-TIEU-CHI-VIET-COT-TRUYEN.md`.

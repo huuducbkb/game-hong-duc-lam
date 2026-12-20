@@ -10,10 +10,10 @@ nhanh D, trong do:
     c2_p17 / c2_d20                   (chi khac "di theo" / "di voi")
 Nguoi choi hai nhanh doc cung mot canh, nen lua chon xuat than mat y nghia.
 
-Quy tac phu nay co trong tai-lieu/20-TIEU-CHI.md tu lau, nhung KHONG co tool
+Quy tac phu nay co trong tai-lieu/BO-TIEU-CHI-VIET-COT-TRUYEN.md tu lau, nhung KHONG co tool
 nao kiem — nen 580 test van xanh trong khi quy tac bi vi pham 16 lan.
 
-Chay: python3 tools/cot-truyen/kiem_hai_nhanh.py [--chuong 2] [--nguong 0.80]
+Chay: python3 tools/cot-truyen/kiem_hai_nhanh.py [--chuong 1 2 3] [--nguong 0.80]
 Thoat 1 neu co cap vuot nguong.
 """
 import argparse
@@ -58,25 +58,39 @@ def so_cap(ds_doan, nguong):
     return ket, len(P), len(D)
 
 
+def trung_dich(ds_doan):
+    """Cac doan co hai lua chon cung `den` — lua chon mat gia tri (#8)."""
+    loi = []
+    for x in ds_doan:
+        dens = [c.get("den") for c in x.get("lua_chon", []) if c.get("den")]
+        if len(dens) != len(set(dens)):
+            loi.append(x["id"])
+    return loi
+
+
 def chay(so_chuong, nguong):
     tong = 0
     for ch in so_chuong:
         duong = f"game/chapters/chuong{ch}.json"
         d = json.load(io.open(duong, encoding="utf-8"))
         ket, np_, nd = so_cap(d["doan"], nguong)
-        print(f"=== chuong {ch}: nhánh P {np_} đoạn · nhánh D {nd} đoạn")
+        trung = trung_dich(d["doan"])
+        print(f"=== chuong {ch}: nhánh P {np_} đoạn · nhánh D {nd} đoạn · trùng đích {len(trung)}")
         if not ket:
             print("  không có cặp nào vượt ngưỡng")
         for r, a, b in sorted(ket, reverse=True):
             tong += 1
             print(f"  {r:.3f}  {a:16s} ≈ {b}")
-    print(f"\nKẾT QUẢ: {tong} cặp vượt ngưỡng {nguong:.2f}")
+        for x in trung:
+            tong += 1
+            print(f"  trùng đích: {x}")
+    print(f"\nKẾT QUẢ: {tong} lỗi (cặp vượt ngưỡng {nguong:.2f} + trùng đích)")
     return tong
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--chuong", nargs="*", type=int, default=[1, 2])
+    ap.add_argument("--chuong", nargs="*", type=int, default=[1, 2, 3])
     ap.add_argument("--nguong", type=float, default=NGUONG)
     a = ap.parse_args()
     sys.exit(1 if chay(a.chuong, a.nguong) else 0)

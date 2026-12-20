@@ -4,6 +4,15 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-19** (đợt 3: hộp thư AI, soi CI đỏ `3603d91`)
 
+## ✅ XONG 2026-12-20 — Vá 19 cảnh Ch.3 + đổi tên Bộ tiêu chí
+
+- [x] Áp dụng 19 cảnh tách nhánh vào `chuong3.json`; 9 nút cha đổi `den`; 0 trùng đích.
+- [x] Đồng bộ `docs/game/du-lieu/chuong3.json`; md5 khớp.
+- [x] Đổi tên `20-TIEU-CHI.md` → `BO-TIEU-CHI-VIET-COT-TRUYEN.md` (30 tiêu chí); cập nhật tham chiếu.
+- [x] Mở rộng `kiem_hai_nhanh.py` (Ch.1–3 + trùng `den`) và `kiem_van_phong.py` (Ch.1–3).
+- [x] Engine 335/335; API 624/0; 0 lỗi mới ở Ch.3.
+- [ ] **Còn lại**: 25 ảnh `bc_c3_*` chờ vẽ; 1 CAO cũ `c2_p14a` + 1 #23 cũ `c1_p03d`.
+
 ## ✅ XONG 2026-12-19 (đợt 4) — Hộp thư AI: 3 đoạn Ch.2 + 25 cảnh Ch.3
 
 - [x] Biên tập `c2_p02a`, `c2_p11`, `c2_p12` (bỏ hết gạch ngang dài, giữ sự việc/lời thoại).

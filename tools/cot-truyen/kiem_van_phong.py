@@ -11,7 +11,7 @@
     Neu nhan noi ve mot vat / viec khong co trong doan, nguoi choi khong biet
     minh dang chon cai gi.
 
-Chay: python3 tools/cot-truyen/kiem_van_phong.py [--chuong 2]
+Chay: python3 tools/cot-truyen/kiem_van_phong.py [--chuong 1 2 3]
 Thoat 1 neu co loi (de cam vao bo test).
 """
 import argparse
@@ -141,7 +141,7 @@ def chay(so_chuong):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--chuong", nargs="*", type=int, default=[1, 2])
+    ap.add_argument("--chuong", nargs="*", type=int, default=[1, 2, 3])
     a = ap.parse_args()
     sys.exit(1 if chay(a.chuong) else 0)
 
