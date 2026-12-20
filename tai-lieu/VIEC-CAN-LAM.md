@@ -10,6 +10,7 @@
 - [x] `c3_a04`: "tính toán từng đồng" → "tính toán từng viên linh thạch".
 - [x] Đồng bộ `docs/game/du-lieu/`; md5 khớp.
 - [x] `kiem_tuyet_doi.py` 0 CAO; engine 335/335.
+- [x] Đã push `42e14bf`; CI **Kiểm thử** xanh (run `50606060818`).
 
 ## ✅ XONG 2026-12-20 — Vá 19 cảnh Ch.3 + đổi tên Bộ tiêu chí
 

@@ -33,6 +33,7 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
 - **Đồng bộ:** `docs/game/du-lieu/chuong2.json` (md5 `30b470b…`) và
   `docs/game/du-lieu/chuong3.json` (md5 `db0eff8…`) khớp nguồn chuẩn.
 - **Kiểm:** `kiem_tuyet_doi.py` **0 CAO** (còn 4 THẤP cũ ở Ch.1–2); engine **335/335**.
+- **Đã push `42e14bf`** — workflow **Kiểm thử** xanh (run `50606060818`).
 
 ## 2026-12-20 · Vá 19 cảnh tách nhánh Ch.3 + đổi tên Bộ tiêu chí viết cốt truyện
 

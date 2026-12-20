@@ -30,4 +30,4 @@ Hiện không có việc nào đang chờ.
 
 **Đã push:** `7557ca6` — CI **Kiểm thử** xanh (run `50604373457`).
 
-**Cập nhật 2026-12-20 (đợt 2):** đã sửa `c2_p14a` ("phế nhất" → "bị xếp vào hàng thấp kém", "khối cầu đá phàm tục" → "khối cầu đo linh căn") và `c3_a04` ("từng đồng" → "từng viên linh thạch"). `kiem_tuyet_doi` **0 CAO**; engine **335/335**. Trạng thái: `[SERVER-OPENHANDS · CHƯA PUSH]`.
+**Cập nhật 2026-12-20 (đợt 2):** đã sửa `c2_p14a` ("phế nhất" → "bị xếp vào hàng thấp kém", "khối cầu đá phàm tục" → "khối cầu đo linh căn") và `c3_a04` ("từng đồng" → "từng viên linh thạch"). `kiem_tuyet_doi` **0 CAO**; engine **335/335**. Trạng thái: `[GITHUB-MAIN · ĐÃ PUSH 42e14bf]` — CI **Kiểm thử** xanh (run `50606060818`).
