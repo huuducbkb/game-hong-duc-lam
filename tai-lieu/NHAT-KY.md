@@ -25,6 +25,18 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
 `game/chapters/chuong3.json` dùng 25 cảnh `bc_c3_*` mà Xưởng ảnh chưa có thẻ
 (chưa viết prompt) — cần viết prompt 25 cảnh đó ở phiên sau.
 
+## 2026-12-20 (đợt 7) · Vá 5 cảnh lỗi #24/#26
+
+- Chép đè **chỉ `ke`** của 5 ID: `c3_b04_1` (128 từ) + `c3_a06a` (334), `c3_a06b` (311),
+  `c3_b05a` (293), `c3_b05b` (299); giữ nguyên mọi trường khác.
+- Thêm **2 ghi chú kiểm cứng** dưới #24 (cụm "đúng như NPC nói/dự đoán" phải truy được thoại verbatim)
+  và #26 (cảnh giao chiến/ám sát/cướp đồ phải đủ 3 nhịp, cấm cụm né cảnh).
+- **Ch.3:** 46 đoạn; **46/46 reachable**; **0 trùng đích**; **0 Hệ Thống**; tổng **9.792 từ**.
+- **Đồng bộ:** `docs/game/du-lieu/chuong3.json` md5 `f64e53b…` khớp nguồn chuẩn.
+- **Kiểm:** `kiem_hai_nhanh` 0 · `kiem_tuyet_doi` 0 CAO · `kiem_noi_tiep` 0 ·
+  `kiem_van_phong` 1 #23 cũ `c1_p03d` · engine 335/335 · API 624/0.
+- **Còn lại:** `c3_b05` vẫn giữ dòng `[Chỗ trống tác giả tự điền]` chờ Sếp/Gemini.
+
 ## 2026-12-20 (đợt 6) · Nâng cấp 22 cảnh Ch.3 (Tiêu chí #32)
 
 - Chép đè **chỉ trường `ke`** của **22 ID**: 13 cảnh địa điểm/cao trào + 9 cảnh đinh;

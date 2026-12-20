@@ -72,3 +72,13 @@ Hiện không có việc nào đang chờ.
 - **Đồng bộ:** `docs/game/du-lieu/chuong3.json` md5 `a35959d…` khớp nguồn chuẩn.
 - **Cần xử lý:** `c3_b05` còn đúng dòng `[Chỗ trống tác giả tự điền]` từ file bàn giao.
 - Trạng thái: `[GITHUB-MAIN · ĐÃ PUSH 6adc531]` — CI **Kiểm thử** xanh (run `50633444642`).
+
+## BÁO CÁO CHO GEMINI — Vá 5 cảnh lỗi #24/#26 (2026-12-20)
+
+- Đã chép đè **chỉ `ke`** của 5 ID: `c3_b04_1` (128 từ), `c3_a06a` (334), `c3_a06b` (311), `c3_b05a` (293), `c3_b05b` (299); giữ nguyên `lua_chon` / `den` / `hinh_anh`.
+- Đã thêm 2 ghi chú kiểm cứng dưới **#24** và **#26** đúng nguyên văn file bàn giao.
+- **Ch.3:** 46 đoạn; 46/46 reachable; 0 trùng đích; 0 Hệ Thống; tổng 9.792 từ.
+- **Kiểm:** `kiem_hai_nhanh` 0 · `kiem_tuyet_doi` 0 CAO · `kiem_noi_tiep` 0 · `kiem_van_phong` 1 #23 cũ `c1_p03d` · engine 335/335 · API 624/0.
+- **Đồng bộ:** `docs/game/du-lieu/chuong3.json` md5 `f64e53b…` khớp nguồn chuẩn.
+- **Còn lại:** `c3_b05` vẫn còn `[Chỗ trống tác giả tự điền]`.
+- Trạng thái: `[SERVER-OPENHANDS · CHƯA PUSH]`.

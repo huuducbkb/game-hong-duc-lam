@@ -102,6 +102,8 @@ Người đọc dựa vào đoạn ngay trước phải hiểu được mình đ
 ### 24. Đoạn kể **việc không hề xảy ra** (bịa chi tiết)
 Mỗi sự việc nhắc lại phải truy được về đoạn trước có kể sự việc ấy.
 
+> *Kiểm cứng bắt buộc:* Mọi cụm `"đúng như [NPC] nói / dự đoán / dặn / bảo"` phải truy được đúng câu thoại verbatim của NPC đó ở đoạn trước — không thấy thì **FAIL** (xoá hoặc bổ sung câu thoại trước).
+
 ---
 
 ## D. Nhóm NÂNG CAO — tiêu chí nghệ thuật & giữ giọng (đề xuất bổ sung cho AI)
@@ -113,6 +115,8 @@ Trong tu tiên hắc ám, mọi lựa chọn đều phải đánh đổi: mất 
 
 ### 26. **Tỷ lệ "kể bằng hành động – giác quan" thay vì giải thích cảm xúc**
 Tránh viết trực tiếp *"ta rất sợ"*, *"hắn rất gian xảo"*, *"không khí rất căng thẳng"*. Thay bằng **1 chi tiết nhìn thấy / nghe thấy / ngửi thấy**: ngón tay kẹp sẵn phù trong tay áo, mùi hỏa dầu mới pha, nhịp thở dừng nửa giây.
+
+> *Kiểm cứng bắt buộc:* Cảnh giao chiến, ám sát hoặc cướp đồ **cấm** dùng các cụm né cảnh như `"ra tay dứt khoát"`, `"trận chiến khép lại chóng vánh"`, `"kết thúc gọn gàng"`. Bắt buộc tả đủ **3 nhịp**: (1) cách tiếp cận & chiêu thức ra đòn, (2) phản ứng/kháng cự của đối phương, (3) kết cục (chết/ngất/trốn) và cách thu vật phẩm.
 
 ### 27. **Mỗi đoạn có 1 "mỏ neo" không khí + 1 chuyển động thế cờ**
 Không cần dài dòng, mỗi cảnh kể nên làm đủ 2 việc:

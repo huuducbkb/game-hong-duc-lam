@@ -4,6 +4,14 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-19** (đợt 3: hộp thư AI, soi CI đỏ `3603d91`)
 
+## ✅ XONG 2026-12-20 (đợt 7) — Vá 5 cảnh lỗi #24/#26
+
+- [x] Chép đè `ke` của `c3_b04_1`, `c3_a06a`, `c3_a06b`, `c3_b05a`, `c3_b05b`; giữ trường khác.
+- [x] Thêm 2 ghi chú kiểm cứng dưới #24 và #26.
+- [x] Đồng bộ `docs/game/du-lieu/chuong3.json`; md5 khớp; 46/46 reachable; 0 Hệ Thống.
+- [x] `kiem_hai_nhanh` 0; `kiem_tuyet_doi` 0 CAO; `kiem_noi_tiep` 0; engine 335/335; API 624/0.
+- [ ] **Chờ Sếp/Gemini:** điền `[Chỗ trống tác giả tự điền]` trong `c3_b05`.
+
 ## ✅ XONG 2026-12-20 (đợt 6) — Nâng cấp 22 cảnh Ch.3
 
 - [x] Chép đè `ke` của 22 ID (13 cảnh địa điểm + 9 cảnh đinh); giữ nguyên trường khác.
