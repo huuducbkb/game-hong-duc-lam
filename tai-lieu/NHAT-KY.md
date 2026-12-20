@@ -25,6 +25,19 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
 `game/chapters/chuong3.json` dùng 25 cảnh `bc_c3_*` mà Xưởng ảnh chưa có thẻ
 (chưa viết prompt) — cần viết prompt 25 cảnh đó ở phiên sau.
 
+## 2026-12-20 (đợt 6) · Nâng cấp 22 cảnh Ch.3 (Tiêu chí #32)
+
+- Chép đè **chỉ trường `ke`** của **22 ID**: 13 cảnh địa điểm/cao trào + 9 cảnh đinh;
+  giữ nguyên toàn bộ `lua_chon`, `den`, `hinh_anh`, `hoi`, `boi_canh`.
+- 22 cảnh đạt **252–356 từ/cảnh**, trung bình **272 từ**; toàn Ch.3 **8.947 từ**.
+- **Ch.3:** 46 đoạn; **46/46 reachable**; **0 trùng đích**; **0 Hệ Thống**.
+- Thêm **Tiêu chí #32** "Ba lớp không gian của cảnh" (địa hình – giác quan – khí tức);
+  bộ tiêu chí lên **32**; cập nhật `AGENTS.md`, `BAN-DO-DU-AN.md`.
+- **Đồng bộ:** `docs/game/du-lieu/chuong3.json` md5 `a35959d…` khớp nguồn chuẩn.
+- **Kiểm:** `kiem_hai_nhanh` 0 · `kiem_tuyet_doi` 0 CAO · `kiem_noi_tiep` 0 ·
+  `kiem_van_phong` 1 #23 cũ `c1_p03d` · engine 335/335 · API 624/0.
+- **Lưu ý:** `c3_b05` còn dòng `[Chỗ trống tác giả tự điền]` đúng như file bàn giao — chờ Sếp/Gemini viết.
+
 ## 2026-12-20 (đợt 5) · Chốt nguyên văn đoạn mở đầu c3_b02
 
 - Thay đoạn 1 của `c3_b02` bằng nguyên văn Gemini: "Khói lửa tan dần giữa bãi lá mục ẩm lạnh…";

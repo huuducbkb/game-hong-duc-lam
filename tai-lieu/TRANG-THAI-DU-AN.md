@@ -1,7 +1,7 @@
 # BẢNG TRẠNG THÁI DỰ ÁN — HỒNG ĐỨC TU TIÊN LỘ
 
 > **Một nơi duy nhất** để **sếp**, **Gemini**, và **OpenHands** nhìn vào là biết ngay việc gì xong, việc gì đang dở, AI nào đang chạy ở đâu.
-> Cập nhật lần cuối: `2026-12-20` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 5324186]`).
+> Cập nhật lần cuối: `2026-12-20` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
 
 | Mã việc | Nội dung công việc | Phụ trách | Trạng thái | Nơi chạy / Ghi chú |
 | :--- | :--- | :--- | :--- | :--- |
@@ -28,6 +28,7 @@
 | `C3-04` | Vá mối nối `c3_b01_1/2` → `c3_b02` + Tiêu chí #31 | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH e61c72f]` 2 cảnh 609/638 ký tự; 46 đoạn; 46/46 reachable; #31 đã thêm; `kiem_hai_nhanh` 0; engine 335/335 |
 | `C3-05` | Thay nguyên văn 2 cảnh `c3_b01_1b/2b` bằng bản Gemini | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 6970972]` 609/638 ký tự; 46/46 reachable; 0 trùng đích; `kiem_hai_nhanh` 0; engine 335/335. **Thiếu** đoạn mở đầu `c3_b02` mới — đang dùng câu trung tính |
 | `C3-06` | Chốt nguyên văn đoạn mở đầu `c3_b02` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 5324186]` Đoạn 1 nguyên văn Gemini; giữ đoạn 2; `c3_b02` 448 ký tự; 46/46 reachable; engine 335/335 |
+| `C3-07` | Nâng cấp 22 cảnh Ch.3 (13 địa điểm + 9 cảnh đinh) + Tiêu chí #32 | OpenHands | `XONG — CHỜ PUSH` | `[SERVER-OPENHANDS · CHƯA PUSH]` 22 `ke`; tb 272 từ; 46/46 reachable; 0 Hệ Thống; #32; engine 335/335; `c3_b05` còn placeholder |
 | `VID-01` | *(Mẫu)* Kiểm tra chất lượng video mới xuất từ xưởng | Gemini | `CHỜ` | Khi có video mới, OpenHands đổi trạng thái thành `CHỜ GEMINI XEM VIDEO` và ghi link video ở cột này |
 
 ## Ghi chú chốt canon (không tự ý đổi)

@@ -1,6 +1,6 @@
 # Bộ tiêu chí (luật) khi viết cốt truyện
 
-> **Tệp gốc:** đổi tên từ `tai-lieu/20-TIEU-CHI.md` ngày 2026-12-20 — giữ 24 tiêu chí cũ, thêm Nhóm D #25–#31.
+> **Tệp gốc:** đổi tên từ `tai-lieu/20-TIEU-CHI.md` ngày 2026-12-20 — giữ 24 tiêu chí cũ, thêm Nhóm D #25–#32.
 >
 > **Bắt buộc:** trước khi trình sếp bất kỳ đoạn văn mới hoặc đoạn sửa nào, phải tự đối chiếu đủ các tiêu chí dưới đây và ghi rõ đã kiểm những mục nào.
 
@@ -133,6 +133,13 @@ Mỗi AI đọc luật trừu tượng vẫn hay trôi văn phong. Trong tài li
 Khi nhiều nhánh cùng đổ về một đoạn gộp, câu cuối của **mỗi nhánh** phải chốt cùng một trạng thái tối thiểu: vị trí, người còn sống/chết, vật đang giữ, dấu vết để lại. Câu mở đầu đoạn gộp chỉ được dùng những sự thật chung đó, mở trung tính (thời gian, không gian, trạng thái) rồi mới đi tiếp; **không** tóm tắt riêng hành động của một nhánh, không nhắc chi tiết chỉ nhánh kia mới có.
 > **Cách kiểm:** đọc câu cuối từng nhánh + câu đầu đoạn gộp. Nếu đoạn gộp kể lại một trận đánh cụ thể mà nhánh khác không làm theo cách đó → sai. Nếu một nhánh kết ở trạng thái khác (còn địch sống, chưa lấy túi, chưa xoá dấu) mà đoạn gộp vẫn mở như nhau → sai.
 
+### 32. **Ba lớp không gian của cảnh (địa hình – giác quan – khí tức)**
+Mỗi cảnh địa điểm hoặc cao trào phải dựng đủ ba lớp:
+1. **Địa hình & kiến trúc:** chất liệu, độ cao, lối đi, vật cản, hướng gió và hướng sáng.
+2. **Giác quan:** ánh sáng, mùi, âm thanh, nhiệt độ và cảm giác trên da thịt.
+3. **Khí tức & quy củ ngầm:** ai được đứng đâu, ai kiểm soát không gian, điều gì không được nói lớn.
+Không được thay ba lớp này bằng câu chung chung ("khung cảnh hùng vĩ", "không khí ngột ngạt") mà không có vật thể hoặc giác quan neo cụ thể.
+
 ---
 
 ## Quy tắc phụ (bắt buộc theo)
@@ -150,7 +157,7 @@ Khi nhiều nhánh cùng đổ về một đoạn gộp, câu cuối của **m�
 ## Quy trình kiểm bắt buộc
 
 1. Viết / sửa đoạn văn.
-2. Tự đối chiếu **31 tiêu chí** (A: #1–#8, #21 · B: #9–#18 · C: #19, #20, #22–#24 · D: #25–#31).
+2. Tự đối chiếu **32 tiêu chí** (A: #1–#8, #21 · B: #9–#18 · C: #19, #20, #22–#24 · D: #25–#32).
 3. Chạy bộ script kiểm tự động:
    - `python3 tools/cot-truyen/kiem_tuyet_doi.py` (câu tuyệt đối, #21)
    - `python3 tools/cot-truyen/kiem_noi_tiep.py` (nối tiếp, #18)

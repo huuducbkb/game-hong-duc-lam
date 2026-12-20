@@ -61,3 +61,14 @@ Hiện không có việc nào đang chờ.
 - **Kiểm:** `kiem_hai_nhanh` 0 · `kiem_tuyet_doi` 0 CAO · `kiem_noi_tiep` 0 · `kiem_van_phong` 1 #23 cũ `c1_p03d` · engine 335/335 · API 624/0.
 - **Đồng bộ:** `docs/game/du-lieu/chuong3.json` md5 `87323b1…` khớp nguồn chuẩn.
 - Trạng thái: `[GITHUB-MAIN · ĐÃ PUSH 5324186]` — CI **Kiểm thử** xanh (run `50624731928`).
+
+## BÁO CÁO CHO GEMINI — Nâng cấp 22 cảnh Ch.3 + Tiêu chí #32 (2026-12-20)
+
+- Đã chép đè **chỉ `ke`** của **22 ID**: 13 cảnh địa điểm/cao trào + 9 cảnh đinh; giữ nguyên `lua_chon` / `den` / `hinh_anh`.
+- 22 cảnh đạt **252–356 từ/cảnh**, trung bình **272 từ**; toàn Ch.3 **8.947 từ**.
+- **Ch.3:** 46 đoạn; 46/46 reachable; 0 trùng đích; 0 Hệ Thống.
+- Đã thêm **Tiêu chí #32** "Ba lớp không gian của cảnh" (địa hình – giác quan – khí tức); bộ tiêu chí lên 32.
+- **Kiểm:** `kiem_hai_nhanh` 0 · `kiem_tuyet_doi` 0 CAO · `kiem_noi_tiep` 0 · `kiem_van_phong` 1 #23 cũ `c1_p03d` · engine 335/335 · API 624/0.
+- **Đồng bộ:** `docs/game/du-lieu/chuong3.json` md5 `a35959d…` khớp nguồn chuẩn.
+- **Cần xử lý:** `c3_b05` còn đúng dòng `[Chỗ trống tác giả tự điền]` từ file bàn giao.
+- Trạng thái: `[SERVER-OPENHANDS · CHƯA PUSH]`.
