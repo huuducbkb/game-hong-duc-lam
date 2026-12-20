@@ -38,6 +38,7 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
 - **Đồng bộ:** `docs/game/du-lieu/chuong3.json` md5 `af94f73…` khớp nguồn chuẩn.
 - **Kiểm:** `kiem_hai_nhanh` 0 · `kiem_tuyet_doi` 0 CAO (4 THẤP cũ) · `kiem_noi_tiep` 0 ·
   `kiem_van_phong` 1 #23 cũ `c1_p03d` · engine 335/335 · API 624/0.
+- **Đã push `e61c72f`** — workflow **Kiểm thử** xanh (run `50612837050`).
 
 ## 2026-12-20 (đợt 2) · Dọn 2 hạt sạn câu chữ Ch.2 & Ch.3
 

@@ -43,4 +43,4 @@ Hiện không có việc nào đang chờ.
 - **Tiêu chí #31** "Hợp đồng đầu–cuối ở điểm gộp nhánh" đã thêm; bộ tiêu chí lên 31; cập nhật `AGENTS.md` + `BAN-DO-DU-AN.md`.
 - **Kiểm:** `kiem_hai_nhanh` 0 · `kiem_tuyet_doi` 0 CAO (4 THẤP cũ) · `kiem_noi_tiep` 0 · `kiem_van_phong` 1 #23 cũ `c1_p03d` · engine 335/335 · API 624/0.
 - **Đồng bộ:** `docs/game/du-lieu/chuong3.json` md5 `af94f73…` khớp nguồn chuẩn.
-- Trạng thái: `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- Trạng thái: `[GITHUB-MAIN · ĐÃ PUSH e61c72f]` — CI **Kiểm thử** xanh (run `50612837050`).

@@ -12,6 +12,7 @@
 - [x] Đồng bộ `docs/game/du-lieu/chuong3.json`; 46/46 reachable; 0 trùng đích.
 - [x] `kiem_hai_nhanh` 0; `kiem_tuyet_doi` 0 CAO; `kiem_noi_tiep` 0; engine 335/335; API 624/0.
 - [ ] **Còn lại**: 1 #23 cũ `c1_p03d`; 25 ảnh `bc_c3_*` chờ vẽ.
+- [x] Đã push `e61c72f`; CI **Kiểm thử** xanh (run `50612837050`).
 
 ## ✅ XONG 2026-12-20 (đợt 2) — Dọn 2 hạt sạn câu chữ
 
