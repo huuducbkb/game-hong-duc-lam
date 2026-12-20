@@ -17,7 +17,7 @@ Hiện không có việc nào đang chờ.
 - **9 nút cha** đã đổi `den` sang cảnh riêng; **0 trùng đích**; 44/44 đoạn reachable.
 - `kiem_hai_nhanh`: **0 lỗi** (đã mở rộng quét Ch.1–3 + kiểm trùng `den`).
 - `kiem_noi_tiep`: **0**.
-- `kiem_tuyet_doi`: **0 câu Ch.3**; còn **1 CAO cũ** `c2_p14a` ("nhất trong").
+- `kiem_tuyet_doi`: **0 CAO** (đã sửa `c2_p14a`); còn 4 THẤP cũ ở Ch.1–2.
 - `kiem_van_phong`: **0 chỗ Ch.3**; còn **1 #23 cũ** `c1_p03d`.
 - Engine **335/335**; API **624/0**.
 - **Bộ tiêu chí:** `tai-lieu/BO-TIEU-CHI-VIET-COT-TRUYEN.md` (30 tiêu chí, thêm Nhóm D #25–#30); `20-TIEU-CHI.md` còn làm stub chuyển hướng.
@@ -26,6 +26,8 @@ Hiện không có việc nào đang chờ.
 **Ba chỗ OpenHands sửa thêm để qua kiểm — nhờ Gemini đánh giá:**
 1. `c3_p01`: thêm 1 câu nhắc **hai khối linh thạch hạ phẩm** (để nhãn `c3_a01a` hợp lệ #23).
 2. `c3_a01a`: nhãn 1 đổi "nhận **lệnh bài**" → "nhận **phần việc**" (vật chưa xuất hiện trước đó).
-3. Reword 3 câu tuyệt đối: `c3_a01b_2` ("chưa từng thấy máu" → "vụng về giữa hiểm cảnh"), `c3_a04` ("chưa bao giờ chịu lỗ" → "tính toán từng đồng"), `c3_a05_2` ("kẻ duy nhất" → "kẻ lẻ loi").
+3. Reword 3 câu tuyệt đối: `c3_a01b_2` ("chưa từng thấy máu" → "vụng về giữa hiểm cảnh"), `c3_a04` ("chưa bao giờ chịu lỗ" → "tính toán từng viên linh thạch"), `c3_a05_2` ("kẻ duy nhất" → "kẻ lẻ loi").
 
 **Đã push:** `7557ca6` — CI **Kiểm thử** xanh (run `50604373457`).
+
+**Cập nhật 2026-12-20 (đợt 2):** đã sửa `c2_p14a` ("phế nhất" → "bị xếp vào hàng thấp kém", "khối cầu đá phàm tục" → "khối cầu đo linh căn") và `c3_a04` ("từng đồng" → "từng viên linh thạch"). `kiem_tuyet_doi` **0 CAO**; engine **335/335**. Trạng thái: `[SERVER-OPENHANDS · CHƯA PUSH]`.

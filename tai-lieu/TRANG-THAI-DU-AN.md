@@ -1,7 +1,7 @@
 # BẢNG TRẠNG THÁI DỰ ÁN — HỒNG ĐỨC TU TIÊN LỘ
 
 > **Một nơi duy nhất** để **sếp**, **Gemini**, và **OpenHands** nhìn vào là biết ngay việc gì xong, việc gì đang dở, AI nào đang chạy ở đâu.
-> Cập nhật lần cuối: `2026-12-20` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 7557ca6]`).
+> Cập nhật lần cuối: `2026-12-20` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
 
 | Mã việc | Nội dung công việc | Phụ trách | Trạng thái | Nơi chạy / Ghi chú |
 | :--- | :--- | :--- | :--- | :--- |
@@ -24,6 +24,7 @@
 | `CI-01` | Sửa 3 bài kiểm ảnh đỏ ở workflow **Kiểm thử** | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH e06a9db]` Thêm 25 cảnh Ch.3 vào `xuong_chuong3.py`, rebuild Xưởng; bỏ kiểm ảnh nhỏ khi máy không có ảnh gốc (CI). API 624/0, engine 335/0 |
 | `TEXT-02` | Biên tập 3 đoạn Ch.2 `c2_p02a`, `c2_p11`, `c2_p12` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH e06a9db]` Giữ sự việc/lời thoại; cắt hết gạch ngang dài (42/13/9 → 0); độ dài 8.092 / 3.662 / 2.443 ký tự |
 | `IMG-03` | Đưa 25 cảnh Ch.3 vào Xưởng ảnh | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH e06a9db]` 8 nhóm cảnh, 25 prompt, `T.1`–`T.25`; ảnh gốc vẫn chờ vẽ |
+| `TEXT-03` | Dọn 2 hạt sạn câu chữ Ch.2 & Ch.3 | OpenHands | `XONG — CHỜ PUSH` | `[SERVER-OPENHANDS · CHƯA PUSH]` `c2_p14a`: bỏ "phế nhất", đổi "khối cầu đo linh căn"; `c3_a04`: "từng viên linh thạch"; `kiem_tuyet_doi` 0 CAO; engine 335/335 |
 | `VID-01` | *(Mẫu)* Kiểm tra chất lượng video mới xuất từ xưởng | Gemini | `CHỜ` | Khi có video mới, OpenHands đổi trạng thái thành `CHỜ GEMINI XEM VIDEO` và ghi link video ở cột này |
 
 ## Ghi chú chốt canon (không tự ý đổi)

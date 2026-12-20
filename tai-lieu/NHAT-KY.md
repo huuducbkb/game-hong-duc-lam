@@ -25,6 +25,15 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
 `game/chapters/chuong3.json` dùng 25 cảnh `bc_c3_*` mà Xưởng ảnh chưa có thẻ
 (chưa viết prompt) — cần viết prompt 25 cảnh đó ở phiên sau.
 
+## 2026-12-20 (đợt 2) · Dọn 2 hạt sạn câu chữ Ch.2 & Ch.3
+
+- `c2_p14a`: "phế nhất trong tu tiên giới" → "bị xếp vào hàng thấp kém nơi tu tiên giới";
+  "khối cầu đá phàm tục này" → "khối cầu đo linh căn này".
+- `c3_a04`: "tính toán từng đồng" → "tính toán từng viên linh thạch".
+- **Đồng bộ:** `docs/game/du-lieu/chuong2.json` (md5 `30b470b…`) và
+  `docs/game/du-lieu/chuong3.json` (md5 `db0eff8…`) khớp nguồn chuẩn.
+- **Kiểm:** `kiem_tuyet_doi.py` **0 CAO** (còn 4 THẤP cũ ở Ch.1–2); engine **335/335**.
+
 ## 2026-12-20 · Vá 19 cảnh tách nhánh Ch.3 + đổi tên Bộ tiêu chí viết cốt truyện
 
 - **Ch.3:** áp dụng 19 cảnh mới (544–890 ký tự/cảnh) vào `game/chapters/chuong3.json`;

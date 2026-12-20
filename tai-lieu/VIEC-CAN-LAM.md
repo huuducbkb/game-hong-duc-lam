@@ -4,6 +4,13 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-19** (đợt 3: hộp thư AI, soi CI đỏ `3603d91`)
 
+## ✅ XONG 2026-12-20 (đợt 2) — Dọn 2 hạt sạn câu chữ
+
+- [x] `c2_p14a`: bỏ "phế nhất", đổi "khối cầu đá phàm tục" → "khối cầu đo linh căn".
+- [x] `c3_a04`: "tính toán từng đồng" → "tính toán từng viên linh thạch".
+- [x] Đồng bộ `docs/game/du-lieu/`; md5 khớp.
+- [x] `kiem_tuyet_doi.py` 0 CAO; engine 335/335.
+
 ## ✅ XONG 2026-12-20 — Vá 19 cảnh Ch.3 + đổi tên Bộ tiêu chí
 
 - [x] Áp dụng 19 cảnh tách nhánh vào `chuong3.json`; 9 nút cha đổi `den`; 0 trùng đích.
