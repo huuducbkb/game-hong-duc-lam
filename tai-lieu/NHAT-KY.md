@@ -35,6 +35,7 @@ Hai bài thử còn đỏ là **lỗi có sẵn từ commit Chương 3**, không
 - **Đồng bộ:** `docs/game/du-lieu/chuong3.json` md5 `f64e53b…` khớp nguồn chuẩn.
 - **Kiểm:** `kiem_hai_nhanh` 0 · `kiem_tuyet_doi` 0 CAO · `kiem_noi_tiep` 0 ·
   `kiem_van_phong` 1 #23 cũ `c1_p03d` · engine 335/335 · API 624/0.
+- **Đã push `532a4dc`** — workflow **Kiểm thử** xanh (run `50651232397`).
 - **Còn lại:** `c3_b05` vẫn giữ dòng `[Chỗ trống tác giả tự điền]` chờ Sếp/Gemini.
 
 ## 2026-12-20 (đợt 6) · Nâng cấp 22 cảnh Ch.3 (Tiêu chí #32)

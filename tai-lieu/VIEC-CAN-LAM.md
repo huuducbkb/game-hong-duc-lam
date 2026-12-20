@@ -11,6 +11,7 @@
 - [x] Đồng bộ `docs/game/du-lieu/chuong3.json`; md5 khớp; 46/46 reachable; 0 Hệ Thống.
 - [x] `kiem_hai_nhanh` 0; `kiem_tuyet_doi` 0 CAO; `kiem_noi_tiep` 0; engine 335/335; API 624/0.
 - [ ] **Chờ Sếp/Gemini:** điền `[Chỗ trống tác giả tự điền]` trong `c3_b05`.
+- [x] Đã push `532a4dc`; CI **Kiểm thử** xanh (run `50651232397`).
 
 ## ✅ XONG 2026-12-20 (đợt 6) — Nâng cấp 22 cảnh Ch.3
 
