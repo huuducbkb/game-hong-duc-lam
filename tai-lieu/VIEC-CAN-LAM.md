@@ -4,6 +4,15 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-19** (đợt 3: hộp thư AI, soi CI đỏ `3603d91`)
 
+## ✅ XONG 2026-12-21 — Khoái Lạc Oa + Hồng Đức Nguyên Bảo
+
+- [x] Đổi `🎁 Phần thưởng ẩn` → **Khoái Lạc Oa 🔞**; tự mở từ Chương 2, bỏ phụ thuộc `mo_truyen_an_c2`.
+- [x] Dựng 3 khu vực: Thanh Âm quán 🫖, Đổ phường 🎲, Di Hồng Viện 👩🏻‍❤️‍💋‍👩🏼; ví Hồng Đức Nguyên Bảo.
+- [x] Thưởng 1 `Hồng Đức Nguyên Bảo` ở lựa chọn thắng `c2_p10b`; `c2_p10b_thua`, `c2_p11b` không nhận.
+- [x] Thêm vật phẩm vào `TL_VAT_COT_TRUYEN` (Python + JS) với chú thích công dụng nối sau.
+- [x] Đồng bộ `chuong2.json`; engine 341/341; API 629/0; `kiem_hai_nhanh` 0; `kiem_tuyet_doi` 0 CAO.
+- [ ] **Chờ Sếp/Gemini:** thiết kế chi tiết 3 khu vực Khoái Lạc Oa và công dụng Hồng Đức Nguyên Bảo.
+
 ## ✅ XONG 2026-12-20 (đợt 7) — Vá 5 cảnh lỗi #24/#26
 
 - [x] Chép đè `ke` của `c3_b04_1`, `c3_a06a`, `c3_a06b`, `c3_b05a`, `c3_b05b`; giữ trường khác.

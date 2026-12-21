@@ -1557,6 +1557,32 @@ for (const did of ["c2_p24"]) {
       const p10b = c2.doan.find((d) => d.id === "c2_p10b");
       check("JS c2_p10b mở cờ truyện ẩn",
         ((p10b.hieu_ung_vao || {}).co_su_kien || []).includes("mo_truyen_an_c2"), true);
+      check("JS Khoái Lạc Oa: lựa chọn thắng c2_p10b thưởng Hồng Đức Nguyên Bảo",
+        (((p10b.lua_chon[0] || {}).hieu_ung || {}).them_vat || [])
+          .some((v) => v.ten === "Hồng Đức Nguyên Bảo" && v.so === 1), true);
+      check("JS Khoái Lạc Oa: lựa chọn thua c2_p10b không thưởng",
+        (((p10b.lua_chon[1] || {}).hieu_ung || {}).them_vat || []).length, 0);
+
+      const stKlo = Engine.trang_thai_moi("Khoái", "", "mon_phai");
+      stKlo.chuong = 1;
+      check("JS Khoái Lạc Oa khoá ở Chương 1", Engine.tl_phan_thuong_an(stKlo).mo, false);
+      stKlo.chuong = 2;
+      stKlo.co_su_kien = [];
+      check("JS Khoái Lạc Oa tự mở ở Chương 2, không cần cờ boss",
+        Engine.tl_phan_thuong_an(stKlo).mo, true);
+
+      const stThang = Engine.trang_thai_moi("Khoái", "", "mon_phai");
+      stThang.chuong = 2;
+      stThang.doan_hien_tai = "c2_p10b";
+      Engine.chon(stThang, 0);
+      check("JS thắng c2_p10b nhận 1 Hồng Đức Nguyên Bảo",
+        Engine._tl_co(stThang, "Hồng Đức Nguyên Bảo"), 1);
+      const stThua = Engine.trang_thai_moi("Khoái", "", "mon_phai");
+      stThua.chuong = 2;
+      stThua.doan_hien_tai = "c2_p10b";
+      Engine.chon(stThua, 1);
+      check("JS nhánh c2_p11b không nhận Hồng Đức Nguyên Bảo",
+        Engine._tl_co(stThua, "Hồng Đức Nguyên Bảo"), 0);
     }
   }
 

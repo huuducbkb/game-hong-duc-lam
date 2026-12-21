@@ -1190,6 +1190,9 @@ TL_VAT_COT_TRUYEN = [
     {"ten": "Thăng Tiên Lệnh",
      "cong_dung": "Lệnh bài cho phép bái nhập thẳng một trong Thất Đại Môn Phái, "
                   "không khảo hạch, không xét linh căn. Cả Thái Nam Cốc chỉ có một tấm, trong túi Kim Quang Thượng Nhân."},
+    {"ten": "Hồng Đức Nguyên Bảo",
+     "cong_dung": "Tiền tệ đặc biệt của Khoái Lạc Oa. Công dụng chi tiết sẽ nối sau "
+                  "khi thiết kế xong ba khu vực Thanh Âm quán, Đổ phường và Di Hồng Viện."},
 ]
 
 # Công thức luyện đan. `can` là nguyên liệu, `bac` là tiền, `ti_le` là % thành công.
@@ -2144,7 +2147,7 @@ def tl_tran_dung(state: dict, loai: str, ten: str, pham_chat: str | None = None)
 
 
 def tl_tran_rut(state: dict) -> dict:
-    """Rút lui = chịu thua, đi thẳng nhánh thua, không mở phần thưởng ẩn."""
+    """Rút lui = chịu thua, đi thẳng nhánh thua, không thu chiến lợi phẩm."""
     b = state.get("tran_truyen")
     if not b:
         return {"loi": "Không có trận đang đánh"}
@@ -2158,7 +2161,7 @@ def tl_tran_rut(state: dict) -> dict:
     state.pop("tran_truyen", None)
     _chuyen_doan(state, den)
     kq = _goi_y(state)
-    kq["thong_bao"] = ["Ngươi rút lui — đi theo nhánh rút lui, không mở phần thưởng ẩn."]
+    kq["thong_bao"] = ["Ngươi rút lui — đi theo nhánh rút lui, không thu chiến lợi phẩm."]
     return kq
 
 
@@ -2193,15 +2196,15 @@ def tl_tran_tiep(state: dict, lua_chon: str) -> dict:
         if not den:
             return {"loi": "Trận này không có cảnh để đi tiếp"}
         if not b.get("thang"):
-            _ghi_nhat_ky(state, (f"Rút lui khỏi trận với {b['ten']} — bỏ qua phần thưởng ẩn"
+            _ghi_nhat_ky(state, (f"Rút lui khỏi trận với {b['ten']} — không thu được chiến lợi phẩm"
                                  if rut_lui
-                                 else f"Thua {b['ten']} — bỏ qua phần thưởng ẩn"))
+                                 else f"Thua {b['ten']} — không thu được chiến lợi phẩm"))
         state.pop("tran_truyen", None)
         _chuyen_doan(state, den)
         kq = _goi_y(state)
         kq["thong_bao"] = (["Ngươi thắng — đi tiếp."] if b.get("thang")
                            else ["Ngươi rút lui — đi tiếp."] if rut_lui
-                           else ["Ngươi thua — đi tiếp, bỏ qua phần thưởng ẩn."])
+                           else ["Ngươi thua — đi tiếp, không thu được chiến lợi phẩm."])
         return kq
     return {"loi": "Lựa chọn sau trận không hợp lệ"}
 

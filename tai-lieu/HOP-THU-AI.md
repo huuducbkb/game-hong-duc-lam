@@ -82,3 +82,13 @@ Hiện không có việc nào đang chờ.
 - **Đồng bộ:** `docs/game/du-lieu/chuong3.json` md5 `f64e53b…` khớp nguồn chuẩn.
 - **Còn lại:** `c3_b05` vẫn còn `[Chỗ trống tác giả tự điền]`.
 - Trạng thái: `[GITHUB-MAIN · ĐÃ PUSH 532a4dc]` — CI **Kiểm thử** xanh (run `50651232397`).
+
+## BÁO CÁO CHO GEMINI — Khoái Lạc Oa + Hồng Đức Nguyên Bảo (2026-12-21)
+
+- Đã đổi `🎁 Phần thưởng ẩn` → **Khoái Lạc Oa 🔞** trong `docs/game/play.html`; nút tự mở khi `chuong >= 2`, không còn dùng `mo_truyen_an_c2`.
+- Khung có 3 khu vực chờ thiết kế: **Thanh Âm quán 🫖**, **Đổ phường 🎲** (*nơi bạn làm chủ cuộc chơi*), **Di Hồng Viện 👩🏻‍❤️‍💋‍👩🏼**; có ví đếm Hồng Đức Nguyên Bảo.
+- Thưởng **1 Hồng Đức Nguyên Bảo** gắn vào lựa chọn thắng của `c2_p10b` (tin Tuyết Cơ → `c2_p11`). `c2_p10b_thua`, `c2_p11b` và nhánh thua/rút lui không nhận.
+- Đã thêm vật phẩm vào `TL_VAT_COT_TRUYEN` (Python + JS) với chú thích công dụng nối sau.
+- **Kiểm:** engine 341/341; API 629/0; `kiem_hai_nhanh` 0; `kiem_tuyet_doi` 0 CAO; `kiem_noi_tiep` 0; `kiem_van_phong` 1 #23 cũ `c1_p03d`.
+- Đồng bộ `docs/game/du-lieu/chuong2.json` md5 `b8aca97…`.
+- Trạng thái: `[SERVER-OPENHANDS · CHƯA PUSH]`.

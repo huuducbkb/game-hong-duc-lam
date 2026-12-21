@@ -581,7 +581,15 @@
       "lua_chon": [
         {
           "chu": "Tin theo chỉ điểm của Tuyết Cơ, dồn toàn bộ linh lực phản công",
-          "den": "c2_p11"
+          "den": "c2_p11",
+          "hieu_ung": {
+            "them_vat": [
+              {
+                "ten": "Hồng Đức Nguyên Bảo",
+                "so": 1
+              }
+            ]
+          }
         },
         {
           "chu": "Thấy thế địch còn hung, không dám mạo hiểm theo lời Tuyết Cơ mà thu kiếm lùi về thế thủ",

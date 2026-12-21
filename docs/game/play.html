@@ -264,6 +264,14 @@ body{
 .tl-o .top{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px}
 .tl-o .top .k{color:var(--ink-soft)}
 .tl-o .top .v{font-weight:600}
+.klo-vi{margin:2px 0 10px;padding:9px 12px;border:1px solid var(--edge);border-radius:10px;
+  background:rgba(168,53,42,.06);font-size:12.5px;color:var(--ink-soft);text-align:center}
+.klo-vi b{color:var(--seal);font-size:14px}
+.klo-grid{display:grid;gap:9px;margin:0 0 14px}
+.klo-card{padding:12px 13px;border:1px solid var(--edge);border-radius:11px;
+  background:rgba(255,253,246,.72)}
+.klo-ten{font-family:var(--serif);font-size:14px;font-weight:600;margin-bottom:4px}
+.klo-mo{font-size:11.5px;line-height:1.45;color:var(--ink-faint)}
 .tl-bar{height:7px;border-radius:4px;background:rgba(40,34,26,.13);overflow:hidden;margin-top:6px}
 .tl-bar i{display:block;height:100%;border-radius:4px;background:var(--seal);transition:width .35s}
 .tl-ba-so{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:9px}
@@ -1421,7 +1429,7 @@ body{
   </button>
 
   <button class="nut-tu-luyen" id="moPhanThuongAn" style="display:none">
-    <span>🎁 Phần thưởng ẩn</span>
+    <span>Khoái Lạc Oa 🔞</span>
     <span class="ngay" id="ptAnNutTrangThai">KHOÁ</span>
   </button>
 
@@ -1698,21 +1706,33 @@ body{
   </div>
 </div>
 
-<!-- MÀN PHẦN THƯỞNG ẨN: chỉ tiêu đề + trạng thái, nội dung để trống -->
-<div class="tuluyen" id="phanThuongAn" role="dialog" aria-modal="true" aria-label="Phần thưởng ẩn">
+<!-- KHOÁI LẠC Oa: mở từ Chương 2, ba khu vực chờ thiết kế chi tiết -->
+<div class="tuluyen" id="phanThuongAn" role="dialog" aria-modal="true" aria-label="Khoái Lạc Oa">
   <div class="tl-dau">
     <div>
-      <div class="ten">Phần thưởng ẩn</div>
-      <div class="gioi" id="ptAnGioi">Chương 2 — Khe núi tối</div>
+      <div class="ten">Khoái Lạc Oa 🔞</div>
+      <div class="gioi" id="ptAnGioi">Mở từ Chương 2</div>
     </div>
     <div class="tl-ngay">
-      <div class="so" id="ptAnTrangThai">KHOÁ</div>
+      <div class="so" id="ptAnTrangThai">ĐÃ MỞ</div>
       <div class="nhan">trạng thái</div>
     </div>
   </div>
   <div class="tl-than">
-    <div class="tl-o">
-      <div class="top"><span class="k">Nội dung</span><span class="v" id="ptAnNoiDung">—</span></div>
+    <div class="klo-vi">Ví: <b id="kloNguyenBao">0</b> Hồng Đức Nguyên Bảo</div>
+    <div class="klo-grid">
+      <div class="klo-card">
+        <div class="klo-ten">Thanh Âm quán 🫖</div>
+        <div class="klo-mo">Đang chờ thiết kế chi tiết.</div>
+      </div>
+      <div class="klo-card">
+        <div class="klo-ten">Đổ phường 🎲</div>
+        <div class="klo-mo">Nơi bạn làm chủ cuộc chơi — đang chờ thiết kế chi tiết.</div>
+      </div>
+      <div class="klo-card">
+        <div class="klo-ten">Di Hồng Viện 👩🏻‍❤️‍💋‍👩🏼</div>
+        <div class="klo-mo">Đang chờ thiết kế chi tiết.</div>
+      </div>
     </div>
     <button class="tl-nut" id="dongPhanThuongAn">Quay lại</button>
   </div>
@@ -5430,9 +5450,12 @@ gan("#tuVongChoiLai", "onclick", () => {
 function ptAnMo() {
   if (!st) return;
   const p = Engine.tl_phan_thuong_an(st);
-  $("#ptAnGioi").textContent = "Chương " + p.chuong + " — " + p.ten;
+  $("#ptAnGioi").textContent = "Mở từ Chương 2";
   $("#ptAnTrangThai").textContent = p.mo ? "ĐÃ MỞ" : "KHOÁ";
-  $("#ptAnNoiDung").textContent = p.noi_dung || "—";
+  const so = (st.tui_do || [])
+    .filter(v => v.ten === "Hồng Đức Nguyên Bảo")
+    .reduce((tong, v) => tong + (v.so || 0), 0);
+  $("#kloNguyenBao").textContent = so;
   tlDongNganKeo();
   $("#phanThuongAn").classList.add("on");
 }

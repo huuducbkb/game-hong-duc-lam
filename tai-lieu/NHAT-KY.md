@@ -6,6 +6,15 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-21 · Khoái Lạc Oa + Hồng Đức Nguyên Bảo
+
+- Đổi UI `🎁 Phần thưởng ẩn` → **Khoái Lạc Oa 🔞** trong `docs/game/play.html`; tự mở từ **Chương 2**, không còn phụ thuộc cờ thắng boss `mo_truyen_an_c2`.
+- Khung gồm 3 khu vực: **Thanh Âm quán 🫖**, **Đổ phường 🎲**, **Di Hồng Viện 👩🏻‍❤️‍💋‍👩🏼**; ví hiển thị số Hồng Đức Nguyên Bảo.
+- `c2_p10b` lựa chọn thắng (tin Tuyết Cơ) +1 **Hồng Đức Nguyên Bảo**; `c2_p10b_thua` và `c2_p11b` không nhận.
+- Thêm `Hồng Đức Nguyên Bảo` vào `TL_VAT_COT_TRUYEN` (Python + JS) với chú thích công dụng nối sau.
+- Đồng bộ `docs/game/du-lieu/chuong2.json` md5 `b8aca97…`.
+- Kiểm: engine 341/341; API 629/0; `kiem_hai_nhanh` 0; `kiem_tuyet_doi` 0 CAO; `kiem_noi_tiep` 0; `kiem_van_phong` 1 #23 cũ `c1_p03d`.
+
 ### Ghi thêm sau khi rebase
 
 Trong lúc làm, nhánh `main` có 32 commit mới (Chương 3, prompt ElevenLabs, sửa

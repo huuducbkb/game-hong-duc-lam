@@ -371,27 +371,39 @@ Công thức sát thương dùng chung cho đánh tay, võ kỹ và pháp thuậ
 
 ---
 
-## 13. Phần thưởng ẩn — ĐÃ CHỐT
+## 13. Khoái Lạc Oa — ĐÃ CHỐT
 
 - Nằm trong bảng Hệ thống, ngay dưới nút **🧘 Vào động phủ**.
+- Tên hiển thị: **Khoái Lạc Oa 🔞**.
 - Bấm mở **khung riêng** giống màn Động phủ.
-- Hiện từ Chương 2.
-- Nội dung để trống cho người dùng thiết kế sau.
-- Trạng thái:
-  - **MỞ**: đã thắng trận.
-  - **KHOÁ**: chưa thắng, thua, rút lui, hoặc chưa tới cảnh chiến đấu.
-- Thua rồi đi tiếp: khoá **vĩnh viễn**, quay lại cũng không mở.
+- Tự mở khi người chơi tới **Chương 2** — cùng cơ chế với **Vào động phủ**, không phụ thuộc cờ thắng boss.
+- Ba khu vực tạm dựng, chờ thiết kế chi tiết:
+  1. **Thanh Âm quán 🫖**
+  2. **Đổ phường 🎲** — *nơi bạn làm chủ cuộc chơi*
+  3. **Di Hồng Viện 👩🏻‍❤️‍💋‍👩🏼**
+- Ví hiển thị số **Hồng Đức Nguyên Bảo** đang có.
+- Thắng boss Chương 2 (`c2_p10b`, chọn tin Tuyết Cơ) thưởng **1 Hồng Đức Nguyên Bảo**.
+- Nhánh thua/rút lui (`c2_p10b_thua`, `c2_p11b`) **không** nhận.
+- Công dụng Hồng Đức Nguyên Bảo nối sau khi thiết kế xong 3 khu vực.
 
-Khung đề xuất:
+Khung hiện tại:
 
 ```
-PHẦN THƯỞNG ẨN
-Chương 2 — Khe núi tối
+KHOÁI LẠC OA 🔞
+Mở từ Chương 2
 
-Trạng thái: MỞ / KHOÁ
-Nội dung: (để trống)
+Ví: 0 Hồng Đức Nguyên Bảo
 
-[← Quay lại động phủ]
+Thanh Âm quán 🫖
+Đang chờ thiết kế chi tiết.
+
+Đổ phường 🎲
+Nơi bạn làm chủ cuộc chơi — đang chờ thiết kế chi tiết.
+
+Di Hồng Viện 👩🏻‍❤️‍💋‍👩🏼
+Đang chờ thiết kế chi tiết.
+
+[Quay lại]
 ```
 
 ---
@@ -546,9 +558,10 @@ Ghi chú: đây là schema đề xuất, chưa phải code cuối.
 - [x] AI kẻ thù tương tự người chơi.
 - [x] Công thức sát thương dùng chung cho đánh tay, võ kỹ, pháp thuật.
 - [x] Rút lui = thua, có xác nhận, hiện Đánh lại / Đi tiếp.
-- [x] Phần thưởng ẩn: chỉ thắng MỞ; còn lại KHOÁ.
-- [x] Thua rồi đi tiếp: khoá vĩnh viễn.
-- [x] Mục Phần thưởng ẩn hiện từ Chương 2.
+- [x] Khoái Lạc Oa tự mở từ Chương 2, không phụ thuộc cờ thắng boss.
+- [x] Thắng `c2_p10b` (chọn tin Tuyết Cơ): +1 Hồng Đức Nguyên Bảo.
+- [x] Nhánh thua/rút lui `c2_p10b_thua`, `c2_p11b`: không nhận.
+- [x] Khung Khoái Lạc Oa dựng 3 khu vực chờ thiết kế chi tiết.
 
 ## 18. Chưa chốt
 
@@ -564,6 +577,6 @@ Các chi tiết triển khai như câu chữ UI, hiệu ứng hình ảnh, âm t
 4. Thêm học/nâng cấp trong tab Kỹ năng.
 5. Thêm nhóm hàng ở phường thị, gồm ô `????` cho Địa/Thiên.
 6. Mở rộng engine chiến đấu: võ kỹ, pháp thuật, thể lực, tự đánh, AI kẻ thù.
-7. Thêm khung Phần thưởng ẩn.
-8. Kiểm thử `c2_p10`: thắng, thua, rút lui, đánh lại, mở/khoá thưởng ẩn.
+7. Thêm khung Khoái Lạc Oa.
+8. Kiểm thử `c2_p10`: thắng, thua, rút lui, đánh lại, mở Khoái Lạc Oa và thưởng Hồng Đức Nguyên Bảo.
 9. Cập nhật save/export.

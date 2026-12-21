@@ -474,12 +474,6 @@
       const m = _ma_theo_ten(ten);
       if (m && !state[m.loai][m.ma]) state[m.loai][m.ma] = "so";
     }
-    if (!state.phan_thuong_an || typeof state.phan_thuong_an !== "object") {
-      state.phan_thuong_an = {};
-    }
-    if (Number(state.chuong || 1) >= 2 && !("2" in state.phan_thuong_an)) {
-      state.phan_thuong_an["2"] = "khoa";
-    }
   }
 
   function _dam_bao_chi_so(state) {
@@ -578,22 +572,15 @@
     return { ok: true, thong_bao: [`${mon.ten}: ${next.ten} (-${gia} linh thạch)`],
       chi_so: _tl_chi_so(state) };
   }
-  function _mo_phan_thuong_an(state) {
-    _dam_bao_ky_nang(state);
-    state.phan_thuong_an["2"] = "mo";
-  }
-  function _mat_phan_thuong_an(state) {
-    _dam_bao_ky_nang(state);
-    state.phan_thuong_an["2"] = "mat";
-  }
+  // Khoái Lạc Oa tự mở khi người chơi tới Chương 2 — không phụ thuộc cờ thắng boss.
   function tl_phan_thuong_an(state) {
-    _dam_bao_ky_nang(state);
-    const tt = state.phan_thuong_an["2"] || "khoa";
+    const chuong = parseInt(state.chuong, 10) || 1;
+    const mo = chuong >= 2;
     return {
       chuong: 2,
-      ten: "Khe núi tối",
-      trang_thai: tt === "mo" ? "mo" : "khoa",
-      mo: tt === "mo",
+      ten: "Khoái Lạc Oa",
+      trang_thai: mo ? "mo" : "khoa",
+      mo,
       noi_dung: "",
     };
   }
@@ -841,6 +828,9 @@
     { ten: "Thăng Tiên Lệnh",
       cong_dung: "Lệnh bài cho phép bái nhập thẳng một trong Thất Đại Môn Phái, " +
         "không khảo hạch, không xét linh căn. Cả Thái Nam Cốc chỉ có một tấm, trong túi Kim Quang Thượng Nhân." },
+    { ten: "Hồng Đức Nguyên Bảo",
+      cong_dung: "Tiền tệ đặc biệt của Khoái Lạc Oa. Công dụng chi tiết sẽ nối sau " +
+        "khi thiết kế xong ba khu vực Thanh Âm quán, Đổ phường và Di Hồng Viện." },
   ];
 
   function _he_he_so(he_tc, he_pt) {
@@ -1708,7 +1698,6 @@
     if (thang) {
       b.nhat_ky.push(`Ngươi thắng ${b.ten}.`);
       _ghi_nhat_ky(state, `Thắng ${b.ten} trong trận ở ${b.doan || "truyện"}`);
-      if (b.doan === "c2_p10") _mo_phan_thuong_an(state);
       if ((parseInt(state.chuong, 10) || 1) >= CHUONG_CO_LINH_THACH) {
         const so_lt = doi_thu.thuong_linh_thach === undefined
           ? TL_TA_TU_LINH_THACH : doi_thu.thuong_linh_thach;
@@ -2020,7 +2009,7 @@
     _tran_ket_thuc(state, b, false, true);
     _ghi_nhat_ky(state, `Rút lui khỏi trận với ${b.ten}`);
     const kq = _goi_y(state);
-    kq.thong_bao = ["Ngươi rút lui khỏi trận — phần thưởng ẩn đã khoá."];
+    kq.thong_bao = ["Ngươi rút lui khỏi trận — không thu được chiến lợi phẩm."];
     return kq;
   }
 
@@ -2046,16 +2035,15 @@
       if (!den) return { loi: "Trận này không có cảnh để đi tiếp" };
       if (!b.thang) {
         _ghi_nhat_ky(state, rutLui
-          ? `Rút lui khỏi trận với ${b.ten} — bỏ qua phần thưởng ẩn`
-          : `Thua ${b.ten} — bỏ qua phần thưởng ẩn`);
-        if (b.doan === "c2_p10") _mat_phan_thuong_an(state);
+          ? `Rút lui khỏi trận với ${b.ten} — không thu được chiến lợi phẩm`
+          : `Thua ${b.ten} — không thu được chiến lợi phẩm`);
       }
       delete state.tran_truyen;
       _chuyen_doan(state, den);
       const kq = _goi_y(state);
       kq.thong_bao = b.thang ? ["Ngươi thắng — đi tiếp."]
         : rutLui ? ["Ngươi rút lui — đi tiếp."]
-        : ["Ngươi thua — đi tiếp, phần thưởng ẩn đã khoá."];
+        : ["Ngươi thua — đi tiếp, không thu được chiến lợi phẩm."];
       return kq;
     }
     return { loi: "Lựa chọn sau trận không hợp lệ" };

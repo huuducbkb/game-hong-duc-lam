@@ -2911,6 +2911,7 @@ _k = _E.tl_tran_tiep(_tr5, "di")
 check("thua hết máu đi tiếp sang c2_p11b", _tr5["doan_hien_tai"], "c2_p11b")
 check("thua hết máu báo đúng lời thua", "thua" in _k["thong_bao"][0].lower(), True)
 check("thua không mở truyện ẩn", "mo_truyen_an_c2" in _tr5["co_su_kien"], False)
+check("thua không nhận Hồng Đức Nguyên Bảo", _E._tl_co(_tr5, "Hồng Đức Nguyên Bảo"), 0)
 
 # Thắng rồi đi tiếp: sang c2_p10b, mở truyện ẩn.
 _tr6 = _tran_mk()
@@ -2922,6 +2923,21 @@ check("ép máu địch thấp thì thắng", _tr6["tran_truyen"]["thang"], True
 _E.tl_tran_tiep(_tr6, "di")
 check("thắng đi tiếp sang c2_p10b", _tr6["doan_hien_tai"], "c2_p10b")
 check("thắng mở truyện ẩn", "mo_truyen_an_c2" in _tr6["co_su_kien"], True)
+_E.chon(_tr6, 0)
+check("thắng c2_p10b (tin Tuyết Cơ) nhận 1 Hồng Đức Nguyên Bảo",
+      _E._tl_co(_tr6, "Hồng Đức Nguyên Bảo"), 1)
+check("thắng c2_p10b đi tiếp sang c2_p11", _tr6["doan_hien_tai"], "c2_p11")
+
+# Cùng thắng trận nhưng chọn lùi ở c2_p10b: sang c2_p11b, không nhận nguyên bảo.
+_tr6b = _tran_mk()
+_E.chon(_tr6b, 1)
+_tr6b["tran_truyen"]["hp_dich"] = 1
+_tr6b["tran_truyen"]["hp_minh"] = _tr6b["tran_truyen"]["max_minh"]
+_E.tl_tran_danh(_tr6b)
+_E.tl_tran_tiep(_tr6b, "di")
+_E.chon(_tr6b, 1)
+check("c2_p11b không nhận Hồng Đức Nguyên Bảo",
+      _E._tl_co(_tr6b, "Hồng Đức Nguyên Bảo"), 0)
 
 # Rút lui: sang nhánh rut_lui riêng (khác nhánh hết máu), không mở truyện ẩn.
 _tr7 = _tran_mk()
@@ -2933,6 +2949,7 @@ check("rút lui sang c2_p10b_thua", _tr7["doan_hien_tai"], "c2_p10b_thua")
 check("rút lui đóng trạng thái trận", "tran_truyen" in _tr7, False)
 check("rút lui báo đúng lời rút lui", "rút lui" in _k["thong_bao"][0].lower(), True)
 check("rút lui không mở truyện ẩn", "mo_truyen_an_c2" in _tr7["co_su_kien"], False)
+check("rút lui không nhận Hồng Đức Nguyên Bảo", _E._tl_co(_tr7, "Hồng Đức Nguyên Bảo"), 0)
 
 print("\n=== VL. Viết lại chương 2 — sổ tiến độ khớp JSON thật ===")
 # Lớp 5 chống quên: sổ `tai-lieu/VIET-LAI-CHUONG2.md` phải khớp với JSON.
