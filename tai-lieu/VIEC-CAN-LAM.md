@@ -13,7 +13,7 @@
 - [x] `KLO_MEDIA` ở Python + JS; `docs/game/play.html` nối 6 ảnh, thiếu thì hiện ô chờ.
 - [x] Engine 345/345; API 636/0; `kiem_prompt_anh` SACH.
 - [ ] **Chờ Sếp/Gemini:** vẽ 6 ảnh và gắn 7 video Khoái Lạc Oa.
-- [ ] Đã push — chờ CI xanh.
+- [x] Đã push `c552035`; CI Kiểm thử xanh (run `50828185184`); Pages xanh (run `50828185113`).
 
 ## ✅ XONG 2026-12-21 — SHARED ART STYLE mới cho Xưởng ảnh
 

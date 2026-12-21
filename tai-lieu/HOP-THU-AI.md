@@ -20,7 +20,7 @@ Hiện không có việc nào đang chờ.
 - **Prompt ảnh**: lấy `STYLE_MAU`/`STYLE_MOI` mới nhất từ `tools_server.py`; có copy từng ảnh và copy cả khu.
 - **Nối game**: `KLO_MEDIA` ở `game/engine.py` + `docs/game/engine.js`; `docs/game/play.html` dùng `data-klo-anh` + `taiSan()`, thiếu ảnh thì `onerror` hiện ô chờ.
 - **Kiểm**: engine **345/345**; API **636/0**; `kiem_prompt_anh` SACH; giữ nguyên 6 link bảo vệ.
-- Trạng thái: `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- Trạng thái: `[GITHUB-MAIN · ĐÃ PUSH c552035]` — CI **Kiểm thử** xanh (run `50828185184`); Pages xanh (run `50828185113`); live `xuong-video/` 200.
 
 ## BÁO CÁO CHO GEMINI — gói 19 cảnh Ch.3 + Bộ tiêu chí (2026-12-20)
 

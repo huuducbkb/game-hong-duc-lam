@@ -15,7 +15,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - Media khai một nguồn ở `KLO_MEDIA` (`game/engine.py` + `docs/game/engine.js`); `docs/game/play.html` nối 6 ảnh qua `data-klo-anh` + `taiSan()`, thiếu ảnh thì `onerror` hiện ô chờ.
 - Tạo `docs/assets/klo/.gitkeep`; cập nhật `AGENTS.md`, `docs/game/cac-he-thong-trong-tu-tien-gioi.md`.
 - Kiểm: engine **345/345** (thêm 4 test KLO_MEDIA); API **636/0** (thêm 7 test media KLO); `kiem_prompt_anh` SACH.
-- Trạng thái: `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- **Đã push `c552035`** — CI **Kiểm thử** xanh (run `50828185184`); Pages xanh (run `50828185113`); trang live `xuong-video/` 200, mục KLO + 3 khu có mặt.
 
 ## 2026-12-21 · Khoái Lạc Oa + Hồng Đức Nguyên Bảo
 
