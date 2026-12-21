@@ -1,7 +1,7 @@
 # BẢNG TRẠNG THÁI DỰ ÁN — HỒNG ĐỨC TU TIÊN LỘ
 
 > **Một nơi duy nhất** để **sếp**, **Gemini**, và **OpenHands** nhìn vào là biết ngay việc gì xong, việc gì đang dở, AI nào đang chạy ở đâu.
-> Cập nhật lần cuối: `2026-12-21` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 8cb615b]`).
+> Cập nhật lần cuối: `2026-12-21` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
 
 | Mã việc | Nội dung công việc | Phụ trách | Trạng thái | Nơi chạy / Ghi chú |
 | :--- | :--- | :--- | :--- | :--- |
@@ -37,6 +37,7 @@
 | `ART-03` | Hoàn thiện **Khoái Lạc Oa**: 25 giai nhân Di Hồng Viện + 3 khu chơi; mở rộng Xưởng video 3 nền + 25 chân dung + 25 slot video | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 2efebeb]` 4 bậc thiện cảm; Đổ phường cược linh thạch; Thanh Âm quán Web Audio/ẩn UI; engine 358/358; API 655/0; CI **Kiểm thử** xanh (run `50837715174`); Pages xanh (run `50837715096`) |
 | `VID-02` | Dọn `docs/xuong-video/` chỉ còn **Khoái Lạc Oa 🔞**; gỡ 5 nhóm trailer cũ, bảng dựng 72 giây và 14 thẻ cảnh; lưu bản cũ vào `tools/luu-tru/` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 7673cf6]` Trang mới 158K (cũ 291K); còn 3 khu, 25 chân dung, 25 slot video; giữ `v14_nen_tieu_de.jpg` vì `docs/game/play.html` dùng làm nền; URL `docs/xuong-video/` giữ nguyên; CI **Kiểm thử** xanh (run `50846148032`); Pages xanh (run `50846148058`) |
 | `VID-03` | Thêm nút **úp ảnh/video từng slot** cho Khoái Lạc Oa (3 nền + 25 chân dung + 28 video); đồng bộ nav ↑/↓ với Xưởng ảnh | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 8cb615b]` Local `tools_server.py` có `POST /klo-upload` lưu đúng `docs/assets/klo/`; static có preview `createObjectURL` + link GitHub; nav safe-area mobile; anchor 3 khu + 25 giai nhân. Engine 358/0; API 664/0; prompt SACH; CI **Kiểm thử** xanh (run `50851135288`); Pages xanh (run `50851135380`). |
+| `VID-04` | Nâng cấp `docs/xuong-video/` giống Xưởng ảnh: kiểm tra từng slot + kiểm tra tất cả, giữ chỉ Khoái Lạc Oa | OpenHands | `XONG — ĐANG CHỜ CI` | `[SERVER-OPENHANDS · CHƯA PUSH]` 28 nút Kiểm tra ảnh + 28 video + 1 Kiểm tra tất cả; kiểm tra tồn tại/tên/định dạng/tỷ lệ 9:16-3:4; dùng `.gui-kt`/badge/card như Xưởng ảnh; engine 358/0; API 667/0. |
 | `UI-02` | Đổi **Phần thưởng ẩn** → **Khoái Lạc Oa 🔞**, mở từ Chương 2; thưởng `Hồng Đức Nguyên Bảo` khi thắng `c2_p10b` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 4198aa4]` 3 khu vực tạm dựng; `c2_p11b`/`c2_p10b_thua` không nhận; engine 341/341; API 629/0 |
 | `VID-01` | *(Mẫu)* Kiểm tra chất lượng video mới xuất từ xưởng | Gemini | `CHỜ` | Khi có video mới, OpenHands đổi trạng thái thành `CHỜ GEMINI XEM VIDEO` và ghi link video ở cột này |
 

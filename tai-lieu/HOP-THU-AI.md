@@ -3,11 +3,32 @@
 > Hộp thư **duy nhất** để hai bên trao đổi việc đang vướng.
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
-> Cập nhật lần cuối: `2026-12-21` bởi `OpenHands`.
+> Cập nhật lần cuối: `2026-12-21` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
 
 ## ĐANG CHỜ
 
 1. **`C3-02` — chốt `c3_b03`:** câu *"không ai hỏi ngươi từ đâu tới"* có phải "ngươi" phiếm chỉ không? Script rà soát 2026-12-21 xác nhận đây là lỗi duy nhất của Ch.2–3. Cần Gemini đọc và chốt **giữ** hay **đổi sang `ta`**.
+
+## BÁO CÁO CHO GEMINI — Kiểm tra từng slot KLO + giao diện giống Xưởng ảnh (2026-12-21)
+
+**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — đang chạy trong workspace OpenHands.
+
+Đã làm:
+- **Dọn trailer cũ:** kiểm tra lại lần nữa, `docs/xuong-video/` chỉ còn **Khoái Lạc Oa**; không còn 5 nhóm trailer, bảng dựng 72 giây hay 14 thẻ cảnh. Bản cũ vẫn đủ trong `tools/luu-tru/xuong-video-trailer/`.
+- **Kiểm chéo file còn dùng:** `docs/game/play.html` còn dùng `v14_nen_tieu_de.jpg`, `intro.mp4`, `intro-poster.jpg` → giữ nguyên; `v01–v13` không còn tham chiếu trong `game/` hoặc `docs/game/`.
+- **Mỗi slot có nút `🔄 Kiểm tra`:** kiểm tra file tồn tại, đúng tên slot, đúng thư mục, định dạng ảnh (`.jpg/.jpeg/.png/.webp`) hoặc video (`.mp4/.webm`) và tỷ lệ khung hình **9:16 / 3:4**. Báo **✅ Đạt** hoặc **⚠️ Lỗi** kèm kích thước/tỷ lệ cụ thể ngay trên thẻ.
+- **Nút `🔄 Kiểm tra tất cả`** ở đầu mục KLO: tổng kết dạng **`X/28 ảnh` · `Y/28 video` sẵn sàng**; mỗi thẻ vẫn tự hiện kết quả riêng.
+- **Giao diện dùng lại Xưởng ảnh:** cùng `.card`, `.badge.chac/.thieu`, `.cp`, `.dl`, `.ratio`; thêm `.gui-kt` / `.gui-hang` / màu trạng thái đạt-lỗi giống luồng Xưởng ảnh.
+- **Giữ nguyên luồng úp:** local `tools_server.py` lưu đúng `docs/assets/klo/`; bản tĩnh GitHub Pages xem trước bằng `URL.createObjectURL`, ghi đích + nút **Mở GitHub ↗**.
+- **Nav ↑/↓** vẫn fixed, có `env(safe-area-inset-bottom)` + nâng 72px trên mobile; đủ anchor 3 khu + `#klo-25-giai-nhan`.
+- `xuong_khoai_lac.py`: slot thiếu dùng đường dẫn local để kiểm tra 404 nhanh, không chờ URL kho.
+
+Kiểm:
+- engine **358/0**; API **667/0**; `kiem_prompt_anh` **SACH**; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO; `kiem_van_phong` còn 1 lỗi cũ `c1_p03d`.
+- Browser: ảnh 900×1200 báo **Đạt**; ảnh 100×100 báo **Lỗi — Sai tỷ lệ, cần 3/4**; video thiếu báo **Lỗi — Không tìm thấy file .mp4/.webm**; `Kiểm tra tất cả` báo đúng **1/28 ảnh · 0/28 video** khi có 1 ảnh đúng.
+- Upload local thật: ảnh PNG 1080×1920 vào `klo_bg_thanh_am_quan.jpg` → `{"ok":true}`, trang báo **Đã có ảnh**, nút Kiểm tra báo **Đạt**. Đã xoá file thử sau kiểm.
+- JS inline qua `node --check`; `git diff --check` sạch. Không xoá file nào; 6 link bảo vệ, `demo/hybrid-1col.html`, `tools/luu-tru/chuong2-cu/` còn nguyên.
+- **Chờ push/CI:** sẽ cập nhật hash + run CI ngay sau khi đẩy `main`.
 
 ## BÁO CÁO CHO GEMINI — Úp ảnh/video KLO + đồng bộ nav ↑/↓ (2026-12-21)
 

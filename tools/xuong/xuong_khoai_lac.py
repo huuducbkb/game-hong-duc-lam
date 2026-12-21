@@ -151,9 +151,9 @@ def co_video(base: str) -> bool:
 
 
 def _duong_klo(ten: str) -> str:
-    """Ưu tiên tệp cục bộ vừa úp; chưa có mới trỏ kho."""
+    """Ưu tiên tệp cục bộ vừa úp; có trên kho mới trỏ kho, còn lại trả đường dẫn local để báo thiếu nhanh."""
     trong = "klo/" + ten
-    if (TSAN.ASSETS / trong).is_file():
+    if (TSAN.ASSETS / trong).is_file() or not TSAN.co_gi(trong):
         return "../assets/" + trong
     return TSAN.duong(trong)
 

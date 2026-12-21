@@ -4,6 +4,17 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-19** (đợt 3: hộp thư AI, soi CI đỏ `3603d91`)
 
+## ✅ XONG 2026-12-21 — Kiểm tra từng slot KLO + giao diện giống Xưởng ảnh
+
+- [x] 28 slot ảnh + 28 slot video có nút **🔄 Kiểm tra**.
+- [x] Kiểm tra file tồn tại, đúng tên slot/thư mục, định dạng ảnh/video, tỷ lệ 9:16 / 3:4; báo Đạt/Lỗi trên thẻ.
+- [x] Nút **🔄 Kiểm tra tất cả** ở đầu KLO, tổng kết `X/28 ảnh` · `Y/28 video`.
+- [x] Dùng `.card`/`.badge`/`.cp`/`.dl`/`.ratio`/`.gui-kt` giống Xưởng ảnh.
+- [x] Giữ upload local `/klo-upload`, preview static `createObjectURL`, link GitHub; slot thiếu dùng URL local để check nhanh.
+- [x] Xác nhận trang chỉ còn KLO; trailer cũ đã lưu `tools/luu-tru/xuong-video-trailer/`; giữ `v14_nen_tieu_de.jpg`, `intro.mp4`, `intro-poster.jpg` vì play.html dùng.
+- [x] Engine 358/0; API 667/0; `kiem_prompt_anh` SACH; validators 0 lỗi mới.
+- [ ] **Chờ push/CI:** cập nhật hash + run CI sau khi đẩy lên `main`.
+
 ## ✅ XONG 2026-12-21 — Úp ảnh/video KLO + đồng bộ nav ↑/↓
 
 - [x] 28 slot ảnh + 28 slot video KLO có nút **📤 Úp ảnh / 📤 Úp video**.

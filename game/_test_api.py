@@ -3015,6 +3015,14 @@ check("Xưởng video KLO có ghi chú đích + link GitHub úp tay",
       and "github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" in _pv_klo, True)
 check("Xưởng video KLO gọi endpoint local /klo-upload",
       "fetch('/klo-upload'" in _pv_klo, True)
+check("Xưởng video KLO có nút Kiểm tra từng thẻ + Kiểm tra tất cả",
+      _pv_klo.count('class="gui-kt"') >= 56
+      and "kloKiemTraTatCa" in _pv_klo and "kloKiemTraAnh" in _pv_klo
+      and "kloKiemTraVideo" in _pv_klo, True)
+check("Xưởng video KLO có tỷ lệ kỳ vọng trên từng slot",
+      _pv_klo.count('data-klo-ti-le="9/16"'), 6)
+check("Xưởng video KLO có tỷ lệ 3/4 trên từng slot",
+      _pv_klo.count('data-klo-ti-le="3/4"'), 50)
 check("Xưởng video có nút nổi lên/xuống + safe-area mobile",
       'class="nav-noi"' in _pv_klo and "safe-area-inset-bottom" in _pv_klo
       and 'id="dau-trang"' in _pv_klo and 'id="cuoi-trang"' in _pv_klo, True)

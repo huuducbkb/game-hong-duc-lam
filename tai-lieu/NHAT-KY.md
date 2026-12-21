@@ -6,6 +6,17 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-21 · Kiểm tra từng slot KLO + giao diện giống Xưởng ảnh
+
+- Thêm nút **🔄 Kiểm tra** cho 28 slot ảnh + 28 slot video KLO; kiểm tra file tồn tại, đúng tên slot/thư mục, định dạng ảnh `.jpg/.jpeg/.png/.webp` hoặc video `.mp4/.webm`, tỷ lệ **9:16 / 3:4**; báo **Đạt** hoặc **Lỗi** ngay trên thẻ.
+- Thêm nút **🔄 Kiểm tra tất cả** ở đầu mục KLO, tổng kết `X/28 ảnh` · `Y/28 video` sẵn sàng.
+- Dùng lại kiểu `.card`, `.badge`, `.cp`, `.dl`, `.ratio` của Xưởng ảnh; thêm `.gui-kt`, `.gui-hang`, màu trạng thái đạt/lỗi.
+- Giữ luồng úp local `POST /klo-upload` + xem trước static `URL.createObjectURL` + link GitHub; `xuong_khoai_lac.py` trả đường dẫn local cho slot thiếu để check 404 nhanh.
+- Dọn lại trailer: trang chỉ còn KLO, không còn 5 nhóm trailer/bảng dựng 72 giây/14 thẻ cảnh; archive `tools/luu-tru/xuong-video-trailer/` còn đủ. `docs/game/play.html` còn dùng `v14_nen_tieu_de.jpg`, `intro.mp4`, `intro-poster.jpg` nên giữ; `v01–v13` không còn tham chiếu.
+- Kiểm: engine **358/0**; API **667/0**; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO; `kiem_van_phong` còn 1 lỗi cũ `c1_p03d`.
+- Browser: ảnh đúng tỷ lệ Đạt; ảnh sai tỷ lệ báo lỗi cụ thể; video thiếu báo lỗi; `Kiểm tra tất cả` báo `1/28 ảnh · 0/28 video` với 1 ảnh đúng. Upload local PNG 1080×1920 vào slot nền lưu đúng và báo Đạt; đã xoá file thử.
+- **Chưa push** — đang ở `[SERVER-OPENHANDS · CHƯA PUSH]`.
+
 ## 2026-12-21 · Úp ảnh/video KLO + đồng bộ nav ↑/↓
 
 - Thêm nút **📤 Úp ảnh** cho 28 slot ảnh (3 nền 9:16 + 25 chân dung 3:4) và **📤 Úp video** cho 28 slot video (3 khu + 25 giai nhân) trong `docs/xuong-video/`.
