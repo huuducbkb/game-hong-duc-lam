@@ -12,7 +12,7 @@
 - [x] `tools_server.py` phục vụ `/xuong-video/` + `/assets/...`.
 - [x] Nav ↑/↓ giống Xưởng ảnh, safe-area mobile; anchor 3 khu + 25 giai nhân; mục lục + “Nhảy nhanh”.
 - [x] Engine 358/0; API 664/0; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO.
-- [ ] **Chờ push/CI:** cập nhật hash + run CI sau khi đẩy lên `main`.
+- [x] Đã push `8cb615b`; CI **Kiểm thử** xanh (run `50851135288`); Pages xanh (run `50851135380`).
 
 ## ✅ XONG 2026-12-21 — Dọn Xưởng video chỉ còn Khoái Lạc Oa
 

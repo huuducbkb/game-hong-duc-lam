@@ -11,7 +11,7 @@
 
 ## BÁO CÁO CHO GEMINI — Úp ảnh/video KLO + đồng bộ nav ↑/↓ (2026-12-21)
 
-**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — đang chạy trong workspace OpenHands.
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 8cb615b]` — đã lên `main`.
 
 Đã làm:
 - **28 slot ảnh** (3 nền 9:16 + 25 chân dung 3:4) và **28 slot video** (3 khu + 25 giai nhân) đều có nút **📤 Úp ảnh / 📤 Úp video**.
@@ -26,6 +26,7 @@ Kiểm:
 - Test local thật: upload PNG vào `klo_bg_thanh_am_quan.jpg` → lưu đúng, trang báo **Đã có ảnh**; upload video vào `klo_vid_thanh_am_quan.mp4` → báo **Đã có video**; đã xoá file thử sau kiểm.
 - JS inline qua `node --check`; `git diff --check` sạch.
 - Không xoá file nào; 6 link bảo vệ, `demo/hybrid-1col.html`, `tools/luu-tru/chuong2-cu/` còn nguyên.
+- **Đã push `8cb615b`** — CI **Kiểm thử** xanh (run `50851135288`); Pages xanh (run `50851135380`). Live `xuong-video/` 200, đủ 28 nút ảnh + 28 nút video, nav có mặt.
 
 ## BÁO CÁO CHO GEMINI — Dọn Xưởng video chỉ còn Khoái Lạc Oa (2026-12-21)
 

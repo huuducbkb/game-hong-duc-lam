@@ -15,7 +15,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - Nav ↑/↓ đồng bộ Xưởng ảnh, thêm `env(safe-area-inset-bottom)` + nâng 72px trên mobile; anchor 3 khu + `#klo-25-giai-nhan`; mục lục và dải “Nhảy nhanh” đủ 4 nhóm.
 - Sửa `xuong_khoai_lac.py`: chuẩn hoá `assets/klo/...` → `klo/...`, ưu tiên file local vừa úp.
 - Kiểm: engine **358/0**; API **664/0**; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO; `kiem_van_phong` còn 1 lỗi cũ `c1_p03d`. Upload thử ảnh/video local đều lưu đúng slot, đã xoá file thử.
-- **Chưa push** — đang ở `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- **Đã push `8cb615b`** — CI **Kiểm thử** xanh (run `50851135288`); Pages xanh (run `50851135380`); live 200, đủ 28 nút ảnh + 28 nút video, nav có mặt.
 
 ## 2026-12-21 · Dọn Xưởng video chỉ còn Khoái Lạc Oa
 
