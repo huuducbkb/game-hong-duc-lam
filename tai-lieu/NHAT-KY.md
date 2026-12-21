@@ -16,6 +16,15 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - Kiểm: engine 341/341; API 629/0; `kiem_hai_nhanh` 0; `kiem_tuyet_doi` 0 CAO; `kiem_noi_tiep` 0; `kiem_van_phong` 1 #23 cũ `c1_p03d`.
 - **Đã push `4198aa4`** — workflow **Kiểm thử** xanh (run `50756874403`).
 
+## 2026-12-21 · Đổi toàn bộ SHARED ART STYLE Xưởng ảnh
+
+- `tools_server.py`: thay khối cũ bằng **`STYLE_MOI`** nguyên văn sếp chốt — tranh 2D đông phương giàu chi tiết, nét nâu đậm mảnh, màu nước-gouache, texture gỗ/đá/đất/vải, ánh sáng điện ảnh. `STYLE_GOC` và `MAU_GOC` cùng trỏ về `STYLE_MOI`; bỏ `NET_CO` / `NET_MOI`.
+- 4 prompt cảnh mẫu viết lại theo phong cách mới: `bc_san_sau_luyen_dem`, `bc_san_tap_cai_lai`, `bc_san_sau_anh_sang`, `bc_san_sau_chon_lai`; giữ `TEXT RULE`, `ATTACHED REFERENCE IMAGE(S)`, tỷ lệ `3:4 dọc (900×1200)`.
+- `KHUNG_HINH`, `MAU_SHEET`, `MAU_SHEET_OBJECT`, `STYLE_MAU_TRONG` bỏ nhắc giấy dó trắng / mực đen; 7 prompt giao diện cũng đổi sang nền trung tính, viền nâu đậm; thêm `la_anh_giao_dien()` để ảnh giao diện không bị nối khung ảnh truyện.
+- Dựng lại `docs/xuong/index.html` + `docs/xuong/txt/*.txt`: **34** khối SHARED, **140** lần `Richly detailed 2D eastern fantasy`, **0** khối cũ; mỗi tệp `.txt` có đúng **1** khối style.
+- `kiem_prompt_anh`: **SACH** (106 prompt · 99 ảnh truyện/nhân vật). API: **629/0**; engine **341/341**.
+- Cập nhật `AGENTS.md` mục NÉT VẼ và `tai-lieu/VIEC-CAN-LAM.md` theo phong cách mới.
+
 ### Ghi thêm sau khi rebase
 
 Trong lúc làm, nhánh `main` có 32 commit mới (Chương 3, prompt ElevenLabs, sửa

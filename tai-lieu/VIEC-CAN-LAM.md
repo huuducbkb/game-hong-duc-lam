@@ -4,6 +4,15 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-19** (đợt 3: hộp thư AI, soi CI đỏ `3603d91`)
 
+## ✅ XONG 2026-12-21 — SHARED ART STYLE mới cho Xưởng ảnh
+
+- [x] `tools_server.py`: `STYLE_MOI` nguyên văn; `STYLE_GOC` = `MAU_GOC` = `STYLE_MOI`.
+- [x] 4 prompt cảnh mẫu viết lại: `bc_san_sau_luyen_dem`, `bc_san_tap_cai_lai`, `bc_san_sau_anh_sang`, `bc_san_sau_chon_lai`.
+- [x] `KHUNG_HINH` / `MAU_SHEET` / `STYLE_MAU_TRONG` bỏ nhắc giấy dó; 7 prompt giao diện đổi nền trung tính; thêm `la_anh_giao_dien()`.
+- [x] Dựng lại `docs/xuong/index.html` + 2 tệp `.txt`; 0 khối style cũ.
+- [x] `kiem_prompt_anh` SACH; API 629/0; engine 341/341.
+- [ ] **Chờ Sếp/Gemini:** duyệt 4 ảnh mẫu mới khi vẽ xong.
+
 ## ✅ XONG 2026-12-21 — Khoái Lạc Oa + Hồng Đức Nguyên Bảo
 
 - [x] Đổi `🎁 Phần thưởng ẩn` → **Khoái Lạc Oa 🔞**; tự mở từ Chương 2, bỏ phụ thuộc `mo_truyen_an_c2`.
@@ -378,15 +387,17 @@
 - **Lệnh đo:** `curl -o /dev/null -w "%{http_code}" https://huuducbkb.github.io/game-hong-duc-lam/xuong/` ra **200**.
 - **Nhớ:** thấy 404 thì kiểm repo còn Public trước tiên.
 
-## 🔴 ĐANG LÀM — Vẽ lại 71 ảnh theo phong cách bán thực tế
+## 🔴 ĐANG LÀM — Vẽ lại 71 ảnh theo phong cách 2D giàu chi tiết (2026-12-21)
 
 Sếp chốt ảnh mẫu mới và yêu cầu đổi **toàn bộ** prompt trong Xưởng ảnh theo ảnh mẫu đó.
 
-- [x] `tools_server.py` — `MAU_GOC` viết lại (bán thực tế: nét mảnh + màu nước loang trên
-      giấy dó), thêm `NET_MOI`, `KHUNG_HINH`, `loai_anh()`.
+- [x] `tools_server.py` — `STYLE_MOI` giữ nguyên văn phong cách mới; `STYLE_GOC` và
+      `MAU_GOC` cùng trỏ về `STYLE_MOI`; thêm `la_anh_giao_dien()`, cập nhật `KHUNG_HINH`.
+- [x] 4 prompt cảnh mẫu (`bc_san_sau_luyen_dem`, `bc_san_tap_cai_lai`,
+      `bc_san_sau_anh_sang`, `bc_san_sau_chon_lai`) viết lại theo phong cách mới.
+- [x] 7 ảnh giao diện dùng **cùng khối phong cách mới**, không nối khung ảnh truyện.
 - [x] DISTINCTNESS cho người chơi, Hàn Lập, Tuyết Cơ — chữa lỗi hai nhân vật nam ra
       cùng một khuôn mặt.
-- [x] 7 ảnh giao diện **giữ nguyên** kiểu mực đen phẳng.
 - [x] Xoá 40 ảnh Chương 1; giữ 3 tệp tham chiếu Boba đang dùng
       (`nv_chinh_mau.jpg`, `nv_tuyet_co.jpg`, `nv_han_lap_gap.jpg`).
 - [x] Vá nút ⬇︎ xuống cuối trang ở cả 3 xưởng (đổi sang `window.scrollTo`).
@@ -394,7 +405,7 @@ Sếp chốt ảnh mẫu mới và yêu cầu đổi **toàn bộ** prompt trong
 - [ ] Vẽ 42 ảnh Chương 1 + 25 ảnh Chương 2 theo prompt mới.
 - **Lệnh đo:** `grep -c "^[0-9]\+\. " docs/xuong/txt/c1-nguyen-van-tung-anh.txt` phải ra **42**;
   `grep -c "^[0-9]\+\. " docs/xuong/txt/c2-nguyen-van-tung-anh.txt` phải ra **25**;
-  `grep -c "Semi-realistic" docs/xuong/txt/c2-nguyen-van-tung-anh.txt` phải ra **1** (khối style in một lần).
+  `grep -c "Richly detailed 2D eastern fantasy" docs/xuong/txt/c2-nguyen-van-tung-anh.txt` phải ra **1** (khối style in một lần).
 
 ## ✅ XONG 2026-12-11 — Xuất bản gộp prompt ra .txt
 

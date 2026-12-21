@@ -758,82 +758,34 @@ xem `tai-lieu/Y-TUONG-VA-GOP-Y.md`.
    (nút ×, tự tắt sau 5 giây). Chương 1 đã đóng hẳn, kể cả bản lưu cũ.
    Chi tiết: `tai-lieu/NHAT-KY.md`.
 5. Chương 3 ("Sơ nhập Hoàng Phong, Tán tu cầu sinh" — 2 tuyến song song Hoàng Phong Cốc & Tán tu, trần Luyện Khí tầng 9) → Chương 4–7 (Huyết Sắc Thí Luyện → đột phá Trúc Cơ → tìm cơ duyên → biến cố Hoàng Cung — diệt Hắc Sát Giáo; xem mục *Nguyên tắc viết cốt truyện & lộ trình Chương 3–7*)
-6. **Vẽ lại ảnh chương 1** bằng prompt thủy mặc mới. Đo 2026-11-17: **60/66 ảnh loang**,
+6. **Vẽ lại ảnh chương 1** bằng prompt 2D giàu chi tiết mới. Đo 2026-11-17: **60/66 ảnh loang**,
    trung vị 0.279, tệ nhất `nv_han_lap` 0.477; chỉ 6 ảnh đạt (ngưỡng ≤ 0.15)
 7. Video ngắn (chuỗi ảnh + hiệu ứng) — chương 1 hiện **0 đoạn có video**
 8. *(giai đoạn sau)* Nghề phụ + thị trường kinh tế
 
-## NÉT VẼ: thủy mặc, sạch loang và đốm (bắt buộc)
+## NÉT VẼ: tranh 2D giàu chi tiết (bắt buộc)
 
-> **Mục này từng SAI.** Suốt một thời gian dài nó đòi "line-art nét liền" với các hằng số
-> `NET_LIEN` / `NET_NGUOI` / `STYLE_UI`. Ba hằng số đó **đã xoá khỏi mã** ở commit `14a108a`.
-> Đọc lại mục này là thấy hướng đúng, đừng dựng lại hướng cũ.
+Sếp chốt **2026-12-21**: toàn bộ Xưởng ảnh dùng **một khối phong cách chung** —
+tranh 2D đông phương giàu chi tiết, không còn thủy mặc giấy dó nhạt.
 
-Người dùng phản ánh ảnh ra "nét như răng cưa, quần áo và mặt như tranh trừu tượng".
+- `tools_server.py` — `STYLE_MOI` giữ **nguyên văn** khối sếp chốt; `STYLE_GOC` và
+  `MAU_GOC` cùng trỏ về `STYLE_MOI`. `STYLE = STYLE_GOC + NO_TEXT`,
+  `STYLE_MAU = MAU_GOC + NO_TEXT`.
+- Ảnh giao diện dùng **cùng khối**. `la_anh_giao_dien(a)` chặn `KHUNG_HINH` của ảnh
+  truyện để khung/nút/ấn son không bị nối nhầm mô tả nhân vật.
+- `KHUNG_HINH` chỉ còn khung nhân vật / đồ vật / cảnh; không còn nhắc giấy dó trắng.
+- `MAU_SHEET` / `MAU_SHEET_OBJECT` dùng nền studio trung tính, không dùng "bare paper".
+- `STYLE_MAU_TRONG` (avatar cắt nền xanh) dùng cùng phong cách mới.
 
-**Hướng đang dùng: thủy mặc shui-mo (水墨) / điểm màu cǎi-mò (彩墨).** Không phải line-art,
-không phải hội họa có khối. Đây là bản gốc trước cả hai hướng kia, và là hướng người dùng
-chốt lại (2026-11-17).
+**Chặn tái phạm:**
 
-**Bốn cụm từ là nguồn gốc của mực loang lỗ và đốm sáng — TUYỆT ĐỐI không dùng lại:**
-
-| Cụm cấm | Vì sao |
-|---|---|
-| `wet ink bleeding edges` | đòi mực chảy loang ra mép → mảng mực không kín |
-| `dry brush strokes` | nét khô gãy vụn, vá víu sáng tối |
-| `visible paper fiber texture` | AI vẽ vân giấy thành đốm li ti trong thân mực |
-| `rough handmade` | giấy nhám → nền lốm đốm, đọc như tranh trừu tượng |
-
-Cách thay đúng (đang dùng trong mã):
-
-- `rough handmade` → **`smooth handmade`**
-- ba cụm còn lại → bỏ hẳn, thay bằng **`clean controlled brushwork`** và
-  **`solid flat ink`** / `crisp, well-defined edges`.
-
-Ba hướng đã đi và đã bỏ, ghi lại để không đi lại:
-
-1. **Đòi viền sắc mà không đòi nét liền** → răng cưa.
-2. **Hội họa có khối** (`soft blended edges`, `volumetric shading`, bỏ viền) → **loang lỗ
-   nặng nhất**. Đòi "layered washes turning gradually" thì AI tô nhiều lớp chồng nhau.
-3. **Line-art nét liền** (`baimiao`) → chữa được răng cưa nhưng **người dùng không chọn**.
-   Đã gỡ toàn bộ (`NET_LIEN`, `NET_NGUOI`, `NET_UI`, `STYLE_UI`, vòng `UI_KEYS`, regex
-   `_NGUOI` tiêm câu vào prompt).
-
-Các khối hiện tại trong `tools_server.py`:
-
-- `STYLE_GOC` / `MAU_GOC`: thủy mặc trên giấy dó **trơn** (`smooth handmade`), mực đen chủ
-  đạo + vài mảng màu trầm, `clean controlled brushwork`, `liubai`. `MAU_GOC` thêm
-  `Keep the brushwork clean and controlled with crisp, well-defined edges`.
-- `STYLE_CHU` = `STYLE_GOC + NO_TEXT`; `STYLE_MAU` = `MAU_GOC + NO_TEXT`.
-- `khoi_style(p)` trả `"mau" | "goc" | "khac"`. **Không còn nhánh `"ui"`.**
-- Bộ trộn nhiều phong cách dựa trên `a["prompt"].startswith(STYLE_MAU)` — không dùng
-  `STYLE_UI`.
-
-**Chặn tái phạm:** `python3 tools/xuong/kiem_prompt_anh.py` phải in `SACH`. Test trong
-`game/_test_api.py` cũng chặn: *"không prompt ảnh nào chứa từ gây loang"* — danh sách
-`_LOANG` gồm cả `wet ink bleeding`, `dry brush`, `paper fiber`, `rough handmade`,
-`suggested loosely`, `ink splash`, `blotchy`, `wobbly edges`.
-
-**Cụm "vẽ rời rạc" cũng gây loang, không chỉ bốn cụm trên.** `suggested loosely by a few
-ink strokes` / `faces not detailed` từng nằm trong 5 cảnh + 2 prompt môn phái; đã đổi thành
-`drawn with solid readable shapes`.
-
-### Đo chất lượng mực
-
-`python3 tools/xuong/do_net_anh.py` — ba đại lượng, ngưỡng lấy từ ảnh tổng hợp chứ không đoán:
-
-| Đại lượng | Đo gì | Ngưỡng |
-|---|---|---|
-| `LOANG` | tỉ lệ điểm còn sáng nằm **bên trong thân mực**. Mực đặc = 0.00; loang lỗ = 0.15–0.48 | trên 0.15 là loang lỗ |
-| `ĐỐM` | điểm sáng trong **lỗ nhỏ** giữa thân mực. Lỗ lớn = giấy trắng trong nét bao, hợp lệ | trên 0.03 |
-| `NÉT` | nhất quán hướng nét dọc biên; nét chắp vụn thì hướng đảo | chỉ để soi bất thường |
-
-`--tu-kiem` chạy trên 3 ảnh biết trước đáp án; **phải đúng 3/3 mới được dùng**. Thứ tự xét
-quan trọng: xét `LOANG` trước `ĐỐM`, vì mực loang tự sinh lỗ nhỏ nên nếu xét đốm trước sẽ
-chấm nhầm.
-
-Số đo bộ 70 ảnh cũ: **63 loang lỗ, 1 có đốm, 6 đạt**, trung vị 0.272. Ảnh tệ nhất là chân
-dung (`nv_han_lap` 0.477). Sửa prompt **không chữa được ảnh cũ** — phải vẽ lại.
+- `python3 tools/xuong/kiem_prompt_anh.py` phải in `SACH`.
+- `game/_test_api.py` chặn: mọi prompt phải có
+  `Richly detailed 2D eastern fantasy painting style`; khối style phải đứng trước
+  mô tả cảnh; vẫn cấm các cụm gây nét ngoằn ngoèo (`abstract scribble`,
+  `suggested loosely`, `wobbly edges`, `blotchy`...).
+- Sau khi sửa prompt, **luôn chạy lại** `python3 tools/xuong/build_xuong.py` để sinh
+  `docs/xuong/index.html` và `docs/xuong/txt/*.txt`.
 
 ## Xưởng ảnh tự động (GitHub)
 

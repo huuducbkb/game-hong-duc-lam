@@ -623,37 +623,36 @@ print("\n=== Prompt ảnh: bán thực tế, đúng khối phong cách mới ===
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import tools_server as _TS
 
-# Đổi yêu cầu 2026-12-11: phong cách mới CỐ Ý cho loang màu nước (wet-on-wet,
-# dry-brush, paper fibre). Vẫn cấm các cụm sinh ra vệt ngoằn ngoèo vô nghĩa.
+# Sếp chốt 2026-12-21: phong cách tranh 2D giàu chi tiết. Vẫn cấm các cụm
+# sinh ra vệt ngoằn ngoèo vô nghĩa.
 _LOANG = ("abstract scribble", "suggested loosely", "loosely by", "wobbly edges", "blotchy")
 _xau = {a["key"]: [c for c in _LOANG if c in a["prompt"].lower()] for a in _TS.ASSETS}
 check("không prompt ảnh nào chứa từ sinh nét ngoằn ngoèo",
       {k: v for k, v in _xau.items() if v}, {})
-check("mọi prompt ảnh truyện mang khối loang màu nước",
-      [a["key"] for a in _TS.ASSETS if a["prompt"].startswith(_TS.MAU_GOC)
-       and "wet-on-wet blooms" not in a["prompt"]], [])
+check("mọi prompt ảnh truyện mang khối phong cách mới",
+      [a["key"] for a in _TS.ASSETS if not _TS.la_anh_giao_dien(a)
+       and "richly detailed 2d eastern fantasy painting style" not in a["prompt"].lower()], [])
 
-# Hướng đã chọn là thủy mặc shui-mo / 彩墨, không phải line-art.
-check("khối phong cách vẫn là thủy mặc",
-      ("shui-mo" in _TS.STYLE_GOC, "semi-realistic" in _TS.MAU_GOC.lower()), (True, True))
+# Sếp chốt 2026-12-21: một khối phong cách chung cho toàn bộ Xưởng ảnh.
+check("khối phong cách mới đúng nguyên văn",
+      ("richly detailed 2d eastern fantasy painting style" in _TS.STYLE_GOC.lower(),
+       "not photorealistic" in _TS.MAU_GOC.lower()), (True, True))
 
-# Khối chống nét vỡ phải có trong MỌI prompt xưởng ảnh (yêu cầu sếp 2026-11-17).
-# Thiếu nó thì AI vẽ ra mảng vỡ khối, viền răng cưa — đúng lỗi sếp phàn nàn.
-_NET = ("continuous", "organic", "tapered", "no jagged", "sawtooth", "stair-step",
-        "dither", "no speckles", "hand-painted")
-# Khối màu dùng phong cách mới (bán thực tế) nên bộ từ chống vỡ khác: vẫn cấm vỡ nét,
-# nhưng cho phép loang màu nước.
-_NET_MAU = ("organic", "no pixelation", "no jagged", "stair-step", "dither", "hand-painted")
-check("khối chống nét vỡ có trong khối màu",
+# Khối phong cách mới phải có trong MỌI prompt xưởng ảnh.
+_NET = ("fine, delicate dark-brown ink linework", "layered painterly shading",
+        "No decorative border", "Not photorealistic", "hand-painted skin")
+_NET_MAU = _NET
+check("khối phong cách mới có trong khối màu",
       [c for c in _NET_MAU if c not in _TS.MAU_GOC], [])
-check("khối chống nét vỡ có trong khối mực đen",
+check("khối phong cách mới có trong khối gốc",
       [c for c in _NET if c not in _TS.STYLE_GOC], [])
-check("mọi prompt đều mang khối chống nét vỡ",
-      [a["key"] for a in _TS.ASSETS if "hand-painted look" not in a["prompt"]], [])
+check("mọi prompt đều mang khối phong cách mới",
+      [a["key"] for a in _TS.ASSETS
+       if "Richly detailed 2D eastern fantasy painting style" not in a["prompt"]], [])
 # Đặt trước phần mô tả cảnh: máy vẽ cắt đuôi prompt dài sẽ bỏ mất nếu nằm cuối.
 _bc = [a for a in _TS.ASSETS if a["key"] == "bc_cong_dong_doi_mat"][0]["prompt"]
-check("khối chống nét vỡ đứng trước mô tả cảnh",
-      _bc.index("hand-painted look") < _bc.index("The shattered eastern gate"), True)
+check("khối phong cách mới đứng trước mô tả cảnh",
+      _bc.index("Richly detailed 2D eastern fantasy painting style") < _bc.index("The shattered eastern gate"), True)
 check("mọi prompt ảnh đều cấm chữ",
       [a["key"] for a in _TS.ASSETS
        if a["key"] != "seal" and "no text" not in a["prompt"].lower()], [])

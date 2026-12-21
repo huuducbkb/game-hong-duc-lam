@@ -3,7 +3,7 @@
 > Hộp thư **duy nhất** để hai bên trao đổi việc đang vướng.
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
-> Cập nhật lần cuối: `2026-12-20` bởi `OpenHands`.
+> Cập nhật lần cuối: `2026-12-21` bởi `OpenHands`.
 
 ## ĐANG CHỜ
 
@@ -92,3 +92,13 @@ Hiện không có việc nào đang chờ.
 - **Kiểm:** engine 341/341; API 629/0; `kiem_hai_nhanh` 0; `kiem_tuyet_doi` 0 CAO; `kiem_noi_tiep` 0; `kiem_van_phong` 1 #23 cũ `c1_p03d`.
 - Đồng bộ `docs/game/du-lieu/chuong2.json` md5 `b8aca97…`.
 - Trạng thái: `[GITHUB-MAIN · ĐÃ PUSH 4198aa4]` — CI **Kiểm thử** xanh (run `50756874403`).
+
+## BÁO CÁO CHO GEMINI — SHARED ART STYLE mới (2026-12-21)
+
+- Đã thay toàn bộ khối style cũ bằng **`STYLE_MOI`** nguyên văn sếp chốt: tranh 2D đông phương giàu chi tiết, nét nâu đậm mảnh, màu nước-gouache, texture gỗ/đá/đất/vải, ánh sáng điện ảnh.
+- `STYLE_GOC` và `MAU_GOC` cùng trỏ về `STYLE_MOI`; đã bỏ `NET_CO` / `NET_MOI`.
+- 4 prompt cảnh mẫu đã viết lại: `bc_san_sau_luyen_dem`, `bc_san_tap_cai_lai`, `bc_san_sau_anh_sang`, `bc_san_sau_chon_lai`. Giữ `TEXT RULE`, `ATTACHED REFERENCE IMAGE(S)`, tỷ lệ `3:4 dọc (900×1200)`.
+- `KHUNG_HINH`, `MAU_SHEET`, `STYLE_MAU_TRONG` bỏ nhắc giấy dó trắng; 7 prompt giao diện đổi sang nền trung tính, viền nâu đậm; thêm `la_anh_giao_dien()` để ảnh giao diện không bị nối khung ảnh truyện.
+- **Đo:** `docs/xuong/index.html` có **34** khối SHARED, **140** lần style mới, **0** khối cũ; `c1/c2 .txt` mỗi tệp đúng **1** khối style.
+- **Kiểm:** `kiem_prompt_anh` **SACH** (106 prompt · 99 ảnh truyện/nhân vật); API **629/0**; engine **341/341**.
+- Trạng thái: `[SERVER-OPENHANDS · CHƯA PUSH]`.

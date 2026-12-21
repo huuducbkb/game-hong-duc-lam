@@ -34,71 +34,51 @@ UI_DIR = f"{ROOT}/docs/assets/ui"
 SCENE_DIR = f"{ROOT}/docs/assets/scene"
 FIELDS = ["OPENROUTER_API_KEY", "geminikey", "geminikey1", "geminikey2", "geminikey3"]
 
-# Khối chống nét vỡ — dùng CHUNG cho mọi prompt xưởng ảnh (cả mực đen lẫn điểm màu).
-# Đặt ngay sau câu mở đầu, không để cuối prompt: một số máy vẽ cắt bớt đuôi prompt dài
-# và sẽ bỏ mất đoạn này nếu nó nằm cuối.
-NET_CO = (
-    "CRITICAL brushwork requirements: fully natural, hand-painted look — smooth, continuous, "
-    "organic ink strokes with soft natural edges, exactly like a real brush gliding on smooth dó "
-    "paper. Every cloth edge, robe fold, sash and hem drawn with flowing, continuous, tapered "
-    "strokes. No square blocks, no tile or dither texture, no dot matrix, no pixel-like breakup, "
-    "no jagged, sawtooth or serrated edges, no stair-step outlines, no speckles, no ink blotting — "
-    "nothing mechanical visible even on close inspection. Clean, controlled brushwork with crisp, "
-    "well-defined edges. "
+# Khối phong cách dùng chung cho TOÀN BỘ Xưởng ảnh (sếp chốt 2026-12-21).
+# Một khối duy nhất cho cả ảnh truyện, nhân vật, đồ vật và giao diện.
+STYLE_MOI = (
+    "Richly detailed 2D eastern fantasy painting style (xianxia visual novel & mobile game illustration). "
+    "TECHNIQUE: fine, delicate dark-brown ink linework softly blended with layered painterly shading, "
+    "translucent watercolor-gouache coloring, and rich tactile textures on aged wood, carved stone, "
+    "packed earth, tree bark, and woven cloth. Clear foreground-to-background depth with soft atmospheric "
+    "mist and layered lighting. Crisp rendering on characters, hands, foliage, and architecture in focus, "
+    "softer painterly brushwork in the distance. Not photorealistic, not 3D render, not glossy plastic "
+    "digital sheen, not cel-shaded flat anime. No decorative border, no torn paper frame, no vignette "
+    "rectangle. PALETTE: rich, cohesive, grounded eastern fantasy tones — warm timber browns, weathered "
+    "grey-slate stones, dusty earth beiges, deep night indigos and soft teal shadows, contrasted with "
+    "cinematic key light (pale silver moonlight, harsh warm afternoon sun, faint glowing cold cyan-blue "
+    "light under the roots, small crimson blood accents). Balanced saturation and rich atmosphere — vivid "
+    "enough to feel alive and immersive, yet mature and restrained. Positive guard: realistic mature "
+    "young-adult facial proportions, expressive grounded eyes, natural matte hand-painted skin and "
+    "clothing. AVOID: oversized round chibi/anime eyes, flat even lighting, glossy 3D/plastic skin, "
+    "harsh pure-black cartoon outlines, muddy washed-out bare-paper backgrounds, overly symmetrical "
+    "straight-on composition."
 )
+# Giữ hai tên cũ để mọi chỗ nạp prompt không phải đổi; nay cùng một khối.
+STYLE_GOC = STYLE_MOI
+MAU_GOC = STYLE_MOI
 
-STYLE_GOC = (
-    "Traditional East Asian ink wash painting (shui-mo / thủy mặc) on smooth handmade mulberry (dó) "
-    "paper: monochrome black ink with subtle warm cream and pale sepia paper tones, in the style of "
-    "an ancient hanging scroll with generous empty negative space (liubai), minimal and elegant, "
-    "muted and calm. " + NET_CO
-)
-# Khối phong cách MỚI — bán thực tế, mực + màu nước trên giấy dó. Dùng cho ảnh mẫu tham chiếu,
-# ảnh truyện Chương 1 và Chương 2. Ảnh giao diện vẫn dùng STYLE_GOC ở trên.
-NET_MOI = (
-    "CRITICAL: fully hand-painted look — organic watercolour edges with soft natural bleed, visible "
-    "paper grain, nothing mechanical even on close inspection: no pixelation, no dither or tile "
-    "texture, no jagged or stair-step edges, no vector-clean gradients, no digital airbrush sheen. "
-)
-MAU_GOC = (
-    "Semi-realistic East Asian ink-and-wash illustration on aged handmade dó paper, in the manner of "
-    "a modern Sino-Vietnamese fantasy illustration. "
-    "TECHNIQUE: translucent watercolour and ink washes, wet-on-wet blooms, dry-brush texture, faint "
-    "splatter. Whatever is in focus — a face, a hand, a weapon, a building edge — has crisp, clean "
-    "edges with finely rendered semi-realistic detail; cloth, hair and the far background dissolve "
-    "softly into the wash. Visible paper fibre and grain. No outline drawing, no cel shading, no "
-    "glossy digital sheen, no 3D render, no photographic realism. No decorative border, no deckled "
-    "or torn paper frame, no vignette rectangle. " + NET_MOI +
-    "PALETTE: ivory and warm beige paper, charcoal, slate grey, soft indigo and icy blues; one small "
-    "warm accent only where the scene calls for it (lips, lamplight, fire, blood, a touch of "
-    "vermilion). Never bright or saturated — most of the image stays bare paper and dark wash. "
-    "Positive guard: realistic adult facial proportions, calm restrained expression, matte "
-    "hand-painted surface. "
-    "AVOID: wide round anime eyes, flat even lighting, glossy plastic skin, busy all-over ornament, "
-    "symmetrical straight-on composition. "
-)
 NO_TEXT = (
     "IMPORTANT: absolutely no text, no letters, no numbers, no calligraphy, no signature, "
     "no watermark, no logo, no UI labels."
 )
-STYLE = STYLE_GOC + NO_TEXT
-STYLE_MAU = MAU_GOC + NO_TEXT
-# Avatar cắt sát người: giữ nguyên phong cách chương 1 (giấy dó, mực, màu trầm),
-# chỉ thay phần nền phía sau bằng xanh phẳng để tách.
+STYLE = STYLE_GOC + " " + NO_TEXT
+STYLE_MAU = MAU_GOC + " " + NO_TEXT
+# Avatar cắt sát người: cùng phong cách mới, chỉ thay nền phía sau bằng xanh phẳng để tách.
 STYLE_MAU_TRONG = (
     STYLE_MAU + " "
     "IMPORTANT: this is a CHARACTER CUT-OUT, but the FIGURE must still be painted "
-    "in exactly the same traditional ink-and-colour-on-dó-paper style as the chapter 1 "
-    "illustrations: fine brush lines, soft ink washes, muted paper-like colours, "
-    "realistic face. Do not turn it into a clean digital character sheet or vector art. "
+    "in exactly the same richly detailed 2D eastern fantasy style as the chapter illustrations: "
+    "fine dark-brown ink linework, layered painterly shading, rich tactile textures, "
+    "realistic mature young-adult face. Do not turn it into a clean digital character sheet or vector art. "
     "Only the empty background behind the figure is a perfectly flat, uniform chroma-key "
     "green (#00FF00). Do not paint scenery, paper texture, frame, border, ground shadow "
-    "or cast shadow in that background. Keep the paper-like ink texture and brushwork "
+    "or cast shadow in that background. Keep the painted texture and brushwork "
     "on the figure itself. Keep the figure fully inside the frame with a small even green "
     "margin; clean edges suitable for cutting out."
 )
 # Ấn son là ngoại lệ: chữ trong dấu là nội dung chính, không được cấm chữ.
-STYLE_CHU = STYLE_GOC + (
+STYLE_CHU = STYLE_GOC + " " + (
     "IMPORTANT: the ONLY text allowed is the words inside the seal; "
     "no other letters, numbers, signature, watermark, logo or UI labels."
 )
@@ -108,19 +88,26 @@ KHUNG_HINH = {
     "nhan_vat": (
         "FRAMING: the figure fills the right half of the frame, head in the upper-right quadrant, "
         "cropped by the bottom edge at waist level — no hands, no feet, no floor, no standing pose. "
-        "Behind the figure, dark charcoal-grey washes bloom on the right and top, densest behind the "
-        "head, fading into granulated bleeding edges; the left side is bare luminous ivory paper, "
-        "almost empty."
+        "Behind the figure, deep indigo and soft teal shadows gather on the right and top, densest "
+        "behind the head, fading into soft atmospheric mist; the left side stays quieter and less "
+        "detailed so game text can sit over it."
     ),
     "do_vat": (
-        "FRAMING: the object sits centred in the frame, whole and fully visible with generous empty "
-        "paper around it. No stand, no cloth, no ground shadow, no hands."
+        "FRAMING: the object sits centred in the frame, whole and fully visible with generous calm "
+        "negative space around it. No stand, no cloth, no ground shadow, no hands."
     ),
     "canh": (
         "FRAMING: wide view, camera at seated eye level, the centre of the frame kept low and calm "
         "so game text can sit on top."
     ),
 }
+
+
+UI_KEYS = {"bg-main", "panel-character", "panel-story", "avatar-ring", "btn-choice", "seal", "divider-ink"}
+
+
+def la_anh_giao_dien(a: dict) -> bool:
+    return a.get("key") in UI_KEYS
 
 
 def loai_anh(a: dict) -> str:
@@ -132,17 +119,16 @@ def loai_anh(a: dict) -> str:
     return "canh"
 
 
-# Ảnh truyện/nhân vật → phong cách bán thực tế. Ảnh giao diện (nền, khung, nút) giữ mực đen
-# để chữ trong game luôn dễ đọc.
+# Bốn ảnh mẫu cũ từng dùng khối bán thực tế; nay mọi ảnh dùng chung STYLE_MOI.
 MAU_KEYS = ["bc_tan_xa_sang", "bc_tan_xa_dem", "vt_ngoc_cot", "nv_tuyet_co"]
 
-# Khối mô tả chung cho ảnh MẪU: một nhân vật, nửa người, nền giấy trống, không cảnh vật.
-MAU_SHEET = "Character reference sheet for a game: one single figure, half body, natural relaxed pose, face and upper body clearly readable on bare ivory dó paper. No scenery, no props, no other objects. Clear, consistent design reference with generous empty space around. "
+# Khối mô tả chung cho ảnh MẪU: một nhân vật, nửa người, nền studio trung tính, không cảnh vật.
+MAU_SHEET = "Character reference sheet for a game: one single figure, half body, natural relaxed pose, face and upper body clearly readable against a plain, softly neutral studio background. No scenery, no props, no other objects. Clear, consistent design reference with generous calm space around. "
 # Ngọc cốt là đồ vật, không phải người — cùng khối nhưng đổi "figure" thành "object".
 MAU_SHEET_OBJECT = (
-    "Object reference sheet for a game: one single object, front view, centred on plain bare paper. "
-    "No scenery, no props, no other objects. Clear, simple, consistent design reference with generous "
-    "empty space around. "
+    "Object reference sheet for a game: one single object, front view, centred on a plain, softly "
+    "neutral studio background. No scenery, no props, no other objects. Clear, simple, consistent "
+    "design reference with generous calm space around. "
 )
 
 ASSETS = [
@@ -153,11 +139,11 @@ ASSETS = [
         "file": "bg-main.jpg",
         "use": "Nền sau tất cả (dùng background-size: cover).",
         "prompt": STYLE + " "
-        "An almost empty aged-paper background for a mobile game screen, portrait orientation. "
-        "Subtle paper texture with faint even washes of pale ink near the corners and edges, "
+        "A dark, atmospheric eastern fantasy background for a mobile game screen, portrait orientation. "
+        "Subtle layered texture with soft mist and faint ink shadows near the corners and edges, "
         "a very faint silhouette of distant misty mountains along the very top and bottom edges, "
-        "one or two soft even washes at the margins. "
-        "The whole center is left empty and light so game text can be placed on top. Low contrast, calm, quiet.",
+        "deep indigo and soft teal shadows at the margins. "
+        "The whole center is left calm and uncluttered so game text can be placed on top. Low contrast, quiet, immersive.",
     },
     {
         "key": "panel-character",
@@ -167,9 +153,9 @@ ASSETS = [
         "use": "Khung bảng chỉ số nhân vật (cột trái). Ruột để trống cho chữ.",
         "prompt": STYLE + " "
         "A vertical hanging-scroll card for a game interface, portrait orientation. "
-        "The border is a hand-painted black ink rectangle with straight even edges and solid stroke ends, "
+        "The border is a hand-painted dark-brown ink rectangle with straight even edges and solid stroke ends, "
         "and a thin second inner line. "
-        "The INSIDE of the panel is plain empty light paper with no decoration at all, reserved for text. "
+        "The INSIDE of the panel is plain empty warm neutral with no decoration at all, reserved for text. "
         "One small red square seal stamp sits in the bottom-right corner of the border. "
         "Flat frontal view, centered, the frame fills almost the entire image with a small even margin.",
     },
@@ -181,8 +167,8 @@ ASSETS = [
         "use": "Khung bảng nội dung câu chuyện. Ruột để trống cho chữ.",
         "prompt": STYLE + " "
         "A large rectangular story panel for a game interface, portrait orientation, slightly softer and simpler than a scroll. "
-        "A hand-painted black ink border with gently rounded corners and a smooth even stroke, "
-        "very subtle. The entire interior is plain empty light paper with nothing drawn inside, reserved for long text. "
+        "A hand-painted dark-brown ink border with gently rounded corners and a smooth even stroke, "
+        "very subtle. The entire interior is plain empty warm neutral with nothing drawn inside, reserved for long text. "
         "No seal, no ornaments. Flat frontal view, the frame fills almost the whole image with a small even margin.",
     },
     {
@@ -192,9 +178,9 @@ ASSETS = [
         "file": "avatar-ring.png",
         "use": "Viền tròn quanh ảnh đại diện (sẽ đè lên ảnh người dùng).",
         "prompt": STYLE + " "
-        "A single decorative circular ring for a game avatar frame, centered, on a plain empty light paper background. "
-        "The ring is painted with bold black ink brush strokes, smooth and solid all the way round. "
-        "The inside of the circle and everything outside it is completely empty light paper. "
+        "A single decorative circular ring for a game avatar frame, centered, on a plain neutral background. "
+        "The ring is painted with bold dark-brown ink brush strokes, smooth and solid all the way round. "
+        "The inside of the circle and everything outside it is completely plain neutral. "
         "Only the ring itself, nothing else, no face, no figure.",
     },
     {
@@ -205,8 +191,8 @@ ASSETS = [
         "use": "Nền cho các nút chọn A/B/C. Ruột để trống cho chữ.",
         "prompt": STYLE + " "
         "A wide horizontal blank plaque / name-plate shape for a game button, very wide and short. "
-        "Drawn as a simple hand-painted black ink rounded rectangle with a thin smooth border and even edges. "
-        "The interior is plain empty light paper, reserved for a single line of text. Minimal, one ink brush stroke along the bottom edge. "
+        "Drawn as a simple hand-painted dark-brown ink rounded rectangle with a thin smooth border and even edges. "
+        "The interior is plain empty warm neutral, reserved for a single line of text. Minimal, one ink brush stroke along the bottom edge. "
         "Flat frontal view, the plaque fills almost the whole image.",
     },
     {
@@ -216,7 +202,7 @@ ASSETS = [
         "file": "seal.png",
         "use": "Con dấu đỏ trang trí (góc bảng, góc tranh). Chữ bên trong: HỒNG ĐỨC — chữ Latin, font kiểu Hán, xếp DỌC (trên xuống).",
         "prompt": STYLE_CHU + " "
-        "A single traditional red seal stamp (chop) on a plain empty light paper background, centered. "
+        "A single traditional red seal stamp (chop) on a plain neutral background, centered. "
         "A square vermilion-red stamped mark with slightly uneven edges like a real ink seal impression, "
         "faded a little, authentic antique look. "
         "CRITICAL LAYOUT — the text inside the seal MUST be on TWO SEPARATE LINES stacked "
@@ -243,8 +229,8 @@ ASSETS = [
         "use": "Đường phân cách giữa các mục.",
         "prompt": STYLE + " "
         "A single horizontal decorative divider line for a game interface, extremely wide and short. "
-        "A simple black ink brush stroke that starts thin, swells in the middle and tapers to a clean point. "
-        "On a plain empty light paper background. "
+        "A simple dark-brown ink brush stroke that starts thin, swells in the middle and tapers to a clean point. "
+        "On a plain neutral background. "
         "Only the single brush stroke, nothing else.",
     },
 
@@ -499,11 +485,13 @@ def khoi_style(p: str) -> str:
 def _prompt_than(a: dict) -> str:
     """Bỏ phần phong cách chung, chỉ giữ mô tả riêng của asset (+ khung hình)."""
     p = a.get("prompt", "")
-    mau = p.startswith(MAU_GOC)
-    for phan in (MAU_GOC, STYLE_GOC, NO_TEXT):
+    mau = not la_anh_giao_dien(a)
+    for phan in (MAU_GOC, STYLE_GOC):
         if p.startswith(phan):
             p = p[len(phan):]
     p = p.strip()
+    if p.startswith(NO_TEXT):
+        p = p[len(NO_TEXT):].strip()
     if mau:
         p = (p + " " + KHUNG_HINH[loai_anh(a)]).strip()
     return p
@@ -706,7 +694,7 @@ def prompt_gui_ai(a: dict) -> str:
     vì prompt đã cấm chữ trong ảnh.
     """
     p = a.get("prompt", "")
-    if p.startswith(MAU_GOC):
+    if not la_anh_giao_dien(a):
         p = p.rstrip() + " " + KHUNG_HINH[loai_anh(a)]
     return p
 
@@ -720,9 +708,7 @@ def _build_gop(ds: list, tieu_de: str = "", dong_dau: str = "", mau: list = None
         dong_dau = (f'TASK: Create {so} for a Vietnamese cultivation game named '
                     f'"Hồng Đức Tu Tiên Lộ"')
         dong_dau += f" — {tieu_de}." if tieu_de else "."
-    # Bộ toàn ảnh truyện → phong cách bán thực tế; có ảnh giao diện → mực đen phẳng.
-    tat_ca_mau = all(a["prompt"].startswith(STYLE_MAU) for a in ds)
-    phong_cach = (MAU_GOC if tat_ca_mau else STYLE_GOC).strip()
+    phong_cach = STYLE_MOI.strip()
     dong = [
         dong_dau,
         "Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its "
@@ -761,18 +747,10 @@ def _build_gop(ds: list, tieu_de: str = "", dong_dau: str = "", mau: list = None
             "no logo in ANY image."
         )
     dong.append("")
-    # Bộ trộn ảnh truyện lẫn ảnh giao diện → ghi rõ phong cách từng ảnh.
-    hoa_tron = len({a["prompt"].startswith(STYLE_MAU) for a in ds}) > 1
     for i, a in enumerate(ds, 1):
-        nhan = ""
-        if hoa_tron:
-            if a["prompt"].startswith(STYLE_MAU):
-                nhan = " [bán thực tế]"
-            elif a["key"] != "seal":
-                nhan = " [giao diện mực đen]"
         doan = doan_cua(a["key"])
         vitri = ("  · dùng ở: " + ", ".join(doan)) if doan else ""
-        dong.append(f"{i}. {a['file']} — {a['ratio']} — {ten_sach(a)}{nhan}{vitri}")
+        dong.append(f"{i}. {a['file']} — {a['ratio']} — {ten_sach(a)}{vitri}")
         dong.append(f"   {_prompt_than(a)}")
         dong.append("")
     return "\n".join(dong)
