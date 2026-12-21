@@ -1565,13 +1565,41 @@ for (const did of ["c2_p24"]) {
 
       check("JS KLO_MEDIA đủ 3 khu", Engine.KLO_MEDIA.map((k) => k.ma),
         ["thanh_am_quan", "do_phuong", "di_hong_vien"]);
-      check("JS KLO_MEDIA Di Hồng Viện đủ 3 NPC", Engine.KLO_MEDIA[2].npc.length, 3);
+      check("JS KLO_MEDIA Di Hồng Viện đủ 25 NPC", Engine.KLO_MEDIA[2].npc.length, 25);
+      check("JS KLO_NPC đủ 25 người", Engine.KLO_NPC.length, 25);
+      check("JS KLO_NPC #1 đúng tên/ảnh/video",
+        [Engine.KLO_NPC[0].ten, Engine.KLO_NPC[0].anh, Engine.KLO_NPC[0].video],
+        ["Liễu Như Yên", "assets/klo/klo_npc_lieu_nhu_yen.jpg", "assets/klo/klo_vid_01"]);
+      check("JS KLO_NPC #25 đúng tên/ảnh/video",
+        [Engine.KLO_NPC[24].ten, Engine.KLO_NPC[24].anh, Engine.KLO_NPC[24].video],
+        ["Thương Lan Dạ", "assets/klo/klo_npc_25_thuong_lan_da.jpg", "assets/klo/klo_vid_25"]);
       check("JS KLO_MEDIA ảnh nền Thanh Âm quán đúng tên",
         Engine.KLO_MEDIA[0].anh_nen, "assets/klo/klo_bg_thanh_am_quan.jpg");
       check("JS KLO_MEDIA video Di Hồng Viện đúng tên",
         Engine.KLO_MEDIA[2].video, "assets/klo/klo_vid_di_hong_vien");
 
+      const kloMoi = Engine.klo_moi();
+      check("JS KLO điểm khởi đầu #1/#2/#3/#4",
+        [kloMoi.thien_cam.lieu_nhu_yen, kloMoi.thien_cam.hong_diep,
+         kloMoi.thien_cam.bach_lanh_suong, kloMoi.thien_cam.elena],
+        [20, 10, 5, 0]);
+      check("JS KLO bậc 0/24/25/49/50/79/80/100",
+        [0, 24, 25, 49, 50, 79, 80, 100].map((d) => Engine.klo_bac(d).ma),
+        ["khach_la", "khach_la", "quen_mat", "quen_mat", "tri_ky", "tri_ky", "hong_nhan", "hong_nhan"]);
+
       const stKlo = Engine.trang_thai_moi("Khoái", "", "mon_phai");
+      const kloTuViTruoc = stKlo.tu_vi.hien;
+      check("JS KLO mới có đủ sổ thiện cảm", Object.keys(Engine.klo_dam_bao(stKlo).thien_cam).length, 25);
+      check("JS KLO Đối ẩm +6", Engine.klo_tang(stKlo, "lieu_nhu_yen", "doi_am").diem, 26);
+      check("JS KLO Trâm ngọc +14", Engine.klo_tang(stKlo, "lieu_nhu_yen", "tram_ngoc").diem, 40);
+      check("JS KLO Dải lụa gấm +24", Engine.klo_tang(stKlo, "lieu_nhu_yen", "dai_lua").diem, 64);
+      stKlo.tui_do.push({ ten: "Hồng Đức Nguyên Bảo", so: 1 });
+      const kloDem = Engine.klo_tang(stKlo, "lieu_nhu_yen", "dem_rieng");
+      check("JS KLO Đêm riêng +25 và lên Hồng nhan", [kloDem.diem, kloDem.bac.ma], [89, "hong_nhan"]);
+      check("JS KLO Đêm riêng trừ 1 HDB", Engine._tl_co(stKlo, "Hồng Đức Nguyên Bảo"), 0);
+      check("JS KLO Đêm riêng thiếu HDB báo lỗi",
+        Engine.klo_tang(stKlo, "lieu_nhu_yen", "dem_rieng").ok, false);
+      check("JS KLO không đụng tu vi", stKlo.tu_vi.hien, kloTuViTruoc);
       stKlo.chuong = 1;
       check("JS Khoái Lạc Oa khoá ở Chương 1", Engine.tl_phan_thuong_an(stKlo).mo, false);
       stKlo.chuong = 2;

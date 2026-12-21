@@ -846,15 +846,19 @@ Trang `docs/xuong-video/index.html`, dựng bằng `python3 tools/xuong/build_xu
   - `GOI_Y_NHAC` là bộ ba `(mốc, ghi chú Việt cho người dùng, chỉ dẫn Anh cho AI tạo nhạc)`.
 
 **Mục riêng Khoái Lạc Oa 🔞** — `#phan-khoai-lac-oa` trong cùng trang, KHÔNG trộn với 14 cảnh trailer:
-- Media khai một nguồn ở `KLO_MEDIA` (`game/engine.py` + `docs/game/engine.js`), đường dẫn tính từ `docs/`.
+- Media + 25 giai nhân khai một nguồn ở `KLO_MEDIA` / `KLO_NPC` (`game/engine.py` + `docs/game/engine.js`), đường dẫn tính từ `docs/`.
 - 3 khu: Thanh Âm quán (`klo_bg_thanh_am_quan.jpg`), Đổ phường (`klo_bg_do_phuong.jpg`),
-  Di Hồng Viện (`klo_bg_di_hong_vien.jpg` + 3 chân dung `klo_npc_*.jpg`).
-- Video chờ đặt tên `klo_vid_*` (`.mp4`/`.webm`) trong `docs/assets/klo/`; chưa có file thì
-  trang hiện placeholder, không vỡ bố cục.
+  Di Hồng Viện (`klo_bg_di_hong_vien.jpg` + 25 chân dung `klo_npc_*.jpg`).
+- 25 slot video chân dung đặt tên `klo_vid_01`…`klo_vid_25`; 3 video khu `klo_vid_thanh_am_quan`,
+  `klo_vid_do_phuong`, `klo_vid_di_hong_vien` (`.mp4`/`.webm`) trong `docs/assets/klo/`.
+  Chưa có file thì trang hiện placeholder, không vỡ bố cục.
 - Prompt ảnh của mục này lấy `STYLE_MAU`/`STYLE_MOI` từ `tools_server.py` qua
-  `tools/xuong/xuong_khoai_lac.py`, không tự viết style riêng.
-- `docs/game/play.html` nối cùng đường dẫn qua `data-klo-anh` và `taiSan()`; thiếu ảnh thì
-  `onerror` hiện ô chờ.
+  `tools/xuong/xuong_khoai_lac.py`, không tự viết style riêng; mọi chân dung nhắc rõ
+  **phụ nữ trưởng thành**, tỷ lệ mặt tự nhiên, không chibi/anime.
+- `docs/game/play.html` dựng 3 khu động: Thanh Âm quán (trà/ca múa/thưởng hoa, hoa rơi,
+  ẩn UI, Web Audio), Đổ phường (Tài Xỉu/Đoán/Làm nhà cái, cược linh thạch), Di Hồng Viện
+  (băng chuyền 25 avatar `scroll-snap-type:x mandatory`, 4 bậc thiện cảm, đêm fade-to-black).
+  Khung thoại cố định `164px`; mọi bảng chọn nằm phía trên.
 
 **Gửi ảnh từ web (không cần terminal)** — giống Xưởng ảnh:
 - Mỗi thẻ cảnh có ô **📤 Chạm để chọn ảnh**; đầu mỗi phần có **📤 Gửi ảnh cho CẢ PHẦN**

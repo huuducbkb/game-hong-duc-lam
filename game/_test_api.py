@@ -2953,20 +2953,56 @@ check("rút lui không nhận Hồng Đức Nguyên Bảo", _E._tl_co(_tr7, "H�
 # Media Khoái Lạc Oa: một nguồn cho Python, JS, trang game và Xưởng video.
 check("KLO_MEDIA đủ 3 khu", [k["ma"] for k in _E.KLO_MEDIA],
       ["thanh_am_quan", "do_phuong", "di_hong_vien"])
-check("KLO_MEDIA Di Hồng Viện đủ 3 NPC", len(_E.KLO_MEDIA[2].get("npc") or []), 3)
+check("KLO_MEDIA Di Hồng Viện đủ 25 NPC", len(_E.KLO_MEDIA[2].get("npc") or []), 25)
+check("KLO_NPC đủ 25 người", len(_E.KLO_NPC), 25)
+check("KLO_NPC #1 đúng tên/ảnh/video",
+      [_E.KLO_NPC[0]["ten"], _E.KLO_NPC[0]["anh"], _E.KLO_NPC[0]["video"]],
+      ["Liễu Như Yên", "assets/klo/klo_npc_lieu_nhu_yen.jpg", "assets/klo/klo_vid_01"])
+check("KLO_NPC #25 đúng tên/ảnh/video",
+      [_E.KLO_NPC[24]["ten"], _E.KLO_NPC[24]["anh"], _E.KLO_NPC[24]["video"]],
+      ["Thương Lan Dạ", "assets/klo/klo_npc_25_thuong_lan_da.jpg", "assets/klo/klo_vid_25"])
+_klo_moi = _E.klo_moi()
+check("KLO điểm khởi đầu #1/#2/#3/#4",
+      [_klo_moi["thien_cam"]["lieu_nhu_yen"], _klo_moi["thien_cam"]["hong_diep"],
+       _klo_moi["thien_cam"]["bach_lanh_suong"], _klo_moi["thien_cam"]["elena"]],
+      [20, 10, 5, 0])
+check("KLO bậc 0/24/25/49/50/79/80/100",
+      [_E.klo_bac(d)["ma"] for d in (0, 24, 25, 49, 50, 79, 80, 100)],
+      ["khach_la", "khach_la", "quen_mat", "quen_mat", "tri_ky", "tri_ky", "hong_nhan", "hong_nhan"])
+_st_klo = _E.trang_thai_moi("Khoái", "", "mon_phai")
+_klo_tu_vi_truoc = _st_klo["tu_vi"]["hien"]
+check("KLO mới có đủ sổ thiện cảm", len(_E.klo_dam_bao(_st_klo)["thien_cam"]), 25)
+check("KLO Đối ẩm +6", _E.klo_tang(_st_klo, "lieu_nhu_yen", "doi_am")["diem"], 26)
+check("KLO Trâm ngọc +14", _E.klo_tang(_st_klo, "lieu_nhu_yen", "tram_ngoc")["diem"], 40)
+check("KLO Dải lụa gấm +24", _E.klo_tang(_st_klo, "lieu_nhu_yen", "dai_lua")["diem"], 64)
+_st_klo["tui_do"].append({"ten": "Hồng Đức Nguyên Bảo", "so": 1})
+_klo_dem = _E.klo_tang(_st_klo, "lieu_nhu_yen", "dem_rieng")
+check("KLO Đêm riêng +25 và lên Hồng nhan",
+      [_klo_dem["diem"], _klo_dem["bac"]["ma"]], [89, "hong_nhan"])
+check("KLO Đêm riêng trừ 1 HDB", _E._tl_co(_st_klo, "Hồng Đức Nguyên Bảo"), 0)
+check("KLO Đêm riêng thiếu HDB báo lỗi",
+      _E.klo_tang(_st_klo, "lieu_nhu_yen", "dem_rieng")["ok"], False)
+check("KLO không đụng tu vi", _st_klo["tu_vi"]["hien"], _klo_tu_vi_truoc)
 _pg_klo = open(os.path.join(_GOC_GAME, "docs/game/play.html"), encoding="utf-8").read()
-check("play.html nối đủ 6 ảnh Khoái Lạc Oa",
-      all(k["anh_nen"].replace("assets/", "../assets/") in _pg_klo
-          and all(n["anh"].replace("assets/", "../assets/") in _pg_klo for n in k.get("npc", []))
-          for k in _E.KLO_MEDIA), True)
+check("play.html có khung KLO động", 'id="kloNoi"' in _pg_klo and 'id="kloThoaiChu"' in _pg_klo, True)
+check("play.html có băng chuyền scroll-snap", "scroll-snap-type:x mandatory" in _pg_klo, True)
+check("play.html khung thoại >=164px", "min-height:164px" in _pg_klo, True)
+check("play.html có 3 khu + ẩn UI + audio + đêm fade",
+      all(x in _pg_klo for x in ("Thanh Âm quán", "Đổ phường", "kloDiHongHtml",
+                                 "klo-an-ui", "kloAmGuqin", "kloAmChuong", "Fade to black")), True)
 _pv_klo = open(os.path.join(_GOC_GAME, "docs/xuong-video/index.html"), encoding="utf-8").read()
 check("Xưởng video có mục Khoái Lạc Oa riêng", 'id="phan-khoai-lac-oa"' in _pv_klo, True)
 check("Xưởng video KLO đủ 3 khu",
       all(f'id="klo-{k["ma"]}"' in _pv_klo for k in _E.KLO_MEDIA), True)
+check("Xưởng video KLO đủ 25 chân dung", _pv_klo.count('class="klo-npc"'), 25)
+check("Xưởng video KLO đủ 25 slot video",
+      all(f'klo_vid_{i:02d}' in _pv_klo for i in range(1, 26)), True)
 check("Xưởng video KLO có nhãn Chưa có video (sẵn sàng úp)",
-      _pv_klo.count("Chưa có video (sẵn sàng úp)") >= 6, True)
+      _pv_klo.count("Chưa có video (sẵn sàng úp)") >= 25, True)
 check("Xưởng video KLO dùng SHARED ART STYLE mới",
       "Richly detailed 2D eastern fantasy painting style" in _pv_klo, True)
+check("Xưởng video KLO nhắc người lớn trưởng thành",
+      "ADULT CHARACTER RULE" in _pv_klo, True)
 
 print("\n=== VL. Viết lại chương 2 — sổ tiến độ khớp JSON thật ===")
 # Lớp 5 chống quên: sổ `tai-lieu/VIET-LAI-CHUONG2.md` phải khớp với JSON.

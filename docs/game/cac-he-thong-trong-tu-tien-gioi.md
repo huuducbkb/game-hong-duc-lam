@@ -377,43 +377,36 @@ Công thức sát thương dùng chung cho đánh tay, võ kỹ và pháp thuậ
 - Tên hiển thị: **Khoái Lạc Oa 🔞**.
 - Bấm mở **khung riêng** giống màn Động phủ.
 - Tự mở khi người chơi tới **Chương 2** — cùng cơ chế với **Vào động phủ**, không phụ thuộc cờ thắng boss.
-- Ba khu vực đã có khung media, chờ nội dung chi tiết:
-  1. **Thanh Âm quán 🫖** — nền `assets/klo/klo_bg_thanh_am_quan.jpg`; video chờ `klo_vid_thanh_am_quan.mp4/webm`.
-  2. **Đổ phường 🎲** — *nơi bạn làm chủ cuộc chơi*; nền `assets/klo/klo_bg_do_phuong.jpg`; video chờ `klo_vid_do_phuong.mp4/webm`.
-  3. **Di Hồng Viện 👩🏻‍❤️‍💋‍👩🏼** — nền `assets/klo/klo_bg_di_hong_vien.jpg`; ba chân dung 3:4:
-     - `klo_npc_lieu_nhu_yen.jpg` — Liễu Như Yên (Dịu dàng · Cầm kỳ thi họa)
-     - `klo_npc_hong_diep.jpg` — Hồng Điệp (Sắc sảo · Hay trêu ghẹo)
-     - `klo_npc_bach_lanh_suong.jpg` — Bạch Lãnh Sương (Kiêu kỳ · Bí ẩn)
-     - Video chờ: `klo_vid_di_hong_vien`, `klo_vid_lieu_nhu_yen`, `klo_vid_hong_diep`, `klo_vid_bach_lanh_suong` (`.mp4/.webm`).
+- Ba khu vực **đã hoàn thiện**, giải trí thuần tuý — không cộng tu vi, không đổi cốt truyện:
+  1. **Thanh Âm quán 🫖** — Gọi trà, Ca múa, Thưởng hoa; cánh hoa rơi, nút **Ẩn UI**, âm cổ cầm/chuông nhẹ bằng Web Audio có bật/tắt. Nền `assets/klo/klo_bg_thanh_am_quan.jpg`; video chờ `klo_vid_thanh_am_quan.mp4/webm`.
+  2. **Đổ phường 🎲** — Tài Xỉu, Đoán Linh Thạch, Làm Nhà Cái (VIP); cược bằng **linh thạch**, cập nhật ví ngay sau mỗi ván. Nền `assets/klo/klo_bg_do_phuong.jpg`; video chờ `klo_vid_do_phuong.mp4/webm`.
+  3. **Di Hồng Viện 👩🏻‍❤️‍💋‍👩🏼** — 25 giai nhân trưởng thành, mỗi người có chân dung 3:4 và slot video riêng `klo_vid_01`…`klo_vid_25`; chọn bằng băng chuyền avatar lướt ngang (`scroll-snap-type: x mandatory`). Nền `assets/klo/klo_bg_di_hong_vien.jpg`; video hành lang chờ `klo_vid_di_hong_vien.mp4/webm`.
+- **Thiện cảm Di Hồng Viện**: mặc định #1 `20/100`, #2 `10/100`, #3 `5/100`, #4–#25 `0/100`.
+  - Bậc: `0–24` Khách lạ · `25–49` Quen mặt · `50–79` Tri kỷ · `80–100` Hồng nhan.
+  - Tăng điểm: Đối ẩm `+6`, Trâm ngọc `+14`, Dải lụa gấm `+24`, Đêm riêng `+25` (tốn `1` Hồng Đức Nguyên Bảo).
+  - Đêm riêng là cảnh **ẩn ý / fade-to-black**, không nội dung thô tục; từ `80/100` hiện nhãn Hồng nhan.
+- Dữ liệu 25 người khai một nguồn ở `KLO_NPC` (`game/engine.py` + `docs/game/engine.js`), có `chung_toc`, `tinh_cach`, `trang_phuc`, `anh`, `video`, `diem_dau`; thêm/ sửa người mới chỉ cần sửa một chỗ.
 - Media nằm ở `docs/assets/klo/`; chưa có file thật thì trang game và Xưởng video hiện placeholder, không vỡ bố cục.
-- Xưởng video có mục riêng **🔞 Khoái Lạc Oa** (`docs/xuong-video/#phan-khoai-lac-oa`) để copy prompt ảnh và theo dõi trạng thái ảnh/video.
-- Ví hiển thị số **Hồng Đức Nguyên Bảo** đang có.
+- Xưởng video có mục riêng **🔞 Khoái Lạc Oa** (`docs/xuong-video/#phan-khoai-lac-oa`) với 3 nền + 25 chân dung + 25 slot video, prompt dùng `STYLE_MOI` và nhắc rõ nhân vật trưởng thành.
+- Ví hiển thị số **Hồng Đức Nguyên Bảo** và **linh thạch** đang có.
 - Thắng boss Chương 2 (`c2_p10b`, chọn tin Tuyết Cơ) thưởng **1 Hồng Đức Nguyên Bảo**.
 - Nhánh thua/rút lui (`c2_p10b_thua`, `c2_p11b`) **không** nhận.
-- Công dụng Hồng Đức Nguyên Bảo nối sau khi thiết kế xong 3 khu vực.
 
-Khung hiện tại:
+Bố cục khung:
 
 ```
 KHOÁI LẠC OA 🔞
-Mở từ Chương 2
+Mở từ Chương 2 · giải trí thuần tuý
 
-Ví: 0 Hồng Đức Nguyên Bảo
+Ví: N Hồng Đức Nguyên Bảo · M linh thạch
+[Thanh Âm quán] [Đổ phường] [Di Hồng Viện]
 
-Thanh Âm quán 🫖
-[ảnh nền 9:16 · chờ vẽ]
-🎬 Video chờ: klo_vid_thanh_am_quan.mp4/webm
+... nội dung khu đang chọn ...
 
-Đổ phường 🎲
-[ảnh nền 9:16 · chờ vẽ]
-🎬 Video chờ: klo_vid_do_phuong.mp4/webm
-
-Di Hồng Viện 👩🏻‍❤️‍💋‍👩🏼
-[ảnh nền 9:16 · chờ vẽ]
-[Liễu Như Yên] [Hồng Điệp] [Bạch Lãnh Sương]
-🎬 Video chờ: klo_vid_di_hong_vien.mp4/webm
-
-[Quay lại]
+┌ khung thoại cố định 164px ─────────────┐
+│ lời nhắc / kết quả thao tác            │
+│ [Quay lại]                             │
+└────────────────────────────────────────┘
 ```
 
 ---
@@ -571,7 +564,7 @@ Ghi chú: đây là schema đề xuất, chưa phải code cuối.
 - [x] Khoái Lạc Oa tự mở từ Chương 2, không phụ thuộc cờ thắng boss.
 - [x] Thắng `c2_p10b` (chọn tin Tuyết Cơ): +1 Hồng Đức Nguyên Bảo.
 - [x] Nhánh thua/rút lui `c2_p10b_thua`, `c2_p11b`: không nhận.
-- [x] Khung Khoái Lạc Oa dựng 3 khu vực chờ thiết kế chi tiết.
+- [x] Khoái Lạc Oa hoàn thiện 3 khu: Thanh Âm quán, Đổ phường, Di Hồng Viện 25 giai nhân.
 
 ## 18. Chưa chốt
 

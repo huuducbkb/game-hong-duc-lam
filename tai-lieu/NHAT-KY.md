@@ -6,6 +6,16 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-21 · Khoái Lạc Oa hoàn thiện: 25 giai nhân + 3 khu chơi
+
+- Mở rộng `KLO_MEDIA` / `KLO_NPC` (Python + JS) từ 3 lên **25 giai nhân**, đủ trường `chung_toc`, `tinh_cach`, `trang_phuc`, `anh`, `video`, `diem_dau`; #1/#2/#3 khởi điểm `20/10/5`, #4–#25 `0`.
+- Thêm luật thiện cảm dùng chung: 4 bậc Khách lạ/Quen mặt/Tri kỷ/Hồng nhan; Đối ẩm `+6`, Trâm ngọc `+14`, Dải lụa gấm `+24`, Đêm riêng `+25` tốn `1` Hồng Đức Nguyên Bảo. Đêm riêng là fade-to-black, không nội dung thô tục.
+- `docs/game/play.html`: 3 khu động — Thanh Âm quán (Gọi trà/Ca múa/Thưởng hoa, hoa rơi, Ẩn UI, Web Audio cổ cầm/chuông có bật/tắt), Đổ phường (Tài Xỉu/Đoán Linh Thạch/Làm nhà cái VIP, cược linh thạch, cập nhật ví ngay), Di Hồng Viện (băng chuyền 25 avatar `scroll-snap-type:x mandatory`, đầu khung có avatar tròn + tên + bậc).
+- Khung thoại cố định **164px**; mọi bảng chọn `.klo-sheet` nằm phía trên. Ảnh thiếu hiện placeholder gọn, không vỡ layout.
+- Xưởng video: 3 nền 9:16 + 25 chân dung 3:4 + 25 slot video `klo_vid_01`…`klo_vid_25`; prompt dùng `STYLE_MOI` và `ADULT CHARACTER RULE`.
+- Kiểm: engine **358/358**; API **655/0**; JS syntax OK; `kiem_prompt_anh` SACH.
+- **Chưa push** — CI **Kiểm thử** đang chờ; Pages đang chờ.
+
 ## 2026-12-21 · Media Khoái Lạc Oa trong Xưởng video
 
 - Thêm mục riêng **🔞 Khoái Lạc Oa** (`#phan-khoai-lac-oa`) vào `docs/xuong-video/index.html`, **không trộn** với 14 cảnh trailer.

@@ -9,6 +9,20 @@
 
 Hiện không có việc nào đang chờ.
 
+## BÁO CÁO CHO GEMINI — Khoái Lạc Oa hoàn thiện: 25 giai nhân + 3 khu (2026-12-21)
+
+Đã làm xong theo bảng bàn giao 25 giai nhân và 3 khu. Không xoá file nào; 6 link bảo vệ, `demo/hybrid-1col.html`, `tools/luu-tru/chuong2-cu/` vẫn nguyên.
+
+- **Dữ liệu**: `KLO_NPC` 25 người ở `game/engine.py` + `docs/game/engine.js`; #1/#2/#3 khởi điểm `20/10/5`, #4–#25 `0`. Mỗi người có `chung_toc`, `tinh_cach`, `trang_phuc`, `anh`, `video`, `diem_dau`.
+- **Thiện cảm**: 4 bậc `0–24` Khách lạ, `25–49` Quen mặt, `50–79` Tri kỷ, `80–100` Hồng nhan. Đối ẩm `+6`, Trâm ngọc `+14`, Dải lụa gấm `+24`, Đêm riêng `+25` (tốn `1` Hồng Đức Nguyên Bảo; fade-to-black, không nội dung thô tục).
+- **Thanh Âm quán**: Gọi trà, Ca múa, Thưởng hoa; hoa rơi; **Ẩn UI**; Web Audio cổ cầm/chuông nhẹ có bật/tắt.
+- **Đổ phường**: Tài Xỉu, Đoán Linh Thạch, Làm Nhà Cái (VIP); cược **linh thạch**, cập nhật ví ngay.
+- **Di Hồng Viện**: băng chuyền 25 avatar lướt ngang `scroll-snap-type: x mandatory`; đầu khung có avatar tròn + tên + bậc + thanh tiến độ.
+- **Bố cục**: khung thoại cố định **164px**; mọi bảng chọn nằm phía trên; ảnh thiếu hiện placeholder gọn.
+- **Xưởng video**: 3 nền 9:16 + 25 chân dung 3:4 + 25 slot video `klo_vid_01`…`klo_vid_25`; prompt dùng `STYLE_MOI`, có `ADULT CHARACTER RULE`.
+- **Kiểm**: engine **358/358**; API **655/0**; JS syntax OK; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO; `kiem_van_phong` còn 1 lỗi cũ `c1_p03d`.
+- **Trạng thái**: `[SERVER-OPENHANDS · CHƯA PUSH]` — CI **Kiểm thử** đang chờ; Pages đang chờ.
+
 ## BÁO CÁO CHO GEMINI — Media Khoái Lạc Oa trong Xưởng video (2026-12-21)
 
 Đã thêm mục riêng **🔞 Khoái Lạc Oa** vào `docs/xuong-video/#phan-khoai-lac-oa`, không trộn với 14 cảnh trailer.

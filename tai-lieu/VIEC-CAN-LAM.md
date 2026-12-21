@@ -4,6 +4,18 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-19** (đợt 3: hộp thư AI, soi CI đỏ `3603d91`)
 
+## ✅ XONG 2026-12-21 — Khoái Lạc Oa hoàn thiện (25 giai nhân + 3 khu)
+
+- [x] `KLO_NPC` 25 người, đủ chủng tộc/tính cách/trang phục/ảnh/video/điểm đầu; #1–#3 = 20/10/5.
+- [x] 4 bậc thiện cảm + Đối ẩm/Trâm ngọc/Dải lụa gấm/Đêm riêng; Đêm riêng tốn 1 HDB, fade-to-black.
+- [x] Thanh Âm quán: Gọi trà, Ca múa, Thưởng hoa, hoa rơi, Ẩn UI, Web Audio bật/tắt.
+- [x] Đổ phường: Tài Xỉu, Đoán Linh Thạch, Làm nhà cái VIP; cược linh thạch, cập nhật ví ngay.
+- [x] Di Hồng Viện: băng chuyền 25 avatar `scroll-snap-type:x mandatory`; khung trên có avatar tròn + tên + bậc.
+- [x] Khung thoại 164px; bảng chọn phía trên; placeholder ảnh gọn.
+- [x] Xưởng video: 3 nền + 25 chân dung + 25 slot video; prompt `STYLE_MOI` + adult rule.
+- [x] Engine 358/358; API 655/0; `kiem_prompt_anh` SACH; chưa push; CI đang chờ.
+- [ ] **Chờ Sếp/Gemini:** vẽ 3 ảnh nền + 25 chân dung; gắn 3 video khu + 25 video chân dung.
+
 ## ✅ XONG 2026-12-21 — Media Khoái Lạc Oa trong Xưởng video
 
 - [x] Thêm mục riêng **🔞 Khoái Lạc Oa** vào `docs/xuong-video/`, tách khỏi 14 cảnh trailer.
@@ -12,7 +24,7 @@
 - [x] Prompt ảnh dùng `STYLE_MAU`/`STYLE_MOI` mới; có copy từng ảnh + copy cả khu.
 - [x] `KLO_MEDIA` ở Python + JS; `docs/game/play.html` nối 6 ảnh, thiếu thì hiện ô chờ.
 - [x] Engine 345/345; API 636/0; `kiem_prompt_anh` SACH.
-- [ ] **Chờ Sếp/Gemini:** vẽ 6 ảnh và gắn 7 video Khoái Lạc Oa.
+- [~] **Đã thay bằng đợt 25 giai nhân:** mục chờ mới ở trên (3 nền + 25 chân dung + 28 video).
 - [x] Đã push `c552035`; CI Kiểm thử xanh (run `50828185184`); Pages xanh (run `50828185113`).
 
 ## ✅ XONG 2026-12-21 — SHARED ART STYLE mới cho Xưởng ảnh

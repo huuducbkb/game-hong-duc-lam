@@ -199,12 +199,13 @@ def _klo_khu(khu: dict) -> str:
     <div class="klo-npc">
       {_klo_nhan(K.co_anh(npc['anh']), K.co_video(npc['video']))}
       {_klo_anh(npc['anh'], '3:4 dọc (900×1200)', 'chân dung')}
-      <div class="klo-npc-ten">{H.escape(npc['ten'])}</div>
-      <div class="klo-npc-mo">{H.escape(npc['mo_ta'])}</div>
+      <div class="klo-npc-ten">#{npc.get('so', '')} · {H.escape(npc['ten'])}</div>
+      <div class="klo-npc-mo">{H.escape(npc['chung_toc'])} · {H.escape(npc['tinh_cach'])}</div>
+      <div class="klo-npc-pc">{H.escape(npc['trang_phuc'])}</div>
       {_klo_prompt('npc-' + nma, K.prompt_npc(npc), npc['ten'])}
       {_klo_video(npc['video'], '3:4 dọc')}
     </div>""")
-        npc_html = ('<h3 class="klo-phu">Chân dung</h3>'
+        npc_html = (f'<h3 class="klo-phu">Chân dung · {len(khu["npc"])} giai nhân trưởng thành</h3>'
                     '<div class="klo-npc-grid">' + "".join(the) + "</div>")
 
     return f"""
@@ -233,12 +234,13 @@ def _klo_khu(khu: dict) -> str:
 def _khoai_lac_oa() -> str:
     return f"""
 <section class="phan klo" id="phan-khoai-lac-oa">
-  <h2>🔞 Khoái Lạc Oa <span class="dem">3 khu · media riêng</span></h2>
+  <h2>🔞 Khoái Lạc Oa <span class="dem">3 khu · 25 giai nhân · media riêng</span></h2>
   <p class="mota">Khu media riêng cho <b>Khoái Lạc Oa 🔞</b> — <b>không trộn</b> với 14 cảnh trailer.
   Ảnh nền 9:16, chân dung 3:4, video chờ 9:16/3:4. Ảnh/video chưa có thì hiện placeholder gọn,
   không vỡ bố cục. Gắn file thật vào <code>docs/assets/klo/</code> đúng tên bên dưới.</p>
   <div class="klo-note">Prompt ảnh trong khu này dùng đúng khối <b>SHARED ART STYLE 2D eastern fantasy</b>
-  mới nhất của Xưởng ảnh. Không dùng lại style thủy mặc cũ.</div>
+  mới nhất của Xưởng ảnh. 25 chân dung đều là <b>phụ nữ trưởng thành</b>, tỷ lệ gương mặt tự nhiên,
+  không chibi/anime, không chữ/logo/viền khung. Không dùng lại style thủy mặc cũ.</div>
   <div class="klo-legend"><span class="badge chac">✅ Đã có ảnh</span>
     <span class="badge thieu">⬜ Chưa có video (sẵn sàng úp)</span></div>
   {''.join(_klo_khu(k) for k in K.KHU)}
@@ -421,6 +423,7 @@ th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;
 .klo-npc .klo-anh{max-width:none;aspect-ratio:3/4;margin:6px 0}
 .klo-npc-ten{font-size:13px;font-weight:600;color:var(--ink)}
 .klo-npc-mo{font-size:11px;color:var(--muted);margin:2px 0 4px}
+.klo-npc-pc{font-size:10.5px;line-height:1.45;color:#b9a8b7;margin:0 0 4px}
 .klo-npc .gop-phan{margin:8px 0 6px}
 details.gop,details.gop-phan,details.phu{margin:10px 0 16px;border:1px solid var(--line);
   border-radius:10px;background:#0e1726;padding:10px 12px}
@@ -959,8 +962,9 @@ def build_va_ghi() -> str:
     """Dựng trang và ghi ra đĩa. Trả đường dẫn file."""
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     os.makedirs(V.VIDEO_DIR, exist_ok=True)
+    html = "\n".join(line.rstrip() for line in build().splitlines()) + "\n"
     with open(OUT, "w", encoding="utf-8") as f:
-        f.write(build())
+        f.write(html)
     return OUT
 
 

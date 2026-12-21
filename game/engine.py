@@ -1197,6 +1197,396 @@ TL_VAT_COT_TRUYEN = [
 
 # Media của Khoái Lạc Oa — một nguồn cho cả Python, JS và Xưởng video.
 # Đường dẫn tính từ `docs/` (trang game dùng `../` + đường dẫn này).
+KLO_NPC = [
+    {
+        "so": 1,
+        "ma": "lieu_nhu_yen",
+        "ten": "Liễu Như Yên",
+        "anh": "assets/klo/klo_npc_lieu_nhu_yen.jpg",
+        "video": "assets/klo/klo_vid_01",
+        "chung_toc": "Nhân tộc (Châu Á)",
+        "tinh_cach": "Dịu dàng, cầm kỳ thi họa",
+        "trang_phuc": "Trắng ngà & hồng phớt · Hán phục tay rộng kín đáo · Mảnh mai thanh thoát",
+        "diem_dau": 20
+    },
+    {
+        "so": 2,
+        "ma": "hong_diep",
+        "ten": "Hồng Điệp",
+        "anh": "assets/klo/klo_npc_hong_diep.jpg",
+        "video": "assets/klo/klo_vid_02",
+        "chung_toc": "Nhân tộc (Châu Á)",
+        "tinh_cach": "Sắc sảo, hay trêu ghẹo",
+        "trang_phuc": "Đỏ chu sa & vàng hổ phách · Lụa tà xẻ nhẹ · Cân đối uyển chuyển",
+        "diem_dau": 10
+    },
+    {
+        "so": 3,
+        "ma": "bach_lanh_suong",
+        "ten": "Bạch Lãnh Sương",
+        "anh": "assets/klo/klo_npc_bach_lanh_suong.jpg",
+        "video": "assets/klo/klo_vid_03",
+        "chung_toc": "Nhân tộc (Châu Á)",
+        "tinh_cach": "Kiêu kỳ, bí ẩn",
+        "trang_phuc": "Trắng sương & xanh băng · Choàng sa mỏng kín đáo · Cao mảnh thanh lạnh",
+        "diem_dau": 5
+    },
+    {
+        "so": 4,
+        "ma": "elena",
+        "ten": "Elena Vạn Hoa",
+        "anh": "assets/klo/klo_npc_04_elena.jpg",
+        "video": "assets/klo/klo_vid_04",
+        "chung_toc": "Nhân tộc (Châu Âu)",
+        "tinh_cach": "Tự tin, thích bàn luận",
+        "trang_phuc": "Xanh hải quân & vàng đồng · Đầm cung đình trễ vai vừa phải · Cao đầy đặn",
+        "diem_dau": 0
+    },
+    {
+        "so": 5,
+        "ma": "amara",
+        "ten": "Amara Nguyệt Ảnh",
+        "anh": "assets/klo/klo_npc_05_amara.jpg",
+        "video": "assets/klo/klo_vid_05",
+        "chung_toc": "Nhân tộc (Châu Phi)",
+        "tinh_cach": "Ấm áp, phóng khoáng",
+        "trang_phuc": "Vàng nghệ & nâu đồng · Lụa quấn vai khoe tay · Săn chắc khoẻ khoắn",
+        "diem_dau": 0
+    },
+    {
+        "so": 6,
+        "ma": "ngao_thanh_lam",
+        "ten": "Ngao Thanh Lam",
+        "anh": "assets/klo/klo_npc_06_ngao_thanh_lam.jpg",
+        "video": "assets/klo/klo_vid_06",
+        "chung_toc": "Long tộc",
+        "tinh_cach": "Uy nghiêm, điềm tĩnh",
+        "trang_phuc": "Xanh lục bảo & bạc · Lễ phục vảy rồng cổ cao · Cao ráo bệ vệ",
+        "diem_dau": 0
+    },
+    {
+        "so": 7,
+        "ma": "ho_bach_vu",
+        "ten": "Hổ Bạch Vũ",
+        "anh": "assets/klo/klo_npc_07_ho_bach_vu.jpg",
+        "video": "assets/klo/klo_vid_07",
+        "chung_toc": "Hổ tộc",
+        "tinh_cach": "Bộc trực, nghĩa khí",
+        "trang_phuc": "Cam đất & vằn đen trắng · Giáp lụa ngắn gọn gàng · Thể thao mạnh mẽ",
+        "diem_dau": 0
+    },
+    {
+        "so": 8,
+        "ma": "ho_cam_tu",
+        "ten": "Hồ Cẩm Tú",
+        "anh": "assets/klo/klo_npc_08_ho_cam_tu.jpg",
+        "video": "assets/klo/klo_vid_08",
+        "chung_toc": "Yêu tộc (Hồ ly)",
+        "tinh_cach": "Khéo léo, mê hoặc",
+        "trang_phuc": "Tím mận & hồng phấn · Áo sa khoác ngoài lụa ôm · Thắt đáy lưng ong",
+        "diem_dau": 0
+    },
+    {
+        "so": 9,
+        "ma": "xa_mac_ngan",
+        "ten": "Xà Mặc Ngân",
+        "anh": "assets/klo/klo_npc_09_xa_mac_ngan.jpg",
+        "video": "assets/klo/klo_vid_09",
+        "chung_toc": "Yêu tộc (Xà yêu)",
+        "tinh_cach": "Trầm lắng, khó đoán",
+        "trang_phuc": "Đen tuyền & xanh lục đậm · Sườn xám cổ cao xẻ tà · Thon dài mềm mại",
+        "diem_dau": 0
+    },
+    {
+        "so": 10,
+        "ma": "phuong_xich_tieu",
+        "ten": "Phượng Xích Tiêu",
+        "anh": "assets/klo/klo_npc_10_phuong_xich_tieu.jpg",
+        "video": "assets/klo/klo_vid_10",
+        "chung_toc": "Phượng tộc",
+        "tinh_cach": "Nhiệt huyết, kiêu hãnh",
+        "trang_phuc": "Đỏ rực & cam vàng kim · Vũ y thêu lông vai trần · Cao thanh tú",
+        "diem_dau": 0
+    },
+    {
+        "so": 11,
+        "ma": "huyen_tinh_nhi",
+        "ten": "Huyền Tịnh Nhi",
+        "anh": "assets/klo/klo_npc_11_huyen_tinh_nhi.jpg",
+        "video": "assets/klo/klo_vid_11",
+        "chung_toc": "Rùa tộc (Huyền Quy)",
+        "tinh_cach": "Kiên nhẫn, trầm ổn",
+        "trang_phuc": "Xanh rêu & nâu hổ phách · Áo dài cổ tròn kín đáo · Tròn trịa phúc hậu",
+        "diem_dau": 0
+    },
+    {
+        "so": 12,
+        "ma": "ky_lan_chieu_duong",
+        "ten": "Kỳ Lân Chiêu Dương",
+        "anh": "assets/klo/klo_npc_12_ky_lan_chieu_duong.jpg",
+        "video": "assets/klo/klo_vid_12",
+        "chung_toc": "Kỳ Lân tộc",
+        "tinh_cach": "Ngay thẳng, dịu tâm",
+        "trang_phuc": "Vàng kem & trắng ngọc · Bào lụa thêu vân mây · Thanh mảnh cân đối",
+        "diem_dau": 0
+    },
+    {
+        "so": 13,
+        "ma": "ma_huyen_da",
+        "ten": "Ma Huyền Dạ",
+        "anh": "assets/klo/klo_npc_13_ma_huyen_da.jpg",
+        "video": "assets/klo/klo_vid_13",
+        "chung_toc": "Ma tộc",
+        "tinh_cach": "Lạnh lùng, thích thử thách",
+        "trang_phuc": "Tím than & đỏ thẫm · Áo choàng xẻ vai đai da · Cao sắc sảo",
+        "diem_dau": 0
+    },
+    {
+        "so": 14,
+        "ma": "moc_thanh_dao",
+        "ten": "Mộc Thanh Đào",
+        "anh": "assets/klo/klo_npc_14_moc_thanh_dao.jpg",
+        "video": "assets/klo/klo_vid_14",
+        "chung_toc": "Thụ tộc (Đào hoa)",
+        "tinh_cach": "Hiền hoà, dễ mến",
+        "trang_phuc": "Hồng đào & xanh lá non · Váy tầng voan hoa kín đáo · Nhẹ nhàng mảnh dẻ",
+        "diem_dau": 0
+    },
+    {
+        "so": 15,
+        "ma": "tung_bach_diep",
+        "ten": "Tùng Bách Diệp",
+        "anh": "assets/klo/klo_npc_15_tung_bach_diep.jpg",
+        "video": "assets/klo/klo_vid_15",
+        "chung_toc": "Thụ tộc (Cổ thụ)",
+        "tinh_cach": "Điềm đạm, lắng nghe",
+        "trang_phuc": "Nâu gỗ trầm & xanh thông · Vải đũi thêu lá cổ kín · Cao vững chãi",
+        "diem_dau": 0
+    },
+    {
+        "so": 16,
+        "ma": "da_xoa_le_quyen",
+        "ten": "Dạ Xoa Lệ Quyên",
+        "anh": "assets/klo/klo_npc_16_da_xoa_le_quyen.jpg",
+        "video": "assets/klo/klo_vid_16",
+        "chung_toc": "Dạ Xoa tộc",
+        "tinh_cach": "Mạnh mẽ, nóng nảy",
+        "trang_phuc": "Đỏ rượu & xám tro · Chiến vũ cách tân hở vai · Vạm vỡ săn chắc",
+        "diem_dau": 0
+    },
+    {
+        "so": 17,
+        "ma": "quy_u_cam",
+        "ten": "Quỷ U Cẩm",
+        "anh": "assets/klo/klo_npc_17_quy_u_cam.jpg",
+        "video": "assets/klo/klo_vid_17",
+        "chung_toc": "Quỷ tộc",
+        "tinh_cach": "Sâu lắng, u sầu",
+        "trang_phuc": "Xám bạc & xanh chàm tối · Áo lụa dài rũ kín chân · Mảnh khảnh mong manh",
+        "diem_dau": 0
+    },
+    {
+        "so": 18,
+        "ma": "cuong_thi_to_tam",
+        "ten": "Cương Thi Tố Tâm",
+        "anh": "assets/klo/klo_npc_18_cuong_thi_to_tam.jpg",
+        "video": "assets/klo/klo_vid_18",
+        "chung_toc": "Cương Thi tộc",
+        "tinh_cach": "Ít nói, cứng cỏi",
+        "trang_phuc": "Xanh đá & vàng nhạt · Quan phục cách tân cổ đứng · Thẳng thon gọn",
+        "diem_dau": 0
+    },
+    {
+        "so": 19,
+        "ma": "hac_dieu_lang",
+        "ten": "Hắc Diệu Lăng",
+        "anh": "assets/klo/klo_npc_19_hac_dieu_lang.jpg",
+        "video": "assets/klo/klo_vid_19",
+        "chung_toc": "Nhân tộc (Châu Âu)",
+        "tinh_cach": "Tinh nghịch, thích cá cược",
+        "trang_phuc": "Đen nhám & đỏ đô · Corset cổ điển & váy dài · Đồng hồ cát rõ nét",
+        "diem_dau": 0
+    },
+    {
+        "so": 20,
+        "ma": "zara",
+        "ten": "Zara Sa Mạc",
+        "anh": "assets/klo/klo_npc_20_zara.jpg",
+        "video": "assets/klo/klo_vid_20",
+        "chung_toc": "Nhân tộc (Châu Phi)",
+        "tinh_cach": "Trầm tư, quyến rũ ngầm",
+        "trang_phuc": "Xanh coban & vàng kim · Lụa mỏng phối khăn đầu · Cao cân đối",
+        "diem_dau": 0
+    },
+    {
+        "so": 21,
+        "ma": "bich_hai_dao",
+        "ten": "Bích Hải Dao",
+        "anh": "assets/klo/klo_npc_21_bich_hai_dao.jpg",
+        "video": "assets/klo/klo_vid_21",
+        "chung_toc": "Long tộc (Hải long)",
+        "tinh_cach": "Tự do, bay bổng",
+        "trang_phuc": "Xanh dương thẫm & trắng · Váy lụa khoét lưng vừa phải · Uyển chuyển mềm mại",
+        "diem_dau": 0
+    },
+    {
+        "so": 22,
+        "ma": "bang_lien_hoa",
+        "ten": "Băng Liên Hoa",
+        "anh": "assets/klo/klo_npc_22_bang_lien_hoa.jpg",
+        "video": "assets/klo/klo_vid_22",
+        "chung_toc": "Ma tộc (Băng ma)",
+        "tinh_cach": "Khép kín, ít cười",
+        "trang_phuc": "Xanh lam băng & tím nhạt · Lụa dài cổ chữ V thanh lịch · Cao gầy thanh thoát",
+        "diem_dau": 0
+    },
+    {
+        "so": 23,
+        "ma": "tuyet_hac_nghi",
+        "ten": "Tuyết Hạc Nghi",
+        "anh": "assets/klo/klo_npc_23_tuyet_hac_nghi.jpg",
+        "video": "assets/klo/klo_vid_23",
+        "chung_toc": "Hạc tộc",
+        "tinh_cach": "Thanh tao, thích pha trà đọc sách",
+        "trang_phuc": "Trắng ngọc & đen mực · Áo đối khâm thêu cánh hạc kín đáo · Nhỏ nhắn nhưng trưởng thành",
+        "diem_dau": 0
+    },
+    {
+        "so": 24,
+        "ma": "lam_vu_phi",
+        "ten": "Lâm Vũ Phi",
+        "anh": "assets/klo/klo_npc_24_lam_vu_phi.jpg",
+        "video": "assets/klo/klo_vid_24",
+        "chung_toc": "Ngân Lang tộc",
+        "tinh_cach": "Lanh lợi, hay trêu người",
+        "trang_phuc": "Xám bạc & xanh ngọc đậm · Áo ngắn cổ chéo kèm đai lụa · Săn chắc nhanh nhẹn",
+        "diem_dau": 0
+    },
+    {
+        "so": 25,
+        "ma": "thuong_lan_da",
+        "ten": "Thương Lan Dạ",
+        "anh": "assets/klo/klo_npc_25_thuong_lan_da.jpg",
+        "video": "assets/klo/klo_vid_25",
+        "chung_toc": "Yêu tộc (Ngọc Giao)",
+        "tinh_cach": "Trầm tĩnh, từng trải, giọng ấm",
+        "trang_phuc": "Xanh lam thẫm & vàng nhạt · Đầm lụa dài xẻ tà chừng mực · Đĩnh đạc trưởng thành",
+        "diem_dau": 0
+    }
+]
+
+
+KLO_BAC_THIEN_CAM = [
+    {"ma": "khach_la", "ten": "Khách lạ", "tu": 0, "den": 24},
+    {"ma": "quen_mat", "ten": "Quen mặt", "tu": 25, "den": 49},
+    {"ma": "tri_ky", "ten": "Tri kỷ", "tu": 50, "den": 79},
+    {"ma": "hong_nhan", "ten": "Hồng nhan", "tu": 80, "den": 100},
+]
+
+KLO_HANH_DONG = [
+    {"ma": "doi_am", "ten": "Đối ẩm", "diem": 6, "gia_hdb": 0,
+     "mo_ta": "Một chén trà nóng, vài câu chuyện không vội."},
+    {"ma": "tram_ngoc", "ten": "Trâm ngọc", "diem": 14, "gia_hdb": 0,
+     "mo_ta": "Cài lên tóc nàng một cành ngọc nhỏ."},
+    {"ma": "dai_lua", "ten": "Dải lụa gấm", "diem": 24, "gia_hdb": 0,
+     "mo_ta": "Một dải gấm thêu hoa, màu đã chọn theo ý nàng."},
+    {"ma": "dem_rieng", "ten": "Đêm riêng", "diem": 25, "gia_hdb": 1,
+     "mo_ta": "Một đêm chỉ có hai người — màn khép, ánh nến mờ."},
+]
+
+def klo_npc(ma: str) -> dict | None:
+    return next((n for n in KLO_NPC if n["ma"] == ma), None)
+
+
+def klo_hanh_dong(ma: str) -> dict | None:
+    return next((h for h in KLO_HANH_DONG if h["ma"] == ma), None)
+
+
+def klo_moi() -> dict:
+    return {"thien_cam": {n["ma"]: int(n["diem_dau"]) for n in KLO_NPC}, "da_gap": []}
+
+
+def klo_dam_bao(state: dict) -> dict:
+    """Chuẩn hoá sổ thiện cảm; bản lưu cũ thiếu khu này vẫn mở được."""
+    kl = state.get("khoai_lac")
+    if not isinstance(kl, dict):
+        kl = {}
+        state["khoai_lac"] = kl
+    tc = kl.get("thien_cam")
+    if not isinstance(tc, dict):
+        tc = {}
+        kl["thien_cam"] = tc
+    for n in KLO_NPC:
+        try:
+            v = int(tc.get(n["ma"], n["diem_dau"]))
+        except (TypeError, ValueError):
+            v = int(n["diem_dau"])
+        tc[n["ma"]] = max(0, min(100, v))
+    hop_le = {n["ma"] for n in KLO_NPC}
+    for ma in list(tc):
+        if ma not in hop_le:
+            del tc[ma]
+    if not isinstance(kl.get("da_gap"), list):
+        kl["da_gap"] = []
+    return kl
+
+
+def klo_thien_cam(state: dict, ma: str) -> int:
+    return int(klo_dam_bao(state)["thien_cam"].get(ma, 0))
+
+
+def klo_bac(diem: int) -> dict:
+    d = max(0, min(100, int(diem or 0)))
+    for b in KLO_BAC_THIEN_CAM:
+        if b["tu"] <= d <= b["den"]:
+            return dict(b)
+    return dict(KLO_BAC_THIEN_CAM[-1])
+
+
+def _klo_hdb(state: dict) -> int:
+    return sum(int(v.get("so") or 0) for v in state.get("tui_do") or []
+               if v.get("ten") == "Hồng Đức Nguyên Bảo")
+
+
+def _klo_tru_hdb(state: dict, so: int = 1) -> bool:
+    con = so
+    for v in state.get("tui_do") or []:
+        if con <= 0:
+            break
+        if v.get("ten") != "Hồng Đức Nguyên Bảo":
+            continue
+        co = int(v.get("so") or 0)
+        lay = min(co, con)
+        v["so"] = co - lay
+        con -= lay
+    if con > 0:
+        return False
+    state["tui_do"] = [v for v in state.get("tui_do") or [] if int(v.get("so") or 0) > 0]
+    return True
+
+
+def klo_tang(state: dict, ma: str, hanh_dong: str) -> dict:
+    """Tăng thiện cảm; đêm riêng trừ 1 Hồng Đức Nguyên Bảo. Không đụng tu vi/cốt truyện."""
+    n = klo_npc(ma)
+    if n is None:
+        return {"ok": False, "loi": "Giai nhân không có trong Di Hồng Viện"}
+    h = klo_hanh_dong(hanh_dong)
+    if h is None:
+        return {"ok": False, "loi": "Hành động không có trong Di Hồng Viện"}
+    kl = klo_dam_bao(state)
+    cu = int(kl["thien_cam"].get(ma, n["diem_dau"]))
+    if cu >= 100:
+        return {"ok": False, "loi": f"{n['ten']} đã đạt Hồng nhan 100/100"}
+    if h.get("gia_hdb") and not _klo_tru_hdb(state, int(h["gia_hdb"])):
+        return {"ok": False, "loi": f"Cần {h['gia_hdb']} Hồng Đức Nguyên Bảo"}
+    moi = min(100, cu + int(h["diem"]))
+    kl["thien_cam"][ma] = moi
+    if ma not in kl["da_gap"]:
+        kl["da_gap"].append(ma)
+    return {"ok": True, "npc": dict(n), "hanh_dong": dict(h), "truoc": cu,
+            "diem": moi, "them": moi - cu, "bac": klo_bac(moi), "hdb_con": _klo_hdb(state)}
+
+
 KLO_MEDIA = [
     {
         "ma": "thanh_am_quan",
@@ -1218,32 +1608,10 @@ KLO_MEDIA = [
         "ma": "di_hong_vien",
         "ten": "Di Hồng Viện",
         "icon": "👩🏻‍❤️‍💋‍👩🏼",
-        "mo_ta": "Hành lang đêm, ba giai nhân và những bí mật riêng.",
+        "mo_ta": "Hành lang đèn lồng, 25 giai nhân và những bí mật riêng.",
         "anh_nen": "assets/klo/klo_bg_di_hong_vien.jpg",
         "video": "assets/klo/klo_vid_di_hong_vien",
-        "npc": [
-            {
-                "ma": "lieu_nhu_yen",
-                "ten": "Liễu Như Yên",
-                "mo_ta": "Dịu dàng · Cầm kỳ thi họa",
-                "anh": "assets/klo/klo_npc_lieu_nhu_yen.jpg",
-                "video": "assets/klo/klo_vid_lieu_nhu_yen",
-            },
-            {
-                "ma": "hong_diep",
-                "ten": "Hồng Điệp",
-                "mo_ta": "Sắc sảo · Hay trêu ghẹo",
-                "anh": "assets/klo/klo_npc_hong_diep.jpg",
-                "video": "assets/klo/klo_vid_hong_diep",
-            },
-            {
-                "ma": "bach_lanh_suong",
-                "ten": "Bạch Lãnh Sương",
-                "mo_ta": "Kiêu kỳ · Bí ẩn",
-                "anh": "assets/klo/klo_npc_bach_lanh_suong.jpg",
-                "video": "assets/klo/klo_vid_bach_lanh_suong",
-            },
-        ],
+        "npc": KLO_NPC,
     },
 ]
 
@@ -3403,6 +3771,7 @@ def trang_thai_moi(ten_nhan_vat: str, xuat_than: str = "", nhom: str = "") -> di
         "co_su_kien": [],
         "npc": {},
         "nhat_ky": [],
+        "khoai_lac": klo_moi(),
         "tu_luyen": tl_moi(),
         "trong_dong": False,
         "mo_tu_luyen": False,

@@ -30,6 +30,12 @@ FRAMING_NPC = (
     "upper-right quadrant, cropped by the bottom edge at waist level — no hands, no feet, no "
     "floor. The left side stays quieter and less detailed for interface text."
 )
+ADULT_RULE = (
+    "ADULT CHARACTER RULE: every woman is a mature adult (25+), with natural adult facial "
+    "proportions, adult bone structure and a fully developed figure. No childlike or teenage "
+    "features, no chibi, no moe proportions, no school-uniform look, no 3D render, no glossy "
+    "anime cel shading. Tasteful, elegant, non-explicit."
+)
 
 _BODY = {
     "thanh_am_quan": (
@@ -50,42 +56,42 @@ _BODY = {
     ),
     "di_hong_vien": (
         "A secluded moonlit corridor of an elegant pleasure house in an ancient eastern fantasy "
-        "town. Carved wooden lattice, gauze curtains stirring in the night air, red lanterns, a "
-        "small courtyard garden with plum blossoms and a stone path, deep indigo shadows and warm "
-        "lantern glow. No people. Foreground: worn stone and a fallen blossom. Middle ground: the "
-        "corridor and curtains. Background: moonlit garden and soft mist. Quiet, alluring, full of "
-        "secrets."
+        "town. Carved wooden lattice, rows of warm red lanterns, gauze curtains stirring in the "
+        "night air, a small courtyard garden with plum blossoms and a stone path, deep indigo "
+        "shadows and warm lantern glow. No people. Foreground: worn stone and a fallen blossom. "
+        "Middle ground: the lantern-lit corridor and curtains. Background: moonlit garden and soft "
+        "mist. Quiet, alluring, full of secrets."
     ),
 }
 
+# Một câu tiếng Anh cho từng giai nhân: giữ đúng giống người, tính cách, trang phục và
+# vóc dáng trong bảng bàn giao. Không thêm chi tiết nhạy cảm.
 _NPC = {
-    "lieu_nhu_yen": (
-        "Portrait of Liễu Như Yên, a gentle and refined performer of an eastern fantasy pleasure "
-        "house. Soft oval face, warm almond eyes with a calm tender gaze, a faint gentle smile, "
-        "long dark hair partly pinned with a pale jade hairpin and a few loose strands framing her "
-        "cheek. She wears layered ivory and soft-green silk robes with subtle embroidered plum "
-        "branches, a light gauze shawl over her arms; one hand rests on a guqin string, the other "
-        "holds a folded fan. Poetic, graceful, a scholar's elegance. Background: dark teal shadow "
-        "and warm lantern bokeh."
-    ),
-    "hong_diep": (
-        "Portrait of Hồng Điệp, a sharp and teasing performer of an eastern fantasy pleasure "
-        "house. Heart-shaped face, bright fox-like eyes with a playful knowing glint, one raised "
-        "brow and a small confident smirk. Long black hair swept up with a red butterfly hairpin, "
-        "a few loose strands falling across her cheek. She wears deep crimson and warm rose silk "
-        "robes with fine gold thread, a translucent outer layer slipping from one shoulder; she "
-        "holds a half-open folding fan near her lips. Bold, flirtatious, quick-witted. Background: "
-        "red lantern glow and dark carved wood."
-    ),
-    "bach_lanh_suong": (
-        "Portrait of Bạch Lãnh Sương, a proud and mysterious performer of an eastern fantasy "
-        "pleasure house. Pale, fine-boned face, narrow cool eyes with a distant unreadable gaze, "
-        "lips set in a faint neutral line. Long silver-white hair partly pinned with a carved "
-        "frost-pattern hairpin, a few strands drifting as if in cold air. She wears layered "
-        "white and ice-blue silk robes with silver embroidery, a thin gauze veil over her "
-        "shoulders; one hand holds a closed fan. Elegant, cold, untouchable. Background: pale "
-        "blue mist and deep indigo shadow."
-    ),
+    "lieu_nhu_yen": "Liễu Như Yên, a gentle refined performer, soft oval face, warm almond eyes, calm tender smile, long dark hair with a pale jade hairpin, layered ivory and soft-pink Hanfu with wide sleeves, slender and graceful, holding a folded fan.",
+    "hong_diep": "Hồng Điệp, a sharp teasing performer, heart-shaped face, bright fox-like eyes, one raised brow and a confident smirk, long black hair with a red butterfly hairpin, deep cinnabar-red and amber-gold silk with a lightly slit skirt, balanced graceful figure, holding a half-open fan.",
+    "bach_lanh_suong": "Bạch Lãnh Sương, a proud mysterious performer, pale fine-boned face, narrow cool eyes, lips in a faint neutral line, long silver-white hair with a carved frost hairpin, layered snow-white and ice-blue silk with a thin gauze shawl, tall slender and cold.",
+    "elena": "Elena Vạn Hoa, a confident European noblewoman, warm ivory skin, wavy chestnut hair, direct intelligent gaze, navy-blue and bronze-gold court gown with a modest off-shoulder neckline, tall full figure, elegant and opinionated.",
+    "amara": "Amara Nguyệt Ảnh, a warm open African woman, deep brown skin, braided dark hair with gold ornaments, saffron-yellow and copper-brown silk wrapped over one shoulder with bare arms, athletic toned build, relaxed confident smile.",
+    "ngao_thanh_lam": "Ngao Thanh Lam, a regal dragon-clan woman, emerald-green eyes, long dark hair with silver ornaments, high-collared dragon-scale ceremonial robe in emerald and silver, tall stately build, calm commanding presence.",
+    "ho_bach_vu": "Hổ Bạch Vũ, a direct righteous tiger-clan woman, amber eyes, black-and-white tiger-stripe markings on hair and skin, short practical silk armor in earth-orange and black, athletic strong build, honest fearless expression.",
+    "ho_cam_tu": "Hồ Cẩm Tú, a clever alluring fox-spirit woman, fox-like amber eyes, plum-purple and soft-pink layered gauze robe over a fitted silk dress, hourglass figure, subtle fox ears and a hint of a tail, knowing smile.",
+    "xa_mac_ngan": "Xà Mặc Ngân, a quiet unpredictable snake-spirit woman, narrow green eyes, sleek black hair, deep black and dark-green high-collared cheongsam with a modest side slit, long soft slender figure, unreadable calm.",
+    "phuong_xich_tieu": "Phượng Xích Tiêu, a passionate proud phoenix-clan woman, fiery eyes, red and gold feather-embroidered dance robe with bare shoulders, tall elegant figure, proud lifted chin.",
+    "huyen_tinh_nhi": "Huyền Tịnh Nhi, a patient steady turtle-clan woman, calm round face, moss-green and amber-brown long robe with a round collar, soft rounded dignified figure, gentle patient gaze.",
+    "ky_lan_chieu_duong": "Kỳ Lân Chiêu Dương, a straightforward gentle qilin-clan woman, serene eyes, cream-gold and jade-white silk robe embroidered with cloud patterns, slender balanced figure, quiet integrity.",
+    "ma_huyen_da": "Ma Huyền Dạ, a cold challenging demon-clan woman, sharp features, dark purple and deep red robe with slashed shoulders and a leather belt, tall sharp figure, cool daring gaze.",
+    "moc_thanh_dao": "Mộc Thanh Đào, a kind approachable peach-tree spirit woman, soft eyes, peach-pink and fresh-green layered gauze floral dress, delicate slender figure, warm gentle smile.",
+    "tung_bach_diep": "Tùng Bách Diệp, a calm listening ancient-tree spirit woman, quiet gaze, dark wood-brown and pine-green raw-silk robe embroidered with old leaves, tall steady figure, grounded patience.",
+    "da_xoa_le_quyen": "Dạ Xoa Lệ Quyên, a strong hot-tempered yaksha woman, fierce eyes, wine-red and ash-grey modernized battle dress with bare shoulders, muscular athletic build, bold aggressive stance.",
+    "quy_u_cam": "Quỷ U Cẩm, a deep melancholic ghost-clan woman, sorrowful eyes, silver-grey and dark indigo long silk robe trailing to the floor, frail slender figure, quiet sadness.",
+    "cuong_thi_to_tam": "Cương Thi Tố Tâm, a taciturn tough jiangshi woman, stone-blue and pale-gold high-collared modernized official robe, straight slender figure, still expression, reserved strength.",
+    "hac_dieu_lang": "Hắc Diệu Lăng, a playful European gambler woman, dark hair, mischievous eyes, matte-black and deep-red classic corset and long skirt, clear hourglass figure, teasing smile.",
+    "zara": "Zara Sa Mạc, a thoughtful quietly alluring African woman, dark skin, cobalt-blue and gold silk with a headscarf, tall balanced figure, calm magnetic gaze.",
+    "bich_hai_dao": "Bích Hải Dao, a free soaring sea-dragon woman, deep blue eyes, dark ocean-blue and white silk dress with a modest open back, flowing graceful figure, wind-swept hair.",
+    "bang_lien_hoa": "Băng Liên Hoa, a closed unsmiling ice-demon woman, pale blue eyes, ice-blue and pale-purple long robe with a V neckline, tall thin graceful figure, cold reserve.",
+    "tuyet_hac_nghi": "Tuyết Hạc Nghi, a refined crane-clan woman, serene eyes, jade-white and ink-black crossed-collar robe embroidered with crane wings, petite but clearly adult figure, elegant calm.",
+    "lam_vu_phi": "Lâm Vũ Phi, a clever playful silver-wolf woman, silver-grey hair, teasing eyes, grey-silver and deep-jade short crossed-collar robe with a silk belt, athletic agile build, quick grin.",
+    "thuong_lan_da": "Thương Lan Dạ, a calm experienced jade-dragon woman, warm eyes, deep blue and pale-gold long silk dress with a modest side slit, poised mature figure, quiet warm voice.",
 }
 
 
@@ -98,14 +104,14 @@ def prompt_nen(khu: dict) -> str:
 
 
 def prompt_npc(npc: dict) -> str:
-    return _prompt(_NPC[npc["ma"]], FRAMING_NPC)
+    return _prompt(_NPC[npc["ma"]], FRAMING_NPC) + " " + ADULT_RULE
 
 
 def build_gop_prompt(khu: dict) -> str:
     """Prompt gộp cả khu: một khối style, các ảnh đánh số."""
     ds = [("9:16 dọc (1080×1920)", khu["anh_nen"], _BODY[khu["ma"]], FRAMING_NEN)]
     for npc in khu.get("npc", []):
-        ds.append(("3:4 dọc (900×1200)", npc["anh"], _NPC[npc["ma"]], FRAMING_NPC))
+        ds.append(("3:4 dọc (900×1200)", npc["anh"], _NPC[npc["ma"]], FRAMING_NPC + " " + ADULT_RULE))
     so = "1 image" if len(ds) == 1 else f"{len(ds)} images"
     dong = [
         f'TASK: Create {so} for the "Khoái Lạc Oa" area of the Vietnamese cultivation '
