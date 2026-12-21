@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """Dựng Xưởng VIDEO tĩnh cho GitHub Pages: docs/xuong-video/index.html.
 
-Song song với Xưởng ảnh (tools/xuong/build_xuong.py), nhưng dành cho trailer intro:
-  · prompt TỔNG (14 ảnh, dán 1 lần)
-  · prompt theo PHẦN (mở / tiên giới / sức mạnh / mất mát / kết)
-  · prompt từng CẢNH, kèm timecode, chuyển động camera, chữ trên hình
-  · prompt NHẠC
-  · bảng dựng CapCut + thông số xuất file
-  · mục riêng Khoái Lạc Oa (media ảnh/video, tách khỏi 14 cảnh trailer)
+Trang chỉ còn mục **Khoái Lạc Oa 🔞**:
+  · 3 khu: Thanh Âm quán, Đổ phường, Di Hồng Viện
+  · 3 ảnh nền 9:16 + 25 chân dung 3:4 + 25 slot video chờ
+  · prompt ảnh lấy từ `tools/xuong/xuong_khoai_lac.py` (SHARED ART STYLE mới nhất)
+
+Bản trailer cũ (14 cảnh) đã lưu ở `tools/luu-tru/xuong-video-trailer/`.
 
 Chạy: python3 tools/xuong/build_xuong_video.py
 """
@@ -18,129 +17,14 @@ import html as H
 import os
 import sys
 
-import sys as _sys, pathlib as _pathlib
-_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parent.parent.parent / "game"))
-from tai_san import co_gi, duong as duong_tai_san  # gốc tài nguyên nặng
-
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+sys.path.insert(0, os.path.join(ROOT, "tools", "xuong"))
 
-import xuong_video as V  # noqa: E402
 import xuong_khoai_lac as K  # noqa: E402
 
-REPO = "huuducbkb/game-hong-duc-lam"
 OUT = os.path.join(ROOT, "docs", "xuong-video", "index.html")
-XEM_TRUOC = os.path.join(ROOT, "docs", "assets", "video", "xem-truoc.mp4")
-INTRO_MP4 = os.path.join(ROOT, "docs", "assets", "video", "intro.mp4")
-
-
-def _o_gui(c: dict) -> str:
-    """Ô chọn ảnh trailer: tự nén rồi gửi lên nhánh tạm, bot đưa vào docs/assets/video/."""
-    k = c["key"]
-    return f"""
-  <div class="gui-o" data-key="{k}" data-file="{c['file']}">
-    <label class="gui-dan" for="f-{k}">
-      <input class="gui-file" type="file" id="f-{k}" accept="image/*"
-             data-key="{k}" data-file="{c['file']}">
-      <span class="gui-nhac">📤 Chạm để chọn ảnh — tự nén và gửi</span>
-    </label>
-    <div class="gui-hang">
-      <button class="gui-kt" type="button" data-kiem
-              title="Xem ảnh đã lên trang chưa — không cần tải lại">🔄 Kiểm tra</button>
-    </div>
-    <div class="gui-tt" hidden></div>
-    <img class="gui-game" alt="" hidden>
-  </div>"""
-
-def _the_canh(c: dict) -> str:
-    moc = V.moc_thoi_gian()[c["key"]]
-    co = V.da_co(c)
-    sid = "c-" + c["key"]
-    tid = sid + "-t"
-    aid = sid + "-a"
-    nhan = ("<span class='badge chac'>✅ đã có</span>" if co
-            else "<span class='badge thieu'>⬜ còn thiếu</span>")
-    anh = (f'<img class="xem" src="{duong_tai_san("video/" + c["file"])}" alt="" loading="lazy">'
-           if co else "")
-    chu = (f'<div class="chu"><span class="k">chữ trên hình</span> {H.escape(c["chu"])}</div>'
-           if c.get("chu") else '<div class="chu"><span class="k">chữ trên hình</span> —</div>')
-    return f"""
-<article class="canh{' done' if co else ''}" id="{sid}">
-  <header>
-    <span class="so">{moc['bat_dau']}–{moc['ket_thuc']}</span>
-    <b>{H.escape(c['ten'])}</b>
-    {nhan}
-    <span class="ratio">{c['giay']}s</span>
-  </header>
-  <div class="meta">
-    <div><span class="k">mã</span> <code>{c['key']}</code></div>
-    <div><span class="k">lưu là</span> <code>{c['file']}</code></div>
-    <div><span class="k">camera</span> {H.escape(c['chuyen_dong'])}</div>
-    <div><span class="k">chuyển cảnh</span> {H.escape(c['chuyen_canh'])}</div>
-  </div>
-  {chu}
-  {anh}
-  <textarea readonly rows="6" id="{tid}">{H.escape(V.prompt_canh(c))}</textarea>
-  <div class="row">
-    <button class="cp" onclick="cpText('{tid}', this)">📋 Copy prompt ảnh</button>
-    <button class="dl" onclick="taiTxt('{tid}', '{c['key']}.txt')">⬇️ .txt</button>
-  </div>
-  <details class="phu">
-    <summary>🎬 Prompt chuyển động (nếu bạn dùng công cụ ảnh → video)</summary>
-    <textarea readonly rows="4" id="{aid}">{H.escape(V.prompt_am_thanh(c))}</textarea>
-    <div class="row">
-      <button class="cp" onclick="cpText('{aid}', this)">📋 Copy prompt chuyển động</button>
-    </div>
-  </details>
-  {_o_gui(c)}
-</article>"""
-
-
-def _the_phan(p: dict) -> str:
-    ds = V.canh_cua_phan(p["ma"])
-    con = sum(1 for c in ds if not V.da_co(c))
-    pid = "phan-" + p["ma"]
-    tid = pid + "-t"
-    return f"""
-<section class="phan" id="{pid}">
-  <h2>{p['icon']} {H.escape(p['ten'])}
-    <span class="dem">{len(ds) - con}/{len(ds)} đã có</span></h2>
-  <p class="mota">{H.escape(p['mota'])}</p>
-  <label class="dl big" for="f-phan-{p['ma']}" style="display:inline-block;cursor:pointer;position:relative">
-    <input class="gui-file" type="file" multiple id="f-phan-{p['ma']}"
-           data-nhom="{p['ma']}" data-keys="{','.join(c['key'] for c in ds)}" accept="image/*">
-    📤 Gửi ảnh cho CẢ PHẦN này ({len(ds)} ảnh)</label>
-  <details class="gop-phan">
-    <summary>📦 Prompt vẽ TOÀN BỘ phần này ({len(ds)} ảnh) — dán 1 lần cho cả phần</summary>
-    <textarea readonly rows="10" id="{tid}">{H.escape(V.build_gop_prompt_phan(p['ma']))}</textarea>
-    <div class="row">
-      <button class="cp" onclick="cpText('{tid}', this)">📋 Copy prompt toàn phần</button>
-      <button class="dl" onclick="taiTxt('{tid}', '{p['ma']}.txt')">⬇️ .txt</button>
-    </div>
-  </details>
-  <div class="ds-anh">{"".join(_the_canh(c) for c in ds)}</div>
-</section>"""
-
-
-def _bang_canh() -> str:
-    hang = []
-    for c in V.CANH_VIDEO:
-        m = V.moc_thoi_gian()[c["key"]]
-        hang.append(
-            f"<tr><td>{m['bat_dau']}–{m['ket_thuc']}</td><td>{c['giay']}s</td>"
-            f"<td><a href='#c-{c['key']}'>{H.escape(c['ten'])}</a></td>"
-            f"<td class='muted'>{H.escape(c['chuyen_dong'])}</td></tr>")
-    return ("<table><thead><tr><th>thời gian</th><th>dài</th><th>cảnh</th>"
-            "<th>camera</th></tr></thead><tbody>" + "".join(hang) + "</tbody></table>")
-
-
-def _bang_nhac() -> str:
-    return ("<table><thead><tr><th>mốc</th><th>làm gì</th></tr></thead><tbody>"
-            + "".join(f"<tr><td><code>{H.escape(a)}</code></td><td>{H.escape(b)}</td></tr>"
-                      for a, b, _en in V.GOI_Y_NHAC)
-            + "</tbody></table>")
-
 
 def _klo_nhan(co_anh: bool, co_video: bool) -> str:
     a = ("<span class='badge chac'>✅ Đã có ảnh</span>" if co_anh
@@ -235,7 +119,7 @@ def _khoai_lac_oa() -> str:
     return f"""
 <section class="phan klo" id="phan-khoai-lac-oa">
   <h2>🔞 Khoái Lạc Oa <span class="dem">3 khu · 25 giai nhân · media riêng</span></h2>
-  <p class="mota">Khu media riêng cho <b>Khoái Lạc Oa 🔞</b> — <b>không trộn</b> với 14 cảnh trailer.
+  <p class="mota">Khu media riêng cho <b>Khoái Lạc Oa 🔞</b>.
   Ảnh nền 9:16, chân dung 3:4, video chờ 9:16/3:4. Ảnh/video chưa có thì hiện placeholder gọn,
   không vỡ bố cục. Gắn file thật vào <code>docs/assets/klo/</code> đúng tên bên dưới.</p>
   <div class="klo-note">Prompt ảnh trong khu này dùng đúng khối <b>SHARED ART STYLE 2D eastern fantasy</b>
@@ -247,121 +131,21 @@ def _khoai_lac_oa() -> str:
 </section>"""
 
 
+
 def _muc_luc() -> str:
-    dong = []
-    for p in V.PHAN_VIDEO:
-        con = " · ".join(
-            f'<a href="#c-{c["key"]}">{H.escape(c["ten"])}</a>'
-            for c in V.canh_cua_phan(p["ma"]))
-        dong.append(f"""
-<div class="ml-phan">
-  <a class="ml-ten" href="#phan-{p['ma']}">{p['icon']} {H.escape(p['ten'])}</a>
-  <div class="ml-con">{con}</div>
-</div>""")
-    klo = " · ".join(
+    dong = " · ".join(
         f'<a href="#klo-{k["ma"]}">{k["icon"]} {H.escape(k["ten"])}</a>' for k in K.KHU)
-    dong.append(f"""
+    return f"""
 <div class="ml-phan">
   <a class="ml-ten" href="#phan-khoai-lac-oa">🔞 Khoái Lạc Oa — media riêng</a>
-  <div class="ml-con">{klo}</div>
-</div>""")
-    return "\n".join(dong)
+  <div class="ml-con">{dong}</div>
+</div>"""
 
-
-def _con_thieu() -> str:
-    thieu = [c for c in V.CANH_VIDEO if not V.da_co(c)]
-    if not thieu:
-        return "<p class='ok'>🎉 Đủ 14 ảnh — dựng video được rồi!</p>"
-    hang = "".join(
-        f"<tr><td>{V.moc_thoi_gian()[c['key']]['bat_dau']}</td>"
-        f"<td><code>{c['key']}</code></td><td>{H.escape(c['ten'])}</td>"
-        f"<td class='muted'><code>{c['file']}</code></td></tr>" for c in thieu)
-    return ("<table><thead><tr><th>mốc</th><th>mã</th><th>cảnh</th><th>lưu là</th></tr></thead>"
-            f"<tbody>{hang}</tbody></table>")
-
-
-def _xem_truoc() -> str:
-    """Khối xem trước: video dựng tự động từ 14 ảnh — có trên kho là hiện.
-
-    Không kiểm mỗi đĩa: từ bản chuyển kho, `docs/assets/video/` trong git rỗng.
-    """
-    if not co_gi("video/xem-truoc.mp4"):
-        return ""
-    if not all(V.da_co(c) for c in V.CANH_VIDEO):
-        return ""
-    return f"""
-<h2>🎬 Xem trước</h2>
-<div class="card">
-  <p class="mota">Dựng tự động từ <b>14 ảnh</b> theo đúng timecode và chuyển động camera
-  trong bảng bên dưới — <b>{V.mmss(V.tong_giay())}</b>, 720×1280, chưa có nhạc.
-  Đây là bản nháp để bạn duyệt bố cục và nhịp; bản cuối dựng trong CapCut sẽ nét hơn
-  và có nhạc.</p>
-  <video controls playsinline preload="metadata" width="100%"
-         style="border-radius:10px;border:1px solid var(--line);display:block;background:#000">
-    <source src="{duong_tai_san("video/xem-truoc.mp4")}" type="video/mp4">
-    Trình duyệt không phát được video. <a href="{duong_tai_san("video/xem-truoc.mp4")}">Tải về</a>.
-  </video>
-  <div class="row">
-    <a class="dl" href="{duong_tai_san("video/xem-truoc.mp4")}" download>⬇️ Tải video xem trước</a>
-  </div>
-</div>
-"""
-
-
-def _up_video() -> str:
-    """Gửi video intro ngay trên trang: cắt mảnh 8 MB, đẩy lên nhánh tạm."""
-    if os.path.exists(INTRO_MP4):
-        mb = os.path.getsize(INTRO_MP4) / 1024 / 1024
-        hien_tai = (f'<div class="phim-xem"><video controls playsinline preload="metadata" '
-                    f'src="{duong_tai_san("video/intro.mp4")}"></video></div>'
-                    f'<p class="mota">Đang phát bản <b>{mb:.1f} MB</b> ở đầu game. '
-                    f'Chọn video mới để thay.</p>')
-    elif co_gi("video/intro.mp4"):
-        hien_tai = (f'<div class="phim-xem"><video controls playsinline preload="metadata" '
-                    f'src="{duong_tai_san("video/intro.mp4")}"></video></div>'
-                    f'<p class="mota">Đang phát bản trên kho ở đầu game. '
-                    f'Chọn video mới để thay.</p>')
-    else:
-        hien_tai = ('<p class="mota">Chưa có video. Chọn video là game tự phát ở màn '
-                    'giới thiệu.</p>')
-    return f"""
-<h2>🎬 Video intro</h2>
-<div class="card">
-  {hien_tai}
-  <p class="mota">Xuất từ CapCut: <b>MP4 · H.264 · 1080×1920</b>. Chạm ô dưới, chọn video.
-  Trang tự cắt thành mảnh 8 MB rồi đưa lên; bot ghép lại, nén xuống ~14 MB và đưa vào game.
-  Video gốc không nằm trong lịch sử kho.</p>
-  <label class="gui-dan" for="f-video">
-    <input class="gui-file" type="file" id="f-video" accept="video/*">
-    <span class="gui-nhac">📤 Chạm để chọn video — tự cắt mảnh và gửi</span>
-  </label>
-  <div class="thanh" id="video-thanh" hidden><div class="thanh-ruot" id="video-ruot"></div></div>
-  <div class="gui-tt" id="video-tt" hidden></div>
-  <p class="muted" style="font-size:12.5px">Cần token GitHub (mục 🔑 bên dưới).
-  Video tới khoảng 500 MB; bot xử lý vài phút.</p>
-</div>
-"""
 
 def build() -> str:
-    tong = len(V.CANH_VIDEO)
-    co = V.so_da_co()
-    khoi = "".join(_the_phan(p) for p in V.PHAN_VIDEO)
     return (TEMPLATE
-            .replace("__TONG__", str(tong))
-            .replace("__DA_CO__", str(co))
-            .replace("__CON__", str(tong - co))
-            .replace("__GIAY__", str(V.tong_giay()))
-            .replace("__MMSS__", V.mmss(V.tong_giay()))
             .replace("__MUC_LUC__", _muc_luc())
-            .replace("__BANG_CANH__", _bang_canh())
-            .replace("__BANG_NHAC__", _bang_nhac())
-            .replace("__CON_THIEU__", _con_thieu())
-            .replace("__PROMPT_TONG__", H.escape(V.build_gop_prompt_tat_ca()))
-            .replace("__PROMPT_NHAC__", H.escape(V.prompt_nhac()))
-            .replace("__KHOI__", khoi)
-            .replace("__KHOAI_LAC_OA__", _khoai_lac_oa())
-            .replace("__XEM_TRUOC__", _xem_truoc())
-            .replace("__UP_VIDEO__", _up_video()))
+            .replace("__KHOAI_LAC_OA__", _khoai_lac_oa()))
 
 
 TEMPLATE = """<!DOCTYPE html>
@@ -524,79 +308,14 @@ a.gui-gui{display:block;text-align:center;text-decoration:none;padding:10px 14px
 
 <h1>Xưởng video</h1>
 <div id="nhac-cho" class="nhac-cho" hidden></div>
-<p class="muted">Hồng Đức Tu Tiên Lộ · trailer intro <b>__GIAY__ giây</b> (<b>__MMSS__</b>) ·
-<b>__TONG__</b> cảnh · đã có <b>__DA_CO__</b>, còn thiếu <b>__CON__</b>.</p>
+<p class="muted">Hồng Đức Tu Tiên Lộ · <b>Khoái Lạc Oa 🔞</b> · 3 khu · 25 giai nhân · 25 slot video.</p>
 
-__XEM_TRUOC__
-
-__UP_VIDEO__
-
-<h2>⚡ Cách làm</h2>
 <div class="card">
-  <ol class="steps">
-    <li><b>Kết nối GitHub</b> (một lần): dán token ở mục <b>🔑 Kết nối GitHub</b> bên dưới.</li>
-    <li><b>Vẽ ảnh</b>: bấm <b>📋 Copy prompt tổng</b> (một lần cho cả 14 ảnh) hoặc copy
-        prompt từng cảnh. Dán vào AI tạo ảnh. <b>Tỉ lệ bắt buộc 9:16 dọc</b> — không phải 3:4.</li>
-    <li><b>Gửi ảnh</b>: ngay trên mỗi thẻ cảnh có ô <b>📤 Chạm để chọn ảnh</b> —
-        chọn ảnh trong thư viện là trang tự nén rồi gửi lên, <b>không cần đặt tên,
-        không cần mở Issue</b>.</li>
-    <li><b>Dựng trong CapCut</b>: theo bảng thời gian bên dưới — mỗi cảnh đúng số giây,
-        camera theo cột "camera", chuyển cảnh theo cột "chuyển cảnh".</li>
-    <li><b>Xuất file</b>: MP4, H.264, 1080×1920, 30fps, 8–10 Mbps, <b>dưới 15 MB</b>.</li>
-  </ol>
-  <p class="muted" style="font-size:12.5px">Ảnh trailer <b>không dùng chung</b> với ảnh trong game.
-  Ảnh game là thẻ 3:4 chừa chỗ cho chữ; ảnh trailer là khung 9:16 điện ảnh.
-  Cắt ảnh game ra làm trailer sẽ mất bố cục và lộ khung.</p>
-</div>
-
-<h2>📤 Gửi ảnh</h2>
-<div class="card">
-  <p class="mota">Mỗi thẻ cảnh có ô <b>📤 Chạm để chọn ảnh</b>. Chọn ảnh là gửi luôn —
-  trang nén trên máy rồi đưa lên đúng tên file.</p>
-  <p class="mota">Gửi nhiều ảnh: bấm nút <b>📤 Gửi ảnh cho CẢ PHẦN</b> ở đầu mỗi phần,
-  chọn ảnh <b>đúng thứ tự</b> như danh sách mã. Không cần đổi tên ảnh.</p>
-  <p class="muted" style="font-size:12.5px">Ảnh đi qua một nhánh tạm; bot xử lý xong chỉ giữ
-  bản cuối trong <code>docs/assets/video/</code>.</p>
-</div>
-
-<div class="card" id="ket-noi">
-  <p class="mota" style="margin-bottom:6px"><b>🔑 Kết nối GitHub (bắt buộc để gửi)</b> —
-  dán token một lần, dùng chung cho cả Xưởng ảnh, Xưởng âm thanh và Xưởng video trên
-  cùng tên miền này. Quyền cần: <b>Contents = Read and write</b>. Token chỉ lưu trong
-  trình duyệt này, không gửi đi đâu ngoài GitHub.</p>
-  <input id="gh-token" type="password" autocomplete="off" spellcheck="false"
-         placeholder="github_pat_… hoặc ghp_… (quyền: Contents = Read and write)"
-         style="width:100%;font-size:13px;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:#0a1220;color:#dfe7f5">
-  <div class="row" style="margin-top:8px">
-    <button type="button" class="gui-kt" onclick="ghLuuToken()">💾 Lưu &amp; kiểm tra</button>
-    <button type="button" class="gui-kt" onclick="ghQuenToken()">🗑️ Quên token</button>
-    <a class="dl" style="text-decoration:none" target="_blank"
-       href="https://github.com/settings/personal-access-tokens/new?name=xuong-video&amp;description=Video%20intro&amp;contents=write">🔗 Tạo token</a>
-  </div>
-  <div class="gui-tt" id="gh-tt" hidden></div>
-</div>
-
-<h2>🎯 Prompt TỔNG — dán 1 lần, vẽ cả 14 ảnh</h2>
-<div class="card">
-  <p class="mota">Dán nguyên khối này vào AI chat. Nó vẽ lần lượt từng cảnh, đúng thứ tự video.
-  Nếu AI dừng giữa chừng, nhắn <b>"tiếp tục"</b> để lấy phần còn lại.</p>
-  <textarea readonly rows="14" id="tong-t">__PROMPT_TONG__</textarea>
-  <div class="row">
-    <button class="cp" onclick="cpText('tong-t', this)">📋 Copy prompt tổng</button>
-    <button class="dl" onclick="taiTxt('tong-t', 'prompt-tong-trailer.txt')">⬇️ .txt</button>
-  </div>
-</div>
-
-<h2>🎵 Prompt nhạc nền</h2>
-<div class="card">
-  <p class="mota">Mô tả nhạc khớp đúng nhịp 72 giây của trailer. Dùng để tìm nhạc có sẵn
-  hoặc đưa cho công cụ tạo nhạc.</p>
-  <textarea readonly rows="12" id="nhac-t">__PROMPT_NHAC__</textarea>
-  <div class="row">
-    <button class="cp" onclick="cpText('nhac-t', this)">📋 Copy prompt nhạc</button>
-    <button class="dl" onclick="taiTxt('nhac-t', 'prompt-nhac.txt')">⬇️ .txt</button>
-  </div>
-  __BANG_NHAC__
+  <p class="mota">Khu media riêng cho <b>Khoái Lạc Oa</b>. Ảnh nền <b>9:16</b>, chân dung
+  <b>3:4</b>, video chờ <b>9:16/3:4</b>. Thiếu file thì hiện placeholder gọn, không vỡ bố cục.
+  Gắn file thật vào <code>docs/assets/klo/</code> đúng tên bên dưới.</p>
+  <p class="muted" style="font-size:12.5px">Bản trailer cũ (14 cảnh, 72 giây) đã lưu ở
+  <code>tools/luu-tru/xuong-video-trailer/</code>.</p>
 </div>
 
 <h2>🗺️ Mục lục</h2>
@@ -604,34 +323,7 @@ __UP_VIDEO__
 __MUC_LUC__
 </div>
 
-<h2>📋 Bảng dựng — thời gian từng cảnh</h2>
-<div class="card">
-  <p class="mota">Cộng lại đúng <b>__GIAY__ giây</b>. Đây là bảng để dựng trong CapCut.</p>
-  __BANG_CANH__
-</div>
-
-<h2>📥 Ảnh còn thiếu</h2>
-<div class="card">
-  __CON_THIEU__
-</div>
-
-<h2>🎨 Prompt theo phần · từng cảnh</h2>
-<p class="muted" style="font-size:12.5px">Mỗi phần có prompt gộp <b>toàn phần</b>; mỗi cảnh có prompt
-<b>riêng</b> kèm timecode, camera và chữ trên hình.</p>
-__KHOI__
-
 __KHOAI_LAC_OA__
-
-<h2>📌 Ghi chú dựng phim</h2>
-<div class="card">
-  <ul>
-    <li><b>Nhịp</b>: chậm ở 15 giây đầu, bùng ở cảnh tiên giới (0:15), lặng trước tiêu đề (0:56).</li>
-    <li><b>Cắt thẳng</b> ở các chỗ đánh dấu — đừng dùng dissolve hết, sẽ mất lực.</li>
-    <li><b>Ken Burns</b>: mỗi ảnh phóng 105–118% và dịch chậm. Ảnh đứng yên trông như slide.</li>
-    <li><b>Chữ</b>: font serif nét mảnh (Noto Serif, Playfair Display). Cỡ nhỏ, nhiều khoảng trống.</li>
-    <li><b>Bản quyền</b>: cuối video ghi <i>"Đồng nhân lấy bối cảnh Phàm Nhân Tu Tiên."</i></li>
-  </ul>
-</div>
 
 <script src="../assets/tai-san.js"></script>
 <script src="../assets/xuong-gui.js"></script>
@@ -949,11 +641,6 @@ function khoiTaoKiemTra(){
 
 document.addEventListener('DOMContentLoaded',khoiTaoKiemTra);
 </script>
-<a id="cuoi-trang"></a>
-<div class="nav-noi">
-  <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" title="Lên đầu trang" aria-label="Lên đầu trang">⬆︎</a>
-  <a href="#" onclick="window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});return false" title="Xuống cuối trang" aria-label="Xuống cuối trang">⬇︎</a>
-</div>
 </body></html>
 """
 
@@ -961,7 +648,6 @@ document.addEventListener('DOMContentLoaded',khoiTaoKiemTra);
 def build_va_ghi() -> str:
     """Dựng trang và ghi ra đĩa. Trả đường dẫn file."""
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    os.makedirs(V.VIDEO_DIR, exist_ok=True)
     html = "\n".join(line.rstrip() for line in build().splitlines()) + "\n"
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(html)
@@ -971,4 +657,4 @@ def build_va_ghi() -> str:
 if __name__ == "__main__":
     duong_dan = build_va_ghi()
     print(f"Đã dựng {duong_dan}")
-    print(f"  {len(V.CANH_VIDEO)} cảnh · {V.tong_giay()}s · đã có {V.so_da_co()} ảnh")
+    print(f"  {len(K.KHU)} khu · {sum(1 + len(k.get('npc', [])) for k in K.KHU)} ảnh · 25 slot video")

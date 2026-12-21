@@ -6,6 +6,16 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-21 · Dọn Xưởng video chỉ còn Khoái Lạc Oa
+
+- Gỡ khỏi trang 5 nhóm trailer cũ (**Mở — Phàm nhân, Tiên giới, Sức mạnh, Mất mát, Kết**), bảng dựng 72 giây, 14 thẻ cảnh, prompt tổng/nhạc và ghi chú dựng phim.
+- Trang mới chỉ còn **Khoái Lạc Oa 🔞**: 3 khu, 3 nền 9:16, 25 chân dung 3:4, 25 slot video `klo_vid_01…25`; kích thước **158K** (bản cũ **291K**).
+- Lưu bản cũ vào `tools/luu-tru/xuong-video-trailer/`: `index.html`, `build_xuong_video.py`, `xuong_video.py`, `README.md`.
+- Kiểm chéo ảnh trailer: `docs/game/play.html` còn dùng `v14_nen_tieu_de.jpg` (nền màn hình) → **giữ ảnh này**; `intro.mp4` + `intro-poster.jpg` cũng còn dùng. Các `v01–v13` không thấy tham chiếu trong `game/` hoặc `docs/game/`. Trong `docs/xuong-video/` chỉ có `index.html`, không có file ảnh để xoá.
+- `build_xuong_video.py` đã rút gọn, chỉ dựng KLO; vẫn đọc danh mục `tai-san-co-gi.json` và nạp `tai-san.js`. Cập nhật test cũ `video/xem-truoc.mp4` → kiểm trang chỉ còn KLO.
+- Kiểm: engine **358/358**; API **655/0**; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO; `kiem_van_phong` còn 1 lỗi cũ `c1_p03d`.
+- **Chưa push** — chờ commit + CI.
+
 ## 2026-12-21 · Áp gói bàn giao 5 file + rà soát Ch.2–3
 
 - Chép `chuong1.json` từ gói bàn giao đè `game/chapters/chuong1.json`; file gói **thiếu khối `ket`**, đã giữ lại khối `ket` cũ. Đoạn đổi: `c1_p10b` (bản mới). 45/45 đoạn; `ket` còn; md5 `437b7b7e…` khớp `docs/game/du-lieu/chuong1.json` sau `tools/ban-giao/dong_bo_du_lieu.py`.

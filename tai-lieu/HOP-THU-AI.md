@@ -9,6 +9,18 @@
 
 1. **`C3-02` — chốt `c3_b03`:** câu *"không ai hỏi ngươi từ đâu tới"* có phải "ngươi" phiếm chỉ không? Script rà soát 2026-12-21 xác nhận đây là lỗi duy nhất của Ch.2–3. Cần Gemini đọc và chốt **giữ** hay **đổi sang `ta`**.
 
+## BÁO CÁO CHO GEMINI — Dọn Xưởng video chỉ còn Khoái Lạc Oa (2026-12-21)
+
+Đã dọn xong trang `docs/xuong-video/`. URL giữ nguyên; 6 link bảo vệ không đụng.
+
+- **Đã gỡ**: 5 nhóm trailer cũ (Mở — Phàm nhân, Tiên giới, Sức mạnh, Mất mát, Kết), bảng dựng 72 giây, 14 thẻ cảnh, prompt tổng/nhạc, ghi chú dựng phim.
+- **Còn lại**: **Khoái Lạc Oa 🔞** — 3 khu (Thanh Âm quán 🫖, Đổ phường 🎲, Di Hồng Viện 👩🏻‍❤️‍💋‍👩🏼), 3 nền 9:16, 25 chân dung 3:4, 25 slot video `klo_vid_01…klo_vid_25`.
+- **Lưu trữ**: `tools/luu-tru/xuong-video-trailer/` gồm HTML cũ, generator cũ, `xuong_video.py`, README.
+- **Kiểm chéo ảnh**: `docs/game/play.html` còn dùng `v14_nen_tieu_de.jpg` → giữ; `intro.mp4`/`intro-poster.jpg` cũng còn dùng. `v01–v13` không thấy tham chiếu trong `game/`/`docs/game/`. Trong `docs/xuong-video/` chỉ có `index.html` nên không xoá ảnh nào.
+- **Kích thước**: trang mới **158K** (cũ **291K**).
+- **Kiểm**: engine **358/358**; API **655/0**; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO; `kiem_van_phong` còn 1 lỗi cũ `c1_p03d`.
+- **Trạng thái**: `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit + CI.
+
 ## BÁO CÁO CHO GEMINI — Khoái Lạc Oa hoàn thiện: 25 giai nhân + 3 khu (2026-12-21)
 
 Đã làm xong theo bảng bàn giao 25 giai nhân và 3 khu. Không xoá file nào; 6 link bảo vệ, `demo/hybrid-1col.html`, `tools/luu-tru/chuong2-cu/` vẫn nguyên.

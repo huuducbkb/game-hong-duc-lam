@@ -4,6 +4,16 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-19** (đợt 3: hộp thư AI, soi CI đỏ `3603d91`)
 
+## ✅ XONG 2026-12-21 — Dọn Xưởng video chỉ còn Khoái Lạc Oa
+
+- [x] Gỡ 5 nhóm trailer cũ + bảng dựng 72 giây + 14 thẻ cảnh khỏi `docs/xuong-video/index.html`.
+- [x] Chỉ còn KLO: 3 khu, 3 nền 9:16, 25 chân dung 3:4, 25 slot video.
+- [x] Lưu bản cũ vào `tools/luu-tru/xuong-video-trailer/` (HTML + generator + dữ liệu + README).
+- [x] Giữ `v14_nen_tieu_de.jpg` vì `docs/game/play.html` đang dùng; không xoá file ảnh nào.
+- [x] Cập nhật test cũ `video/xem-truoc.mp4` sang kiểm "chỉ còn KLO".
+- [x] Engine 358/358; API 655/0; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0.
+- [ ] Chưa push — chờ commit + CI.
+
 ## ✅ XONG 2026-12-21 — Áp gói bàn giao 5 file + rà soát Ch.2–3
 
 - [x] Chép `chuong1.json` mới; giữ khối `ket` bị thiếu trong file gói; 45/45 đoạn; đồng bộ `docs/game/du-lieu/chuong1.json` (md5 khớp).

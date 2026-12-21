@@ -1723,8 +1723,9 @@ for _ten, _tep, _trong in [("Xưởng ảnh", "tools/xuong/build_xuong.py", "doc
     check(f"{_ten}: trang đã dựng lại theo bản mới",
           "tai-san-co-gi.json" in _trang and "raw.githubusercontent" not in _trang, True)
 _trang_v = open(os.path.join(GOC, "docs/xuong-video/index.html"), encoding="utf-8").read()
-check("Xưởng video: bản xem trước hiện dù tệp chỉ nằm trên kho",
-      "video/xem-truoc.mp4" in _trang_v, True)
+check("Xưởng video: chỉ còn Khoái Lạc Oa, đã gỡ trailer cũ",
+      "video/xem-truoc.mp4" not in _trang_v and "Bảng dựng" not in _trang_v
+      and 'id="phan-khoai-lac-oa"' in _trang_v, True)
 _dm2 = json.load(open(os.path.join(GOC, "docs/assets/tai-san-co-gi.json"), encoding="utf-8"))
 check("danh mục kho có dấu nội dung cho mọi tệp",
       [t for t in _dm2["tep"] if t not in (_dm2.get("bam") or {})], [])
