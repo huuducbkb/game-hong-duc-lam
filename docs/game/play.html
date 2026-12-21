@@ -272,6 +272,20 @@ body{
   background:rgba(255,253,246,.72)}
 .klo-ten{font-family:var(--serif);font-size:14px;font-weight:600;margin-bottom:4px}
 .klo-mo{font-size:11.5px;line-height:1.45;color:var(--ink-faint)}
+.klo-anh{position:relative;width:100%;aspect-ratio:9/16;max-width:220px;margin:8px auto 6px;
+  border:1px solid var(--edge);border-radius:8px;overflow:hidden;
+  background:linear-gradient(160deg,#1c2434,#0d1320)}
+.klo-anh img{width:100%;height:100%;object-fit:cover;display:block}
+.klo-anh [hidden]{display:none!important}
+.klo-anh-cho{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:8px;text-align:center;font-size:10.5px;line-height:1.35;color:var(--ink-faint)}
+.klo-npc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+.klo-npc{min-width:0}
+.klo-npc .klo-anh{aspect-ratio:3/4;max-width:none;margin:0 0 4px}
+.klo-npc-ten{font-size:11.5px;font-weight:600;line-height:1.3}
+.klo-npc-mo{font-size:10px;line-height:1.3;color:var(--ink-faint)}
+.klo-video{margin-top:6px;font-size:10.5px;line-height:1.4;color:var(--ink-faint)}
+.klo-video code{font-size:9.5px}
 .tl-bar{height:7px;border-radius:4px;background:rgba(40,34,26,.13);overflow:hidden;margin-top:6px}
 .tl-bar i{display:block;height:100%;border-radius:4px;background:var(--seal);transition:width .35s}
 .tl-ba-so{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:9px}
@@ -1723,15 +1737,65 @@ body{
     <div class="klo-grid">
       <div class="klo-card">
         <div class="klo-ten">Thanh Âm quán 🫖</div>
-        <div class="klo-mo">Đang chờ thiết kế chi tiết.</div>
+        <div class="klo-mo">Tiệc trà, tiếng đàn và những câu chuyện chỉ nói khi đêm đã khuya.</div>
+        <div class="klo-anh">
+          <img data-klo-anh="../assets/klo/klo_bg_thanh_am_quan.jpg" alt="Thanh Âm quán" loading="lazy"
+               onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="klo-anh-cho" hidden>Ảnh nền 9:16<br>chờ vẽ</span>
+        </div>
+        <div class="klo-video">🎬 Video chờ: <code>klo_vid_thanh_am_quan.mp4/webm</code></div>
       </div>
       <div class="klo-card">
         <div class="klo-ten">Đổ phường 🎲</div>
-        <div class="klo-mo">Nơi bạn làm chủ cuộc chơi — đang chờ thiết kế chi tiết.</div>
+        <div class="klo-mo">Nơi bạn làm chủ cuộc chơi — đỏ đen, cược và vận may.</div>
+        <div class="klo-anh">
+          <img data-klo-anh="../assets/klo/klo_bg_do_phuong.jpg" alt="Đổ phường" loading="lazy"
+               onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="klo-anh-cho" hidden>Ảnh nền 9:16<br>chờ vẽ</span>
+        </div>
+        <div class="klo-video">🎬 Video chờ: <code>klo_vid_do_phuong.mp4/webm</code></div>
       </div>
       <div class="klo-card">
         <div class="klo-ten">Di Hồng Viện 👩🏻‍❤️‍💋‍👩🏼</div>
-        <div class="klo-mo">Đang chờ thiết kế chi tiết.</div>
+        <div class="klo-mo">Hành lang đêm, ba giai nhân và những bí mật riêng.</div>
+        <div class="klo-anh">
+          <img data-klo-anh="../assets/klo/klo_bg_di_hong_vien.jpg" alt="Di Hồng Viện" loading="lazy"
+               onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="klo-anh-cho" hidden>Ảnh nền 9:16<br>chờ vẽ</span>
+        </div>
+        <div class="klo-npc-grid">
+          <div class="klo-npc">
+            <div class="klo-anh">
+              <img data-klo-anh="../assets/klo/klo_npc_lieu_nhu_yen.jpg" alt="Liễu Như Yên" loading="lazy"
+                   onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+              <span class="klo-anh-cho" hidden>Chân dung 3:4<br>chờ vẽ</span>
+            </div>
+            <div class="klo-npc-ten">Liễu Như Yên</div>
+            <div class="klo-npc-mo">Dịu dàng · Cầm kỳ thi họa</div>
+            <div class="klo-video">🎬 <code>klo_vid_lieu_nhu_yen</code></div>
+          </div>
+          <div class="klo-npc">
+            <div class="klo-anh">
+              <img data-klo-anh="../assets/klo/klo_npc_hong_diep.jpg" alt="Hồng Điệp" loading="lazy"
+                   onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+              <span class="klo-anh-cho" hidden>Chân dung 3:4<br>chờ vẽ</span>
+            </div>
+            <div class="klo-npc-ten">Hồng Điệp</div>
+            <div class="klo-npc-mo">Sắc sảo · Hay trêu ghẹo</div>
+            <div class="klo-video">🎬 <code>klo_vid_hong_diep</code></div>
+          </div>
+          <div class="klo-npc">
+            <div class="klo-anh">
+              <img data-klo-anh="../assets/klo/klo_npc_bach_lanh_suong.jpg" alt="Bạch Lãnh Sương" loading="lazy"
+                   onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+              <span class="klo-anh-cho" hidden>Chân dung 3:4<br>chờ vẽ</span>
+            </div>
+            <div class="klo-npc-ten">Bạch Lãnh Sương</div>
+            <div class="klo-npc-mo">Kiêu kỳ · Bí ẩn</div>
+            <div class="klo-video">🎬 <code>klo_vid_bach_lanh_suong</code></div>
+          </div>
+        </div>
+        <div class="klo-video">🎬 Video hành lang chung: <code>klo_vid_di_hong_vien.mp4/webm</code></div>
       </div>
     </div>
     <button class="tl-nut" id="dongPhanThuongAn">Quay lại</button>
@@ -5447,6 +5511,13 @@ gan("#tuVongChoiLai", "onclick", () => {
   try { location.reload(); } catch (e) { location.href = location.href; }
 });
 
+function ptAnNapAnh() {
+  document.querySelectorAll("#phanThuongAn img[data-klo-anh]").forEach(img => {
+    const d = img.dataset.kloAnh;
+    if (d && img.getAttribute("src") !== d) img.src = (typeof taiSan === "function") ? taiSan(d) : d;
+  });
+}
+
 function ptAnMo() {
   if (!st) return;
   const p = Engine.tl_phan_thuong_an(st);
@@ -5456,6 +5527,7 @@ function ptAnMo() {
     .filter(v => v.ten === "Hồng Đức Nguyên Bảo")
     .reduce((tong, v) => tong + (v.so || 0), 0);
   $("#kloNguyenBao").textContent = so;
+  ptAnNapAnh();
   tlDongNganKeo();
   $("#phanThuongAn").classList.add("on");
 }

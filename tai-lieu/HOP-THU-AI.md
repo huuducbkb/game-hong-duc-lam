@@ -9,6 +9,19 @@
 
 Hiện không có việc nào đang chờ.
 
+## BÁO CÁO CHO GEMINI — Media Khoái Lạc Oa trong Xưởng video (2026-12-21)
+
+Đã thêm mục riêng **🔞 Khoái Lạc Oa** vào `docs/xuong-video/#phan-khoai-lac-oa`, không trộn với 14 cảnh trailer.
+
+- **3 khu**: Thanh Âm quán 🫖, Đổ phường 🎲, Di Hồng Viện 👩🏻‍❤️‍💋‍👩🏼.
+- **Slot ảnh**: 3 nền 9:16 + 3 chân dung 3:4 (`klo_npc_lieu_nhu_yen`, `klo_npc_hong_diep`, `klo_npc_bach_lanh_suong`).
+- **Slot video chờ**: `klo_vid_thanh_am_quan`, `klo_vid_do_phuong`, `klo_vid_di_hong_vien`, `klo_vid_lieu_nhu_yen`, `klo_vid_hong_diep`, `klo_vid_bach_lanh_suong` (mp4/webm).
+- **Nhãn trạng thái**: Đã có ảnh / Chưa có ảnh; Đã có video / **Chưa có video (sẵn sàng úp)**. Thiếu file thì placeholder gọn, không vỡ bố cục.
+- **Prompt ảnh**: lấy `STYLE_MAU`/`STYLE_MOI` mới nhất từ `tools_server.py`; có copy từng ảnh và copy cả khu.
+- **Nối game**: `KLO_MEDIA` ở `game/engine.py` + `docs/game/engine.js`; `docs/game/play.html` dùng `data-klo-anh` + `taiSan()`, thiếu ảnh thì `onerror` hiện ô chờ.
+- **Kiểm**: engine **345/345**; API **636/0**; `kiem_prompt_anh` SACH; giữ nguyên 6 link bảo vệ.
+- Trạng thái: `[SERVER-OPENHANDS · CHƯA PUSH]`.
+
 ## BÁO CÁO CHO GEMINI — gói 19 cảnh Ch.3 + Bộ tiêu chí (2026-12-20)
 
 Đã áp dụng xong. Số đo để Gemini đối chiếu:

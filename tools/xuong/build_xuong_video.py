@@ -7,6 +7,7 @@ Song song với Xưởng ảnh (tools/xuong/build_xuong.py), nhưng dành cho tr
   · prompt từng CẢNH, kèm timecode, chuyển động camera, chữ trên hình
   · prompt NHẠC
   · bảng dựng CapCut + thông số xuất file
+  · mục riêng Khoái Lạc Oa (media ảnh/video, tách khỏi 14 cảnh trailer)
 
 Chạy: python3 tools/xuong/build_xuong_video.py
 """
@@ -26,6 +27,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 import xuong_video as V  # noqa: E402
+import xuong_khoai_lac as K  # noqa: E402
 
 REPO = "huuducbkb/game-hong-duc-lam"
 OUT = os.path.join(ROOT, "docs", "xuong-video", "index.html")
@@ -140,6 +142,109 @@ def _bang_nhac() -> str:
             + "</tbody></table>")
 
 
+def _klo_nhan(co_anh: bool, co_video: bool) -> str:
+    a = ("<span class='badge chac'>✅ Đã có ảnh</span>" if co_anh
+         else "<span class='badge thieu'>⬜ Chưa có ảnh</span>")
+    v = ("<span class='badge chac'>✅ Đã có video</span>" if co_video
+         else "<span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span>")
+    return f"<div class='klo-status'>{a}{v}</div>"
+
+
+def _klo_anh(file: str, ti_le: str, cho: str) -> str:
+    co = K.co_anh(file)
+    if co:
+        inner = (f'<img src="{K.duong_anh(file)}" alt="" loading="lazy" '
+                 'onerror="this.hidden=true;this.nextElementSibling.hidden=false">')
+        span = f'<span class="klo-anh-cho" hidden>⬜ Chưa tải được ảnh<br>{H.escape(cho)}</span>'
+    else:
+        inner = ""
+        span = f'<span class="klo-anh-cho">⬜ Chưa có ảnh<br>{H.escape(cho)}</span>'
+    ti_le_css = "9/16" if ti_le.startswith("9:16") else "3/4"
+    return (f'<div class="klo-anh" style="--klo-ti-le:{ti_le_css}">{inner}{span}</div>'
+            f'<div class="klo-file"><code>{H.escape(file)}</code> · {H.escape(ti_le)}</div>')
+
+
+def _klo_video(base: str, ti_le: str) -> str:
+    if K.co_video(base):
+        mp4 = K.duong_video(base, "mp4")
+        webm = K.duong_video(base, "webm")
+        return (f'<video class="klo-video-xem" controls playsinline preload="metadata">'
+                f'<source src="{mp4}" type="video/mp4"><source src="{webm}" type="video/webm">'
+                f'</video><div class="klo-file">Video: <code>{H.escape(base)}.mp4/webm</code> · {H.escape(ti_le)}</div>')
+    return (f'<div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · '
+            f'<code>{H.escape(base)}.mp4/webm</code> · {H.escape(ti_le)}</div>')
+
+
+def _klo_prompt(ma: str, prompt: str, nhan: str) -> str:
+    tid = f"klo-{ma}-t"
+    return f"""
+  <details class="gop-phan">
+    <summary>📋 Copy prompt ảnh — {H.escape(nhan)}</summary>
+    <textarea readonly rows="9" id="{tid}">{H.escape(prompt)}</textarea>
+    <div class="row">
+      <button class="cp" onclick="cpText('{tid}', this)">📋 Copy prompt ảnh</button>
+      <button class="dl" onclick="taiTxt('{tid}', '{tid}.txt')">⬇️ .txt</button>
+    </div>
+  </details>"""
+
+
+def _klo_khu(khu: dict) -> str:
+    ma = khu["ma"]
+    npc_html = ""
+    if khu.get("npc"):
+        the = []
+        for npc in khu["npc"]:
+            nma = npc["ma"]
+            the.append(f"""
+    <div class="klo-npc">
+      {_klo_nhan(K.co_anh(npc['anh']), K.co_video(npc['video']))}
+      {_klo_anh(npc['anh'], '3:4 dọc (900×1200)', 'chân dung')}
+      <div class="klo-npc-ten">{H.escape(npc['ten'])}</div>
+      <div class="klo-npc-mo">{H.escape(npc['mo_ta'])}</div>
+      {_klo_prompt('npc-' + nma, K.prompt_npc(npc), npc['ten'])}
+      {_klo_video(npc['video'], '3:4 dọc')}
+    </div>""")
+        npc_html = ('<h3 class="klo-phu">Chân dung</h3>'
+                    '<div class="klo-npc-grid">' + "".join(the) + "</div>")
+
+    return f"""
+<article class="klo-khu" id="klo-{ma}">
+  <header>
+    <b>{khu['icon']} {H.escape(khu['ten'])}</b>
+    <span class="ratio">9:16</span>
+  </header>
+  <p class="mota">{H.escape(khu['mo_ta'])}</p>
+  {_klo_nhan(K.co_anh(khu['anh_nen']), K.co_video(khu['video']))}
+  {_klo_anh(khu['anh_nen'], '9:16 dọc (1080×1920)', 'ảnh nền')}
+  {_klo_prompt('bg-' + ma, K.prompt_nen(khu), 'ảnh nền ' + khu['ten'])}
+  {_klo_video(khu['video'], '9:16 dọc')}
+  {npc_html}
+  <details class="gop-phan">
+    <summary>📦 Prompt vẽ TOÀN BỘ khu {H.escape(khu['ten'])} ({1 + len(khu.get('npc', []))} ảnh)</summary>
+    <textarea readonly rows="14" id="klo-{ma}-gop-t">{H.escape(K.build_gop_prompt(khu))}</textarea>
+    <div class="row">
+      <button class="cp" onclick="cpText('klo-{ma}-gop-t', this)">📋 Copy prompt cả khu</button>
+      <button class="dl" onclick="taiTxt('klo-{ma}-gop-t', 'klo-{ma}.txt')">⬇️ .txt</button>
+    </div>
+  </details>
+</article>"""
+
+
+def _khoai_lac_oa() -> str:
+    return f"""
+<section class="phan klo" id="phan-khoai-lac-oa">
+  <h2>🔞 Khoái Lạc Oa <span class="dem">3 khu · media riêng</span></h2>
+  <p class="mota">Khu media riêng cho <b>Khoái Lạc Oa 🔞</b> — <b>không trộn</b> với 14 cảnh trailer.
+  Ảnh nền 9:16, chân dung 3:4, video chờ 9:16/3:4. Ảnh/video chưa có thì hiện placeholder gọn,
+  không vỡ bố cục. Gắn file thật vào <code>docs/assets/klo/</code> đúng tên bên dưới.</p>
+  <div class="klo-note">Prompt ảnh trong khu này dùng đúng khối <b>SHARED ART STYLE 2D eastern fantasy</b>
+  mới nhất của Xưởng ảnh. Không dùng lại style thủy mặc cũ.</div>
+  <div class="klo-legend"><span class="badge chac">✅ Đã có ảnh</span>
+    <span class="badge thieu">⬜ Chưa có video (sẵn sàng úp)</span></div>
+  {''.join(_klo_khu(k) for k in K.KHU)}
+</section>"""
+
+
 def _muc_luc() -> str:
     dong = []
     for p in V.PHAN_VIDEO:
@@ -150,6 +255,13 @@ def _muc_luc() -> str:
 <div class="ml-phan">
   <a class="ml-ten" href="#phan-{p['ma']}">{p['icon']} {H.escape(p['ten'])}</a>
   <div class="ml-con">{con}</div>
+</div>""")
+    klo = " · ".join(
+        f'<a href="#klo-{k["ma"]}">{k["icon"]} {H.escape(k["ten"])}</a>' for k in K.KHU)
+    dong.append(f"""
+<div class="ml-phan">
+  <a class="ml-ten" href="#phan-khoai-lac-oa">🔞 Khoái Lạc Oa — media riêng</a>
+  <div class="ml-con">{klo}</div>
 </div>""")
     return "\n".join(dong)
 
@@ -245,6 +357,7 @@ def build() -> str:
             .replace("__PROMPT_TONG__", H.escape(V.build_gop_prompt_tat_ca()))
             .replace("__PROMPT_NHAC__", H.escape(V.prompt_nhac()))
             .replace("__KHOI__", khoi)
+            .replace("__KHOAI_LAC_OA__", _khoai_lac_oa())
             .replace("__XEM_TRUOC__", _xem_truoc())
             .replace("__UP_VIDEO__", _up_video()))
 
@@ -279,6 +392,36 @@ th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;
 .phan>h2{font-size:18px;color:var(--gold);border-bottom:2px solid var(--line);
   padding-bottom:8px;margin-top:38px}
 .phan>.mota{font-size:13px;color:var(--muted);margin:6px 0 4px}
+.klo{border-top:2px solid #5a2b43;padding-top:8px}
+.klo>h2{color:#ffb3c8;border-bottom-color:#5a2b43}
+.klo-note{margin:10px 0 4px;padding:9px 11px;border:1px solid #5a2b43;border-radius:9px;
+  background:#211522;color:#e7c7d4;font-size:12.5px}
+.klo-legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.klo-khu{background:#1d1725;border:1px solid #4a2b3d;border-radius:12px;padding:13px;
+  margin:14px 0;border-left:3px solid #b05a7a}
+.klo-khu>header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.klo-status{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.klo-anh{position:relative;width:100%;max-width:230px;aspect-ratio:var(--klo-ti-le,9/16);
+  margin:8px auto 5px;border:1px solid var(--line);border-radius:9px;overflow:hidden;
+  background:linear-gradient(160deg,#2a1b2b,#120d18)}
+.klo-anh img{width:100%;height:100%;object-fit:cover;display:block}
+.klo-anh [hidden]{display:none!important}
+.klo-anh-cho{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:10px;text-align:center;font-size:11.5px;line-height:1.45;color:#c9a9ba}
+.klo-file{font-size:11px;color:var(--muted);text-align:center;line-height:1.5}
+.klo-file code{font-size:10.5px}
+.klo-video-cho{margin:8px 0;padding:9px 10px;border:1px dashed #5a3b4d;border-radius:8px;
+  background:#160f1c;font-size:11.5px;line-height:1.5;color:#c9a9ba}
+.klo-video-xem{display:block;width:100%;max-width:260px;margin:8px auto;border-radius:9px;
+  border:1px solid var(--line);background:#000}
+.klo-phu{font-size:13px;color:#ffb3c8;margin:18px 0 6px}
+.klo-npc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;
+  margin:8px 0}
+.klo-npc{min-width:0;padding:10px;border:1px solid #3d2a3b;border-radius:10px;background:#160f1c}
+.klo-npc .klo-anh{max-width:none;aspect-ratio:3/4;margin:6px 0}
+.klo-npc-ten{font-size:13px;font-weight:600;color:var(--ink)}
+.klo-npc-mo{font-size:11px;color:var(--muted);margin:2px 0 4px}
+.klo-npc .gop-phan{margin:8px 0 6px}
 details.gop,details.gop-phan,details.phu{margin:10px 0 16px;border:1px solid var(--line);
   border-radius:10px;background:#0e1726;padding:10px 12px}
 details.gop summary,details.gop-phan summary,details.phu summary{color:var(--jade);font-size:13px;
@@ -473,6 +616,8 @@ __MUC_LUC__
 <p class="muted" style="font-size:12.5px">Mỗi phần có prompt gộp <b>toàn phần</b>; mỗi cảnh có prompt
 <b>riêng</b> kèm timecode, camera và chữ trên hình.</p>
 __KHOI__
+
+__KHOAI_LAC_OA__
 
 <h2>📌 Ghi chú dựng phim</h2>
 <div class="card">

@@ -1563,6 +1563,14 @@ for (const did of ["c2_p24"]) {
       check("JS Khoái Lạc Oa: lựa chọn thua c2_p10b không thưởng",
         (((p10b.lua_chon[1] || {}).hieu_ung || {}).them_vat || []).length, 0);
 
+      check("JS KLO_MEDIA đủ 3 khu", Engine.KLO_MEDIA.map((k) => k.ma),
+        ["thanh_am_quan", "do_phuong", "di_hong_vien"]);
+      check("JS KLO_MEDIA Di Hồng Viện đủ 3 NPC", Engine.KLO_MEDIA[2].npc.length, 3);
+      check("JS KLO_MEDIA ảnh nền Thanh Âm quán đúng tên",
+        Engine.KLO_MEDIA[0].anh_nen, "assets/klo/klo_bg_thanh_am_quan.jpg");
+      check("JS KLO_MEDIA video Di Hồng Viện đúng tên",
+        Engine.KLO_MEDIA[2].video, "assets/klo/klo_vid_di_hong_vien");
+
       const stKlo = Engine.trang_thai_moi("Khoái", "", "mon_phai");
       stKlo.chuong = 1;
       check("JS Khoái Lạc Oa khoá ở Chương 1", Engine.tl_phan_thuong_an(stKlo).mo, false);

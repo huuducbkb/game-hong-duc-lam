@@ -6,6 +6,17 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-21 · Media Khoái Lạc Oa trong Xưởng video
+
+- Thêm mục riêng **🔞 Khoái Lạc Oa** (`#phan-khoai-lac-oa`) vào `docs/xuong-video/index.html`, **không trộn** với 14 cảnh trailer.
+- 3 khu: **Thanh Âm quán 🫖**, **Đổ phường 🎲**, **Di Hồng Viện 👩🏻‍❤️‍💋‍👩🏼**; mỗi khu có slot ảnh nền 9:16, slot video chờ `klo_vid_*` (mp4/webm), và 3 chân dung 3:4 ở Di Hồng Viện.
+- Nhãn trạng thái từng mục: **Đã có ảnh / Chưa có ảnh** và **Đã có video / Chưa có video (sẵn sàng úp)**; thiếu file thì placeholder gọn, không vỡ bố cục.
+- Prompt ảnh của mục lấy **`STYLE_MAU` / `STYLE_MOI`** mới nhất từ `tools_server.py` qua `tools/xuong/xuong_khoai_lac.py`; có nút copy từng ảnh và copy cả khu.
+- Media khai một nguồn ở `KLO_MEDIA` (`game/engine.py` + `docs/game/engine.js`); `docs/game/play.html` nối 6 ảnh qua `data-klo-anh` + `taiSan()`, thiếu ảnh thì `onerror` hiện ô chờ.
+- Tạo `docs/assets/klo/.gitkeep`; cập nhật `AGENTS.md`, `docs/game/cac-he-thong-trong-tu-tien-gioi.md`.
+- Kiểm: engine **345/345** (thêm 4 test KLO_MEDIA); API **636/0** (thêm 7 test media KLO); `kiem_prompt_anh` SACH.
+- Trạng thái: `[SERVER-OPENHANDS · CHƯA PUSH]`.
+
 ## 2026-12-21 · Khoái Lạc Oa + Hồng Đức Nguyên Bảo
 
 - Đổi UI `🎁 Phần thưởng ẩn` → **Khoái Lạc Oa 🔞** trong `docs/game/play.html`; tự mở từ **Chương 2**, không còn phụ thuộc cờ thắng boss `mo_truyen_an_c2`.

@@ -28,6 +28,36 @@ th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;
 .phan>h2{font-size:18px;color:var(--gold);border-bottom:2px solid var(--line);
   padding-bottom:8px;margin-top:38px}
 .phan>.mota{font-size:13px;color:var(--muted);margin:6px 0 4px}
+.klo{border-top:2px solid #5a2b43;padding-top:8px}
+.klo>h2{color:#ffb3c8;border-bottom-color:#5a2b43}
+.klo-note{margin:10px 0 4px;padding:9px 11px;border:1px solid #5a2b43;border-radius:9px;
+  background:#211522;color:#e7c7d4;font-size:12.5px}
+.klo-legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.klo-khu{background:#1d1725;border:1px solid #4a2b3d;border-radius:12px;padding:13px;
+  margin:14px 0;border-left:3px solid #b05a7a}
+.klo-khu>header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.klo-status{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.klo-anh{position:relative;width:100%;max-width:230px;aspect-ratio:var(--klo-ti-le,9/16);
+  margin:8px auto 5px;border:1px solid var(--line);border-radius:9px;overflow:hidden;
+  background:linear-gradient(160deg,#2a1b2b,#120d18)}
+.klo-anh img{width:100%;height:100%;object-fit:cover;display:block}
+.klo-anh [hidden]{display:none!important}
+.klo-anh-cho{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:10px;text-align:center;font-size:11.5px;line-height:1.45;color:#c9a9ba}
+.klo-file{font-size:11px;color:var(--muted);text-align:center;line-height:1.5}
+.klo-file code{font-size:10.5px}
+.klo-video-cho{margin:8px 0;padding:9px 10px;border:1px dashed #5a3b4d;border-radius:8px;
+  background:#160f1c;font-size:11.5px;line-height:1.5;color:#c9a9ba}
+.klo-video-xem{display:block;width:100%;max-width:260px;margin:8px auto;border-radius:9px;
+  border:1px solid var(--line);background:#000}
+.klo-phu{font-size:13px;color:#ffb3c8;margin:18px 0 6px}
+.klo-npc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;
+  margin:8px 0}
+.klo-npc{min-width:0;padding:10px;border:1px solid #3d2a3b;border-radius:10px;background:#160f1c}
+.klo-npc .klo-anh{max-width:none;aspect-ratio:3/4;margin:6px 0}
+.klo-npc-ten{font-size:13px;font-weight:600;color:var(--ink)}
+.klo-npc-mo{font-size:11px;color:var(--muted);margin:2px 0 4px}
+.klo-npc .gop-phan{margin:8px 0 6px}
 details.gop,details.gop-phan,details.phu{margin:10px 0 16px;border:1px solid var(--line);
   border-radius:10px;background:#0e1726;padding:10px 12px}
 details.gop summary,details.gop-phan summary,details.phu summary{color:var(--jade);font-size:13px;
@@ -325,6 +355,11 @@ Total length: exactly 72 seconds.</textarea>
 <div class="ml-phan">
   <a class="ml-ten" href="#phan-ket">🌅 Kết</a>
   <div class="ml-con"><a href="#c-v13">Đối đầu — người chơi và Hàn Lập</a> · <a href="#c-v14">Nền tiêu đề</a></div>
+</div>
+
+<div class="ml-phan">
+  <a class="ml-ten" href="#phan-khoai-lac-oa">🔞 Khoái Lạc Oa — media riêng</a>
+  <div class="ml-con"><a href="#klo-thanh_am_quan">🫖 Thanh Âm quán</a> · <a href="#klo-do_phuong">🎲 Đổ phường</a> · <a href="#klo-di_hong_vien">👩🏻‍❤️‍💋‍👩🏼 Di Hồng Viện</a></div>
 </div>
 </div>
 
@@ -1135,6 +1170,187 @@ A nearly empty vertical sheet of smooth handmade mulberry paper filling the fram
     <img class="gui-game" alt="" hidden>
   </div>
 </article></div>
+</section>
+
+
+<section class="phan klo" id="phan-khoai-lac-oa">
+  <h2>🔞 Khoái Lạc Oa <span class="dem">3 khu · media riêng</span></h2>
+  <p class="mota">Khu media riêng cho <b>Khoái Lạc Oa 🔞</b> — <b>không trộn</b> với 14 cảnh trailer.
+  Ảnh nền 9:16, chân dung 3:4, video chờ 9:16/3:4. Ảnh/video chưa có thì hiện placeholder gọn,
+  không vỡ bố cục. Gắn file thật vào <code>docs/assets/klo/</code> đúng tên bên dưới.</p>
+  <div class="klo-note">Prompt ảnh trong khu này dùng đúng khối <b>SHARED ART STYLE 2D eastern fantasy</b>
+  mới nhất của Xưởng ảnh. Không dùng lại style thủy mặc cũ.</div>
+  <div class="klo-legend"><span class="badge chac">✅ Đã có ảnh</span>
+    <span class="badge thieu">⬜ Chưa có video (sẵn sàng úp)</span></div>
+  
+<article class="klo-khu" id="klo-thanh_am_quan">
+  <header>
+    <b>🫖 Thanh Âm quán</b>
+    <span class="ratio">9:16</span>
+  </header>
+  <p class="mota">Tiệc trà, tiếng đàn và những câu chuyện chỉ nói khi đêm đã khuya.</p>
+  <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+  <div class="klo-anh" style="--klo-ti-le:9/16"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>ảnh nền</span></div><div class="klo-file"><code>assets/klo/klo_bg_thanh_am_quan.jpg</code> · 9:16 dọc (1080×1920)</div>
+  
+  <details class="gop-phan">
+    <summary>📋 Copy prompt ảnh — ảnh nền Thanh Âm quán</summary>
+    <textarea readonly rows="9" id="klo-bg-thanh_am_quan-t">Richly detailed 2D eastern fantasy painting style (xianxia visual novel &amp; mobile game illustration). TECHNIQUE: fine, delicate dark-brown ink linework softly blended with layered painterly shading, translucent watercolor-gouache coloring, and rich tactile textures on aged wood, carved stone, packed earth, tree bark, and woven cloth. Clear foreground-to-background depth with soft atmospheric mist and layered lighting. Crisp rendering on characters, hands, foliage, and architecture in focus, softer painterly brushwork in the distance. Not photorealistic, not 3D render, not glossy plastic digital sheen, not cel-shaded flat anime. No decorative border, no torn paper frame, no vignette rectangle. PALETTE: rich, cohesive, grounded eastern fantasy tones — warm timber browns, weathered grey-slate stones, dusty earth beiges, deep night indigos and soft teal shadows, contrasted with cinematic key light (pale silver moonlight, harsh warm afternoon sun, faint glowing cold cyan-blue light under the roots, small crimson blood accents). Balanced saturation and rich atmosphere — vivid enough to feel alive and immersive, yet mature and restrained. Positive guard: realistic mature young-adult facial proportions, expressive grounded eyes, natural matte hand-painted skin and clothing. AVOID: oversized round chibi/anime eyes, flat even lighting, glossy 3D/plastic skin, harsh pure-black cartoon outlines, muddy washed-out bare-paper backgrounds, overly symmetrical straight-on composition. IMPORTANT: absolutely no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo, no UI labels. A secluded tea-house parlour at night in an ancient eastern fantasy town. Low lacquered tea tables with silk cushions, a polished guqin resting on a carved stand, a porcelain teapot and cups, folded fans, a painted screen with misty mountains, red lanterns and a soft golden lamp, faint incense smoke curling in the air. No people. Foreground: the edge of a low table and a single cup. Middle ground: the tea set and the guqin. Background: carved lattice and warm shadow. Intimate, refined, secretive, inviting. FRAMING: vertical 9:16 environmental shot, camera at eye level. Foreground detail at the lower edge, the main space in the middle ground, background fading into soft shadow; the upper third stays calm for a title or interface overlay.</textarea>
+    <div class="row">
+      <button class="cp" onclick="cpText('klo-bg-thanh_am_quan-t', this)">📋 Copy prompt ảnh</button>
+      <button class="dl" onclick="taiTxt('klo-bg-thanh_am_quan-t', 'klo-bg-thanh_am_quan-t.txt')">⬇️ .txt</button>
+    </div>
+  </details>
+  <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_thanh_am_quan.mp4/webm</code> · 9:16 dọc</div>
+  
+  <details class="gop-phan">
+    <summary>📦 Prompt vẽ TOÀN BỘ khu Thanh Âm quán (1 ảnh)</summary>
+    <textarea readonly rows="14" id="klo-thanh_am_quan-gop-t">TASK: Create 1 image for the &quot;Khoái Lạc Oa&quot; area of the Vietnamese cultivation game &quot;Hồng Đức Tu Tiên Lộ&quot; — Thanh Âm quán 🫖.
+Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own aspect ratio.
+
+SHARED ART STYLE (apply to EVERY image): Richly detailed 2D eastern fantasy painting style (xianxia visual novel &amp; mobile game illustration). TECHNIQUE: fine, delicate dark-brown ink linework softly blended with layered painterly shading, translucent watercolor-gouache coloring, and rich tactile textures on aged wood, carved stone, packed earth, tree bark, and woven cloth. Clear foreground-to-background depth with soft atmospheric mist and layered lighting. Crisp rendering on characters, hands, foliage, and architecture in focus, softer painterly brushwork in the distance. Not photorealistic, not 3D render, not glossy plastic digital sheen, not cel-shaded flat anime. No decorative border, no torn paper frame, no vignette rectangle. PALETTE: rich, cohesive, grounded eastern fantasy tones — warm timber browns, weathered grey-slate stones, dusty earth beiges, deep night indigos and soft teal shadows, contrasted with cinematic key light (pale silver moonlight, harsh warm afternoon sun, faint glowing cold cyan-blue light under the roots, small crimson blood accents). Balanced saturation and rich atmosphere — vivid enough to feel alive and immersive, yet mature and restrained. Positive guard: realistic mature young-adult facial proportions, expressive grounded eyes, natural matte hand-painted skin and clothing. AVOID: oversized round chibi/anime eyes, flat even lighting, glossy 3D/plastic skin, harsh pure-black cartoon outlines, muddy washed-out bare-paper backgrounds, overly symmetrical straight-on composition.
+
+TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo in ANY image.
+
+1. assets/klo/klo_bg_thanh_am_quan.jpg — 9:16 dọc (1080×1920)
+   A secluded tea-house parlour at night in an ancient eastern fantasy town. Low lacquered tea tables with silk cushions, a polished guqin resting on a carved stand, a porcelain teapot and cups, folded fans, a painted screen with misty mountains, red lanterns and a soft golden lamp, faint incense smoke curling in the air. No people. Foreground: the edge of a low table and a single cup. Middle ground: the tea set and the guqin. Background: carved lattice and warm shadow. Intimate, refined, secretive, inviting. FRAMING: vertical 9:16 environmental shot, camera at eye level. Foreground detail at the lower edge, the main space in the middle ground, background fading into soft shadow; the upper third stays calm for a title or interface overlay.
+</textarea>
+    <div class="row">
+      <button class="cp" onclick="cpText('klo-thanh_am_quan-gop-t', this)">📋 Copy prompt cả khu</button>
+      <button class="dl" onclick="taiTxt('klo-thanh_am_quan-gop-t', 'klo-thanh_am_quan.txt')">⬇️ .txt</button>
+    </div>
+  </details>
+</article>
+<article class="klo-khu" id="klo-do_phuong">
+  <header>
+    <b>🎲 Đổ phường</b>
+    <span class="ratio">9:16</span>
+  </header>
+  <p class="mota">Nơi bạn làm chủ cuộc chơi — đỏ đen, cược và vận may.</p>
+  <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+  <div class="klo-anh" style="--klo-ti-le:9/16"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>ảnh nền</span></div><div class="klo-file"><code>assets/klo/klo_bg_do_phuong.jpg</code> · 9:16 dọc (1080×1920)</div>
+  
+  <details class="gop-phan">
+    <summary>📋 Copy prompt ảnh — ảnh nền Đổ phường</summary>
+    <textarea readonly rows="9" id="klo-bg-do_phuong-t">Richly detailed 2D eastern fantasy painting style (xianxia visual novel &amp; mobile game illustration). TECHNIQUE: fine, delicate dark-brown ink linework softly blended with layered painterly shading, translucent watercolor-gouache coloring, and rich tactile textures on aged wood, carved stone, packed earth, tree bark, and woven cloth. Clear foreground-to-background depth with soft atmospheric mist and layered lighting. Crisp rendering on characters, hands, foliage, and architecture in focus, softer painterly brushwork in the distance. Not photorealistic, not 3D render, not glossy plastic digital sheen, not cel-shaded flat anime. No decorative border, no torn paper frame, no vignette rectangle. PALETTE: rich, cohesive, grounded eastern fantasy tones — warm timber browns, weathered grey-slate stones, dusty earth beiges, deep night indigos and soft teal shadows, contrasted with cinematic key light (pale silver moonlight, harsh warm afternoon sun, faint glowing cold cyan-blue light under the roots, small crimson blood accents). Balanced saturation and rich atmosphere — vivid enough to feel alive and immersive, yet mature and restrained. Positive guard: realistic mature young-adult facial proportions, expressive grounded eyes, natural matte hand-painted skin and clothing. AVOID: oversized round chibi/anime eyes, flat even lighting, glossy 3D/plastic skin, harsh pure-black cartoon outlines, muddy washed-out bare-paper backgrounds, overly symmetrical straight-on composition. IMPORTANT: absolutely no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo, no UI labels. A clandestine gambling parlour at night in an ancient eastern fantasy town. A low round table with a lacquered dice bowl, scattered bronze coins and tally sticks, red curtains, hanging lanterns, thin smoke, and a few shadowed seated silhouettes with faces obscured. No readable signs, no numbers, no text. Foreground: the dice bowl and coins. Middle ground: the table and silhouettes. Background: red curtains and deep shadow. Tense, seductive, dangerous, a place where fortune changes hands. FRAMING: vertical 9:16 environmental shot, camera at eye level. Foreground detail at the lower edge, the main space in the middle ground, background fading into soft shadow; the upper third stays calm for a title or interface overlay.</textarea>
+    <div class="row">
+      <button class="cp" onclick="cpText('klo-bg-do_phuong-t', this)">📋 Copy prompt ảnh</button>
+      <button class="dl" onclick="taiTxt('klo-bg-do_phuong-t', 'klo-bg-do_phuong-t.txt')">⬇️ .txt</button>
+    </div>
+  </details>
+  <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_do_phuong.mp4/webm</code> · 9:16 dọc</div>
+  
+  <details class="gop-phan">
+    <summary>📦 Prompt vẽ TOÀN BỘ khu Đổ phường (1 ảnh)</summary>
+    <textarea readonly rows="14" id="klo-do_phuong-gop-t">TASK: Create 1 image for the &quot;Khoái Lạc Oa&quot; area of the Vietnamese cultivation game &quot;Hồng Đức Tu Tiên Lộ&quot; — Đổ phường 🎲.
+Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own aspect ratio.
+
+SHARED ART STYLE (apply to EVERY image): Richly detailed 2D eastern fantasy painting style (xianxia visual novel &amp; mobile game illustration). TECHNIQUE: fine, delicate dark-brown ink linework softly blended with layered painterly shading, translucent watercolor-gouache coloring, and rich tactile textures on aged wood, carved stone, packed earth, tree bark, and woven cloth. Clear foreground-to-background depth with soft atmospheric mist and layered lighting. Crisp rendering on characters, hands, foliage, and architecture in focus, softer painterly brushwork in the distance. Not photorealistic, not 3D render, not glossy plastic digital sheen, not cel-shaded flat anime. No decorative border, no torn paper frame, no vignette rectangle. PALETTE: rich, cohesive, grounded eastern fantasy tones — warm timber browns, weathered grey-slate stones, dusty earth beiges, deep night indigos and soft teal shadows, contrasted with cinematic key light (pale silver moonlight, harsh warm afternoon sun, faint glowing cold cyan-blue light under the roots, small crimson blood accents). Balanced saturation and rich atmosphere — vivid enough to feel alive and immersive, yet mature and restrained. Positive guard: realistic mature young-adult facial proportions, expressive grounded eyes, natural matte hand-painted skin and clothing. AVOID: oversized round chibi/anime eyes, flat even lighting, glossy 3D/plastic skin, harsh pure-black cartoon outlines, muddy washed-out bare-paper backgrounds, overly symmetrical straight-on composition.
+
+TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo in ANY image.
+
+1. assets/klo/klo_bg_do_phuong.jpg — 9:16 dọc (1080×1920)
+   A clandestine gambling parlour at night in an ancient eastern fantasy town. A low round table with a lacquered dice bowl, scattered bronze coins and tally sticks, red curtains, hanging lanterns, thin smoke, and a few shadowed seated silhouettes with faces obscured. No readable signs, no numbers, no text. Foreground: the dice bowl and coins. Middle ground: the table and silhouettes. Background: red curtains and deep shadow. Tense, seductive, dangerous, a place where fortune changes hands. FRAMING: vertical 9:16 environmental shot, camera at eye level. Foreground detail at the lower edge, the main space in the middle ground, background fading into soft shadow; the upper third stays calm for a title or interface overlay.
+</textarea>
+    <div class="row">
+      <button class="cp" onclick="cpText('klo-do_phuong-gop-t', this)">📋 Copy prompt cả khu</button>
+      <button class="dl" onclick="taiTxt('klo-do_phuong-gop-t', 'klo-do_phuong.txt')">⬇️ .txt</button>
+    </div>
+  </details>
+</article>
+<article class="klo-khu" id="klo-di_hong_vien">
+  <header>
+    <b>👩🏻‍❤️‍💋‍👩🏼 Di Hồng Viện</b>
+    <span class="ratio">9:16</span>
+  </header>
+  <p class="mota">Hành lang đêm, ba giai nhân và những bí mật riêng.</p>
+  <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+  <div class="klo-anh" style="--klo-ti-le:9/16"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>ảnh nền</span></div><div class="klo-file"><code>assets/klo/klo_bg_di_hong_vien.jpg</code> · 9:16 dọc (1080×1920)</div>
+  
+  <details class="gop-phan">
+    <summary>📋 Copy prompt ảnh — ảnh nền Di Hồng Viện</summary>
+    <textarea readonly rows="9" id="klo-bg-di_hong_vien-t">Richly detailed 2D eastern fantasy painting style (xianxia visual novel &amp; mobile game illustration). TECHNIQUE: fine, delicate dark-brown ink linework softly blended with layered painterly shading, translucent watercolor-gouache coloring, and rich tactile textures on aged wood, carved stone, packed earth, tree bark, and woven cloth. Clear foreground-to-background depth with soft atmospheric mist and layered lighting. Crisp rendering on characters, hands, foliage, and architecture in focus, softer painterly brushwork in the distance. Not photorealistic, not 3D render, not glossy plastic digital sheen, not cel-shaded flat anime. No decorative border, no torn paper frame, no vignette rectangle. PALETTE: rich, cohesive, grounded eastern fantasy tones — warm timber browns, weathered grey-slate stones, dusty earth beiges, deep night indigos and soft teal shadows, contrasted with cinematic key light (pale silver moonlight, harsh warm afternoon sun, faint glowing cold cyan-blue light under the roots, small crimson blood accents). Balanced saturation and rich atmosphere — vivid enough to feel alive and immersive, yet mature and restrained. Positive guard: realistic mature young-adult facial proportions, expressive grounded eyes, natural matte hand-painted skin and clothing. AVOID: oversized round chibi/anime eyes, flat even lighting, glossy 3D/plastic skin, harsh pure-black cartoon outlines, muddy washed-out bare-paper backgrounds, overly symmetrical straight-on composition. IMPORTANT: absolutely no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo, no UI labels. A secluded moonlit corridor of an elegant pleasure house in an ancient eastern fantasy town. Carved wooden lattice, gauze curtains stirring in the night air, red lanterns, a small courtyard garden with plum blossoms and a stone path, deep indigo shadows and warm lantern glow. No people. Foreground: worn stone and a fallen blossom. Middle ground: the corridor and curtains. Background: moonlit garden and soft mist. Quiet, alluring, full of secrets. FRAMING: vertical 9:16 environmental shot, camera at eye level. Foreground detail at the lower edge, the main space in the middle ground, background fading into soft shadow; the upper third stays calm for a title or interface overlay.</textarea>
+    <div class="row">
+      <button class="cp" onclick="cpText('klo-bg-di_hong_vien-t', this)">📋 Copy prompt ảnh</button>
+      <button class="dl" onclick="taiTxt('klo-bg-di_hong_vien-t', 'klo-bg-di_hong_vien-t.txt')">⬇️ .txt</button>
+    </div>
+  </details>
+  <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_di_hong_vien.mp4/webm</code> · 9:16 dọc</div>
+  <h3 class="klo-phu">Chân dung</h3><div class="klo-npc-grid">
+    <div class="klo-npc">
+      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_lieu_nhu_yen.jpg</code> · 3:4 dọc (900×1200)</div>
+      <div class="klo-npc-ten">Liễu Như Yên</div>
+      <div class="klo-npc-mo">Dịu dàng · Cầm kỳ thi họa</div>
+      
+  <details class="gop-phan">
+    <summary>📋 Copy prompt ảnh — Liễu Như Yên</summary>
+    <textarea readonly rows="9" id="klo-npc-lieu_nhu_yen-t">Richly detailed 2D eastern fantasy painting style (xianxia visual novel &amp; mobile game illustration). TECHNIQUE: fine, delicate dark-brown ink linework softly blended with layered painterly shading, translucent watercolor-gouache coloring, and rich tactile textures on aged wood, carved stone, packed earth, tree bark, and woven cloth. Clear foreground-to-background depth with soft atmospheric mist and layered lighting. Crisp rendering on characters, hands, foliage, and architecture in focus, softer painterly brushwork in the distance. Not photorealistic, not 3D render, not glossy plastic digital sheen, not cel-shaded flat anime. No decorative border, no torn paper frame, no vignette rectangle. PALETTE: rich, cohesive, grounded eastern fantasy tones — warm timber browns, weathered grey-slate stones, dusty earth beiges, deep night indigos and soft teal shadows, contrasted with cinematic key light (pale silver moonlight, harsh warm afternoon sun, faint glowing cold cyan-blue light under the roots, small crimson blood accents). Balanced saturation and rich atmosphere — vivid enough to feel alive and immersive, yet mature and restrained. Positive guard: realistic mature young-adult facial proportions, expressive grounded eyes, natural matte hand-painted skin and clothing. AVOID: oversized round chibi/anime eyes, flat even lighting, glossy 3D/plastic skin, harsh pure-black cartoon outlines, muddy washed-out bare-paper backgrounds, overly symmetrical straight-on composition. IMPORTANT: absolutely no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo, no UI labels. Portrait of Liễu Như Yên, a gentle and refined performer of an eastern fantasy pleasure house. Soft oval face, warm almond eyes with a calm tender gaze, a faint gentle smile, long dark hair partly pinned with a pale jade hairpin and a few loose strands framing her cheek. She wears layered ivory and soft-green silk robes with subtle embroidered plum branches, a light gauze shawl over her arms; one hand rests on a guqin string, the other holds a folded fan. Poetic, graceful, a scholar&#x27;s elegance. Background: dark teal shadow and warm lantern bokeh. FRAMING: upper-body portrait, the figure fills the right half of the frame, head in the upper-right quadrant, cropped by the bottom edge at waist level — no hands, no feet, no floor. The left side stays quieter and less detailed for interface text.</textarea>
+    <div class="row">
+      <button class="cp" onclick="cpText('klo-npc-lieu_nhu_yen-t', this)">📋 Copy prompt ảnh</button>
+      <button class="dl" onclick="taiTxt('klo-npc-lieu_nhu_yen-t', 'klo-npc-lieu_nhu_yen-t.txt')">⬇️ .txt</button>
+    </div>
+  </details>
+      <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_lieu_nhu_yen.mp4/webm</code> · 3:4 dọc</div>
+    </div>
+    <div class="klo-npc">
+      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_hong_diep.jpg</code> · 3:4 dọc (900×1200)</div>
+      <div class="klo-npc-ten">Hồng Điệp</div>
+      <div class="klo-npc-mo">Sắc sảo · Hay trêu ghẹo</div>
+      
+  <details class="gop-phan">
+    <summary>📋 Copy prompt ảnh — Hồng Điệp</summary>
+    <textarea readonly rows="9" id="klo-npc-hong_diep-t">Richly detailed 2D eastern fantasy painting style (xianxia visual novel &amp; mobile game illustration). TECHNIQUE: fine, delicate dark-brown ink linework softly blended with layered painterly shading, translucent watercolor-gouache coloring, and rich tactile textures on aged wood, carved stone, packed earth, tree bark, and woven cloth. Clear foreground-to-background depth with soft atmospheric mist and layered lighting. Crisp rendering on characters, hands, foliage, and architecture in focus, softer painterly brushwork in the distance. Not photorealistic, not 3D render, not glossy plastic digital sheen, not cel-shaded flat anime. No decorative border, no torn paper frame, no vignette rectangle. PALETTE: rich, cohesive, grounded eastern fantasy tones — warm timber browns, weathered grey-slate stones, dusty earth beiges, deep night indigos and soft teal shadows, contrasted with cinematic key light (pale silver moonlight, harsh warm afternoon sun, faint glowing cold cyan-blue light under the roots, small crimson blood accents). Balanced saturation and rich atmosphere — vivid enough to feel alive and immersive, yet mature and restrained. Positive guard: realistic mature young-adult facial proportions, expressive grounded eyes, natural matte hand-painted skin and clothing. AVOID: oversized round chibi/anime eyes, flat even lighting, glossy 3D/plastic skin, harsh pure-black cartoon outlines, muddy washed-out bare-paper backgrounds, overly symmetrical straight-on composition. IMPORTANT: absolutely no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo, no UI labels. Portrait of Hồng Điệp, a sharp and teasing performer of an eastern fantasy pleasure house. Heart-shaped face, bright fox-like eyes with a playful knowing glint, one raised brow and a small confident smirk. Long black hair swept up with a red butterfly hairpin, a few loose strands falling across her cheek. She wears deep crimson and warm rose silk robes with fine gold thread, a translucent outer layer slipping from one shoulder; she holds a half-open folding fan near her lips. Bold, flirtatious, quick-witted. Background: red lantern glow and dark carved wood. FRAMING: upper-body portrait, the figure fills the right half of the frame, head in the upper-right quadrant, cropped by the bottom edge at waist level — no hands, no feet, no floor. The left side stays quieter and less detailed for interface text.</textarea>
+    <div class="row">
+      <button class="cp" onclick="cpText('klo-npc-hong_diep-t', this)">📋 Copy prompt ảnh</button>
+      <button class="dl" onclick="taiTxt('klo-npc-hong_diep-t', 'klo-npc-hong_diep-t.txt')">⬇️ .txt</button>
+    </div>
+  </details>
+      <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_hong_diep.mp4/webm</code> · 3:4 dọc</div>
+    </div>
+    <div class="klo-npc">
+      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_bach_lanh_suong.jpg</code> · 3:4 dọc (900×1200)</div>
+      <div class="klo-npc-ten">Bạch Lãnh Sương</div>
+      <div class="klo-npc-mo">Kiêu kỳ · Bí ẩn</div>
+      
+  <details class="gop-phan">
+    <summary>📋 Copy prompt ảnh — Bạch Lãnh Sương</summary>
+    <textarea readonly rows="9" id="klo-npc-bach_lanh_suong-t">Richly detailed 2D eastern fantasy painting style (xianxia visual novel &amp; mobile game illustration). TECHNIQUE: fine, delicate dark-brown ink linework softly blended with layered painterly shading, translucent watercolor-gouache coloring, and rich tactile textures on aged wood, carved stone, packed earth, tree bark, and woven cloth. Clear foreground-to-background depth with soft atmospheric mist and layered lighting. Crisp rendering on characters, hands, foliage, and architecture in focus, softer painterly brushwork in the distance. Not photorealistic, not 3D render, not glossy plastic digital sheen, not cel-shaded flat anime. No decorative border, no torn paper frame, no vignette rectangle. PALETTE: rich, cohesive, grounded eastern fantasy tones — warm timber browns, weathered grey-slate stones, dusty earth beiges, deep night indigos and soft teal shadows, contrasted with cinematic key light (pale silver moonlight, harsh warm afternoon sun, faint glowing cold cyan-blue light under the roots, small crimson blood accents). Balanced saturation and rich atmosphere — vivid enough to feel alive and immersive, yet mature and restrained. Positive guard: realistic mature young-adult facial proportions, expressive grounded eyes, natural matte hand-painted skin and clothing. AVOID: oversized round chibi/anime eyes, flat even lighting, glossy 3D/plastic skin, harsh pure-black cartoon outlines, muddy washed-out bare-paper backgrounds, overly symmetrical straight-on composition. IMPORTANT: absolutely no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo, no UI labels. Portrait of Bạch Lãnh Sương, a proud and mysterious performer of an eastern fantasy pleasure house. Pale, fine-boned face, narrow cool eyes with a distant unreadable gaze, lips set in a faint neutral line. Long silver-white hair partly pinned with a carved frost-pattern hairpin, a few strands drifting as if in cold air. She wears layered white and ice-blue silk robes with silver embroidery, a thin gauze veil over her shoulders; one hand holds a closed fan. Elegant, cold, untouchable. Background: pale blue mist and deep indigo shadow. FRAMING: upper-body portrait, the figure fills the right half of the frame, head in the upper-right quadrant, cropped by the bottom edge at waist level — no hands, no feet, no floor. The left side stays quieter and less detailed for interface text.</textarea>
+    <div class="row">
+      <button class="cp" onclick="cpText('klo-npc-bach_lanh_suong-t', this)">📋 Copy prompt ảnh</button>
+      <button class="dl" onclick="taiTxt('klo-npc-bach_lanh_suong-t', 'klo-npc-bach_lanh_suong-t.txt')">⬇️ .txt</button>
+    </div>
+  </details>
+      <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_bach_lanh_suong.mp4/webm</code> · 3:4 dọc</div>
+    </div></div>
+  <details class="gop-phan">
+    <summary>📦 Prompt vẽ TOÀN BỘ khu Di Hồng Viện (4 ảnh)</summary>
+    <textarea readonly rows="14" id="klo-di_hong_vien-gop-t">TASK: Create 4 images for the &quot;Khoái Lạc Oa&quot; area of the Vietnamese cultivation game &quot;Hồng Đức Tu Tiên Lộ&quot; — Di Hồng Viện 👩🏻‍❤️‍💋‍👩🏼.
+Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own aspect ratio.
+
+SHARED ART STYLE (apply to EVERY image): Richly detailed 2D eastern fantasy painting style (xianxia visual novel &amp; mobile game illustration). TECHNIQUE: fine, delicate dark-brown ink linework softly blended with layered painterly shading, translucent watercolor-gouache coloring, and rich tactile textures on aged wood, carved stone, packed earth, tree bark, and woven cloth. Clear foreground-to-background depth with soft atmospheric mist and layered lighting. Crisp rendering on characters, hands, foliage, and architecture in focus, softer painterly brushwork in the distance. Not photorealistic, not 3D render, not glossy plastic digital sheen, not cel-shaded flat anime. No decorative border, no torn paper frame, no vignette rectangle. PALETTE: rich, cohesive, grounded eastern fantasy tones — warm timber browns, weathered grey-slate stones, dusty earth beiges, deep night indigos and soft teal shadows, contrasted with cinematic key light (pale silver moonlight, harsh warm afternoon sun, faint glowing cold cyan-blue light under the roots, small crimson blood accents). Balanced saturation and rich atmosphere — vivid enough to feel alive and immersive, yet mature and restrained. Positive guard: realistic mature young-adult facial proportions, expressive grounded eyes, natural matte hand-painted skin and clothing. AVOID: oversized round chibi/anime eyes, flat even lighting, glossy 3D/plastic skin, harsh pure-black cartoon outlines, muddy washed-out bare-paper backgrounds, overly symmetrical straight-on composition.
+
+TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo in ANY image.
+
+1. assets/klo/klo_bg_di_hong_vien.jpg — 9:16 dọc (1080×1920)
+   A secluded moonlit corridor of an elegant pleasure house in an ancient eastern fantasy town. Carved wooden lattice, gauze curtains stirring in the night air, red lanterns, a small courtyard garden with plum blossoms and a stone path, deep indigo shadows and warm lantern glow. No people. Foreground: worn stone and a fallen blossom. Middle ground: the corridor and curtains. Background: moonlit garden and soft mist. Quiet, alluring, full of secrets. FRAMING: vertical 9:16 environmental shot, camera at eye level. Foreground detail at the lower edge, the main space in the middle ground, background fading into soft shadow; the upper third stays calm for a title or interface overlay.
+
+2. assets/klo/klo_npc_lieu_nhu_yen.jpg — 3:4 dọc (900×1200)
+   Portrait of Liễu Như Yên, a gentle and refined performer of an eastern fantasy pleasure house. Soft oval face, warm almond eyes with a calm tender gaze, a faint gentle smile, long dark hair partly pinned with a pale jade hairpin and a few loose strands framing her cheek. She wears layered ivory and soft-green silk robes with subtle embroidered plum branches, a light gauze shawl over her arms; one hand rests on a guqin string, the other holds a folded fan. Poetic, graceful, a scholar&#x27;s elegance. Background: dark teal shadow and warm lantern bokeh. FRAMING: upper-body portrait, the figure fills the right half of the frame, head in the upper-right quadrant, cropped by the bottom edge at waist level — no hands, no feet, no floor. The left side stays quieter and less detailed for interface text.
+
+3. assets/klo/klo_npc_hong_diep.jpg — 3:4 dọc (900×1200)
+   Portrait of Hồng Điệp, a sharp and teasing performer of an eastern fantasy pleasure house. Heart-shaped face, bright fox-like eyes with a playful knowing glint, one raised brow and a small confident smirk. Long black hair swept up with a red butterfly hairpin, a few loose strands falling across her cheek. She wears deep crimson and warm rose silk robes with fine gold thread, a translucent outer layer slipping from one shoulder; she holds a half-open folding fan near her lips. Bold, flirtatious, quick-witted. Background: red lantern glow and dark carved wood. FRAMING: upper-body portrait, the figure fills the right half of the frame, head in the upper-right quadrant, cropped by the bottom edge at waist level — no hands, no feet, no floor. The left side stays quieter and less detailed for interface text.
+
+4. assets/klo/klo_npc_bach_lanh_suong.jpg — 3:4 dọc (900×1200)
+   Portrait of Bạch Lãnh Sương, a proud and mysterious performer of an eastern fantasy pleasure house. Pale, fine-boned face, narrow cool eyes with a distant unreadable gaze, lips set in a faint neutral line. Long silver-white hair partly pinned with a carved frost-pattern hairpin, a few strands drifting as if in cold air. She wears layered white and ice-blue silk robes with silver embroidery, a thin gauze veil over her shoulders; one hand holds a closed fan. Elegant, cold, untouchable. Background: pale blue mist and deep indigo shadow. FRAMING: upper-body portrait, the figure fills the right half of the frame, head in the upper-right quadrant, cropped by the bottom edge at waist level — no hands, no feet, no floor. The left side stays quieter and less detailed for interface text.
+</textarea>
+    <div class="row">
+      <button class="cp" onclick="cpText('klo-di_hong_vien-gop-t', this)">📋 Copy prompt cả khu</button>
+      <button class="dl" onclick="taiTxt('klo-di_hong_vien-gop-t', 'klo-di_hong_vien.txt')">⬇️ .txt</button>
+    </div>
+  </details>
+</article>
 </section>
 
 <h2>📌 Ghi chú dựng phim</h2>

@@ -815,6 +815,37 @@
       mo_ta: "Tấm phù đoạt được trong lúc hỗn chiến. +14 sát thương một trận." },
   ];
 
+  // Media của Khoái Lạc Oa — khớp `KLO_MEDIA` trong game/engine.py.
+  // Đường dẫn tính từ `docs/` (trang game dùng `../` + đường dẫn này).
+  const KLO_MEDIA = [
+    {
+      ma: "thanh_am_quan", ten: "Thanh Âm quán", icon: "🫖",
+      mo_ta: "Tiệc trà, tiếng đàn và những câu chuyện chỉ nói khi đêm đã khuya.",
+      anh_nen: "assets/klo/klo_bg_thanh_am_quan.jpg",
+      video: "assets/klo/klo_vid_thanh_am_quan",
+    },
+    {
+      ma: "do_phuong", ten: "Đổ phường", icon: "🎲",
+      mo_ta: "Nơi bạn làm chủ cuộc chơi — đỏ đen, cược và vận may.",
+      anh_nen: "assets/klo/klo_bg_do_phuong.jpg",
+      video: "assets/klo/klo_vid_do_phuong",
+    },
+    {
+      ma: "di_hong_vien", ten: "Di Hồng Viện", icon: "👩🏻‍❤️‍💋‍👩🏼",
+      mo_ta: "Hành lang đêm, ba giai nhân và những bí mật riêng.",
+      anh_nen: "assets/klo/klo_bg_di_hong_vien.jpg",
+      video: "assets/klo/klo_vid_di_hong_vien",
+      npc: [
+        { ma: "lieu_nhu_yen", ten: "Liễu Như Yên", mo_ta: "Dịu dàng · Cầm kỳ thi họa",
+          anh: "assets/klo/klo_npc_lieu_nhu_yen.jpg", video: "assets/klo/klo_vid_lieu_nhu_yen" },
+        { ma: "hong_diep", ten: "Hồng Điệp", mo_ta: "Sắc sảo · Hay trêu ghẹo",
+          anh: "assets/klo/klo_npc_hong_diep.jpg", video: "assets/klo/klo_vid_hong_diep" },
+        { ma: "bach_lanh_suong", ten: "Bạch Lãnh Sương", mo_ta: "Kiêu kỳ · Bí ẩn",
+          anh: "assets/klo/klo_npc_bach_lanh_suong.jpg", video: "assets/klo/klo_vid_bach_lanh_suong" },
+      ],
+    },
+  ];
+
   // Vật phẩm CỐT TRUYỆN: không bán, không tiêu hao, không phải nguyên liệu. Mô tả
   // trong truyện đã nói rõ công dụng dài hạn; hiện "nguyên liệu — bán lấy bạc" là
   // sai, và giá còn là null nên bán cũng không được. Chỉ khai để hiện đúng nghĩa.
@@ -4122,7 +4153,7 @@
     tl_tran_ky_nang, tl_tran_thu, tl_tran_tu_danh, _bat_dau_tran,
     TL_PHAM_GIAI, TL_THANH_THUC, TL_CONG_PHAP, TL_VO_KY, TL_PHAP_THUAT,
     _pham_giai, _thanh_thuc, _gia_hoc, _gia_nang,
-    tl_ky_nang_cua, tl_nang_cap, tl_phan_thuong_an,
+    tl_ky_nang_cua, tl_nang_cap, tl_phan_thuong_an, KLO_MEDIA,
     TL_VIEC, TL_YEU_THU, TL_CONG_THUC, TL_CHO_HANG, TL_BAN_GIA, TL_TU_VI_THUA, TRAN_CANH_GIOI,
     NGAY_MOI_NAM, THANG_MOI_NAM, NGAY_MOI_THANG,
     TUOI_DAU, THO_NGUYEN_LUYEN_KHI, CANH_BAO_THO_NAM,

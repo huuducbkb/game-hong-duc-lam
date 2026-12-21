@@ -1195,6 +1195,58 @@ TL_VAT_COT_TRUYEN = [
                   "khi thiết kế xong ba khu vực Thanh Âm quán, Đổ phường và Di Hồng Viện."},
 ]
 
+# Media của Khoái Lạc Oa — một nguồn cho cả Python, JS và Xưởng video.
+# Đường dẫn tính từ `docs/` (trang game dùng `../` + đường dẫn này).
+KLO_MEDIA = [
+    {
+        "ma": "thanh_am_quan",
+        "ten": "Thanh Âm quán",
+        "icon": "🫖",
+        "mo_ta": "Tiệc trà, tiếng đàn và những câu chuyện chỉ nói khi đêm đã khuya.",
+        "anh_nen": "assets/klo/klo_bg_thanh_am_quan.jpg",
+        "video": "assets/klo/klo_vid_thanh_am_quan",
+    },
+    {
+        "ma": "do_phuong",
+        "ten": "Đổ phường",
+        "icon": "🎲",
+        "mo_ta": "Nơi bạn làm chủ cuộc chơi — đỏ đen, cược và vận may.",
+        "anh_nen": "assets/klo/klo_bg_do_phuong.jpg",
+        "video": "assets/klo/klo_vid_do_phuong",
+    },
+    {
+        "ma": "di_hong_vien",
+        "ten": "Di Hồng Viện",
+        "icon": "👩🏻‍❤️‍💋‍👩🏼",
+        "mo_ta": "Hành lang đêm, ba giai nhân và những bí mật riêng.",
+        "anh_nen": "assets/klo/klo_bg_di_hong_vien.jpg",
+        "video": "assets/klo/klo_vid_di_hong_vien",
+        "npc": [
+            {
+                "ma": "lieu_nhu_yen",
+                "ten": "Liễu Như Yên",
+                "mo_ta": "Dịu dàng · Cầm kỳ thi họa",
+                "anh": "assets/klo/klo_npc_lieu_nhu_yen.jpg",
+                "video": "assets/klo/klo_vid_lieu_nhu_yen",
+            },
+            {
+                "ma": "hong_diep",
+                "ten": "Hồng Điệp",
+                "mo_ta": "Sắc sảo · Hay trêu ghẹo",
+                "anh": "assets/klo/klo_npc_hong_diep.jpg",
+                "video": "assets/klo/klo_vid_hong_diep",
+            },
+            {
+                "ma": "bach_lanh_suong",
+                "ten": "Bạch Lãnh Sương",
+                "mo_ta": "Kiêu kỳ · Bí ẩn",
+                "anh": "assets/klo/klo_npc_bach_lanh_suong.jpg",
+                "video": "assets/klo/klo_vid_bach_lanh_suong",
+            },
+        ],
+    },
+]
+
 # Công thức luyện đan. `can` là nguyên liệu, `bac` là tiền, `ti_le` là % thành công.
 TL_CONG_THUC = [
     {

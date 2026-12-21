@@ -377,10 +377,16 @@ Công thức sát thương dùng chung cho đánh tay, võ kỹ và pháp thuậ
 - Tên hiển thị: **Khoái Lạc Oa 🔞**.
 - Bấm mở **khung riêng** giống màn Động phủ.
 - Tự mở khi người chơi tới **Chương 2** — cùng cơ chế với **Vào động phủ**, không phụ thuộc cờ thắng boss.
-- Ba khu vực tạm dựng, chờ thiết kế chi tiết:
-  1. **Thanh Âm quán 🫖**
-  2. **Đổ phường 🎲** — *nơi bạn làm chủ cuộc chơi*
-  3. **Di Hồng Viện 👩🏻‍❤️‍💋‍👩🏼**
+- Ba khu vực đã có khung media, chờ nội dung chi tiết:
+  1. **Thanh Âm quán 🫖** — nền `assets/klo/klo_bg_thanh_am_quan.jpg`; video chờ `klo_vid_thanh_am_quan.mp4/webm`.
+  2. **Đổ phường 🎲** — *nơi bạn làm chủ cuộc chơi*; nền `assets/klo/klo_bg_do_phuong.jpg`; video chờ `klo_vid_do_phuong.mp4/webm`.
+  3. **Di Hồng Viện 👩🏻‍❤️‍💋‍👩🏼** — nền `assets/klo/klo_bg_di_hong_vien.jpg`; ba chân dung 3:4:
+     - `klo_npc_lieu_nhu_yen.jpg` — Liễu Như Yên (Dịu dàng · Cầm kỳ thi họa)
+     - `klo_npc_hong_diep.jpg` — Hồng Điệp (Sắc sảo · Hay trêu ghẹo)
+     - `klo_npc_bach_lanh_suong.jpg` — Bạch Lãnh Sương (Kiêu kỳ · Bí ẩn)
+     - Video chờ: `klo_vid_di_hong_vien`, `klo_vid_lieu_nhu_yen`, `klo_vid_hong_diep`, `klo_vid_bach_lanh_suong` (`.mp4/.webm`).
+- Media nằm ở `docs/assets/klo/`; chưa có file thật thì trang game và Xưởng video hiện placeholder, không vỡ bố cục.
+- Xưởng video có mục riêng **🔞 Khoái Lạc Oa** (`docs/xuong-video/#phan-khoai-lac-oa`) để copy prompt ảnh và theo dõi trạng thái ảnh/video.
 - Ví hiển thị số **Hồng Đức Nguyên Bảo** đang có.
 - Thắng boss Chương 2 (`c2_p10b`, chọn tin Tuyết Cơ) thưởng **1 Hồng Đức Nguyên Bảo**.
 - Nhánh thua/rút lui (`c2_p10b_thua`, `c2_p11b`) **không** nhận.
@@ -395,13 +401,17 @@ Mở từ Chương 2
 Ví: 0 Hồng Đức Nguyên Bảo
 
 Thanh Âm quán 🫖
-Đang chờ thiết kế chi tiết.
+[ảnh nền 9:16 · chờ vẽ]
+🎬 Video chờ: klo_vid_thanh_am_quan.mp4/webm
 
 Đổ phường 🎲
-Nơi bạn làm chủ cuộc chơi — đang chờ thiết kế chi tiết.
+[ảnh nền 9:16 · chờ vẽ]
+🎬 Video chờ: klo_vid_do_phuong.mp4/webm
 
 Di Hồng Viện 👩🏻‍❤️‍💋‍👩🏼
-Đang chờ thiết kế chi tiết.
+[ảnh nền 9:16 · chờ vẽ]
+[Liễu Như Yên] [Hồng Điệp] [Bạch Lãnh Sương]
+🎬 Video chờ: klo_vid_di_hong_vien.mp4/webm
 
 [Quay lại]
 ```

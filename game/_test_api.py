@@ -2950,6 +2950,24 @@ check("rút lui báo đúng lời rút lui", "rút lui" in _k["thong_bao"][0].lo
 check("rút lui không mở truyện ẩn", "mo_truyen_an_c2" in _tr7["co_su_kien"], False)
 check("rút lui không nhận Hồng Đức Nguyên Bảo", _E._tl_co(_tr7, "Hồng Đức Nguyên Bảo"), 0)
 
+# Media Khoái Lạc Oa: một nguồn cho Python, JS, trang game và Xưởng video.
+check("KLO_MEDIA đủ 3 khu", [k["ma"] for k in _E.KLO_MEDIA],
+      ["thanh_am_quan", "do_phuong", "di_hong_vien"])
+check("KLO_MEDIA Di Hồng Viện đủ 3 NPC", len(_E.KLO_MEDIA[2].get("npc") or []), 3)
+_pg_klo = open(os.path.join(_GOC_GAME, "docs/game/play.html"), encoding="utf-8").read()
+check("play.html nối đủ 6 ảnh Khoái Lạc Oa",
+      all(k["anh_nen"].replace("assets/", "../assets/") in _pg_klo
+          and all(n["anh"].replace("assets/", "../assets/") in _pg_klo for n in k.get("npc", []))
+          for k in _E.KLO_MEDIA), True)
+_pv_klo = open(os.path.join(_GOC_GAME, "docs/xuong-video/index.html"), encoding="utf-8").read()
+check("Xưởng video có mục Khoái Lạc Oa riêng", 'id="phan-khoai-lac-oa"' in _pv_klo, True)
+check("Xưởng video KLO đủ 3 khu",
+      all(f'id="klo-{k["ma"]}"' in _pv_klo for k in _E.KLO_MEDIA), True)
+check("Xưởng video KLO có nhãn Chưa có video (sẵn sàng úp)",
+      _pv_klo.count("Chưa có video (sẵn sàng úp)") >= 6, True)
+check("Xưởng video KLO dùng SHARED ART STYLE mới",
+      "Richly detailed 2D eastern fantasy painting style" in _pv_klo, True)
+
 print("\n=== VL. Viết lại chương 2 — sổ tiến độ khớp JSON thật ===")
 # Lớp 5 chống quên: sổ `tai-lieu/VIET-LAI-CHUONG2.md` phải khớp với JSON.
 # Ba lỗi bị bắt: (A) ghi ✅ mà nội dung vẫn y bản gốc, (B) đoạn trong JSON
