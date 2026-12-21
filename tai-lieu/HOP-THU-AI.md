@@ -7,7 +7,7 @@
 
 ## ĐANG CHỜ
 
-Hiện không có việc nào đang chờ.
+1. **`C3-02` — chốt `c3_b03`:** câu *"không ai hỏi ngươi từ đâu tới"* có phải "ngươi" phiếm chỉ không? Script rà soát 2026-12-21 xác nhận đây là lỗi duy nhất của Ch.2–3. Cần Gemini đọc và chốt **giữ** hay **đổi sang `ta`**.
 
 ## BÁO CÁO CHO GEMINI — Khoái Lạc Oa hoàn thiện: 25 giai nhân + 3 khu (2026-12-21)
 

@@ -6,6 +6,16 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-21 · Áp gói bàn giao 5 file + rà soát Ch.2–3
+
+- Chép `chuong1.json` từ gói bàn giao đè `game/chapters/chuong1.json`; file gói **thiếu khối `ket`**, đã giữ lại khối `ket` cũ. Đoạn đổi: `c1_p10b` (bản mới). 45/45 đoạn; `ket` còn; md5 `437b7b7e…` khớp `docs/game/du-lieu/chuong1.json` sau `tools/ban-giao/dong_bo_du_lieu.py`.
+- 4 tài liệu bàn giao đã nằm đúng chỗ và bản trong repo **mới hơn** bản zip: `GIAO-TIEP` giống hệt; `BAN-DO` có thêm dòng Bộ tiêu chí; `HUONG-DAN` đã sửa đường dẫn `tools/ban-giao/`; `TRANG-THAI` có đủ lịch sử tới 2026-12-21. Không ghi đè để khỏi lùi trạng thái.
+- `AGENTS.md` đã có khối 6 quy tắc + luật 0; luật 4 bổ sung câu **“Đã bỏ hoàn toàn Hệ Thống khỏi cốt truyện”**.
+- `docs/game/thu-chuong2-7k3m9q.html` **đã xoá từ `65c5570`**, lần này không xoá thêm file nào; 6 link bảo vệ, `demo/hybrid-1col.html`, `tools/luu-tru/chuong2-cu/` còn nguyên.
+- Rà soát bằng script trong `HUONG-DAN-RA-SOAT-CHUONG-2-3.md`: Ch.2 **28 đoạn, 0 lỗi**; Ch.3 **46 đoạn, 1 lỗi** `c3_b03` — `NGHI_LECH_NGOI_NGUOI`; 0 `CON_HE_THONG`, 0 `THIEU_CACH_SAU_DAU_CAU`, 0 `NHIEU_GACH_NGANG`.
+- Kiểm: engine **358/358**; API **655/0**; `dong_bo_du_lieu.py --check` khớp; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO; `kiem_van_phong` còn 1 lỗi cũ `c1_p03d`.
+- **Chưa push** — chờ commit + CI.
+
 ## 2026-12-21 · Khoái Lạc Oa hoàn thiện: 25 giai nhân + 3 khu chơi
 
 - Mở rộng `KLO_MEDIA` / `KLO_NPC` (Python + JS) từ 3 lên **25 giai nhân**, đủ trường `chung_toc`, `tinh_cach`, `trang_phuc`, `anh`, `video`, `diem_dau`; #1/#2/#3 khởi điểm `20/10/5`, #4–#25 `0`.

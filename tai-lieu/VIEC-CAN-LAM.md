@@ -4,6 +4,17 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-19** (đợt 3: hộp thư AI, soi CI đỏ `3603d91`)
 
+## ✅ XONG 2026-12-21 — Áp gói bàn giao 5 file + rà soát Ch.2–3
+
+- [x] Chép `chuong1.json` mới; giữ khối `ket` bị thiếu trong file gói; 45/45 đoạn; đồng bộ `docs/game/du-lieu/chuong1.json` (md5 khớp).
+- [x] 4 tài liệu bàn giao đã có đúng chỗ; giữ bản repo mới hơn thay vì ghi đè bản zip cũ.
+- [x] `AGENTS.md`: khối 6 quy tắc đã có; luật 4 thêm “bỏ hoàn toàn Hệ Thống”.
+- [x] `docs/game/thu-chuong2-7k3m9q.html` đã xoá từ `65c5570`; không xoá thêm file nào; 6 link bảo vệ còn nguyên.
+- [x] Chạy script rà soát: Ch.2 28 đoạn **0 lỗi**; Ch.3 46 đoạn **1 lỗi** `c3_b03` (`NGHI_LECH_NGOI_NGUOI`).
+- [x] Engine 358/358; API 655/0; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0.
+- [ ] **Chờ Gemini:** chốt `c3_b03` giữ hay đổi “ngươi”.
+- [ ] Chưa push — chờ commit + CI.
+
 ## ✅ XONG 2026-12-21 — Khoái Lạc Oa hoàn thiện (25 giai nhân + 3 khu)
 
 - [x] `KLO_NPC` 25 người, đủ chủng tộc/tính cách/trang phục/ảnh/video/điểm đầu; #1–#3 = 20/10/5.
