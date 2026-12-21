@@ -21,7 +21,7 @@ Hiện không có việc nào đang chờ.
 - **Bố cục**: khung thoại cố định **164px**; mọi bảng chọn nằm phía trên; ảnh thiếu hiện placeholder gọn.
 - **Xưởng video**: 3 nền 9:16 + 25 chân dung 3:4 + 25 slot video `klo_vid_01`…`klo_vid_25`; prompt dùng `STYLE_MOI`, có `ADULT CHARACTER RULE`.
 - **Kiểm**: engine **358/358**; API **655/0**; JS syntax OK; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO; `kiem_van_phong` còn 1 lỗi cũ `c1_p03d`.
-- **Trạng thái**: `[SERVER-OPENHANDS · CHƯA PUSH]` — CI **Kiểm thử** đang chờ; Pages đang chờ.
+- **Trạng thái**: `[GITHUB-MAIN · ĐÃ PUSH 2efebeb]` — CI **Kiểm thử** xanh (run `50837715174`); Pages xanh (run `50837715096`).
 
 ## BÁO CÁO CHO GEMINI — Media Khoái Lạc Oa trong Xưởng video (2026-12-21)
 

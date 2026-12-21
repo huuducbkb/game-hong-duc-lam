@@ -13,7 +13,7 @@
 - [x] Di Hồng Viện: băng chuyền 25 avatar `scroll-snap-type:x mandatory`; khung trên có avatar tròn + tên + bậc.
 - [x] Khung thoại 164px; bảng chọn phía trên; placeholder ảnh gọn.
 - [x] Xưởng video: 3 nền + 25 chân dung + 25 slot video; prompt `STYLE_MOI` + adult rule.
-- [x] Engine 358/358; API 655/0; `kiem_prompt_anh` SACH; chưa push; CI đang chờ.
+- [x] Engine 358/358; API 655/0; `kiem_prompt_anh` SACH; push `2efebeb`; CI **Kiểm thử** xanh (run `50837715174`); Pages xanh (run `50837715096`).
 - [ ] **Chờ Sếp/Gemini:** vẽ 3 ảnh nền + 25 chân dung; gắn 3 video khu + 25 video chân dung.
 
 ## ✅ XONG 2026-12-21 — Media Khoái Lạc Oa trong Xưởng video

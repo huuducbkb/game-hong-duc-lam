@@ -14,7 +14,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - Khung thoại cố định **164px**; mọi bảng chọn `.klo-sheet` nằm phía trên. Ảnh thiếu hiện placeholder gọn, không vỡ layout.
 - Xưởng video: 3 nền 9:16 + 25 chân dung 3:4 + 25 slot video `klo_vid_01`…`klo_vid_25`; prompt dùng `STYLE_MOI` và `ADULT CHARACTER RULE`.
 - Kiểm: engine **358/358**; API **655/0**; JS syntax OK; `kiem_prompt_anh` SACH.
-- **Chưa push** — CI **Kiểm thử** đang chờ; Pages đang chờ.
+- **Đã push `2efebeb`** — CI **Kiểm thử** xanh (run `50837715174`); Pages xanh (run `50837715096`).
 
 ## 2026-12-21 · Media Khoái Lạc Oa trong Xưởng video
 
