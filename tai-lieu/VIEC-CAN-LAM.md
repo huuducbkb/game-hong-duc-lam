@@ -7,7 +7,7 @@
 ## ✅ XONG 2026-12-21 — Media Khoái Lạc Oa trong Xưởng video
 
 - [x] Thêm mục riêng **🔞 Khoái Lạc Oa** vào `docs/xuong-video/`, tách khỏi 14 cảnh trailer.
-- [x] Đủ slot 3 khu: 3 ảnh nền 9:16, 3 chân dung 3:4 Di Hồng Viện, 7 slot video chờ `klo_vid_*`.
+- [x] Đủ slot 3 khu: 3 ảnh nền 9:16, 3 chân dung 3:4 Di Hồng Viện, 6 slot video chờ `klo_vid_*`.
 - [x] Nhãn **Đã có ảnh / Chưa có ảnh** + **Đã có video / Chưa có video (sẵn sàng úp)**; placeholder gọn khi thiếu file.
 - [x] Prompt ảnh dùng `STYLE_MAU`/`STYLE_MOI` mới; có copy từng ảnh + copy cả khu.
 - [x] `KLO_MEDIA` ở Python + JS; `docs/game/play.html` nối 6 ảnh, thiếu thì hiện ô chờ.
