@@ -14,7 +14,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - `docs/game/thu-chuong2-7k3m9q.html` **đã xoá từ `65c5570`**, lần này không xoá thêm file nào; 6 link bảo vệ, `demo/hybrid-1col.html`, `tools/luu-tru/chuong2-cu/` còn nguyên.
 - Rà soát bằng script trong `HUONG-DAN-RA-SOAT-CHUONG-2-3.md`: Ch.2 **28 đoạn, 0 lỗi**; Ch.3 **46 đoạn, 1 lỗi** `c3_b03` — `NGHI_LECH_NGOI_NGUOI`; 0 `CON_HE_THONG`, 0 `THIEU_CACH_SAU_DAU_CAU`, 0 `NHIEU_GACH_NGANG`.
 - Kiểm: engine **358/358**; API **655/0**; `dong_bo_du_lieu.py --check` khớp; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO; `kiem_van_phong` còn 1 lỗi cũ `c1_p03d`.
-- **Chưa push** — chờ commit + CI.
+- **Đã push `4b5d9fc`** — CI **Kiểm thử** xanh (run `50840050350`); Pages xanh (run `50840050318`).
 
 ## 2026-12-21 · Khoái Lạc Oa hoàn thiện: 25 giai nhân + 3 khu chơi
 

@@ -13,7 +13,7 @@
 - [x] Chạy script rà soát: Ch.2 28 đoạn **0 lỗi**; Ch.3 46 đoạn **1 lỗi** `c3_b03` (`NGHI_LECH_NGOI_NGUOI`).
 - [x] Engine 358/358; API 655/0; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0.
 - [ ] **Chờ Gemini:** chốt `c3_b03` giữ hay đổi “ngươi”.
-- [ ] Chưa push — chờ commit + CI.
+- [x] Đã push `4b5d9fc`; CI **Kiểm thử** xanh (run `50840050350`); Pages xanh (run `50840050318`).
 
 ## ✅ XONG 2026-12-21 — Khoái Lạc Oa hoàn thiện (25 giai nhân + 3 khu)
 
