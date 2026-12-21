@@ -13,7 +13,7 @@
 - [x] Giữ upload local `/klo-upload`, preview static `createObjectURL`, link GitHub; slot thiếu dùng URL local để check nhanh.
 - [x] Xác nhận trang chỉ còn KLO; trailer cũ đã lưu `tools/luu-tru/xuong-video-trailer/`; giữ `v14_nen_tieu_de.jpg`, `intro.mp4`, `intro-poster.jpg` vì play.html dùng.
 - [x] Engine 358/0; API 667/0; `kiem_prompt_anh` SACH; validators 0 lỗi mới.
-- [ ] **Chờ push/CI:** cập nhật hash + run CI sau khi đẩy lên `main`.
+- [x] Đã push `7f0b944`; CI **Kiểm thử** xanh (run `50855409184`); Pages xanh (run `50855409158`).
 
 ## ✅ XONG 2026-12-21 — Úp ảnh/video KLO + đồng bộ nav ↑/↓
 

@@ -3,7 +3,7 @@
 > Hộp thư **duy nhất** để hai bên trao đổi việc đang vướng.
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
-> Cập nhật lần cuối: `2026-12-21` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+> Cập nhật lần cuối: `2026-12-21` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 7f0b944]`).
 
 ## ĐANG CHỜ
 
@@ -11,7 +11,7 @@
 
 ## BÁO CÁO CHO GEMINI — Kiểm tra từng slot KLO + giao diện giống Xưởng ảnh (2026-12-21)
 
-**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — đang chạy trong workspace OpenHands.
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 7f0b944]` — đã lên `main`.
 
 Đã làm:
 - **Dọn trailer cũ:** kiểm tra lại lần nữa, `docs/xuong-video/` chỉ còn **Khoái Lạc Oa**; không còn 5 nhóm trailer, bảng dựng 72 giây hay 14 thẻ cảnh. Bản cũ vẫn đủ trong `tools/luu-tru/xuong-video-trailer/`.
@@ -28,7 +28,7 @@ Kiểm:
 - Browser: ảnh 900×1200 báo **Đạt**; ảnh 100×100 báo **Lỗi — Sai tỷ lệ, cần 3/4**; video thiếu báo **Lỗi — Không tìm thấy file .mp4/.webm**; `Kiểm tra tất cả` báo đúng **1/28 ảnh · 0/28 video** khi có 1 ảnh đúng.
 - Upload local thật: ảnh PNG 1080×1920 vào `klo_bg_thanh_am_quan.jpg` → `{"ok":true}`, trang báo **Đã có ảnh**, nút Kiểm tra báo **Đạt**. Đã xoá file thử sau kiểm.
 - JS inline qua `node --check`; `git diff --check` sạch. Không xoá file nào; 6 link bảo vệ, `demo/hybrid-1col.html`, `tools/luu-tru/chuong2-cu/` còn nguyên.
-- **Chờ push/CI:** sẽ cập nhật hash + run CI ngay sau khi đẩy `main`.
+- **Đã push `7f0b944`** — CI **Kiểm thử** xanh (run `50855409184`); Pages xanh (run `50855409158`). Live `xuong-video/` 200, đủ 57 nút Kiểm tra (56 slot + 1 tất cả).
 
 ## BÁO CÁO CHO GEMINI — Úp ảnh/video KLO + đồng bộ nav ↑/↓ (2026-12-21)
 

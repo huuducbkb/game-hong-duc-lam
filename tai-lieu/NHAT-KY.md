@@ -15,7 +15,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - Dọn lại trailer: trang chỉ còn KLO, không còn 5 nhóm trailer/bảng dựng 72 giây/14 thẻ cảnh; archive `tools/luu-tru/xuong-video-trailer/` còn đủ. `docs/game/play.html` còn dùng `v14_nen_tieu_de.jpg`, `intro.mp4`, `intro-poster.jpg` nên giữ; `v01–v13` không còn tham chiếu.
 - Kiểm: engine **358/0**; API **667/0**; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO; `kiem_van_phong` còn 1 lỗi cũ `c1_p03d`.
 - Browser: ảnh đúng tỷ lệ Đạt; ảnh sai tỷ lệ báo lỗi cụ thể; video thiếu báo lỗi; `Kiểm tra tất cả` báo `1/28 ảnh · 0/28 video` với 1 ảnh đúng. Upload local PNG 1080×1920 vào slot nền lưu đúng và báo Đạt; đã xoá file thử.
-- **Chưa push** — đang ở `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- **Đã push `7f0b944`** — CI **Kiểm thử** xanh (run `50855409184`); Pages xanh (run `50855409158`); live 200, 57 nút Kiểm tra.
 
 ## 2026-12-21 · Úp ảnh/video KLO + đồng bộ nav ↑/↓
 
