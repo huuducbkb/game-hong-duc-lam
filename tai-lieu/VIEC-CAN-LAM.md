@@ -11,6 +11,7 @@
 - [x] `KHUNG_HINH` / `MAU_SHEET` / `STYLE_MAU_TRONG` bỏ nhắc giấy dó; 7 prompt giao diện đổi nền trung tính; thêm `la_anh_giao_dien()`.
 - [x] Dựng lại `docs/xuong/index.html` + 2 tệp `.txt`; 0 khối style cũ.
 - [x] `kiem_prompt_anh` SACH; API 629/0; engine 341/341.
+- [x] Đã push `687e97e`; CI Kiểm thử xanh (run `50780064144`); trang live `xuong/` 200.
 - [ ] **Chờ Sếp/Gemini:** duyệt 4 ảnh mẫu mới khi vẽ xong.
 
 ## ✅ XONG 2026-12-21 — Khoái Lạc Oa + Hồng Đức Nguyên Bảo

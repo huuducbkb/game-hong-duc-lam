@@ -101,4 +101,4 @@ Hiện không có việc nào đang chờ.
 - `KHUNG_HINH`, `MAU_SHEET`, `STYLE_MAU_TRONG` bỏ nhắc giấy dó trắng; 7 prompt giao diện đổi sang nền trung tính, viền nâu đậm; thêm `la_anh_giao_dien()` để ảnh giao diện không bị nối khung ảnh truyện.
 - **Đo:** `docs/xuong/index.html` có **34** khối SHARED, **140** lần style mới, **0** khối cũ; `c1/c2 .txt` mỗi tệp đúng **1** khối style.
 - **Kiểm:** `kiem_prompt_anh` **SACH** (106 prompt · 99 ảnh truyện/nhân vật); API **629/0**; engine **341/341**.
-- Trạng thái: `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- Trạng thái: `[GITHUB-MAIN · ĐÃ PUSH 687e97e]` — CI **Kiểm thử** xanh (run `50780064144`).

@@ -24,6 +24,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - Dựng lại `docs/xuong/index.html` + `docs/xuong/txt/*.txt`: **34** khối SHARED, **140** lần `Richly detailed 2D eastern fantasy`, **0** khối cũ; mỗi tệp `.txt` có đúng **1** khối style.
 - `kiem_prompt_anh`: **SACH** (106 prompt · 99 ảnh truyện/nhân vật). API: **629/0**; engine **341/341**.
 - Cập nhật `AGENTS.md` mục NÉT VẼ và `tai-lieu/VIEC-CAN-LAM.md` theo phong cách mới.
+- **Đã push:** `687e97e` — CI **Kiểm thử** xanh (run `50780064144`); Pages xanh; trang live `xuong/` trả 200, 140 lần style mới, 0 khối cũ.
 
 ### Ghi thêm sau khi rebase
 
