@@ -14,6 +14,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - Thêm `Hồng Đức Nguyên Bảo` vào `TL_VAT_COT_TRUYEN` (Python + JS) với chú thích công dụng nối sau.
 - Đồng bộ `docs/game/du-lieu/chuong2.json` md5 `b8aca97…`.
 - Kiểm: engine 341/341; API 629/0; `kiem_hai_nhanh` 0; `kiem_tuyet_doi` 0 CAO; `kiem_noi_tiep` 0; `kiem_van_phong` 1 #23 cũ `c1_p03d`.
+- **Đã push `4198aa4`** — workflow **Kiểm thử** xanh (run `50756874403`).
 
 ### Ghi thêm sau khi rebase
 

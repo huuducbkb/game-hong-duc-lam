@@ -12,6 +12,7 @@
 - [x] Thêm vật phẩm vào `TL_VAT_COT_TRUYEN` (Python + JS) với chú thích công dụng nối sau.
 - [x] Đồng bộ `chuong2.json`; engine 341/341; API 629/0; `kiem_hai_nhanh` 0; `kiem_tuyet_doi` 0 CAO.
 - [ ] **Chờ Sếp/Gemini:** thiết kế chi tiết 3 khu vực Khoái Lạc Oa và công dụng Hồng Đức Nguyên Bảo.
+- [x] Đã push `4198aa4`; CI **Kiểm thử** xanh (run `50756874403`).
 
 ## ✅ XONG 2026-12-20 (đợt 7) — Vá 5 cảnh lỗi #24/#26
 

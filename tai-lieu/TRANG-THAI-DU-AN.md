@@ -1,7 +1,7 @@
 # BẢNG TRẠNG THÁI DỰ ÁN — HỒNG ĐỨC TU TIÊN LỘ
 
 > **Một nơi duy nhất** để **sếp**, **Gemini**, và **OpenHands** nhìn vào là biết ngay việc gì xong, việc gì đang dở, AI nào đang chạy ở đâu.
-> Cập nhật lần cuối: `2026-12-21` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+> Cập nhật lần cuối: `2026-12-21` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 4198aa4]`).
 
 | Mã việc | Nội dung công việc | Phụ trách | Trạng thái | Nơi chạy / Ghi chú |
 | :--- | :--- | :--- | :--- | :--- |
@@ -30,7 +30,7 @@
 | `C3-06` | Chốt nguyên văn đoạn mở đầu `c3_b02` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 5324186]` Đoạn 1 nguyên văn Gemini; giữ đoạn 2; `c3_b02` 448 ký tự; 46/46 reachable; engine 335/335 |
 | `C3-07` | Nâng cấp 22 cảnh Ch.3 (13 địa điểm + 9 cảnh đinh) + Tiêu chí #32 | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 6adc531]` 22 `ke`; tb 272 từ; 46/46 reachable; 0 Hệ Thống; #32; engine 335/335; `c3_b05` còn placeholder |
 | `C3-08` | Vá 5 cảnh lỗi #24/#26 + 2 ghi chú kiểm cứng | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 532a4dc]` 5 `ke`; 128–334 từ; 46/46 reachable; 0 Hệ Thống; engine 335/335; `c3_b05` còn placeholder |
-| `UI-02` | Đổi **Phần thưởng ẩn** → **Khoái Lạc Oa 🔞**, mở từ Chương 2; thưởng `Hồng Đức Nguyên Bảo` khi thắng `c2_p10b` | OpenHands | `XONG — CHỜ PUSH` | `[SERVER-OPENHANDS · CHƯA PUSH]` 3 khu vực tạm dựng; `c2_p11b`/`c2_p10b_thua` không nhận; engine 341/341; API 629/0 |
+| `UI-02` | Đổi **Phần thưởng ẩn** → **Khoái Lạc Oa 🔞**, mở từ Chương 2; thưởng `Hồng Đức Nguyên Bảo` khi thắng `c2_p10b` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 4198aa4]` 3 khu vực tạm dựng; `c2_p11b`/`c2_p10b_thua` không nhận; engine 341/341; API 629/0 |
 | `VID-01` | *(Mẫu)* Kiểm tra chất lượng video mới xuất từ xưởng | Gemini | `CHỜ` | Khi có video mới, OpenHands đổi trạng thái thành `CHỜ GEMINI XEM VIDEO` và ghi link video ở cột này |
 
 ## Ghi chú chốt canon (không tự ý đổi)
@@ -108,3 +108,4 @@
 - **Đã push `5324186`** — workflow **Kiểm thử** xanh (run `50624731928`).
 - **Đã push `6adc531`** — workflow **Kiểm thử** xanh (run `50633444642`).
 - **Đã push `532a4dc`** — workflow **Kiểm thử** xanh (run `50651232397`).
+- **Đã push `4198aa4`** — workflow **Kiểm thử** xanh (run `50756874403`).

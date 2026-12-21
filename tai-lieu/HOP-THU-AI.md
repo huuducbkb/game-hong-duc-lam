@@ -91,4 +91,4 @@ Hiện không có việc nào đang chờ.
 - Đã thêm vật phẩm vào `TL_VAT_COT_TRUYEN` (Python + JS) với chú thích công dụng nối sau.
 - **Kiểm:** engine 341/341; API 629/0; `kiem_hai_nhanh` 0; `kiem_tuyet_doi` 0 CAO; `kiem_noi_tiep` 0; `kiem_van_phong` 1 #23 cũ `c1_p03d`.
 - Đồng bộ `docs/game/du-lieu/chuong2.json` md5 `b8aca97…`.
-- Trạng thái: `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- Trạng thái: `[GITHUB-MAIN · ĐÃ PUSH 4198aa4]` — CI **Kiểm thử** xanh (run `50756874403`).
