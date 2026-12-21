@@ -132,17 +132,35 @@ def build_gop_prompt(khu: dict) -> str:
     return "\n".join(dong)
 
 
+def _ten_trong_klo(duong: str) -> str:
+    """`assets/klo/x.jpg` hoặc `klo/x.jpg` -> `x.jpg`."""
+    ten = (duong or "").lstrip("/")
+    for tien_to in ("assets/klo/", "klo/"):
+        if ten.startswith(tien_to):
+            return ten[len(tien_to):]
+    return ten
+
+
 def co_anh(file: str) -> bool:
-    return TSAN.co_gi("klo/" + file)
+    return TSAN.co_gi("klo/" + _ten_trong_klo(file))
 
 
 def co_video(base: str) -> bool:
-    return TSAN.co_gi("klo/" + base + ".mp4") or TSAN.co_gi("klo/" + base + ".webm")
+    ten = _ten_trong_klo(base)
+    return TSAN.co_gi("klo/" + ten + ".mp4") or TSAN.co_gi("klo/" + ten + ".webm")
+
+
+def _duong_klo(ten: str) -> str:
+    """Ưu tiên tệp cục bộ vừa úp; chưa có mới trỏ kho."""
+    trong = "klo/" + ten
+    if (TSAN.ASSETS / trong).is_file():
+        return "../assets/" + trong
+    return TSAN.duong(trong)
 
 
 def duong_anh(file: str) -> str:
-    return TSAN.duong("klo/" + file)
+    return _duong_klo(_ten_trong_klo(file))
 
 
 def duong_video(base: str, duoi: str) -> str:
-    return TSAN.duong("klo/" + base + "." + duoi)
+    return _duong_klo(_ten_trong_klo(base) + "." + duoi)

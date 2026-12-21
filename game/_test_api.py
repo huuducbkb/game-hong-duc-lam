@@ -3004,6 +3004,27 @@ check("Xưởng video KLO dùng SHARED ART STYLE mới",
       "Richly detailed 2D eastern fantasy painting style" in _pv_klo, True)
 check("Xưởng video KLO nhắc người lớn trưởng thành",
       "ADULT CHARACTER RULE" in _pv_klo, True)
+check("Xưởng video KLO có nút úp ảnh từng slot",
+      _pv_klo.count('data-klo-up="anh"'), 28)
+check("Xưởng video KLO có nút úp video từng slot",
+      _pv_klo.count('data-klo-up="video"'), 28)
+check("Xưởng video KLO xem trước cục bộ bằng createObjectURL",
+      "URL.createObjectURL(file)" in _pv_klo and 'class="klo-preview"' in _pv_klo, True)
+check("Xưởng video KLO có ghi chú đích + link GitHub úp tay",
+      "docs/assets/klo/" in _pv_klo
+      and "github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" in _pv_klo, True)
+check("Xưởng video KLO gọi endpoint local /klo-upload",
+      "fetch('/klo-upload'" in _pv_klo, True)
+check("Xưởng video có nút nổi lên/xuống + safe-area mobile",
+      'class="nav-noi"' in _pv_klo and "safe-area-inset-bottom" in _pv_klo
+      and 'id="dau-trang"' in _pv_klo and 'id="cuoi-trang"' in _pv_klo, True)
+check("Xưởng video có anchor 25 giai nhân",
+      'id="klo-25-giai-nhan"' in _pv_klo, True)
+_ts = open(os.path.join(GOC, "tools_server.py"), encoding="utf-8").read()
+check("tools_server có endpoint /klo-upload và lưu đúng slot",
+      'p == "/klo-upload"' in _ts and "def luu_klo" in _ts and "KLO_DIR" in _ts, True)
+check("tools_server phục vụ trang xuong-video + assets",
+      '"/xuong-video/"' in _ts and 'p.startswith("/assets/")' in _ts, True)
 
 print("\n=== VL. Viết lại chương 2 — sổ tiến độ khớp JSON thật ===")
 # Lớp 5 chống quên: sổ `tai-lieu/VIET-LAI-CHUONG2.md` phải khớp với JSON.

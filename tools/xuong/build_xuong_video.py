@@ -26,15 +26,48 @@ import xuong_khoai_lac as K  # noqa: E402
 
 OUT = os.path.join(ROOT, "docs", "xuong-video", "index.html")
 
-def _klo_nhan(co_anh: bool, co_video: bool) -> str:
-    a = ("<span class='badge chac'>✅ Đã có ảnh</span>" if co_anh
-         else "<span class='badge thieu'>⬜ Chưa có ảnh</span>")
-    v = ("<span class='badge chac'>✅ Đã có video</span>" if co_video
-         else "<span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span>")
-    return f"<div class='klo-status'>{a}{v}</div>"
+GH_UP = "https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo"
 
 
-def _klo_anh(file: str, ti_le: str, cho: str) -> str:
+def _klo_nhan(co_anh: bool, co_video: bool, slot: str) -> str:
+    a = ("<span class='badge chac' data-klo-badge='anh'>✅ Đã có ảnh</span>" if co_anh
+         else "<span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span>")
+    v = ("<span class='badge chac' data-klo-badge='video'>✅ Đã có video</span>" if co_video
+         else "<span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span>")
+    return f"<div class='klo-status' data-klo-slot='{H.escape(slot)}'>{a}{v}</div>"
+
+
+def _klo_up_anh(file: str, slot: str) -> str:
+    ten = os.path.basename(file)
+    return f"""
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="{H.escape(slot)}"
+       data-klo-file="{H.escape(ten)}">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/{H.escape(ten)}</code> ·
+      <a href="{GH_UP}" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>"""
+
+
+def _klo_up_video(base: str, slot: str) -> str:
+    ten = os.path.basename(base)
+    return f"""
+  <div class="klo-up" data-klo-up="video" data-klo-slot="{H.escape(slot)}"
+       data-klo-file="{H.escape(ten)}">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/{H.escape(ten)}.mp4</code> hoặc
+      <code>.webm</code> · <a href="{GH_UP}" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>"""
+
+
+def _klo_anh(file: str, ti_le: str, cho: str, slot: str) -> str:
     co = K.co_anh(file)
     if co:
         inner = (f'<img src="{K.duong_anh(file)}" alt="" loading="lazy" '
@@ -45,18 +78,21 @@ def _klo_anh(file: str, ti_le: str, cho: str) -> str:
         span = f'<span class="klo-anh-cho">⬜ Chưa có ảnh<br>{H.escape(cho)}</span>'
     ti_le_css = "9/16" if ti_le.startswith("9:16") else "3/4"
     return (f'<div class="klo-anh" style="--klo-ti-le:{ti_le_css}">{inner}{span}</div>'
-            f'<div class="klo-file"><code>{H.escape(file)}</code> · {H.escape(ti_le)}</div>')
+            f'<div class="klo-file"><code>{H.escape(file)}</code> · {H.escape(ti_le)}</div>'
+            + _klo_up_anh(file, slot))
 
 
-def _klo_video(base: str, ti_le: str) -> str:
+def _klo_video(base: str, ti_le: str, slot: str) -> str:
     if K.co_video(base):
         mp4 = K.duong_video(base, "mp4")
         webm = K.duong_video(base, "webm")
-        return (f'<video class="klo-video-xem" controls playsinline preload="metadata">'
+        hien = (f'<video class="klo-video-xem" controls playsinline preload="metadata">'
                 f'<source src="{mp4}" type="video/mp4"><source src="{webm}" type="video/webm">'
                 f'</video><div class="klo-file">Video: <code>{H.escape(base)}.mp4/webm</code> · {H.escape(ti_le)}</div>')
-    return (f'<div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · '
-            f'<code>{H.escape(base)}.mp4/webm</code> · {H.escape(ti_le)}</div>')
+    else:
+        hien = (f'<div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · '
+                f'<code>{H.escape(base)}.mp4/webm</code> · {H.escape(ti_le)}</div>')
+    return hien + _klo_up_video(base, slot)
 
 
 def _klo_prompt(ma: str, prompt: str, nhan: str) -> str:
@@ -81,15 +117,15 @@ def _klo_khu(khu: dict) -> str:
             nma = npc["ma"]
             the.append(f"""
     <div class="klo-npc">
-      {_klo_nhan(K.co_anh(npc['anh']), K.co_video(npc['video']))}
-      {_klo_anh(npc['anh'], '3:4 dọc (900×1200)', 'chân dung')}
+      {_klo_nhan(K.co_anh(npc['anh']), K.co_video(npc['video']), 'npc-' + nma)}
+      {_klo_anh(npc['anh'], '3:4 dọc (900×1200)', 'chân dung', 'npc-' + nma)}
       <div class="klo-npc-ten">#{npc.get('so', '')} · {H.escape(npc['ten'])}</div>
       <div class="klo-npc-mo">{H.escape(npc['chung_toc'])} · {H.escape(npc['tinh_cach'])}</div>
       <div class="klo-npc-pc">{H.escape(npc['trang_phuc'])}</div>
       {_klo_prompt('npc-' + nma, K.prompt_npc(npc), npc['ten'])}
-      {_klo_video(npc['video'], '3:4 dọc')}
+      {_klo_video(npc['video'], '3:4 dọc', 'npc-' + nma)}
     </div>""")
-        npc_html = (f'<h3 class="klo-phu">Chân dung · {len(khu["npc"])} giai nhân trưởng thành</h3>'
+        npc_html = (f'<h3 class="klo-phu" id="klo-25-giai-nhan">Chân dung · {len(khu["npc"])} giai nhân trưởng thành</h3>'
                     '<div class="klo-npc-grid">' + "".join(the) + "</div>")
 
     return f"""
@@ -99,10 +135,10 @@ def _klo_khu(khu: dict) -> str:
     <span class="ratio">9:16</span>
   </header>
   <p class="mota">{H.escape(khu['mo_ta'])}</p>
-  {_klo_nhan(K.co_anh(khu['anh_nen']), K.co_video(khu['video']))}
-  {_klo_anh(khu['anh_nen'], '9:16 dọc (1080×1920)', 'ảnh nền')}
+  {_klo_nhan(K.co_anh(khu['anh_nen']), K.co_video(khu['video']), 'khu-' + ma)}
+  {_klo_anh(khu['anh_nen'], '9:16 dọc (1080×1920)', 'ảnh nền', 'khu-' + ma)}
   {_klo_prompt('bg-' + ma, K.prompt_nen(khu), 'ảnh nền ' + khu['ten'])}
-  {_klo_video(khu['video'], '9:16 dọc')}
+  {_klo_video(khu['video'], '9:16 dọc', 'khu-' + ma)}
   {npc_html}
   <details class="gop-phan">
     <summary>📦 Prompt vẽ TOÀN BỘ khu {H.escape(khu['ten'])} ({1 + len(khu.get('npc', []))} ảnh)</summary>
@@ -127,6 +163,11 @@ def _khoai_lac_oa() -> str:
   không chibi/anime, không chữ/logo/viền khung. Không dùng lại style thủy mặc cũ.</div>
   <div class="klo-legend"><span class="badge chac">✅ Đã có ảnh</span>
     <span class="badge thieu">⬜ Chưa có video (sẵn sàng úp)</span></div>
+  <div class="klo-nhay"><b>Nhảy nhanh:</b>
+    <a href="#klo-thanh_am_quan">🫖 Thanh Âm quán</a>
+    <a href="#klo-do_phuong">🎲 Đổ phường</a>
+    <a href="#klo-di_hong_vien">👩🏻‍❤️‍💋‍👩🏼 Di Hồng Viện</a>
+    <a href="#klo-25-giai-nhan">25 giai nhân</a></div>
   {''.join(_klo_khu(k) for k in K.KHU)}
 </section>"""
 
@@ -135,6 +176,7 @@ def _khoai_lac_oa() -> str:
 def _muc_luc() -> str:
     dong = " · ".join(
         f'<a href="#klo-{k["ma"]}">{k["icon"]} {H.escape(k["ten"])}</a>' for k in K.KHU)
+    dong += ' · <a href="#klo-25-giai-nhan">25 giai nhân</a>'
     return f"""
 <div class="ml-phan">
   <a class="ml-ten" href="#phan-khoai-lac-oa">🔞 Khoái Lạc Oa — media riêng</a>
@@ -159,7 +201,9 @@ TEMPLATE = """<!DOCTYPE html>
   --jade:#6fe0c0;--line:#2b3b57;--seal:#a8352a}
 *{box-sizing:border-box}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);
-  color:var(--ink);margin:0 auto;padding:18px;max-width:760px;line-height:1.55;-webkit-text-size-adjust:100%}
+  color:var(--ink);margin:0 auto;padding:18px 18px calc(96px + env(safe-area-inset-bottom,0px));
+  max-width:760px;line-height:1.55;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:12px}
 h1{font-size:20px;color:var(--gold);margin:6px 0 2px}
 h2{font-size:16px;color:var(--jade);margin:30px 0 6px;display:flex;flex-wrap:wrap;
   gap:8px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:7px}
@@ -209,6 +253,25 @@ th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;
 .klo-npc-mo{font-size:11px;color:var(--muted);margin:2px 0 4px}
 .klo-npc-pc{font-size:10.5px;line-height:1.45;color:#b9a8b7;margin:0 0 4px}
 .klo-npc .gop-phan{margin:8px 0 6px}
+.klo-nhay{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:10px 0 4px;
+  font-size:12px;color:#c9a9ba}
+.klo-nhay b{color:#ffb3c8;font-size:12px}
+.klo-nhay a{color:#f0c6d5;text-decoration:none;border-bottom:1px dotted #7a4560;padding:2px 0}
+.klo-up{margin:8px 0 4px;padding:8px;border:1px solid #3d2a3b;border-radius:8px;background:#120d18}
+.klo-up-nut{display:block;text-align:center;padding:9px 10px;border:1px dashed #7a4560;border-radius:8px;
+  color:#ffb3c8;font-size:12.5px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.klo-up-nut:active{background:#241522}
+.klo-up-nut input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.klo-up-tt{margin-top:6px;font-size:11.5px;line-height:1.5}
+.klo-up-tt .ok{display:block;color:#7fe0a8}
+.klo-up-tt .warn{display:block;color:#ffcf7a}
+.klo-preview{margin-top:7px}
+.klo-preview img,.klo-preview video{display:block;width:100%;max-width:230px;margin:0 auto;
+  border-radius:8px;border:1px solid #4a2b3d;background:#000}
+.klo-preview video{max-width:260px}
+.klo-up-dich{margin-top:6px;font-size:10.5px;line-height:1.5;color:#b9a8b7;text-align:center}
+.klo-up-dich code{font-size:10px}
+.klo-up-dich a{color:#9fd8ff;text-decoration:none;white-space:nowrap}
 details.gop,details.gop-phan,details.phu{margin:10px 0 16px;border:1px solid var(--line);
   border-radius:10px;background:#0e1726;padding:10px 12px}
 details.gop summary,details.gop-phan summary,details.phu summary{color:var(--jade);font-size:13px;
@@ -296,11 +359,13 @@ a.gui-gui{display:block;text-align:center;text-decoration:none;padding:10px 14px
 .lo-ds div{padding:3px 0;border-bottom:1px solid #1a2740}
 .lo-ds .ok{color:#7fe0a8}
 .lo-ds .warn{color:#ffb98a}
-.nav-noi{position:fixed;right:12px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:80}
+.nav-noi{position:fixed;right:12px;bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;gap:8px;z-index:120}
 .nav-noi a{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  font-size:20px;line-height:1;text-decoration:none;background:rgba(29,43,69,.92);border:1px solid #4a628c;
-  color:#ffd98a;box-shadow:0 2px 10px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent}
-.nav-noi a:active{background:#2b3d5c}
+  font-size:20px;line-height:1;text-decoration:none;background:rgba(29,43,69,.96);border:1px solid #6b4a62;
+  color:#ffd98a;box-shadow:0 2px 12px rgba(0,0,0,.55);-webkit-tap-highlight-color:transparent}
+.nav-noi a:active{background:#3a2435}
+@media (max-width:640px){.nav-noi{bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
@@ -324,6 +389,12 @@ __MUC_LUC__
 </div>
 
 __KHOAI_LAC_OA__
+
+<a id="cuoi-trang"></a>
+<div class="nav-noi">
+  <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" title="Lên đầu trang" aria-label="Lên đầu trang">⬆︎</a>
+  <a href="#" onclick="window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});return false" title="Xuống cuối trang" aria-label="Xuống cuối trang">⬇︎</a>
+</div>
 
 <script src="../assets/tai-san.js"></script>
 <script src="../assets/xuong-gui.js"></script>
@@ -638,6 +709,75 @@ function khoiTaoKiemTra(){
   const fv=document.getElementById('f-video');
   if(fv) fv.addEventListener('change',()=>{ if(fv.files && fv.files[0]) guiVideo(fv.files[0]); });
 }
+
+
+/* ===== Khoái Lạc Oa: úp ảnh/video từng slot ===== */
+function kloDocBase64(file){
+  return new Promise((ok,loi)=>{
+    const fr=new FileReader();
+    fr.onload=()=>{const s=String(fr.result||'');ok(s.slice(s.indexOf(',')+1));};
+    fr.onerror=loi; fr.readAsDataURL(file);
+  });
+}
+function kloTt(hop, html){
+  const tt=hop.querySelector('.klo-up-tt');
+  if(tt){tt.hidden=false;tt.innerHTML=html;}
+}
+function kloCapNhat(slot, loai, co){
+  const box=document.querySelector('[data-klo-slot="'+slot+'"]');
+  if(!box) return;
+  const b=box.querySelector('[data-klo-badge="'+loai+'"]');
+  if(!b) return;
+  if(loai==='anh') b.textContent=co?'✅ Đã có ảnh':'⬜ Chưa có ảnh';
+  else b.textContent=co?'✅ Đã có video':'⬜ Chưa có video (sẵn sàng úp)';
+  b.className='badge '+(co?'chac':'thieu');
+}
+function kloXemTruoc(hop, file, loai){
+  const khung=hop.querySelector('.klo-preview');
+  if(!khung) return;
+  if(hop._kloUrl) URL.revokeObjectURL(hop._kloUrl);
+  const url=URL.createObjectURL(file);
+  hop._kloUrl=url;
+  khung.hidden=false;
+  if(loai==='anh'){
+    const img=khung.querySelector('img');
+    if(img){img.src=url;img.hidden=false;}
+  }else{
+    const v=khung.querySelector('video');
+    if(v){v.src=url;v.hidden=false;v.load();}
+  }
+}
+async function kloUpMot(hop, file){
+  const loai=hop.dataset.kloUp;
+  const goc=hop.dataset.kloFile||'';
+  const duoi=(file.name||'').toLowerCase().endsWith('.webm')?'webm':'mp4';
+  const dich=loai==='video'?goc+'.'+duoi:goc;
+  kloXemTruoc(hop,file,loai);
+  kloTt(hop,'<span class="muted">⏳ Đang lưu…</span>');
+  try{
+    const data=await kloDocBase64(file);
+    const r=await fetch('/klo-upload',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({file:dich,data:data,loai:loai})});
+    let j={}; try{j=await r.json();}catch(_e){}
+    if(!r.ok||!j.ok) throw new Error((j&&j.error)||('HTTP '+r.status));
+    kloCapNhat(hop.dataset.kloSlot,loai,true);
+    kloTt(hop,'<span class="ok">✅ Đã lưu <code>'+dich+'</code> lên server local.</span>');
+  }catch(e){
+    kloTt(hop,'<span class="warn">👁️ Chưa bật tools_server — đang xem trước cục bộ. Úp tay: <code>docs/assets/klo/'+dich+'</code></span>');
+  }
+}
+function khoiTaoKloUp(){
+  document.querySelectorAll('[data-klo-up]').forEach(hop=>{
+    const inp=hop.querySelector('input[data-klo-input]');
+    if(!inp) return;
+    inp.addEventListener('change',()=>{
+      const f=inp.files&&inp.files[0];
+      if(f) kloUpMot(hop,f);
+      inp.value='';
+    });
+  });
+}
+khoiTaoKloUp();
 
 document.addEventListener('DOMContentLoaded',khoiTaoKiemTra);
 </script>

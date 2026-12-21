@@ -4,6 +4,16 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-19** (đợt 3: hộp thư AI, soi CI đỏ `3603d91`)
 
+## ✅ XONG 2026-12-21 — Úp ảnh/video KLO + đồng bộ nav ↑/↓
+
+- [x] 28 slot ảnh + 28 slot video KLO có nút **📤 Úp ảnh / 📤 Úp video**.
+- [x] Local `tools_server.py`: `POST /klo-upload` lưu đúng `docs/assets/klo/`; ảnh png/webp → jpg, video mp4/webm; tự dựng lại trang + báo **Đã có ảnh/video**.
+- [x] Static GitHub Pages: preview `URL.createObjectURL` + ghi đích + nút **Mở GitHub ↗**.
+- [x] `tools_server.py` phục vụ `/xuong-video/` + `/assets/...`.
+- [x] Nav ↑/↓ giống Xưởng ảnh, safe-area mobile; anchor 3 khu + 25 giai nhân; mục lục + “Nhảy nhanh”.
+- [x] Engine 358/0; API 664/0; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO.
+- [ ] **Chờ push/CI:** cập nhật hash + run CI sau khi đẩy lên `main`.
+
 ## ✅ XONG 2026-12-21 — Dọn Xưởng video chỉ còn Khoái Lạc Oa
 
 - [x] Gỡ 5 nhóm trailer cũ + bảng dựng 72 giây + 14 thẻ cảnh khỏi `docs/xuong-video/index.html`.

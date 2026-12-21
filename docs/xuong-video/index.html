@@ -9,7 +9,9 @@
   --jade:#6fe0c0;--line:#2b3b57;--seal:#a8352a}
 *{box-sizing:border-box}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);
-  color:var(--ink);margin:0 auto;padding:18px;max-width:760px;line-height:1.55;-webkit-text-size-adjust:100%}
+  color:var(--ink);margin:0 auto;padding:18px 18px calc(96px + env(safe-area-inset-bottom,0px));
+  max-width:760px;line-height:1.55;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:12px}
 h1{font-size:20px;color:var(--gold);margin:6px 0 2px}
 h2{font-size:16px;color:var(--jade);margin:30px 0 6px;display:flex;flex-wrap:wrap;
   gap:8px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:7px}
@@ -59,6 +61,25 @@ th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;
 .klo-npc-mo{font-size:11px;color:var(--muted);margin:2px 0 4px}
 .klo-npc-pc{font-size:10.5px;line-height:1.45;color:#b9a8b7;margin:0 0 4px}
 .klo-npc .gop-phan{margin:8px 0 6px}
+.klo-nhay{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:10px 0 4px;
+  font-size:12px;color:#c9a9ba}
+.klo-nhay b{color:#ffb3c8;font-size:12px}
+.klo-nhay a{color:#f0c6d5;text-decoration:none;border-bottom:1px dotted #7a4560;padding:2px 0}
+.klo-up{margin:8px 0 4px;padding:8px;border:1px solid #3d2a3b;border-radius:8px;background:#120d18}
+.klo-up-nut{display:block;text-align:center;padding:9px 10px;border:1px dashed #7a4560;border-radius:8px;
+  color:#ffb3c8;font-size:12.5px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.klo-up-nut:active{background:#241522}
+.klo-up-nut input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.klo-up-tt{margin-top:6px;font-size:11.5px;line-height:1.5}
+.klo-up-tt .ok{display:block;color:#7fe0a8}
+.klo-up-tt .warn{display:block;color:#ffcf7a}
+.klo-preview{margin-top:7px}
+.klo-preview img,.klo-preview video{display:block;width:100%;max-width:230px;margin:0 auto;
+  border-radius:8px;border:1px solid #4a2b3d;background:#000}
+.klo-preview video{max-width:260px}
+.klo-up-dich{margin-top:6px;font-size:10.5px;line-height:1.5;color:#b9a8b7;text-align:center}
+.klo-up-dich code{font-size:10px}
+.klo-up-dich a{color:#9fd8ff;text-decoration:none;white-space:nowrap}
 details.gop,details.gop-phan,details.phu{margin:10px 0 16px;border:1px solid var(--line);
   border-radius:10px;background:#0e1726;padding:10px 12px}
 details.gop summary,details.gop-phan summary,details.phu summary{color:var(--jade);font-size:13px;
@@ -146,11 +167,13 @@ a.gui-gui{display:block;text-align:center;text-decoration:none;padding:10px 14px
 .lo-ds div{padding:3px 0;border-bottom:1px solid #1a2740}
 .lo-ds .ok{color:#7fe0a8}
 .lo-ds .warn{color:#ffb98a}
-.nav-noi{position:fixed;right:12px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:80}
+.nav-noi{position:fixed;right:12px;bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;gap:8px;z-index:120}
 .nav-noi a{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  font-size:20px;line-height:1;text-decoration:none;background:rgba(29,43,69,.92);border:1px solid #4a628c;
-  color:#ffd98a;box-shadow:0 2px 10px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent}
-.nav-noi a:active{background:#2b3d5c}
+  font-size:20px;line-height:1;text-decoration:none;background:rgba(29,43,69,.96);border:1px solid #6b4a62;
+  color:#ffd98a;box-shadow:0 2px 12px rgba(0,0,0,.55);-webkit-tap-highlight-color:transparent}
+.nav-noi a:active{background:#3a2435}
+@media (max-width:640px){.nav-noi{bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
@@ -173,7 +196,7 @@ a.gui-gui{display:block;text-align:center;text-decoration:none;padding:10px 14px
 
 <div class="ml-phan">
   <a class="ml-ten" href="#phan-khoai-lac-oa">🔞 Khoái Lạc Oa — media riêng</a>
-  <div class="ml-con"><a href="#klo-thanh_am_quan">🫖 Thanh Âm quán</a> · <a href="#klo-do_phuong">🎲 Đổ phường</a> · <a href="#klo-di_hong_vien">👩🏻‍❤️‍💋‍👩🏼 Di Hồng Viện</a></div>
+  <div class="ml-con"><a href="#klo-thanh_am_quan">🫖 Thanh Âm quán</a> · <a href="#klo-do_phuong">🎲 Đổ phường</a> · <a href="#klo-di_hong_vien">👩🏻‍❤️‍💋‍👩🏼 Di Hồng Viện</a> · <a href="#klo-25-giai-nhan">25 giai nhân</a></div>
 </div>
 </div>
 
@@ -188,6 +211,11 @@ a.gui-gui{display:block;text-align:center;text-decoration:none;padding:10px 14px
   không chibi/anime, không chữ/logo/viền khung. Không dùng lại style thủy mặc cũ.</div>
   <div class="klo-legend"><span class="badge chac">✅ Đã có ảnh</span>
     <span class="badge thieu">⬜ Chưa có video (sẵn sàng úp)</span></div>
+  <div class="klo-nhay"><b>Nhảy nhanh:</b>
+    <a href="#klo-thanh_am_quan">🫖 Thanh Âm quán</a>
+    <a href="#klo-do_phuong">🎲 Đổ phường</a>
+    <a href="#klo-di_hong_vien">👩🏻‍❤️‍💋‍👩🏼 Di Hồng Viện</a>
+    <a href="#klo-25-giai-nhan">25 giai nhân</a></div>
 
 <article class="klo-khu" id="klo-thanh_am_quan">
   <header>
@@ -195,8 +223,18 @@ a.gui-gui{display:block;text-align:center;text-decoration:none;padding:10px 14px
     <span class="ratio">9:16</span>
   </header>
   <p class="mota">Tiệc trà, tiếng đàn và những câu chuyện chỉ nói khi đêm đã khuya.</p>
-  <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+  <div class='klo-status' data-klo-slot='khu-thanh_am_quan'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
   <div class="klo-anh" style="--klo-ti-le:9/16"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>ảnh nền</span></div><div class="klo-file"><code>assets/klo/klo_bg_thanh_am_quan.jpg</code> · 9:16 dọc (1080×1920)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="khu-thanh_am_quan"
+       data-klo-file="klo_bg_thanh_am_quan.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_bg_thanh_am_quan.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
 
   <details class="gop-phan">
     <summary>📋 Copy prompt ảnh — ảnh nền Thanh Âm quán</summary>
@@ -207,6 +245,16 @@ a.gui-gui{display:block;text-align:center;text-decoration:none;padding:10px 14px
     </div>
   </details>
   <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_thanh_am_quan.mp4/webm</code> · 9:16 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="khu-thanh_am_quan"
+       data-klo-file="klo_vid_thanh_am_quan">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_thanh_am_quan.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
 
   <details class="gop-phan">
     <summary>📦 Prompt vẽ TOÀN BỘ khu Thanh Âm quán (1 ảnh)</summary>
@@ -232,8 +280,18 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <span class="ratio">9:16</span>
   </header>
   <p class="mota">Nơi bạn làm chủ cuộc chơi — đỏ đen, cược và vận may.</p>
-  <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+  <div class='klo-status' data-klo-slot='khu-do_phuong'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
   <div class="klo-anh" style="--klo-ti-le:9/16"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>ảnh nền</span></div><div class="klo-file"><code>assets/klo/klo_bg_do_phuong.jpg</code> · 9:16 dọc (1080×1920)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="khu-do_phuong"
+       data-klo-file="klo_bg_do_phuong.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_bg_do_phuong.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
 
   <details class="gop-phan">
     <summary>📋 Copy prompt ảnh — ảnh nền Đổ phường</summary>
@@ -244,6 +302,16 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
   <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_do_phuong.mp4/webm</code> · 9:16 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="khu-do_phuong"
+       data-klo-file="klo_vid_do_phuong">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_do_phuong.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
 
   <details class="gop-phan">
     <summary>📦 Prompt vẽ TOÀN BỘ khu Đổ phường (1 ảnh)</summary>
@@ -269,8 +337,18 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     <span class="ratio">9:16</span>
   </header>
   <p class="mota">Hành lang đèn lồng, 25 giai nhân và những bí mật riêng.</p>
-  <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+  <div class='klo-status' data-klo-slot='khu-di_hong_vien'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
   <div class="klo-anh" style="--klo-ti-le:9/16"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>ảnh nền</span></div><div class="klo-file"><code>assets/klo/klo_bg_di_hong_vien.jpg</code> · 9:16 dọc (1080×1920)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="khu-di_hong_vien"
+       data-klo-file="klo_bg_di_hong_vien.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_bg_di_hong_vien.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
 
   <details class="gop-phan">
     <summary>📋 Copy prompt ảnh — ảnh nền Di Hồng Viện</summary>
@@ -281,10 +359,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
   <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_di_hong_vien.mp4/webm</code> · 9:16 dọc</div>
-  <h3 class="klo-phu">Chân dung · 25 giai nhân trưởng thành</h3><div class="klo-npc-grid">
+  <div class="klo-up" data-klo-up="video" data-klo-slot="khu-di_hong_vien"
+       data-klo-file="klo_vid_di_hong_vien">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_di_hong_vien.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
+  <h3 class="klo-phu" id="klo-25-giai-nhan">Chân dung · 25 giai nhân trưởng thành</h3><div class="klo-npc-grid">
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-lieu_nhu_yen'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_lieu_nhu_yen.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-lieu_nhu_yen"
+       data-klo-file="klo_npc_lieu_nhu_yen.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_lieu_nhu_yen.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#1 · Liễu Như Yên</div>
       <div class="klo-npc-mo">Nhân tộc (Châu Á) · Dịu dàng, cầm kỳ thi họa</div>
       <div class="klo-npc-pc">Trắng ngà &amp; hồng phớt · Hán phục tay rộng kín đáo · Mảnh mai thanh thoát</div>
@@ -298,10 +396,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_01.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-lieu_nhu_yen"
+       data-klo-file="klo_vid_01">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_01.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-hong_diep'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_hong_diep.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-hong_diep"
+       data-klo-file="klo_npc_hong_diep.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_hong_diep.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#2 · Hồng Điệp</div>
       <div class="klo-npc-mo">Nhân tộc (Châu Á) · Sắc sảo, hay trêu ghẹo</div>
       <div class="klo-npc-pc">Đỏ chu sa &amp; vàng hổ phách · Lụa tà xẻ nhẹ · Cân đối uyển chuyển</div>
@@ -315,10 +433,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_02.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-hong_diep"
+       data-klo-file="klo_vid_02">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_02.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-bach_lanh_suong'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_bach_lanh_suong.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-bach_lanh_suong"
+       data-klo-file="klo_npc_bach_lanh_suong.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_bach_lanh_suong.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#3 · Bạch Lãnh Sương</div>
       <div class="klo-npc-mo">Nhân tộc (Châu Á) · Kiêu kỳ, bí ẩn</div>
       <div class="klo-npc-pc">Trắng sương &amp; xanh băng · Choàng sa mỏng kín đáo · Cao mảnh thanh lạnh</div>
@@ -332,10 +470,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_03.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-bach_lanh_suong"
+       data-klo-file="klo_vid_03">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_03.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-elena'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_04_elena.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-elena"
+       data-klo-file="klo_npc_04_elena.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_04_elena.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#4 · Elena Vạn Hoa</div>
       <div class="klo-npc-mo">Nhân tộc (Châu Âu) · Tự tin, thích bàn luận</div>
       <div class="klo-npc-pc">Xanh hải quân &amp; vàng đồng · Đầm cung đình trễ vai vừa phải · Cao đầy đặn</div>
@@ -349,10 +507,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_04.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-elena"
+       data-klo-file="klo_vid_04">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_04.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-amara'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_05_amara.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-amara"
+       data-klo-file="klo_npc_05_amara.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_05_amara.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#5 · Amara Nguyệt Ảnh</div>
       <div class="klo-npc-mo">Nhân tộc (Châu Phi) · Ấm áp, phóng khoáng</div>
       <div class="klo-npc-pc">Vàng nghệ &amp; nâu đồng · Lụa quấn vai khoe tay · Săn chắc khoẻ khoắn</div>
@@ -366,10 +544,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_05.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-amara"
+       data-klo-file="klo_vid_05">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_05.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-ngao_thanh_lam'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_06_ngao_thanh_lam.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-ngao_thanh_lam"
+       data-klo-file="klo_npc_06_ngao_thanh_lam.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_06_ngao_thanh_lam.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#6 · Ngao Thanh Lam</div>
       <div class="klo-npc-mo">Long tộc · Uy nghiêm, điềm tĩnh</div>
       <div class="klo-npc-pc">Xanh lục bảo &amp; bạc · Lễ phục vảy rồng cổ cao · Cao ráo bệ vệ</div>
@@ -383,10 +581,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_06.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-ngao_thanh_lam"
+       data-klo-file="klo_vid_06">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_06.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-ho_bach_vu'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_07_ho_bach_vu.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-ho_bach_vu"
+       data-klo-file="klo_npc_07_ho_bach_vu.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_07_ho_bach_vu.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#7 · Hổ Bạch Vũ</div>
       <div class="klo-npc-mo">Hổ tộc · Bộc trực, nghĩa khí</div>
       <div class="klo-npc-pc">Cam đất &amp; vằn đen trắng · Giáp lụa ngắn gọn gàng · Thể thao mạnh mẽ</div>
@@ -400,10 +618,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_07.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-ho_bach_vu"
+       data-klo-file="klo_vid_07">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_07.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-ho_cam_tu'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_08_ho_cam_tu.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-ho_cam_tu"
+       data-klo-file="klo_npc_08_ho_cam_tu.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_08_ho_cam_tu.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#8 · Hồ Cẩm Tú</div>
       <div class="klo-npc-mo">Yêu tộc (Hồ ly) · Khéo léo, mê hoặc</div>
       <div class="klo-npc-pc">Tím mận &amp; hồng phấn · Áo sa khoác ngoài lụa ôm · Thắt đáy lưng ong</div>
@@ -417,10 +655,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_08.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-ho_cam_tu"
+       data-klo-file="klo_vid_08">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_08.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-xa_mac_ngan'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_09_xa_mac_ngan.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-xa_mac_ngan"
+       data-klo-file="klo_npc_09_xa_mac_ngan.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_09_xa_mac_ngan.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#9 · Xà Mặc Ngân</div>
       <div class="klo-npc-mo">Yêu tộc (Xà yêu) · Trầm lắng, khó đoán</div>
       <div class="klo-npc-pc">Đen tuyền &amp; xanh lục đậm · Sườn xám cổ cao xẻ tà · Thon dài mềm mại</div>
@@ -434,10 +692,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_09.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-xa_mac_ngan"
+       data-klo-file="klo_vid_09">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_09.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-phuong_xich_tieu'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_10_phuong_xich_tieu.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-phuong_xich_tieu"
+       data-klo-file="klo_npc_10_phuong_xich_tieu.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_10_phuong_xich_tieu.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#10 · Phượng Xích Tiêu</div>
       <div class="klo-npc-mo">Phượng tộc · Nhiệt huyết, kiêu hãnh</div>
       <div class="klo-npc-pc">Đỏ rực &amp; cam vàng kim · Vũ y thêu lông vai trần · Cao thanh tú</div>
@@ -451,10 +729,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_10.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-phuong_xich_tieu"
+       data-klo-file="klo_vid_10">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_10.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-huyen_tinh_nhi'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_11_huyen_tinh_nhi.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-huyen_tinh_nhi"
+       data-klo-file="klo_npc_11_huyen_tinh_nhi.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_11_huyen_tinh_nhi.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#11 · Huyền Tịnh Nhi</div>
       <div class="klo-npc-mo">Rùa tộc (Huyền Quy) · Kiên nhẫn, trầm ổn</div>
       <div class="klo-npc-pc">Xanh rêu &amp; nâu hổ phách · Áo dài cổ tròn kín đáo · Tròn trịa phúc hậu</div>
@@ -468,10 +766,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_11.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-huyen_tinh_nhi"
+       data-klo-file="klo_vid_11">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_11.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-ky_lan_chieu_duong'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_12_ky_lan_chieu_duong.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-ky_lan_chieu_duong"
+       data-klo-file="klo_npc_12_ky_lan_chieu_duong.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_12_ky_lan_chieu_duong.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#12 · Kỳ Lân Chiêu Dương</div>
       <div class="klo-npc-mo">Kỳ Lân tộc · Ngay thẳng, dịu tâm</div>
       <div class="klo-npc-pc">Vàng kem &amp; trắng ngọc · Bào lụa thêu vân mây · Thanh mảnh cân đối</div>
@@ -485,10 +803,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_12.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-ky_lan_chieu_duong"
+       data-klo-file="klo_vid_12">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_12.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-ma_huyen_da'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_13_ma_huyen_da.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-ma_huyen_da"
+       data-klo-file="klo_npc_13_ma_huyen_da.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_13_ma_huyen_da.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#13 · Ma Huyền Dạ</div>
       <div class="klo-npc-mo">Ma tộc · Lạnh lùng, thích thử thách</div>
       <div class="klo-npc-pc">Tím than &amp; đỏ thẫm · Áo choàng xẻ vai đai da · Cao sắc sảo</div>
@@ -502,10 +840,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_13.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-ma_huyen_da"
+       data-klo-file="klo_vid_13">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_13.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-moc_thanh_dao'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_14_moc_thanh_dao.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-moc_thanh_dao"
+       data-klo-file="klo_npc_14_moc_thanh_dao.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_14_moc_thanh_dao.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#14 · Mộc Thanh Đào</div>
       <div class="klo-npc-mo">Thụ tộc (Đào hoa) · Hiền hoà, dễ mến</div>
       <div class="klo-npc-pc">Hồng đào &amp; xanh lá non · Váy tầng voan hoa kín đáo · Nhẹ nhàng mảnh dẻ</div>
@@ -519,10 +877,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_14.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-moc_thanh_dao"
+       data-klo-file="klo_vid_14">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_14.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-tung_bach_diep'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_15_tung_bach_diep.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-tung_bach_diep"
+       data-klo-file="klo_npc_15_tung_bach_diep.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_15_tung_bach_diep.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#15 · Tùng Bách Diệp</div>
       <div class="klo-npc-mo">Thụ tộc (Cổ thụ) · Điềm đạm, lắng nghe</div>
       <div class="klo-npc-pc">Nâu gỗ trầm &amp; xanh thông · Vải đũi thêu lá cổ kín · Cao vững chãi</div>
@@ -536,10 +914,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_15.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-tung_bach_diep"
+       data-klo-file="klo_vid_15">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_15.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-da_xoa_le_quyen'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_16_da_xoa_le_quyen.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-da_xoa_le_quyen"
+       data-klo-file="klo_npc_16_da_xoa_le_quyen.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_16_da_xoa_le_quyen.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#16 · Dạ Xoa Lệ Quyên</div>
       <div class="klo-npc-mo">Dạ Xoa tộc · Mạnh mẽ, nóng nảy</div>
       <div class="klo-npc-pc">Đỏ rượu &amp; xám tro · Chiến vũ cách tân hở vai · Vạm vỡ săn chắc</div>
@@ -553,10 +951,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_16.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-da_xoa_le_quyen"
+       data-klo-file="klo_vid_16">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_16.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-quy_u_cam'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_17_quy_u_cam.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-quy_u_cam"
+       data-klo-file="klo_npc_17_quy_u_cam.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_17_quy_u_cam.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#17 · Quỷ U Cẩm</div>
       <div class="klo-npc-mo">Quỷ tộc · Sâu lắng, u sầu</div>
       <div class="klo-npc-pc">Xám bạc &amp; xanh chàm tối · Áo lụa dài rũ kín chân · Mảnh khảnh mong manh</div>
@@ -570,10 +988,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_17.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-quy_u_cam"
+       data-klo-file="klo_vid_17">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_17.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-cuong_thi_to_tam'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_18_cuong_thi_to_tam.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-cuong_thi_to_tam"
+       data-klo-file="klo_npc_18_cuong_thi_to_tam.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_18_cuong_thi_to_tam.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#18 · Cương Thi Tố Tâm</div>
       <div class="klo-npc-mo">Cương Thi tộc · Ít nói, cứng cỏi</div>
       <div class="klo-npc-pc">Xanh đá &amp; vàng nhạt · Quan phục cách tân cổ đứng · Thẳng thon gọn</div>
@@ -587,10 +1025,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_18.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-cuong_thi_to_tam"
+       data-klo-file="klo_vid_18">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_18.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-hac_dieu_lang'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_19_hac_dieu_lang.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-hac_dieu_lang"
+       data-klo-file="klo_npc_19_hac_dieu_lang.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_19_hac_dieu_lang.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#19 · Hắc Diệu Lăng</div>
       <div class="klo-npc-mo">Nhân tộc (Châu Âu) · Tinh nghịch, thích cá cược</div>
       <div class="klo-npc-pc">Đen nhám &amp; đỏ đô · Corset cổ điển &amp; váy dài · Đồng hồ cát rõ nét</div>
@@ -604,10 +1062,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_19.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-hac_dieu_lang"
+       data-klo-file="klo_vid_19">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_19.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-zara'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_20_zara.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-zara"
+       data-klo-file="klo_npc_20_zara.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_20_zara.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#20 · Zara Sa Mạc</div>
       <div class="klo-npc-mo">Nhân tộc (Châu Phi) · Trầm tư, quyến rũ ngầm</div>
       <div class="klo-npc-pc">Xanh coban &amp; vàng kim · Lụa mỏng phối khăn đầu · Cao cân đối</div>
@@ -621,10 +1099,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_20.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-zara"
+       data-klo-file="klo_vid_20">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_20.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-bich_hai_dao'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_21_bich_hai_dao.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-bich_hai_dao"
+       data-klo-file="klo_npc_21_bich_hai_dao.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_21_bich_hai_dao.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#21 · Bích Hải Dao</div>
       <div class="klo-npc-mo">Long tộc (Hải long) · Tự do, bay bổng</div>
       <div class="klo-npc-pc">Xanh dương thẫm &amp; trắng · Váy lụa khoét lưng vừa phải · Uyển chuyển mềm mại</div>
@@ -638,10 +1136,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_21.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-bich_hai_dao"
+       data-klo-file="klo_vid_21">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_21.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-bang_lien_hoa'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_22_bang_lien_hoa.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-bang_lien_hoa"
+       data-klo-file="klo_npc_22_bang_lien_hoa.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_22_bang_lien_hoa.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#22 · Băng Liên Hoa</div>
       <div class="klo-npc-mo">Ma tộc (Băng ma) · Khép kín, ít cười</div>
       <div class="klo-npc-pc">Xanh lam băng &amp; tím nhạt · Lụa dài cổ chữ V thanh lịch · Cao gầy thanh thoát</div>
@@ -655,10 +1173,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_22.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-bang_lien_hoa"
+       data-klo-file="klo_vid_22">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_22.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-tuyet_hac_nghi'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_23_tuyet_hac_nghi.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-tuyet_hac_nghi"
+       data-klo-file="klo_npc_23_tuyet_hac_nghi.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_23_tuyet_hac_nghi.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#23 · Tuyết Hạc Nghi</div>
       <div class="klo-npc-mo">Hạc tộc · Thanh tao, thích pha trà đọc sách</div>
       <div class="klo-npc-pc">Trắng ngọc &amp; đen mực · Áo đối khâm thêu cánh hạc kín đáo · Nhỏ nhắn nhưng trưởng thành</div>
@@ -672,10 +1210,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_23.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-tuyet_hac_nghi"
+       data-klo-file="klo_vid_23">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_23.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-lam_vu_phi'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_24_lam_vu_phi.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-lam_vu_phi"
+       data-klo-file="klo_npc_24_lam_vu_phi.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_24_lam_vu_phi.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#24 · Lâm Vũ Phi</div>
       <div class="klo-npc-mo">Ngân Lang tộc · Lanh lợi, hay trêu người</div>
       <div class="klo-npc-pc">Xám bạc &amp; xanh ngọc đậm · Áo ngắn cổ chéo kèm đai lụa · Săn chắc nhanh nhẹn</div>
@@ -689,10 +1247,30 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_24.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-lam_vu_phi"
+       data-klo-file="klo_vid_24">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_24.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div>
     <div class="klo-npc">
-      <div class='klo-status'><span class='badge thieu'>⬜ Chưa có ảnh</span><span class='badge thieu'>⬜ Chưa có video (sẵn sàng úp)</span></div>
+      <div class='klo-status' data-klo-slot='npc-thuong_lan_da'><span class='badge thieu' data-klo-badge='anh'>⬜ Chưa có ảnh</span><span class='badge thieu' data-klo-badge='video'>⬜ Chưa có video (sẵn sàng úp)</span></div>
       <div class="klo-anh" style="--klo-ti-le:3/4"><span class="klo-anh-cho">⬜ Chưa có ảnh<br>chân dung</span></div><div class="klo-file"><code>assets/klo/klo_npc_25_thuong_lan_da.jpg</code> · 3:4 dọc (900×1200)</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-slot="npc-thuong_lan_da"
+       data-klo-file="klo_npc_25_thuong_lan_da.jpg">
+    <label class="klo-up-nut">📤 Úp ảnh
+      <input type="file" accept="image/jpeg,image/png,image/webp" data-klo-input="anh">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_25_thuong_lan_da.jpg</code> ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
       <div class="klo-npc-ten">#25 · Thương Lan Dạ</div>
       <div class="klo-npc-mo">Yêu tộc (Ngọc Giao) · Trầm tĩnh, từng trải, giọng ấm</div>
       <div class="klo-npc-pc">Xanh lam thẫm &amp; vàng nhạt · Đầm lụa dài xẻ tà chừng mực · Đĩnh đạc trưởng thành</div>
@@ -706,6 +1284,16 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
     </div>
   </details>
       <div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · <code>assets/klo/klo_vid_25.mp4/webm</code> · 3:4 dọc</div>
+  <div class="klo-up" data-klo-up="video" data-klo-slot="npc-thuong_lan_da"
+       data-klo-file="klo_vid_25">
+    <label class="klo-up-nut">📤 Úp video
+      <input type="file" accept="video/mp4,video/webm" data-klo-input="video">
+    </label>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_vid_25.mp4</code> hoặc
+      <code>.webm</code> · <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
     </div></div>
   <details class="gop-phan">
     <summary>📦 Prompt vẽ TOÀN BỘ khu Di Hồng Viện (26 ảnh)</summary>
@@ -801,6 +1389,12 @@ TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no wat
   </details>
 </article>
 </section>
+
+<a id="cuoi-trang"></a>
+<div class="nav-noi">
+  <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" title="Lên đầu trang" aria-label="Lên đầu trang">⬆︎</a>
+  <a href="#" onclick="window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});return false" title="Xuống cuối trang" aria-label="Xuống cuối trang">⬇︎</a>
+</div>
 
 <script src="../assets/tai-san.js"></script>
 <script src="../assets/xuong-gui.js"></script>
@@ -1115,6 +1709,75 @@ function khoiTaoKiemTra(){
   const fv=document.getElementById('f-video');
   if(fv) fv.addEventListener('change',()=>{ if(fv.files && fv.files[0]) guiVideo(fv.files[0]); });
 }
+
+
+/* ===== Khoái Lạc Oa: úp ảnh/video từng slot ===== */
+function kloDocBase64(file){
+  return new Promise((ok,loi)=>{
+    const fr=new FileReader();
+    fr.onload=()=>{const s=String(fr.result||'');ok(s.slice(s.indexOf(',')+1));};
+    fr.onerror=loi; fr.readAsDataURL(file);
+  });
+}
+function kloTt(hop, html){
+  const tt=hop.querySelector('.klo-up-tt');
+  if(tt){tt.hidden=false;tt.innerHTML=html;}
+}
+function kloCapNhat(slot, loai, co){
+  const box=document.querySelector('[data-klo-slot="'+slot+'"]');
+  if(!box) return;
+  const b=box.querySelector('[data-klo-badge="'+loai+'"]');
+  if(!b) return;
+  if(loai==='anh') b.textContent=co?'✅ Đã có ảnh':'⬜ Chưa có ảnh';
+  else b.textContent=co?'✅ Đã có video':'⬜ Chưa có video (sẵn sàng úp)';
+  b.className='badge '+(co?'chac':'thieu');
+}
+function kloXemTruoc(hop, file, loai){
+  const khung=hop.querySelector('.klo-preview');
+  if(!khung) return;
+  if(hop._kloUrl) URL.revokeObjectURL(hop._kloUrl);
+  const url=URL.createObjectURL(file);
+  hop._kloUrl=url;
+  khung.hidden=false;
+  if(loai==='anh'){
+    const img=khung.querySelector('img');
+    if(img){img.src=url;img.hidden=false;}
+  }else{
+    const v=khung.querySelector('video');
+    if(v){v.src=url;v.hidden=false;v.load();}
+  }
+}
+async function kloUpMot(hop, file){
+  const loai=hop.dataset.kloUp;
+  const goc=hop.dataset.kloFile||'';
+  const duoi=(file.name||'').toLowerCase().endsWith('.webm')?'webm':'mp4';
+  const dich=loai==='video'?goc+'.'+duoi:goc;
+  kloXemTruoc(hop,file,loai);
+  kloTt(hop,'<span class="muted">⏳ Đang lưu…</span>');
+  try{
+    const data=await kloDocBase64(file);
+    const r=await fetch('/klo-upload',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({file:dich,data:data,loai:loai})});
+    let j={}; try{j=await r.json();}catch(_e){}
+    if(!r.ok||!j.ok) throw new Error((j&&j.error)||('HTTP '+r.status));
+    kloCapNhat(hop.dataset.kloSlot,loai,true);
+    kloTt(hop,'<span class="ok">✅ Đã lưu <code>'+dich+'</code> lên server local.</span>');
+  }catch(e){
+    kloTt(hop,'<span class="warn">👁️ Chưa bật tools_server — đang xem trước cục bộ. Úp tay: <code>docs/assets/klo/'+dich+'</code></span>');
+  }
+}
+function khoiTaoKloUp(){
+  document.querySelectorAll('[data-klo-up]').forEach(hop=>{
+    const inp=hop.querySelector('input[data-klo-input]');
+    if(!inp) return;
+    inp.addEventListener('change',()=>{
+      const f=inp.files&&inp.files[0];
+      if(f) kloUpMot(hop,f);
+      inp.value='';
+    });
+  });
+}
+khoiTaoKloUp();
 
 document.addEventListener('DOMContentLoaded',khoiTaoKiemTra);
 </script>

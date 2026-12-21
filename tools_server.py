@@ -5,10 +5,13 @@ Là công cụ tạm, xóa sau khi xong việc."""
 import base64
 import glob
 import html as html_lib
+import io
 import json
+import mimetypes
 import os
 import re
 import sys
+from urllib.parse import parse_qs, urlparse
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -23,6 +26,10 @@ try:
     from game import nen_anh as NEN  # nén ảnh trước khi lưu
 except Exception:
     NEN = None
+try:
+    from PIL import Image  # chuyển png/webp sang jpg đúng tên slot KLO
+except Exception:
+    Image = None
 ENV_PATH = f"{ROOT}/.env"
 try:
     from game.tai_san import co_gi as CO_GI  # tệp cục bộ hoặc đã có trên kho
@@ -32,6 +39,8 @@ except Exception:  # noqa: BLE001 - thiếu module thì chỉ xét tệp cục b
 
 UI_DIR = f"{ROOT}/docs/assets/ui"
 SCENE_DIR = f"{ROOT}/docs/assets/scene"
+DOCS_DIR = f"{ROOT}/docs"
+KLO_DIR = f"{ROOT}/docs/assets/klo"
 FIELDS = ["OPENROUTER_API_KEY", "geminikey", "geminikey1", "geminikey2", "geminikey3"]
 
 # Khối phong cách dùng chung cho TOÀN BỘ Xưởng ảnh (sếp chốt 2026-12-21).
@@ -1181,6 +1190,77 @@ def luu_theo_key(key: str, b64: str) -> str:
             return luu_anh(a["file"], b64, key=key)
     raise ValueError(f"Không có asset với key {key!r}")
 
+def _klo_slots() -> tuple[set, set]:
+    """Tên ảnh/video hợp lệ của Khoái Lạc Oa, lấy từ engine."""
+    try:
+        from game import engine as E
+    except Exception:
+        return set(), set()
+    anh, video = set(), set()
+    for khu in E.KLO_MEDIA:
+        anh.add(os.path.basename(khu["anh_nen"]))
+        video.add(os.path.basename(khu["video"]))
+        for npc in khu.get("npc", []):
+            anh.add(os.path.basename(npc["anh"]))
+            video.add(os.path.basename(npc["video"]))
+    return anh, video
+
+
+def _chuyen_anh(data: bytes, ten: str) -> bytes:
+    """Ảnh png/webp vẫn lưu đúng đuôi .jpg của slot."""
+    if Image is None or not ten.lower().endswith((".jpg", ".jpeg")):
+        return data
+    try:
+        im = Image.open(io.BytesIO(data))
+        im.load()
+        out = io.BytesIO()
+        im.convert("RGB").save(out, "JPEG", quality=92, optimize=True, progressive=True)
+        return out.getvalue()
+    except Exception:
+        return data
+
+
+def luu_klo(file: str, b64: str, loai: str) -> str:
+    """Lưu ảnh/video KLO đúng tên slot vào docs/assets/klo/."""
+    ten = os.path.basename(file or "")
+    if not ten:
+        raise ValueError("Thiếu tên tệp.")
+    anh_slots, video_slots = _klo_slots()
+    if loai == "video":
+        goc, duoi = os.path.splitext(ten)
+        duoi = duoi.lower()
+        if duoi not in (".mp4", ".webm"):
+            duoi = ".mp4"
+        ten = goc + duoi
+        if video_slots and goc not in video_slots:
+            raise ValueError(f"Slot video không hợp lệ: {goc}")
+        if not goc.startswith("klo_vid_"):
+            raise ValueError(f"Slot video không hợp lệ: {goc}")
+    else:
+        if not re.search(r"\.(jpe?g|png|webp)$", ten, re.I):
+            raise ValueError("Ảnh phải là .jpg/.jpeg/.png/.webp")
+        if anh_slots and ten not in anh_slots:
+            raise ValueError(f"Slot ảnh không hợp lệ: {ten}")
+        if not ten.startswith("klo_"):
+            raise ValueError(f"Slot ảnh không hợp lệ: {ten}")
+    raw = (b64 or "").split(",", 1)[-1]
+    data = base64.b64decode(raw)
+    if len(data) > 250 * 1024 * 1024:
+        raise ValueError("Tệp quá lớn (giới hạn 250 MB).")
+    if loai != "video":
+        data = _chuyen_anh(data, ten)
+    os.makedirs(KLO_DIR, exist_ok=True)
+    with open(os.path.join(KLO_DIR, ten), "wb") as f:
+        f.write(data)
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "tools", "xuong"))
+        import build_xuong_video as BX
+        BX.build_va_ghi()
+    except Exception:
+        pass
+    return ten
+
+
 def con_thieu_anh() -> list:
     """Danh sách asset chưa có file (để nhắc người dùng vẽ gì tiếp)."""
     co = {fn for fn, _ in list_files(UI_DIR) + list_files(SCENE_DIR)}
@@ -1319,17 +1399,46 @@ class H(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(b)
 
+    def _gui_tep(self, duong):
+        if not os.path.isfile(duong):
+            self._send("404", 404)
+            return
+        ctype = mimetypes.guess_type(duong)[0] or "application/octet-stream"
+        with open(duong, "rb") as f:
+            self._send(f.read(), ctype=ctype)
+
     def do_GET(self):
-        if self.path.startswith("/keys"):
+        p = urlparse(self.path).path
+        if p.startswith("/keys"):
             self._send(keys_page())
-        elif self.path.startswith("/upload"):
+        elif p.startswith("/upload"):
             self._send(json.dumps({"ok": False, "error": "dùng POST"}), ctype="application/json")
+        elif p in ("/xuong-video", "/xuong-video/", "/xuong-video/index.html"):
+            self._gui_tep(os.path.join(DOCS_DIR, "xuong-video", "index.html"))
+        elif p.startswith("/assets/"):
+            rel = p[len("/assets/"):]
+            if ".." in rel.split("/"):
+                self._send("404", 404)
+            else:
+                self._gui_tep(os.path.join(DOCS_DIR, "assets", rel))
         else:
             self._send(page())
 
     def do_POST(self):
         n = int(self.headers.get("Content-Length", 0))
         raw = self.rfile.read(n)
+        p = urlparse(self.path).path
+        if p == "/klo-upload":
+            try:
+                j = json.loads(raw.decode())
+                ten = luu_klo(j.get("file", ""), j.get("data", ""), j.get("loai", "anh"))
+                self._send(json.dumps({"ok": True, "saved": ten,
+                                       "path": "assets/klo/" + ten}, ensure_ascii=False),
+                           ctype="application/json")
+            except Exception as e:
+                self._send(json.dumps({"ok": False, "error": str(e)}, ensure_ascii=False),
+                           ctype="application/json")
+            return
         if self.path.startswith("/upload"):
             try:
                 j = json.loads(raw.decode())

@@ -6,6 +6,17 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-21 · Úp ảnh/video KLO + đồng bộ nav ↑/↓
+
+- Thêm nút **📤 Úp ảnh** cho 28 slot ảnh (3 nền 9:16 + 25 chân dung 3:4) và **📤 Úp video** cho 28 slot video (3 khu + 25 giai nhân) trong `docs/xuong-video/`.
+- `tools_server.py`: thêm `POST /klo-upload` lưu đúng `docs/assets/klo/<tên-slot>`; ảnh png/webp chuyển jpg khi có Pillow; video mp4/webm; tự gọi `build_va_ghi()` để trang cập nhật **Đã có ảnh / Đã có video**.
+- Bản tĩnh GitHub Pages: chọn file xem trước bằng `URL.createObjectURL`, ghi rõ đích + nút **Mở GitHub ↗**; không gọi được server thì chỉ xem trước cục bộ.
+- `tools_server.py` phục vụ `/xuong-video/` và `/assets/...` để mở local đúng trang.
+- Nav ↑/↓ đồng bộ Xưởng ảnh, thêm `env(safe-area-inset-bottom)` + nâng 72px trên mobile; anchor 3 khu + `#klo-25-giai-nhan`; mục lục và dải “Nhảy nhanh” đủ 4 nhóm.
+- Sửa `xuong_khoai_lac.py`: chuẩn hoá `assets/klo/...` → `klo/...`, ưu tiên file local vừa úp.
+- Kiểm: engine **358/0**; API **664/0**; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO; `kiem_van_phong` còn 1 lỗi cũ `c1_p03d`. Upload thử ảnh/video local đều lưu đúng slot, đã xoá file thử.
+- **Chưa push** — đang ở `[SERVER-OPENHANDS · CHƯA PUSH]`.
+
 ## 2026-12-21 · Dọn Xưởng video chỉ còn Khoái Lạc Oa
 
 - Gỡ khỏi trang 5 nhóm trailer cũ (**Mở — Phàm nhân, Tiên giới, Sức mạnh, Mất mát, Kết**), bảng dựng 72 giây, 14 thẻ cảnh, prompt tổng/nhạc và ghi chú dựng phim.

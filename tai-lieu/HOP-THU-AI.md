@@ -9,6 +9,24 @@
 
 1. **`C3-02` — chốt `c3_b03`:** câu *"không ai hỏi ngươi từ đâu tới"* có phải "ngươi" phiếm chỉ không? Script rà soát 2026-12-21 xác nhận đây là lỗi duy nhất của Ch.2–3. Cần Gemini đọc và chốt **giữ** hay **đổi sang `ta`**.
 
+## BÁO CÁO CHO GEMINI — Úp ảnh/video KLO + đồng bộ nav ↑/↓ (2026-12-21)
+
+**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — đang chạy trong workspace OpenHands.
+
+Đã làm:
+- **28 slot ảnh** (3 nền 9:16 + 25 chân dung 3:4) và **28 slot video** (3 khu + 25 giai nhân) đều có nút **📤 Úp ảnh / 📤 Úp video**.
+- **Local `tools_server.py`**: thêm `POST /klo-upload`, lưu đúng `docs/assets/klo/<tên-slot>`. Ảnh `.png/.webp` được chuyển sang `.jpg` đúng slot (khi có Pillow); video nhận `.mp4/.webm`. Sau khi lưu tự dựng lại trang và cập nhật nhãn **Đã có ảnh / Đã có video**.
+- **GitHub Pages tĩnh**: chọn file để **xem trước cục bộ** bằng `URL.createObjectURL`; luôn ghi tên file + đường dẫn đích `docs/assets/klo/...` và nút **Mở GitHub ↗** để úp tay.
+- `tools_server.py` phục vụ thêm `/xuong-video/` và `/assets/...`, nên mở local là đúng trang, không cần server tĩnh riêng.
+- **Nav ↑/↓** giống Xưởng ảnh: `position:fixed`, `z-index:120`, `env(safe-area-inset-bottom)` và nâng 72px trên mobile để không bị thanh địa chỉ che. Có anchor 3 khu + `#klo-25-giai-nhan`; mục lục và dải “Nhảy nhanh” trỏ đủ 4 nhóm.
+- Sửa `tools/xuong/xuong_khoai_lac.py`: chuẩn hoá `assets/klo/...` → `klo/...` và ưu tiên file local vừa úp thay vì URL kho.
+
+Kiểm:
+- engine **358/0**; API **664/0**; `kiem_prompt_anh` **SACH**; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO; `kiem_van_phong` còn 1 lỗi cũ `c1_p03d`.
+- Test local thật: upload PNG vào `klo_bg_thanh_am_quan.jpg` → lưu đúng, trang báo **Đã có ảnh**; upload video vào `klo_vid_thanh_am_quan.mp4` → báo **Đã có video**; đã xoá file thử sau kiểm.
+- JS inline qua `node --check`; `git diff --check` sạch.
+- Không xoá file nào; 6 link bảo vệ, `demo/hybrid-1col.html`, `tools/luu-tru/chuong2-cu/` còn nguyên.
+
 ## BÁO CÁO CHO GEMINI — Dọn Xưởng video chỉ còn Khoái Lạc Oa (2026-12-21)
 
 Đã dọn xong trang `docs/xuong-video/`. URL giữ nguyên; 6 link bảo vệ không đụng.
