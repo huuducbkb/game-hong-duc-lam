@@ -14,7 +14,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - Kiểm chéo ảnh trailer: `docs/game/play.html` còn dùng `v14_nen_tieu_de.jpg` (nền màn hình) → **giữ ảnh này**; `intro.mp4` + `intro-poster.jpg` cũng còn dùng. Các `v01–v13` không thấy tham chiếu trong `game/` hoặc `docs/game/`. Trong `docs/xuong-video/` chỉ có `index.html`, không có file ảnh để xoá.
 - `build_xuong_video.py` đã rút gọn, chỉ dựng KLO; vẫn đọc danh mục `tai-san-co-gi.json` và nạp `tai-san.js`. Cập nhật test cũ `video/xem-truoc.mp4` → kiểm trang chỉ còn KLO.
 - Kiểm: engine **358/358**; API **655/0**; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO; `kiem_van_phong` còn 1 lỗi cũ `c1_p03d`.
-- **Chưa push** — chờ commit + CI.
+- **Đã push `7673cf6`** — CI **Kiểm thử** xanh (run `50846148032`); Pages xanh (run `50846148058`).
 
 ## 2026-12-21 · Áp gói bàn giao 5 file + rà soát Ch.2–3
 

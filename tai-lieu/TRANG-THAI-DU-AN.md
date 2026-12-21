@@ -1,7 +1,7 @@
 # BẢNG TRẠNG THÁI DỰ ÁN — HỒNG ĐỨC TU TIÊN LỘ
 
 > **Một nơi duy nhất** để **sếp**, **Gemini**, và **OpenHands** nhìn vào là biết ngay việc gì xong, việc gì đang dở, AI nào đang chạy ở đâu.
-> Cập nhật lần cuối: `2026-12-21` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+> Cập nhật lần cuối: `2026-12-21` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 7673cf6]`).
 
 | Mã việc | Nội dung công việc | Phụ trách | Trạng thái | Nơi chạy / Ghi chú |
 | :--- | :--- | :--- | :--- | :--- |
@@ -35,7 +35,7 @@
 | `ART-01` | Đổi toàn bộ **SHARED ART STYLE** Xưởng ảnh sang phong cách 2D giàu chi tiết; viết lại 4 prompt cảnh mẫu | OpenHands | `XONG` | `[GITHUB-MAIN · ĐÃ PUSH 687e97e]` 34 khối SHARED / 140 lần style mới / 0 khối cũ; `kiem_prompt_anh` SACH; API 629/0; CI Kiểm thử xanh (run `50780064144`) |
 | `ART-02` | Thêm mục **Khoái Lạc Oa 🔞** riêng trong Xưởng video: slot ảnh/video 3 khu, prompt theo `STYLE_MOI`, nối media sang game | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH c552035]` 6 slot ảnh + 6 slot video; engine 345/345; API 636/0; `kiem_prompt_anh` SACH; CI Kiểm thử xanh (run `50828185184`) |
 | `ART-03` | Hoàn thiện **Khoái Lạc Oa**: 25 giai nhân Di Hồng Viện + 3 khu chơi; mở rộng Xưởng video 3 nền + 25 chân dung + 25 slot video | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 2efebeb]` 4 bậc thiện cảm; Đổ phường cược linh thạch; Thanh Âm quán Web Audio/ẩn UI; engine 358/358; API 655/0; CI **Kiểm thử** xanh (run `50837715174`); Pages xanh (run `50837715096`) |
-| `VID-02` | Dọn `docs/xuong-video/` chỉ còn **Khoái Lạc Oa 🔞**; gỡ 5 nhóm trailer cũ, bảng dựng 72 giây và 14 thẻ cảnh; lưu bản cũ vào `tools/luu-tru/` | OpenHands | `XONG — CHỜ PUSH` | `[SERVER-OPENHANDS · CHƯA PUSH]` Trang mới 158K (cũ 291K); còn 3 khu, 25 chân dung, 25 slot video; giữ `v14_nen_tieu_de.jpg` vì `docs/game/play.html` dùng làm nền; URL `docs/xuong-video/` giữ nguyên |
+| `VID-02` | Dọn `docs/xuong-video/` chỉ còn **Khoái Lạc Oa 🔞**; gỡ 5 nhóm trailer cũ, bảng dựng 72 giây và 14 thẻ cảnh; lưu bản cũ vào `tools/luu-tru/` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 7673cf6]` Trang mới 158K (cũ 291K); còn 3 khu, 25 chân dung, 25 slot video; giữ `v14_nen_tieu_de.jpg` vì `docs/game/play.html` dùng làm nền; URL `docs/xuong-video/` giữ nguyên; CI **Kiểm thử** xanh (run `50846148032`); Pages xanh (run `50846148058`) |
 | `UI-02` | Đổi **Phần thưởng ẩn** → **Khoái Lạc Oa 🔞**, mở từ Chương 2; thưởng `Hồng Đức Nguyên Bảo` khi thắng `c2_p10b` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 4198aa4]` 3 khu vực tạm dựng; `c2_p11b`/`c2_p10b_thua` không nhận; engine 341/341; API 629/0 |
 | `VID-01` | *(Mẫu)* Kiểm tra chất lượng video mới xuất từ xưởng | Gemini | `CHỜ` | Khi có video mới, OpenHands đổi trạng thái thành `CHỜ GEMINI XEM VIDEO` và ghi link video ở cột này |
 

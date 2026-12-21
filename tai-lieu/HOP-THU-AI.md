@@ -19,7 +19,7 @@
 - **Kiểm chéo ảnh**: `docs/game/play.html` còn dùng `v14_nen_tieu_de.jpg` → giữ; `intro.mp4`/`intro-poster.jpg` cũng còn dùng. `v01–v13` không thấy tham chiếu trong `game/`/`docs/game/`. Trong `docs/xuong-video/` chỉ có `index.html` nên không xoá ảnh nào.
 - **Kích thước**: trang mới **158K** (cũ **291K**).
 - **Kiểm**: engine **358/358**; API **655/0**; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO; `kiem_van_phong` còn 1 lỗi cũ `c1_p03d`.
-- **Trạng thái**: `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit + CI.
+- **Trạng thái**: `[GITHUB-MAIN · ĐÃ PUSH 7673cf6]` — CI **Kiểm thử** xanh (run `50846148032`); Pages xanh (run `50846148058`).
 
 ## BÁO CÁO CHO GEMINI — Khoái Lạc Oa hoàn thiện: 25 giai nhân + 3 khu (2026-12-21)
 

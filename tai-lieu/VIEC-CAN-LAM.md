@@ -12,7 +12,7 @@
 - [x] Giữ `v14_nen_tieu_de.jpg` vì `docs/game/play.html` đang dùng; không xoá file ảnh nào.
 - [x] Cập nhật test cũ `video/xem-truoc.mp4` sang kiểm "chỉ còn KLO".
 - [x] Engine 358/358; API 655/0; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0.
-- [ ] Chưa push — chờ commit + CI.
+- [x] Đã push `7673cf6`; CI **Kiểm thử** xanh (run `50846148032`); Pages xanh (run `50846148058`).
 
 ## ✅ XONG 2026-12-21 — Áp gói bàn giao 5 file + rà soát Ch.2–3
 
