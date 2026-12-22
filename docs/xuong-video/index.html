@@ -2388,6 +2388,11 @@ function kloCapNhat(slot, loai, co){
   else b.textContent=co?'✅ Đã có video':'⬜ Chưa có video (sẵn sàng úp)';
   b.className='badge '+(co?'chac':'thieu');
 }
+function kloUrlMoi(url){
+  if(!url) return '';
+  if(url.indexOf('blob:')===0) return url;
+  return url+(url.indexOf('?')>=0?'&':'?')+'t='+Date.now();
+}
 function kloHienAnh(hop, url){
   const khung=hop.parentElement && hop.parentElement.querySelector('[data-klo-anh-khung]');
   if(!khung) return;
@@ -2395,11 +2400,17 @@ function kloHienAnh(hop, url){
   if(!img){
     img=document.createElement('img');
     img.alt=''; img.loading='lazy'; img.dataset.kloAnhImg='1';
+    img.onerror=function(){
+      this.hidden=true;
+      const cho=khung.querySelector('[data-klo-anh-cho]');
+      if(cho) cho.hidden=false;
+    };
     khung.prepend(img);
   }
-  img.src=url; img.hidden=false;
   const cho=khung.querySelector('[data-klo-anh-cho]');
   if(cho) cho.hidden=true;
+  img.hidden=false;
+  img.src=kloUrlMoi(url);
 }
 function kloHienVideo(hop, url){
   const khung=hop.parentElement && hop.parentElement.querySelector('[data-klo-video-khung]');
@@ -2407,7 +2418,8 @@ function kloHienVideo(hop, url){
   khung.innerHTML='';
   const v=document.createElement('video');
   v.className='klo-video-xem'; v.dataset.kloVideoXem='1';
-  v.controls=true; v.playsInline=true; v.preload='metadata'; v.src=url;
+  v.controls=true; v.playsInline=true; v.preload='metadata';
+  v.src=kloUrlMoi(url);
   khung.appendChild(v);
 }
 function kloNenAnh(file, maxCanh=1920, q=0.9){
@@ -2603,7 +2615,7 @@ async function kloKiemTraAnh(hop){
     const r=await kloTaiAnh(c.url);
     if(!r.ok){ cuoi=r.msg; continue; }
     if(!kloKtTiLe(r.w,r.h,tiLe)) return {ok:false,msg:'Sai tỷ lệ: '+r.w+'×'+r.h+', cần '+tiLe};
-    return {ok:true,msg:'Đúng slot <code>'+ten+'</code> · '+r.w+'×'+r.h+' · '+tiLe};
+    return {ok:true,url:c.url,msg:'Đúng slot <code>'+ten+'</code> · '+r.w+'×'+r.h+' · '+tiLe};
   }
   return {ok:false,msg:cuoi||'Không tìm thấy file hoặc ảnh hỏng'};
 }
@@ -2625,7 +2637,7 @@ async function kloKiemTraVideo(hop){
     const r=await kloTaiVideo(c.url);
     if(!r.ok){ cuoi=r.msg; continue; }
     if(!kloKtTiLe(r.w,r.h,tiLe)) return {ok:false,msg:'Sai tỷ lệ: '+r.w+'×'+r.h+', cần '+tiLe};
-    return {ok:true,msg:'Đúng slot <code>'+ten+'.'+c.ext+'</code> · '+r.w+'×'+r.h+' · '+tiLe};
+    return {ok:true,url:c.url,ext:c.ext,msg:'Đúng slot <code>'+ten+'.'+c.ext+'</code> · '+r.w+'×'+r.h+' · '+tiLe};
   }
   return {ok:false,msg:cuoi||'Không tìm thấy file .mp4/.webm đúng slot'};
 }
@@ -2636,7 +2648,13 @@ async function kloKiemTra(hop){
   const r=hop.dataset.kloUp==='anh'?await kloKiemTraAnh(hop):await kloKiemTraVideo(hop);
   if(tt){tt.hidden=false;tt.className='klo-kt-tt '+(r.ok?'dat':'loi');
     tt.innerHTML=(r.ok?'✅ Đạt — ':'⚠️ Lỗi — ')+r.msg;}
-  if(r.ok) kloCapNhat(hop.dataset.kloSlot,hop.dataset.kloUp,true);
+  if(r.ok){
+    kloCapNhat(hop.dataset.kloSlot,hop.dataset.kloUp,true);
+    if(r.url){
+      if(hop.dataset.kloUp==='anh') kloHienAnh(hop,r.url);
+      else kloHienVideo(hop,r.url);
+    }
+  }
   return r.ok;
 }
 async function kloKiemTraTatCa(){

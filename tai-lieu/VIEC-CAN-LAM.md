@@ -4,13 +4,25 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-19** (đợt 3: hộp thư AI, soi CI đỏ `3603d91`)
 
+## ✅ XONG 2026-12-22 — Sửa khung xem trước KLO kẹt placeholder
+
+- [x] `kloKiemTraAnh()` / `kloKiemTraVideo()` trả thêm `url` của file vừa Đạt.
+- [x] `kloKiemTra()` gắn lại `<img>`/`<video>` ngay khi Đạt, không chỉ đổi badge.
+- [x] `kloUrlMoi()` gắn `?t=Date.now()` cho URL mạng, giữ `blob:` khi vừa upload.
+- [x] `kloHienAnh()` ẩn placeholder, hiện `<img>`, gắn lại `src`; `kloHienVideo()` dựng lại `<video>`, xoá placeholder.
+- [x] Áp dụng chung 28 slot ảnh + 28 slot video.
+- [x] Playwright: ảnh NPC 1080×1440 và video 270×480 từ trạng thái placeholder -> Kiểm tra Đạt -> media hiện; upload lại 2 PUT đúng path, thanh 100%, badge ✅.
+- [x] Quét đủ 56 slot: 28/28 ảnh hiện + placeholder ẩn; 28/28 video có `<video>` + placeholder xoá.
+- [x] Engine 359/0; API 680/0; `kiem_prompt_anh` SACH.
+- [ ] **Chờ push:** commit + push `main`, xác nhận CI/Pages, ghi mã vào `HOP-THU-AI` và `TRANG-THAI`.
+
 ## ✅ XONG 2026-12-22 — Úp KLO + lô 3 ảnh + tuổi 18–20
 
 - [x] 56 nút **Úp ảnh / Úp video** KLO dùng token GitHub chung, PUT Contents API đúng `docs/assets/klo/`; thêm thanh tiến trình từng nút.
 - [x] Sau khi úp tự hiện file, badge **✅ Đã có**, tự chạy `Kiểm tra` báo **Đạt**; bỏ khung xem trước lặp, còn 1 khung ảnh + 1 khung video mỗi thẻ.
 - [x] `docs/xuong`: 36 lô 3 ảnh / 106 ảnh; `docs/xuong-video`: 1 lô 3 nền + 9 lô chân dung (8×3 + 1); nút **📋 Copy lô 3 ảnh**, header dùng chung 1 lần, giữ copy lẻ.
 - [x] 25/25 `KLO_NPC` có `"tuoi": "18–20"`; prompt + `ADULT_RULE` 18–20; hiển thị tuổi trong game + Xưởng video; `kiem_prompt_anh` SACH.
-- [x] Engine 359/0; API 678/0; validators 0 lỗi mới; `dong_bo_du_lieu --check` khớp.
+- [x] Engine 359/0; API 680/0; validators 0 lỗi mới; `dong_bo_du_lieu --check` khớp.
 - [x] Playwright: ảnh 1080×1920 -> 1 PUT đúng path, 100%, badge ✅, Đạt, 0 `.klo-preview`; video mock -> 1 PUT đúng path, 100%, badge ✅; copy lô nhận đúng prompt.
 - [x] **Đã push `f2adfee`:** CI **Kiểm thử** xanh (run `51013488305`); Pages xanh (run `51013488297`); đã ghi mã vào `HOP-THU-AI` và `TRANG-THAI`.
 

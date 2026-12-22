@@ -3045,6 +3045,10 @@ check("Xưởng video KLO có ghi chú đích + link GitHub úp tay",
       and "github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" in _pv_klo, True)
 check("Xưởng video KLO có thanh tiến trình ở 56 nút úp",
       _pv_klo.count('class="klo-thanh"'), 56)
+check("Xưởng video KLO gắn lại ảnh/video khi Kiểm tra Đạt",
+      "kloHienAnh(hop,r.url)" in _pv_klo and "kloHienVideo(hop,r.url)" in _pv_klo, True)
+check("Xưởng video KLO phá cache khi gắn lại ảnh/video",
+      "function kloUrlMoi" in _pv_klo and "'t='+Date.now()" in _pv_klo, True)
 check("Xưởng video KLO có 1 lô 3 nền + 9 lô chân dung",
       _pv_klo.count("📋 Copy lô 3 ảnh"), 10)
 check("Xưởng ảnh có nút Copy lô 3 ảnh",

@@ -6,13 +6,22 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-22 · Sửa khung xem trước KLO kẹt placeholder
+
+- **Lỗi:** badge ✅ + `Kiểm tra` Đạt nhưng khung giữa vẫn “Chưa có ảnh chân dung”; `<img>` từng bị `onerror` ẩn, nhánh kiểm tra Đạt không gắn lại `src`.
+- **Sửa:** `kloKiemTraAnh/Video` trả `url`; `kloKiemTra()` gọi `kloHienAnh(hop,r.url)` / `kloHienVideo(hop,r.url)` khi Đạt; `kloUrlMoi()` phá cache `?t=Date.now()`; `kloHienAnh()` ẩn placeholder + hiện `<img>`; `kloHienVideo()` dựng lại `<video>` + xoá placeholder. Áp dụng 28 slot ảnh + 28 slot video.
+- Playwright: ảnh NPC 1080×1440 từ `<img hidden>` + placeholder -> Đạt -> ảnh hiện, placeholder ẩn, `src` có `?t=`; video 270×480 từ placeholder -> Đạt -> video hiện, placeholder xoá; upload lại 2 PUT đúng path, thanh 100%, badge ✅.
+- Quét đủ 56 slot: 28/28 ảnh hiện + placeholder ẩn; 28/28 video có `<video>` + placeholder xoá.
+- Kiểm: engine **359/0**; API **680/0**; `kiem_prompt_anh` SACH.
+- **Chưa push** — `[SERVER-OPENHANDS · CHƯA PUSH]`.
+
 ## 2026-12-22 · Úp KLO + lô 3 ảnh + tuổi 18–20
 
 - **Úp KLO:** 56 nút dùng token GitHub chung, nén ảnh JPEG ≤1920 cạnh dài / video `.mp4/.webm` ≤80 MB, PUT Contents API vào `docs/assets/klo/`; thêm thanh tiến trình từng nút; bỏ khung xem trước lặp, còn 1 khung ảnh + 1 khung video mỗi thẻ.
 - **Lô 3 ảnh:** `docs/xuong` 36 lô / 106 ảnh; `docs/xuong-video` 1 lô 3 nền + 9 lô chân dung (8×3 + 1). Mỗi lô 1 nút **📋 Copy lô 3 ảnh**, header `TASK`/`SHARED ART STYLE`/`TEXT RULE` 1 lần, `ADULT CHARACTER RULE` 1 lần cho lô chân dung; giữ copy lẻ.
 - **Tuổi:** 25/25 `KLO_NPC` có `"tuoi": "18–20"`; `ADULT_RULE` đổi 25+ → 18–20, vẫn tả người trưởng thành rõ; hiển thị trong `docs/game/play.html` + thẻ Xưởng video.
 - Playwright: ảnh 1080×1920 -> 1 PUT đúng `klo_bg_thanh_am_quan.jpg`, thanh 100%, badge ✅, `Kiểm tra` Đạt, 0 `.klo-preview`, 28 khung ảnh; video mock -> 1 PUT đúng `klo_vid_thanh_am_quan.mp4`, thanh 100%, badge ✅; copy lô nhận đúng prompt.
-- Kiểm: engine **359/0**; API **678/0**; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO; `kiem_van_phong` còn 1 lỗi cũ `c1_p03d`; `dong_bo_du_lieu --check` khớp.
+- Kiểm: engine **359/0**; API **680/0**; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO; `kiem_van_phong` còn 1 lỗi cũ `c1_p03d`; `dong_bo_du_lieu --check` khớp.
 - **Đã push `f2adfee`** — CI **Kiểm thử** xanh (run `51013488305`); Pages xanh (run `51013488297`).
 
 ## 2026-12-21 · Chốt `C3-02` — giữ nguyên `c3_b03`
