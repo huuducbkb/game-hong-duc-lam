@@ -53,6 +53,7 @@ def _klo_up_anh(file: str, slot: str, ti_le: str) -> str:
     </div>
     <div class="klo-kt-tt" hidden></div>
     <div class="klo-up-tt" hidden></div>
+    <div class="klo-thanh" hidden><div class="klo-thanh-ruot"></div></div>
     <div class="klo-up-dich">Đích: <code>docs/assets/klo/{H.escape(ten)}</code> ·
       <a href="{GH_UP}" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
   </div>"""
@@ -75,6 +76,7 @@ def _klo_up_video(base: str, slot: str, ti_le: str) -> str:
     </div>
     <div class="klo-kt-tt" hidden></div>
     <div class="klo-up-tt" hidden></div>
+    <div class="klo-thanh" hidden><div class="klo-thanh-ruot"></div></div>
     <div class="klo-up-dich">Đích: <code>docs/assets/klo/{H.escape(ten)}.mp4</code> hoặc
       <code>.webm</code> · <a href="{GH_UP}" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
   </div>"""
@@ -135,12 +137,12 @@ def _klo_khu(khu: dict) -> str:
       {_klo_nhan(K.co_anh(npc['anh']), K.co_video(npc['video']), 'npc-' + nma)}
       {_klo_anh(npc['anh'], '3:4 dọc (900×1200)', 'chân dung', 'npc-' + nma)}
       <div class="klo-npc-ten">#{npc.get('so', '')} · {H.escape(npc['ten'])}</div>
-      <div class="klo-npc-mo">{H.escape(npc['chung_toc'])} · {H.escape(npc['tinh_cach'])}</div>
+      <div class="klo-npc-mo">{H.escape(npc['chung_toc'])} · {H.escape(npc['tinh_cach'])} · {H.escape(npc.get('tuoi') or '18–20')} tuổi</div>
       <div class="klo-npc-pc">{H.escape(npc['trang_phuc'])}</div>
       {_klo_prompt('npc-' + nma, K.prompt_npc(npc), npc['ten'])}
       {_klo_video(npc['video'], '3:4 dọc', 'npc-' + nma)}
     </div>""")
-        npc_html = (f'<h3 class="klo-phu" id="klo-25-giai-nhan">Chân dung · {len(khu["npc"])} giai nhân trưởng thành</h3>'
+        npc_html = (f'<h3 class="klo-phu" id="klo-25-giai-nhan">Chân dung · {len(khu["npc"])} giai nhân trưởng thành (18–20 tuổi)</h3>'
                     '<div class="klo-npc-grid">' + "".join(the) + "</div>")
 
     return f"""
@@ -166,6 +168,35 @@ def _klo_khu(khu: dict) -> str:
 </article>"""
 
 
+def _klo_lo_item(tid: str, nhan: str, prompt: str) -> str:
+    return f"""
+    <details class="lo">
+      <summary>{H.escape(nhan)}</summary>
+      <textarea readonly rows="8" id="{tid}">{H.escape(prompt)}</textarea>
+      <div class="row">
+        <button class="cp" onclick="cpText('{tid}', this)">📋 Copy lô 3 ảnh</button>
+        <button class="dl" onclick="taiTxt('{tid}', '{tid}.txt')">⬇️ .txt</button>
+      </div>
+    </details>"""
+
+
+def _klo_lo_html() -> str:
+    npc = next((k["npc"] for k in K.KHU if k["ma"] == "di_hong_vien"), [])
+    lo_npc = K.chia_lo(npc)
+    than = [_klo_lo_item("klo-lo-nen", "Lô 3 nền (1–3) — 3 ảnh", K.build_gop_prompt_lo_nen())]
+    for i, nhom in enumerate(lo_npc, 1):
+        dau = (i - 1) * 3 + 1
+        cuoi = dau + len(nhom) - 1
+        than.append(_klo_lo_item(
+            f"klo-lo-npc-{i}", f"Lô {i} (chân dung {dau}–{cuoi}) — {len(nhom)} ảnh",
+            K.build_gop_prompt_lo_npc(nhom)))
+    return f"""
+  <details class="gop-lo klo-lo">
+    <summary>📦 Prompt theo lô 3 ảnh — 1 lô 3 nền + {len(lo_npc)} lô chân dung (tối ưu Boba AI)</summary>
+    <div class="lo-list">{''.join(than)}</div>
+  </details>"""
+
+
 def _khoai_lac_oa() -> str:
     return f"""
 <section class="phan klo" id="phan-khoai-lac-oa">
@@ -175,7 +206,7 @@ def _khoai_lac_oa() -> str:
   không vỡ bố cục. Dán token ở mục <b>🔑 Kết nối GitHub</b> rồi chạm <b>Úp ảnh / Úp video</b>:
   trang tự nén và đưa file lên đúng slot trong <code>docs/assets/klo/</code>.</p>
   <div class="klo-note">Prompt ảnh trong khu này dùng đúng khối <b>SHARED ART STYLE 2D eastern fantasy</b>
-  mới nhất của Xưởng ảnh. 25 chân dung đều là <b>phụ nữ trưởng thành</b>, tỷ lệ gương mặt tự nhiên,
+  mới nhất của Xưởng ảnh. 25 chân dung đều là <b>phụ nữ trưởng thành 18–20 tuổi</b>, tỷ lệ gương mặt và vóc dáng người lớn rõ ràng,
   không chibi/anime, không chữ/logo/viền khung. Không dùng lại style thủy mặc cũ.</div>
   <div class="card ket-noi" id="ket-noi-github">
     <p class="mota" style="margin-bottom:6px"><b>🔑 Kết nối GitHub (bắt buộc để gửi)</b> —
@@ -203,6 +234,7 @@ def _khoai_lac_oa() -> str:
     <div><b>Kiểm tra tất cả</b> <span id="klo-tong-ket-tt">Chưa kiểm tra.</span></div>
     <button class="gui-kt" id="klo-kt-tat-ca" type="button" onclick="kloKiemTraTatCa()">🔄 Kiểm tra tất cả</button>
   </div>
+  {_klo_lo_html()}
   {''.join(_klo_khu(k) for k in K.KHU)}
 </section>"""
 
@@ -297,6 +329,9 @@ th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;
   color:#ffb3c8;font-size:12.5px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .klo-up-nut:active{background:#241522}
 .klo-up-nut input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.klo-thanh{margin-top:6px;height:7px;border-radius:99px;background:#0a1220;overflow:hidden}
+.klo-thanh-ruot{height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#7a4560,#ff9fbe);transition:width .2s}
 .klo-up-tt{margin-top:6px;font-size:11.5px;line-height:1.5}
 .klo-up-tt .ok{display:block;color:#7fe0a8}
 .klo-up-tt .warn{display:block;color:#ffcf7a}
@@ -321,6 +356,13 @@ th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;
 .klo-tong-ket span{font-size:11.5px;color:#c9a9ba}
 .klo-tong-ket .ok{color:#7fe0a8}
 .klo-tong-ket .warn{color:#ffcf7a}
+details.gop-lo{margin:10px 0 16px;border:1px solid #31456a;border-radius:9px;
+  background:#101c2e;padding:9px 11px}
+details.gop-lo>summary{color:var(--jade);font-size:13px;cursor:pointer}
+.lo-list{display:grid;gap:8px;margin-top:9px}
+details.lo{border:1px solid #2b3d5c;border-radius:8px;background:#0d1726;padding:7px 9px}
+details.lo summary{color:#dbe4f3;font-size:12.5px;cursor:pointer}
+details.lo textarea{margin-top:7px}
 details.gop,details.gop-phan,details.phu{margin:10px 0 16px;border:1px solid var(--line);
   border-radius:10px;background:#0e1726;padding:10px 12px}
 details.gop summary,details.gop-phan summary,details.phu summary{color:var(--jade);font-size:13px;
@@ -765,6 +807,14 @@ function kloTt(hop, html){
   const tt=hop.querySelector('.klo-up-tt');
   if(tt){tt.hidden=false;tt.innerHTML=html;}
 }
+function kloThanh(hop, phanTram){
+  const thanh=hop.querySelector('.klo-thanh');
+  const ruot=hop.querySelector('.klo-thanh-ruot');
+  if(!thanh||!ruot) return;
+  if(phanTram<=0){ thanh.hidden=true; ruot.style.width='0'; return; }
+  thanh.hidden=false;
+  ruot.style.width=Math.max(0,Math.min(100,phanTram))+'%';
+}
 function kloCapNhat(slot, loai, co){
   const box=document.querySelector('[data-klo-slot="'+slot+'"]');
   if(!box) return;
@@ -851,16 +901,20 @@ async function kloUpMot(hop, file){
     let blob=file, dich=goc, ext='';
     if(loai==='anh'){
       kloTt(hop,'<span class="muted">Đang nén ảnh trên máy…</span>');
+      kloThanh(hop,15);
       blob=await kloNenAnh(file);
-      kloTt(hop,`<span class="muted">Đang đưa ảnh lên (${(blob.size/1024).toFixed(0)} KB)…</span>`);
+      kloThanh(hop,55);
+      kloTt(hop,`<span class="muted">Đang đưa ảnh lên GitHub (${(blob.size/1024).toFixed(0)} KB)…</span>`);
     }else{
       ext=kloDuoiVideo(file);
       if(!ext) throw new Error('Chỉ nhận video .mp4 hoặc .webm.');
       if(file.size > 80*1024*1024) throw new Error('Video quá lớn (>80 MB). Nén nhỏ hơn rồi thử lại.');
       dich=goc+'.'+ext;
-      kloTt(hop,`<span class="muted">Đang đưa video lên (${(file.size/1024/1024).toFixed(1)} MB)…</span>`);
+      kloThanh(hop,35);
+      kloTt(hop,`<span class="muted">Đang đưa video lên GitHub (${(file.size/1024/1024).toFixed(1)} MB)…</span>`);
     }
     await kloPutGitHub('docs/assets/klo/'+dich, blob, 'Xưởng video: '+dich);
+    kloThanh(hop,100);
     const url=URL.createObjectURL(blob);
     if(loai==='anh'){
       kloHienAnh(hop,url);
@@ -879,6 +933,7 @@ async function kloUpMot(hop, file){
     if(ok) kloTt(hop,'<span class="ok">✅ Đã đưa lên GitHub và kiểm tra Đạt. Chờ ~1–2 phút để trang cập nhật.</span>');
     else kloTt(hop,'<span class="warn">⚠️ Đã đưa lên nhưng kiểm tra chưa đạt — xem dòng kiểm tra bên dưới.</span>');
   }catch(e){
+    kloThanh(hop,0);
     kloTt(hop,'<span class="warn">⚠️ '+(window.XG?XG.loi(e):(e.message||e))+'</span>');
   }finally{
     hop.dataset.dangGui='';

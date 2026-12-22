@@ -1573,6 +1573,8 @@ for (const did of ["c2_p24"]) {
       check("JS KLO_NPC #25 đúng tên/ảnh/video",
         [Engine.KLO_NPC[24].ten, Engine.KLO_NPC[24].anh, Engine.KLO_NPC[24].video],
         ["Thương Lan Dạ", "assets/klo/klo_npc_25_thuong_lan_da.jpg", "assets/klo/klo_vid_25"]);
+      check("JS KLO_NPC 25 người đều 18–20 tuổi",
+        [...new Set(Engine.KLO_NPC.map((n) => n.tuoi))], ["18–20"]);
       check("JS KLO_MEDIA ảnh nền Thanh Âm quán đúng tên",
         Engine.KLO_MEDIA[0].anh_nen, "assets/klo/klo_bg_thanh_am_quan.jpg");
       check("JS KLO_MEDIA video Di Hồng Viện đúng tên",

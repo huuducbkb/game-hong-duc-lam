@@ -2974,6 +2974,8 @@ check("KLO_NPC #1 đúng tên/ảnh/video",
 check("KLO_NPC #25 đúng tên/ảnh/video",
       [_E.KLO_NPC[24]["ten"], _E.KLO_NPC[24]["anh"], _E.KLO_NPC[24]["video"]],
       ["Thương Lan Dạ", "assets/klo/klo_npc_25_thuong_lan_da.jpg", "assets/klo/klo_vid_25"])
+check("KLO_NPC 25 người đều 18–20 tuổi",
+      sorted({n.get("tuoi") for n in _E.KLO_NPC}), ["18–20"])
 _klo_moi = _E.klo_moi()
 check("KLO điểm khởi đầu #1/#2/#3/#4",
       [_klo_moi["thien_cam"]["lieu_nhu_yen"], _klo_moi["thien_cam"]["hong_diep"],
@@ -3041,6 +3043,12 @@ check("Xưởng video KLO tự kiểm tra lại sau khi úp",
 check("Xưởng video KLO có ghi chú đích + link GitHub úp tay",
       "docs/assets/klo/" in _pv_klo
       and "github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" in _pv_klo, True)
+check("Xưởng video KLO có thanh tiến trình ở 56 nút úp",
+      _pv_klo.count('class="klo-thanh"'), 56)
+check("Xưởng video KLO có 1 lô 3 nền + 9 lô chân dung",
+      _pv_klo.count("📋 Copy lô 3 ảnh"), 10)
+check("Xưởng ảnh có nút Copy lô 3 ảnh",
+      _xu.count("📋 Copy lô 3 ảnh") >= 30, True)
 check("Xưởng video KLO có nút Kiểm tra từng thẻ + Kiểm tra tất cả",
       _pv_klo.count('class="gui-kt"') >= 56
       and "kloKiemTraTatCa" in _pv_klo and "kloKiemTraAnh" in _pv_klo

@@ -31,10 +31,10 @@ FRAMING_NPC = (
     "floor. The left side stays quieter and less detailed for interface text."
 )
 ADULT_RULE = (
-    "ADULT CHARACTER RULE: every woman is a mature adult (25+), with natural adult facial "
-    "proportions, adult bone structure and a fully developed figure. No childlike or teenage "
-    "features, no chibi, no moe proportions, no school-uniform look, no 3D render, no glossy "
-    "anime cel shading. Tasteful, elegant, non-explicit."
+    "ADULT CHARACTER RULE: every woman is a young adult aged 18–20, clearly an adult, with "
+    "natural adult facial proportions, adult bone structure and a fully developed adult figure. "
+    "No childlike features, no chibi, no moe proportions, no school-uniform look, no 3D render, "
+    "no glossy anime cel shading. Tasteful, elegant, non-explicit."
 )
 
 _BODY = {
@@ -95,6 +95,10 @@ _NPC = {
 }
 
 
+def _npc_mo_ta(ma: str) -> str:
+    return _NPC[ma] + " Young adult woman aged 18–20, clearly adult."
+
+
 def _prompt(body: str, framing: str) -> str:
     return TSA.STYLE_MAU + " " + body + " " + framing
 
@@ -104,14 +108,56 @@ def prompt_nen(khu: dict) -> str:
 
 
 def prompt_npc(npc: dict) -> str:
-    return _prompt(_NPC[npc["ma"]], FRAMING_NPC) + " " + ADULT_RULE
+    return _prompt(_npc_mo_ta(npc["ma"]), FRAMING_NPC) + " " + ADULT_RULE
+
+
+def chia_lo(ds: list, moi_lo: int = 3) -> list:
+    return [ds[i:i + moi_lo] for i in range(0, len(ds), moi_lo)]
+
+
+def _build_lo(ds: list, tieu_de: str, co_adult: bool = False) -> str:
+    """Prompt gộp tối đa 3 ảnh: phần đầu dùng chung một lần, rồi 3 prompt."""
+    so = "1 image" if len(ds) == 1 else f"{len(ds)} images"
+    dong = [
+        f'TASK: Create {so} for the "Khoái Lạc Oa" area of the Vietnamese cultivation '
+        f'game "Hồng Đức Tu Tiên Lộ" — {tieu_de}.',
+        "Produce the images ONE BY ONE, in the order below, each as a SEPARATE image at its own "
+        "aspect ratio.",
+        "",
+        "SHARED ART STYLE (apply to EVERY image): " + TSA.STYLE_MOI,
+        "",
+    ]
+    if co_adult:
+        dong += [ADULT_RULE, ""]
+    dong += [
+        "TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no watermark, "
+        "no logo in ANY image.",
+        "",
+    ]
+    for i, (ti_le, file, body, framing) in enumerate(ds, 1):
+        dong.append(f"{i}. {file} — {ti_le}")
+        dong.append(f"   {body} {framing}")
+        dong.append("")
+    return "\n".join(dong)
+
+
+def build_gop_prompt_lo_nen() -> str:
+    ds = [( "9:16 dọc (1080×1920)", khu["anh_nen"], _BODY[khu["ma"]], FRAMING_NEN)
+          for khu in KHU]
+    return _build_lo(ds, "lô 3 ảnh nền: Thanh Âm quán, Đổ phường, Di Hồng Viện", False)
+
+
+def build_gop_prompt_lo_npc(ds_npc: list) -> str:
+    ds = [("3:4 dọc (900×1200)", npc["anh"], _npc_mo_ta(npc["ma"]), FRAMING_NPC)
+          for npc in ds_npc]
+    return _build_lo(ds, f"lô {len(ds)} chân dung giai nhân 18–20 tuổi", True)
 
 
 def build_gop_prompt(khu: dict) -> str:
     """Prompt gộp cả khu: một khối style, các ảnh đánh số."""
     ds = [("9:16 dọc (1080×1920)", khu["anh_nen"], _BODY[khu["ma"]], FRAMING_NEN)]
     for npc in khu.get("npc", []):
-        ds.append(("3:4 dọc (900×1200)", npc["anh"], _NPC[npc["ma"]], FRAMING_NPC + " " + ADULT_RULE))
+        ds.append(("3:4 dọc (900×1200)", npc["anh"], _npc_mo_ta(npc["ma"]), FRAMING_NPC + " " + ADULT_RULE))
     so = "1 image" if len(ds) == 1 else f"{len(ds)} images"
     dong = [
         f'TASK: Create {so} for the "Khoái Lạc Oa" area of the Vietnamese cultivation '

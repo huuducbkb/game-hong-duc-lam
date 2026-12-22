@@ -645,6 +645,11 @@ def build_gop_prompt_canh(nhom: dict) -> str:
         return ""
     return _build_gop(ds, f'nhóm cảnh "{nhom["ten"]}"', mau=nhom.get("mau") or [])
 
+
+def build_gop_prompt_lo(ds: list, tieu_de: str = "", mau: list = None) -> str:
+    """Prompt gộp tối đa 3 ảnh — dán 1 lần cho Boba AI vẽ lần lượt từng lô."""
+    return _build_gop(ds, tieu_de, mau=mau)
+
 def build_gop_prompt_phan(ma_phan: str) -> str:
     """Prompt gộp CẢ một phần (dùng chung / môn phái)."""
     theo_key = {a["key"]: a for a in ASSETS}

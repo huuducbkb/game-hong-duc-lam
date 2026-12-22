@@ -4,6 +4,16 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-19** (đợt 3: hộp thư AI, soi CI đỏ `3603d91`)
 
+## ✅ XONG 2026-12-22 — Úp KLO + lô 3 ảnh + tuổi 18–20
+
+- [x] 56 nút **Úp ảnh / Úp video** KLO dùng token GitHub chung, PUT Contents API đúng `docs/assets/klo/`; thêm thanh tiến trình từng nút.
+- [x] Sau khi úp tự hiện file, badge **✅ Đã có**, tự chạy `Kiểm tra` báo **Đạt**; bỏ khung xem trước lặp, còn 1 khung ảnh + 1 khung video mỗi thẻ.
+- [x] `docs/xuong`: 36 lô 3 ảnh / 106 ảnh; `docs/xuong-video`: 1 lô 3 nền + 9 lô chân dung (8×3 + 1); nút **📋 Copy lô 3 ảnh**, header dùng chung 1 lần, giữ copy lẻ.
+- [x] 25/25 `KLO_NPC` có `"tuoi": "18–20"`; prompt + `ADULT_RULE` 18–20; hiển thị tuổi trong game + Xưởng video; `kiem_prompt_anh` SACH.
+- [x] Engine 359/0; API 678/0; validators 0 lỗi mới; `dong_bo_du_lieu --check` khớp.
+- [x] Playwright: ảnh 1080×1920 -> 1 PUT đúng path, 100%, badge ✅, Đạt, 0 `.klo-preview`; video mock -> 1 PUT đúng path, 100%, badge ✅; copy lô nhận đúng prompt.
+- [ ] **Chờ push:** commit + push `main`, xác nhận CI/Pages, rồi ghi mã vào `HOP-THU-AI` và `TRANG-THAI`.
+
 ## ✅ XONG 2026-12-21 — Úp ảnh/video KLO dùng GitHub như Xưởng ảnh
 
 - [x] Bỏ phụ thuộc `tools_server` / `POST /klo-upload` khỏi trang Xưởng video.

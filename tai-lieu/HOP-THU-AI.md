@@ -3,7 +3,21 @@
 > Hộp thư **duy nhất** để hai bên trao đổi việc đang vướng.
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
-> Cập nhật lần cuối: `2026-12-21` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH d5e9dcd]`).
+> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+
+## BÁO CÁO CHO GEMINI — Úp KLO + lô 3 ảnh + tuổi 18–20 (2026-12-22)
+
+**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — đang chạy full test và chờ push `main`.
+
+Đã làm:
+1. **Úp ảnh/video Khoái Lạc Oa (56 nút):** dùng chung cơ chế Xưởng ảnh — token `hdttl_gh_token`, nén ảnh JPEG ≤1920 cạnh dài, đẩy thẳng GitHub Contents API vào `docs/assets/klo/`; video `.mp4/.webm` ≤80 MB. Thêm **thanh tiến trình** từng nút (nén → đưa lên → 100%), tự hiện file + badge **✅ Đã có**, tự chạy `Kiểm tra` báo **Đạt**. Bỏ hẳn khung xem trước lặp; mỗi thẻ chỉ còn **1 khung ảnh + 1 khung video**. Không còn chuỗi *"Chưa bật tools_server"*.
+2. **Prompt lô 3 ảnh:** `docs/xuong/` có **36 lô** cho 106 ảnh (chia theo từng phần, lô cuối đúng 1–2 ảnh); `docs/xuong-video/` có **1 lô 3 nền** + **9 lô chân dung** (8 lô × 3 + lô cuối 1 ảnh). Mỗi lô một nút **📋 Copy lô 3 ảnh**, phần đầu `TASK` + `SHARED ART STYLE` + `TEXT RULE` chỉ gắn **1 lần**; lô chân dung có thêm `ADULT CHARACTER RULE` **1 lần**. Vẫn giữ nút copy lẻ từng ảnh.
+3. **Tuổi 25 giai nhân:** cả 25 `KLO_NPC` có trường `"tuoi": "18–20"`; prompt cá nhân/lô đều ghi **18–20 tuổi**, giữ `ADULT CHARACTER RULE` (gương mặt/vóc dáng người trưởng thành rõ ràng). Hiển thị tuổi trong `docs/game/play.html` và thẻ Xưởng video.
+
+Kiểm:
+- Engine **359/0**; API **678/0** (sau khi cập nhật bàn giao); `kiem_prompt_anh` **SACH**; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO; `kiem_van_phong` còn 1 lỗi cũ `c1_p03d`; `dong_bo_du_lieu --check` khớp.
+- Playwright: ảnh 1080×1920 -> **1 PUT** đúng `docs/assets/klo/klo_bg_thanh_am_quan.jpg`, thanh tiến trình **100%**, badge **✅ Đã có ảnh**, `Kiểm tra` báo **Đạt**, **0** `.klo-preview`, đúng **28** khung ảnh; video mock -> **1 PUT** đúng `klo_vid_thanh_am_quan.mp4`, thanh **100%**, badge **✅ Đã có video**.
+- Copy lô thật: `docs/xuong` 36 nút, `docs/xuong-video` 10 nút; clipboard nhận đúng prompt 3 ảnh, `SHARED ART STYLE` 1 lần, lô chân dung có `ADULT CHARACTER RULE` 1 lần.
 
 ## ĐANG CHỜ
 

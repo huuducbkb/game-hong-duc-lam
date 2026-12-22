@@ -1206,6 +1206,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_01",
         "chung_toc": "Nhân tộc (Châu Á)",
         "tinh_cach": "Dịu dàng, cầm kỳ thi họa",
+        "tuoi": "18–20",
         "trang_phuc": "Trắng ngà & hồng phớt · Hán phục tay rộng kín đáo · Mảnh mai thanh thoát",
         "diem_dau": 20
     },
@@ -1217,6 +1218,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_02",
         "chung_toc": "Nhân tộc (Châu Á)",
         "tinh_cach": "Sắc sảo, hay trêu ghẹo",
+        "tuoi": "18–20",
         "trang_phuc": "Đỏ chu sa & vàng hổ phách · Lụa tà xẻ nhẹ · Cân đối uyển chuyển",
         "diem_dau": 10
     },
@@ -1228,6 +1230,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_03",
         "chung_toc": "Nhân tộc (Châu Á)",
         "tinh_cach": "Kiêu kỳ, bí ẩn",
+        "tuoi": "18–20",
         "trang_phuc": "Trắng sương & xanh băng · Choàng sa mỏng kín đáo · Cao mảnh thanh lạnh",
         "diem_dau": 5
     },
@@ -1239,6 +1242,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_04",
         "chung_toc": "Nhân tộc (Châu Âu)",
         "tinh_cach": "Tự tin, thích bàn luận",
+        "tuoi": "18–20",
         "trang_phuc": "Xanh hải quân & vàng đồng · Đầm cung đình trễ vai vừa phải · Cao đầy đặn",
         "diem_dau": 0
     },
@@ -1250,6 +1254,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_05",
         "chung_toc": "Nhân tộc (Châu Phi)",
         "tinh_cach": "Ấm áp, phóng khoáng",
+        "tuoi": "18–20",
         "trang_phuc": "Vàng nghệ & nâu đồng · Lụa quấn vai khoe tay · Săn chắc khoẻ khoắn",
         "diem_dau": 0
     },
@@ -1261,6 +1266,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_06",
         "chung_toc": "Long tộc",
         "tinh_cach": "Uy nghiêm, điềm tĩnh",
+        "tuoi": "18–20",
         "trang_phuc": "Xanh lục bảo & bạc · Lễ phục vảy rồng cổ cao · Cao ráo bệ vệ",
         "diem_dau": 0
     },
@@ -1272,6 +1278,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_07",
         "chung_toc": "Hổ tộc",
         "tinh_cach": "Bộc trực, nghĩa khí",
+        "tuoi": "18–20",
         "trang_phuc": "Cam đất & vằn đen trắng · Giáp lụa ngắn gọn gàng · Thể thao mạnh mẽ",
         "diem_dau": 0
     },
@@ -1283,6 +1290,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_08",
         "chung_toc": "Yêu tộc (Hồ ly)",
         "tinh_cach": "Khéo léo, mê hoặc",
+        "tuoi": "18–20",
         "trang_phuc": "Tím mận & hồng phấn · Áo sa khoác ngoài lụa ôm · Thắt đáy lưng ong",
         "diem_dau": 0
     },
@@ -1294,6 +1302,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_09",
         "chung_toc": "Yêu tộc (Xà yêu)",
         "tinh_cach": "Trầm lắng, khó đoán",
+        "tuoi": "18–20",
         "trang_phuc": "Đen tuyền & xanh lục đậm · Sườn xám cổ cao xẻ tà · Thon dài mềm mại",
         "diem_dau": 0
     },
@@ -1305,6 +1314,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_10",
         "chung_toc": "Phượng tộc",
         "tinh_cach": "Nhiệt huyết, kiêu hãnh",
+        "tuoi": "18–20",
         "trang_phuc": "Đỏ rực & cam vàng kim · Vũ y thêu lông vai trần · Cao thanh tú",
         "diem_dau": 0
     },
@@ -1316,6 +1326,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_11",
         "chung_toc": "Rùa tộc (Huyền Quy)",
         "tinh_cach": "Kiên nhẫn, trầm ổn",
+        "tuoi": "18–20",
         "trang_phuc": "Xanh rêu & nâu hổ phách · Áo dài cổ tròn kín đáo · Tròn trịa phúc hậu",
         "diem_dau": 0
     },
@@ -1327,6 +1338,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_12",
         "chung_toc": "Kỳ Lân tộc",
         "tinh_cach": "Ngay thẳng, dịu tâm",
+        "tuoi": "18–20",
         "trang_phuc": "Vàng kem & trắng ngọc · Bào lụa thêu vân mây · Thanh mảnh cân đối",
         "diem_dau": 0
     },
@@ -1338,6 +1350,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_13",
         "chung_toc": "Ma tộc",
         "tinh_cach": "Lạnh lùng, thích thử thách",
+        "tuoi": "18–20",
         "trang_phuc": "Tím than & đỏ thẫm · Áo choàng xẻ vai đai da · Cao sắc sảo",
         "diem_dau": 0
     },
@@ -1349,6 +1362,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_14",
         "chung_toc": "Thụ tộc (Đào hoa)",
         "tinh_cach": "Hiền hoà, dễ mến",
+        "tuoi": "18–20",
         "trang_phuc": "Hồng đào & xanh lá non · Váy tầng voan hoa kín đáo · Nhẹ nhàng mảnh dẻ",
         "diem_dau": 0
     },
@@ -1360,6 +1374,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_15",
         "chung_toc": "Thụ tộc (Cổ thụ)",
         "tinh_cach": "Điềm đạm, lắng nghe",
+        "tuoi": "18–20",
         "trang_phuc": "Nâu gỗ trầm & xanh thông · Vải đũi thêu lá cổ kín · Cao vững chãi",
         "diem_dau": 0
     },
@@ -1371,6 +1386,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_16",
         "chung_toc": "Dạ Xoa tộc",
         "tinh_cach": "Mạnh mẽ, nóng nảy",
+        "tuoi": "18–20",
         "trang_phuc": "Đỏ rượu & xám tro · Chiến vũ cách tân hở vai · Vạm vỡ săn chắc",
         "diem_dau": 0
     },
@@ -1382,6 +1398,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_17",
         "chung_toc": "Quỷ tộc",
         "tinh_cach": "Sâu lắng, u sầu",
+        "tuoi": "18–20",
         "trang_phuc": "Xám bạc & xanh chàm tối · Áo lụa dài rũ kín chân · Mảnh khảnh mong manh",
         "diem_dau": 0
     },
@@ -1393,6 +1410,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_18",
         "chung_toc": "Cương Thi tộc",
         "tinh_cach": "Ít nói, cứng cỏi",
+        "tuoi": "18–20",
         "trang_phuc": "Xanh đá & vàng nhạt · Quan phục cách tân cổ đứng · Thẳng thon gọn",
         "diem_dau": 0
     },
@@ -1404,6 +1422,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_19",
         "chung_toc": "Nhân tộc (Châu Âu)",
         "tinh_cach": "Tinh nghịch, thích cá cược",
+        "tuoi": "18–20",
         "trang_phuc": "Đen nhám & đỏ đô · Corset cổ điển & váy dài · Đồng hồ cát rõ nét",
         "diem_dau": 0
     },
@@ -1415,6 +1434,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_20",
         "chung_toc": "Nhân tộc (Châu Phi)",
         "tinh_cach": "Trầm tư, quyến rũ ngầm",
+        "tuoi": "18–20",
         "trang_phuc": "Xanh coban & vàng kim · Lụa mỏng phối khăn đầu · Cao cân đối",
         "diem_dau": 0
     },
@@ -1426,6 +1446,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_21",
         "chung_toc": "Long tộc (Hải long)",
         "tinh_cach": "Tự do, bay bổng",
+        "tuoi": "18–20",
         "trang_phuc": "Xanh dương thẫm & trắng · Váy lụa khoét lưng vừa phải · Uyển chuyển mềm mại",
         "diem_dau": 0
     },
@@ -1437,6 +1458,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_22",
         "chung_toc": "Ma tộc (Băng ma)",
         "tinh_cach": "Khép kín, ít cười",
+        "tuoi": "18–20",
         "trang_phuc": "Xanh lam băng & tím nhạt · Lụa dài cổ chữ V thanh lịch · Cao gầy thanh thoát",
         "diem_dau": 0
     },
@@ -1448,6 +1470,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_23",
         "chung_toc": "Hạc tộc",
         "tinh_cach": "Thanh tao, thích pha trà đọc sách",
+        "tuoi": "18–20",
         "trang_phuc": "Trắng ngọc & đen mực · Áo đối khâm thêu cánh hạc kín đáo · Nhỏ nhắn nhưng trưởng thành",
         "diem_dau": 0
     },
@@ -1459,6 +1482,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_24",
         "chung_toc": "Ngân Lang tộc",
         "tinh_cach": "Lanh lợi, hay trêu người",
+        "tuoi": "18–20",
         "trang_phuc": "Xám bạc & xanh ngọc đậm · Áo ngắn cổ chéo kèm đai lụa · Săn chắc nhanh nhẹn",
         "diem_dau": 0
     },
@@ -1470,6 +1494,7 @@ KLO_NPC = [
         "video": "assets/klo/klo_vid_25",
         "chung_toc": "Yêu tộc (Ngọc Giao)",
         "tinh_cach": "Trầm tĩnh, từng trải, giọng ấm",
+        "tuoi": "18–20",
         "trang_phuc": "Xanh lam thẫm & vàng nhạt · Đầm lụa dài xẻ tà chừng mực · Đĩnh đạc trưởng thành",
         "diem_dau": 0
     }

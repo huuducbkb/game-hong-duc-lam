@@ -130,14 +130,55 @@ def _the_nhom(nhom: dict) -> str:
 </section>"""
 
 
+def _chia_lo(ds: list, moi_lo: int = 3) -> list:
+    return [ds[i:i + moi_lo] for i in range(0, len(ds), moi_lo)]
+
+
+def _the_lo(ds: list, phan: dict, mau: list) -> str:
+    """Các lô tối đa 3 ảnh, mỗi lô một prompt gộp + nút copy riêng."""
+    if len(ds) < 2:
+        return ""
+    lo = _chia_lo(ds)
+    than = []
+    for i, nhom in enumerate(lo, 1):
+        tid = f"lo-{phan['ma']}-{i}"
+        dau = (i - 1) * 3 + 1
+        cuoi = dau + len(nhom) - 1
+        prompt = TS.build_gop_prompt_lo(
+            nhom, f'phần {phan["ten"]} — lô {i} ({len(nhom)} ảnh)', mau=mau)
+        than.append(f"""
+    <details class="lo">
+      <summary>Lô {i} (ảnh {dau}–{cuoi}) — {len(nhom)} ảnh</summary>
+      <textarea readonly rows="7" id="{tid}">{H.escape(prompt)}</textarea>
+      <div class="row">
+        <button class="cp" onclick="cpText('{tid}', this)">📋 Copy lô 3 ảnh</button>
+        <button class="dl" onclick="taiTxt('{tid}', '{tid}.txt')">⬇️ .txt</button>
+      </div>
+    </details>""")
+    return f"""
+  <details class="gop-lo">
+    <summary>📦 Prompt theo lô 3 ảnh — {len(lo)} lô (tối ưu Boba AI)</summary>
+    <div class="lo-list">{''.join(than)}</div>
+  </details>"""
+
+
 def _the_phan(phan: dict) -> str:
     ds_nhom = [n for n in TS.NHOM_CANH if n["phan"] == phan["ma"]]
+    theo_key = {a["key"]: a for a in TS.ASSETS}
+    keys = [k for n in ds_nhom for k in n["keys"]]
+    ds_all = [theo_key[k] for k in keys if k in theo_key]
+    mau = []
+    for n in ds_nhom:
+        for k in n.get("mau") or []:
+            if k not in mau:
+                mau.append(k)
     tong = sum(len(n["keys"]) for n in ds_nhom)
     con = sum(1 for n in ds_nhom for k in n["keys"]
               if not co_anh(next(a for a in TS.ASSETS if a["key"] == k)))
     pid = "phan-" + phan["ma"]
     tid = pid + "-t"
     gop = H.escape(TS.build_gop_prompt_phan(phan["ma"]))
+    lo_html = _the_lo(ds_all, phan, mau)
     than = "\n".join(_the_nhom(n) for n in ds_nhom)
     if not than.strip():
         return f"""
@@ -159,6 +200,7 @@ def _the_phan(phan: dict) -> str:
       <button class="dl" onclick="taiTxt('{tid}', '{phan['ma']}.txt')">⬇️ .txt</button>
     </div>
   </details>
+  {lo_html}
   {than}
 </section>"""
 
@@ -288,6 +330,13 @@ h1{font-size:20px;color:var(--gold);margin:6px 0 2px}
 .phan>h2{font-size:18px;color:var(--gold);border-bottom:2px solid var(--line);
   padding-bottom:8px;margin-top:38px}
 .phan>.mota{font-size:13px;color:var(--muted);margin:6px 0 4px}
+details.gop-lo{margin:10px 0 16px;border:1px solid #31456a;border-radius:9px;
+  background:#101c2e;padding:9px 11px}
+details.gop-lo>summary{color:var(--jade);font-size:13px;cursor:pointer}
+.lo-list{display:grid;gap:8px;margin-top:9px}
+details.lo{border:1px solid #2b3d5c;border-radius:8px;background:#0d1726;padding:7px 9px}
+details.lo summary{color:#dbe4f3;font-size:12.5px;cursor:pointer}
+details.lo textarea{margin-top:7px}
 details.gop,details.gop-phan{margin:10px 0 16px;border:1px solid var(--line);
   border-radius:10px;background:#0e1726;padding:10px 12px}
 details.gop summary,details.gop-phan summary{color:var(--jade);font-size:13px;
@@ -514,8 +563,9 @@ __MUC_LUC__
 </div>
 
 <h2>🎨 Prompt theo phần · nhóm cảnh · từng ảnh</h2>
-<p class="muted" style="font-size:12.5px">Mỗi phần có prompt gộp <b>toàn phần</b>; mỗi nhóm cảnh có
-prompt gộp <b>cả nhóm</b>; mỗi ảnh có prompt <b>riêng</b>. Dán cái nào cũng được — AI vẽ lần lượt.</p>
+<p class="muted" style="font-size:12.5px">Mỗi phần có prompt gộp <b>toàn phần</b>, các <b>lô 3 ảnh</b>
+(tối ưu Boba AI); mỗi nhóm cảnh có prompt gộp <b>cả nhóm</b>; mỗi ảnh có prompt <b>riêng</b>.
+Dán cái nào cũng được — AI vẽ lần lượt.</p>
 __KHOI__
 
 <h2 id="thuvien">📚 Thư viện ảnh mẫu — 4 nhân vật/đồ vật</h2>
