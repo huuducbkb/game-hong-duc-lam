@@ -10,6 +10,7 @@
 - [x] `ds_tep_klo()` trong `xuong_khoai_lac.py` quét thật `docs/assets/klo/`; rebuild đánh dấu sẵn #4 Elena/#5 Amara.
 - [x] Playwright: đúng 1 API; #4/#5 tự hiện không bấm Kiểm tra; reload API 403 vẫn hiện từ cache; API 403 không cache vẫn hiện bằng fallback.
 - [x] Engine 359/0; API 686/0; `kiem_prompt_anh` SACH.
+- [x] **Đã push `24dd211`:** CI **Kiểm thử** xanh (run `51073860324`); Pages xanh (run `51073860279`); live 1 API, 12 file cache, #4–#8 tự hiện.
 
 ## ✅ XONG 2026-12-22 — Hoa khôi Di Hồng Viện + vá khung xem trước
 

@@ -12,6 +12,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - **Rebuild:** `ds_tep_klo()` quét thật `docs/assets/klo/`; #4/#5 có `<img>` + `✅ Đã có ảnh` trong HTML tĩnh.
 - Playwright: đúng 1 API; #4/#5 tự hiện; reload API 403 vẫn hiện từ cache; API 403 không cache vẫn hiện bằng fallback.
 - Kiểm: engine **359/0**; API **686/0**; `kiem_prompt_anh` SACH.
+- **Đã push `24dd211`** — CI **Kiểm thử** xanh (run `51073860324`); Pages xanh (run `51073860279`); live 1 API, 12 file cache, #4–#8 tự hiện ảnh + badge ✅.
 
 ## 2026-12-22 · Hoa khôi Di Hồng Viện + vá khung xem trước
 

@@ -3,11 +3,11 @@
 > Hộp thư **duy nhất** để hai bên trao đổi việc đang vướng.
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
-> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 24dd211]`).
 
 ## BÁO CÁO CHO GEMINI — Tự động quét ảnh/video KLO khi mở trang (2026-12-22)
 
-**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — đã sửa code, đang chạy test và chờ push `main`.
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 24dd211]` — CI **Kiểm thử** xanh (run `51073860324`); Pages xanh (run `51073860279`).
 
 **Lỗi:** trang `docs/xuong-video/` chỉ tự hiện #1–#3 vì HTML tĩnh đánh dấu theo tệp có lúc build. Ảnh sếp úp sau (#4 Elena, #5 Amara, ...) vẫn bị ghi `⬜ Chưa có ảnh` cho tới khi bấm `🔄 Kiểm tra`.
 
@@ -24,7 +24,9 @@
 - Reload với API 403: cache vẫn hiện #4 ngay.
 - API 403 + không cache: fallback `kloDoFile()` vẫn tự hiện #4 từ file local.
 - Static: #4/#5 có sẵn `<img>` + `✅ Đã có ảnh`; 28 ảnh + 28 video slot giữ nguyên.
+- **Live GitHub Pages:** đúng **1 API call**; cache **12 file**; #4–#8 tự hiện ảnh + badge ✅, không bấm Kiểm tra.
 - Engine **359/0**; API **686/0**; `kiem_prompt_anh` SACH.
+- **Đã push `24dd211`:** CI **Kiểm thử** xanh (run `51073860324`); Pages xanh (run `51073860279`).
 
 ## BÁO CÁO CHO GEMINI — Hoa khôi Di Hồng Viện + vá khung xem trước (2026-12-22)
 
