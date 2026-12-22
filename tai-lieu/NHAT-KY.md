@@ -6,6 +6,13 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-22 · Tự quét ảnh/video KLO khi mở trang
+- **Lỗi:** HTML tĩnh chỉ đánh dấu file có lúc build; #4 Elena/#5 Amara úp sau vẫn `⬜ Chưa có ảnh` tới khi bấm Kiểm tra.
+- **Sửa:** `kloQuetGitHub()` gọi 1 lần Contents API `docs/assets/klo` khi `DOMContentLoaded`; `kloApTep()` gắn media + badge ✅; lưu `localStorage` `hdttl_klo_tep`; API lỗi fallback `kloDoFile()`.
+- **Rebuild:** `ds_tep_klo()` quét thật `docs/assets/klo/`; #4/#5 có `<img>` + `✅ Đã có ảnh` trong HTML tĩnh.
+- Playwright: đúng 1 API; #4/#5 tự hiện; reload API 403 vẫn hiện từ cache; API 403 không cache vẫn hiện bằng fallback.
+- Kiểm: engine **359/0**; API **686/0**; `kiem_prompt_anh` SACH.
+
 ## 2026-12-22 · Hoa khôi Di Hồng Viện + vá khung xem trước
 
 - **Khung xem trước:** `kloHienAnh()` / `kloHienVideo()` ẩn placeholder (`hidden` + `display:none`), hiện `<img>`/`<video>` (`display:block`), gắn lại `src` có `?t=Date.now()`; `kloKiemTra()` gọi lại khi Đạt. Áp dụng 28 ảnh + 28 video.

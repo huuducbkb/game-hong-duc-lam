@@ -4,6 +4,13 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-19** (đợt 3: hộp thư AI, soi CI đỏ `3603d91`)
 
+## ✅ XONG 2026-12-22 — Tự quét ảnh/video KLO khi mở trang
+- [x] `kloQuetGitHub()` gọi 1 lần Contents API `docs/assets/klo` khi `DOMContentLoaded`; `kloApTep()` gắn ảnh/video + badge ✅ cho mọi file thật.
+- [x] Lưu danh sách vào `localStorage` `hdttl_klo_tep`; API lỗi/rate-limit fallback `kloDoFile()`.
+- [x] `ds_tep_klo()` trong `xuong_khoai_lac.py` quét thật `docs/assets/klo/`; rebuild đánh dấu sẵn #4 Elena/#5 Amara.
+- [x] Playwright: đúng 1 API; #4/#5 tự hiện không bấm Kiểm tra; reload API 403 vẫn hiện từ cache; API 403 không cache vẫn hiện bằng fallback.
+- [x] Engine 359/0; API 686/0; `kiem_prompt_anh` SACH.
+
 ## ✅ XONG 2026-12-22 — Hoa khôi Di Hồng Viện + vá khung xem trước
 
 - [x] `kloHienAnh()` / `kloHienVideo()` ẩn placeholder bằng `hidden` + `display:none`, hiện media bằng `display:block`, gắn lại `src` có `?t=Date.now()`.

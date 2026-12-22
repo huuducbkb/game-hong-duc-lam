@@ -3036,6 +3036,18 @@ check("Xưởng video KLO có đúng 1 khung video mỗi thẻ",
       _pv_klo.count('class="klo-video-khung" data-klo-video-khung'), 28)
 check("Xưởng video KLO dò file đã có trên GitHub khi mở trang",
       "kloDoFile" in _pv_klo and "raw.githubusercontent.com" in _pv_klo, True)
+check("Xưởng video KLO quét 1 lần GitHub Contents API khi mở trang",
+      "kloQuetGitHub" in _pv_klo
+      and "contents/docs/assets/klo?ref=main" in _pv_klo
+      and "kloApTep" in _pv_klo, True)
+check("Xưởng video KLO lưu danh sách file vào localStorage",
+      "hdttl_klo_tep" in _pv_klo and "localStorage.setItem(KLO_TEP_KHOA" in _pv_klo
+      and "kloDocTep" in _pv_klo, True)
+check("Xưởng video KLO có fallback kiểm tra trực tiếp khi GitHub lỗi",
+      "catch(e){\n    kloDoFile();" in _pv_klo, True)
+check("Xưởng video KLO đánh dấu sẵn ảnh thật #4/#5 khi rebuild",
+      "<div class='klo-status' data-klo-slot='npc-elena'><span class='badge chac' data-klo-badge='anh'>✅ Đã có ảnh</span>" in _pv_klo
+      and "<div class='klo-status' data-klo-slot='npc-amara'><span class='badge chac' data-klo-badge='anh'>✅ Đã có ảnh</span>" in _pv_klo, True)
 check("Xưởng video KLO không còn báo Chưa bật tools_server",
       "Chưa bật tools_server" not in _pv_klo, True)
 check("Xưởng video KLO tự kiểm tra lại sau khi úp",

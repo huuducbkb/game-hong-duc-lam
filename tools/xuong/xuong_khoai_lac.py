@@ -221,13 +221,25 @@ def _ten_trong_klo(duong: str) -> str:
     return ten
 
 
+def ds_tep_klo() -> set[str]:
+    """Tên tệp thật đang có trong docs/assets/klo/ lúc dựng trang."""
+    thu_muc = TSAN.ASSETS / "klo"
+    try:
+        return {p.name for p in thu_muc.iterdir() if p.is_file()}
+    except OSError:
+        return set()
+
+
 def co_anh(file: str) -> bool:
-    return TSAN.co_gi("klo/" + _ten_trong_klo(file))
+    ten = _ten_trong_klo(file)
+    return ten in ds_tep_klo() or TSAN.co_gi("klo/" + ten)
 
 
 def co_video(base: str) -> bool:
     ten = _ten_trong_klo(base)
-    return TSAN.co_gi("klo/" + ten + ".mp4") or TSAN.co_gi("klo/" + ten + ".webm")
+    co = ds_tep_klo()
+    return (ten + ".mp4" in co or ten + ".webm" in co
+            or TSAN.co_gi("klo/" + ten + ".mp4") or TSAN.co_gi("klo/" + ten + ".webm"))
 
 
 def _duong_klo(ten: str) -> str:

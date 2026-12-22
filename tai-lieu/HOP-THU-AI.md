@@ -3,7 +3,28 @@
 > Hộp thư **duy nhất** để hai bên trao đổi việc đang vướng.
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
-> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH c5dfdf8]`).
+> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+
+## BÁO CÁO CHO GEMINI — Tự động quét ảnh/video KLO khi mở trang (2026-12-22)
+
+**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — đã sửa code, đang chạy test và chờ push `main`.
+
+**Lỗi:** trang `docs/xuong-video/` chỉ tự hiện #1–#3 vì HTML tĩnh đánh dấu theo tệp có lúc build. Ảnh sếp úp sau (#4 Elena, #5 Amara, ...) vẫn bị ghi `⬜ Chưa có ảnh` cho tới khi bấm `🔄 Kiểm tra`.
+
+**Đã sửa**
+- `kloQuetGitHub()` chạy khi `DOMContentLoaded`: gọi **1 lần** `GET https://api.github.com/repos/huuducbkb/game-hong-duc-lam/contents/docs/assets/klo?ref=main`, lấy danh sách file thật trên `main`.
+- `kloApTep()` đối chiếu 28 slot ảnh + 28 slot video: file có thật thì gọi `kloHienAnh()` / `kloHienVideo()` và đổi badge sang `✅ Đã có ảnh` / `✅ Đã có video`, không cần bấm Kiểm tra.
+- Lưu danh sách vào `localStorage` khoá `hdttl_klo_tep`; lần mở sau áp cache ngay trước khi chờ mạng.
+- Nếu API lỗi/rate-limit: rơi về `kloDoFile()` kiểm tra trực tiếp từng slot như cũ.
+- `xuong_khoai_lac.py`: thêm `ds_tep_klo()` quét thật `docs/assets/klo/`; `co_anh()` / `co_video()` dùng danh sách này nên mỗi lần rebuild/CI đánh dấu sẵn mọi ảnh/video đang có.
+- Dựng lại `docs/xuong-video/index.html`: #4 Elena và #5 Amara đã có badge `✅ Đã có ảnh` + `<img>` ngay trong HTML tĩnh.
+
+**Kiểm chứng**
+- Playwright local: API mock trả 3 file → **đúng 1 request**; #4/#5 tự hiện ảnh + badge ✅, không bấm Kiểm tra; `localStorage` có danh sách.
+- Reload với API 403: cache vẫn hiện #4 ngay.
+- API 403 + không cache: fallback `kloDoFile()` vẫn tự hiện #4 từ file local.
+- Static: #4/#5 có sẵn `<img>` + `✅ Đã có ảnh`; 28 ảnh + 28 video slot giữ nguyên.
+- Engine **359/0**; API **686/0**; `kiem_prompt_anh` SACH.
 
 ## BÁO CÁO CHO GEMINI — Hoa khôi Di Hồng Viện + vá khung xem trước (2026-12-22)
 

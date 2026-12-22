@@ -803,6 +803,7 @@ function khoiTaoKiemTra(){
 
 /* ===== Khoái Lạc Oa: úp ảnh/video từng slot qua GitHub Contents API ===== */
 const KLO_RAW='https://raw.githubusercontent.com/huuducbkb/game-hong-duc-lam/main/';
+const KLO_TEP_KHOA='hdttl_klo_tep';
 function kloRaw(duong){ return KLO_RAW+duong; }
 function kloTt(hop, html){
   const tt=hop.querySelector('.klo-up-tt');
@@ -859,6 +860,53 @@ function kloHienVideo(hop, url){
   v.style.display='block';
   v.src=kloUrlMoi(url);
   khung.appendChild(v);
+}
+function kloDocTep(){
+  try{
+    const d=JSON.parse(localStorage.getItem(KLO_TEP_KHOA)||'[]');
+    return Array.isArray(d)?d.filter(x=>typeof x==='string'):[];
+  }catch(e){ return []; }
+}
+function kloLuuTep(ds){
+  try{ localStorage.setItem(KLO_TEP_KHOA,JSON.stringify(ds)); }catch(e){}
+}
+function kloApTep(ds){
+  const co=new Set(ds||[]);
+  document.querySelectorAll('[data-klo-up]').forEach(hop=>{
+    if(hop.dataset.kloLocal) return;
+    const loai=hop.dataset.kloUp, ten=hop.dataset.kloFile||'';
+    if(!ten) return;
+    if(loai==='anh'){
+      if(co.has(ten)){
+        kloHienAnh(hop,kloRaw('docs/assets/klo/'+ten));
+        kloCapNhat(hop.dataset.kloSlot,'anh',true);
+      }
+    }else{
+      const mp4=ten+'.mp4', webm=ten+'.webm';
+      if(co.has(mp4)||co.has(webm)){
+        kloHienVideo(hop,kloRaw('docs/assets/klo/'+(co.has(mp4)?mp4:webm)));
+        kloCapNhat(hop.dataset.kloSlot,'video',true);
+      }
+    }
+  });
+}
+async function kloQuetGitHub(){
+  const cache=kloDocTep();
+  if(cache.length) kloApTep(cache);
+  try{
+    const h={Accept:'application/vnd.github+json'};
+    if(window.XG && XG.token()) h.Authorization='Bearer '+XG.token();
+    const r=await fetch('https://api.github.com/repos/huuducbkb/game-hong-duc-lam/contents/docs/assets/klo?ref=main',
+      {headers:h,cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const ds=await r.json();
+    if(!Array.isArray(ds)) throw new Error('danh sách không hợp lệ');
+    const ten=ds.filter(x=>x && x.type==='file' && x.name).map(x=>x.name);
+    kloLuuTep(ten);
+    kloApTep(ten);
+  }catch(e){
+    kloDoFile();
+  }
 }
 function kloNenAnh(file, maxCanh=1920, q=0.9){
   return new Promise((ok,loi)=>{
@@ -988,7 +1036,9 @@ function khoiTaoKloUp(){
       if(f) kloUpMot(hop,f);
     });
   });
-  setTimeout(kloDoFile,300);
+  if(document.readyState==='loading')
+    document.addEventListener('DOMContentLoaded',kloQuetGitHub,{once:true});
+  else setTimeout(kloQuetGitHub,0);
 }
 
 /* ===== Khoái Lạc Oa: kiểm tra file / tên slot / định dạng / tỷ lệ ===== */
