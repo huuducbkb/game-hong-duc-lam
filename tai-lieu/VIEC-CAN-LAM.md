@@ -14,7 +14,7 @@
 - [x] `kloDoFile()` dò file đã có trên GitHub khi mở trang (fallback raw) để file vừa úp vẫn hiện dù HTML chưa dựng lại.
 - [x] Playwright: ảnh đúng slot -> 1 PUT đúng path, badge ✅, kiểm tra Đạt, 0 `.klo-preview`; video mock -> 1 PUT đúng path; thiếu token báo đúng; token thật kết nối repo.
 - [x] Engine 358/0; API 672/0; `kiem_prompt_anh` SACH; validators 0 lỗi mới.
-- [ ] **Chờ push:** commit + push `main`, xác nhận CI/Pages, rồi đổi nhãn `TRANG-THAI` sang `[GITHUB-MAIN · ĐÃ PUSH <hash>]`.
+- [x] Đã push `2496a39`; CI **Kiểm thử** xanh (run `50933412057`); Pages xanh (run `50933412037`); live `xuong-video/` 200, 234.020 byte, 1 ô token, 0 `.klo-preview`.
 
 ## ✅ XONG 2026-12-21 — Kiểm tra từng slot KLO + giao diện giống Xưởng ảnh
 

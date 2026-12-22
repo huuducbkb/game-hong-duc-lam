@@ -14,7 +14,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - `kloDoFile()` dò file đã có trên GitHub khi mở trang (fallback raw), nên file vừa úp vẫn hiện dù HTML chưa dựng lại.
 - Playwright: ảnh 1080×1920 -> 1 PUT đúng `docs/assets/klo/klo_bg_thanh_am_quan.jpg`, badge ✅, kiểm tra Đạt, `previewCount=0`; video mock -> 1 PUT đúng `klo_vid_thanh_am_quan.mp4`; thiếu token báo đúng; token thật kết nối `huuducbkb/game-hong-duc-lam`.
 - Kiểm: engine **358/0**; API **672/0**; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO; `kiem_van_phong` còn 1 lỗi cũ `c1_p03d`.
-- **Chưa push** — `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- **Đã push `2496a39`** — CI **Kiểm thử** xanh (run `50933412057`); Pages xanh (run `50933412037`); live `xuong-video/` 200, 234.020 byte, 1 ô token, 0 `.klo-preview`.
 
 ## 2026-12-21 · Kiểm tra từng slot KLO + giao diện giống Xưởng ảnh
 
