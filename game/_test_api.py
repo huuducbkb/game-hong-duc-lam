@@ -3049,6 +3049,19 @@ check("Xưởng video KLO gắn lại ảnh/video khi Kiểm tra Đạt",
       "kloHienAnh(hop,r.url)" in _pv_klo and "kloHienVideo(hop,r.url)" in _pv_klo, True)
 check("Xưởng video KLO phá cache khi gắn lại ảnh/video",
       "function kloUrlMoi" in _pv_klo and "'t='+Date.now()" in _pv_klo, True)
+check("Xưởng video KLO hiện media bằng display khi Đạt",
+      "img.style.display='block'" in _pv_klo and "v.style.display='block'" in _pv_klo, True)
+check("Xưởng video KLO có luật hoa khôi trong prompt lẻ + lô",
+      [_pv_klo.count(x) for x in ("COURTESAN ATTIRE RULE", "UNIQUE OUTFIT VARIETY RULE",
+                                  "ALLURING POSE RULE")], [35, 35, 35])
+check("Xưởng video KLO 25 kiểu trang phục khác nhau",
+      len(set(re.findall(r"She wears (.*?);", _pv_klo))), 25)
+check("Xưởng video KLO đủ nhóm ren / lụa trơn / đặc trưng tộc",
+      all(x in _pv_klo for x in (
+          "delicate floral lace trim", "plain glossy", "plain silk",
+          "wrapped asymmetrically off one shoulder", "leather shoulder harness",
+          "jade scales", "feather tufts", "vine tendrils",
+          "silver thread frost", "pleated low-rise")), True)
 check("Xưởng video KLO có 1 lô 3 nền + 9 lô chân dung",
       _pv_klo.count("📋 Copy lô 3 ảnh"), 10)
 check("Xưởng ảnh có nút Copy lô 3 ảnh",

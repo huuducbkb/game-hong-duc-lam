@@ -4,6 +4,16 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-19** (đợt 3: hộp thư AI, soi CI đỏ `3603d91`)
 
+## ✅ XONG 2026-12-22 — Hoa khôi Di Hồng Viện + vá khung xem trước
+
+- [x] `kloHienAnh()` / `kloHienVideo()` ẩn placeholder bằng `hidden` + `display:none`, hiện media bằng `display:block`, gắn lại `src` có `?t=Date.now()`.
+- [x] `kloKiemTra()` gọi lại hàm hiện media ngay khi `Kiểm tra` Đạt; áp dụng 28 slot ảnh + 28 slot video.
+- [x] Thêm `COURTESAN ATTIRE RULE`, `UNIQUE OUTFIT VARIETY RULE`, `ALLURING POSE RULE`; giữ `STYLE_MOI`, `TEXT RULE`, `ADULT CHARACTER RULE`, 18–20 tuổi.
+- [x] 25/25 nhân vật có kiểu trang phục khác nhau, đủ nhóm ren / lụa trơn / quấn lệch vai / đai da / vảy ngọc / lông vũ / hoa lá / băng mờ / xếp nếp; ngực lót kín, không NSFW.
+- [x] Cập nhật 25 nút copy lẻ + 9 nút copy lô 3 ảnh; mỗi prompt/lô đủ 3 luật hoa khôi.
+- [x] Playwright: ảnh thật 1086×1448 + video 270×480 từ placeholder -> Đạt -> media hiện; 56/56 slot render; upload 2 PUT đúng path, 100%, badge ✅; copy lẻ/lô đúng.
+- [x] Engine 359/0; API 684/0; `kiem_prompt_anh` SACH.
+
 ## ✅ XONG 2026-12-22 — Sửa khung xem trước KLO kẹt placeholder
 
 - [x] `kloKiemTraAnh()` / `kloKiemTraVideo()` trả thêm `url` của file vừa Đạt.

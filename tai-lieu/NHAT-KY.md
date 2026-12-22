@@ -6,6 +6,14 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-22 · Hoa khôi Di Hồng Viện + vá khung xem trước
+
+- **Khung xem trước:** `kloHienAnh()` / `kloHienVideo()` ẩn placeholder (`hidden` + `display:none`), hiện `<img>`/`<video>` (`display:block`), gắn lại `src` có `?t=Date.now()`; `kloKiemTra()` gọi lại khi Đạt. Áp dụng 28 ảnh + 28 video.
+- **Prompt:** thêm `COURTESAN ATTIRE RULE`, `UNIQUE OUTFIT VARIETY RULE`, `ALLURING POSE RULE`; 25/25 kiểu trang phục khác nhau; giữ `STYLE_MOI`, `TEXT RULE`, `ADULT CHARACTER RULE`, 18–20 tuổi; ngực lót kín, không NSFW.
+- **Đồng bộ:** 25 nút copy lẻ + 9 lô 3 ảnh đều có 3 luật; copy thật 4.603 / 6.628 ký tự.
+- Playwright: ảnh thật 1086×1448 và video 270×480 từ placeholder -> Đạt -> media hiện; 56/56 slot render; upload 2 PUT đúng path, 100%, badge ✅.
+- Kiểm: engine **359/0**; API **684/0**; `kiem_prompt_anh` SACH.
+
 ## 2026-12-22 · Sửa khung xem trước KLO kẹt placeholder
 
 - **Lỗi:** badge ✅ + `Kiểm tra` Đạt nhưng khung giữa vẫn “Chưa có ảnh chân dung”; `<img>` từng bị `onerror` ẩn, nhánh kiểm tra Đạt không gắn lại `src`.

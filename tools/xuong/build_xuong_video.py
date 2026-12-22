@@ -207,7 +207,8 @@ def _khoai_lac_oa() -> str:
   trang tự nén và đưa file lên đúng slot trong <code>docs/assets/klo/</code>.</p>
   <div class="klo-note">Prompt ảnh trong khu này dùng đúng khối <b>SHARED ART STYLE 2D eastern fantasy</b>
   mới nhất của Xưởng ảnh. 25 chân dung đều là <b>phụ nữ trưởng thành 18–20 tuổi</b>, tỷ lệ gương mặt và vóc dáng người lớn rõ ràng,
-  không chibi/anime, không chữ/logo/viền khung. Không dùng lại style thủy mặc cũ.</div>
+  phong cách <b>hoa khôi lầu xanh</b> thanh lịch, mỗi người một kiểu cắt may/chất liệu riêng, không chibi/anime,
+  không chữ/logo/viền khung. Không dùng lại style thủy mặc cũ.</div>
   <div class="card ket-noi" id="ket-noi-github">
     <p class="mota" style="margin-bottom:6px"><b>🔑 Kết nối GitHub (bắt buộc để gửi)</b> —
     dán token một lần, dùng chung cho cả Xưởng ảnh và Xưởng video trên cùng tên miền này.
@@ -836,16 +837,16 @@ function kloHienAnh(hop, url){
   if(!img){
     img=document.createElement('img');
     img.alt=''; img.loading='lazy'; img.dataset.kloAnhImg='1';
-    img.onerror=function(){
-      this.hidden=true;
-      const cho=khung.querySelector('[data-klo-anh-cho]');
-      if(cho) cho.hidden=false;
-    };
     khung.prepend(img);
   }
+  img.onerror=function(){
+    this.hidden=true; this.style.display='none';
+    const cho=khung.querySelector('[data-klo-anh-cho]');
+    if(cho){ cho.hidden=false; cho.style.display=''; }
+  };
   const cho=khung.querySelector('[data-klo-anh-cho]');
-  if(cho) cho.hidden=true;
-  img.hidden=false;
+  if(cho){ cho.hidden=true; cho.style.display='none'; }
+  img.hidden=false; img.style.display='block';
   img.src=kloUrlMoi(url);
 }
 function kloHienVideo(hop, url){
@@ -855,6 +856,7 @@ function kloHienVideo(hop, url){
   const v=document.createElement('video');
   v.className='klo-video-xem'; v.dataset.kloVideoXem='1';
   v.controls=true; v.playsInline=true; v.preload='metadata';
+  v.style.display='block';
   v.src=kloUrlMoi(url);
   khung.appendChild(v);
 }
