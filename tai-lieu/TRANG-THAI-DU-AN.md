@@ -1,7 +1,7 @@
 # BẢNG TRẠNG THÁI DỰ ÁN — HỒNG ĐỨC TU TIÊN LỘ
 
 > **Một nơi duy nhất** để **sếp**, **Gemini**, và **OpenHands** nhìn vào là biết ngay việc gì xong, việc gì đang dở, AI nào đang chạy ở đâu.
-> Cập nhật lần cuối: `2026-12-21` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+> Cập nhật lần cuối: `2026-12-21` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH d5e9dcd]`).
 
 | Mã việc | Nội dung công việc | Phụ trách | Trạng thái | Nơi chạy / Ghi chú |
 | :--- | :--- | :--- | :--- | :--- |
@@ -10,7 +10,7 @@
 | `DATA-01` | Đồng bộ dữ liệu chương 1 sang bản web | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 65c5570]` `python3 tools/ban-giao/dong_bo_du_lieu.py` rồi `--check` → "Dữ liệu chương đã đồng bộ" |
 | `C2-01` | Rà soát & sửa văn phong dịch máy, bỏ Hệ Thống (nếu còn) trong **Chương 2** (`game/chapters/chuong2.json`) | OpenHands → Gemini | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH e06a9db]` 3 đoạn `c2_p02a`, `c2_p11`, `c2_p12` đã biên tập (42/13/9 → 0 gạch ngang dài); 28 đoạn không còn Hệ Thống |
 | `C3-01` | Sửa 2 lỗi đã xác minh ở `c3_p01` — thiếu cách sau dấu chấm & lệch ngôi kể | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 65c5570]` Đã sửa `lưng.Bước` → `lưng. Bước` và `chờ ngươi bước tiếp` → `chờ ta bước tiếp`; đã đồng bộ sang `docs/game/du-lieu/chuong3.json` |
-| `C3-02` | Xác nhận nghi vấn ngôi kể ở `c3_b03` (*"không ai hỏi ngươi từ đâu tới"*) | Gemini → OpenHands | `XONG — GIỮ NGUYÊN` | `[SERVER-OPENHANDS · CHƯA PUSH]` Chốt 2026-12-21: **giữ nguyên** câu gốc; `"ngươi"` là **phiếm chỉ**, đọc thuận hơn, không phải lỗi lệch ngôi. Đã thêm ngoại lệ đúng câu này vào script rà soát `tai-lieu/HUONG-DAN-RA-SOAT-CHUONG-2-3.md` để không báo `NGHI_LECH_NGOI_NGUOI` lại; không sửa `chuong3.json`. |
+| `C3-02` | Xác nhận nghi vấn ngôi kể ở `c3_b03` (*"không ai hỏi ngươi từ đâu tới"*) | Gemini → OpenHands | `XONG — GIỮ NGUYÊN` | `[GITHUB-MAIN · ĐÃ PUSH d5e9dcd]` Chốt 2026-12-21: **giữ nguyên** câu gốc; `"ngươi"` là **phiếm chỉ**, đọc thuận hơn, không phải lỗi lệch ngôi. Đã thêm ngoại lệ đúng câu này vào script rà soát `tai-lieu/HUONG-DAN-RA-SOAT-CHUONG-2-3.md` để không báo `NGHI_LECH_NGOI_NGUOI` lại; không sửa `chuong3.json`. CI **Kiểm thử** xanh (run `51009576439`). |
 | `C3-03` | Vá **19 cảnh tách nhánh** cho 9 nút trùng đích Ch.3 | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 7557ca6]` 19 cảnh mới (544–890 ký tự), 9 nút cha đổi `den`, 0 trùng đích, 44/44 đoạn reachable |
 | `DOC-03` | Đổi tên **Bộ tiêu chí viết cốt truyện** và bổ sung Nhóm D #25–#30 | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 7557ca6]` `20-TIEU-CHI.md` → `BO-TIEU-CHI-VIET-COT-TRUYEN.md` (30 tiêu chí); cập nhật `AGENTS.md`, `BAN-DO-DU-AN.md`, `CANON-THE-GIOI.md`, `kiem_hai_nhanh.py`; giữ stub chuyển hướng |
 | `DOC-04` | Áp gói bàn giao 5 file: `chuong1.json`, `BAN-DO-DU-AN.md`, `GIAO-TIEP-GEMINI-OPENHANDS.md`, `TRANG-THAI-DU-AN.md`, `HUONG-DAN-RA-SOAT-CHUONG-2-3.md` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 4b5d9fc]` Chép `c1_p10b` mới; giữ khối `ket` vì file bàn giao thiếu; 4 tài liệu đã có bản mới hơn trong repo nên không ghi đè; `AGENTS.md` đã có khối 6 quy tắc, bổ sung ý "bỏ hoàn toàn Hệ Thống" vào luật 4; trang test đã xoá từ `65c5570`; CI **Kiểm thử** xanh (run `50840050350`); Pages xanh (run `50840050318`) |

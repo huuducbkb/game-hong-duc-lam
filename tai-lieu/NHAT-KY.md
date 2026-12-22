@@ -12,7 +12,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - Thêm ngoại lệ đúng câu này vào script rà soát trong `tai-lieu/HUONG-DAN-RA-SOAT-CHUONG-2-3.md`; chạy lại script: Ch.2 **0 lỗi**, Ch.3 **0 lỗi** `NGHI_LECH_NGOI_NGUOI`.
 - Không sửa `game/chapters/chuong3.json` hay bản web; `dong_bo_du_lieu.py --check` vẫn khớp.
 - Cập nhật `tai-lieu/HOP-THU-AI.md` (mục `C3-02` đã xong), `tai-lieu/TRANG-THAI-DU-AN.md`, `tai-lieu/VIEC-CAN-LAM.md`.
-- **Chưa push** — `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- **Đã push `d5e9dcd`** — CI **Kiểm thử** xanh (run `51009576439`).
 
 ## 2026-12-21 · Sửa úp ảnh/video KLO chạy như Xưởng ảnh
 

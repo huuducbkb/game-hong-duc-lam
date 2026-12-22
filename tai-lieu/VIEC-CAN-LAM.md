@@ -55,7 +55,7 @@
 - [x] `docs/game/thu-chuong2-7k3m9q.html` đã xoá từ `65c5570`; không xoá thêm file nào; 6 link bảo vệ còn nguyên.
 - [x] Chạy script rà soát: Ch.2 28 đoạn **0 lỗi**; Ch.3 46 đoạn **1 lỗi** `c3_b03` (`NGHI_LECH_NGOI_NGUOI`).
 - [x] Engine 358/358; API 655/0; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0.
-- [x] **Đã chốt 2026-12-21:** giữ nguyên `c3_b03` — “ngươi” phiếm chỉ; đã thêm ngoại lệ vào script rà soát.
+- [x] **Đã chốt 2026-12-21:** giữ nguyên `c3_b03` — “ngươi” phiếm chỉ; đã thêm ngoại lệ vào script rà soát. Đã push `d5e9dcd`; CI **Kiểm thử** xanh (run `51009576439`).
 - [x] Đã push `4b5d9fc`; CI **Kiểm thử** xanh (run `50840050350`); Pages xanh (run `50840050318`).
 
 ## ✅ XONG 2026-12-21 — Khoái Lạc Oa hoàn thiện (25 giai nhân + 3 khu)
