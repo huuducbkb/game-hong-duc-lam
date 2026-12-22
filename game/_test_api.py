@@ -3001,7 +3001,7 @@ check("KLO không đụng tu vi", _st_klo["tu_vi"]["hien"], _klo_tu_vi_truoc)
 _pg_klo = open(os.path.join(_GOC_GAME, "docs/game/play.html"), encoding="utf-8").read()
 check("play.html có khung KLO động", 'id="kloNoi"' in _pg_klo and 'id="kloThoaiChu"' in _pg_klo, True)
 check("play.html có băng chuyền scroll-snap", "scroll-snap-type:x mandatory" in _pg_klo, True)
-check("play.html khung thoại >=164px", "min-height:164px" in _pg_klo, True)
+check("play.html khung thoại tự co theo nội dung", "min-height:0;max-height:240px" in _pg_klo, True)
 check("play.html có 3 khu + ẩn UI + audio + đêm",
       all(x in _pg_klo for x in ("Thanh Âm quán", "Đổ phường", "kloDiHongHtml",
                                  "klo-an-ui", "kloAmGuqin", "kloAmChuong", "kloDem")), True)
@@ -3017,9 +3017,12 @@ check("KLO top bar kính mờ + ví đúng đặc tả",
                                  "#f7e7c4", "kloLinhThach", "kloNguyenBao")), True)
 check("KLO có 2 nút tròn 40×40 âm thanh + ẩn UI",
       all(x in _pg_klo for x in ("width:40px;height:40px", "kloBamAm()", "kloAnUi()")), True)
-check("KLO khung thoại kem ngà bo 22px + nút active đỏ đô",
-      all(x in _pg_klo for x in ("rgba(240,228,210,.93)", "border-radius:22px",
-                                 "color:#2b1815", "#faf4ea", "#7c2424")), True)
+check("KLO khung thoại kính mờ trong suốt bo 22px + nút active đỏ đô",
+      all(x in _pg_klo for x in ("background:rgba(20,12,10,.38)",
+                                 "backdrop-filter:blur(8px)", "border-radius:22px",
+                                 "border:1px solid rgba(255,220,175,.24)", "padding:12px 14px",
+                                 "color:#f7efe2", "text-shadow:0 1px 4px rgba(0,0,0,.85)",
+                                 "background:rgba(32,18,15,.60)", "background:rgba(124,36,36,.88)")), True)
 check("KLO Thanh Âm quán đủ tag + 3 nút mới",
       all(x in _pg_klo for x in ("♪ Tỳ bà", "🫖 Gọi trà", "🎵 Ca múa", "🎁 Thưởng hoa")), True)
 check("KLO Đổ phường đủ 3 tab + xúc xắc chấm + cược",
@@ -3032,11 +3035,11 @@ check("KLO xúc xắc vẽ chấm tròn, không dùng số",
 check("KLO Di Hồng Viện đủ card + 3 nút mới",
       all(x in _pg_klo for x in ("klo-npc-card", "kloAvatarHtml", "🏮 Giai nhân",
                                  "🥂 Đối ẩm", "🌙 Đêm riêng")), True)
-check("KLO sheet lướt giai nhân nằm trên khung thoại >=164px",
+check("KLO sheet lướt giai nhân tự bám đáy khung thoại",
       all(x in _pg_klo for x in ("🏮 Lướt chọn giai nhân", "✓ Đang chọn",
                                  "← Lướt ngang để xem các giai nhân →",
-                                 "bottom:calc(164px + env(safe-area-inset-bottom) + 18px)",
-                                 "scroll-snap-type:x mandatory")), True)
+                                 "bottom:calc(var(--klo-thoai-cao,164px) + env(safe-area-inset-bottom) + 18px)",
+                                 "scroll-snap-type:x mandatory", "kloDoCaoThoai")), True)
 check("KLO không còn chữ kỹ thuật trên màn hình",
       all(x not in _pg_klo for x in ("Bảng chọn", "Fade to black", "fade-to-black",
                                      "· 3:4", "· 9:16", "klo-file", "klo-lich-su")), True)

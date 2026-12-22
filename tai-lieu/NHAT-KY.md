@@ -6,6 +6,15 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-22 · Khung thoại Khoái Lạc Oa chuyển sang kính mờ trong suốt
+- **Khung thoại:** `.klo-thoai` nền `rgba(20,12,10,.38)`, `backdrop-filter:blur(8px)`, viền `rgba(255,220,175,.24)`, shadow `0 8px 24px rgba(0,0,0,.35)`, bo 22px, `padding:12px 14px`; bỏ `min-height:164px`, đặt `min-height:0;max-height:240px` để không còn khoảng trống dưới hàng nút.
+- **Chữ:** `#f7efe2` + `text-shadow:0 1px 4px rgba(0,0,0,.85)`.
+- **Nút/chip/tag:** nền kính `rgba(32,18,15,.60)`, viền `rgba(255,215,160,.35)`, chữ `#f7efe2`; active/chính `rgba(124,36,36,.88)`.
+- **Bám đáy động:** `kloDoCaoThoai()` đo chiều cao thật và ghi `--klo-thoai-cao`; nút công cụ, sheet giai nhân, khối nội dung dùng biến này nên không đè/không hở.
+- **Playwright 390×844:** 4 ảnh mới `tai-lieu/kiem-chung-klo/`; panel Thanh Âm 153px, Đổ phường 179px, Di Hồng 92–110px; nút công cụ cách panel 8px; 0 pageerror; 3 chế độ cờ bạc và đêm riêng vẫn chạy.
+- **Kiểm:** engine **359/0**; API **699/0**; `kiem_prompt_anh` SACH; `dong_bo_du_lieu --check` khớp.
+- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+
 ## 2026-12-22 · Thiết kế lại UI Khoái Lạc Oa full-screen 9:16
 - **Giao diện:** thay form giấy cuộn dọc bằng `.klo-dialog` full-screen (`position:fixed;inset:0;overflow:hidden;max-width:480px`), nền `<img object-fit:cover>` + gradient, top bar kính mờ, ví `💎 | 🌕`, 2 nút tròn âm thanh/ẩn UI.
 - **3 khu:** Thanh Âm quán (Tỳ bà + 3 nút mới), Đổ phường (3 tab, xúc xắc chấm tròn, chip 5/10/25, Tài/Xỉu/Bộ ba ×24, nút Lắc bát full-width), Di Hồng Viện (card + 3 nút mới, sheet scroll-snap trên khung thoại).

@@ -1,7 +1,7 @@
 # BẢNG TRẠNG THÁI DỰ ÁN — HỒNG ĐỨC TU TIÊN LỘ
 
 > **Một nơi duy nhất** để **sếp**, **Gemini**, và **OpenHands** nhìn vào là biết ngay việc gì xong, việc gì đang dở, AI nào đang chạy ở đâu.
-> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH b61d461]`).
+> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
 
 | Mã việc | Nội dung công việc | Phụ trách | Trạng thái | Nơi chạy / Ghi chú |
 | :--- | :--- | :--- | :--- | :--- |
@@ -47,6 +47,7 @@
 | `VID-08` | Tự động quét toàn bộ ảnh/video KLO đã úp khi mở `docs/xuong-video/` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 24dd211]` 1 request Contents API khi load; `kloApTep` gắn ảnh/video + badge ✅; cache `hdttl_klo_tep`; fallback `kloDoFile`; rebuild đánh dấu #4–#8 sẵn; live 1 API, 12 file cache; CI **Kiểm thử** xanh (run `51073860324`); Pages xanh (run `51073860279`). |
 | `UI-02` | Đổi **Phần thưởng ẩn** → **Khoái Lạc Oa 🔞**, mở từ Chương 2; thưởng `Hồng Đức Nguyên Bảo` khi thắng `c2_p10b` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 4198aa4]` 3 khu vực tạm dựng; `c2_p11b`/`c2_p10b_thua` không nhận; engine 341/341; API 629/0 |
 | `UI-03` | Thiết kế lại toàn bộ UI 3 khu **Khoái Lạc Oa** full-screen 9:16; xoá chữ kỹ thuật/debug; thêm top bar kính mờ, 2 nút tròn, khung thoại kem, xúc xắc chấm tròn, sheet giai nhân | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH b61d461]` Sửa `docs/game/play.html` + `game/_test_api.py`; Playwright 390×844 4 ảnh; engine 359/0; API 699/0; CI **Kiểm thử** xanh (run `51097363961`); Pages xanh (run `51097363585`) |
+| `UI-04` | Chuyển khung thoại đáy 3 khu **Khoái Lạc Oa** sang kính mờ trong suốt, chữ sáng, nút kính, bỏ chiều cao thừa; sheet/nút tự bám đáy | OpenHands | `ĐANG CHỜ PUSH` | `[SERVER-OPENHANDS · CHƯA PUSH]` Sửa `docs/game/play.html` + `game/_test_api.py`; Playwright 390×844 4 ảnh; engine 359/0; API 699/0; chờ commit/CI |
 | `VID-01` | *(Mẫu)* Kiểm tra chất lượng video mới xuất từ xưởng | Gemini | `CHỜ` | Khi có video mới, OpenHands đổi trạng thái thành `CHỜ GEMINI XEM VIDEO` và ghi link video ở cột này |
 
 ## Ghi chú phiên 2026-12-22 — tự quét ảnh/video KLO khi mở trang (OpenHands)

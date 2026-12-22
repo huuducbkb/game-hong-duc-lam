@@ -296,33 +296,34 @@ body{
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(8px)}
 .klo-khu-tab.on{background:#7c2424;color:#f7e7c4;border-color:rgba(247,231,196,.35)}
 .klo-khu-noi{position:absolute;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 112px);
-  bottom:calc(210px + env(safe-area-inset-bottom) + 18px);z-index:5;
+  bottom:calc(var(--klo-thoai-cao,164px) + env(safe-area-inset-bottom) + 28px);z-index:5;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;pointer-events:none}
 .klo-khu-noi>*{pointer-events:auto}
 .klo-petals{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
 .klo-petals i{position:absolute;top:-8%;width:11px;height:7px;border-radius:60% 40% 60% 40%;
   background:rgba(255,190,205,.95);animation:kloRoi linear infinite;filter:blur(.2px)}
 @keyframes kloRoi{0%{transform:translate3d(0,-10%,0) rotate(0);opacity:0}12%{opacity:.9}100%{transform:translate3d(-28px,118vh,0) rotate(260deg);opacity:0}}
-.klo-congcu{position:absolute;right:12px;bottom:calc(164px + env(safe-area-inset-bottom) + 12px);z-index:24;display:flex;gap:8px}
+.klo-congcu{position:absolute;right:12px;bottom:calc(var(--klo-thoai-cao,164px) + env(safe-area-inset-bottom) + 18px);z-index:24;display:flex;gap:8px}
 .klo-tron{width:40px;height:40px;border-radius:50%;border:1px solid rgba(247,231,196,.32);
   background:rgba(24,14,12,.58);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   color:#f7e7c4;font-size:17px;display:grid;place-items:center;padding:0}
 .klo-thoai{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:22;
-  min-height:164px;max-height:220px;overflow-y:auto;padding:14px;
-  background:rgba(240,228,210,.93);border-radius:22px;color:#2b1815;
-  box-shadow:0 16px 42px rgba(0,0,0,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.klo-thoai-chu{font-size:12.5px;line-height:1.45;color:#2b1815;white-space:pre-wrap;min-height:34px}
+  min-height:0;max-height:240px;overflow-y:auto;padding:12px 14px;
+  background:rgba(20,12,10,.38);border:1px solid rgba(255,220,175,.24);border-radius:22px;
+  color:#f7efe2;text-shadow:0 1px 4px rgba(0,0,0,.85);
+  box-shadow:0 8px 24px rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.klo-thoai-chu{font-size:12.5px;line-height:1.45;color:#f7efe2;white-space:pre-wrap;min-height:0}
 .klo-tag{display:inline-block;margin:7px 0 3px;padding:4px 9px;border-radius:999px;
-  background:rgba(124,36,36,.12);color:#7c2424;font-size:10.5px}
+  background:rgba(32,18,15,.60);border:1px solid rgba(255,215,160,.35);color:#f7efe2;font-size:10.5px}
 .klo-hang{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
-.klo-nut{border:0;border-radius:999px;background:#faf4ea;padding:8px 11px;font-family:var(--serif);
-  font-size:11.5px;line-height:1.15;color:#4a2b22;min-height:32px}
-.klo-nut.on{background:#7c2424;color:#f7e7c4}
-.klo-nut.chinh{width:100%;background:#7c2424;color:#f7e7c4;font-size:13px;min-height:38px;margin-top:4px}
+.klo-nut{border:1px solid rgba(255,215,160,.35);border-radius:999px;background:rgba(32,18,15,.60);
+  padding:8px 11px;font-family:var(--serif);font-size:11.5px;line-height:1.15;color:#f7efe2;min-height:32px}
+.klo-nut.on,.klo-nut.chinh{background:rgba(124,36,36,.88);color:#f7efe2}
+.klo-nut.chinh{width:100%;font-size:13px;min-height:38px;margin-top:4px}
 .klo-nut:disabled{opacity:.45}
-.klo-chip{border:1px solid rgba(124,36,36,.25);border-radius:999px;background:rgba(255,255,255,.55);
-  padding:5px 10px;font-size:11px;color:#5b3328}
-.klo-chip.on{background:#7c2424;color:#f7e7c4;border-color:#7c2424}
+.klo-chip{border:1px solid rgba(255,215,160,.35);border-radius:999px;background:rgba(32,18,15,.60);
+  padding:5px 10px;font-size:11px;color:#f7efe2}
+.klo-chip.on{background:rgba(124,36,36,.88);color:#f7efe2;border-color:rgba(255,215,160,.35)}
 .klo-mode-tabs{display:flex;gap:6px;width:100%;justify-content:center;flex-wrap:wrap}
 .klo-mode-tab{border:1px solid rgba(247,231,196,.25);border-radius:999px;padding:7px 9px;
   background:rgba(24,14,12,.5);color:rgba(247,231,196,.8);font-size:10.5px;white-space:nowrap}
@@ -337,8 +338,8 @@ body{
 .klo-die i{display:block;border-radius:50%}
 .klo-die i.dot{background:#7c2424}
 .klo-die:nth-child(even) i.dot{background:#2b1815}
-.klo-pill{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1);
-  color:rgba(247,231,196,.85);font-size:10.5px}
+.klo-pill{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(32,18,15,.55);
+  border:1px solid rgba(255,215,160,.28);color:#f7efe2;font-size:10.5px}
 .klo-kq{font-size:11.5px;line-height:1.4;text-align:center;color:#f7e7c4;margin-top:6px;min-height:16px}
 .klo-kq .thang{color:#9be3a8;font-weight:600}.klo-kq .thua{color:#ffb0a8;font-weight:600}
 .klo-npc-card{width:min(100%,300px);padding:14px 16px;border-radius:22px;
@@ -355,7 +356,7 @@ body{
 .klo-npc-bac{font-size:11px;color:#f0c97a;margin-top:7px}
 .klo-bar{height:6px;border-radius:4px;background:rgba(247,231,196,.2);overflow:hidden;margin-top:6px}
 .klo-bar i{display:block;height:100%;border-radius:4px;background:#c9a227;transition:width .3s}
-.klo-sheet{position:absolute;left:10px;right:10px;bottom:calc(164px + env(safe-area-inset-bottom) + 18px);z-index:23;
+.klo-sheet{position:absolute;left:10px;right:10px;bottom:calc(var(--klo-thoai-cao,164px) + env(safe-area-inset-bottom) + 18px);z-index:23;
   max-height:calc(100% - 260px);overflow-y:auto;padding:12px;border-radius:20px;
   background:rgba(24,14,12,.78);border:1px solid rgba(247,231,196,.3);backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);color:#f7e7c4;box-shadow:0 16px 42px rgba(0,0,0,.4)}
@@ -389,7 +390,6 @@ body{
 .klo-dem .tl-nut{background:rgba(255,255,255,.08);color:#f1d9c8;border-color:rgba(241,217,200,.4)}
 .klo-dialog.klo-an-ui .klo-top,.klo-dialog.klo-an-ui .klo-khu-nav,.klo-dialog.klo-an-ui .klo-thoai,
 .klo-dialog.klo-an-ui .klo-sheet,.klo-dialog.klo-an-ui .klo-khu-noi{display:none!important}
-.klo-dialog[data-khu="do_phuong"] .klo-congcu{bottom:calc(210px + env(safe-area-inset-bottom) + 12px)}
 .klo-dialog.klo-sheet-mo .klo-congcu{display:none}
 .klo-dialog.klo-an-ui .klo-congcu{bottom:calc(env(safe-area-inset-bottom) + 14px)}
 .klo-dialog.klo-an-ui #kloAmNut{display:none}
@@ -5812,7 +5812,17 @@ function kloVe() {
   }
   const trangThai = $("#ptAnTrangThai");
   if (trangThai) trangThai.textContent = "ĐÃ MỞ";
+  kloDoCaoThoai();
 }
+function kloDoCaoThoai() {
+  const t = document.querySelector(".klo-thoai");
+  const hop = $("#phanThuongAn");
+  if (!t || !hop) return;
+  const cao = Math.round(t.getBoundingClientRect().height);
+  if (cao > 0) hop.style.setProperty("--klo-thoai-cao", cao + "px");
+}
+window.addEventListener("resize", kloDoCaoThoai);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(kloDoCaoThoai);
 function kloChonKhu(ma) {
   kloKhu = ma;
   kloSheetMo = false;

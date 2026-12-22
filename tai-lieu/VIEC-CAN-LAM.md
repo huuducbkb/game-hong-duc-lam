@@ -2,7 +2,15 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-22** (thiết kế lại UI Khoái Lạc Oa 9:16)
+> Cập nhật lần cuối: **2026-12-22** (khung thoại KLO kính mờ + tự co chiều cao)
+
+## ✅ XONG 2026-12-22 — Khung thoại Khoái Lạc Oa kính mờ trong suốt
+- [x] `.klo-thoai` đổi sang `rgba(20,12,10,.38)`, blur 8px, viền `rgba(255,220,175,.24)`, shadow `0 8px 24px rgba(0,0,0,.35)`, padding `12px 14px`, bỏ min-height 164px.
+- [x] Chữ thoại `#f7efe2` + text-shadow `0 1px 4px rgba(0,0,0,.85)`; nút/chip/tag kính `rgba(32,18,15,.60)`, viền vàng kem, active/chính đỏ đô `rgba(124,36,36,.88)`.
+- [x] `kloDoCaoThoai()` đo chiều cao thật → `--klo-thoai-cao`; nút công cụ, sheet và khối nội dung tự bám đáy, không đè.
+- [x] Playwright 390×844: panel 153/179/92–110px; nút cách panel 8px; 4 ảnh mới; 0 pageerror; 3 chế độ cờ bạc + đêm riêng vẫn chạy.
+- [x] Engine 359/0; API 699/0; `kiem_prompt_anh` SACH; `dong_bo_du_lieu --check` khớp.
+- [ ] Push `main`, ghi mã commit + CI vào `HOP-THU-AI.md`, `NHAT-KY.md`, `TRANG-THAI-DU-AN.md`.
 
 ## ✅ XONG 2026-12-22 — Thiết kế lại UI Khoái Lạc Oa full-screen 9:16
 - [x] Thay giao diện giấy cuộn cũ bằng `.klo-dialog` full-screen, nền ảnh cover + gradient, top bar kính mờ, ví linh thạch/HDB.
