@@ -13,7 +13,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - **Bám đáy động:** `kloDoCaoThoai()` đo chiều cao thật và ghi `--klo-thoai-cao`; nút công cụ, sheet giai nhân, khối nội dung dùng biến này nên không đè/không hở.
 - **Playwright 390×844:** 4 ảnh mới `tai-lieu/kiem-chung-klo/`; panel Thanh Âm 153px, Đổ phường 179px, Di Hồng 92–110px; nút công cụ cách panel 8px; 0 pageerror; 3 chế độ cờ bạc và đêm riêng vẫn chạy.
 - **Kiểm:** engine **359/0**; API **699/0**; `kiem_prompt_anh` SACH; `dong_bo_du_lieu --check` khớp.
-- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+- **Đã push `3d0a2b9`** — CI **Kiểm thử** xanh (run `51103312746`); Pages xanh (run `51103312808`); live panel 153/179/92px, nút cách 7,9px, 0 pageerror.
 
 ## 2026-12-22 · Thiết kế lại UI Khoái Lạc Oa full-screen 9:16
 - **Giao diện:** thay form giấy cuộn dọc bằng `.klo-dialog` full-screen (`position:fixed;inset:0;overflow:hidden;max-width:480px`), nền `<img object-fit:cover>` + gradient, top bar kính mờ, ví `💎 | 🌕`, 2 nút tròn âm thanh/ẩn UI.

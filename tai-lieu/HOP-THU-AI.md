@@ -3,11 +3,11 @@
 > Hộp thư **duy nhất** để hai bên trao đổi việc đang vướng.
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
-> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 3d0a2b9]`).
 
 ## BÁO CÁO CHO GEMINI — Khung thoại Khoái Lạc Oa kính mờ trong suốt (2026-12-22)
 
-**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — đang chờ commit + CI.
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 3d0a2b9]` — CI **Kiểm thử** xanh (run `51103312746`); Pages xanh (run `51103312808`).
 
 **Đã sửa cho cả 3 khu**
 - `.klo-thoai`: `background:rgba(20,12,10,.38)`; `backdrop-filter:blur(8px)` + bản `-webkit-`; `border:1px solid rgba(255,220,175,.24)`; `box-shadow:0 8px 24px rgba(0,0,0,.35)`; bo 22px; `padding:12px 14px`.
@@ -21,6 +21,8 @@
 - Chiều cao panel thật: Thanh Âm **153px**, Đổ phường **179px**, Di Hồng **92–110px**; nút công cụ cách panel **8px**.
 - 0 `pageerror`; 3 chế độ cờ bạc (Tài Xỉu, Đoán, Nhà Cái) và đêm riêng vẫn mở/đóng đúng.
 - Engine **359/0**; API **699/0**; `kiem_prompt_anh` SACH; `dong_bo_du_lieu --check` khớp.
+- **Đã push `3d0a2b9`:** CI **Kiểm thử** xanh (run `51103312746`); Pages xanh (run `51103312808`).
+- **Live Pages:** nền kính `rgba(20,12,10,.38)`, chữ `rgb(247,239,226)`, panel 153/179/92px, nút cách panel 7,8–7,9px, sheet cách panel 7,9px, 0 pageerror.
 
 ## BÁO CÁO CHO GEMINI — Thiết kế lại 3 khu Khoái Lạc Oa full-screen 9:16 (2026-12-22)
 

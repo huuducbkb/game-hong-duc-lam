@@ -10,7 +10,7 @@
 - [x] `kloDoCaoThoai()` đo chiều cao thật → `--klo-thoai-cao`; nút công cụ, sheet và khối nội dung tự bám đáy, không đè.
 - [x] Playwright 390×844: panel 153/179/92–110px; nút cách panel 8px; 4 ảnh mới; 0 pageerror; 3 chế độ cờ bạc + đêm riêng vẫn chạy.
 - [x] Engine 359/0; API 699/0; `kiem_prompt_anh` SACH; `dong_bo_du_lieu --check` khớp.
-- [ ] Push `main`, ghi mã commit + CI vào `HOP-THU-AI.md`, `NHAT-KY.md`, `TRANG-THAI-DU-AN.md`.
+- [x] **Đã push `3d0a2b9`:** CI **Kiểm thử** xanh (run `51103312746`); Pages xanh (run `51103312808`); đã ghi mã vào `HOP-THU-AI.md`, `NHAT-KY.md`, `TRANG-THAI-DU-AN.md`.
 
 ## ✅ XONG 2026-12-22 — Thiết kế lại UI Khoái Lạc Oa full-screen 9:16
 - [x] Thay giao diện giấy cuộn cũ bằng `.klo-dialog` full-screen, nền ảnh cover + gradient, top bar kính mờ, ví linh thạch/HDB.
