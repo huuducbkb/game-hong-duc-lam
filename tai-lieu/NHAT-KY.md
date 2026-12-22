@@ -6,6 +6,16 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-21 · Sửa úp ảnh/video KLO chạy như Xưởng ảnh
+
+- Bỏ luồng `POST /klo-upload` khỏi `docs/xuong-video/`; thêm ô **🔑 Kết nối GitHub** dùng chung token `hdttl_gh_token` với Xưởng ảnh.
+- `kloPutGitHub()` PUT GitHub Contents API vào `docs/assets/klo/<slot>` nhánh `main`; ảnh nén JPEG ≤1920 cạnh dài, video `.mp4/.webm` ≤80 MB.
+- Bỏ `.klo-preview`; xem trước ngay trong khung ảnh/video của thẻ. Sau khi úp: hiện file, badge **✅ Đã có**, tự chạy `Kiểm tra` và báo **Đạt**.
+- `kloDoFile()` dò file đã có trên GitHub khi mở trang (fallback raw), nên file vừa úp vẫn hiện dù HTML chưa dựng lại.
+- Playwright: ảnh 1080×1920 -> 1 PUT đúng `docs/assets/klo/klo_bg_thanh_am_quan.jpg`, badge ✅, kiểm tra Đạt, `previewCount=0`; video mock -> 1 PUT đúng `klo_vid_thanh_am_quan.mp4`; thiếu token báo đúng; token thật kết nối `huuducbkb/game-hong-duc-lam`.
+- Kiểm: engine **358/0**; API **672/0**; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO; `kiem_van_phong` còn 1 lỗi cũ `c1_p03d`.
+- **Chưa push** — `[SERVER-OPENHANDS · CHƯA PUSH]`.
+
 ## 2026-12-21 · Kiểm tra từng slot KLO + giao diện giống Xưởng ảnh
 
 - Thêm nút **🔄 Kiểm tra** cho 28 slot ảnh + 28 slot video KLO; kiểm tra file tồn tại, đúng tên slot/thư mục, định dạng ảnh `.jpg/.jpeg/.png/.webp` hoặc video `.mp4/.webm`, tỷ lệ **9:16 / 3:4**; báo **Đạt** hoặc **Lỗi** ngay trên thẻ.

@@ -1,7 +1,7 @@
 # BẢNG TRẠNG THÁI DỰ ÁN — HỒNG ĐỨC TU TIÊN LỘ
 
 > **Một nơi duy nhất** để **sếp**, **Gemini**, và **OpenHands** nhìn vào là biết ngay việc gì xong, việc gì đang dở, AI nào đang chạy ở đâu.
-> Cập nhật lần cuối: `2026-12-21` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 7f0b944]`).
+> Cập nhật lần cuối: `2026-12-21` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
 
 | Mã việc | Nội dung công việc | Phụ trách | Trạng thái | Nơi chạy / Ghi chú |
 | :--- | :--- | :--- | :--- | :--- |
@@ -38,8 +38,16 @@
 | `VID-02` | Dọn `docs/xuong-video/` chỉ còn **Khoái Lạc Oa 🔞**; gỡ 5 nhóm trailer cũ, bảng dựng 72 giây và 14 thẻ cảnh; lưu bản cũ vào `tools/luu-tru/` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 7673cf6]` Trang mới 158K (cũ 291K); còn 3 khu, 25 chân dung, 25 slot video; giữ `v14_nen_tieu_de.jpg` vì `docs/game/play.html` dùng làm nền; URL `docs/xuong-video/` giữ nguyên; CI **Kiểm thử** xanh (run `50846148032`); Pages xanh (run `50846148058`) |
 | `VID-03` | Thêm nút **úp ảnh/video từng slot** cho Khoái Lạc Oa (3 nền + 25 chân dung + 28 video); đồng bộ nav ↑/↓ với Xưởng ảnh | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 8cb615b]` Local `tools_server.py` có `POST /klo-upload` lưu đúng `docs/assets/klo/`; static có preview `createObjectURL` + link GitHub; nav safe-area mobile; anchor 3 khu + 25 giai nhân. Engine 358/0; API 664/0; prompt SACH; CI **Kiểm thử** xanh (run `50851135288`); Pages xanh (run `50851135380`). |
 | `VID-04` | Nâng cấp `docs/xuong-video/` giống Xưởng ảnh: kiểm tra từng slot + kiểm tra tất cả, giữ chỉ Khoái Lạc Oa | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 7f0b944]` 28 nút Kiểm tra ảnh + 28 video + 1 Kiểm tra tất cả; kiểm tra tồn tại/tên/định dạng/tỷ lệ 9:16-3:4; dùng `.gui-kt`/badge/card như Xưởng ảnh; engine 358/0; API 667/0; CI **Kiểm thử** xanh (run `50855409184`); Pages xanh (run `50855409158`). |
+| `VID-05` | Sửa **Úp ảnh / Úp video** KLO chạy như Xưởng ảnh: token GitHub dùng chung, đẩy thẳng `docs/assets/klo/`, bỏ phụ thuộc `tools_server`, bỏ khung xem trước lặp | OpenHands | `XONG — CHỜ PUSH` | `[SERVER-OPENHANDS · CHƯA PUSH]` Thêm ô **🔑 Kết nối GitHub** dùng token `hdttl_gh_token`; ảnh nén JPEG ≤1920 cạnh dài, video mp4/webm ≤80 MB; `kloPutGitHub()` PUT Contents API nhánh `main`; bỏ `.klo-preview`, xem trước ngay trên thẻ; `kloDoFile()` dò file đã có khi mở trang; tự chạy lại `Kiểm tra` báo Đạt. Playwright: 1 PUT đúng `docs/assets/klo/klo_bg_thanh_am_quan.jpg`, badge ✅, 0 khung lặp; video mock đúng path; token thật kết nối `huuducbkb/game-hong-duc-lam`; engine 358/0; API 672/0. |
 | `UI-02` | Đổi **Phần thưởng ẩn** → **Khoái Lạc Oa 🔞**, mở từ Chương 2; thưởng `Hồng Đức Nguyên Bảo` khi thắng `c2_p10b` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 4198aa4]` 3 khu vực tạm dựng; `c2_p11b`/`c2_p10b_thua` không nhận; engine 341/341; API 629/0 |
 | `VID-01` | *(Mẫu)* Kiểm tra chất lượng video mới xuất từ xưởng | Gemini | `CHỜ` | Khi có video mới, OpenHands đổi trạng thái thành `CHỜ GEMINI XEM VIDEO` và ghi link video ở cột này |
+
+## Ghi chú phiên 2026-12-21 — sửa úp ảnh/video KLO (OpenHands)
+- **Nguyên nhân:** trang `docs/xuong-video/` vẫn gọi `POST /klo-upload` của `tools_server`; trên GitHub Pages không có server nên báo *"Chưa bật tools_server"*, còn `Kiểm tra` dò file Pages chưa có nên báo *"Không tìm thấy file hoặc ảnh hỏng"*. Khung đen lặp là do `.klo-preview` nằm dưới khung ảnh chính.
+- **Cách sửa:** dùng đúng cơ chế Xưởng ảnh — ô **🔑 Kết nối GitHub** + `XG.api()` GitHub Contents API, PUT vào `docs/assets/klo/<slot>` trên nhánh `main`. Ảnh nén JPEG tại trình duyệt (≤1920 cạnh dài, nền trắng); video giữ `.mp4/.webm`, chặn file >80 MB.
+- **Giao diện:** bỏ `.klo-preview`; sau khi úp, ảnh/video hiện ngay trong khung của thẻ, badge đổi **✅ Đã có**, `Kiểm tra` tự chạy lại và báo **Đạt**. `kloDoFile()` dò file đã có trên GitHub khi mở trang nên file vừa úp vẫn hiện dù HTML chưa dựng lại.
+- **Kiểm:** engine **358/0**; API **672/0**; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO; `kiem_van_phong` còn 1 lỗi cũ `c1_p03d`. Playwright: ảnh 1080×1920 -> 1 PUT đúng path, badge ✅, kiểm tra Đạt, `previewCount=0`; video mock -> 1 PUT đúng path; thiếu token báo đúng; token thật kết nối repo.
+- **Chưa push:** `[SERVER-OPENHANDS · CHƯA PUSH]`.
 
 ## Ghi chú chốt canon (không tự ý đổi)
 - **Đã bỏ hoàn toàn Hệ Thống** khỏi cốt truyện (chốt 2026-12-19).

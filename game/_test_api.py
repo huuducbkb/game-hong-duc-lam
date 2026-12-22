@@ -1712,16 +1712,28 @@ for _ten, _tep, _trong in [("Xưởng ảnh", "tools/xuong/build_xuong.py", "doc
                            ("Xưởng video", "tools/xuong/build_xuong_video.py", "docs/xuong-video/index.html")]:
     _nguon = open(os.path.join(GOC, _tep), encoding="utf-8").read()
     _trang = open(os.path.join(GOC, _trong), encoding="utf-8").read()
-    check(f"{_ten}: không còn hỏi git tìm tệp đã đẩy kho",
-          "raw.githubusercontent" in _nguon or "commits?path=" in _nguon, False)
+    # KLO đẩy thẳng vào docs/assets/klo/ nên có fallback raw cho tệp vừa úp;
+    # ảnh cảnh vẫn phải đọc danh mục kho, không hỏi git.
+    if _ten == "Xưởng video":
+        check(f"{_ten}: không hỏi git tìm tệp cảnh đã đẩy kho",
+              "commits?path=" in _nguon, False)
+    else:
+        check(f"{_ten}: không còn hỏi git tìm tệp đã đẩy kho",
+              "raw.githubusercontent" in _nguon or "commits?path=" in _nguon, False)
     check(f"{_ten}: đọc danh mục tài nguyên trên kho",
           "tai-san-co-gi.json" in _nguon and "cache:'no-store'" in _nguon, True)
     check(f"{_ten}: nạp tai-san.js để dựng URL kho",
           '<script src="../assets/tai-san.js"></script>' in _trang, True)
     check(f"{_ten}: gắn ?v= dấu nội dung cho ảnh xem trước",
           "?v='+kq.sha" in _nguon or "?v='+bam" in _nguon, True)
-    check(f"{_ten}: trang đã dựng lại theo bản mới",
-          "tai-san-co-gi.json" in _trang and "raw.githubusercontent" not in _trang, True)
+    if _ten == "Xưởng video":
+        check(f"{_ten}: trang đã dựng lại, raw chỉ dùng cho KLO",
+              "tai-san-co-gi.json" in _trang
+              and "raw.githubusercontent.com/huuducbkb/game-hong-duc-lam/main/" in _trang
+              and "docs/assets/klo/" in _trang, True)
+    else:
+        check(f"{_ten}: trang đã dựng lại theo bản mới",
+              "tai-san-co-gi.json" in _trang and "raw.githubusercontent" not in _trang, True)
 _trang_v = open(os.path.join(GOC, "docs/xuong-video/index.html"), encoding="utf-8").read()
 check("Xưởng video: chỉ còn Khoái Lạc Oa, đã gỡ trailer cũ",
       "video/xem-truoc.mp4" not in _trang_v and "Bảng dựng" not in _trang_v
@@ -3008,13 +3020,27 @@ check("Xưởng video KLO có nút úp ảnh từng slot",
       _pv_klo.count('data-klo-up="anh"'), 28)
 check("Xưởng video KLO có nút úp video từng slot",
       _pv_klo.count('data-klo-up="video"'), 28)
-check("Xưởng video KLO xem trước cục bộ bằng createObjectURL",
-      "URL.createObjectURL(file)" in _pv_klo and 'class="klo-preview"' in _pv_klo, True)
+check("Xưởng video KLO có ô token GitHub dùng chung Xưởng ảnh",
+      'id="gh-token"' in _pv_klo and 'ghLuuToken()' in _pv_klo
+      and "XG.kiemToken(t)" in _pv_klo, True)
+check("Xưởng video KLO đẩy file lên GitHub Contents API đúng docs/assets/klo",
+      "kloPutGitHub" in _pv_klo and "/contents/" in _pv_klo
+      and "branch:'main'" in _pv_klo and "docs/assets/klo/" in _pv_klo, True)
+check("Xưởng video KLO nén ảnh + xem trước ngay trên thẻ, không khung lặp",
+      "kloNenAnh" in _pv_klo and "kloHienAnh" in _pv_klo and "kloHienVideo" in _pv_klo
+      and 'class="klo-preview"' not in _pv_klo
+      and _pv_klo.count('class="klo-anh" data-klo-anh-khung'), 28)
+check("Xưởng video KLO có đúng 1 khung video mỗi thẻ",
+      _pv_klo.count('class="klo-video-khung" data-klo-video-khung'), 28)
+check("Xưởng video KLO dò file đã có trên GitHub khi mở trang",
+      "kloDoFile" in _pv_klo and "raw.githubusercontent.com" in _pv_klo, True)
+check("Xưởng video KLO không còn báo Chưa bật tools_server",
+      "Chưa bật tools_server" not in _pv_klo, True)
+check("Xưởng video KLO tự kiểm tra lại sau khi úp",
+      "Đang kiểm tra lại" in _pv_klo and "Đã đưa lên GitHub và kiểm tra Đạt" in _pv_klo, True)
 check("Xưởng video KLO có ghi chú đích + link GitHub úp tay",
       "docs/assets/klo/" in _pv_klo
       and "github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" in _pv_klo, True)
-check("Xưởng video KLO gọi endpoint local /klo-upload",
-      "fetch('/klo-upload'" in _pv_klo, True)
 check("Xưởng video KLO có nút Kiểm tra từng thẻ + Kiểm tra tất cả",
       _pv_klo.count('class="gui-kt"') >= 56
       and "kloKiemTraTatCa" in _pv_klo and "kloKiemTraAnh" in _pv_klo
@@ -3029,7 +3055,7 @@ check("Xưởng video có nút nổi lên/xuống + safe-area mobile",
 check("Xưởng video có anchor 25 giai nhân",
       'id="klo-25-giai-nhan"' in _pv_klo, True)
 _ts = open(os.path.join(GOC, "tools_server.py"), encoding="utf-8").read()
-check("tools_server có endpoint /klo-upload và lưu đúng slot",
+check("tools_server vẫn giữ endpoint dự phòng /klo-upload",
       'p == "/klo-upload"' in _ts and "def luu_klo" in _ts and "KLO_DIR" in _ts, True)
 check("tools_server phục vụ trang xuong-video + assets",
       '"/xuong-video/"' in _ts and 'p.startswith("/assets/")' in _ts, True)

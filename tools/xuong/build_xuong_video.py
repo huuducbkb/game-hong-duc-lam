@@ -53,7 +53,6 @@ def _klo_up_anh(file: str, slot: str, ti_le: str) -> str:
     </div>
     <div class="klo-kt-tt" hidden></div>
     <div class="klo-up-tt" hidden></div>
-    <div class="klo-preview" hidden><img alt="Xem trước ảnh"></div>
     <div class="klo-up-dich">Đích: <code>docs/assets/klo/{H.escape(ten)}</code> ·
       <a href="{GH_UP}" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
   </div>"""
@@ -76,7 +75,6 @@ def _klo_up_video(base: str, slot: str, ti_le: str) -> str:
     </div>
     <div class="klo-kt-tt" hidden></div>
     <div class="klo-up-tt" hidden></div>
-    <div class="klo-preview" hidden><video controls playsinline preload="metadata"></video></div>
     <div class="klo-up-dich">Đích: <code>docs/assets/klo/{H.escape(ten)}.mp4</code> hoặc
       <code>.webm</code> · <a href="{GH_UP}" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
   </div>"""
@@ -85,14 +83,14 @@ def _klo_up_video(base: str, slot: str, ti_le: str) -> str:
 def _klo_anh(file: str, ti_le: str, cho: str, slot: str) -> str:
     co = K.co_anh(file)
     if co:
-        inner = (f'<img src="{K.duong_anh(file)}" alt="" loading="lazy" '
+        inner = (f'<img data-klo-anh-img src="{K.duong_anh(file)}" alt="" loading="lazy" '
                  'onerror="this.hidden=true;this.nextElementSibling.hidden=false">')
-        span = f'<span class="klo-anh-cho" hidden>⬜ Chưa tải được ảnh<br>{H.escape(cho)}</span>'
+        span = f'<span class="klo-anh-cho" data-klo-anh-cho hidden>⬜ Chưa tải được ảnh<br>{H.escape(cho)}</span>'
     else:
         inner = ""
-        span = f'<span class="klo-anh-cho">⬜ Chưa có ảnh<br>{H.escape(cho)}</span>'
+        span = f'<span class="klo-anh-cho" data-klo-anh-cho>⬜ Chưa có ảnh<br>{H.escape(cho)}</span>'
     ti_le_css = "9/16" if ti_le.startswith("9:16") else "3/4"
-    return (f'<div class="klo-anh" style="--klo-ti-le:{ti_le_css}">{inner}{span}</div>'
+    return (f'<div class="klo-anh" data-klo-anh-khung style="--klo-ti-le:{ti_le_css}">{inner}{span}</div>'
             f'<div class="klo-file"><code>{H.escape(file)}</code> · {H.escape(ti_le)}</div>'
             + _klo_up_anh(file, slot, ti_le))
 
@@ -101,12 +99,14 @@ def _klo_video(base: str, ti_le: str, slot: str) -> str:
     if K.co_video(base):
         mp4 = K.duong_video(base, "mp4")
         webm = K.duong_video(base, "webm")
-        hien = (f'<video class="klo-video-xem" controls playsinline preload="metadata">'
+        hien = (f'<div class="klo-video-khung" data-klo-video-khung>'
+                f'<video class="klo-video-xem" data-klo-video-xem controls playsinline preload="metadata">'
                 f'<source src="{mp4}" type="video/mp4"><source src="{webm}" type="video/webm">'
-                f'</video><div class="klo-file">Video: <code>{H.escape(base)}.mp4/webm</code> · {H.escape(ti_le)}</div>')
+                f'</video></div><div class="klo-file">Video: <code>{H.escape(base)}.mp4/webm</code> · {H.escape(ti_le)}</div>')
     else:
-        hien = (f'<div class="klo-video-cho">🎬 <b>Chưa có video (sẵn sàng úp)</b> · '
-                f'<code>{H.escape(base)}.mp4/webm</code> · {H.escape(ti_le)}</div>')
+        hien = (f'<div class="klo-video-khung" data-klo-video-khung>'
+                f'<div class="klo-video-cho" data-klo-video-cho>🎬 <b>Chưa có video (sẵn sàng úp)</b> · '
+                f'<code>{H.escape(base)}.mp4/webm</code> · {H.escape(ti_le)}</div></div>')
     return hien + _klo_up_video(base, slot, ti_le)
 
 
@@ -172,10 +172,26 @@ def _khoai_lac_oa() -> str:
   <h2>🔞 Khoái Lạc Oa <span class="dem">3 khu · 25 giai nhân · media riêng</span></h2>
   <p class="mota">Khu media riêng cho <b>Khoái Lạc Oa 🔞</b>.
   Ảnh nền 9:16, chân dung 3:4, video chờ 9:16/3:4. Ảnh/video chưa có thì hiện placeholder gọn,
-  không vỡ bố cục. Gắn file thật vào <code>docs/assets/klo/</code> đúng tên bên dưới.</p>
+  không vỡ bố cục. Dán token ở mục <b>🔑 Kết nối GitHub</b> rồi chạm <b>Úp ảnh / Úp video</b>:
+  trang tự nén và đưa file lên đúng slot trong <code>docs/assets/klo/</code>.</p>
   <div class="klo-note">Prompt ảnh trong khu này dùng đúng khối <b>SHARED ART STYLE 2D eastern fantasy</b>
   mới nhất của Xưởng ảnh. 25 chân dung đều là <b>phụ nữ trưởng thành</b>, tỷ lệ gương mặt tự nhiên,
   không chibi/anime, không chữ/logo/viền khung. Không dùng lại style thủy mặc cũ.</div>
+  <div class="card ket-noi" id="ket-noi-github">
+    <p class="mota" style="margin-bottom:6px"><b>🔑 Kết nối GitHub (bắt buộc để gửi)</b> —
+    dán token một lần, dùng chung cho cả Xưởng ảnh và Xưởng video trên cùng tên miền này.
+    Quyền cần: <b>Contents = Read and write</b>. Token chỉ lưu trong trình duyệt này
+    (<code>localStorage</code>), không gửi đi đâu ngoài GitHub.</p>
+    <input id="gh-token" type="password" autocomplete="off" spellcheck="false"
+           placeholder="github_pat_… hoặc ghp_… (quyền: Contents = Read and write)">
+    <div class="row">
+      <button type="button" onclick="ghLuuToken()">💾 Lưu &amp; kiểm tra</button>
+      <button type="button" onclick="ghQuenToken()">🗑️ Quên token</button>
+      <a class="dl" style="text-decoration:none" target="_blank"
+         href="https://github.com/settings/personal-access-tokens/new?name=xuong-video&amp;description=Up%20anh%20video%20Khoai%20Lac%20Oa&amp;contents=write">🔗 Tạo token (Contents: Read &amp; write)</a>
+    </div>
+    <div class="gui-tt" id="gh-tt" hidden></div>
+  </div>
   <div class="klo-legend"><span class="badge chac">✅ Đã có ảnh</span>
     <span class="badge thieu">⬜ Chưa có video (sẵn sàng úp)</span></div>
   <div class="klo-nhay"><b>Nhảy nhanh:</b>
@@ -284,10 +300,8 @@ th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;
 .klo-up-tt{margin-top:6px;font-size:11.5px;line-height:1.5}
 .klo-up-tt .ok{display:block;color:#7fe0a8}
 .klo-up-tt .warn{display:block;color:#ffcf7a}
-.klo-preview{margin-top:7px}
-.klo-preview img,.klo-preview video{display:block;width:100%;max-width:230px;margin:0 auto;
-  border-radius:8px;border:1px solid #4a2b3d;background:#000}
-.klo-preview video{max-width:260px}
+.klo-up-tt .muted{display:block;color:#c9a9ba}
+.klo-video-khung{width:100%;max-width:260px;margin:8px auto}
 .klo-up-dich{margin-top:6px;font-size:10.5px;line-height:1.5;color:#b9a8b7;text-align:center}
 .klo-up-dich code{font-size:10px}
 .klo-up-dich a{color:#9fd8ff;text-decoration:none;white-space:nowrap}
@@ -744,14 +758,9 @@ function khoiTaoKiemTra(){
 }
 
 
-/* ===== Khoái Lạc Oa: úp ảnh/video từng slot ===== */
-function kloDocBase64(file){
-  return new Promise((ok,loi)=>{
-    const fr=new FileReader();
-    fr.onload=()=>{const s=String(fr.result||'');ok(s.slice(s.indexOf(',')+1));};
-    fr.onerror=loi; fr.readAsDataURL(file);
-  });
-}
+/* ===== Khoái Lạc Oa: úp ảnh/video từng slot qua GitHub Contents API ===== */
+const KLO_RAW='https://raw.githubusercontent.com/huuducbkb/game-hong-duc-lam/main/';
+function kloRaw(duong){ return KLO_RAW+duong; }
 function kloTt(hop, html){
   const tt=hop.querySelector('.klo-up-tt');
   if(tt){tt.hidden=false;tt.innerHTML=html;}
@@ -765,38 +774,140 @@ function kloCapNhat(slot, loai, co){
   else b.textContent=co?'✅ Đã có video':'⬜ Chưa có video (sẵn sàng úp)';
   b.className='badge '+(co?'chac':'thieu');
 }
-function kloXemTruoc(hop, file, loai){
-  const khung=hop.querySelector('.klo-preview');
+function kloHienAnh(hop, url){
+  const khung=hop.parentElement && hop.parentElement.querySelector('[data-klo-anh-khung]');
   if(!khung) return;
-  if(hop._kloUrl) URL.revokeObjectURL(hop._kloUrl);
-  const url=URL.createObjectURL(file);
-  hop._kloUrl=url;
-  khung.hidden=false;
-  if(loai==='anh'){
-    const img=khung.querySelector('img');
-    if(img){img.src=url;img.hidden=false;}
-  }else{
-    const v=khung.querySelector('video');
-    if(v){v.src=url;v.hidden=false;v.load();}
+  let img=khung.querySelector('[data-klo-anh-img]');
+  if(!img){
+    img=document.createElement('img');
+    img.alt=''; img.loading='lazy'; img.dataset.kloAnhImg='1';
+    khung.prepend(img);
   }
+  img.src=url; img.hidden=false;
+  const cho=khung.querySelector('[data-klo-anh-cho]');
+  if(cho) cho.hidden=true;
+}
+function kloHienVideo(hop, url){
+  const khung=hop.parentElement && hop.parentElement.querySelector('[data-klo-video-khung]');
+  if(!khung) return;
+  khung.innerHTML='';
+  const v=document.createElement('video');
+  v.className='klo-video-xem'; v.dataset.kloVideoXem='1';
+  v.controls=true; v.playsInline=true; v.preload='metadata'; v.src=url;
+  khung.appendChild(v);
+}
+function kloNenAnh(file, maxCanh=1920, q=0.9){
+  return new Promise((ok,loi)=>{
+    const u=URL.createObjectURL(file);
+    const im=new Image();
+    im.onload=()=>{
+      URL.revokeObjectURL(u);
+      let w=im.naturalWidth, h=im.naturalHeight;
+      const tiLe=Math.min(1, maxCanh/Math.max(w,h));
+      w=Math.round(w*tiLe); h=Math.round(h*tiLe);
+      const cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+      const cx=cv.getContext('2d');
+      cx.fillStyle='#fff'; cx.fillRect(0,0,w,h); cx.drawImage(im,0,0,w,h);
+      cv.toBlob(b=>b?ok(b):loi(new Error('nén ảnh lỗi')),'image/jpeg',q);
+    };
+    im.onerror=()=>{ URL.revokeObjectURL(u); loi(new Error('không đọc được ảnh (định dạng máy này không hỗ trợ)')); };
+    im.src=u;
+  });
+}
+async function kloPutGitHub(duong, blob, msg){
+  if(!XG.token()) throw new Error('Chưa kết nối GitHub. Dán token ở mục 🔑 Kết nối GitHub phía trên.');
+  let sha=null;
+  try{ const cu=await XG.api('/repos/'+XG.REPO+'/contents/'+duong+'?ref=main'); sha=cu.sha||null; }
+  catch(e){ if(e.status!==404) throw e; }
+  const body={message:msg, content:await XG.b64(blob), branch:'main'};
+  if(sha) body.sha=sha;
+  try{
+    await XG.api('/repos/'+XG.REPO+'/contents/'+duong,{method:'PUT',body:body});
+  }catch(e){
+    if(e.status!==409) throw e;
+    const cu=await XG.api('/repos/'+XG.REPO+'/contents/'+duong+'?ref=main');
+    if(cu && cu.sha) body.sha=cu.sha;
+    await XG.api('/repos/'+XG.REPO+'/contents/'+duong,{method:'PUT',body:body});
+  }
+}
+function kloDuoiVideo(file){
+  const ten=(file.name||'').toLowerCase();
+  if(ten.endsWith('.webm') || file.type==='video/webm') return 'webm';
+  if(ten.endsWith('.mp4') || file.type==='video/mp4') return 'mp4';
+  return '';
 }
 async function kloUpMot(hop, file){
   const loai=hop.dataset.kloUp;
   const goc=hop.dataset.kloFile||'';
-  const duoi=(file.name||'').toLowerCase().endsWith('.webm')?'webm':'mp4';
-  const dich=loai==='video'?goc+'.'+duoi:goc;
-  kloXemTruoc(hop,file,loai);
-  kloTt(hop,'<span class="muted">⏳ Đang lưu…</span>');
+  const inp=hop.querySelector('input[data-klo-input]');
+  if(hop.dataset.dangGui==='1') return;
+  if(!XG.token()){
+    kloTt(hop,'<span class="warn">⚠️ Chưa kết nối GitHub. Dán token ở mục <b>🔑 Kết nối GitHub</b> phía trên.</span>');
+    if(inp) inp.value='';
+    return;
+  }
+  hop.dataset.dangGui='1';
   try{
-    const data=await kloDocBase64(file);
-    const r=await fetch('/klo-upload',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({file:dich,data:data,loai:loai})});
-    let j={}; try{j=await r.json();}catch(_e){}
-    if(!r.ok||!j.ok) throw new Error((j&&j.error)||('HTTP '+r.status));
+    let blob=file, dich=goc, ext='';
+    if(loai==='anh'){
+      kloTt(hop,'<span class="muted">Đang nén ảnh trên máy…</span>');
+      blob=await kloNenAnh(file);
+      kloTt(hop,`<span class="muted">Đang đưa ảnh lên (${(blob.size/1024).toFixed(0)} KB)…</span>`);
+    }else{
+      ext=kloDuoiVideo(file);
+      if(!ext) throw new Error('Chỉ nhận video .mp4 hoặc .webm.');
+      if(file.size > 80*1024*1024) throw new Error('Video quá lớn (>80 MB). Nén nhỏ hơn rồi thử lại.');
+      dich=goc+'.'+ext;
+      kloTt(hop,`<span class="muted">Đang đưa video lên (${(file.size/1024/1024).toFixed(1)} MB)…</span>`);
+    }
+    await kloPutGitHub('docs/assets/klo/'+dich, blob, 'Xưởng video: '+dich);
+    const url=URL.createObjectURL(blob);
+    if(loai==='anh'){
+      kloHienAnh(hop,url);
+      hop.dataset.kloLocal=url;
+      hop.dataset.kloSrc=kloRaw('docs/assets/klo/'+dich)+'?v='+Date.now();
+    }else{
+      kloHienVideo(hop,url);
+      hop.dataset.kloLocal=url;
+      hop.dataset.kloLocalExt=ext;
+      if(ext==='mp4') hop.dataset.kloSrcMp4=kloRaw('docs/assets/klo/'+dich)+'?v='+Date.now();
+      else hop.dataset.kloSrcWebm=kloRaw('docs/assets/klo/'+dich)+'?v='+Date.now();
+    }
     kloCapNhat(hop.dataset.kloSlot,loai,true);
-    kloTt(hop,'<span class="ok">✅ Đã lưu <code>'+dich+'</code> lên server local.</span>');
+    kloTt(hop,'<span class="muted">✅ Đã đưa lên GitHub. Đang kiểm tra lại…</span>');
+    const ok=await kloKiemTra(hop);
+    if(ok) kloTt(hop,'<span class="ok">✅ Đã đưa lên GitHub và kiểm tra Đạt. Chờ ~1–2 phút để trang cập nhật.</span>');
+    else kloTt(hop,'<span class="warn">⚠️ Đã đưa lên nhưng kiểm tra chưa đạt — xem dòng kiểm tra bên dưới.</span>');
   }catch(e){
-    kloTt(hop,'<span class="warn">👁️ Chưa bật tools_server — đang xem trước cục bộ. Úp tay: <code>docs/assets/klo/'+dich+'</code></span>');
+    kloTt(hop,'<span class="warn">⚠️ '+(window.XG?XG.loi(e):(e.message||e))+'</span>');
+  }finally{
+    hop.dataset.dangGui='';
+    if(inp) inp.value='';
+  }
+}
+async function kloDoFile(){
+  const hops=Array.prototype.slice.call(document.querySelectorAll('[data-klo-up]'));
+  for(const hop of hops){
+    const loai=hop.dataset.kloUp, ten=hop.dataset.kloFile||'';
+    const badge=hop.parentElement && hop.parentElement.querySelector('[data-klo-badge="'+loai+'"]');
+    if(badge && badge.textContent.indexOf('Đã có')>=0) continue;
+    if(loai==='anh'){
+      const ds=[hop.dataset.kloSrc||'', kloRaw('docs/assets/klo/'+ten)].filter(Boolean);
+      for(const u of Array.from(new Set(ds))){
+        const r=await kloTaiAnh(u);
+        if(r.ok){ kloHienAnh(hop,u); kloCapNhat(hop.dataset.kloSlot,'anh',true); break; }
+      }
+    }else{
+      const ds=[];
+      if(hop.dataset.kloSrcMp4) ds.push(['mp4',hop.dataset.kloSrcMp4]);
+      if(hop.dataset.kloSrcWebm) ds.push(['webm',hop.dataset.kloSrcWebm]);
+      ds.push(['mp4',kloRaw('docs/assets/klo/'+ten+'.mp4')]);
+      ds.push(['webm',kloRaw('docs/assets/klo/'+ten+'.webm')]);
+      for(const [ext,u] of ds){
+        const r=await kloTaiVideo(u);
+        if(r.ok){ kloHienVideo(hop,u); kloCapNhat(hop.dataset.kloSlot,'video',true); break; }
+      }
+    }
   }
 }
 function khoiTaoKloUp(){
@@ -806,9 +917,9 @@ function khoiTaoKloUp(){
     inp.addEventListener('change',()=>{
       const f=inp.files&&inp.files[0];
       if(f) kloUpMot(hop,f);
-      inp.value='';
     });
   });
+  setTimeout(kloDoFile,300);
 }
 
 /* ===== Khoái Lạc Oa: kiểm tra file / tên slot / định dạng / tỷ lệ ===== */
@@ -828,66 +939,76 @@ function kloKtTiLe(w,h,tiLe){
   const expect=tiLe==='9/16'?9/16:3/4;
   return Math.abs((w/h)-expect)<=0.03;
 }
-function kloKiemTraAnh(hop){
+function kloTaiAnh(url){
   return new Promise(resolve=>{
-    const ten=hop.dataset.kloFile||'';
-    const src=hop.dataset.kloSrc||'';
-    const tiLe=hop.dataset.kloTiLe||'3/4';
-    if(!kloKiemTraTen(ten,'anh')) return resolve({ok:false,msg:'Sai tên/định dạng slot: '+ten});
-    if(!src) return resolve({ok:false,msg:'Thiếu đường dẫn file'});
-    if(!kloKtDuong(src,ten,'anh')) return resolve({ok:false,msg:'Sai đường dẫn slot: '+ten});
     let done=false, timer=null;
-    const finish=(ok,msg)=>{if(done)return;done=true;if(timer)clearTimeout(timer);resolve({ok:ok,msg:msg});};
+    const finish=(ok,msg,w,h)=>{if(done)return;done=true;if(timer)clearTimeout(timer);resolve({ok:ok,msg:msg,w:w,h:h});};
     const img=new Image();
-    timer=setTimeout(()=>finish(false,'Quá 12 giây chưa tải được file'),12000);
-    img.onload=()=>{
-      if(!img.naturalWidth||!img.naturalHeight) return finish(false,'Ảnh hỏng hoặc không có kích thước');
-      if(!kloKtTiLe(img.naturalWidth,img.naturalHeight,tiLe))
-        return finish(false,'Sai tỷ lệ: '+img.naturalWidth+'×'+img.naturalHeight+', cần '+tiLe);
-      finish(true,'Đúng slot <code>'+ten+'</code> · '+img.naturalWidth+'×'+img.naturalHeight+' · '+tiLe);
-    };
+    timer=setTimeout(()=>finish(false,'Quá 10 giây chưa tải được file'),10000);
+    img.onload=()=>finish(true,'',img.naturalWidth,img.naturalHeight);
     img.onerror=()=>finish(false,'Không tìm thấy file hoặc ảnh hỏng');
-    img.src=src+(src.includes('?')?'&':'?')+'klo_kt='+Date.now();
+    img.src=url.startsWith('blob:')?url:url+(url.includes('?')?'&':'?')+'klo_kt='+Date.now();
   });
 }
-function kloKiemTraVideo(hop){
+function kloTaiVideo(url){
   return new Promise(resolve=>{
-    const ten=hop.dataset.kloFile||'';
-    const tiLe=hop.dataset.kloTiLe||'3/4';
-    if(!kloKiemTraTen(ten,'video')) return resolve({ok:false,msg:'Sai tên slot video: '+ten});
-    const ds=[];
-    if(hop.dataset.kloSrcMp4) ds.push(['mp4',hop.dataset.kloSrcMp4]);
-    if(hop.dataset.kloSrcWebm) ds.push(['webm',hop.dataset.kloSrcWebm]);
-    let i=0, done=false, loiCuoi='';
-    const finish=(ok,msg)=>{if(done)return;done=true;resolve({ok:ok,msg:msg});};
-    const thu=()=>{
-      if(done)return;
-      if(i>=ds.length) return finish(false,loiCuoi||'Không tìm thấy file .mp4/.webm đúng slot');
-      const ext=ds[i][0], url=ds[i][1]; i++;
-      if(!kloKtDuong(url,ten,'video',ext)) return thu();
-      const v=document.createElement('video');
-      v.preload='metadata'; v.muted=true; v.playsInline=true;
-      let xong=false, timer=null;
-      const dong=()=>{if(timer)clearTimeout(timer);v.onloadedmetadata=null;v.onerror=null;v.removeAttribute('src');try{v.load();}catch(e){}};
-      const xongVoi=(ok,msg)=>{
-        if(xong)return; xong=true; dong();
-        if(ok) finish(true,msg);
-        else { if(msg) loiCuoi=msg; thu(); }
-      };
-      timer=setTimeout(()=>xongVoi(false,'Quá 12 giây chưa tải được video'),12000);
-      v.onloadedmetadata=()=>{
-        const w=v.videoWidth, h=v.videoHeight;
-        if(!w||!h) return xongVoi(false,'Video không có kích thước');
-        if(!kloKtTiLe(w,h,tiLe)) return xongVoi(false,'Sai tỷ lệ: '+w+'×'+h+', cần '+tiLe);
-        dong();
-        finish(true,'Đúng slot <code>'+ten+'.'+ext+'</code> · '+w+'×'+h+' · '+tiLe);
-      };
-      v.onerror=()=>xongVoi(false,'');
-      v.src=url+(url.includes('?')?'&':'?')+'klo_kt='+Date.now();
-      v.load();
+    const v=document.createElement('video');
+    v.preload='metadata'; v.muted=true; v.playsInline=true;
+    let done=false, timer=null;
+    const finish=(ok,msg,w,h)=>{
+      if(done)return; done=true; if(timer)clearTimeout(timer);
+      v.onloadedmetadata=null; v.onerror=null; v.removeAttribute('src');
+      try{v.load();}catch(e){}
+      resolve({ok:ok,msg:msg,w:w,h:h});
     };
-    thu();
+    timer=setTimeout(()=>finish(false,'Quá 10 giây chưa tải được video'),10000);
+    v.onloadedmetadata=()=>finish(true,'',v.videoWidth,v.videoHeight);
+    v.onerror=()=>finish(false,'Không tìm thấy file hoặc video hỏng');
+    v.src=url.startsWith('blob:')?url:url+(url.includes('?')?'&':'?')+'klo_kt='+Date.now();
+    v.load();
   });
+}
+async function kloKiemTraAnh(hop){
+  const ten=hop.dataset.kloFile||'';
+  const tiLe=hop.dataset.kloTiLe||'3/4';
+  if(!kloKiemTraTen(ten,'anh')) return {ok:false,msg:'Sai tên/định dạng slot: '+ten};
+  const ds=[];
+  if(hop.dataset.kloLocal) ds.push({url:hop.dataset.kloLocal, local:true});
+  if(hop.dataset.kloSrc) ds.push({url:hop.dataset.kloSrc, local:false});
+  const raw=kloRaw('docs/assets/klo/'+ten);
+  if(!ds.some(x=>x.url===raw)) ds.push({url:raw, local:false});
+  if(!ds.length) return {ok:false,msg:'Thiếu đường dẫn file'};
+  let cuoi='';
+  for(const c of ds){
+    if(!c.local && !kloKtDuong(c.url,ten,'anh')){ cuoi='Sai đường dẫn slot: '+ten; continue; }
+    const r=await kloTaiAnh(c.url);
+    if(!r.ok){ cuoi=r.msg; continue; }
+    if(!kloKtTiLe(r.w,r.h,tiLe)) return {ok:false,msg:'Sai tỷ lệ: '+r.w+'×'+r.h+', cần '+tiLe};
+    return {ok:true,msg:'Đúng slot <code>'+ten+'</code> · '+r.w+'×'+r.h+' · '+tiLe};
+  }
+  return {ok:false,msg:cuoi||'Không tìm thấy file hoặc ảnh hỏng'};
+}
+async function kloKiemTraVideo(hop){
+  const ten=hop.dataset.kloFile||'';
+  const tiLe=hop.dataset.kloTiLe||'3/4';
+  if(!kloKiemTraTen(ten,'video')) return {ok:false,msg:'Sai tên slot video: '+ten};
+  const ds=[];
+  if(hop.dataset.kloLocal) ds.push({url:hop.dataset.kloLocal, ext:hop.dataset.kloLocalExt||'mp4', local:true});
+  if(hop.dataset.kloSrcMp4) ds.push({url:hop.dataset.kloSrcMp4, ext:'mp4', local:false});
+  if(hop.dataset.kloSrcWebm) ds.push({url:hop.dataset.kloSrcWebm, ext:'webm', local:false});
+  for(const ext of ['mp4','webm']){
+    const raw=kloRaw('docs/assets/klo/'+ten+'.'+ext);
+    if(!ds.some(x=>x.url===raw)) ds.push({url:raw, ext:ext, local:false});
+  }
+  let cuoi='';
+  for(const c of ds){
+    if(!c.local && !kloKtDuong(c.url,ten,'video',c.ext)){ cuoi='Sai đường dẫn slot: '+ten; continue; }
+    const r=await kloTaiVideo(c.url);
+    if(!r.ok){ cuoi=r.msg; continue; }
+    if(!kloKtTiLe(r.w,r.h,tiLe)) return {ok:false,msg:'Sai tỷ lệ: '+r.w+'×'+r.h+', cần '+tiLe};
+    return {ok:true,msg:'Đúng slot <code>'+ten+'.'+c.ext+'</code> · '+r.w+'×'+r.h+' · '+tiLe};
+  }
+  return {ok:false,msg:cuoi||'Không tìm thấy file .mp4/.webm đúng slot'};
 }
 async function kloKiemTra(hop){
   if(!hop) return false;
