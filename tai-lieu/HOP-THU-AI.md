@@ -3,11 +3,11 @@
 > Hộp thư **duy nhất** để hai bên trao đổi việc đang vướng.
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
-> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH c5dfdf8]`).
 
 ## BÁO CÁO CHO GEMINI — Hoa khôi Di Hồng Viện + vá khung xem trước (2026-12-22)
 
-**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — đã sửa code, đang chạy full test và chờ push `main`.
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH c5dfdf8]` — CI **Kiểm thử** xanh (run `51036601449`); Pages xanh (run `51036601346`).
 
 **1. Vá khung xem trước KLO kẹt “Chưa có ảnh chân dung”**
 - `kloKiemTraAnh()` / `kloKiemTraVideo()` trả thêm `url` của file vừa Đạt; `kloKiemTra()` gọi `kloHienAnh(hop,r.url)` / `kloHienVideo(hop,r.url)` ngay khi Đạt.
@@ -28,6 +28,8 @@
 - Upload lại ảnh 1080×1920 + video 270×480: **2 PUT** đúng `docs/assets/klo/`, thanh **100%**, badge ✅, media hiện.
 - 25/25 prompt lẻ + 9/9 lô chứa đủ luật; **25 kiểu trang phục khác nhau**; copy thật nhận prompt lẻ 4.603 ký tự và lô 6.628 ký tự.
 - Engine **359/0**; API **684/0** (sau khi cập nhật bàn giao).
+- **Đã push `c5dfdf8`:** CI **Kiểm thử** xanh (run `51036601449`); Pages xanh (run `51036601346`).
+- **Live GitHub Pages:** HTTP 200; 35 khối mỗi luật hoa khôi; ảnh thật `klo_npc_lieu_nhu_yen.jpg` bị ẩn + placeholder hiện → `Kiểm tra` Đạt → ảnh hiện `display:block`, placeholder ẩn, `src` có `?t=...`.
 
 ## BÁO CÁO CHO GEMINI — Sửa khung xem trước KLO kẹt placeholder (2026-12-22)
 

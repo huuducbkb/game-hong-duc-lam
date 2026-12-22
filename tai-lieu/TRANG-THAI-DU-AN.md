@@ -1,7 +1,7 @@
 # BẢNG TRẠNG THÁI DỰ ÁN — HỒNG ĐỨC TU TIÊN LỘ
 
 > **Một nơi duy nhất** để **sếp**, **Gemini**, và **OpenHands** nhìn vào là biết ngay việc gì xong, việc gì đang dở, AI nào đang chạy ở đâu.
-> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH c5dfdf8]`).
 
 | Mã việc | Nội dung công việc | Phụ trách | Trạng thái | Nơi chạy / Ghi chú |
 | :--- | :--- | :--- | :--- | :--- |
@@ -43,7 +43,7 @@
 | `VID-06` | Đồng bộ cơ chế úp + thanh tiến trình Xưởng ảnh sang 56 nút KLO; gỡ khung xem trước lặp | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH f2adfee]` 56 nút có thanh tiến trình; PUT Contents API đúng `docs/assets/klo/`; tự hiện file + badge ✅ + `Kiểm tra` Đạt; mỗi thẻ chỉ 1 khung ảnh + 1 khung video, 0 `.klo-preview`. Playwright: ảnh 1 PUT đúng path, 100%, Đạt; video 1 PUT đúng path, 100%, badge ✅. |
 | `PROMPT-01` | Gom prompt ảnh theo lô 3 ảnh cho Boba AI ở `docs/xuong/` và `docs/xuong-video/` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH f2adfee]` `docs/xuong`: 36 lô / 106 ảnh; KLO: 1 lô 3 nền + 9 lô chân dung (8×3 + 1); mỗi lô 1 nút **📋 Copy lô 3 ảnh**, header `TASK`/`SHARED ART STYLE`/`TEXT RULE` 1 lần, `ADULT CHARACTER RULE` 1 lần cho lô chân dung; giữ copy lẻ. |
 | `LORE-03` | Cập nhật 25 `KLO_NPC` về khung **18–20 tuổi** (trưởng thành 18+) | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH f2adfee]` Thêm `"tuoi": "18–20"` cho 25/25; prompt cá nhân/lô có tuổi + `ADULT CHARACTER RULE`; hiển thị tuổi trong `play.html` + thẻ Xưởng video; `kiem_prompt_anh` SACH. |
-| `PROMPT-02` | Nâng 25 prompt Di Hồng Viện sang phong cách hoa khôi lầu xanh, mỗi người một kiểu trang phục | OpenHands | `XONG — CHỜ PUSH` | `[SERVER-OPENHANDS · CHƯA PUSH]` Thêm `COURTESAN ATTIRE RULE`, `UNIQUE OUTFIT VARIETY RULE`, `ALLURING POSE RULE`; 25/25 kiểu khác nhau; 25 nút copy lẻ + 9 lô đều có luật; `kiem_prompt_anh` SACH; API 684/0; Playwright 56 slot + upload 2 PUT. |
+| `PROMPT-02` | Nâng 25 prompt Di Hồng Viện sang phong cách hoa khôi lầu xanh, mỗi người một kiểu trang phục | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH c5dfdf8]` Thêm `COURTESAN ATTIRE RULE`, `UNIQUE OUTFIT VARIETY RULE`, `ALLURING POSE RULE`; 25/25 kiểu khác nhau; 25 nút copy lẻ + 9 lô đều có luật; `kiem_prompt_anh` SACH; API 684/0; Playwright 56 slot + upload 2 PUT; CI **Kiểm thử** xanh (run `51036601449`); Pages xanh (run `51036601346`). |
 | `UI-02` | Đổi **Phần thưởng ẩn** → **Khoái Lạc Oa 🔞**, mở từ Chương 2; thưởng `Hồng Đức Nguyên Bảo` khi thắng `c2_p10b` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 4198aa4]` 3 khu vực tạm dựng; `c2_p11b`/`c2_p10b_thua` không nhận; engine 341/341; API 629/0 |
 | `VID-01` | *(Mẫu)* Kiểm tra chất lượng video mới xuất từ xưởng | Gemini | `CHỜ` | Khi có video mới, OpenHands đổi trạng thái thành `CHỜ GEMINI XEM VIDEO` và ghi link video ở cột này |
 
@@ -52,6 +52,8 @@
 - **Prompt hoa khôi:** thêm 3 luật `COURTESAN ATTIRE RULE` / `UNIQUE OUTFIT VARIETY RULE` / `ALLURING POSE RULE`; 25/25 trang phục khác nhau (ren, lụa trơn, quấn lệch vai, đai da, vảy ngọc, lông vũ, hoa lá, băng mờ, xếp nếp); ngực lót kín, không NSFW; giữ 18–20 tuổi.
 - **Playwright:** ảnh thật 1086×1448 và video 270×480 từ placeholder -> Đạt -> media hiện; 56/56 slot render; upload 2 PUT đúng path, 100%, badge ✅; copy lẻ 4.603 ký tự, copy lô 6.628 ký tự, đủ luật.
 - **Kiểm:** engine **359/0**; API **684/0** (sau bàn giao); `kiem_prompt_anh` SACH.
+- **Đã push `c5dfdf8`:** CI **Kiểm thử** xanh (run `51036601449`); Pages xanh (run `51036601346`).
+- **Live GitHub Pages:** HTTP 200; 35 khối mỗi luật hoa khôi; ảnh thật 1086×1448 từ placeholder -> Đạt -> ảnh hiện, placeholder ẩn.
 
 ## Ghi chú phiên 2026-12-22 — sửa khung xem trước KLO kẹt placeholder (OpenHands)
 - **Lỗi:** badge ✅ + `Kiểm tra` Đạt nhưng khung giữa vẫn “Chưa có ảnh chân dung”; `<img>` bị `onerror` ẩn từ trước, nhánh kiểm tra Đạt không gắn lại `src`.

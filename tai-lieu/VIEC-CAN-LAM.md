@@ -13,6 +13,7 @@
 - [x] Cập nhật 25 nút copy lẻ + 9 nút copy lô 3 ảnh; mỗi prompt/lô đủ 3 luật hoa khôi.
 - [x] Playwright: ảnh thật 1086×1448 + video 270×480 từ placeholder -> Đạt -> media hiện; 56/56 slot render; upload 2 PUT đúng path, 100%, badge ✅; copy lẻ/lô đúng.
 - [x] Engine 359/0; API 684/0; `kiem_prompt_anh` SACH.
+- [x] **Đã push `c5dfdf8`:** CI **Kiểm thử** xanh (run `51036601449`); Pages xanh (run `51036601346`); live test ảnh thật 1086×1448 Đạt -> ảnh hiện, placeholder ẩn.
 
 ## ✅ XONG 2026-12-22 — Sửa khung xem trước KLO kẹt placeholder
 

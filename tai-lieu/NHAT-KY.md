@@ -13,6 +13,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - **Đồng bộ:** 25 nút copy lẻ + 9 lô 3 ảnh đều có 3 luật; copy thật 4.603 / 6.628 ký tự.
 - Playwright: ảnh thật 1086×1448 và video 270×480 từ placeholder -> Đạt -> media hiện; 56/56 slot render; upload 2 PUT đúng path, 100%, badge ✅.
 - Kiểm: engine **359/0**; API **684/0**; `kiem_prompt_anh` SACH.
+- **Đã push `c5dfdf8`** — CI **Kiểm thử** xanh (run `51036601449`); Pages xanh (run `51036601346`); live 35 khối luật hoa khôi, ảnh thật 1086×1448 Đạt -> ảnh hiện, placeholder ẩn.
 
 ## 2026-12-22 · Sửa khung xem trước KLO kẹt placeholder
 
