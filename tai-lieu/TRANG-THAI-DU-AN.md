@@ -1,7 +1,7 @@
 # BẢNG TRẠNG THÁI DỰ ÁN — HỒNG ĐỨC TU TIÊN LỘ
 
 > **Một nơi duy nhất** để **sếp**, **Gemini**, và **OpenHands** nhìn vào là biết ngay việc gì xong, việc gì đang dở, AI nào đang chạy ở đâu.
-> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 6703b77]`).
 
 | Mã việc | Nội dung công việc | Phụ trách | Trạng thái | Nơi chạy / Ghi chú |
 | :--- | :--- | :--- | :--- | :--- |
@@ -39,7 +39,7 @@
 | `VID-03` | Thêm nút **úp ảnh/video từng slot** cho Khoái Lạc Oa (3 nền + 25 chân dung + 28 video); đồng bộ nav ↑/↓ với Xưởng ảnh | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 8cb615b]` Local `tools_server.py` có `POST /klo-upload` lưu đúng `docs/assets/klo/`; static có preview `createObjectURL` + link GitHub; nav safe-area mobile; anchor 3 khu + 25 giai nhân. Engine 358/0; API 664/0; prompt SACH; CI **Kiểm thử** xanh (run `50851135288`); Pages xanh (run `50851135380`). |
 | `VID-04` | Nâng cấp `docs/xuong-video/` giống Xưởng ảnh: kiểm tra từng slot + kiểm tra tất cả, giữ chỉ Khoái Lạc Oa | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 7f0b944]` 28 nút Kiểm tra ảnh + 28 video + 1 Kiểm tra tất cả; kiểm tra tồn tại/tên/định dạng/tỷ lệ 9:16-3:4; dùng `.gui-kt`/badge/card như Xưởng ảnh; engine 358/0; API 667/0; CI **Kiểm thử** xanh (run `50855409184`); Pages xanh (run `50855409158`). |
 | `VID-05` | Sửa **Úp ảnh / Úp video** KLO chạy như Xưởng ảnh: token GitHub dùng chung, đẩy thẳng `docs/assets/klo/`, bỏ phụ thuộc `tools_server`, bỏ khung xem trước lặp | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 2496a39]` Thêm ô **🔑 Kết nối GitHub** dùng token `hdttl_gh_token`; ảnh nén JPEG ≤1920 cạnh dài, video mp4/webm ≤80 MB; `kloPutGitHub()` PUT Contents API nhánh `main`; bỏ `.klo-preview`, xem trước ngay trên thẻ; `kloDoFile()` dò file đã có khi mở trang; tự chạy lại `Kiểm tra` báo Đạt. Playwright: 1 PUT đúng `docs/assets/klo/klo_bg_thanh_am_quan.jpg`, badge ✅, 0 khung lặp; video mock đúng path; token thật kết nối `huuducbkb/game-hong-duc-lam`; engine 358/0; API 672/0. |
-| `VID-07` | Sửa khung xem trước KLO kẹt placeholder dù badge ✅ và `Kiểm tra` báo Đạt | OpenHands | `XONG — CHỜ PUSH` | `[SERVER-OPENHANDS · CHƯA PUSH]` `kloKiemTraAnh/Video` trả thêm `url`; `kloKiemTra()` gắn lại ảnh/video khi Đạt; `kloUrlMoi()` phá cache `?t=Date.now()`; ẩn placeholder / hiện `<img>`/`<video>`. Playwright: ảnh NPC 1080×1440 và video 270×480 từ trạng thái placeholder -> Đạt -> hiện media; upload lại 2 PUT đúng path, thanh 100%, badge ✅. |
+| `VID-07` | Sửa khung xem trước KLO kẹt placeholder dù badge ✅ và `Kiểm tra` báo Đạt | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 6703b77]` `kloKiemTraAnh/Video` trả thêm `url`; `kloKiemTra()` gắn lại ảnh/video khi Đạt; `kloUrlMoi()` phá cache `?t=Date.now()`; ẩn placeholder / hiện `<img>`/`<video>`. Playwright: ảnh NPC 1080×1440 và video 270×480 từ trạng thái placeholder -> Đạt -> hiện media; upload lại 2 PUT đúng path, thanh 100%, badge ✅. |
 | `VID-06` | Đồng bộ cơ chế úp + thanh tiến trình Xưởng ảnh sang 56 nút KLO; gỡ khung xem trước lặp | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH f2adfee]` 56 nút có thanh tiến trình; PUT Contents API đúng `docs/assets/klo/`; tự hiện file + badge ✅ + `Kiểm tra` Đạt; mỗi thẻ chỉ 1 khung ảnh + 1 khung video, 0 `.klo-preview`. Playwright: ảnh 1 PUT đúng path, 100%, Đạt; video 1 PUT đúng path, 100%, badge ✅. |
 | `PROMPT-01` | Gom prompt ảnh theo lô 3 ảnh cho Boba AI ở `docs/xuong/` và `docs/xuong-video/` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH f2adfee]` `docs/xuong`: 36 lô / 106 ảnh; KLO: 1 lô 3 nền + 9 lô chân dung (8×3 + 1); mỗi lô 1 nút **📋 Copy lô 3 ảnh**, header `TASK`/`SHARED ART STYLE`/`TEXT RULE` 1 lần, `ADULT CHARACTER RULE` 1 lần cho lô chân dung; giữ copy lẻ. |
 | `LORE-03` | Cập nhật 25 `KLO_NPC` về khung **18–20 tuổi** (trưởng thành 18+) | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH f2adfee]` Thêm `"tuoi": "18–20"` cho 25/25; prompt cá nhân/lô có tuổi + `ADULT CHARACTER RULE`; hiển thị tuổi trong `play.html` + thẻ Xưởng video; `kiem_prompt_anh` SACH. |
@@ -52,7 +52,8 @@
 - **Playwright:** ảnh NPC 1080×1440 từ trạng thái `<img hidden>` + placeholder -> `Kiểm tra` Đạt -> ảnh hiện, placeholder ẩn, `src` có `?t=`; video 270×480 từ placeholder -> Đạt -> video hiện, placeholder xoá; upload lại 2 PUT đúng path, thanh 100%, badge ✅.
 - **Quét 56 slot:** 28/28 ảnh hiện `<img>` + placeholder ẩn; 28/28 video có `<video>` + placeholder bị xoá.
 - **Kiểm:** engine 359/0; API 680/0 (sau bàn giao); `kiem_prompt_anh` SACH.
-- **Chưa push:** `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- **Đã push `6703b77`:** CI **Kiểm thử** xanh (run `51024552905`); Pages xanh (run `51024552907`).
+- **Live GitHub Pages:** ảnh thật `klo_npc_lieu_nhu_yen.jpg` (1086×1448) bị ẩn + placeholder hiện → `Kiểm tra` Đạt → ảnh hiện, placeholder ẩn, `src` có `?t=...`.
 
 ## Ghi chú phiên 2026-12-22 — úp KLO + lô 3 ảnh + tuổi 18–20 (OpenHands)
 - **Úp KLO:** 56 nút dùng token GitHub chung, nén ảnh/video tại trình duyệt, PUT Contents API vào `docs/assets/klo/`; thêm thanh tiến trình từng nút; bỏ khung lặp, chỉ còn 1 khung ảnh + 1 khung video mỗi thẻ. Playwright xác nhận 1 PUT đúng path, 100%, badge ✅, `Kiểm tra` Đạt; video mock 1 PUT đúng path.

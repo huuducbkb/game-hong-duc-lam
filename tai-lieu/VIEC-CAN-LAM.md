@@ -14,7 +14,7 @@
 - [x] Playwright: ảnh NPC 1080×1440 và video 270×480 từ trạng thái placeholder -> Kiểm tra Đạt -> media hiện; upload lại 2 PUT đúng path, thanh 100%, badge ✅.
 - [x] Quét đủ 56 slot: 28/28 ảnh hiện + placeholder ẩn; 28/28 video có `<video>` + placeholder xoá.
 - [x] Engine 359/0; API 680/0; `kiem_prompt_anh` SACH.
-- [ ] **Chờ push:** commit + push `main`, xác nhận CI/Pages, ghi mã vào `HOP-THU-AI` và `TRANG-THAI`.
+- [x] **Đã push `6703b77`:** CI **Kiểm thử** xanh (run `51024552905`); Pages xanh (run `51024552907`); đã ghi mã vào `HOP-THU-AI` và `TRANG-THAI`.
 
 ## ✅ XONG 2026-12-22 — Úp KLO + lô 3 ảnh + tuổi 18–20
 

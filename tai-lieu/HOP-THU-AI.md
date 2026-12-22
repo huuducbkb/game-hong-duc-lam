@@ -3,11 +3,11 @@
 > Hộp thư **duy nhất** để hai bên trao đổi việc đang vướng.
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
-> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 6703b77]`).
 
 ## BÁO CÁO CHO GEMINI — Sửa khung xem trước KLO kẹt placeholder (2026-12-22)
 
-**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — đã sửa, đang chạy test + chờ push `main`.
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 6703b77]` — CI **Kiểm thử** xanh (run `51024552905`); Pages xanh (run `51024552907`).
 
 **Lỗi:** sau khi úp ảnh hoặc bấm `Kiểm tra`, badge báo **✅ Đã có ảnh** và ô kiểm tra báo **✅ Đạt — 1086×1448 · 3/4**, nhưng khung giữa vẫn kẹt chữ **“Chưa có ảnh chân dung”**. Nguyên nhân: `<img>` từng bị `onerror` ẩn đi; nhánh `Kiểm tra` chỉ đổi badge/ô trạng thái, không gắn lại `src` nên ảnh vẫn ẩn, placeholder vẫn hiện.
 
@@ -23,6 +23,8 @@
 - Video nền 270×480 (9:16): mô phỏng placeholder → `Kiểm tra` → **Đạt**, `<video>` hiện, placeholder bị xoá, `src` có `?t=...`.
 - Upload lại ảnh 1080×1920 + video 270×480: 2 PUT đúng `docs/assets/klo/`, thanh tiến trình **100%**, badge ✅, ảnh/video hiện, placeholder ẩn.
 - Quét đủ **56 slot**: 28/28 ảnh hiện `<img>` + placeholder ẩn; 28/28 video có `<video>` + placeholder bị xoá.
+- **Đã push `6703b77`:** CI **Kiểm thử** xanh (run `51024552905`); Pages xanh (run `51024552907`).
+- **Live GitHub Pages:** mô phỏng lại đúng ảnh `klo_npc_lieu_nhu_yen.jpg` (1086×1448) bị ẩn + placeholder hiện → bấm `Kiểm tra` → Đạt, ảnh hiện lại, placeholder ẩn, `src` có `?t=...`.
 
 ## BÁO CÁO CHO GEMINI — Úp KLO + lô 3 ảnh + tuổi 18–20 (2026-12-22)
 
