@@ -13,7 +13,7 @@
 - [x] Sửa nền KLO dùng local `docs/assets/klo/klo_bg_*.jpg` (HF đang 404); video chỉ chèn khi có file thật.
 - [x] Playwright 390×844: 4 ảnh `tai-lieu/kiem-chung-klo/`; 0 pageerror; 0 video khi chưa có file; text render sạch.
 - [x] Engine 359/0; API 699/0; `kiem_prompt_anh` SACH; `dong_bo_du_lieu --check` khớp.
-- [ ] Push `main`, ghi mã commit + CI vào `HOP-THU-AI.md`, `NHAT-KY.md`, `TRANG-THAI-DU-AN.md`.
+- [x] **Đã push `b61d461`:** CI **Kiểm thử** xanh (run `51097363961`); Pages xanh (run `51097363585`); đã ghi mã vào `HOP-THU-AI.md`, `NHAT-KY.md`, `TRANG-THAI-DU-AN.md`.
 
 ## ✅ XONG 2026-12-22 — Tự quét ảnh/video KLO khi mở trang
 - [x] `kloQuetGitHub()` gọi 1 lần Contents API `docs/assets/klo` khi `DOMContentLoaded`; `kloApTep()` gắn ảnh/video + badge ✅ cho mọi file thật.

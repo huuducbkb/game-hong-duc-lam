@@ -13,7 +13,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - **Sửa nền:** ảnh KLO dùng local `docs/assets/klo/klo_bg_*.jpg`; HF đang 404 nên không qua `taiSan`; video chỉ chèn khi file thật tồn tại.
 - **Playwright 390×844:** 4 ảnh `tai-lieu/kiem-chung-klo/`; 0 pageerror; 0 video; nền 940×1672; thử trà/âm thanh, Tài–Xỉu +10, Đoán, Nhà Cái, Bộ ba, đổi giai nhân, Đối ẩm +6, Đêm riêng −1 HDB, ẩn/hiện UI.
 - **Kiểm:** engine **359/0**; API **699/0**; `kiem_prompt_anh` SACH; `dong_bo_du_lieu --check` khớp.
-- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+- **Đã push `b61d461`** — CI **Kiểm thử** xanh (run `51097363961`); Pages xanh (run `51097363585`); live `play.html` 200, nền 940×1672, Tài–Xỉu ra kết quả, sheet 25 giai nhân, 0 pageerror.
 
 ## 2026-12-22 · Tự quét ảnh/video KLO khi mở trang
 - **Lỗi:** HTML tĩnh chỉ đánh dấu file có lúc build; #4 Elena/#5 Amara úp sau vẫn `⬜ Chưa có ảnh` tới khi bấm Kiểm tra.
