@@ -8,6 +8,7 @@ Tài liệu này liệt kê **các lỗi đã xác minh trực tiếp** từ rep
    - Thiếu khoảng trắng sau dấu chấm: `phía sau lưng.Bước chân` → sửa thành `phía sau lưng. Bước chân`.
 2. **`game/chapters/chuong3.json` — đoạn `c3_p01` (lệch ngôi kể):**
    - `c3_p01` đang dùng ngôi thứ hai (`chờ ngươi bước tiếp`), trong khi toàn bộ Chương 1, Chương 2 và đoạn giữa Chương 3 (`c3_a08`) đều dùng **ngôi thứ nhất (`Ta`)** → sửa lại đồng nhất ngôi `ta`.
+   - **Đã chốt 2026-12-21:** `c3_b03` **giữ nguyên** câu *"không ai hỏi ngươi từ đâu tới"*; `"ngươi"` ở đây là **phiếm chỉ**, không phải lỗi lệch ngôi. Script bên dưới đã có ngoại lệ cho đúng câu này.
 3. **`docs/game/ai.js` — dòng 223–225 (chú thích cũ lệch hồ sơ):**
    - Đang ghi `Tuyết Cơ dạy bằng sự thật phũ phàng` — lệch với hồ sơ chốt 2026-12-06 trong `AGENTS.md` và `game/tinh_cach.json` (Tuyết Cơ là yêu nữ Hợp Hoan Tông ngàn năm, ngọt ngào ma mị có chủ đích, chỉ lạnh/sắc khi dạy hoặc chiến đấu).
 4. **`SPEC.md` & `AGENTS.md`:**
@@ -34,9 +35,13 @@ for name in ["chuong2.json", "chuong3.json"]:
             issues.append("THIEU_CACH_SAU_DAU_CAU")
         if t.count("—") >= 6:
             issues.append(f"NHIEU_GACH_NGANG({t.count('—')})")
-        # Kiểm tra nghi vấn lệch ngôi "ngươi" ngoài dấu ngoặc kép thoại
+        # Kiểm tra nghi vấn lệch ngôi "ngươi" ngoài dấu ngoặc kép thoại.
+        # Ngoại lệ đã chốt 2026-12-21: c3_b03 giữ nguyên câu "không ai hỏi ngươi
+        # từ đâu tới" — "ngươi" phiếm chỉ, không phải lỗi lệch ngôi.
         no_quotes = re.sub(r"“[^”]*”", "", t)
-        if re.search(r"\bngươi\b", no_quotes, re.I):
+        mien_ngoi = (d["id"] == "c3_b03"
+                     and "không ai hỏi ngươi từ đâu tới" in t)
+        if not mien_ngoi and re.search(r"\bngươi\b", no_quotes, re.I):
             issues.append("NGHI_LECH_NGOI_NGUOI")
         if issues:
             print(f"  - {d['id']}: {', '.join(issues)}")

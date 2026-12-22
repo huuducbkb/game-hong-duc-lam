@@ -55,7 +55,7 @@
 - [x] `docs/game/thu-chuong2-7k3m9q.html` đã xoá từ `65c5570`; không xoá thêm file nào; 6 link bảo vệ còn nguyên.
 - [x] Chạy script rà soát: Ch.2 28 đoạn **0 lỗi**; Ch.3 46 đoạn **1 lỗi** `c3_b03` (`NGHI_LECH_NGOI_NGUOI`).
 - [x] Engine 358/358; API 655/0; `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0.
-- [ ] **Chờ Gemini:** chốt `c3_b03` giữ hay đổi “ngươi”.
+- [x] **Đã chốt 2026-12-21:** giữ nguyên `c3_b03` — “ngươi” phiếm chỉ; đã thêm ngoại lệ vào script rà soát.
 - [x] Đã push `4b5d9fc`; CI **Kiểm thử** xanh (run `50840050350`); Pages xanh (run `50840050318`).
 
 ## ✅ XONG 2026-12-21 — Khoái Lạc Oa hoàn thiện (25 giai nhân + 3 khu)
@@ -194,7 +194,7 @@
 - [x] Bỏ Hệ Thống / bàn tay vàng khỏi `SPEC.md`, `AGENTS.md`; đổi nhãn UI "Hệ Thống" → "Nhân vật".
 - [x] Thêm hồ sơ `nvc` vào `game/tinh_cach.json` + đồng bộ bản web.
 - [x] `grep -i "hệ thống\|bàn tay vàng"` trên `SPEC.md` + `AGENTS.md` → 0.
-- [ ] **Cần làm**: Gemini biên tập 3 đoạn Ch.2 và `c3_b03` (nguyên văn ở cuối báo cáo).
+- [x] Gemini đã biên tập 3 đoạn Ch.2; `c3_b03` đã chốt **giữ nguyên** ngày 2026-12-21.
 - [x] Đã commit & push `44466e5` lên `main` (2026-12-19).
 
 ## ✅ XONG 2026-12-19 — Nhận bàn giao Gemini (Chương 1 + tài liệu + dọn trang test)
@@ -208,7 +208,7 @@
 - [x] Sửa `c3_p01` Ch.3 (cách sau dấu chấm + ngôi kể) và đồng bộ Ch.3 sang bản web.
 - [x] Sửa chú thích Tuyết Cơ ở `docs/game/ai.js` + `game/ai.py` theo hồ sơ 2026-12-06.
 - [x] Thêm `chuong3.json` vào `tools/dong_bo_du_lieu.py` (trước đây Ch.3 không được chép).
-- [ ] **Cần làm**: Gemini biên tập 3 đoạn Ch.2 nhiều gạch ngang và chốt `c3_b03`.
+- [x] Gemini đã biên tập 3 đoạn Ch.2; `c3_b03` đã chốt **giữ nguyên** ngày 2026-12-21.
 - [x] Đã commit & push `65c5570` lên `main` (2026-12-19).
 
 ## 🔄 ĐANG LÀM 2026-12-16 — Chuyển tài nguyên nặng sang Hugging Face
