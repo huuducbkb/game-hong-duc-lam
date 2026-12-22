@@ -1,7 +1,7 @@
 # BẢNG TRẠNG THÁI DỰ ÁN — HỒNG ĐỨC TU TIÊN LỘ
 
 > **Một nơi duy nhất** để **sếp**, **Gemini**, và **OpenHands** nhìn vào là biết ngay việc gì xong, việc gì đang dở, AI nào đang chạy ở đâu.
-> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH f2adfee]`).
 
 | Mã việc | Nội dung công việc | Phụ trách | Trạng thái | Nơi chạy / Ghi chú |
 | :--- | :--- | :--- | :--- | :--- |
@@ -39,9 +39,9 @@
 | `VID-03` | Thêm nút **úp ảnh/video từng slot** cho Khoái Lạc Oa (3 nền + 25 chân dung + 28 video); đồng bộ nav ↑/↓ với Xưởng ảnh | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 8cb615b]` Local `tools_server.py` có `POST /klo-upload` lưu đúng `docs/assets/klo/`; static có preview `createObjectURL` + link GitHub; nav safe-area mobile; anchor 3 khu + 25 giai nhân. Engine 358/0; API 664/0; prompt SACH; CI **Kiểm thử** xanh (run `50851135288`); Pages xanh (run `50851135380`). |
 | `VID-04` | Nâng cấp `docs/xuong-video/` giống Xưởng ảnh: kiểm tra từng slot + kiểm tra tất cả, giữ chỉ Khoái Lạc Oa | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 7f0b944]` 28 nút Kiểm tra ảnh + 28 video + 1 Kiểm tra tất cả; kiểm tra tồn tại/tên/định dạng/tỷ lệ 9:16-3:4; dùng `.gui-kt`/badge/card như Xưởng ảnh; engine 358/0; API 667/0; CI **Kiểm thử** xanh (run `50855409184`); Pages xanh (run `50855409158`). |
 | `VID-05` | Sửa **Úp ảnh / Úp video** KLO chạy như Xưởng ảnh: token GitHub dùng chung, đẩy thẳng `docs/assets/klo/`, bỏ phụ thuộc `tools_server`, bỏ khung xem trước lặp | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 2496a39]` Thêm ô **🔑 Kết nối GitHub** dùng token `hdttl_gh_token`; ảnh nén JPEG ≤1920 cạnh dài, video mp4/webm ≤80 MB; `kloPutGitHub()` PUT Contents API nhánh `main`; bỏ `.klo-preview`, xem trước ngay trên thẻ; `kloDoFile()` dò file đã có khi mở trang; tự chạy lại `Kiểm tra` báo Đạt. Playwright: 1 PUT đúng `docs/assets/klo/klo_bg_thanh_am_quan.jpg`, badge ✅, 0 khung lặp; video mock đúng path; token thật kết nối `huuducbkb/game-hong-duc-lam`; engine 358/0; API 672/0. |
-| `VID-06` | Đồng bộ cơ chế úp + thanh tiến trình Xưởng ảnh sang 56 nút KLO; gỡ khung xem trước lặp | OpenHands | `XONG — CHỜ PUSH` | `[SERVER-OPENHANDS · CHƯA PUSH]` 56 nút có thanh tiến trình; PUT Contents API đúng `docs/assets/klo/`; tự hiện file + badge ✅ + `Kiểm tra` Đạt; mỗi thẻ chỉ 1 khung ảnh + 1 khung video, 0 `.klo-preview`. Playwright: ảnh 1 PUT đúng path, 100%, Đạt; video 1 PUT đúng path, 100%, badge ✅. |
-| `PROMPT-01` | Gom prompt ảnh theo lô 3 ảnh cho Boba AI ở `docs/xuong/` và `docs/xuong-video/` | OpenHands | `XONG — CHỜ PUSH` | `[SERVER-OPENHANDS · CHƯA PUSH]` `docs/xuong`: 36 lô / 106 ảnh; KLO: 1 lô 3 nền + 9 lô chân dung (8×3 + 1); mỗi lô 1 nút **📋 Copy lô 3 ảnh**, header `TASK`/`SHARED ART STYLE`/`TEXT RULE` 1 lần, `ADULT CHARACTER RULE` 1 lần cho lô chân dung; giữ copy lẻ. |
-| `LORE-03` | Cập nhật 25 `KLO_NPC` về khung **18–20 tuổi** (trưởng thành 18+) | OpenHands | `XONG — CHỜ PUSH` | `[SERVER-OPENHANDS · CHƯA PUSH]` Thêm `"tuoi": "18–20"` cho 25/25; prompt cá nhân/lô có tuổi + `ADULT CHARACTER RULE`; hiển thị tuổi trong `play.html` + thẻ Xưởng video; `kiem_prompt_anh` SACH. |
+| `VID-06` | Đồng bộ cơ chế úp + thanh tiến trình Xưởng ảnh sang 56 nút KLO; gỡ khung xem trước lặp | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH f2adfee]` 56 nút có thanh tiến trình; PUT Contents API đúng `docs/assets/klo/`; tự hiện file + badge ✅ + `Kiểm tra` Đạt; mỗi thẻ chỉ 1 khung ảnh + 1 khung video, 0 `.klo-preview`. Playwright: ảnh 1 PUT đúng path, 100%, Đạt; video 1 PUT đúng path, 100%, badge ✅. |
+| `PROMPT-01` | Gom prompt ảnh theo lô 3 ảnh cho Boba AI ở `docs/xuong/` và `docs/xuong-video/` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH f2adfee]` `docs/xuong`: 36 lô / 106 ảnh; KLO: 1 lô 3 nền + 9 lô chân dung (8×3 + 1); mỗi lô 1 nút **📋 Copy lô 3 ảnh**, header `TASK`/`SHARED ART STYLE`/`TEXT RULE` 1 lần, `ADULT CHARACTER RULE` 1 lần cho lô chân dung; giữ copy lẻ. |
+| `LORE-03` | Cập nhật 25 `KLO_NPC` về khung **18–20 tuổi** (trưởng thành 18+) | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH f2adfee]` Thêm `"tuoi": "18–20"` cho 25/25; prompt cá nhân/lô có tuổi + `ADULT CHARACTER RULE`; hiển thị tuổi trong `play.html` + thẻ Xưởng video; `kiem_prompt_anh` SACH. |
 | `UI-02` | Đổi **Phần thưởng ẩn** → **Khoái Lạc Oa 🔞**, mở từ Chương 2; thưởng `Hồng Đức Nguyên Bảo` khi thắng `c2_p10b` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 4198aa4]` 3 khu vực tạm dựng; `c2_p11b`/`c2_p10b_thua` không nhận; engine 341/341; API 629/0 |
 | `VID-01` | *(Mẫu)* Kiểm tra chất lượng video mới xuất từ xưởng | Gemini | `CHỜ` | Khi có video mới, OpenHands đổi trạng thái thành `CHỜ GEMINI XEM VIDEO` và ghi link video ở cột này |
 
@@ -50,7 +50,7 @@
 - **Lô 3 ảnh:** `docs/xuong` 36 lô / 106 ảnh; `docs/xuong-video` 1 lô 3 nền + 9 lô chân dung (8×3 + 1). Header dùng chung 1 lần; lô cuối ghi đúng 1–2 ảnh; giữ nút copy lẻ.
 - **Tuổi:** 25/25 `KLO_NPC` có `"tuoi": "18–20"`; `ADULT_RULE` đổi từ 25+ sang 18–20, vẫn mô tả người trưởng thành rõ ràng; hiển thị trong game + Xưởng video.
 - **Kiểm:** engine **359/0**; API **678/0** (sau bàn giao); `kiem_prompt_anh` SACH; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO; `kiem_van_phong` còn 1 lỗi cũ `c1_p03d`; `dong_bo_du_lieu --check` khớp.
-- **Chưa push:** `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- **Đã push `f2adfee`:** CI **Kiểm thử** xanh (run `51013488305`); Pages xanh (run `51013488297`).
 
 ## Ghi chú phiên 2026-12-21 — sửa úp ảnh/video KLO (OpenHands)
 - **Nguyên nhân:** trang `docs/xuong-video/` vẫn gọi `POST /klo-upload` của `tools_server`; trên GitHub Pages không có server nên báo *"Chưa bật tools_server"*, còn `Kiểm tra` dò file Pages chưa có nên báo *"Không tìm thấy file hoặc ảnh hỏng"*. Khung đen lặp là do `.klo-preview` nằm dưới khung ảnh chính.

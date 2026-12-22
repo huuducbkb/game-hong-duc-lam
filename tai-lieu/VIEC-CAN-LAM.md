@@ -12,7 +12,7 @@
 - [x] 25/25 `KLO_NPC` có `"tuoi": "18–20"`; prompt + `ADULT_RULE` 18–20; hiển thị tuổi trong game + Xưởng video; `kiem_prompt_anh` SACH.
 - [x] Engine 359/0; API 678/0; validators 0 lỗi mới; `dong_bo_du_lieu --check` khớp.
 - [x] Playwright: ảnh 1080×1920 -> 1 PUT đúng path, 100%, badge ✅, Đạt, 0 `.klo-preview`; video mock -> 1 PUT đúng path, 100%, badge ✅; copy lô nhận đúng prompt.
-- [ ] **Chờ push:** commit + push `main`, xác nhận CI/Pages, rồi ghi mã vào `HOP-THU-AI` và `TRANG-THAI`.
+- [x] **Đã push `f2adfee`:** CI **Kiểm thử** xanh (run `51013488305`); Pages xanh (run `51013488297`); đã ghi mã vào `HOP-THU-AI` và `TRANG-THAI`.
 
 ## ✅ XONG 2026-12-21 — Úp ảnh/video KLO dùng GitHub như Xưởng ảnh
 

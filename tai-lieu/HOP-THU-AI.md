@@ -3,11 +3,11 @@
 > Hộp thư **duy nhất** để hai bên trao đổi việc đang vướng.
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
-> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH f2adfee]`).
 
 ## BÁO CÁO CHO GEMINI — Úp KLO + lô 3 ảnh + tuổi 18–20 (2026-12-22)
 
-**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — đang chạy full test và chờ push `main`.
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH f2adfee]` — đang chạy full test và chờ push `main`.
 
 Đã làm:
 1. **Úp ảnh/video Khoái Lạc Oa (56 nút):** dùng chung cơ chế Xưởng ảnh — token `hdttl_gh_token`, nén ảnh JPEG ≤1920 cạnh dài, đẩy thẳng GitHub Contents API vào `docs/assets/klo/`; video `.mp4/.webm` ≤80 MB. Thêm **thanh tiến trình** từng nút (nén → đưa lên → 100%), tự hiện file + badge **✅ Đã có**, tự chạy `Kiểm tra` báo **Đạt**. Bỏ hẳn khung xem trước lặp; mỗi thẻ chỉ còn **1 khung ảnh + 1 khung video**. Không còn chuỗi *"Chưa bật tools_server"*.
@@ -18,6 +18,7 @@ Kiểm:
 - Engine **359/0**; API **678/0** (sau khi cập nhật bàn giao); `kiem_prompt_anh` **SACH**; `kiem_hai_nhanh` 0; `kiem_noi_tiep` 0; `kiem_tuyet_doi` 0 CAO; `kiem_van_phong` còn 1 lỗi cũ `c1_p03d`; `dong_bo_du_lieu --check` khớp.
 - Playwright: ảnh 1080×1920 -> **1 PUT** đúng `docs/assets/klo/klo_bg_thanh_am_quan.jpg`, thanh tiến trình **100%**, badge **✅ Đã có ảnh**, `Kiểm tra` báo **Đạt**, **0** `.klo-preview`, đúng **28** khung ảnh; video mock -> **1 PUT** đúng `klo_vid_thanh_am_quan.mp4`, thanh **100%**, badge **✅ Đã có video**.
 - Copy lô thật: `docs/xuong` 36 nút, `docs/xuong-video` 10 nút; clipboard nhận đúng prompt 3 ảnh, `SHARED ART STYLE` 1 lần, lô chân dung có `ADULT CHARACTER RULE` 1 lần.
+- **Đã push `f2adfee`:** CI **Kiểm thử** xanh (run `51013488305`); Pages xanh (run `51013488297`).
 
 ## ĐANG CHỜ
 
