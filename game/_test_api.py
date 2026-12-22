@@ -3002,9 +3002,44 @@ _pg_klo = open(os.path.join(_GOC_GAME, "docs/game/play.html"), encoding="utf-8")
 check("play.html có khung KLO động", 'id="kloNoi"' in _pg_klo and 'id="kloThoaiChu"' in _pg_klo, True)
 check("play.html có băng chuyền scroll-snap", "scroll-snap-type:x mandatory" in _pg_klo, True)
 check("play.html khung thoại >=164px", "min-height:164px" in _pg_klo, True)
-check("play.html có 3 khu + ẩn UI + audio + đêm fade",
+check("play.html có 3 khu + ẩn UI + audio + đêm",
       all(x in _pg_klo for x in ("Thanh Âm quán", "Đổ phường", "kloDiHongHtml",
-                                 "klo-an-ui", "kloAmGuqin", "kloAmChuong", "Fade to black")), True)
+                                 "klo-an-ui", "kloAmGuqin", "kloAmChuong", "kloDem")), True)
+check("KLO full-screen 9:16 đúng khung",
+      all(x in _pg_klo for x in ("position:fixed;inset:0;overflow:hidden",
+                                 "max-width:480px;margin:0 auto")), True)
+check("KLO nền ảnh cover, video chỉ phát khi có file thật",
+      all(x in _pg_klo for x in ("klo-nen img", "object-fit:cover",
+                                 "autoplay loop muted playsinline",
+                                 "khu.anh_nen", "khu.video + duoi")), True)
+check("KLO top bar kính mờ + ví đúng đặc tả",
+      all(x in _pg_klo for x in ("rgba(24,14,12,.58)", "backdrop-filter:blur(10px)",
+                                 "#f7e7c4", "kloLinhThach", "kloNguyenBao")), True)
+check("KLO có 2 nút tròn 40×40 âm thanh + ẩn UI",
+      all(x in _pg_klo for x in ("width:40px;height:40px", "kloBamAm()", "kloAnUi()")), True)
+check("KLO khung thoại kem ngà bo 22px + nút active đỏ đô",
+      all(x in _pg_klo for x in ("rgba(240,228,210,.93)", "border-radius:22px",
+                                 "color:#2b1815", "#faf4ea", "#7c2424")), True)
+check("KLO Thanh Âm quán đủ tag + 3 nút mới",
+      all(x in _pg_klo for x in ("♪ Tỳ bà", "🫖 Gọi trà", "🎵 Ca múa", "🎁 Thưởng hoa")), True)
+check("KLO Đổ phường đủ 3 tab + xúc xắc chấm + cược",
+      all(x in _pg_klo for x in ("🎲 Tài Xỉu", "🃏 Đoán Linh Thạch", "👑 Làm Nhà Cái",
+                                 "Chọn cửa cược và bấm Lắc bát", "Tài (11–17 · 1:1)",
+                                 "Xỉu (4–10 · 1:1)", "Bộ ba (×24)", "🎲 Lắc bát ngay")), True)
+check("KLO xúc xắc vẽ chấm tròn, không dùng số",
+      "function kloDieHtml" in _pg_klo and "class=\"dot\"" in _pg_klo
+      and "[5]" in _pg_klo and "[1,9]" in _pg_klo, True)
+check("KLO Di Hồng Viện đủ card + 3 nút mới",
+      all(x in _pg_klo for x in ("klo-npc-card", "kloAvatarHtml", "🏮 Giai nhân",
+                                 "🥂 Đối ẩm", "🌙 Đêm riêng")), True)
+check("KLO sheet lướt giai nhân nằm trên khung thoại >=164px",
+      all(x in _pg_klo for x in ("🏮 Lướt chọn giai nhân", "✓ Đang chọn",
+                                 "← Lướt ngang để xem các giai nhân →",
+                                 "bottom:calc(164px + env(safe-area-inset-bottom) + 18px)",
+                                 "scroll-snap-type:x mandatory")), True)
+check("KLO không còn chữ kỹ thuật trên màn hình",
+      all(x not in _pg_klo for x in ("Bảng chọn", "Fade to black", "fade-to-black",
+                                     "· 3:4", "· 9:16", "klo-file", "klo-lich-su")), True)
 _pv_klo = open(os.path.join(_GOC_GAME, "docs/xuong-video/index.html"), encoding="utf-8").read()
 check("Xưởng video có mục Khoái Lạc Oa riêng", 'id="phan-khoai-lac-oa"' in _pv_klo, True)
 check("Xưởng video KLO đủ 3 khu",

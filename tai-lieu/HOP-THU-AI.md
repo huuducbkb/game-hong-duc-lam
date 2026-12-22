@@ -3,7 +3,32 @@
 > Hộp thư **duy nhất** để hai bên trao đổi việc đang vướng.
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
-> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 24dd211]`).
+> Cập nhật lần cuối: `2026-12-22` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+
+## BÁO CÁO CHO GEMINI — Thiết kế lại 3 khu Khoái Lạc Oa full-screen 9:16 (2026-12-22)
+
+**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — đang chờ commit + CI.
+
+**Đã làm**
+- Thay toàn bộ giao diện giấy cuộn cũ bằng **khung 9:16 full-screen**: `.klo-dialog` (`position:fixed;inset:0;overflow:hidden;max-width:480px;margin:0 auto`), nền `<img object-fit:cover>` + gradient tối đỉnh/đáy.
+- **Top bar kính mờ** `rgba(24,14,12,.58)` + `backdrop-filter:blur(10px)`: pill thoát, tên khu serif vàng kem `#f7e7c4`, phụ đề, ví `💎 linh thạch | 🌕 Hồng Đức Nguyên Bảo`.
+- **2 nút tròn 40×40** ngay trên khung thoại: âm thanh Web Audio (`kloBamAm`) và ẩn/hiện UI (`kloAnUi`); khi ẩn chỉ còn nền + nút mắt.
+- **Khung thoại kem ngà** `rgba(240,228,210,.93)`, bo 22px, chữ `#2b1815`, nút `#faf4ea`, nút active đỏ đô `#7c2424` chữ kem; nội dung cuộn trong khung, không còn form giấy dọc.
+- **Thanh Âm quán:** tag `♪ Tỳ bà` + 3 nút `🫖 Gọi trà`, `🎵 Ca múa`, `🎁 Thưởng hoa`; hoa đào rơi nhẹ, Web Audio guqin/chuông.
+- **Đổ phường:** 3 tab `🎲 Tài Xỉu`, `🃏 Đoán Linh Thạch`, `👑 Làm Nhà Cái`; khay kính mờ có 3 xúc xắc **vẽ chấm tròn**, pill `Chọn cửa cược và bấm Lắc bát`, chip `5 · 10 · 25`, nút `Tài (11–17 · 1:1)`, `Xỉu (4–10 · 1:1)`, `Bộ ba (×24)`, nút full-width `🎲 Lắc bát ngay`.
+- **Di Hồng Viện:** card kính mờ giữa màn hình, avatar thật, tên, tuổi/tính cách, thanh thiện cảm + bậc; 3 nút `🏮 Giai nhân`, `🥂 Đối ẩm`, `🌙 Đêm riêng`.
+- **Sheet chọn giai nhân** nằm trên khung thoại (`bottom:calc(164px + safe-area + 18px)`), băng chuyền `scroll-snap-type:x mandatory`, thẻ 3:4, nhãn `✓ Đang chọn` / `<điểm>/100 · <Bậc>`, dòng `← Lướt ngang để xem các giai nhân →`, nút `×`; khi mở sheet ẩn 2 nút tròn để không đè.
+- **Xoá chữ kỹ thuật khỏi màn hình:** không còn `assets/klo/...`, `· 3:4`, `· 9:16`, `Bảng chọn`, `Fade to black`; đêm riêng chỉ còn narrative + nút `Khép màn`.
+- **Sửa nền KLO:** ảnh `docs/assets/klo/klo_bg_*.jpg` dùng đường dẫn local, không đẩy qua `taiSan`/HuggingFace (HF đang 404 các file này); video chỉ chèn khi file thật tồn tại.
+
+**Việc 2 — Xưởng video tự quét:** giữ nguyên và xác nhận lại cơ chế đã push `24dd211`: `kloQuetGitHub()` gọi 1 lần Contents API, `kloApTep()` gắn ảnh/video + badge ✅, cache `hdttl_klo_tep`, fallback `kloDoFile()`. Live trước đó: **1 API call, 12 file cache**, #4–#8 tự hiện.
+
+**Kiểm chứng**
+- Playwright mobile **390×844**: 4 ảnh `tai-lieu/kiem-chung-klo/` (Thanh Âm, Đổ phường, Di Hồng, sheet chọn).
+- Không lỗi `pageerror`; mỗi khu 1 `<img>` nền, **0 `<video>`** khi chưa có file; ảnh nền load thật `940×1672`.
+- Text render không còn `assets/klo`, `· 3:4`, `· 9:16`, `fade-to-black`, `Bảng chọn`.
+- Bấm thử: trà/âm thanh, Tài–Xỉu thắng +10, Đoán, Nhà Cái, Bộ ba, đổi giai nhân, Đối ẩm +6, Đêm riêng trừ 1 HDB + overlay, ẩn/hiện UI — không lỗi.
+- Engine **359/0**; API **699/0**; `kiem_prompt_anh` SACH; `dong_bo_du_lieu --check` khớp.
 
 ## BÁO CÁO CHO GEMINI — Tự động quét ảnh/video KLO khi mở trang (2026-12-22)
 

@@ -264,97 +264,135 @@ body{
 .tl-o .top{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px}
 .tl-o .top .k{color:var(--ink-soft)}
 .tl-o .top .v{font-weight:600}
-.klo-vi{margin:2px 0 10px;padding:9px 12px;border:1px solid var(--edge);border-radius:10px;
-  background:rgba(168,53,42,.06);font-size:12.5px;color:var(--ink-soft);text-align:center}
-.klo-vi b{color:var(--seal);font-size:14px}
-.klo-grid{display:grid;gap:9px;margin:0 0 14px}
-.klo-card{padding:12px 13px;border:1px solid var(--edge);border-radius:11px;
-  background:rgba(255,253,246,.72)}
-.klo-ten{font-family:var(--serif);font-size:14px;font-weight:600;margin-bottom:4px}
-.klo-mo{font-size:11.5px;line-height:1.45;color:var(--ink-faint)}
-.klo-anh{position:relative;width:100%;aspect-ratio:9/16;max-width:220px;margin:8px auto 6px;
-  border:1px solid var(--edge);border-radius:8px;overflow:hidden;
-  background:linear-gradient(160deg,#1c2434,#0d1320)}
-.klo-anh img{width:100%;height:100%;object-fit:cover;display:block}
-.klo-anh [hidden]{display:none!important}
-.klo-anh-cho{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  padding:8px;text-align:center;font-size:10.5px;line-height:1.35;color:var(--ink-faint)}
-.klo-npc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
-.klo-npc{min-width:0}
-.klo-npc .klo-anh{aspect-ratio:3/4;max-width:none;margin:0 0 4px}
-.klo-npc-ten{font-size:11.5px;font-weight:600;line-height:1.3}
-.klo-npc-mo{font-size:10px;line-height:1.3;color:var(--ink-faint)}
-.klo-video{margin-top:6px;font-size:10.5px;line-height:1.4;color:var(--ink-faint)}
-.klo-video code{font-size:9.5px}
-/* Khoái Lạc Oa: khung thoại cố định 164px; mọi .klo-sheet nằm trong .klo-noi phía trên. */
-.klo-wrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;position:relative}
-.klo-noi{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 13px 10px}
-.klo-thoai{flex:0 0 164px;min-height:164px;max-height:164px;overflow-y:auto;padding:10px 13px calc(env(safe-area-inset-bottom) + 8px);border-top:1px solid var(--edge);background:rgba(246,240,226,.96);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.klo-thoai-chu{font-size:12px;line-height:1.5;color:var(--ink-soft);white-space:pre-wrap}
-.klo-thoai .tl-nut{margin-top:8px}
-.klo-tabs{display:flex;gap:6px;position:sticky;top:0;z-index:4;padding:6px 0;background:linear-gradient(rgba(246,240,226,.98),rgba(246,240,226,.9))}
-.klo-tab{flex:1;min-width:0;padding:8px 5px;border:1px solid var(--edge);border-radius:9px;background:rgba(255,253,246,.7);font-family:var(--serif);font-size:11.5px;line-height:1.25;color:var(--ink-soft)}
-.klo-tab.on{background:rgba(168,53,42,.12);border-color:rgba(168,53,42,.45);color:var(--seal);font-weight:600}
-.klo-khu-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:4px 0 0}
-.klo-khu-ten{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--ink)}
-.klo-khu-mo{font-size:11px;line-height:1.45;color:var(--ink-faint);margin-top:2px}
-.klo-bg{position:relative;width:100%;max-width:260px;margin:8px auto 6px;border:1px solid var(--edge);border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#1c2434,#0d1320)}
-.klo-bg .klo-anh{max-width:none;margin:0;border:0;border-radius:0;max-height:42vh}
-.klo-bg .klo-file{padding:3px 4px;background:rgba(8,12,20,.72);color:#c9d3e4}
-.klo-petals{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
-.klo-petals i{position:absolute;top:-8%;width:11px;height:7px;border-radius:60% 40% 60% 40%;background:rgba(255,190,205,.95);animation:kloRoi linear infinite;filter:blur(.2px)}
+/* ===== Khoái Lạc Oa: khung 9:16 full-screen ===== */
+.klo-dialog{position:fixed;inset:0;overflow:hidden;max-width:480px;margin:0 auto;
+  background:#0b0708;color:#f7e7c4;z-index:16;display:none}
+.klo-dialog::before{display:none}
+.klo-dialog.on{display:block}
+.klo-stage{position:absolute;inset:0;overflow:hidden;background:#0b0708}
+.klo-nen{position:absolute;inset:0;z-index:0;background:#0b0708}
+.klo-nen img{width:100%;height:100%;object-fit:cover;display:block}
+.klo-nen video{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
+.klo-shade{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,5,7,.78) 0%,rgba(8,5,7,.12) 24%,rgba(8,5,7,.04) 55%,rgba(8,5,7,.78) 100%)}
+.klo-top{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:10px;right:10px;z-index:20;
+  display:flex;align-items:center;gap:7px;padding:8px 9px;border-radius:18px;
+  background:rgba(24,14,12,.58);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(247,231,196,.2);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.klo-back{border:0;border-radius:999px;padding:8px 10px;background:rgba(255,255,255,.10);
+  color:#f7e7c4;font-family:var(--sans);font-size:11px;line-height:1.1;white-space:nowrap}
+.klo-title{flex:1;min-width:0;text-align:center}
+.klo-title b{display:block;font-family:var(--serif);font-size:15px;line-height:1.15;color:#f7e7c4;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.klo-title small{display:block;font-size:9px;line-height:1.2;color:rgba(247,231,196,.7);margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.klo-wallet{display:flex;align-items:center;gap:3px;border-radius:999px;padding:7px 8px;
+  background:rgba(255,255,255,.08);font-size:9.5px;color:#f7e7c4;white-space:nowrap}
+.klo-wallet b{font-size:10px}
+.klo-khu-nav{position:absolute;top:calc(env(safe-area-inset-top) + 74px);left:10px;right:10px;z-index:19;
+  display:flex;gap:6px;justify-content:center}
+.klo-khu-tab{flex:1;min-width:0;border:1px solid rgba(247,231,196,.18);border-radius:999px;padding:7px 5px;
+  background:rgba(24,14,12,.42);color:rgba(247,231,196,.78);font-size:10px;line-height:1.1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(8px)}
+.klo-khu-tab.on{background:#7c2424;color:#f7e7c4;border-color:rgba(247,231,196,.35)}
+.klo-khu-noi{position:absolute;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 112px);
+  bottom:calc(210px + env(safe-area-inset-bottom) + 18px);z-index:5;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;pointer-events:none}
+.klo-khu-noi>*{pointer-events:auto}
+.klo-petals{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.klo-petals i{position:absolute;top:-8%;width:11px;height:7px;border-radius:60% 40% 60% 40%;
+  background:rgba(255,190,205,.95);animation:kloRoi linear infinite;filter:blur(.2px)}
 @keyframes kloRoi{0%{transform:translate3d(0,-10%,0) rotate(0);opacity:0}12%{opacity:.9}100%{transform:translate3d(-28px,118vh,0) rotate(260deg);opacity:0}}
-.klo-sheet{background:rgba(255,253,246,.78);border:1px solid var(--edge);border-radius:11px;padding:10px;margin:8px 0 4px}
-.klo-sheet-ten{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-faint);margin-bottom:7px}
-.klo-hang{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:5px 0}
-.klo-nut{border:1px solid var(--edge);border-radius:9px;background:rgba(255,253,246,.86);padding:8px 9px;font-family:var(--serif);font-size:12px;color:var(--ink);line-height:1.25;min-height:38px}
-.klo-nut:active{transform:scale(.985)}
-.klo-nut.on{background:rgba(168,53,42,.12);border-color:rgba(168,53,42,.45);color:var(--seal)}
-.klo-nut.vip{background:linear-gradient(135deg,rgba(168,53,42,.14),rgba(190,150,70,.18));border-color:rgba(168,53,42,.4);font-weight:600}
-.klo-nut:disabled{opacity:.42}
-.klo-chip{border:1px solid var(--edge);border-radius:999px;background:rgba(255,253,246,.8);padding:5px 9px;font-size:11.5px;color:var(--ink-soft)}
-.klo-chip.on{background:rgba(168,53,42,.14);border-color:rgba(168,53,42,.45);color:var(--seal);font-weight:600}
-.klo-cuoc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;color:var(--ink-soft);margin:4px 0 7px}
-.klo-cuoc-nhap{width:64px;padding:5px 6px;border:1px solid var(--edge);border-radius:7px;background:rgba(255,253,246,.9);font-size:12px;color:var(--ink)}
-.klo-xuc-xac{text-align:center;line-height:1.2;margin:8px 0 4px;color:var(--seal)}
-.klo-die{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin:0 3px;border:1px solid rgba(168,53,42,.35);border-radius:7px;background:rgba(255,253,246,.9);font-size:19px;font-weight:600;letter-spacing:0;color:var(--seal)}
-.klo-kq{font-size:12px;line-height:1.5;text-align:center;color:var(--ink-soft);min-height:18px}
-.klo-kq .thang{color:#2f6b3d;font-weight:600}.klo-kq .thua{color:#8a2a1e;font-weight:600}
-.klo-lich-su{margin-top:8px;font-size:10.5px;line-height:1.45;color:var(--ink-faint)}
-.klo-chon{background:rgba(255,253,246,.76);border:1px solid var(--edge);border-radius:11px;padding:10px;margin:8px 0}
-.klo-chon-dau{display:flex;gap:10px;align-items:center;margin-bottom:8px}
-.klo-chon-ten{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--ink);line-height:1.25}
-.klo-chon-mo{font-size:10.5px;line-height:1.35;color:var(--ink-faint);margin-top:2px}
-.klo-chon-bac{font-size:11px;color:var(--seal);margin-top:3px}
-.klo-bar{height:6px;border-radius:4px;background:rgba(40,34,26,.13);overflow:hidden;margin-top:5px}
-.klo-bar i{display:block;height:100%;border-radius:4px;background:var(--seal);transition:width .3s}
-.klo-ava{flex:0 0 64px;width:64px;height:64px;border-radius:50%;overflow:hidden;border:2px solid rgba(168,53,42,.35);background:linear-gradient(150deg,#2a1b2b,#120d18);position:relative;display:flex;align-items:center;justify-content:center}
+.klo-congcu{position:absolute;right:12px;bottom:calc(164px + env(safe-area-inset-bottom) + 12px);z-index:24;display:flex;gap:8px}
+.klo-tron{width:40px;height:40px;border-radius:50%;border:1px solid rgba(247,231,196,.32);
+  background:rgba(24,14,12,.58);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:#f7e7c4;font-size:17px;display:grid;place-items:center;padding:0}
+.klo-thoai{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:22;
+  min-height:164px;max-height:220px;overflow-y:auto;padding:14px;
+  background:rgba(240,228,210,.93);border-radius:22px;color:#2b1815;
+  box-shadow:0 16px 42px rgba(0,0,0,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.klo-thoai-chu{font-size:12.5px;line-height:1.45;color:#2b1815;white-space:pre-wrap;min-height:34px}
+.klo-tag{display:inline-block;margin:7px 0 3px;padding:4px 9px;border-radius:999px;
+  background:rgba(124,36,36,.12);color:#7c2424;font-size:10.5px}
+.klo-hang{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
+.klo-nut{border:0;border-radius:999px;background:#faf4ea;padding:8px 11px;font-family:var(--serif);
+  font-size:11.5px;line-height:1.15;color:#4a2b22;min-height:32px}
+.klo-nut.on{background:#7c2424;color:#f7e7c4}
+.klo-nut.chinh{width:100%;background:#7c2424;color:#f7e7c4;font-size:13px;min-height:38px;margin-top:4px}
+.klo-nut:disabled{opacity:.45}
+.klo-chip{border:1px solid rgba(124,36,36,.25);border-radius:999px;background:rgba(255,255,255,.55);
+  padding:5px 10px;font-size:11px;color:#5b3328}
+.klo-chip.on{background:#7c2424;color:#f7e7c4;border-color:#7c2424}
+.klo-mode-tabs{display:flex;gap:6px;width:100%;justify-content:center;flex-wrap:wrap}
+.klo-mode-tab{border:1px solid rgba(247,231,196,.25);border-radius:999px;padding:7px 9px;
+  background:rgba(24,14,12,.5);color:rgba(247,231,196,.8);font-size:10.5px;white-space:nowrap}
+.klo-mode-tab.on{background:#7c2424;color:#f7e7c4;border-color:rgba(247,231,196,.4)}
+.klo-die-khay{width:min(100%,330px);margin:0 auto;padding:14px 12px 12px;border-radius:20px;
+  background:rgba(24,14,12,.42);border:1px solid rgba(247,231,196,.25);backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);text-align:center;box-shadow:0 12px 34px rgba(0,0,0,.28)}
+.klo-xuc-xac{display:flex;justify-content:center;gap:10px;margin:0 0 9px}
+.klo-die{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px;
+  width:46px;height:46px;padding:6px;border-radius:10px;background:#f7e7c4;
+  border:1px solid rgba(43,24,21,.25);box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.klo-die i{display:block;border-radius:50%}
+.klo-die i.dot{background:#7c2424}
+.klo-die:nth-child(even) i.dot{background:#2b1815}
+.klo-pill{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1);
+  color:rgba(247,231,196,.85);font-size:10.5px}
+.klo-kq{font-size:11.5px;line-height:1.4;text-align:center;color:#f7e7c4;margin-top:6px;min-height:16px}
+.klo-kq .thang{color:#9be3a8;font-weight:600}.klo-kq .thua{color:#ffb0a8;font-weight:600}
+.klo-npc-card{width:min(100%,300px);padding:14px 16px;border-radius:22px;
+  background:rgba(24,14,12,.48);border:1px solid rgba(247,231,196,.26);backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);text-align:center;box-shadow:0 14px 38px rgba(0,0,0,.3)}
+.klo-ava{width:84px;height:84px;margin:0 auto 8px;border-radius:50%;overflow:hidden;
+  border:2px solid rgba(247,231,196,.55);background:linear-gradient(150deg,#2a1b2b,#120d18);
+  display:flex;align-items:center;justify-content:center;position:relative}
 .klo-ava img{width:100%;height:100%;object-fit:cover;display:block}
 .klo-ava [hidden]{display:none!important}
-.klo-ava-chu{font-family:var(--serif);font-size:24px;color:#f0d6bd}
-.klo-carousel{display:flex;gap:7px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 1px 6px}
-.klo-the{flex:0 0 74px;scroll-snap-align:center;border:1px solid var(--edge);border-radius:9px;background:rgba(255,253,246,.8);padding:5px;text-align:center;min-width:0}
-.klo-the.on{border-color:rgba(168,53,42,.65);background:rgba(168,53,42,.1);box-shadow:0 0 0 1px rgba(168,53,42,.2) inset}
-.klo-the-ava{display:block;width:100%;aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:#171022;position:relative;margin-bottom:3px}
+.klo-ava-chu{font-family:var(--serif);font-size:30px;color:#f0d6bd}
+.klo-npc-ten{font-family:var(--serif);font-size:18px;font-weight:600;color:#f7e7c4;line-height:1.2}
+.klo-npc-mo{font-size:10.5px;line-height:1.35;color:rgba(247,231,196,.72);margin-top:3px}
+.klo-npc-bac{font-size:11px;color:#f0c97a;margin-top:7px}
+.klo-bar{height:6px;border-radius:4px;background:rgba(247,231,196,.2);overflow:hidden;margin-top:6px}
+.klo-bar i{display:block;height:100%;border-radius:4px;background:#c9a227;transition:width .3s}
+.klo-sheet{position:absolute;left:10px;right:10px;bottom:calc(164px + env(safe-area-inset-bottom) + 18px);z-index:23;
+  max-height:calc(100% - 260px);overflow-y:auto;padding:12px;border-radius:20px;
+  background:rgba(24,14,12,.78);border:1px solid rgba(247,231,196,.3);backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);color:#f7e7c4;box-shadow:0 16px 42px rgba(0,0,0,.4)}
+.klo-sheet[hidden]{display:none!important}
+.klo-sheet-dau{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;
+  font-family:var(--serif);font-size:14px}
+.klo-sheet-x{width:30px;height:30px;border-radius:50%;border:1px solid rgba(247,231,196,.3);
+  background:rgba(255,255,255,.1);color:#f7e7c4;font-size:18px;line-height:1}
+.klo-carousel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;padding:2px 1px 8px}
+.klo-the{flex:0 0 96px;scroll-snap-align:center;border:1px solid rgba(247,231,196,.22);border-radius:12px;
+  background:rgba(255,255,255,.07);padding:6px;text-align:center;min-width:0;color:#f7e7c4}
+.klo-the.on{border-color:#f0c97a;background:rgba(124,36,36,.5);box-shadow:0 0 0 1px rgba(240,201,122,.35) inset}
+.klo-the-ava{display:block;width:100%;aspect-ratio:3/4;border-radius:8px;overflow:hidden;
+  background:#171022;position:relative;margin-bottom:5px}
 .klo-the-ava img{width:100%;height:100%;object-fit:cover;display:block}
 .klo-the-ava [hidden]{display:none!important}
-.klo-the-ten{display:block;font-size:10px;line-height:1.25;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.klo-the small{display:block;font-size:9px;line-height:1.25;color:var(--ink-faint);margin-top:1px}
+.klo-the-ten{display:block;font-size:10px;line-height:1.2;font-weight:600;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.klo-the small{display:block;font-size:8.5px;line-height:1.2;color:rgba(247,231,196,.7);margin-top:2px}
+.klo-sheet-huong{text-align:center;font-size:9.5px;color:rgba(247,231,196,.6);margin-top:4px}
 .tuluyen .klo-dem{position:absolute;inset:0}
-.klo-dem{z-index:30;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 40%,rgba(20,12,18,.88),rgba(4,3,6,.99) 72%);opacity:0;transition:opacity .7s ease;pointer-events:none}
+.klo-dem{z-index:30;display:flex;align-items:center;justify-content:center;padding:24px;
+  background:radial-gradient(circle at 50% 40%,rgba(20,12,18,.88),rgba(4,3,6,.99) 72%);
+  opacity:0;transition:opacity .7s ease;pointer-events:none}
 .klo-dem.on{opacity:1;pointer-events:auto}
 .klo-dem[hidden]{display:none!important}
 .klo-dem-chu{max-width:340px;text-align:center;color:#f1d9c8;font-family:var(--serif);line-height:1.75;font-size:13.5px}
 .klo-dem-nhan{font-size:11px;letter-spacing:2px;color:#d9a7b8;margin-bottom:10px}
 .klo-dem-chu p{margin:0 0 14px}
 .klo-dem .tl-nut{background:rgba(255,255,255,.08);color:#f1d9c8;border-color:rgba(241,217,200,.4)}
-.klo-hien-ui{display:none;position:absolute;right:12px;bottom:calc(164px + env(safe-area-inset-bottom) + 10px);z-index:25;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(12,9,14,.72);color:#f1d9c8;padding:8px 12px;font-size:12px}
-#phanThuongAn.klo-an-ui .tl-dau,#phanThuongAn.klo-an-ui .klo-thoai,#phanThuongAn.klo-an-ui .klo-tabs,#phanThuongAn.klo-an-ui .klo-nut,#phanThuongAn.klo-an-ui .klo-sheet,#phanThuongAn.klo-an-ui .klo-chon,#phanThuongAn.klo-an-ui .klo-vi{display:none!important}
-#phanThuongAn.klo-an-ui .klo-noi{padding:0;overflow:hidden}
-#phanThuongAn.klo-an-ui .klo-bg{max-width:100%;max-height:100vh;border:0;border-radius:0;margin:0}
-#phanThuongAn.klo-an-ui .klo-bg .klo-anh{max-height:100vh;aspect-ratio:9/16}
-#phanThuongAn.klo-an-ui .klo-bg .klo-file{display:none}
-#phanThuongAn.klo-an-ui .klo-hien-ui{display:block}
+.klo-dialog.klo-an-ui .klo-top,.klo-dialog.klo-an-ui .klo-khu-nav,.klo-dialog.klo-an-ui .klo-thoai,
+.klo-dialog.klo-an-ui .klo-sheet,.klo-dialog.klo-an-ui .klo-khu-noi{display:none!important}
+.klo-dialog[data-khu="do_phuong"] .klo-congcu{bottom:calc(210px + env(safe-area-inset-bottom) + 12px)}
+.klo-dialog.klo-sheet-mo .klo-congcu{display:none}
+.klo-dialog.klo-an-ui .klo-congcu{bottom:calc(env(safe-area-inset-bottom) + 14px)}
+.klo-dialog.klo-an-ui #kloAmNut{display:none}
 .tl-bar{height:7px;border-radius:4px;background:rgba(40,34,26,.13);overflow:hidden;margin-top:6px}
 .tl-bar i{display:block;height:100%;border-radius:4px;background:var(--seal);transition:width .35s}
 .tl-ba-so{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:9px}
@@ -1791,24 +1829,31 @@ body{
 
 <!-- KHOÁI LẠC OA: 3 khu giải trí thuần tuý, mở từ Chương 2 -->
 <div class="tuluyen klo-dialog" id="phanThuongAn" role="dialog" aria-modal="true" aria-label="Khoái Lạc Oa">
-  <div class="tl-dau">
-    <div>
-      <div class="ten">Khoái Lạc Oa 🔞</div>
-      <div class="gioi" id="ptAnGioi">Mở từ Chương 2 · giải trí thuần tuý</div>
-    </div>
-    <div class="tl-ngay">
-      <div class="so" id="ptAnTrangThai">ĐÃ MỞ</div>
-      <div class="nhan">trạng thái</div>
-    </div>
+  <div class="klo-stage" id="kloNoi">
+    <div class="klo-nen" id="kloNen"></div>
+    <div class="klo-shade"></div>
+    <div class="klo-petals" id="kloPetals"></div>
+    <div class="klo-khu-noi" id="kloKhuNoi"></div>
   </div>
-  <div class="klo-wrap">
-    <div class="klo-noi" id="kloNoi"></div>
-    <div class="klo-thoai">
-      <div class="klo-thoai-chu" id="kloThoaiChu">Chọn một khu để bắt đầu.</div>
-      <button class="tl-nut" id="dongPhanThuongAn">Quay lại</button>
+  <div class="klo-top">
+    <button class="klo-back" id="dongPhanThuongAn" type="button">← Rời quán</button>
+    <div class="klo-title">
+      <b id="kloTenKhu">Thanh Âm quán</b>
+      <small id="ptAnGioi">Trà thơm · đàn nhẹ · hoa rơi</small>
     </div>
-    <button class="klo-hien-ui" id="kloHienUi" type="button" onclick="kloHienUi()">☰ Hiện UI</button>
+    <div class="klo-wallet">💎 <b id="kloLinhThach">0</b><span>|</span>🌕 <b id="kloNguyenBao">0</b></div>
+    <span id="ptAnTrangThai" hidden>ĐÃ MỞ</span>
   </div>
+  <div class="klo-khu-nav" id="kloKhuNav"></div>
+  <div class="klo-congcu">
+    <button class="klo-tron" id="kloAmNut" type="button" onclick="kloBamAm()" aria-label="Bật/tắt âm thanh">🔊</button>
+    <button class="klo-tron" id="kloAnUiNut" type="button" onclick="kloAnUi()" aria-label="Ẩn/hiện giao diện">👁️</button>
+  </div>
+  <div class="klo-thoai">
+    <div class="klo-thoai-chu" id="kloThoaiChu">Chọn một khu để bắt đầu.</div>
+    <div class="klo-hang" id="kloThoaiNut"></div>
+  </div>
+  <div class="klo-sheet" id="kloSheet" hidden></div>
   <div class="klo-dem" id="kloDem" hidden></div>
 </div>
 
@@ -5527,12 +5572,17 @@ const KLO_KHOA_AM = "hdttl_klo_am";
 let kloKhu = "thanh_am_quan";
 let kloNpcMa = (Engine.KLO_NPC[0] || {}).ma || "";
 let kloCuoc = 10;
+let kloCheDo = "tai_xiu";
+let kloCua = "tai";
+let kloCuaDoan = 1;
+let kloSheetMo = false;
+let kloNenKhu = "";
 let kloAmBat = true;
 try { kloAmBat = localStorage.getItem(KLO_KHOA_AM) !== "0"; } catch (e) { kloAmBat = true; }
 let kloPetals = false;
 let kloPetalsHen = null;
-let kloXucXacHtml = '<span class="klo-die">1</span><span class="klo-die">2</span><span class="klo-die">3</span>';
-let kloKqHtml = '<span style="color:var(--ink-faint)">Chọn cửa và đặt cược.</span>';
+let kloXucXacHtml = kloXucXacTu([1, 2, 3]);
+let kloKqHtml = "";
 let kloLichSu = [];
 
 function kloTien() { return Math.max(0, parseInt((st && st.linh_thach) || 0, 10) || 0); }
@@ -5554,11 +5604,23 @@ function kloTruHDB(so) {
   st.tui_do = (st.tui_do || []).filter(v => (parseInt(v.so, 10) || 0) > 0);
   return true;
 }
-function kloDuong(p) { return (typeof taiSan === "function") ? taiSan("../" + p) : "../" + p; }
-function kloAnhHtml(file, alt, cho) {
-  return '<div class="klo-anh"><img src="' + esc(kloDuong(file)) + '" alt="' + esc(alt) +
-    '" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">' +
-    '<span class="klo-anh-cho" hidden>⬜ Chưa có ảnh<br>' + esc(cho) + '</span></div>';
+function kloDuong(p) {
+  const local = "../" + p;
+  if (p.indexOf("assets/klo/") === 0) return local;
+  return (typeof taiSan === "function") ? taiSan(local) : local;
+}
+const KLO_PHU = {
+  thanh_am_quan: "Trà thơm · đàn nhẹ · hoa rơi",
+  do_phuong: "Đỏ đen · vận may · linh thạch",
+  di_hong_vien: "Đèn lồng · giai nhân · bí mật"
+};
+const KLO_ROI = {
+  thanh_am_quan: "← Rời quán",
+  do_phuong: "← Rời sới",
+  di_hong_vien: "← Rời viện"
+};
+function kloKhuHienTai() {
+  return Engine.KLO_MEDIA.find(k => k.ma === kloKhu) || Engine.KLO_MEDIA[0];
 }
 function kloAvatarHtml(n) {
   return '<div class="klo-ava"><img src="' + esc(kloDuong(n.anh)) + '" alt="' + esc(n.ten) +
@@ -5574,131 +5636,226 @@ function kloNoiDung(t) {
   const o = $("#kloThoaiChu");
   if (o) o.textContent = t || "";
 }
-function kloViHtml() {
-  return '<div class="klo-vi">Ví: <b id="kloNguyenBao">' + kloHDB() +
-    '</b> Hồng Đức Nguyên Bảo · <b id="kloLinhThach">' + kloTien() + '</b> linh thạch</div>';
-}
-function kloTabHtml() {
-  return '<div class="klo-tabs">' + Engine.KLO_MEDIA.map(k =>
-    '<button class="klo-tab' + (k.ma === kloKhu ? ' on' : '') +
-    '" onclick="kloChonKhu(\'' + k.ma + '\')">' + k.icon + ' ' + esc(k.ten) + '</button>'
-  ).join('') + '</div>';
-}
-function kloPetalsHtml() {
-  let h = '<div class="klo-petals">';
-  for (let i = 0; i < 24; i++) {
+function kloPetalsHtml(so) {
+  let h = "";
+  for (let i = 0; i < so; i++) {
     const left = (i * 37) % 100;
     const delay = ((i * 13) % 40) / 10;
     const dur = 4 + ((i * 7) % 5);
     h += '<i style="left:' + left + '%;animation-delay:' + delay + 's;animation-duration:' +
       dur + 's"></i>';
   }
-  return h + '</div>';
+  return h;
 }
-function kloBgHtml(khu) {
-  return '<div class="klo-bg">' + kloAnhHtml(khu.anh_nen, khu.ten, 'ảnh nền 9:16') +
-    (kloPetals ? kloPetalsHtml() : '') +
-    '<div class="klo-file">🎬 ' + esc(khu.video) + '.mp4/webm · 9:16</div></div>';
+function kloDieHtml(n) {
+  const cham = {1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
+  const co = cham[n] || [];
+  let h = '<span class="klo-die" aria-label="' + n + ' chấm">';
+  for (let i = 1; i <= 9; i++) h += '<i' + (co.indexOf(i) >= 0 ? ' class="dot"' : '') + '></i>';
+  return h + '</span>';
 }
-function kloThanhAmHtml() {
-  const khu = Engine.KLO_MEDIA.find(k => k.ma === "thanh_am_quan");
-  return kloBgHtml(khu) +
-    '<div class="klo-sheet"><div class="klo-sheet-ten">Bảng chọn · Thanh Âm quán</div>' +
-    '<div class="klo-hang">' +
-    '<button class="klo-nut" onclick="kloBam(\'thanh_am\',\'goi_tra\')">🍵 Gọi trà</button>' +
-    '<button class="klo-nut" onclick="kloBam(\'thanh_am\',\'ca_mua\')">💃 Ca múa</button>' +
-    '<button class="klo-nut" onclick="kloBam(\'thanh_am\',\'thuong_hoa\')">🌸 Thưởng hoa</button>' +
-    '<button class="klo-nut' + (kloAmBat ? ' on' : '') +
-    '" onclick="kloBam(\'thanh_am\',\'am\')">' + (kloAmBat ? '🔔' : '🔕') + ' Âm thanh</button>' +
-    '<button class="klo-nut" onclick="kloBam(\'thanh_am\',\'an_ui\')">🌙 Ẩn UI</button>' +
-    '</div><div class="klo-kq">Cổ cầm và chuông nhẹ chạy bằng Web Audio, chỉ phát sau khi bạn chạm.</div></div>';
+function kloXucXacTu(d) {
+  return d.map(kloDieHtml).join('');
 }
-function kloDoPhuongHtml() {
-  const khu = Engine.KLO_MEDIA.find(k => k.ma === "do_phuong");
-  const chips = [5, 10, 20, 50].map(n =>
-    '<button class="klo-chip' + (kloCuoc === n ? ' on' : '') +
-    '" onclick="kloDatCuoc(' + n + ')">' + n + '</button>').join('');
-  const doan = [1, 2, 3, 4, 5, 6].map(n =>
-    '<button class="klo-chip" onclick="kloBam(\'do_phuong\',\'doan:' + n + '\')">Đoán ' + n +
+function kloNenHtml(khu) {
+  return '<img src="' + esc(kloDuong(khu.anh_nen)) + '" alt="' + esc(khu.ten) + '">';
+}
+async function kloDatNen(khu) {
+  const el = $("#kloNen");
+  if (!el) return;
+  el.dataset.khu = khu.ma;
+  el.innerHTML = kloNenHtml(khu);
+  for (const duoi of [".mp4", ".webm"]) {
+    try {
+      const r = await fetch(kloDuong(khu.video + duoi), {method: "HEAD", cache: "no-store"});
+      if (!r.ok) continue;
+      if (el.dataset.khu !== khu.ma) return;
+      el.insertAdjacentHTML("beforeend",
+        '<video class="klo-nen-video" autoplay loop muted playsinline preload="metadata" src="' +
+        esc(kloDuong(khu.video + duoi)) + '" onerror="this.remove()"></video>');
+      return;
+    } catch (e) {}
+  }
+}
+function kloKhuNavHtml() {
+  return Engine.KLO_MEDIA.map(k =>
+    '<button class="klo-khu-tab' + (k.ma === kloKhu ? ' on' : '') +
+    '" type="button" onclick="kloChonKhu(\'' + k.ma + '\')">' + k.icon + ' ' + esc(k.ten) +
     '</button>').join('');
-  return kloBgHtml(khu) +
-    '<div class="klo-sheet"><div class="klo-sheet-ten">Bảng chọn · Đổ phường</div>' +
-    '<div class="klo-cuoc">Cược linh thạch: ' + chips +
-    '<input class="klo-cuoc-nhap" id="kloCuocNhap" type="number" min="1" max="9999" value="' +
-    kloCuoc + '" onchange="kloDatCuoc(this.value)"></div>' +
-    '<div class="klo-hang">' +
-    '<button class="klo-nut" onclick="kloBam(\'do_phuong\',\'tai\')">🎲 Tài (11–18)</button>' +
-    '<button class="klo-nut" onclick="kloBam(\'do_phuong\',\'xiu\')">🎲 Xỉu (3–10)</button>' +
-    '<button class="klo-nut vip" onclick="kloBam(\'do_phuong\',\'nha_cai\')">👑 Làm nhà cái (VIP)</button>' +
-    '</div><div class="klo-hang">' + doan + '</div>' +
-    '<div class="klo-xuc-xac">' + kloXucXacHtml + '</div>' +
-    '<div class="klo-kq">' + kloKqHtml + '</div>' +
-    '<div class="klo-lich-su">' + (kloLichSu.length ? kloLichSu.map(x => '· ' + esc(x)).join('<br>') : 'Chưa có ván nào.') + '</div></div>';
 }
-function kloDiHongHtml() {
-  const khu = Engine.KLO_MEDIA.find(k => k.ma === "di_hong_vien");
-  let n = Engine.klo_npc(kloNpcMa) || Engine.KLO_NPC[0];
+function kloModeTabsHtml() {
+  const ds = [["tai_xiu", "🎲 Tài Xỉu"], ["doan", "🃏 Đoán Linh Thạch"],
+    ["nha_cai", "👑 Làm Nhà Cái"]];
+  return '<div class="klo-mode-tabs">' + ds.map(x =>
+    '<button class="klo-mode-tab' + (kloCheDo === x[0] ? ' on' : '') +
+    '" type="button" onclick="kloChonCheDo(\'' + x[0] + '\')">' + x[1] + '</button>').join('') +
+    '</div>';
+}
+function kloDoPhuongNoiHtml() {
+  return kloModeTabsHtml() +
+    '<div class="klo-die-khay"><div class="klo-xuc-xac">' + kloXucXacHtml + '</div>' +
+    '<div class="klo-pill">Chọn cửa cược và bấm Lắc bát</div>' +
+    (kloKqHtml ? '<div class="klo-kq">' + kloKqHtml + '</div>' : '') + '</div>';
+}
+function kloDiHongNoiHtml() {
+  const n = Engine.klo_npc(kloNpcMa) || Engine.KLO_NPC[0];
   kloNpcMa = n.ma;
   const diem = Engine.klo_thien_cam(st, n.ma);
   const bac = Engine.klo_bac(diem);
+  return '<div class="klo-npc-card">' + kloAvatarHtml(n) +
+    '<div class="klo-npc-ten">' + esc(n.ten) + '</div>' +
+    '<div class="klo-npc-mo">' + esc(n.chung_toc) + ' · ' + esc(n.tinh_cach) + ' · ' +
+    esc(n.tuoi || '18–20') + ' tuổi</div>' +
+    '<div class="klo-npc-bac">' + esc(bac.ten) + ' · ' + diem + '/100</div>' +
+    '<div class="klo-bar"><i style="width:' + diem + '%"></i></div></div>';
+}
+function kloDiHongHtml() { return kloDiHongNoiHtml(); }
+function kloKhuNoiHtml() {
+  if (kloKhu === "do_phuong") return kloDoPhuongNoiHtml();
+  if (kloKhu === "di_hong_vien") return kloDiHongNoiHtml();
+  return "";
+}
+function kloSheetHtml() {
+  const n = Engine.klo_npc(kloNpcMa) || Engine.KLO_NPC[0];
   const the = Engine.KLO_NPC.map(x => {
     const d = Engine.klo_thien_cam(st, x.ma);
     const b = Engine.klo_bac(d);
+    const nhan = x.ma === n.ma ? "✓ Đang chọn" : d + "/100 · " + esc(b.ten);
     return '<button class="klo-the' + (x.ma === n.ma ? ' on' : '') +
-      '" onclick="kloChonNpc(\'' + x.ma + '\')">' + kloTheAvaHtml(x) +
-      '<span class="klo-the-ten">' + esc(x.ten) + '</span><small>' + d + ' · ' + esc(b.ten) +
-      '</small></button>';
+      '" type="button" onclick="kloChonNpc(\'' + x.ma + '\')">' + kloTheAvaHtml(x) +
+      '<span class="klo-the-ten">' + esc(x.ten) + '</span><small>' + nhan + '</small></button>';
   }).join('');
-  const hanh = Engine.KLO_HANH_DONG.map(h => {
-    const thieuHdb = h.gia_hdb && kloHDB() < h.gia_hdb;
-    const het = diem >= 100;
-    const dis = het || thieuHdb;
-    const nhan = h.ten + ' +' + h.diem + (h.gia_hdb ? ' · ' + h.gia_hdb + ' HDB' : '');
-    return '<button class="klo-nut" ' + (dis ? 'disabled' : '') +
-      ' onclick="kloTang(\'' + h.ma + '\')">' + esc(nhan) + '</button>';
-  }).join('');
-  return kloBgHtml(khu) +
-    '<div class="klo-chon"><div class="klo-chon-dau">' + kloAvatarHtml(n) +
-    '<div><div class="klo-chon-ten">' + esc(n.ten) + '</div>' +
-    '<div class="klo-chon-mo">' + esc(n.chung_toc) + ' · ' + esc(n.tinh_cach) + ' · ' + esc(n.tuoi || '18–20') + ' tuổi</div>' +
-    '<div class="klo-chon-bac">' + esc(bac.ten) + ' · ' + diem + '/100</div>' +
-    '<div class="klo-bar"><i style="width:' + diem + '%"></i></div></div></div>' +
-    '<div class="klo-carousel">' + the + '</div></div>' +
-    '<div class="klo-sheet"><div class="klo-sheet-ten">Bảng chọn · ' + esc(n.ten) + '</div>' +
-    '<div class="klo-hang">' + hanh + '</div>' +
-    '<div class="klo-kq">Đêm riêng tốn 1 Hồng Đức Nguyên Bảo · cảnh fade-to-black, ' +
-    'không nội dung thô tục. Từ 80/100 mở cảnh Hồng nhan.</div>' +
-    '<div class="klo-lich-su">🎬 ' + esc(n.video) + '.mp4/webm · 3:4</div></div>';
+  return '<div class="klo-sheet-dau"><b>🏮 Lướt chọn giai nhân</b>' +
+    '<button class="klo-sheet-x" type="button" onclick="kloDongSheet()" aria-label="Đóng">×</button></div>' +
+    '<div class="klo-carousel">' + the + '</div>' +
+    '<div class="klo-sheet-huong">← Lướt ngang để xem các giai nhân →</div>';
+}
+function kloThoaiNutHtml() {
+  if (kloKhu === "thanh_am_quan") {
+    return '<span class="klo-tag">♪ Tỳ bà</span>' +
+      '<div class="klo-hang">' +
+      '<button class="klo-nut" type="button" onclick="kloBam(\'thanh_am\',\'goi_tra\')">🫖 Gọi trà</button>' +
+      '<button class="klo-nut" type="button" onclick="kloBam(\'thanh_am\',\'ca_mua\')">🎵 Ca múa</button>' +
+      '<button class="klo-nut" type="button" onclick="kloBam(\'thanh_am\',\'thuong_hoa\')">🎁 Thưởng hoa</button>' +
+      '</div>';
+  }
+  if (kloKhu === "do_phuong") {
+    const chips = [5, 10, 25].map(n =>
+      '<button class="klo-chip' + (kloCuoc === n ? ' on' : '') +
+      '" type="button" onclick="kloDatCuoc(' + n + ')">' + n + '</button>').join('');
+    let cuoc = "";
+    if (kloCheDo === "doan") {
+      cuoc = '<div class="klo-hang">' + [1,2,3,4,5,6].map(n =>
+        '<button class="klo-nut' + (kloCuaDoan === n ? ' on' : '') +
+        '" type="button" onclick="kloChonDoan(' + n + ')">Đoán ' + n + '</button>').join('') + '</div>';
+    } else if (kloCheDo === "nha_cai") {
+      cuoc = '<div class="klo-hang">' +
+        '<button class="klo-nut' + (kloCua === "tai" ? ' on' : '') +
+        '" type="button" onclick="kloChonCua(\'tai\')">Tài (11–17 · 1:1)</button>' +
+        '<button class="klo-nut' + (kloCua === "xiu" ? ' on' : '') +
+        '" type="button" onclick="kloChonCua(\'xiu\')">Xỉu (4–10 · 1:1)</button>' +
+        '<button class="klo-nut' + (kloCua === "ba" ? ' on' : '') +
+        '" type="button" onclick="kloChonCua(\'ba\')">Bộ ba (×24)</button></div>';
+    } else {
+      cuoc = '<div class="klo-hang">' +
+        '<button class="klo-nut' + (kloCua === "tai" ? ' on' : '') +
+        '" type="button" onclick="kloChonCua(\'tai\')">Tài (11–17 · 1:1)</button>' +
+        '<button class="klo-nut' + (kloCua === "xiu" ? ' on' : '') +
+        '" type="button" onclick="kloChonCua(\'xiu\')">Xỉu (4–10 · 1:1)</button>' +
+        '<button class="klo-nut' + (kloCua === "ba" ? ' on' : '') +
+        '" type="button" onclick="kloChonCua(\'ba\')">Bộ ba (×24)</button></div>';
+    }
+    return '<div class="klo-hang">' + chips + '</div>' + cuoc +
+      '<button class="klo-nut chinh" type="button" onclick="kloLacBat()">🎲 Lắc bát ngay</button>';
+  }
+  return '<div class="klo-hang">' +
+    '<button class="klo-nut' + (kloSheetMo ? ' on' : '') +
+    '" type="button" onclick="kloMoSheet()">🏮 Giai nhân</button>' +
+    '<button class="klo-nut" type="button" onclick="kloTang(\'doi_am\')">🥂 Đối ẩm</button>' +
+    '<button class="klo-nut" type="button" onclick="kloTang(\'dem_rieng\')">🌙 Đêm riêng</button>' +
+    '</div>';
 }
 function kloVe() {
   if (!st) return;
   Engine.klo_dam_bao(st);
-  let h = kloViHtml() + kloTabHtml();
-  if (kloKhu === "thanh_am_quan") h += kloThanhAmHtml();
-  else if (kloKhu === "do_phuong") h += kloDoPhuongHtml();
-  else h += kloDiHongHtml();
-  const o = $("#kloNoi");
-  if (o) o.innerHTML = h;
-  $("#ptAnTrangThai").textContent = "ĐÃ MỞ";
-  $("#ptAnGioi").textContent = "Mở từ Chương 2 · giải trí thuần tuý";
-  if (kloKhu === "di_hong_vien") {
-    setTimeout(() => {
+  const khu = kloKhuHienTai();
+  if (!khu) return;
+  const hop = $("#phanThuongAn");
+  if (hop) hop.dataset.khu = khu.ma;
+  if (kloNenKhu !== khu.ma) { kloNenKhu = khu.ma; kloDatNen(khu); }
+  const ten = $("#kloTenKhu"), phu = $("#ptAnGioi"), roi = $("#dongPhanThuongAn");
+  if (ten) ten.textContent = khu.ten;
+  if (phu) phu.textContent = KLO_PHU[khu.ma] || "Giải trí thuần tuý";
+  if (roi) roi.textContent = KLO_ROI[khu.ma] || "← Rời";
+  const lt = $("#kloLinhThach"), hdb = $("#kloNguyenBao"), am = $("#kloAmNut");
+  if (lt) lt.textContent = kloTien();
+  if (hdb) hdb.textContent = kloHDB();
+  if (am) am.textContent = kloAmBat ? "🔊" : "🔇";
+  const nav = $("#kloKhuNav");
+  if (nav) nav.innerHTML = kloKhuNavHtml();
+  const noi = $("#kloKhuNoi");
+  if (noi) noi.innerHTML = kloKhuNoiHtml();
+  const nut = $("#kloThoaiNut");
+  if (nut) nut.innerHTML = kloThoaiNutHtml();
+  const petals = $("#kloPetals");
+  if (petals) petals.innerHTML = khu.ma === "thanh_am_quan" ? kloPetalsHtml(kloPetals ? 26 : 14) : "";
+  const sheet = $("#kloSheet");
+  if (sheet) {
+    const mo = kloKhu === "di_hong_vien" && kloSheetMo;
+    if (hop) hop.classList.toggle("klo-sheet-mo", mo);
+    sheet.hidden = !mo;
+    sheet.innerHTML = mo ? kloSheetHtml() : "";
+    if (mo) setTimeout(() => {
       const e = document.querySelector(".klo-the.on");
-      if (e && e.scrollIntoView) e.scrollIntoView({ inline: "center", block: "nearest" });
+      if (e && e.scrollIntoView) e.scrollIntoView({inline: "center", block: "nearest"});
     }, 0);
   }
+  const trangThai = $("#ptAnTrangThai");
+  if (trangThai) trangThai.textContent = "ĐÃ MỞ";
 }
 function kloChonKhu(ma) {
   kloKhu = ma;
-  const khu = Engine.KLO_MEDIA.find(k => k.ma === ma);
+  kloSheetMo = false;
+  kloKqHtml = "";
+  const khu = kloKhuHienTai();
   if (khu) kloNoiDung(khu.mo_ta);
   kloVe();
 }
 function kloChonNpc(ma) {
   kloNpcMa = ma;
   const n = Engine.klo_npc(ma);
-  if (n) kloNoiDung("Đã chọn " + n.ten + " · " + Engine.klo_bac(Engine.klo_thien_cam(st, ma)).ten + ".");
+  if (n) kloNoiDung(n.ten + " · " + Engine.klo_bac(Engine.klo_thien_cam(st, ma)).ten +
+    " — " + Engine.klo_thien_cam(st, ma) + "/100 thiện cảm.");
   kloVe();
+}
+function kloMoSheet() {
+  kloSheetMo = true;
+  kloVe();
+}
+function kloDongSheet() {
+  kloSheetMo = false;
+  kloVe();
+}
+function kloChonCheDo(ma) {
+  if (["tai", "doan", "nha_cai"].indexOf(ma) < 0) return;
+  kloCheDo = ma;
+  kloCua = "tai";
+  kloCuaDoan = 1;
+  kloKqHtml = "";
+  kloVe();
+}
+function kloChonCua(cua) {
+  kloCua = cua;
+  kloVe();
+}
+function kloChonDoan(n) {
+  kloCuaDoan = n;
+  kloVe();
+}
+function kloLacBat() {
+  if (kloCheDo === "doan") kloChoi("doan", kloCuaDoan);
+  else if (kloCheDo === "nha_cai") kloChoi("nha_cai");
+  else kloChoi(kloCua);
 }
 function kloDatCuoc(v) {
   const n = parseInt(v, 10) || 0;
@@ -5717,7 +5874,11 @@ function kloChoi(loai, soDoan) {
   let thang = false;
   let payout = 0;
   let moTa = "";
-  if (loai === "tai" || loai === "xiu") {
+  if (loai === "ba") {
+    thang = ba;
+    payout = thang ? cuoc * 24 : -cuoc;
+    moTa = "Bạn cược Bộ ba · xúc xắc ra " + d.join("–") + ".";
+  } else if (loai === "tai" || loai === "xiu") {
     const chonTai = loai === "tai";
     thang = !ba && (tong >= 11) === chonTai;
     payout = thang ? cuoc : -cuoc;
@@ -5736,8 +5897,7 @@ function kloChoi(loai, soDoan) {
       (ba ? " · bộ ba, nhà cái ăn" : "") + ".";
   }
   st.linh_thach = Math.max(0, kloTien() + payout);
-  kloXucXacHtml = d.map(x => '<span class="klo-die">' + x + '</span>').join("") +
-    ' <small style="font-size:12px;letter-spacing:0">(' + tong + ')</small>';
+  kloXucXacHtml = kloXucXacTu(d);
   kloKqHtml = '<span class="' + (thang ? "thang" : "thua") + '">' +
     (thang ? "THẮNG" : "THUA") + " " + (payout > 0 ? "+" : "") + payout + " linh thạch</span><br>" +
     esc(moTa);
@@ -5808,19 +5968,32 @@ function kloBam(khu, act) {
       kloAmChuong();
       kloNoiDung("Gió đêm đưa cánh hoa qua lan can. Không ai nói gì thêm.");
     } else if (act === "am") {
-      kloAmBat = !kloAmBat;
-      try { localStorage.setItem(KLO_KHOA_AM, kloAmBat ? "1" : "0"); } catch (e) {}
-      kloNoiDung(kloAmBat ? "Đã bật âm thanh Thanh Âm quán." : "Đã tắt âm thanh Thanh Âm quán.");
-      kloVe();
+      kloBamAm();
     } else if (act === "an_ui") {
-      $("#phanThuongAn").classList.add("klo-an-ui");
+      kloAnUi();
     }
     return;
   }
   if (khu === "do_phuong") {
-    if (act === "tai" || act === "xiu" || act === "nha_cai") kloChoi(act);
-    else if (act.indexOf("doan:") === 0) kloChoi("doan", parseInt(act.split(":")[1], 10) || 1);
+    if (act === "tai" || act === "xiu" || act === "ba") kloChonCua(act);
+    else if (act === "nha_cai") kloChonCheDo("nha_cai");
+    else if (act.indexOf("doan:") === 0) {
+      kloChonCheDo("doan");
+      kloChonDoan(parseInt(act.split(":")[1], 10) || 1);
+    }
   }
+}
+function kloBamAm() {
+  kloAmBat = !kloAmBat;
+  try { localStorage.setItem(KLO_KHOA_AM, kloAmBat ? "1" : "0"); } catch (e) {}
+  kloNoiDung(kloAmBat ? "Đã bật âm thanh." : "Đã tắt âm thanh.");
+  const b = $("#kloAmNut");
+  if (b) b.textContent = kloAmBat ? "🔊" : "🔇";
+}
+function kloAnUi() {
+  const e = $("#phanThuongAn");
+  if (!e) return;
+  e.classList.toggle("klo-an-ui");
 }
 function kloTang(ma) {
   const r = Engine.klo_tang(st, kloNpcMa, ma);
@@ -5842,8 +6015,8 @@ function kloDem(r) {
     (hong ? "HỒNG NHAN" : "ĐÊM RIÊNG") + '</div><p>' +
     (hong
       ? "Màn trướng khép lại. Chỉ còn hơi trà, ánh nến và một đêm " + esc(r.npc.ten) +
-        " không kể lại. Fade to black."
-      : "Đêm ấy, " + esc(r.npc.ten) + " không nói gì. Ngọn nến lụi dần, rồi màn khép. Fade to black.") +
+        " không kể lại."
+      : "Đêm ấy, " + esc(r.npc.ten) + " không nói gì. Ngọn nến lụi dần, rồi màn khép.") +
     '</p><button class="tl-nut" onclick="kloDongDem()">Khép màn</button></div>';
   el.hidden = false;
   requestAnimationFrame(() => el.classList.add("on"));
@@ -5862,18 +6035,22 @@ function kloHienUi() {
 function ptAnMo() {
   if (!st) return;
   const p = Engine.tl_phan_thuong_an(st);
-  $("#ptAnGioi").textContent = "Mở từ Chương 2 · giải trí thuần tuý";
   $("#ptAnTrangThai").textContent = p.mo ? "ĐÃ MỞ" : "KHOÁ";
   Engine.klo_dam_bao(st);
   if (!Engine.klo_npc(kloNpcMa)) kloNpcMa = (Engine.KLO_NPC[0] || {}).ma || "";
+  kloSheetMo = false;
+  kloNenKhu = "";
   $("#phanThuongAn").classList.remove("klo-an-ui");
+  $("#phanThuongAn").classList.add("on");
+  kloNoiDung(kloKhuHienTai().mo_ta);
   kloVe();
   tlDongNganKeo();
-  $("#phanThuongAn").classList.add("on");
 }
 function ptAnDong() {
   const e = $("#phanThuongAn");
   if (e) { e.classList.remove("on"); e.classList.remove("klo-an-ui"); }
+  kloSheetMo = false;
+  kloNenKhu = "";
   kloDongDem();
 }
 gan("#moPhanThuongAn", "onclick", ptAnMo);

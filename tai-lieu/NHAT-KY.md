@@ -6,6 +6,15 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-22 · Thiết kế lại UI Khoái Lạc Oa full-screen 9:16
+- **Giao diện:** thay form giấy cuộn dọc bằng `.klo-dialog` full-screen (`position:fixed;inset:0;overflow:hidden;max-width:480px`), nền `<img object-fit:cover>` + gradient, top bar kính mờ, ví `💎 | 🌕`, 2 nút tròn âm thanh/ẩn UI.
+- **3 khu:** Thanh Âm quán (Tỳ bà + 3 nút mới), Đổ phường (3 tab, xúc xắc chấm tròn, chip 5/10/25, Tài/Xỉu/Bộ ba ×24, nút Lắc bát full-width), Di Hồng Viện (card + 3 nút mới, sheet scroll-snap trên khung thoại).
+- **Dọn chữ kỹ thuật:** không còn `assets/klo/...`, `· 3:4`, `· 9:16`, `Bảng chọn`, `Fade to black` trên màn hình; đêm riêng chỉ còn narrative.
+- **Sửa nền:** ảnh KLO dùng local `docs/assets/klo/klo_bg_*.jpg`; HF đang 404 nên không qua `taiSan`; video chỉ chèn khi file thật tồn tại.
+- **Playwright 390×844:** 4 ảnh `tai-lieu/kiem-chung-klo/`; 0 pageerror; 0 video; nền 940×1672; thử trà/âm thanh, Tài–Xỉu +10, Đoán, Nhà Cái, Bộ ba, đổi giai nhân, Đối ẩm +6, Đêm riêng −1 HDB, ẩn/hiện UI.
+- **Kiểm:** engine **359/0**; API **699/0**; `kiem_prompt_anh` SACH; `dong_bo_du_lieu --check` khớp.
+- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+
 ## 2026-12-22 · Tự quét ảnh/video KLO khi mở trang
 - **Lỗi:** HTML tĩnh chỉ đánh dấu file có lúc build; #4 Elena/#5 Amara úp sau vẫn `⬜ Chưa có ảnh` tới khi bấm Kiểm tra.
 - **Sửa:** `kloQuetGitHub()` gọi 1 lần Contents API `docs/assets/klo` khi `DOMContentLoaded`; `kloApTep()` gắn media + badge ✅; lưu `localStorage` `hdttl_klo_tep`; API lỗi fallback `kloDoFile()`.

@@ -2,7 +2,18 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-19** (đợt 3: hộp thư AI, soi CI đỏ `3603d91`)
+> Cập nhật lần cuối: **2026-12-22** (thiết kế lại UI Khoái Lạc Oa 9:16)
+
+## ✅ XONG 2026-12-22 — Thiết kế lại UI Khoái Lạc Oa full-screen 9:16
+- [x] Thay giao diện giấy cuộn cũ bằng `.klo-dialog` full-screen, nền ảnh cover + gradient, top bar kính mờ, ví linh thạch/HDB.
+- [x] 2 nút tròn 40×40 âm thanh + ẩn/hiện UI; khung thoại kem ngà 22px, nút active đỏ đô.
+- [x] Thanh Âm quán: Tỳ bà + Gọi trà/Ca múa/Thưởng hoa; Đổ phường: 3 tab, xúc xắc chấm tròn, chip cược, Bộ ba ×24, nút Lắc bát full-width.
+- [x] Di Hồng Viện: card giai nhân + 3 nút mới; sheet chọn giai nhân scroll-snap trên khung thoại, nhãn ✓ Đang chọn.
+- [x] Xoá chữ kỹ thuật khỏi màn hình; đêm riêng chỉ còn narrative + Khép màn.
+- [x] Sửa nền KLO dùng local `docs/assets/klo/klo_bg_*.jpg` (HF đang 404); video chỉ chèn khi có file thật.
+- [x] Playwright 390×844: 4 ảnh `tai-lieu/kiem-chung-klo/`; 0 pageerror; 0 video khi chưa có file; text render sạch.
+- [x] Engine 359/0; API 699/0; `kiem_prompt_anh` SACH; `dong_bo_du_lieu --check` khớp.
+- [ ] Push `main`, ghi mã commit + CI vào `HOP-THU-AI.md`, `NHAT-KY.md`, `TRANG-THAI-DU-AN.md`.
 
 ## ✅ XONG 2026-12-22 — Tự quét ảnh/video KLO khi mở trang
 - [x] `kloQuetGitHub()` gọi 1 lần Contents API `docs/assets/klo` khi `DOMContentLoaded`; `kloApTep()` gắn ảnh/video + badge ✅ cho mọi file thật.
