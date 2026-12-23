@@ -10,7 +10,7 @@
 - [x] Game: crossfade nền ~1s, nền 30% / SFX 80%, nút loa tắt/bật cả 2 lớp, fallback Web Audio/im lặng khi thiếu file, không 404 audio.
 - [x] Playwright 390×844: 3 ảnh `tai-lieu/kiem-chung-klo-am/`; 15 thẻ/15 prompt/4 nhóm TTS; crossfade + mute + fallback chạy.
 - [x] Engine 359/0; API 697/0; `kiem_prompt_anh` SACH; `dong_bo_du_lieu --check` khớp.
-- [ ] Push `main`, ghi mã commit + CI vào `HOP-THU-AI.md`, `NHAT-KY.md`, `TRANG-THAI-DU-AN.md`.
+- [x] **Đã push `45fc4f8`:** CI **Kiểm thử** xanh (run `51300836294`); Pages xanh (run `51300836281`); đã ghi mã vào `HOP-THU-AI.md`, `NHAT-KY.md`, `TRANG-THAI-DU-AN.md`.
 
 ## ✅ XONG 2026-12-22 — Khung thoại Khoái Lạc Oa kính mờ trong suốt
 - [x] `.klo-thoai` đổi sang `rgba(20,12,10,.38)`, blur 8px, viền `rgba(255,220,175,.24)`, shadow `0 8px 24px rgba(0,0,0,.35)`, padding `12px 14px`, bỏ min-height 164px.

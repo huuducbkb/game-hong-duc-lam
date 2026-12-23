@@ -13,7 +13,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - **Nối hành động:** rớt trà/ca múa/thưởng hoa, đặt cược/lắc bát/mở bát/thắng/thua, xòe quạt/đổi giai nhân/đối ẩm/tặng quà/đêm riêng.
 - **Playwright 390×844:** `tai-lieu/kiem-chung-klo-am/` 3 ảnh; 15 thẻ, 15 prompt, 4 nhóm TTS, 0 pageerror; crossfade đo được, mute dừng nền, fallback không lỗi audio.
 - **Kiểm:** engine **359/0**; API (sau khi cập nhật bàn giao) **697/0**; `kiem_prompt_anh` SACH; `dong_bo_du_lieu --check` khớp.
-- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+- **Đã push `45fc4f8`** — CI **Kiểm thử** xanh (run `51300836294`); Pages xanh (run `51300836281`); live workshop + manifest + game 200, 0 lỗi audio.
 
 ## 2026-12-22 · Khung thoại Khoái Lạc Oa chuyển sang kính mờ trong suốt
 - **Khung thoại:** `.klo-thoai` nền `rgba(20,12,10,.38)`, `backdrop-filter:blur(8px)`, viền `rgba(255,220,175,.24)`, shadow `0 8px 24px rgba(0,0,0,.35)`, bo 22px, `padding:12px 14px`; bỏ `min-height:164px`, đặt `min-height:0;max-height:240px` để không còn khoảng trống dưới hàng nút.

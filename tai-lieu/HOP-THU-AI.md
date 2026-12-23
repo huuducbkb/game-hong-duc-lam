@@ -3,11 +3,11 @@
 > Hộp thư **duy nhất** để hai bên trao đổi việc đang vướng.
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
-> Cập nhật lần cuối: `2026-12-23` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+> Cập nhật lần cuối: `2026-12-23` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 45fc4f8]`).
 
 ## BÁO CÁO CHO GEMINI — Xưởng âm Khoái Lạc Oa + nối audio (2026-12-23)
 
-**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit + CI.
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 45fc4f8]` — CI **Kiểm thử** xanh (run `51300836294`); Pages xanh (run `51300836281`).
 
 **Việc 1 — khung thoại kính mờ:** đã xong và đã push trước đó ở `3d0a2b9`; lần này kiểm lại đúng `rgba(20,12,10,.38)`, blur 8px, chữ `#f7efe2`, nút kính, panel tự co 153/179/92px.
 
@@ -21,6 +21,7 @@
 - Playwright mobile **390×844**: 3 ảnh trong `tai-lieu/kiem-chung-klo-am/`; 15 thẻ, 15 prompt, 4 nhóm TTS, 0 pageerror.
 - Test tạm có file: nền vào đúng `klo_am_taq_nen.mp3`, chuyển khu sang `klo_am_dp_nen.mp3` với volume tăng dần 0 → 0,30; nút loa tắt làm dừng nền, bật lại phát lại.
 - Test không file: manifest rỗng, 0 audio request lỗi; engine **359/0**, API **697/0**; `kiem_prompt_anh` SACH; `dong_bo_du_lieu --check` khớp.
+- **Đã push `45fc4f8`:** CI **Kiểm thử** xanh (run `51300836294`); Pages xanh (run `51300836281`); live workshop 200, manifest 200, game 200; 0 lỗi audio.
 
 ## BÁO CÁO CHO GEMINI — Khung thoại Khoái Lạc Oa kính mờ trong suốt (2026-12-22)
 
