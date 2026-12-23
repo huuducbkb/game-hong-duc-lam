@@ -1893,7 +1893,8 @@ function batTatTieng() {
   if (tiengBat) { moKhoaTieng(); keTieng("bam"); }
   // Tắt tiếng chính thì phông cảnh cũng phải im, nếu không người chơi tưởng nút hỏng.
   if (!tiengBat) { if (typeof dungCanh === "function") dungCanh(); }
-  else if (typeof doiCanhTieng === "function") {
+  if (typeof kloAmDongBo === "function") kloAmDongBo();
+  if (tiengBat && typeof doiCanhTieng === "function") {
     const im = document.getElementById("sceneImg");
     if (im && im.getAttribute("src")) { canhLoai = ""; doiCanhTieng(im.getAttribute("src")); }
   }
@@ -5569,6 +5570,30 @@ gan("#tuVongChoiLai", "onclick", () => {
 // Giải trí thuần tuý: không cộng tu vi, không đổi cốt truyện. Ví linh thạch
 // dùng cho Đổ phường; Hồng Đức Nguyên Bảo chỉ dùng cho Đêm riêng.
 const KLO_KHOA_AM = "hdttl_klo_am";
+const KLO_AM_DIR = "../assets/klo-am/";
+const KLO_AM_NEN = {
+  thanh_am_quan: "klo_am_taq_nen.mp3",
+  do_phuong: "klo_am_dp_nen.mp3",
+  di_hong_vien: "klo_am_dhv_nen.mp3",
+};
+const KLO_AM_SFX = {
+  goi_tra: "klo_am_taq_rot_tra.mp3",
+  ca_mua: "klo_am_taq_ca_mua.mp3",
+  thuong_hoa: "klo_am_taq_thuong_hoa.mp3",
+  cuoc: "klo_am_dp_cuoc.mp3",
+  lac_bat: "klo_am_dp_lac_bat.mp3",
+  thang: "klo_am_dp_thang.mp3",
+  thua: "klo_am_dp_thua.mp3",
+  mo_bat: "klo_am_dp_mo_bat.mp3",
+  quat: "klo_am_dhv_quat.mp3",
+  doi_am: "klo_am_dhv_doi_am.mp3",
+  tang_qua: "klo_am_dhv_tang_qua.mp3",
+  dem_rieng: "klo_am_dhv_dem_rieng.mp3",
+};
+let kloAmNenEl = null;
+let kloAmNenKhu = "";
+let kloAmDS = null;
+let kloAmDSHen = null;
 let kloKhu = "thanh_am_quan";
 let kloNpcMa = (Engine.KLO_NPC[0] || {}).ma || "";
 let kloCuoc = 10;
@@ -5782,7 +5807,11 @@ function kloVe() {
   if (!khu) return;
   const hop = $("#phanThuongAn");
   if (hop) hop.dataset.khu = khu.ma;
-  if (kloNenKhu !== khu.ma) { kloNenKhu = khu.ma; kloDatNen(khu); }
+  if (kloNenKhu !== khu.ma) {
+    kloNenKhu = khu.ma;
+    kloDatNen(khu);
+    kloAmPhatNen(khu.ma);
+  }
   const ten = $("#kloTenKhu"), phu = $("#ptAnGioi"), roi = $("#dongPhanThuongAn");
   if (ten) ten.textContent = khu.ten;
   if (phu) phu.textContent = KLO_PHU[khu.ma] || "Giải trí thuần tuý";
@@ -5832,6 +5861,7 @@ function kloChonKhu(ma) {
   kloVe();
 }
 function kloChonNpc(ma) {
+  if (ma !== kloNpcMa) kloAmPhat("tang_qua");
   kloNpcMa = ma;
   const n = Engine.klo_npc(ma);
   if (n) kloNoiDung(n.ten + " · " + Engine.klo_bac(Engine.klo_thien_cam(st, ma)).ten +
@@ -5840,6 +5870,7 @@ function kloChonNpc(ma) {
 }
 function kloMoSheet() {
   kloSheetMo = true;
+  kloAmPhat("quat");
   kloVe();
 }
 function kloDongSheet() {
@@ -5848,6 +5879,7 @@ function kloDongSheet() {
 }
 function kloChonCheDo(ma) {
   if (["tai", "doan", "nha_cai"].indexOf(ma) < 0) return;
+  kloAmPhat("cuoc");
   kloCheDo = ma;
   kloCua = "tai";
   kloCuaDoan = 1;
@@ -5856,13 +5888,16 @@ function kloChonCheDo(ma) {
 }
 function kloChonCua(cua) {
   kloCua = cua;
+  kloAmPhat("cuoc");
   kloVe();
 }
 function kloChonDoan(n) {
   kloCuaDoan = n;
+  kloAmPhat("cuoc");
   kloVe();
 }
 function kloLacBat() {
+  kloAmPhat("lac_bat");
   if (kloCheDo === "doan") kloChoi("doan", kloCuaDoan);
   else if (kloCheDo === "nha_cai") kloChoi("nha_cai");
   else kloChoi(kloCua);
@@ -5870,6 +5905,7 @@ function kloLacBat() {
 function kloDatCuoc(v) {
   const n = parseInt(v, 10) || 0;
   kloCuoc = Math.max(1, Math.min(9999, n || 1));
+  kloAmPhat("cuoc");
   kloVe();
 }
 function kloChoi(loai, soDoan) {
@@ -5907,6 +5943,8 @@ function kloChoi(loai, soDoan) {
       (ba ? " · bộ ba, nhà cái ăn" : "") + ".";
   }
   st.linh_thach = Math.max(0, kloTien() + payout);
+  if (loai === "nha_cai") kloAmPhat("mo_bat");
+  kloAmPhat(thang ? "thang" : "thua");
   kloXucXacHtml = kloXucXacTu(d);
   kloKqHtml = '<span class="' + (thang ? "thang" : "thua") + '">' +
     (thang ? "THẮNG" : "THUA") + " " + (payout > 0 ? "+" : "") + payout + " linh thạch</span><br>" +
@@ -5930,6 +5968,98 @@ function kloAmDich() {
   if (!tiengBat || !kloAmBat) return null;
   if (typeof moKhoaTieng !== "function" || !moKhoaTieng()) return null;
   return loaTieng || (ctxTieng && ctxTieng.destination);
+}
+function kloAmCoThe() { return tiengBat && kloAmBat; }
+function kloAmUrl(ten) { return new URL(KLO_AM_DIR + ten, location.href).href; }
+function kloAmNapDS() {
+  if (kloAmDSHen) return kloAmDSHen;
+  kloAmDSHen = fetch(KLO_AM_DIR + "danh-sach.json", { cache: "no-store" })
+    .then(r => r.ok ? r.json() : {})
+    .catch(() => ({}))
+    .then(ds => { kloAmDS = ds || {}; return kloAmDS; });
+  return kloAmDSHen;
+}
+function kloAmKiem(ten) {
+  return kloAmNapDS().then(ds => !!ds[String(ten).replace(/\.mp3$/i, "")]);
+}
+function kloAmNapTruoc() {
+  kloAmNapDS();
+}
+function kloAmDatAm(el, den, ms, xong) {
+  if (!el) return;
+  if (el._kloHen) { clearInterval(el._kloHen); el._kloHen = null; }
+  const tu = Number.isFinite(el.volume) ? el.volume : 0;
+  const dich = Math.max(0, Math.min(1, den));
+  if (ms <= 0) { el.volume = dich; if (xong) xong(); return; }
+  const t0 = performance.now();
+  el._kloHen = setInterval(() => {
+    const p = Math.min(1, (performance.now() - t0) / ms);
+    el.volume = tu + (dich - tu) * p;
+    if (p >= 1) {
+      clearInterval(el._kloHen); el._kloHen = null;
+      if (xong) xong();
+    }
+  }, 30);
+}
+function kloAmDungNen(ms) {
+  const el = kloAmNenEl;
+  kloAmNenEl = null;
+  kloAmNenKhu = "";
+  if (!el) return;
+  kloAmDatAm(el, 0, ms || 600, () => {
+    try { el.pause(); el.removeAttribute("src"); el.load(); } catch (e) {}
+  });
+}
+function kloAmPhatNen(khu) {
+  const ten = KLO_AM_NEN[khu];
+  if (!ten || !kloAmCoThe()) return;
+  if (kloAmNenKhu === khu && kloAmNenEl && !kloAmNenEl.paused) return;
+  const cu = kloAmNenEl, cuKhu = kloAmNenKhu;
+  kloAmNenKhu = khu;
+  kloAmKiem(ten).then(co => {
+    if (kloAmNenKhu !== khu) return;
+    if (!co) {
+      if (cu) { kloAmNenEl = cu; kloAmDungNen(600); }
+      else kloAmNenKhu = "";
+      return;
+    }
+    const a = new Audio(kloAmUrl(ten) + "?v=1");
+    a.loop = true;
+    a.preload = "auto";
+    a.volume = 0;
+    a.addEventListener("error", () => {
+      if (kloAmNenEl === a) { kloAmNenEl = null; kloAmNenKhu = ""; }
+    }, { once: true });
+    kloAmNenEl = a;
+    const p = a.play();
+    const bat = () => {
+      kloAmDatAm(a, 0.30, 1000);
+      if (cu && cu !== a) kloAmDatAm(cu, 0, 1000, () => { try { cu.pause(); } catch (e) {} });
+    };
+    if (p && p.then) p.then(bat).catch(() => {
+      if (kloAmNenEl === a) { kloAmNenEl = null; kloAmNenKhu = ""; }
+      if (cu) { kloAmNenEl = cu; kloAmNenKhu = cuKhu; }
+    });
+    else bat();
+  });
+}
+function kloAmPhat(ten, duPhong) {
+  if (!kloAmCoThe()) return;
+  const file = KLO_AM_SFX[ten];
+  if (!file) { if (duPhong) duPhong(); return; }
+  if (duPhong && typeof moKhoaTieng === "function") moKhoaTieng();
+  kloAmKiem(file).then(co => {
+    if (!kloAmCoThe()) return;
+    if (!co) { if (duPhong) duPhong(); return; }
+    const a = new Audio(kloAmUrl(file) + "?v=1");
+    a.volume = 0.8;
+    const p = a.play();
+    if (p && p.catch) p.catch(() => { if (duPhong) duPhong(); });
+  });
+}
+function kloAmDongBo() {
+  if (!kloAmCoThe()) { kloAmDungNen(300); return; }
+  kloAmPhatNen(kloKhu);
 }
 function kloAmGuqin() {
   const dich = kloAmDich();
@@ -5967,15 +6097,15 @@ function kloAmChuong() {
 function kloBam(khu, act) {
   if (khu === "thanh_am") {
     if (act === "goi_tra") {
-      kloAmChuong();
+      kloAmPhat("goi_tra", kloAmChuong);
       kloNoiDung("Tiểu nhị bưng lên một chén trà nóng. Hơi nước tan vào ánh đèn.");
     } else if (act === "ca_mua") {
       kloBatCanh();
-      kloAmGuqin();
+      kloAmPhat("ca_mua", kloAmGuqin);
       kloNoiDung("Đèn lồng hạ thấp. Tiếng cổ cầm nổi lên, cánh hoa rơi chậm.");
     } else if (act === "thuong_hoa") {
       kloBatCanh();
-      kloAmChuong();
+      kloAmPhat("thuong_hoa", kloAmChuong);
       kloNoiDung("Gió đêm đưa cánh hoa qua lan can. Không ai nói gì thêm.");
     } else if (act === "am") {
       kloBamAm();
@@ -5999,6 +6129,7 @@ function kloBamAm() {
   kloNoiDung(kloAmBat ? "Đã bật âm thanh." : "Đã tắt âm thanh.");
   const b = $("#kloAmNut");
   if (b) b.textContent = kloAmBat ? "🔊" : "🔇";
+  kloAmDongBo();
 }
 function kloAnUi() {
   const e = $("#phanThuongAn");
@@ -6008,6 +6139,7 @@ function kloAnUi() {
 function kloTang(ma) {
   const r = Engine.klo_tang(st, kloNpcMa, ma);
   if (!r.ok) { kloNoiDung(r.loi); return; }
+  kloAmPhat(ma === "dem_rieng" ? "dem_rieng" : "doi_am");
   let msg = r.npc.ten + " +" + r.them + " thiện cảm — " + r.diem + "/100 (" + r.bac.ten + ").";
   if (ma === "dem_rieng") {
     msg += " Đêm riêng tốn 1 Hồng Đức Nguyên Bảo.";
@@ -6050,6 +6182,7 @@ function ptAnMo() {
   if (!Engine.klo_npc(kloNpcMa)) kloNpcMa = (Engine.KLO_NPC[0] || {}).ma || "";
   kloSheetMo = false;
   kloNenKhu = "";
+  kloAmNapTruoc();
   $("#phanThuongAn").classList.remove("klo-an-ui");
   $("#phanThuongAn").classList.add("on");
   kloNoiDung(kloKhuHienTai().mo_ta);
@@ -6061,6 +6194,7 @@ function ptAnDong() {
   if (e) { e.classList.remove("on"); e.classList.remove("klo-an-ui"); }
   kloSheetMo = false;
   kloNenKhu = "";
+  kloAmDungNen(800);
   kloDongDem();
 }
 gan("#moPhanThuongAn", "onclick", ptAnMo);

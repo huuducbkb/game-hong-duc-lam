@@ -6,6 +6,15 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-23 · Xưởng âm Khoái Lạc Oa + nối 2 lớp âm thanh vào game
+- **Mục mới:** `docs/xuong-am/khoai-lac-oa.html` (link từ Xưởng âm thanh), gồm 3 prompt nền 30s loop, 12 prompt SFX, 9 câu thoại TTS chia 4 nhóm giọng; mỗi slot có `<audio controls>`, badge **Đã có / Chưa có**, **Copy prompt**, ô chọn file và nút gửi.
+- **Token/up file:** dùng chung `hdttl_gh_token` + `docs/assets/xuong-gui.js`; gửi trực tiếp `docs/assets/klo-am/<file>` bằng GitHub Contents API, sau đó cập nhật `docs/assets/klo-am/danh-sach.json`. Không tạo file giả; file chưa có thì badge Chưa có.
+- **Game:** `docs/game/play.html` thêm `KLO_AM_NEN` + `KLO_AM_SFX`, `kloAmPhatNen()` crossfade ~1s, `kloAmPhat()` SFX, `kloAmDatAm()` fade, `kloAmDongBo()` đồng bộ nút loa; nền 30%, SFX 80%; đọc `danh-sach.json` trước khi phát nên file thiếu không tạo 404 audio; fallback Web Audio cũ hoặc im lặng.
+- **Nối hành động:** rớt trà/ca múa/thưởng hoa, đặt cược/lắc bát/mở bát/thắng/thua, xòe quạt/đổi giai nhân/đối ẩm/tặng quà/đêm riêng.
+- **Playwright 390×844:** `tai-lieu/kiem-chung-klo-am/` 3 ảnh; 15 thẻ, 15 prompt, 4 nhóm TTS, 0 pageerror; crossfade đo được, mute dừng nền, fallback không lỗi audio.
+- **Kiểm:** engine **359/0**; API (sau khi cập nhật bàn giao) **697/0**; `kiem_prompt_anh` SACH; `dong_bo_du_lieu --check` khớp.
+- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+
 ## 2026-12-22 · Khung thoại Khoái Lạc Oa chuyển sang kính mờ trong suốt
 - **Khung thoại:** `.klo-thoai` nền `rgba(20,12,10,.38)`, `backdrop-filter:blur(8px)`, viền `rgba(255,220,175,.24)`, shadow `0 8px 24px rgba(0,0,0,.35)`, bo 22px, `padding:12px 14px`; bỏ `min-height:164px`, đặt `min-height:0;max-height:240px` để không còn khoảng trống dưới hàng nút.
 - **Chữ:** `#f7efe2` + `text-shadow:0 1px 4px rgba(0,0,0,.85)`.

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Khoái Lạc Oa 🔞 — Xưởng âm thanh</title>
+<style>
+:root{--bg:#111a2b;--card:#182337;--ink:#e8e6df;--muted:#93a0b8;--gold:#ffd98a;--jade:#6fe0c0;--line:#2b3b57;--warn:#ffb98a}
+*{box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);margin:0 auto;padding:18px;max-width:760px;line-height:1.55;-webkit-text-size-adjust:100%}
+h1{font-size:20px;color:var(--gold);margin:6px 0 2px}h2{font-size:16px;color:var(--jade);margin:30px 0 6px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:7px}h3{font-size:14px;color:var(--gold);margin:18px 0 4px}p,li{font-size:13.5px;color:#cbd4e4}.muted{color:var(--muted)}code{background:#0a1220;padding:1px 6px;border-radius:4px;color:var(--jade);font-size:12px}a{color:var(--jade)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.mota{font-size:12.5px;color:var(--muted);margin:4px 0 10px}.ok{color:#7fe0a8}.warn{color:var(--warn)}
+.klo-am{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;margin:12px 0;border-left:3px solid var(--jade)}.klo-am.done{border-left-color:#2f8f5a}.klo-am header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}.so{font-size:11px;color:#3a2600;background:var(--gold);padding:2px 7px;border-radius:99px;font-weight:700}.badge{font-size:11px;padding:2px 8px;border-radius:99px}.badge.chac{background:#12351f;color:#7fe0a8}.badge.thieu{background:#2a150d;color:var(--warn)}
+textarea{width:100%;font-size:12.5px;line-height:1.5;background:#0a1220;color:#dfe7f5;border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical;font-family:ui-monospace,Menlo,monospace}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}button{font:inherit;font-size:12.5px;padding:7px 12px;border-radius:8px;cursor:pointer;background:#1d2c44;color:var(--ink);border:1px solid var(--line)}button:active{transform:translateY(1px)}button:disabled{opacity:.45;cursor:not-allowed}button.phu{background:transparent}.cp{background:#243a2c;border-color:#2f6b4f;color:#a9f0c4}.nghe audio{width:100%;margin-top:6px}.chua{font-size:12.5px;color:var(--muted)}
+.tha-am{display:flex;flex-direction:column;align-items:center;gap:4px;background:#0a1220;border:1px dashed #3d5170;border-radius:10px;padding:18px 12px;cursor:pointer;text-align:center;margin-top:4px}.tha-am:active{background:#0d1826}.tha-am input[type=file]{display:none}.tha-am-icon{font-size:24px;line-height:1}.tha-am-chu{font-size:13px;color:#cbd4e4}.tha-am-chu small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}.tha-am.co-file{border-color:var(--jade);border-style:solid;background:#0d1f1a}.gui-tt{font-size:12.5px;margin-top:8px;min-height:1em}
+.gh{background:#0e1726;border:1px solid #31456a;border-radius:10px;padding:12px 14px;margin:12px 0}.gh input{width:100%;font-size:12.5px;background:#0a1220;color:#dfe7f5;border:1px solid var(--line);border-radius:8px;padding:9px;margin:6px 0}.gh-tt{font-size:12.5px;margin-top:6px}
+.linkbar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.linkbar a{font-size:12px;background:#0e1726;border:1px solid var(--line);border-radius:99px;padding:4px 10px;text-decoration:none;color:#9fb2cf}
+.tts{background:#0d1626;border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}.tts h4{margin:0 0 2px;color:var(--gold);font-size:14px}.tts .dir{font-size:12px;color:var(--muted);margin-bottom:8px}.tts-line{display:flex;gap:8px;align-items:flex-start;border-top:1px solid var(--line);padding:8px 0;font-size:13px}.tts-line:first-of-type{border-top:0}.tts-line span{flex:1}.tts-line button{font-size:11px;padding:4px 8px;flex:0 0 auto}
+footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+@media(max-width:520px){body{padding:14px}.klo-am{padding:11px}}
+</style>
+</head>
+<body>
+<p><a href="index.html">← Xưởng âm thanh</a></p>
+<h1>Khoái Lạc Oa 🔞 — Xưởng âm thanh</h1>
+<p class="muted">Âm nền 30 giây, SFX ngắn và bảng thoại TTS cho 3 khu trong game. File nằm ở <code>docs/assets/klo-am/</code>; file chưa có thì game im lặng hoặc dùng Web Audio cũ, không lỗi console.</p>
+<div class="linkbar"><a href="../game/play.html">🎮 Chơi game</a><a href="../xuong/index.html">🖼 Xưởng ảnh</a><a href="../xuong-video/index.html">🎬 Xưởng video</a><a href="index.html">🎵 Xưởng âm thanh</a></div>
+<div class="card"><b>3 nền 30s · 12 SFX · 9 câu TTS</b><p class="muted">Nền phát loop ở âm lượng 30%; SFX 80%; nút loa trong game tắt/bật cả hai lớp. Nền chuyển khu crossfade ~1 giây.</p></div>
+<div class="gh"><b>🔑 Kết nối GitHub để úp file</b><p class="muted">Dùng chung token <code>hdttl_gh_token</code> với Xưởng ảnh / Xưởng âm thanh / Xưởng video. Token chỉ lưu trong trình duyệt này.</p><input type="password" id="gh-token" placeholder="Dán GitHub token (Contents: Read and write)"><div class="row"><button type="button" id="gh-luu">Lưu token</button><button type="button" class="phu" id="gh-quen">Quên token</button></div><div class="gh-tt" id="gh-tt"></div></div>
+<h2>Nền 30 giây <span class="muted" style="font-size:11.5px">3 file · loop · 30%</span></h2>
+<article class="klo-am" data-klo-file="klo_am_taq_nen.mp3" data-klo-loai="nen">
+  <header><span class="so">NỀN 1</span><b>Thanh Âm quán 🫖</b><span class="badge thieu" data-klo-badge>⬜ Chưa có</span></header>
+  <p class="mota">30 giây · seamless loop · âm lượng 30%</p>
+  <textarea readonly class="prompt" id="p-klo-am-taq-nen">30-second seamless loop ambient soundtrack of an ancient East Asian tea-and-music pavilion at night. Soft slow pentatonic pipa and guqin melody playing gently in the foreground, subtle warm pouring tea sound around 8s, faint distant female classical humming vocalise blending with the strings around 15s, soft background murmur of quiet tea-house guests and occasional light wooden footsteps, light breeze rustling bamboo curtains. Calm, serene, refined nocturnal atmosphere, smooth transitions, loopable ending, no modern drums or sharp hits.</textarea>
+  <div class="row"><button type="button" class="cp" onclick="cpText('p-klo-am-taq-nen', this)">📋 Copy prompt</button></div>
+  <div class="nghe"><audio controls playsinline preload="none" data-klo-audio hidden></audio>
+    <div class="chua" data-klo-chua>⬜ Chưa có file — game sẽ im lặng / dùng Web Audio cũ.</div></div>
+  <div class="up" data-klo-up>
+    <label class="tha-am"><input type="file" data-klo-input accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac">
+      <span class="tha-am-icon">📤</span><span class="tha-am-chu">Chạm để chọn file<small>.mp3 / .ogg / .wav · tối đa 25 MB</small></span></label>
+    <div class="row"><button type="button" class="gui-kt" data-klo-gui disabled>📤 Gửi file này</button>
+      <button type="button" class="phu" data-klo-kiem>🔄 Kiểm tra</button></div>
+    <div class="gui-tt" data-klo-tt></div>
+  </div>
+</article><article class="klo-am" data-klo-file="klo_am_dp_nen.mp3" data-klo-loai="nen">
+  <header><span class="so">NỀN 2</span><b>Đổ phường 🎲</b><span class="badge thieu" data-klo-badge>⬜ Chưa có</span></header>
+  <p class="mota">30 giây · seamless loop · âm lượng 30%</p>
+  <textarea readonly class="prompt" id="p-klo-am-dp-nen">30-second seamless loop ambient soundscape inside a lively underground ancient East Asian wooden gambling hall at night. Continuous muffled crowd chatter and excited whispered betting murmur, creaking wooden chairs and distant clinking ceramic cups, brass coins and jade chips occasionally clattering on felt tables, a brief tense rattle of ivory dice in a lacquer bowl around 12s followed by a muted low reaction murmur and subtle distant drum pulse keeping steady suspense. Immersive, tense, atmospheric, smooth loopable tail, no modern instruments.</textarea>
+  <div class="row"><button type="button" class="cp" onclick="cpText('p-klo-am-dp-nen', this)">📋 Copy prompt</button></div>
+  <div class="nghe"><audio controls playsinline preload="none" data-klo-audio hidden></audio>
+    <div class="chua" data-klo-chua>⬜ Chưa có file — game sẽ im lặng / dùng Web Audio cũ.</div></div>
+  <div class="up" data-klo-up>
+    <label class="tha-am"><input type="file" data-klo-input accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac">
+      <span class="tha-am-icon">📤</span><span class="tha-am-chu">Chạm để chọn file<small>.mp3 / .ogg / .wav · tối đa 25 MB</small></span></label>
+    <div class="row"><button type="button" class="gui-kt" data-klo-gui disabled>📤 Gửi file này</button>
+      <button type="button" class="phu" data-klo-kiem>🔄 Kiểm tra</button></div>
+    <div class="gui-tt" data-klo-tt></div>
+  </div>
+</article><article class="klo-am" data-klo-file="klo_am_dhv_nen.mp3" data-klo-loai="nen">
+  <header><span class="so">NỀN 3</span><b>Di Hồng Viện 👩🏻‍❤️‍💋‍👩🏼</b><span class="badge thieu" data-klo-badge>⬜ Chưa có</span></header>
+  <p class="mota">30 giây · seamless loop · âm lượng 30%</p>
+  <textarea readonly class="prompt" id="p-klo-am-dhv-nen">30-second seamless loop ambient soundtrack of a luxurious lantern-lit ancient East Asian pleasure pavilion corridor at night. Slow warm sensual low xiao bamboo flute and softly plucked pipa melody, very subtle distant whispering and faint soft female giggles behind sheer silk curtains, gentle rustling silk drapes in the night breeze, delicate faraway wind chime sparkle around 18s, and a soft porcelain wine-cup clink around 22s. Intimate, dreamy, alluring yet tasteful classical mood, smooth seamless loopable fade, no heavy percussion.</textarea>
+  <div class="row"><button type="button" class="cp" onclick="cpText('p-klo-am-dhv-nen', this)">📋 Copy prompt</button></div>
+  <div class="nghe"><audio controls playsinline preload="none" data-klo-audio hidden></audio>
+    <div class="chua" data-klo-chua>⬜ Chưa có file — game sẽ im lặng / dùng Web Audio cũ.</div></div>
+  <div class="up" data-klo-up>
+    <label class="tha-am"><input type="file" data-klo-input accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac">
+      <span class="tha-am-icon">📤</span><span class="tha-am-chu">Chạm để chọn file<small>.mp3 / .ogg / .wav · tối đa 25 MB</small></span></label>
+    <div class="row"><button type="button" class="gui-kt" data-klo-gui disabled>📤 Gửi file này</button>
+      <button type="button" class="phu" data-klo-kiem>🔄 Kiểm tra</button></div>
+    <div class="gui-tt" data-klo-tt></div>
+  </div>
+</article><h2>SFX ngắn <span class="muted" style="font-size:11.5px">12 file · 80%</span></h2><h3>Thanh Âm quán 🫖</h3><article class="klo-am" data-klo-file="klo_am_taq_rot_tra.mp3" data-klo-loai="sfx">
+  <header><span class="so">SFX 1</span><b>Rót trà</b><span class="badge thieu" data-klo-badge>⬜ Chưa có</span></header>
+  <p class="mota">SFX ngắn · phát một lần</p>
+  <textarea readonly class="prompt" id="p-klo-am-taq-rot-tra">Short close-up SFX of hot tea pouring into a small porcelain teacup, gentle steady liquid stream, soft ceramic resonance, subtle steam hiss, ancient East Asian tea pavilion, no music, no voice, 2–3 seconds.</textarea>
+  <div class="row"><button type="button" class="cp" onclick="cpText('p-klo-am-taq-rot-tra', this)">📋 Copy prompt</button></div>
+  <div class="nghe"><audio controls playsinline preload="none" data-klo-audio hidden></audio>
+    <div class="chua" data-klo-chua>⬜ Chưa có file — game sẽ im lặng / dùng Web Audio cũ.</div></div>
+  <div class="up" data-klo-up>
+    <label class="tha-am"><input type="file" data-klo-input accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac">
+      <span class="tha-am-icon">📤</span><span class="tha-am-chu">Chạm để chọn file<small>.mp3 / .ogg / .wav · tối đa 25 MB</small></span></label>
+    <div class="row"><button type="button" class="gui-kt" data-klo-gui disabled>📤 Gửi file này</button>
+      <button type="button" class="phu" data-klo-kiem>🔄 Kiểm tra</button></div>
+    <div class="gui-tt" data-klo-tt></div>
+  </div>
+</article><article class="klo-am" data-klo-file="klo_am_taq_ca_mua.mp3" data-klo-loai="sfx">
+  <header><span class="so">SFX 2</span><b>Ca múa</b><span class="badge thieu" data-klo-badge>⬜ Chưa có</span></header>
+  <p class="mota">SFX ngắn · phát một lần</p>
+  <textarea readonly class="prompt" id="p-klo-am-taq-ca-mua">Short performance SFX: a delicate pipa phrase, a soft female wordless hum, and a few quiet respectful claps in an ancient tea pavilion, warm wooden acoustics, no modern instruments, 3–5 seconds.</textarea>
+  <div class="row"><button type="button" class="cp" onclick="cpText('p-klo-am-taq-ca-mua', this)">📋 Copy prompt</button></div>
+  <div class="nghe"><audio controls playsinline preload="none" data-klo-audio hidden></audio>
+    <div class="chua" data-klo-chua>⬜ Chưa có file — game sẽ im lặng / dùng Web Audio cũ.</div></div>
+  <div class="up" data-klo-up>
+    <label class="tha-am"><input type="file" data-klo-input accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac">
+      <span class="tha-am-icon">📤</span><span class="tha-am-chu">Chạm để chọn file<small>.mp3 / .ogg / .wav · tối đa 25 MB</small></span></label>
+    <div class="row"><button type="button" class="gui-kt" data-klo-gui disabled>📤 Gửi file này</button>
+      <button type="button" class="phu" data-klo-kiem>🔄 Kiểm tra</button></div>
+    <div class="gui-tt" data-klo-tt></div>
+  </div>
+</article><article class="klo-am" data-klo-file="klo_am_taq_thuong_hoa.mp3" data-klo-loai="sfx">
+  <header><span class="so">SFX 3</span><b>Thưởng hoa</b><span class="badge thieu" data-klo-badge>⬜ Chưa có</span></header>
+  <p class="mota">SFX ngắn · phát một lần</p>
+  <textarea readonly class="prompt" id="p-klo-am-taq-thuong-hoa">Short SFX of a small jade wind chime ringing softly with a light night breeze and faint rustling flower petals, refined ancient East Asian atmosphere, no music, no voice, 2–4 seconds.</textarea>
+  <div class="row"><button type="button" class="cp" onclick="cpText('p-klo-am-taq-thuong-hoa', this)">📋 Copy prompt</button></div>
+  <div class="nghe"><audio controls playsinline preload="none" data-klo-audio hidden></audio>
+    <div class="chua" data-klo-chua>⬜ Chưa có file — game sẽ im lặng / dùng Web Audio cũ.</div></div>
+  <div class="up" data-klo-up>
+    <label class="tha-am"><input type="file" data-klo-input accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac">
+      <span class="tha-am-icon">📤</span><span class="tha-am-chu">Chạm để chọn file<small>.mp3 / .ogg / .wav · tối đa 25 MB</small></span></label>
+    <div class="row"><button type="button" class="gui-kt" data-klo-gui disabled>📤 Gửi file này</button>
+      <button type="button" class="phu" data-klo-kiem>🔄 Kiểm tra</button></div>
+    <div class="gui-tt" data-klo-tt></div>
+  </div>
+</article><h3>Đổ phường 🎲</h3><article class="klo-am" data-klo-file="klo_am_dp_cuoc.mp3" data-klo-loai="sfx">
+  <header><span class="so">SFX 1</span><b>Đặt cược</b><span class="badge thieu" data-klo-badge>⬜ Chưa có</span></header>
+  <p class="mota">SFX ngắn · phát một lần</p>
+  <textarea readonly class="prompt" id="p-klo-am-dp-cuoc">Short SFX of brass coins and jade chips being placed and lightly stacked on a felt gambling table, a few ceramic clicks, muffled underground hall, no voice, 1–2 seconds.</textarea>
+  <div class="row"><button type="button" class="cp" onclick="cpText('p-klo-am-dp-cuoc', this)">📋 Copy prompt</button></div>
+  <div class="nghe"><audio controls playsinline preload="none" data-klo-audio hidden></audio>
+    <div class="chua" data-klo-chua>⬜ Chưa có file — game sẽ im lặng / dùng Web Audio cũ.</div></div>
+  <div class="up" data-klo-up>
+    <label class="tha-am"><input type="file" data-klo-input accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac">
+      <span class="tha-am-icon">📤</span><span class="tha-am-chu">Chạm để chọn file<small>.mp3 / .ogg / .wav · tối đa 25 MB</small></span></label>
+    <div class="row"><button type="button" class="gui-kt" data-klo-gui disabled>📤 Gửi file này</button>
+      <button type="button" class="phu" data-klo-kiem>🔄 Kiểm tra</button></div>
+    <div class="gui-tt" data-klo-tt></div>
+  </div>
+</article><article class="klo-am" data-klo-file="klo_am_dp_lac_bat.mp3" data-klo-loai="sfx">
+  <header><span class="so">SFX 2</span><b>Lắc bát</b><span class="badge thieu" data-klo-badge>⬜ Chưa có</span></header>
+  <p class="mota">SFX ngắn · phát một lần</p>
+  <textarea readonly class="prompt" id="p-klo-am-dp-lac-bat">Short SFX of ivory dice rattling inside a lacquered porcelain bowl, quick shake and a firm wooden table tap, tense gambling hall, no voice, 2–3 seconds.</textarea>
+  <div class="row"><button type="button" class="cp" onclick="cpText('p-klo-am-dp-lac-bat', this)">📋 Copy prompt</button></div>
+  <div class="nghe"><audio controls playsinline preload="none" data-klo-audio hidden></audio>
+    <div class="chua" data-klo-chua>⬜ Chưa có file — game sẽ im lặng / dùng Web Audio cũ.</div></div>
+  <div class="up" data-klo-up>
+    <label class="tha-am"><input type="file" data-klo-input accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac">
+      <span class="tha-am-icon">📤</span><span class="tha-am-chu">Chạm để chọn file<small>.mp3 / .ogg / .wav · tối đa 25 MB</small></span></label>
+    <div class="row"><button type="button" class="gui-kt" data-klo-gui disabled>📤 Gửi file này</button>
+      <button type="button" class="phu" data-klo-kiem>🔄 Kiểm tra</button></div>
+    <div class="gui-tt" data-klo-tt></div>
+  </div>
+</article><article class="klo-am" data-klo-file="klo_am_dp_thang.mp3" data-klo-loai="sfx">
+  <header><span class="so">SFX 3</span><b>Thắng</b><span class="badge thieu" data-klo-badge>⬜ Chưa có</span></header>
+  <p class="mota">SFX ngắn · phát một lần</p>
+  <textarea readonly class="prompt" id="p-klo-am-dp-thang">Short win SFX: a small cascade of brass coins, a bright hand gong, and a brief restrained cheer from a crowd in an ancient gambling hall, 2–3 seconds.</textarea>
+  <div class="row"><button type="button" class="cp" onclick="cpText('p-klo-am-dp-thang', this)">📋 Copy prompt</button></div>
+  <div class="nghe"><audio controls playsinline preload="none" data-klo-audio hidden></audio>
+    <div class="chua" data-klo-chua>⬜ Chưa có file — game sẽ im lặng / dùng Web Audio cũ.</div></div>
+  <div class="up" data-klo-up>
+    <label class="tha-am"><input type="file" data-klo-input accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac">
+      <span class="tha-am-icon">📤</span><span class="tha-am-chu">Chạm để chọn file<small>.mp3 / .ogg / .wav · tối đa 25 MB</small></span></label>
+    <div class="row"><button type="button" class="gui-kt" data-klo-gui disabled>📤 Gửi file này</button>
+      <button type="button" class="phu" data-klo-kiem>🔄 Kiểm tra</button></div>
+    <div class="gui-tt" data-klo-tt></div>
+  </div>
+</article><article class="klo-am" data-klo-file="klo_am_dp_thua.mp3" data-klo-loai="sfx">
+  <header><span class="so">SFX 4</span><b>Thua</b><span class="badge thieu" data-klo-badge>⬜ Chưa có</span></header>
+  <p class="mota">SFX ngắn · phát một lần</p>
+  <textarea readonly class="prompt" id="p-klo-am-dp-thua">Short loss SFX: a low wooden drum thud followed by disappointed crowd sighs and a few coins settling, ancient underground gambling hall, no music, 2–3 seconds.</textarea>
+  <div class="row"><button type="button" class="cp" onclick="cpText('p-klo-am-dp-thua', this)">📋 Copy prompt</button></div>
+  <div class="nghe"><audio controls playsinline preload="none" data-klo-audio hidden></audio>
+    <div class="chua" data-klo-chua>⬜ Chưa có file — game sẽ im lặng / dùng Web Audio cũ.</div></div>
+  <div class="up" data-klo-up>
+    <label class="tha-am"><input type="file" data-klo-input accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac">
+      <span class="tha-am-icon">📤</span><span class="tha-am-chu">Chạm để chọn file<small>.mp3 / .ogg / .wav · tối đa 25 MB</small></span></label>
+    <div class="row"><button type="button" class="gui-kt" data-klo-gui disabled>📤 Gửi file này</button>
+      <button type="button" class="phu" data-klo-kiem>🔄 Kiểm tra</button></div>
+    <div class="gui-tt" data-klo-tt></div>
+  </div>
+</article><article class="klo-am" data-klo-file="klo_am_dp_mo_bat.mp3" data-klo-loai="sfx">
+  <header><span class="so">SFX 5</span><b>Mở bát</b><span class="badge thieu" data-klo-badge>⬜ Chưa có</span></header>
+  <p class="mota">SFX ngắn · phát một lần</p>
+  <textarea readonly class="prompt" id="p-klo-am-dp-mo-bat">Short SFX of a male croupier calling to open the bowl, a lacquer lid lifted, dice settling on the table, close and dry, ancient gambling hall, 2–3 seconds.</textarea>
+  <div class="row"><button type="button" class="cp" onclick="cpText('p-klo-am-dp-mo-bat', this)">📋 Copy prompt</button></div>
+  <div class="nghe"><audio controls playsinline preload="none" data-klo-audio hidden></audio>
+    <div class="chua" data-klo-chua>⬜ Chưa có file — game sẽ im lặng / dùng Web Audio cũ.</div></div>
+  <div class="up" data-klo-up>
+    <label class="tha-am"><input type="file" data-klo-input accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac">
+      <span class="tha-am-icon">📤</span><span class="tha-am-chu">Chạm để chọn file<small>.mp3 / .ogg / .wav · tối đa 25 MB</small></span></label>
+    <div class="row"><button type="button" class="gui-kt" data-klo-gui disabled>📤 Gửi file này</button>
+      <button type="button" class="phu" data-klo-kiem>🔄 Kiểm tra</button></div>
+    <div class="gui-tt" data-klo-tt></div>
+  </div>
+</article><h3>Di Hồng Viện 👩🏻‍❤️‍💋‍👩🏼</h3><article class="klo-am" data-klo-file="klo_am_dhv_quat.mp3" data-klo-loai="sfx">
+  <header><span class="so">SFX 1</span><b>Xòe quạt</b><span class="badge thieu" data-klo-badge>⬜ Chưa có</span></header>
+  <p class="mota">SFX ngắn · phát một lần</p>
+  <textarea readonly class="prompt" id="p-klo-am-dhv-quat">Short SFX of a silk folding fan snapping open with a smooth swish and soft fabric flutter, intimate lantern-lit pavilion, no voice, 1–2 seconds.</textarea>
+  <div class="row"><button type="button" class="cp" onclick="cpText('p-klo-am-dhv-quat', this)">📋 Copy prompt</button></div>
+  <div class="nghe"><audio controls playsinline preload="none" data-klo-audio hidden></audio>
+    <div class="chua" data-klo-chua>⬜ Chưa có file — game sẽ im lặng / dùng Web Audio cũ.</div></div>
+  <div class="up" data-klo-up>
+    <label class="tha-am"><input type="file" data-klo-input accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac">
+      <span class="tha-am-icon">📤</span><span class="tha-am-chu">Chạm để chọn file<small>.mp3 / .ogg / .wav · tối đa 25 MB</small></span></label>
+    <div class="row"><button type="button" class="gui-kt" data-klo-gui disabled>📤 Gửi file này</button>
+      <button type="button" class="phu" data-klo-kiem>🔄 Kiểm tra</button></div>
+    <div class="gui-tt" data-klo-tt></div>
+  </div>
+</article><article class="klo-am" data-klo-file="klo_am_dhv_doi_am.mp3" data-klo-loai="sfx">
+  <header><span class="so">SFX 2</span><b>Đối ẩm</b><span class="badge thieu" data-klo-badge>⬜ Chưa có</span></header>
+  <p class="mota">SFX ngắn · phát một lần</p>
+  <textarea readonly class="prompt" id="p-klo-am-dhv-doi-am">Short SFX of two porcelain wine cups gently clinking, a soft female laugh, silk sleeve rustle, intimate ancient pavilion, no music, 2–3 seconds.</textarea>
+  <div class="row"><button type="button" class="cp" onclick="cpText('p-klo-am-dhv-doi-am', this)">📋 Copy prompt</button></div>
+  <div class="nghe"><audio controls playsinline preload="none" data-klo-audio hidden></audio>
+    <div class="chua" data-klo-chua>⬜ Chưa có file — game sẽ im lặng / dùng Web Audio cũ.</div></div>
+  <div class="up" data-klo-up>
+    <label class="tha-am"><input type="file" data-klo-input accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac">
+      <span class="tha-am-icon">📤</span><span class="tha-am-chu">Chạm để chọn file<small>.mp3 / .ogg / .wav · tối đa 25 MB</small></span></label>
+    <div class="row"><button type="button" class="gui-kt" data-klo-gui disabled>📤 Gửi file này</button>
+      <button type="button" class="phu" data-klo-kiem>🔄 Kiểm tra</button></div>
+    <div class="gui-tt" data-klo-tt></div>
+  </div>
+</article><article class="klo-am" data-klo-file="klo_am_dhv_tang_qua.mp3" data-klo-loai="sfx">
+  <header><span class="so">SFX 3</span><b>Tặng quà</b><span class="badge thieu" data-klo-badge>⬜ Chưa có</span></header>
+  <p class="mota">SFX ngắn · phát một lần</p>
+  <textarea readonly class="prompt" id="p-klo-am-dhv-tang-qua">Short SFX of a jade pendant and silk ribbon being presented, tiny jade chime, soft fabric movement, romantic ancient pavilion, no voice, 2–3 seconds.</textarea>
+  <div class="row"><button type="button" class="cp" onclick="cpText('p-klo-am-dhv-tang-qua', this)">📋 Copy prompt</button></div>
+  <div class="nghe"><audio controls playsinline preload="none" data-klo-audio hidden></audio>
+    <div class="chua" data-klo-chua>⬜ Chưa có file — game sẽ im lặng / dùng Web Audio cũ.</div></div>
+  <div class="up" data-klo-up>
+    <label class="tha-am"><input type="file" data-klo-input accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac">
+      <span class="tha-am-icon">📤</span><span class="tha-am-chu">Chạm để chọn file<small>.mp3 / .ogg / .wav · tối đa 25 MB</small></span></label>
+    <div class="row"><button type="button" class="gui-kt" data-klo-gui disabled>📤 Gửi file này</button>
+      <button type="button" class="phu" data-klo-kiem>🔄 Kiểm tra</button></div>
+    <div class="gui-tt" data-klo-tt></div>
+  </div>
+</article><article class="klo-am" data-klo-file="klo_am_dhv_dem_rieng.mp3" data-klo-loai="sfx">
+  <header><span class="so">SFX 4</span><b>Đêm riêng</b><span class="badge thieu" data-klo-badge>⬜ Chưa có</span></header>
+  <p class="mota">SFX ngắn · phát một lần</p>
+  <textarea readonly class="prompt" id="p-klo-am-dhv-dem-rieng">Short intimate SFX of sheer silk curtains closing, a soft relaxed breath, a distant low xiao flute fading away, ancient pleasure pavilion at night, tasteful, no voice, 4–6 seconds.</textarea>
+  <div class="row"><button type="button" class="cp" onclick="cpText('p-klo-am-dhv-dem-rieng', this)">📋 Copy prompt</button></div>
+  <div class="nghe"><audio controls playsinline preload="none" data-klo-audio hidden></audio>
+    <div class="chua" data-klo-chua>⬜ Chưa có file — game sẽ im lặng / dùng Web Audio cũ.</div></div>
+  <div class="up" data-klo-up>
+    <label class="tha-am"><input type="file" data-klo-input accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac">
+      <span class="tha-am-icon">📤</span><span class="tha-am-chu">Chạm để chọn file<small>.mp3 / .ogg / .wav · tối đa 25 MB</small></span></label>
+    <div class="row"><button type="button" class="gui-kt" data-klo-gui disabled>📤 Gửi file này</button>
+      <button type="button" class="phu" data-klo-kiem>🔄 Kiểm tra</button></div>
+    <div class="gui-tt" data-klo-tt></div>
+  </div>
+</article><h2>Thoại TTS <span class="muted" style="font-size:11.5px">9 câu · copy để tạo</span></h2><p class="muted">Chưa có file TTS trong repo. Sao chép câu + hướng giọng, tạo bằng công cụ TTS, rồi úp vào đúng slot nếu muốn game phát. Hiện game chỉ dùng nền + SFX; TTS là bảng để sản xuất.</p><div class="tts"><h4>Đổ phường — nam trầm, dứt khoát</h4><div class="dir">Nam trầm, chậm, dứt khoát, có uy lực của người giữ sới.</div><div class="tts-line"><span>Đặt cửa đi chư vị! Một bát định thắng thua!</span><button type="button" data-chu="Đặt cửa đi chư vị! Một bát định thắng thua!" onclick="cpChu(this,this.dataset.chu)">📋 Copy</button></div><div class="tts-line"><span>Khoan đặt! Mở bát!</span><button type="button" data-chu="Khoan đặt! Mở bát!" onclick="cpChu(this,this.dataset.chu)">📋 Copy</button></div><div class="tts-line"><span>Trời ơi — bộ ba! Hôm nay sới này gặp cao nhân rồi!</span><button type="button" data-chu="Trời ơi — bộ ba! Hôm nay sới này gặp cao nhân rồi!" onclick="cpChu(this,this.dataset.chu)">📋 Copy</button></div><div class="row"><button type="button" class="cp" data-chu="Nam trầm, chậm, dứt khoát, có uy lực của người giữ sới.
+Đặt cửa đi chư vị! Một bát định thắng thua!
+Khoan đặt! Mở bát!
+Trời ơi — bộ ba! Hôm nay sới này gặp cao nhân rồi!" onclick="cpChu(this,this.dataset.chu)">📋 Copy cả nhóm</button></div></div><div class="tts"><h4>Di Hồng Viện — dịu dàng</h4><div class="dir">Nữ 18–20, giọng dịu dàng, mềm, hơi ngân ở cuối câu.</div><div class="tts-line"><span>Công tử đường xa ghé lại, vào đây uống chén rượu ấm đi.</span><button type="button" data-chu="Công tử đường xa ghé lại, vào đây uống chén rượu ấm đi." onclick="cpChu(this,this.dataset.chu)">📋 Copy</button></div><div class="tts-line"><span>Đêm nay gió lạnh, chàng ngồi gần hơn một chút nhé.</span><button type="button" data-chu="Đêm nay gió lạnh, chàng ngồi gần hơn một chút nhé." onclick="cpChu(this,this.dataset.chu)">📋 Copy</button></div><div class="tts-line"><span>Thiếp pha trà sẵn rồi, đợi mãi mới thấy bóng người.</span><button type="button" data-chu="Thiếp pha trà sẵn rồi, đợi mãi mới thấy bóng người." onclick="cpChu(this,this.dataset.chu)">📋 Copy</button></div><div class="row"><button type="button" class="cp" data-chu="Nữ 18–20, giọng dịu dàng, mềm, hơi ngân ở cuối câu.
+Công tử đường xa ghé lại, vào đây uống chén rượu ấm đi.
+Đêm nay gió lạnh, chàng ngồi gần hơn một chút nhé.
+Thiếp pha trà sẵn rồi, đợi mãi mới thấy bóng người." onclick="cpChu(this,this.dataset.chu)">📋 Copy cả nhóm</button></div></div><div class="tts"><h4>Di Hồng Viện — sắc sảo, trêu ghẹo</h4><div class="dir">Nữ 18–20, giọng sắc sảo, tinh nghịch, trêu ghẹo nhưng không thô.</div><div class="tts-line"><span>Ôi chao, hôm nay gió nào thổi công tử lạc bước vào đây thế?</span><button type="button" data-chu="Ôi chao, hôm nay gió nào thổi công tử lạc bước vào đây thế?" onclick="cpChu(this,this.dataset.chu)">📋 Copy</button></div><div class="tts-line"><span>Nhìn gì mà chăm chú vậy, sợ thiếp chạy mất sao?</span><button type="button" data-chu="Nhìn gì mà chăm chú vậy, sợ thiếp chạy mất sao?" onclick="cpChu(this,this.dataset.chu)">📋 Copy</button></div><div class="tts-line"><span>Đặt xuống một chén trước đã, rồi hãy bàn chuyện khác.</span><button type="button" data-chu="Đặt xuống một chén trước đã, rồi hãy bàn chuyện khác." onclick="cpChu(this,this.dataset.chu)">📋 Copy</button></div><div class="row"><button type="button" class="cp" data-chu="Nữ 18–20, giọng sắc sảo, tinh nghịch, trêu ghẹo nhưng không thô.
+Ôi chao, hôm nay gió nào thổi công tử lạc bước vào đây thế?
+Nhìn gì mà chăm chú vậy, sợ thiếp chạy mất sao?
+Đặt xuống một chén trước đã, rồi hãy bàn chuyện khác." onclick="cpChu(this,this.dataset.chu)">📋 Copy cả nhóm</button></div></div><div class="tts"><h4>Di Hồng Viện — kiêu kỳ, bí ẩn</h4><div class="dir">Nữ 18–20, giọng kiêu kỳ, chậm, bí ẩn, ít cảm xúc bề mặt.</div><div class="tts-line"><span>Biết cửa này rồi, còn dám bước vào sao?</span><button type="button" data-chu="Biết cửa này rồi, còn dám bước vào sao?" onclick="cpChu(this,this.dataset.chu)">📋 Copy</button></div><div class="tts-line"><span>Ta không tiếp khách vội. Ngồi xuống đi.</span><button type="button" data-chu="Ta không tiếp khách vội. Ngồi xuống đi." onclick="cpChu(this,this.dataset.chu)">📋 Copy</button></div><div class="tts-line"><span>Đừng hỏi tên thật của ta, đêm nay chỉ cần nhớ là đủ.</span><button type="button" data-chu="Đừng hỏi tên thật của ta, đêm nay chỉ cần nhớ là đủ." onclick="cpChu(this,this.dataset.chu)">📋 Copy</button></div><div class="row"><button type="button" class="cp" data-chu="Nữ 18–20, giọng kiêu kỳ, chậm, bí ẩn, ít cảm xúc bề mặt.
+Biết cửa này rồi, còn dám bước vào sao?
+Ta không tiếp khách vội. Ngồi xuống đi.
+Đừng hỏi tên thật của ta, đêm nay chỉ cần nhớ là đủ." onclick="cpChu(this,this.dataset.chu)">📋 Copy cả nhóm</button></div></div><footer>Khoái Lạc Oa — Hồng Đức Tu Tiên Lộ. Trang tĩnh, không tải file lên máy chủ; mọi thao tác úp file dùng GitHub Contents API.</footer>
+<script src="../assets/xuong-gui.js"></script>
+<script>
+function cpText(id, btn){
+  const t=document.getElementById(id); if(!t) return;
+  const xong=()=>{const cu=btn.textContent;btn.textContent='✅ Đã copy';setTimeout(()=>btn.textContent=cu,1600);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(xong).catch(()=>{t.removeAttribute('readonly');t.select();try{document.execCommand('copy');xong();}catch(e){}t.setAttribute('readonly','');});}
+  else{t.removeAttribute('readonly');t.select();try{document.execCommand('copy');xong();}catch(e){}t.setAttribute('readonly','');}
+}
+function cpChu(btn, chu){const xong=()=>{const cu=btn.textContent;btn.classList.add('da');btn.textContent='✅ '+cu;setTimeout(()=>{btn.textContent=cu;btn.classList.remove('da');},1500);};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(chu).then(xong).catch(()=>{});return;}const t=document.createElement('textarea');t.value=chu;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');xong();}catch(e){}document.body.removeChild(t);}
+const KLO_DIR='../assets/klo-am/';
+const KLO_PATH='docs/assets/klo-am/';
+let kloDS=null;
+function kloUrl(file){return new URL(KLO_DIR+file,location.href).href;}
+async function kloNapDS(moi){
+  if(kloDS && !moi) return kloDS;
+  try{const r=await fetch(KLO_DIR+'danh-sach.json?v='+Date.now(),{cache:'no-store'});kloDS=r.ok?await r.json():{};}
+  catch(e){kloDS={};}
+  return kloDS||{};
+}
+async function kloCo(file){const ds=await kloNapDS();return !!ds[String(file).replace(/\.mp3$/i,'')];}
+async function kloDocDSApi(){
+  try{
+    const r=await XG.api('/repos/'+XG.REPO+'/contents/'+KLO_PATH+'danh-sach.json?ref=main');
+    const raw=decodeURIComponent(escape(atob((r.content||'').replace(/\s/g,''))));
+    return JSON.parse(raw||'{}');
+  }catch(e){return {};}
+}
+async function kloGhiDS(ma,file){
+  const ds=await kloDocDSApi();
+  ds[ma]={file:file,v:String(Date.now())};
+  const blob=new Blob([JSON.stringify(ds,null,1)+'\n'],{type:'application/json'});
+  await XG.dat('main',KLO_PATH+'danh-sach.json',blob,'Khoái Lạc Oa âm thanh: cập nhật danh sách');
+}
+function kloDatTrang(the, co){
+  const badge=the.querySelector('[data-klo-badge]'), audio=the.querySelector('[data-klo-audio]'), chua=the.querySelector('[data-klo-chua]');
+  the.classList.toggle('done',co);
+  if(badge){badge.className='badge '+(co?'chac':'thieu');badge.textContent=co?'✅ Đã có':'⬜ Chưa có';}
+  if(audio){if(co){audio.src=kloUrl(the.dataset.kloFile)+'?v='+Date.now();audio.hidden=false;}else{audio.removeAttribute('src');audio.hidden=true;}}
+  if(chua)chua.hidden=!!co;
+}
+async function kloKiem(the, imLang, moi){
+  const tt=the.querySelector('[data-klo-tt]');
+  const ds=await kloNapDS(moi);
+  const co=!!ds[String(the.dataset.kloFile).replace(/\.mp3$/i,'')];
+  kloDatTrang(the,co);
+  if(tt && !imLang) tt.innerHTML='<span class="'+(co?'ok':'warn')+'">'+(co?'✅ File đã có trên trang.':'⬜ Chưa thấy file trong danh sách — chờ Pages deploy hoặc kiểm tra lại.')+'</span>';
+  return co;
+}
+function ganUp(the){
+  const input=the.querySelector('[data-klo-input]'), gui=the.querySelector('[data-klo-gui]'), kiem=the.querySelector('[data-klo-kiem]'), vung=the.querySelector('.tha-am'), chu=the.querySelector('.tha-am-chu'), tt=the.querySelector('[data-klo-tt]');
+  function chon(f){the._tep=f||null;if(gui)gui.disabled=!f;if(vung)vung.classList.toggle('co-file',!!f);if(chu)chu.innerHTML=f?f.name+' <small>'+(f.size/1024/1024).toFixed(1)+' MB — bấm Gửi file này</small>':'Chạm để chọn file<small>.mp3 / .ogg / .wav · tối đa 25 MB</small>';if(tt)tt.innerHTML=f?'<span class="muted">Đã chọn file. Bấm 📤 Gửi file này.</span>':'';}
+  if(input)input.addEventListener('change',()=>chon(input.files&&input.files[0]));
+  if(vung){vung.addEventListener('dragover',e=>{e.preventDefault();vung.classList.add('co-file');});vung.addEventListener('dragleave',()=>{if(!input.files||!input.files.length)vung.classList.remove('co-file');});vung.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){input.files=e.dataTransfer.files;chon(e.dataTransfer.files[0]);}});}
+  if(kiem)kiem.addEventListener('click',()=>kloKiem(the));
+  if(gui)gui.addEventListener('click',async()=>{
+    const f=the._tep; if(!f)return;
+    if(!XG.token()){if(tt)tt.innerHTML='<span class="warn">⚠️ Chưa kết nối GitHub. Dán token ở mục 🔑 phía trên.</span>';return;}
+    if(f.size/1024/1024>25){if(tt)tt.innerHTML='<span class="warn">⚠️ File quá 25 MB.</span>';return;}
+    gui.disabled=true;
+    try{
+      if(tt)tt.innerHTML='<span class="muted">Đang đẩy file lên main…</span>';
+      await XG.dat('main',KLO_PATH+the.dataset.kloFile,f,'Khoái Lạc Oa âm thanh: '+the.dataset.kloFile);
+      await kloGhiDS(String(the.dataset.kloFile).replace(/\.mp3$/i,''),the.dataset.kloFile);
+      the.dataset.kloMoi='1';
+      if(tt)tt.innerHTML='<span class="muted">✅ Đã gửi file + danh sách lên main. Chờ GitHub Pages deploy rồi bấm 🔄 Kiểm tra.</span>';
+      for(let i=0;i<20;i++){await new Promise(r=>setTimeout(r,15000));if(await kloKiem(the,false,true))return;if(i===19&&tt)tt.innerHTML='<span class="warn">⚠️ Đã gửi nhưng Pages chưa thấy file. Chờ thêm rồi bấm 🔄 Kiểm tra.</span>';}
+    }catch(e){if(tt)tt.innerHTML='<span class="warn">⚠️ '+ (XG.loi(e)||e.message||e) +'</span>';}
+    finally{gui.disabled=false;}
+  });
+}
+document.querySelectorAll('[data-klo-up]').forEach(h=>ganUp(h.closest('.klo-am')));
+kloNapDS().then(()=>document.querySelectorAll('.klo-am').forEach(the=>kloKiem(the,true).then(()=>{})));
+async function ghKiemToken(){const inp=document.getElementById('gh-token'),tt=document.getElementById('gh-tt'),t=XG.token();if(!t)return;if(inp)inp.placeholder='Đã lưu token — để trống nếu không đổi';if(tt)XG.hienTT(tt,'muted','Đang kiểm tra token đã lưu…');try{const j=await XG.kiemToken(t);if(tt)XG.hienTT(tt,'ok','✅ Đã kết nối <b>'+j.full_name+'</b>');}catch(e){if(tt)XG.hienTT(tt,'warn','⚠️ Token đã lưu nhưng không dùng được: '+XG.loi(e));}}
+document.getElementById('gh-luu').onclick=async()=>{const inp=document.getElementById('gh-token'),tt=document.getElementById('gh-tt'),t=(inp.value||'').trim()||XG.token();if(!t){XG.hienTT(tt,'warn','⚠️ Chưa dán token.');return;}try{XG.luuToken(t);if(tt)XG.hienTT(tt,'muted','Đang kiểm tra…');const j=await XG.kiemToken(t);XG.hienTT(tt,'ok','✅ Đã kết nối <b>'+j.full_name+'</b>');}catch(e){XG.hienTT(tt,'warn','⚠️ '+XG.loi(e));}};
+document.getElementById('gh-quen').onclick=()=>{XG.quenToken();document.getElementById('gh-token').value='';document.getElementById('gh-tt').innerHTML='<span class="muted">Đã quên token trên trình duyệt này.</span>';};
+ghKiemToken();
+</script>
+</body>
+</html>

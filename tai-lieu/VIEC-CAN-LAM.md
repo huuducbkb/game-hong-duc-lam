@@ -2,7 +2,15 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-22** (khung thoại KLO kính mờ + tự co chiều cao)
+> Cập nhật lần cuối: **2026-12-23** (xưởng âm Khoái Lạc Oa + nối audio)
+
+## ✅ XONG 2026-12-23 — Xưởng âm Khoái Lạc Oa + nối audio
+- [x] Trang `docs/xuong-am/khoai-lac-oa.html`: 3 nền 30s, 12 SFX, 9 câu TTS; audio controls, badge Đã có/Chưa có, Copy prompt, token `hdttl_gh_token`.
+- [x] Up file trực tiếp `docs/assets/klo-am/` bằng GitHub Contents API + cập nhật `danh-sach.json`; link mục mới từ `docs/xuong-am/index.html`.
+- [x] Game: crossfade nền ~1s, nền 30% / SFX 80%, nút loa tắt/bật cả 2 lớp, fallback Web Audio/im lặng khi thiếu file, không 404 audio.
+- [x] Playwright 390×844: 3 ảnh `tai-lieu/kiem-chung-klo-am/`; 15 thẻ/15 prompt/4 nhóm TTS; crossfade + mute + fallback chạy.
+- [x] Engine 359/0; API 697/0; `kiem_prompt_anh` SACH; `dong_bo_du_lieu --check` khớp.
+- [ ] Push `main`, ghi mã commit + CI vào `HOP-THU-AI.md`, `NHAT-KY.md`, `TRANG-THAI-DU-AN.md`.
 
 ## ✅ XONG 2026-12-22 — Khung thoại Khoái Lạc Oa kính mờ trong suốt
 - [x] `.klo-thoai` đổi sang `rgba(20,12,10,.38)`, blur 8px, viền `rgba(255,220,175,.24)`, shadow `0 8px 24px rgba(0,0,0,.35)`, padding `12px 14px`, bỏ min-height 164px.
