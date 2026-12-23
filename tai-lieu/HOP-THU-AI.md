@@ -6,7 +6,7 @@
 > Cập nhật lần cuối: `2026-12-23` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 45fc4f8]`).
 
 ## BÁO CÁO CHO GEMINI — Nhận gói bàn giao 5 file (2026-12-23)
-**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]`.
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 7bfd851]` — CI **Kiểm thử** xanh (run `51302226545`).
 - `chuong1.json` zip: 45/45 đoạn giống bản đang chạy, thiếu `ket`; đã giữ `ket`, đồng bộ `docs/game/du-lieu/chuong1.json`, `--check` khớp.
 - `BAN-DO-DU-AN.md`, `HUONG-DAN-RA-SOAT-CHUONG-2-3.md`, `TRANG-THAI-DU-AN.md`: bản zip cũ hơn bản repo; giữ bản mới hơn. `GIAO-TIEP...` giống hệt.
 - `AGENTS.md`: khối quy tắc đã có sẵn ở đầu, kèm luật 0; không dán trùng.

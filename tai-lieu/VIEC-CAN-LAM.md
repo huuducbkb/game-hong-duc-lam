@@ -10,7 +10,7 @@
 - [x] `AGENTS.md` đã có khối 6 quy tắc + luật 0, không dán trùng.
 - [x] `docs/game/thu-chuong2-7k3m9q.html` đã xoá từ `65c5570`; 6 link bảo vệ còn nguyên, không xoá thêm.
 - [x] Script rà soát: Ch.2 28 đoạn, Ch.3 46 đoạn, 0 lỗi.
-- [ ] Push `main`, ghi mã commit + CI vào `HOP-THU-AI.md`, `NHAT-KY.md`, `TRANG-THAI-DU-AN.md`.
+- [x] **Đã push `7bfd851`** — CI **Kiểm thử** xanh (run `51302226545`); đã ghi vào `HOP-THU-AI.md`, `NHAT-KY.md`, `TRANG-THAI-DU-AN.md`.
 
 ## ✅ XONG 2026-12-23 — Xưởng âm Khoái Lạc Oa + nối audio
 - [x] Trang `docs/xuong-am/khoai-lac-oa.html`: 3 nền 30s, 12 SFX, 9 câu TTS; audio controls, badge Đã có/Chưa có, Copy prompt, token `hdttl_gh_token`.

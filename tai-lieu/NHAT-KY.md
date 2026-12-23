@@ -13,7 +13,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - `AGENTS.md`: khối 6 quy tắc đã có sẵn ở đầu, kèm luật 0 đọc `HOP-THU-AI`; không dán trùng.
 - `docs/game/thu-chuong2-7k3m9q.html`: đã xoá từ `65c5570`; lần này không xoá thêm file nào. Đủ 6 link bảo vệ + `demo/hybrid-1col.html` + `tools/luu-tru/chuong2-cu/`.
 - Chạy script trong `HUONG-DAN-RA-SOAT-CHUONG-2-3.md`: Ch.2 28 đoạn, Ch.3 46 đoạn, **0 lỗi**.
-- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+- **Đã push `7bfd851`** — CI **Kiểm thử** xanh (run `51302226545`).
 
 ## 2026-12-23 · Xưởng âm Khoái Lạc Oa + nối 2 lớp âm thanh vào game
 - **Mục mới:** `docs/xuong-am/khoai-lac-oa.html` (link từ Xưởng âm thanh), gồm 3 prompt nền 30s loop, 12 prompt SFX, 9 câu thoại TTS chia 4 nhóm giọng; mỗi slot có `<audio controls>`, badge **Đã có / Chưa có**, **Copy prompt**, ô chọn file và nút gửi.
