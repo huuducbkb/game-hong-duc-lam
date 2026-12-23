@@ -6,6 +6,15 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-23 · Nhận lại gói bàn giao 5 file (bản 2026-12-19)
+- Đã giải nén `ban-giao-game-hong-duc-lam.zip` và đối chiếu từng file với repo.
+- `chuong1.json`: bản zip có đúng 45/45 đoạn, giống bản đang chạy; **thiếu khối `ket`** nên giữ khối kết chương hiện có, không làm mất đoạn kết. Đã chạy `tools/ban-giao/dong_bo_du_lieu.py` và `--check` → khớp.
+- 4 tài liệu: `GIAO-TIEP...` giống hệt; `BAN-DO...`, `HUONG-DAN...`, `TRANG-THAI...` trong zip **cũ hơn** bản đang có (lần lượt thiếu mục Bộ tiêu chí, thiếu ngoại lệ `c3_b03`, và là bảng 2026-12-19). Giữ bản mới hơn, không ghi đè.
+- `AGENTS.md`: khối 6 quy tắc đã có sẵn ở đầu, kèm luật 0 đọc `HOP-THU-AI`; không dán trùng.
+- `docs/game/thu-chuong2-7k3m9q.html`: đã xoá từ `65c5570`; lần này không xoá thêm file nào. Đủ 6 link bảo vệ + `demo/hybrid-1col.html` + `tools/luu-tru/chuong2-cu/`.
+- Chạy script trong `HUONG-DAN-RA-SOAT-CHUONG-2-3.md`: Ch.2 28 đoạn, Ch.3 46 đoạn, **0 lỗi**.
+- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+
 ## 2026-12-23 · Xưởng âm Khoái Lạc Oa + nối 2 lớp âm thanh vào game
 - **Mục mới:** `docs/xuong-am/khoai-lac-oa.html` (link từ Xưởng âm thanh), gồm 3 prompt nền 30s loop, 12 prompt SFX, 9 câu thoại TTS chia 4 nhóm giọng; mỗi slot có `<audio controls>`, badge **Đã có / Chưa có**, **Copy prompt**, ô chọn file và nút gửi.
 - **Token/up file:** dùng chung `hdttl_gh_token` + `docs/assets/xuong-gui.js`; gửi trực tiếp `docs/assets/klo-am/<file>` bằng GitHub Contents API, sau đó cập nhật `docs/assets/klo-am/danh-sach.json`. Không tạo file giả; file chưa có thì badge Chưa có.

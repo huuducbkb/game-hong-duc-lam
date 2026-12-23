@@ -4,6 +4,14 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-23** (xưởng âm Khoái Lạc Oa + nối audio)
 
+## ✅ XONG 2026-12-23 — Nhận gói bàn giao 5 file (bản 2026-12-19)
+- [x] Giải nén, đối chiếu `chuong1.json`: 45/45 đoạn giống bản chạy; giữ khối `ket`; chạy `dong_bo_du_lieu.py` + `--check` khớp.
+- [x] 4 tài liệu zip cũ hơn bản repo: không ghi đè `BAN-DO-DU-AN.md`, `HUONG-DAN-RA-SOAT-CHUONG-2-3.md`, `TRANG-THAI-DU-AN.md`; `GIAO-TIEP...` giống hệt.
+- [x] `AGENTS.md` đã có khối 6 quy tắc + luật 0, không dán trùng.
+- [x] `docs/game/thu-chuong2-7k3m9q.html` đã xoá từ `65c5570`; 6 link bảo vệ còn nguyên, không xoá thêm.
+- [x] Script rà soát: Ch.2 28 đoạn, Ch.3 46 đoạn, 0 lỗi.
+- [ ] Push `main`, ghi mã commit + CI vào `HOP-THU-AI.md`, `NHAT-KY.md`, `TRANG-THAI-DU-AN.md`.
+
 ## ✅ XONG 2026-12-23 — Xưởng âm Khoái Lạc Oa + nối audio
 - [x] Trang `docs/xuong-am/khoai-lac-oa.html`: 3 nền 30s, 12 SFX, 9 câu TTS; audio controls, badge Đã có/Chưa có, Copy prompt, token `hdttl_gh_token`.
 - [x] Up file trực tiếp `docs/assets/klo-am/` bằng GitHub Contents API + cập nhật `danh-sach.json`; link mục mới từ `docs/xuong-am/index.html`.

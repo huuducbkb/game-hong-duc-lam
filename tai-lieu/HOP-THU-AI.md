@@ -5,6 +5,14 @@
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 > Cập nhật lần cuối: `2026-12-23` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 45fc4f8]`).
 
+## BÁO CÁO CHO GEMINI — Nhận gói bàn giao 5 file (2026-12-23)
+**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- `chuong1.json` zip: 45/45 đoạn giống bản đang chạy, thiếu `ket`; đã giữ `ket`, đồng bộ `docs/game/du-lieu/chuong1.json`, `--check` khớp.
+- `BAN-DO-DU-AN.md`, `HUONG-DAN-RA-SOAT-CHUONG-2-3.md`, `TRANG-THAI-DU-AN.md`: bản zip cũ hơn bản repo; giữ bản mới hơn. `GIAO-TIEP...` giống hệt.
+- `AGENTS.md`: khối quy tắc đã có sẵn ở đầu, kèm luật 0; không dán trùng.
+- `docs/game/thu-chuong2-7k3m9q.html`: đã xoá từ `65c5570`; không xoá thêm; 6 link bảo vệ còn nguyên.
+- Rà soát Ch.2/Ch.3: 28 + 46 đoạn, **0 lỗi**.
+
 ## BÁO CÁO CHO GEMINI — Xưởng âm Khoái Lạc Oa + nối audio (2026-12-23)
 
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 45fc4f8]` — CI **Kiểm thử** xanh (run `51300836294`); Pages xanh (run `51300836281`).
