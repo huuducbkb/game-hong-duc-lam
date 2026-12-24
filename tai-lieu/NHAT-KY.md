@@ -12,7 +12,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - Giữ nền 0.30, SFX 0.80, nút loa.
 - Playwright 390×844 với MP3 tạm 1,2s: loop False, ended/paused đúng, `kloVe()` không tua lại, đổi khu OK, quay lại OK, volume 0.3, mute/unmute OK, 0 pageerror.
 - API **698/0** (thêm 1 test chống loop), engine **359/0**, đồng bộ khớp.
-- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+- **Đã push `5d2689b`** — CI **Kiểm thử** xanh (run `51540191585`); Pages xanh (run `51540191523`).
 
 ## 2026-12-23 · Nhận lại gói bàn giao 5 file (bản 2026-12-19)
 - Đã giải nén `ban-giao-game-hong-duc-lam.zip` và đối chiếu từng file với repo.

@@ -9,7 +9,7 @@
 - [x] Giữ crossfade 1s, nền 0.30, SFX 0.80, nút loa.
 - [x] Playwright 390×844: loop False, ended/paused, `kloVe()` không tua lại, đổi khu/quay lại đúng, volume 0.3, mute/unmute OK, 0 pageerror.
 - [x] API 698/0, engine 359/0, đồng bộ khớp.
-- [ ] Push `main`, ghi mã commit + CI vào `HOP-THU-AI.md`, `NHAT-KY.md`, `TRANG-THAI-DU-AN.md`.
+- [x] **Đã push `5d2689b`** — CI **Kiểm thử** xanh (run `51540191585`); Pages xanh (run `51540191523`); đã ghi vào 3 tài liệu bàn giao.
 
 ## ✅ XONG 2026-12-23 — Nhận gói bàn giao 5 file (bản 2026-12-19)
 - [x] Giải nén, đối chiếu `chuong1.json`: 45/45 đoạn giống bản chạy; giữ khối `ket`; chạy `dong_bo_du_lieu.py` + `--check` khớp.
