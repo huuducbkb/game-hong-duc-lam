@@ -3017,6 +3017,8 @@ check("KLO top bar kính mờ + ví đúng đặc tả",
                                  "#f7e7c4", "kloLinhThach", "kloNguyenBao")), True)
 check("KLO có 2 nút tròn 40×40 âm thanh + ẩn UI",
       all(x in _pg_klo for x in ("width:40px;height:40px", "kloBamAm()", "kloAnUi()")), True)
+check("KLO nền 30 giây phát 1 lần, không loop",
+      "a.loop = false;" in _pg_klo and "kloAmNenHet" in _pg_klo, True)
 check("KLO khung thoại kính mờ trong suốt bo 22px + nút active đỏ đô",
       all(x in _pg_klo for x in ("background:rgba(20,12,10,.38)",
                                  "backdrop-filter:blur(8px)", "border-radius:22px",

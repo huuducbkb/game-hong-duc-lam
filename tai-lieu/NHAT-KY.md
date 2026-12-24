@@ -6,6 +6,14 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-23 · Tắt loop 3 âm nền Khoái Lạc Oa
+- `docs/game/play.html`: `a.loop = false` cho cả 3 nền (`klo_am_taq_nen`, `klo_am_dp_nen`, `klo_am_dhv_nen` — dùng chung `kloAmPhatNen`).
+- Thêm `kloAmNenHet`: khi bài hết thì `kloVe()` cùng khu không phát lại; đổi khu vẫn crossfade ~1s và phát bài mới; quay lại khu cũ phát lại.
+- Giữ nền 0.30, SFX 0.80, nút loa.
+- Playwright 390×844 với MP3 tạm 1,2s: loop False, ended/paused đúng, `kloVe()` không tua lại, đổi khu OK, quay lại OK, volume 0.3, mute/unmute OK, 0 pageerror.
+- API **698/0** (thêm 1 test chống loop), engine **359/0**, đồng bộ khớp.
+- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+
 ## 2026-12-23 · Nhận lại gói bàn giao 5 file (bản 2026-12-19)
 - Đã giải nén `ban-giao-game-hong-duc-lam.zip` và đối chiếu từng file với repo.
 - `chuong1.json`: bản zip có đúng 45/45 đoạn, giống bản đang chạy; **thiếu khối `ket`** nên giữ khối kết chương hiện có, không làm mất đoạn kết. Đã chạy `tools/ban-giao/dong_bo_du_lieu.py` và `--check` → khớp.

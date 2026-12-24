@@ -5592,6 +5592,7 @@ const KLO_AM_SFX = {
 };
 let kloAmNenEl = null;
 let kloAmNenKhu = "";
+let kloAmNenHet = false;
 let kloAmDS = null;
 let kloAmDSHen = null;
 let kloKhu = "thanh_am_quan";
@@ -6005,6 +6006,7 @@ function kloAmDungNen(ms) {
   const el = kloAmNenEl;
   kloAmNenEl = null;
   kloAmNenKhu = "";
+  kloAmNenHet = false;
   if (!el) return;
   kloAmDatAm(el, 0, ms || 600, () => {
     try { el.pause(); el.removeAttribute("src"); el.load(); } catch (e) {}
@@ -6013,9 +6015,10 @@ function kloAmDungNen(ms) {
 function kloAmPhatNen(khu) {
   const ten = KLO_AM_NEN[khu];
   if (!ten || !kloAmCoThe()) return;
-  if (kloAmNenKhu === khu && kloAmNenEl && !kloAmNenEl.paused) return;
+  if (kloAmNenKhu === khu && kloAmNenEl && (kloAmNenHet || !kloAmNenEl.paused)) return;
   const cu = kloAmNenEl, cuKhu = kloAmNenKhu;
   kloAmNenKhu = khu;
+  kloAmNenHet = false;
   kloAmKiem(ten).then(co => {
     if (kloAmNenKhu !== khu) return;
     if (!co) {
@@ -6024,9 +6027,12 @@ function kloAmPhatNen(khu) {
       return;
     }
     const a = new Audio(kloAmUrl(ten) + "?v=1");
-    a.loop = true;
+    a.loop = false;
     a.preload = "auto";
     a.volume = 0;
+    a.addEventListener("ended", () => {
+      if (kloAmNenEl === a) kloAmNenHet = true;
+    }, { once: true });
     a.addEventListener("error", () => {
       if (kloAmNenEl === a) { kloAmNenEl = null; kloAmNenKhu = ""; }
     }, { once: true });
@@ -6182,6 +6188,7 @@ function ptAnMo() {
   if (!Engine.klo_npc(kloNpcMa)) kloNpcMa = (Engine.KLO_NPC[0] || {}).ma || "";
   kloSheetMo = false;
   kloNenKhu = "";
+  kloAmNenHet = false;
   kloAmNapTruoc();
   $("#phanThuongAn").classList.remove("klo-an-ui");
   $("#phanThuongAn").classList.add("on");

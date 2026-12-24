@@ -4,6 +4,13 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-23** (xưởng âm Khoái Lạc Oa + nối audio)
 
+## ✅ XONG 2026-12-23 — Tắt loop 3 nền Khoái Lạc Oa
+- [x] `a.loop = false` cho cả 3 nền; thêm `kloAmNenHet` chặn phát lại cùng khu sau khi hết bài.
+- [x] Giữ crossfade 1s, nền 0.30, SFX 0.80, nút loa.
+- [x] Playwright 390×844: loop False, ended/paused, `kloVe()` không tua lại, đổi khu/quay lại đúng, volume 0.3, mute/unmute OK, 0 pageerror.
+- [x] API 698/0, engine 359/0, đồng bộ khớp.
+- [ ] Push `main`, ghi mã commit + CI vào `HOP-THU-AI.md`, `NHAT-KY.md`, `TRANG-THAI-DU-AN.md`.
+
 ## ✅ XONG 2026-12-23 — Nhận gói bàn giao 5 file (bản 2026-12-19)
 - [x] Giải nén, đối chiếu `chuong1.json`: 45/45 đoạn giống bản chạy; giữ khối `ket`; chạy `dong_bo_du_lieu.py` + `--check` khớp.
 - [x] 4 tài liệu zip cũ hơn bản repo: không ghi đè `BAN-DO-DU-AN.md`, `HUONG-DAN-RA-SOAT-CHUONG-2-3.md`, `TRANG-THAI-DU-AN.md`; `GIAO-TIEP...` giống hệt.

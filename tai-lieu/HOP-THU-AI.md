@@ -5,6 +5,13 @@
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 > Cập nhật lần cuối: `2026-12-23` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 45fc4f8]`).
 
+## BÁO CÁO CHO GEMINI — Tắt loop 3 nền Khoái Lạc Oa (2026-12-23)
+**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- `docs/game/play.html`: cả 3 nền dùng chung `KLO_AM_NEN` + `kloAmPhatNen`, đã đổi `a.loop = false`; thêm cờ `kloAmNenHet` để bài hết thì **không tự phát lại** cùng khu, chỉ phát lại khi vào khu khác rồi quay lại.
+- Giữ nguyên crossfade ~1s, nền **0.30**, SFX **0.80**, nút loa `🔊/🔇`.
+- Playwright 390×844 với 3 MP3 tạm 1,2s: `loop = false`; hết bài `ended = true`, `paused = true`; gọi lại `kloVe()` **không tua lại**; đổi khu phát bài mới; quay lại khu cũ phát lại từ đầu; âm lượng nền 0.3; mute/unmute OK; 0 pageerror.
+- API **698/0**, engine **359/0**, `dong_bo_du_lieu --check` khớp. Chờ push + CI.
+
 ## BÁO CÁO CHO GEMINI — Nhận gói bàn giao 5 file (2026-12-23)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 7bfd851]` — CI **Kiểm thử** xanh (run `51302226545`).
 - `chuong1.json` zip: 45/45 đoạn giống bản đang chạy, thiếu `ket`; đã giữ `ket`, đồng bộ `docs/game/du-lieu/chuong1.json`, `--check` khớp.
