@@ -9,7 +9,7 @@
 - [x] `enablejsapi=1`, Media Session metadata/handler, audio MP3/M4A, video MP4.
 - [x] Xưởng ghi chú Safari iOS + nhận MP3/M4A.
 - [x] Playwright 390×844/1280×800; engine 360/0; API 733/0; prompt SACH.
-- [ ] Push `main`, ghi commit + CI/Pages vào 3 tài liệu bàn giao.
+- [x] **Đã push `24b1275`** — CI **Kiểm thử** xanh (run `51808730162`); Pages xanh (run `51808730229`); workflow **Bung playlist YouTube** xanh (run `51808730240`); ghi vào 3 tài liệu bàn giao.
 
 ## ✅ XONG 2026-12-25 — Trừ linh thạch + HUD nguồn/Playlist
 - [x] `taqChonMon` trừ đúng `mon.price`, chặn thiếu tiền, mở lại không trừ lần 2.

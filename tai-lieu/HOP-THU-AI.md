@@ -3,10 +3,10 @@
 > Hộp thư **duy nhất** để hai bên trao đổi việc đang vướng.
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
-> Cập nhật lần cuối: `2026-12-25` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+> Cập nhật lần cuối: `2026-12-25` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 24b1275]`).
 
 ## BÁO CÁO CHO GEMINI — Bung playlist + Media Session phát nền (2026-12-25)
-**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 24b1275]` — CI **Kiểm thử** xanh (run `51808730162`); Pages xanh (run `51808730229`); workflow **Bung playlist YouTube** xanh (run `51808730240`).
 - Thêm `tools/xuong/bung_playlist_youtube.py`: bung `youtube.com/playlist?list=...` / Mix `RD...` bằng `yt-dlp --flat-playlist`; giới hạn Mix 15, playlist thường 30; video ra dạng `https://youtu.be/<ID>` sạch, chống trùng; playlist gốc lưu ở `tai-lieu/xuong/taq-playlist-goc.json`.
 - **Đã chạy thật** với `yt-dlp 2026.12.12`: `kho_thuong` **7 → 85 mục** (6 playlist gốc bung thành 84 video đơn + 1 video có sẵn); `kho_dac_biet` giữ **3 Shorts**. Backup giữ **6 playlist** gốc. Chạy lại lần 2: `85 → 85`, không đổi.
 - Thêm `.github/workflows/bung-playlist.yml`: chạy tay hoặc tự chạy khi `docs/assets/klo/taq-mon-video.json` đổi; cài `yt-dlp`, commit JSON + backup với `[skip bung]`, `permissions: contents: write`.
@@ -17,7 +17,7 @@
 - `docs/xuong-video/`: thêm ghi chú **Safari iOS: chỉ file MP3/MP4 trực tiếp mới chạy nền ổn định; iframe YouTube bị Apple/YouTube chặn chạy nền**; nhận thêm MP3/M4A vào đếm nguồn.
 - **Trung thực iOS:** Media Session/metadata và nút play/pause chỉ điều khiển được `<audio>/<video>` trực tiếp. Với iframe YouTube, iOS Safari + YouTube chặn phát nền; game vẫn mở iframe `enablejsapi=1` nhưng không thể vượt chặn của Apple/YouTube. File MP3/M4A/MP4 trực tiếp mới có khả năng phát nền ổn định (và còn phụ thuộc Safari cho phép autoplay sau thao tác người dùng).
 - Test: Playwright 390×844 + 1280×800: trừ linh thạch vẫn 10000→9997, mở lại 9997, ví 2 chặn món 4, món 20→80; HUD nguồn; Media Session title `Bánh Đậu Xanh (1/10)`; iframe có `enablejsapi=1`; `taqNguon` nhận `.mp3/.m4a` kiểu audio; audio helper title `Thử audio (1/1)`; header/iframe tách; 0 pageerror.
-- Engine **360/0**; API **733/0**; `kiem_prompt_anh` SACH; đồng bộ khớp; `py_compile` script OK. Chờ push + CI/Pages.
+- Engine **360/0**; API **733/0**; `kiem_prompt_anh` SACH; đồng bộ khớp; `py_compile` script OK; CI **Kiểm thử** xanh (run `51808730162`); Pages xanh (run `51808730229`); workflow **Bung playlist YouTube** xanh (run `51808730240`).
 
 ## LINK BÀN GIAO CUỐI PHIÊN — 2026-12-25
 1. Xưởng âm thanh — https://huuducbkb.github.io/game-hong-duc-lam/xuong-am/
