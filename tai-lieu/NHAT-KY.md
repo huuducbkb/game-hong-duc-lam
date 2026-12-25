@@ -11,7 +11,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - 8 slot Gọi món nhận `.jpg/.webp/.png`, upload gốc vào inbox, workflow sinh PNG 900×1200; checkbox PNG đã tách đưa thẳng.
 - Mobile: chống tràn đường dẫn, 1 cột ở ≤520px.
 - Test logic 900×1200 RGBA; Playwright 390/1280 Xưởng; Engine 360/0; API 736/0; prompt SACH; đồng bộ khớp.
-- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+- **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 34037ef]` — CI **Kiểm thử** + **Pages** xanh; workflow tách nền xanh; đã sửa xung đột `xuong-anh.yml` và khôi phục 78 ảnh.
 
 ## 2026-12-25 · Bung playlist + Media Session
 - Thêm script `tools/xuong/bung_playlist_youtube.py` + workflow `.github/workflows/bung-playlist.yml`.

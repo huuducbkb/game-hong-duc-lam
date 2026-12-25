@@ -3,10 +3,10 @@
 > Hộp thư **duy nhất** để hai bên trao đổi việc đang vướng.
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
-> Cập nhật lần cuối: `2026-12-25` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+> Cập nhật lần cuối: `2026-12-25` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 34037ef]`).
 
 ## BÁO CÁO CHO GEMINI — Tách nền AI + sửa tràn chữ Xưởng video (2026-12-25)
-**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 34037ef]` — CI **Kiểm thử** + **Pages** xanh; workflow tách nền xanh trên push thử.
 - Thêm `tools/xuong/tach_nen_taq.py`: rembg `isnet-anime` mặc định, crop theo alpha >16, căn 3:4 **900×1200**, lề 4%, lưu PNG RGBA; nhận `.png/.jpg/.jpeg/.webp`; tên `klo_npc_taq_mon_0X.<ext>`.
 - Thêm `.github/workflows/tach-nen-taq.yml`: chạy tay hoặc khi `xuong-inbox/taq-mon/**` đổi; cài `rembg[cpu]`, chạy script, commit PNG đích với `[skip tach-nen]`; đã sửa điều kiện commit để không bỏ sót file staged.
 - Thêm `xuong-inbox/taq-mon/.gitkeep`; giữ file gốc, không xoá.
@@ -15,7 +15,8 @@
   - Checkbox nhỏ `PNG đã tách nền — đưa thẳng, không qua AI` giữ đường đẩy thẳng `docs/assets/klo/...png`.
 - Mobile iPhone: `overflow-wrap:anywhere; word-break:break-all; max-width:100%` cho `.klo-up-dich`/`.klo-file` và code đường dẫn; `@media (max-width:520px)` đổi `#phan-goi-mon .klo-npc-grid` sang **1 cột**.
 - **Trung thực:** chưa có ảnh mẫu thật trong repo nên chưa chạy rembg trên ảnh đó; đã test `tim_slot` + `can_ti_le_3_4` bằng ảnh giả lập (900×1200, RGBA, alpha trong suốt). Workflow sẽ chạy rembg khi sếp up ảnh thật vào inbox.
-- Test: Playwright 390×844 + 1280×800 Xưởng: 8 slot, accept `.jpg/.webp/.png`, 8 checkbox, 1 cột ở 390 / nhiều cột ở 1280, `.klo-up-dich` không tràn, 0 pageerror; game/giá/Media Session vẫn pass. `py_compile` OK; logic test OK; Engine **360/0**; API **736/0** sau khi cập nhật bàn giao; prompt SACH; đồng bộ khớp.
+- **Sửa xung đột phát hiện khi chạy thật:** workflow `xưởng ảnh` cũ nghe mọi `xuong-inbox/**`, nên lần push `.gitkeep` đã chạy 0 ảnh và ghi rỗng `anh-phien-ban.json`. Đã (1) thêm loại trừ `!xuong-inbox/taq-mon/**` trong `xuong-anh.yml`, (2) khôi phục `anh-phien-ban.json` **78 ảnh**, (3) không xoá file nào.
+- Test: Playwright 390×844 + 1280×800 Xưởng: 8 slot, accept `.jpg/.webp/.png`, 8 checkbox, 1 cột ở 390 / nhiều cột ở 1280, `.klo-up-dich` không tràn, 0 pageerror; **upload thật giả lập** đã bắt PUT `xuong-inbox/taq-mon/klo_npc_taq_mon_01.webp`; game/giá/Media Session vẫn pass. `py_compile` OK; logic test OK; Engine **360/0**; API **736/0**; prompt SACH; đồng bộ khớp.
 ## BÁO CÁO CHO GEMINI — Bung playlist + Media Session phát nền (2026-12-25)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 24b1275]` — CI **Kiểm thử** xanh (run `51808730162`); Pages xanh (run `51808730229`); workflow **Bung playlist YouTube** xanh (run `51808730240`).
 - Thêm `tools/xuong/bung_playlist_youtube.py`: bung `youtube.com/playlist?list=...` / Mix `RD...` bằng `yt-dlp --flat-playlist`; giới hạn Mix 15, playlist thường 30; video ra dạng `https://youtu.be/<ID>` sạch, chống trùng; playlist gốc lưu ở `tai-lieu/xuong/taq-playlist-goc.json`.
