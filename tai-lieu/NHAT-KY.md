@@ -12,7 +12,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - `kho_thuong` có 4 YouTube Shorts: NB15qMPlTmk, SZ6bUe9E9VY, m8TPi9WA1g4, RjlkaxRrRYo.
 - Kho 0 clip báo rõ; Xưởng có nút `Lưu kho clip lên GitHub` + cảnh báo token `hdttl_gh_token`, giữ nháp.
 - Playwright 390×844 đạt; engine 360/0; API 724/0; prompt SACH.
-- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+- **Đã push `89c266d`** — CI **Kiểm thử** xanh (run `51789947768`); Pages xanh (run `51789947788`).
 
 ## 2026-12-25 · TikTok dọc + kho chung + maxClips theo giá
 - maxClips `5/10/15/20/30/40/50/0`; 4 món đặc biệt; nhãn `▶ X clip` / `▶ Toàn bộ kho`.

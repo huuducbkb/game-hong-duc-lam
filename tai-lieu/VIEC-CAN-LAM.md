@@ -10,7 +10,7 @@
 - [x] Nạp 4 YouTube Shorts vào `kho_thuong`.
 - [x] Kho 0 clip báo rõ; Xưởng thêm nút Lưu kho + cảnh báo token/giữ nháp.
 - [x] Playwright 390×844; engine 360/0; API 724/0; prompt SACH.
-- [ ] Push `main`, ghi mã commit + CI vào 3 tài liệu bàn giao.
+- [x] **Đã push `89c266d`** — CI **Kiểm thử** xanh (run `51789947768`); Pages xanh (run `51789947788`); đã ghi vào 3 tài liệu bàn giao.
 
 ## ✅ XONG 2026-12-25 — TikTok dọc + kho chung
 - [x] maxClips theo giá 5/10/15/20/30/40/50/0; nhãn menu đúng.
