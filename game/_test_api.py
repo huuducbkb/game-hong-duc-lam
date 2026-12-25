@@ -3072,6 +3072,14 @@ check("Nhận diện Playlist YouTube trong game",
 check("Có nút Lướt tiếp ↗ mở YouTube Shorts",
       ('id="taqVidLuot"' in _pg_klo and 'href="https://www.youtube.com/shorts"' in _pg_klo
        and "Lướt tiếp ↗" in _pg_klo and 'target="_blank"' in _pg_klo), True)
+check("Gọi món mới trừ đúng giá, đủ tiền mới mở, mở lại không trừ",
+      all(x in _pg_klo for x in ("if (ma === taqMonMa)", "const gia = Math.max(0, parseInt(mon.price",
+                                 "if (dangCo < gia)", "st.linh_thach = dangCo - gia",
+                                 "luuPhien();", "kloCapNhatVi();",
+                                 "Không đủ linh thạch để gọi")), True)
+check("HUD phân biệt mục nguồn / playlist / video đơn",
+      all(x in _pg_klo for x in ("Nguồn ", "taqDemNguon", "playlist", "video đơn",
+                                 "nhiều bài trong 1 khung")), True)
 check("Gọi món mặc định ĐÓNG + chỉ mở bằng nút 🍽",
       ("let taqMenuDong = true;" in _pg_klo and "taqMenuDong = true" in _pg_klo
        and "taqCapNhatActive" in _pg_klo and "contain: layout paint" in _pg_klo), True)
@@ -3083,13 +3091,15 @@ check("taq-mon-video.json đúng 10 key + mảng rỗng",
                         "goi_ngo_sen", "pho_ga", "ruou_bau_da", "nem_cong",
                         "kho_thuong", "kho_dac_biet"])
 check("taq-mon-video.json giá trị là mảng", all(isinstance(v, list) for v in _taq_json.values()), True)
-check("kho_thuong có đúng 4 YouTube Shorts",
-      _taq_json.get("kho_thuong"), [
-          "https://youtube.com/shorts/NB15qMPlTmk",
-          "https://youtube.com/shorts/SZ6bUe9E9VY",
-          "https://youtube.com/shorts/m8TPi9WA1g4",
-          "https://youtube.com/shorts/RjlkaxRrRYo",
-      ])
+check("kho_thuong giữ 7 mục: 6 playlist + 1 video đơn",
+      (len(_taq_json.get("kho_thuong", [])),
+       sum(1 for u in _taq_json.get("kho_thuong", []) if "playlist?list=" in u),
+       sum(1 for u in _taq_json.get("kho_thuong", []) if "youtu.be/" in u)),
+      (7, 6, 1))
+check("kho_dac_biet giữ 3 YouTube Shorts",
+      (len(_taq_json.get("kho_dac_biet", [])),
+       all("youtube.com/shorts/" in u for u in _taq_json.get("kho_dac_biet", []))),
+      (3, True))
 check("KLO Đổ phường đủ 3 tab + xúc xắc chấm + cược",
       all(x in _pg_klo for x in ("🎲 Tài Xỉu", "🃏 Đoán Linh Thạch", "👑 Làm Nhà Cái",
                                  "Chọn cửa cược và bấm Lắc bát", "Tài (11–17 · 1:1)",
@@ -3202,8 +3212,10 @@ check("Xưởng video có 2 ô kho chung + đếm nền tảng",
         "vt.tiktok.com", "Dailymotion", "Vimeo"))), (2, True))
 check("Xưởng video có nút Lưu kho clip lên GitHub + cảnh báo token",
       all(x in _pv_klo for x in ("Lưu kho clip lên GitHub", "hdttl_gh_token", "taq-kho-tt")), True)
-check("Xưởng video nhận diện Playlist YouTube",
-      all(x in _pv_klo for x in ("YouTube Playlist", "(Playlist ")), True)
+check("Xưởng video nhận diện Playlist YouTube + ghi rõ mục nguồn",
+      all(x in _pv_klo for x in ("YouTube Playlist", "(Playlist ",
+                                 "mục nguồn hợp lệ", "nhiều bài trong 1 khung",
+                                 "video đơn/liên kết khác")), True)
 check("Xưởng video có luật PURE TRANSPARENT BACKGROUND",
       "PURE TRANSPARENT BACKGROUND — isolated character cutout only, NO background scenery, "
       "NO room, NO border" in _pv_klo, True)

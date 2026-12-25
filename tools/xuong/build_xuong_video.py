@@ -1407,9 +1407,10 @@ function taqDemKho(){
     const hopLe=ds.length-dem.short-dem.invalid;
     const out=document.querySelector('[data-taq-kho-dem="'+ta.dataset.taqKho+'"]');
     if(!out) return;
-    let html='<b class="ok">'+hopLe+' link hợp lệ</b> · YouTube '+dem.YouTube+' (Playlist '+dem['YouTube Playlist']+')'
+    let html='<b class="ok">'+hopLe+' mục nguồn hợp lệ</b> · YouTube '+dem.YouTube+' (Playlist '+dem['YouTube Playlist']+')'
       +' · TikTok '+dem.TikTok+' · Vimeo '+dem.Vimeo+' · Dailymotion '+dem.Dailymotion
       +' · MP4 '+dem.MP4;
+    if(dem['YouTube Playlist']) html+='<br><b class="ok">📺 '+dem['YouTube Playlist']+' playlist YouTube — mỗi playlist phát nhiều bài trong 1 khung; còn '+(hopLe-dem['YouTube Playlist'])+' video đơn/liên kết khác.</b>';
     if(dem.short) html+='<br><b class="warn">⚠ '+dem.short+' link vt.tiktok.com rút gọn — cần /video/&lt;ID&gt;.</b>';
     if(dem.invalid) html+='<br><b class="warn">⚠ '+dem.invalid+' link không hợp lệ.</b>';
     out.innerHTML=html;

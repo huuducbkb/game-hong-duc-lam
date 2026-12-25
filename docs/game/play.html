@@ -5840,6 +5840,20 @@ function taqCoClip(mon) {
   return taqVideoList(mon.id).length > 0
     || (mon.dacBiet && taqKhoDacBiet.length > 0) || taqKhoThuong.length > 0;
 }
+function taqLaPlaylist(url) {
+  const u = String(url || "").trim();
+  if (/youtube\.com\/playlist\?[^#]*[?&]list=[\w-]+/i.test(u)) return true;
+  return /youtube\.com/i.test(u) && /[?&]list=[\w-]+/i.test(u) && !/[?&]v=/i.test(u);
+}
+function taqDemNguon(ds) {
+  const dem = { playlist: 0, video: 0, khac: 0 };
+  (ds || []).forEach(u => {
+    if (taqLaPlaylist(u)) dem.playlist++;
+    else if (taqNguon(u)) dem.video++;
+    else dem.khac++;
+  });
+  return dem;
+}
 function taqDanhSachMon(mon) {
   const rieng = taqXaoTron(taqVideoList(mon.id));
   const dac = mon.dacBiet ? taqXaoTron(taqKhoDacBiet) : [];
@@ -5940,11 +5954,20 @@ function taqDongMenu() {
 function taqChonMon(ma) {
   const mon = TAQ_MON.find(m => m.id === ma);
   if (!mon) return;
-  if (ma === taqMonMa && taqCoClip(mon)) { taqMoVideo(mon); return; }
+  if (ma === taqMonMa) { taqMoVideo(mon); return; }
+  const gia = Math.max(0, parseInt(mon.price, 10) || 0);
+  const dangCo = kloTien();
+  if (dangCo < gia) {
+    kloNoiDung("Không đủ linh thạch để gọi " + mon.name + ": cần " + gia + " LT, đang có " + dangCo + " LT.");
+    return;
+  }
+  st.linh_thach = dangCo - gia;
+  luuPhien();
+  kloCapNhatVi();
   taqMonMa = ma;
   taqMenuDong = false;
   kloAmPhat("goi_tra");
-  kloNoiDung(mon.icon + " " + mon.name + " — " + mon.desc);
+  kloNoiDung(mon.icon + " " + mon.name + " — " + mon.desc + " (đã trừ " + gia + " LT)");
   taqCapNhatActive();
   taqDatNpc(mon);
   taqMoVideo(mon);
@@ -5983,11 +6006,19 @@ function taqCapNhatHud() {
     note = $("#taqVidNote"), link = $("#taqVidLink"), truoc = $("#taqVidTruoc"), sau = $("#taqVidSau");
   if (ten) ten.textContent = mon ? mon.icon + " " + mon.name : "Video món";
   if (badge) badge.hidden = !(mon && mon.dacBiet);
-  if (dem) dem.textContent = (taqVideoIndex + 1) + " / " + taqVideoListNow.length;
+  const dNguon = taqDemNguon(taqVideoListNow);
+  const thieu = mon && Number(mon.maxClips) > 0 && taqVideoTong < taqVideoYeuCau;
+  if (dem) {
+    dem.textContent = "Nguồn " + (taqVideoIndex + 1) + "/" + taqVideoListNow.length
+      + (thieu ? " · kho " + taqVideoTong + "/" + taqVideoYeuCau : "");
+  }
   if (note) {
-    const thieu = mon && Number(mon.maxClips) > 0 && taqVideoTong < taqVideoYeuCau;
-    note.hidden = !thieu;
-    note.textContent = thieu ? "Kho hiện có " + taqVideoTong + "/" + taqVideoYeuCau + " clip" : "";
+    const phan = [dNguon.playlist + " playlist", dNguon.video + " video đơn"];
+    if (dNguon.khac) phan.push(dNguon.khac + " link khác");
+    note.hidden = false;
+    note.textContent = phan.join(" + ");
+    note.title = "Mỗi playlist phát nhiều bài trong 1 khung; không phải mỗi link chỉ 1 clip."
+      + (thieu ? " Kho hiện có " + taqVideoTong + "/" + taqVideoYeuCau + " mục nguồn." : "");
   }
   if (link) { link.href = url || "#"; link.hidden = !url; }
   if (truoc) truoc.disabled = taqVideoIndex <= 0;
@@ -6092,6 +6123,14 @@ function kloNapViTest() {
 
 
 function kloTien() { return Math.max(0, parseInt((st && st.linh_thach) || 0, 10) || 0); }
+function kloCapNhatVi() {
+  const lt = $("#kloLinhThach");
+  if (lt) lt.textContent = kloTien();
+  const d = $("#dLinhThach");
+  if (d) d.textContent = kloTien() + " viên";
+  const dt = $("#dTuiLinhThach");
+  if (dt) dt.textContent = kloTien() + " viên";
+}
 function kloHDB() {
   return (st && st.tui_do || []).reduce((tong, v) =>
     tong + (v && v.ten === "Hồng Đức Nguyên Bảo" ? (parseInt(v.so, 10) || 0) : 0), 0);

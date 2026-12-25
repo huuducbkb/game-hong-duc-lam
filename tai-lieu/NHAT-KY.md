@@ -6,6 +6,15 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-25 · Trừ linh thạch + HUD nguồn/Playlist
+- `taqChonMon`: món active chỉ mở lại; món mới kiểm tra `mon.price`, thiếu báo cần/đang có, đủ trừ + `luuPhien` + cập nhật ví.
+- HUD: `Nguồn 1/7 · kho 7/10`; note `6 playlist + 1 video đơn`; title giải thích playlist phát nhiều bài/khung.
+- Xưởng: `mục nguồn hợp lệ` + dòng `(Playlist)` và `video đơn/liên kết khác`.
+- Giữ 7 mục `kho_thuong`, 3 Shorts `kho_dac_biet`, ví test, 8 PNG, file bảo vệ.
+- Playwright mới `tools/kiem_taq_goimon_playwright.py`: 390×844 + 1280×800; trừ 10000→9997, mở lại không trừ, ví 2 LT chặn món 4 LT, món 20 LT còn 80, 0 pageerror.
+- Engine 360/0; API 731/0; prompt SACH; đồng bộ khớp.
+- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+
 ## 2026-12-25 · Tách HUD + Playlist YouTube + Lướt tiếp
 - Header HUD cố định 52px + safe-area, feed flex dưới; iframe không bị đè.
 - Playlist `videoseries?list=`; URL `list=` không `v=` là playlist; Xưởng đếm `YouTube (Playlist Y)`.

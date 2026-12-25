@@ -4,6 +4,13 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-23** (xưởng âm Khoái Lạc Oa + nối audio)
 
+## ✅ XONG 2026-12-25 — Trừ linh thạch + HUD nguồn/Playlist
+- [x] `taqChonMon` trừ đúng `mon.price`, chặn thiếu tiền, mở lại không trừ lần 2.
+- [x] Lưu phiên + cập nhật ví `#kloLinhThach` ngay.
+- [x] HUD `Nguồn X/Y` + note `playlist` / `video đơn`; Xưởng ghi `mục nguồn hợp lệ`.
+- [x] Test Playwright mới 390×844 + 1280×800; engine 360/0; API 731/0; prompt SACH.
+- [ ] Push `main`, ghi commit + CI/Pages vào 3 tài liệu bàn giao.
+
 ## ✅ XONG 2026-12-25 — Tách HUD + Playlist + Lướt tiếp
 - [x] HUD tách khỏi iframe, header 52px + safe-area, feed flex dưới.
 - [x] Nhận diện Playlist YouTube trong game + Xưởng đếm `(Playlist)`.
