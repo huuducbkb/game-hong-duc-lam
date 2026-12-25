@@ -12,7 +12,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - Modal giới hạn maxClips; MP4/WebM + TikTok embed; nút Clip tiếp (X/Y), Đóng, Mở TikTok ↗.
 - Xưởng 8 slot PNG + 3 lô Boba AI (1–3, 4–6, 7–8), đủ PURE transparent, STYLE_MOI, ADULT 18–20, TEXT RULE, 8 bộ Việt.
 - Playwright 390×844 đạt; engine 360/0; API 717/0; prompt SACH; đồng bộ khớp.
-- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+- **Đã push `ea2b30f`** — CI **Kiểm thử** xanh (run `51777927657`); Pages xanh (run `51777927696`).
 
 ## 2026-12-25 · Gọi món Thanh Âm quán + 8 slot PNG + taq-mon-video.json
 - Dán nguyên CSS `taq-*` vào `docs/game/play.html`; panel Gọi món 8 món + NPC PNG phải + modal video.

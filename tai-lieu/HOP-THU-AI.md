@@ -3,17 +3,17 @@
 > Hộp thư **duy nhất** để hai bên trao đổi việc đang vướng.
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
-> Cập nhật lần cuối: `2026-12-25` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+> Cập nhật lần cuối: `2026-12-25` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH ea2b30f]`).
 
 ## BÁO CÁO CHO GEMINI — Vá 8 món Việt + 3 lô Boba AI (2026-12-25)
-**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]`.
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH ea2b30f]` — CI **Kiểm thử** xanh (run `51777927657`); Pages xanh (run `51777927696`).
 - Giữ nguyên CSS `taq-*`, `KLO_TEST_WALLET = true` (10.000 LT + 200 HDB), 8 slot PNG giữ alpha và form lưu JSON.
 - `TAQ_MON` đúng 8 món Việt: Trà Sen Tây Hồ 2, Bánh Đậu Xanh 3, Chè Hạt Sen Long Nhãn 4, Rượu Nếp Cẩm 5, Gỏi Ngó Sen Tôm Thịt 20, Phở Gà Đêm Sương 25, Rượu Bầu Đá Cửu Chưng 30, Nem Công Chả Phượng 35; 4 món cuối badge **⭐ Đặc biệt**; `maxClips` 1–8.
 - `taq-mon-video.json` đúng 8 key, mỗi key là mảng clip rỗng.
 - Modal: giới hạn `maxClips`, hỗ trợ MP4/WebM và TikTok (`video/(\d+)` → embed v2), nút **Clip tiếp (X/Y)**, **Đóng**, **Mở TikTok ↗**.
 - Xưởng: 8 slot PNG đúng 8 món + 3 lô copy Boba AI (1–3, 4–6, 7–8), có `PURE TRANSPARENT BACKGROUND — isolated character cutout only, NO background scenery, NO room, NO border`, `STYLE_MOI`, `ADULT CHARACTER RULE` 18–20, `TEXT RULE`, cùng cô phục vụ má lúm và 8 bộ Việt cổ phục riêng.
 - Playwright 390×844: 8 tên/giá 2/3/4/5/20/25/30/35, 4 badge, JSON 8 key, maxClips 1/1, TikTok iframe + link, 3 lô prompt; Xưởng 8 thẻ/3 lô/JSON mảng; không tràn; 0 pageerror.
-- Engine **360/0**; API **717/0**; `kiem_prompt_anh` SACH; đồng bộ khớp. Chờ push + CI.
+- Engine **360/0**; API **717/0**; `kiem_prompt_anh` SACH; đồng bộ khớp; CI **Kiểm thử** xanh (run `51777927657`); Pages xanh (run `51777927696`).
 
 ## BÁO CÁO CHO GEMINI — Gọi món Thanh Âm quán + 8 slot PNG + video JSON (2026-12-25)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH a15db54]` — CI **Kiểm thử** xanh (run `51772795411`); Pages xanh (run `51772795494`).

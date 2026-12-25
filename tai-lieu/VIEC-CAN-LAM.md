@@ -10,7 +10,7 @@
 - [x] Modal maxClips + MP4/WebM + TikTok + Clip tiếp + Mở TikTok.
 - [x] Xưởng 8 slot PNG + 3 lô Boba AI đủ PURE/STYLE/ADULT/TEXT + 8 bộ Việt.
 - [x] Playwright 390×844; engine 360/0; API 717/0; prompt SACH.
-- [ ] Push `main`, ghi mã commit + CI vào `HOP-THU-AI.md`, `NHAT-KY.md`, `TRANG-THAI-DU-AN.md`.
+- [x] **Đã push `ea2b30f`** — CI **Kiểm thử** xanh (run `51777927657`); Pages xanh (run `51777927696`); đã ghi vào 3 tài liệu bàn giao.
 
 ## ✅ XONG 2026-12-25 — Gọi món Thanh Âm quán + 8 slot PNG + video JSON
 - [x] Dán nguyên CSS `taq-*`; panel Gọi món 8 món + NPC PNG phải + modal video.
