@@ -460,6 +460,96 @@ body{
   background: rgba(255,196,61,.2); border: 1px solid rgba(255,210,105,.65); color: #ffe08a;
 }
 
+
+/* === TAQ XÁC NHẬN GỌI MÓN (khớp bản demo) === */
+.taq-npc-stage-cfm {
+  position: fixed;
+  left: 0; right: 0;
+  top: calc(env(safe-area-inset-top, 0px) + 56px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 142px);
+  display: flex; align-items: flex-end; justify-content: center;
+  z-index: 44; pointer-events: none; opacity: 0;
+  transform: translateY(28px) scale(0.97);
+  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.taq-npc-stage-cfm.show { opacity: 1; transform: translateY(0) scale(1); }
+.taq-npc-glow-cfm {
+  position: absolute; width: min(72vw, 280px); height: min(52vh, 380px); bottom: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(255, 206, 128, 0.34) 0%,
+    rgba(186, 102, 54, 0.12) 52%,
+    transparent 74%);
+  filter: blur(18px); z-index: 0;
+}
+.taq-npc-img-cfm {
+  position: relative; z-index: 1; max-height: 100%;
+  max-width: min(86vw, 340px); object-fit: contain; object-position: bottom center;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.68));
+}
+.taq-npc-fallback-cfm {
+  position: relative; z-index: 1; width: 210px; min-height: 250px; margin-bottom: 18px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(46, 30, 26, 0.92), rgba(20, 14, 15, 0.95));
+  border: 1px dashed rgba(235, 193, 126, 0.55);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 18px; color: #f5ece0;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+.taq-npc-fallback-cfm .ico { font-size: 46px; margin-bottom: 8px; }
+.taq-npc-fallback-cfm .ttl { font-size: 13px; font-weight: 600; color: #fde68a; margin-bottom: 4px; }
+.taq-npc-fallback-cfm .sub { font-size: 11px; color: rgba(254, 243, 199, 0.72); line-height: 1.4; }
+.taq-cfm-backdrop {
+  position: fixed; inset: 0; z-index: 43;
+  background: rgba(12, 8, 9, 0.58);
+  backdrop-filter: blur(2.5px); -webkit-backdrop-filter: blur(2.5px);
+  opacity: 0; pointer-events: none; transition: opacity 0.26s ease;
+}
+.taq-cfm-backdrop.show { opacity: 1; pointer-events: auto; }
+.taq-cfm-box {
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  transform: translate(-50%, 18px); width: calc(100% - 24px); max-width: 420px;
+  z-index: 46; border-radius: 18px;
+  background: linear-gradient(180deg, rgba(30, 19, 18, 0.96), rgba(16, 11, 12, 0.98));
+  border: 1px solid rgba(235, 189, 112, 0.55);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.76); padding: 12px 13px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  color: #fff7ed;
+}
+.taq-cfm-box.show { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.taq-cfm-msg-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+.taq-cfm-badge {
+  flex: 0 0 auto; font-size: 10px; font-weight: 700; letter-spacing: 0.04em;
+  text-transform: uppercase; padding: 2px 8px; border-radius: 999px;
+  background: rgba(251, 191, 36, 0.18); border: 1px solid rgba(252, 211, 77, 0.42);
+  color: #fde68a;
+}
+.taq-cfm-text { font-size: 13px; line-height: 1.38; color: #fffbeb; }
+.taq-cfm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.taq-cfm-btn {
+  padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: transform 0.12s ease, filter 0.15s ease;
+}
+.taq-cfm-btn:active { transform: scale(0.98); }
+.taq-cfm-cancel {
+  background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fef3c7;
+}
+.taq-cfm-ok {
+  background: linear-gradient(90deg, #f59e0b, #f97316);
+  border: 1px solid rgba(253, 224, 71, 0.45); color: #1b1008;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28);
+}
+.taq-cfm-ok:hover { filter: brightness(1.06); }
+@keyframes taqWalletFlash {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.16); color: #fca5a5; }
+  100% { transform: scale(1); }
+}
+.taq-wallet-flash { animation: taqWalletFlash 0.55s ease; }
+
 /* ===== Gọi món: modal vuốt dọc kiểu TikTok ===== */
 .taq-vid-modal {
   position: fixed; inset: 0; z-index: 9999; width: 100vw; height: 100dvh;
@@ -1985,6 +2075,26 @@ body.taq-vid-open { overflow: hidden; }
         <button class="taq-menu-close" id="taqMenuClose" type="button" aria-label="Đóng">×</button>
       </div>
       <div class="taq-menu-list" id="taqMenuList"></div>
+    </div>
+    <div id="taqCfmBackdrop" class="taq-cfm-backdrop" aria-hidden="true"></div>
+    <div id="taqNpcStageCfm" class="taq-npc-stage-cfm" aria-hidden="true">
+      <div class="taq-npc-glow-cfm"></div>
+      <img id="taqNpcImgCfm" class="taq-npc-img-cfm" alt="" style="display:none;" />
+      <div id="taqNpcFallbackCfm" class="taq-npc-fallback-cfm" style="display:none;">
+        <div id="taqFallbackIco" class="ico">🍵</div>
+        <div id="taqFallbackTtl" class="ttl">Chưa có ảnh tiểu nhị riêng</div>
+        <div class="sub">Úp ảnh vào Xưởng video để hiện nhân vật ở bước này.</div>
+      </div>
+    </div>
+    <div id="taqCfmBox" class="taq-cfm-box" role="dialog" aria-live="polite">
+      <div class="taq-cfm-msg-row">
+        <span class="taq-cfm-badge">Tiểu nhị</span>
+        <div id="taqCfmText" class="taq-cfm-text"></div>
+      </div>
+      <div class="taq-cfm-actions">
+        <button id="taqCfmCancel" type="button" class="taq-cfm-btn taq-cfm-cancel">Chọn lại</button>
+        <button id="taqCfmOk" type="button" class="taq-cfm-btn taq-cfm-ok">Xác nhận</button>
+      </div>
     </div>
     <div class="taq-vid-modal hidden" id="taqVidModal" role="dialog" aria-modal="true" aria-label="Video món">
       <div class="taq-vid-hud">
@@ -5798,6 +5908,8 @@ const TAQ_MON = [
 let taqMonMa = (TAQ_MON[0] || {}).id || "";
 let taqMenuDong = true;
 let taqMenuDaVe = false;
+let taqPendingMonId = null;
+let taqMonDaGoi = null;
 let taqMonVideos = null;
 let taqKhoThuong = [];
 let taqKhoDacBiet = [];
@@ -5954,27 +6066,132 @@ function taqDongMenu() {
   taqMenuDong = true;
   taqVe();
 }
+function taqDuongDanAnhMon(mon) {
+  if (!mon) return "";
+  if (mon.img) return mon.img;
+  const idx = TAQ_MON.findIndex(m => m.id === mon.id);
+  if (idx < 0) return "";
+  return "../assets/klo/klo_npc_taq_mon_" + String(idx + 1).padStart(2, "0") + ".png";
+}
+
+function taqClipLabel(mon) {
+  const n = Number(mon.maxClips) || 0;
+  return n === 0 ? "toàn bộ kho" : (n + " clip");
+}
+
+function taqFlashVi() {
+  const el = document.getElementById("kloLinhThach");
+  if (!el) return;
+  el.classList.remove("taq-wallet-flash");
+  void el.offsetWidth;
+  el.classList.add("taq-wallet-flash");
+}
+
+function taqAnXacNhan(moLaiMenu) {
+  taqPendingMonId = null;
+  const bd = document.getElementById("taqCfmBackdrop");
+  const stage = document.getElementById("taqNpcStageCfm");
+  const box = document.getElementById("taqCfmBox");
+  if (bd) { bd.classList.remove("show"); bd.setAttribute("aria-hidden", "true"); }
+  if (stage) { stage.classList.remove("show"); stage.setAttribute("aria-hidden", "true"); }
+  if (box) box.classList.remove("show");
+  if (moLaiMenu) {
+    taqMenuDong = false;
+    taqMenuDaVe = false;
+    taqVe();
+    if (typeof taqCapNhatActive === "function") taqCapNhatActive();
+  }
+}
+
+function taqMoXacNhan(mon) {
+  taqPendingMonId = mon.id;
+  taqMenuDong = true;
+  taqMenuDaVe = false;
+  taqVe();
+
+  const bd = document.getElementById("taqCfmBackdrop");
+  const stage = document.getElementById("taqNpcStageCfm");
+  const img = document.getElementById("taqNpcImgCfm");
+  const fb = document.getElementById("taqNpcFallbackCfm");
+  const fbIco = document.getElementById("taqFallbackIco");
+  const fbTtl = document.getElementById("taqFallbackTtl");
+  const box = document.getElementById("taqCfmBox");
+  const txt = document.getElementById("taqCfmText");
+  const okBtn = document.getElementById("taqCfmOk");
+
+  const src = taqDuongDanAnhMon(mon);
+  if (img && fb) {
+    img.style.display = "none";
+    fb.style.display = "none";
+    img.onload = () => { img.style.display = "block"; fb.style.display = "none"; };
+    img.onerror = () => {
+      img.style.display = "none";
+      if (fbIco) fbIco.textContent = mon.icon || "🍵";
+      if (fbTtl) fbTtl.textContent = mon.name + " · chưa có ảnh riêng";
+      fb.style.display = "flex";
+    };
+    img.alt = "Tiểu nhị " + mon.name;
+    if (src) img.src = src;
+    else img.onerror();
+  }
+
+  const daGoi = (mon.id === taqMonDaGoi && taqCoClip(mon));
+  const gia = Number(mon.price) || 0;
+  if (daGoi) {
+    txt.innerHTML = "Khách quan muốn <b>xem lại</b> " + mon.icon + " <b>" + esc(mon.name) +
+      "</b> <span style='color:#6ee7b7;'>(không trừ thêm LT)</span> phải không?";
+    okBtn.textContent = "Xem lại (0 LT)";
+  } else {
+    txt.innerHTML = "Khách quan gọi " + mon.icon + " <b>" + esc(mon.name) +
+      "</b> <span style='color:#fcd34d;'>(" + gia + " LT · " + taqClipLabel(mon) + ")</span> phải không?";
+    okBtn.textContent = "Xác nhận (-" + gia + " LT)";
+  }
+
+  if (bd) { bd.classList.add("show"); bd.setAttribute("aria-hidden", "false"); }
+  if (stage) { stage.classList.add("show"); stage.setAttribute("aria-hidden", "false"); }
+  if (box) box.classList.add("show");
+  if (typeof taqDatNpc === "function") taqDatNpc(mon);
+}
+
 function taqChonMon(ma) {
   const mon = TAQ_MON.find(m => m.id === ma);
   if (!mon) return;
-  if (ma === taqMonMa) { taqMoVideo(mon); return; }
-  const gia = Math.max(0, parseInt(mon.price, 10) || 0);
-  const dangCo = kloTien();
-  if (dangCo < gia) {
-    kloNoiDung("Không đủ linh thạch để gọi " + mon.name + ": cần " + gia + " LT, đang có " + dangCo + " LT.");
-    return;
+  taqMoXacNhan(mon);
+}
+
+function taqThucHienGoiMon() {
+  const mon = TAQ_MON.find(m => m.id === taqPendingMonId);
+  if (!mon) return;
+  const daGoi = (mon.id === taqMonDaGoi && taqCoClip(mon));
+  const gia = Number(mon.price) || 0;
+
+  if (!daGoi) {
+    const dangCo = kloTien();
+    if (dangCo < gia) {
+      kloNoiDung("Không đủ linh thạch để gọi " + mon.name + ": cần " + gia + " LT, đang có " + dangCo + " LT.");
+      taqAnXacNhan(true);
+      return;
+    }
+    st.linh_thach = dangCo - gia;
+    taqMonDaGoi = mon.id;
+    taqMonMa = mon.id;
+    luuPhien();
+    kloCapNhatVi();
+    taqFlashVi();
+    kloAmPhat("goi_tra");
+    kloNoiDung(mon.icon + " " + mon.name + " — " + mon.desc + " (đã trừ " + gia + " LT)");
+  } else {
+    taqMonMa = mon.id;
+    kloNoiDung(mon.icon + " Mở lại " + mon.name + " (không trừ thêm LT).");
   }
-  st.linh_thach = dangCo - gia;
-  luuPhien();
-  kloCapNhatVi();
-  taqMonMa = ma;
-  taqMenuDong = false;
-  kloAmPhat("goi_tra");
-  kloNoiDung(mon.icon + " " + mon.name + " — " + mon.desc + " (đã trừ " + gia + " LT)");
+
   taqCapNhatActive();
-  taqDatNpc(mon);
+  taqAnXacNhan(false);
+  taqMenuDong = false;
+  taqVe();
   taqMoVideo(mon);
 }
+
 function taqNguon(url) {
   const u = String(url || "").trim();
   let m;
@@ -6413,6 +6630,7 @@ function kloDoCaoThoai() {
 window.addEventListener("resize", kloDoCaoThoai);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(kloDoCaoThoai);
 function kloChonKhu(ma) {
+  if (ma !== "thanh_am_quan" && typeof taqAnXacNhan === "function") taqAnXacNhan(false);
   kloKhu = ma;
   if (ma === "thanh_am_quan") { taqMenuDong = true; taqMenuDaVe = false; }
   kloSheetMo = false;
@@ -6761,6 +6979,7 @@ function ptAnMo() {
   tlDongNganKeo();
 }
 function ptAnDong() {
+  if (typeof taqAnXacNhan === "function") taqAnXacNhan(false);
   const e = $("#phanThuongAn");
   if (e) { e.classList.remove("on"); e.classList.remove("klo-an-ui"); }
   kloSheetMo = false;
@@ -6771,6 +6990,12 @@ function ptAnDong() {
 gan("#moPhanThuongAn", "onclick", ptAnMo);
 gan("#dongPhanThuongAn", "onclick", ptAnDong);
 gan("#taqMenuClose", "onclick", taqDongMenu);
+gan("#taqCfmCancel", "onclick", () => {
+  kloNoiDung("Khách quan cứ thong thả xem lại thực đơn, chưa trừ linh thạch đâu ạ.");
+  taqAnXacNhan(true);
+});
+gan("#taqCfmBackdrop", "onclick", () => taqAnXacNhan(true));
+gan("#taqCfmOk", "onclick", taqThucHienGoiMon);
 gan("#taqVidDong", "onclick", taqDongVideo);
 gan("#taqVidTruoc", "onclick", () => taqChuyenVideo(-1));
 gan("#taqVidSau", "onclick", () => taqChuyenVideo(1));

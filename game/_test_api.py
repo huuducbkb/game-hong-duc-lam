@@ -3072,11 +3072,17 @@ check("Nhận diện Playlist YouTube trong game",
 check("Có nút Lướt tiếp ↗ mở YouTube Shorts",
       ('id="taqVidLuot"' in _pg_klo and 'href="https://www.youtube.com/shorts"' in _pg_klo
        and "Lướt tiếp ↗" in _pg_klo and 'target="_blank"' in _pg_klo), True)
-check("Gọi món mới trừ đúng giá, đủ tiền mới mở, mở lại không trừ",
-      all(x in _pg_klo for x in ("if (ma === taqMonMa)", "const gia = Math.max(0, parseInt(mon.price",
+check("Gọi món xác nhận tiểu nhị: chưa trừ trước, trừ đúng giá, mở lại 0 LT",
+      all(x in _pg_klo for x in ("let taqPendingMonId = null;", "taqMoXacNhan(mon)",
+                                 "const gia = Number(mon.price) || 0",
                                  "if (dangCo < gia)", "st.linh_thach = dangCo - gia",
-                                 "luuPhien();", "kloCapNhatVi();",
-                                 "Không đủ linh thạch để gọi")), True)
+                                 "taqMonDaGoi = mon.id", "taqFlashVi()", "Xem lại (0 LT)",
+                                 "taqThucHienGoiMon", "Không đủ linh thạch để gọi")), True)
+check("Giao diện xác nhận tiểu nhị đủ sân khấu, đèn ấm, backdrop, hộp và 2 nút",
+      all(x in _pg_klo for x in ("taq-npc-stage-cfm", "taq-npc-glow-cfm",
+                                 "taqNpcImgCfm", "taqNpcFallbackCfm",
+                                 "taqCfmBackdrop", "taqCfmBox", "taqCfmCancel",
+                                 "taqCfmOk", "taq-wallet-flash", "taqAnXacNhan(false)")), True)
 check("HUD phân biệt mục nguồn / playlist / video đơn",
       all(x in _pg_klo for x in ("Nguồn ", "taqDemNguon", "playlist", "video đơn",
                                  "nhiều bài trong 1 khung")), True)

@@ -46,10 +46,39 @@ def chay_viewport(browser, rong, cao):
     vao_quan(page)
 
     assert page.locator("#kloLinhThach").text_content() == "10000"
+
+    # 1. Bấm #1: hộp xác nhận + tiểu nhị hiện, CHƯA trừ ví, CHƯA mở video.
+    page.locator(".taq-dish").nth(0).click()
+    page.wait_for_timeout(500)
+    assert page.locator("#taqCfmBox").evaluate("e=>e.classList.contains('show')")
+    assert page.locator("#taqNpcStageCfm").evaluate("e=>e.classList.contains('show')")
+    page.wait_for_function(
+        "() => { const i=document.getElementById('taqNpcImgCfm'); return i && i.naturalWidth > 0 && i.style.display !== 'none'; }",
+        timeout=8000)
+    assert page.locator("#taqNpcImgCfm").evaluate("i=>i.naturalWidth") > 0
+    assert page.locator("#kloLinhThach").text_content() == "10000", "xác nhận chưa được trừ ví"
+    assert page.locator("#taqVidModal").evaluate("e=>e.classList.contains('hidden')")
+    assert "Xác nhận (-2 LT)" in page.locator("#taqCfmOk").inner_text()
+
+    # 2. Chọn lại: ví nguyên, menu mở lại, không mở video.
+    page.locator("#taqCfmCancel").click()
+    page.wait_for_timeout(300)
+    assert page.locator("#kloLinhThach").text_content() == "10000"
+    assert not page.locator("#taqCfmBox").evaluate("e=>e.classList.contains('show')")
+    assert not page.locator("#taqMenuPanel").evaluate("e=>e.classList.contains('hidden')")
+    assert page.locator("#taqVidModal").evaluate("e=>e.classList.contains('hidden')")
+
+    # 3. #2 không có ảnh riêng → fallback sạch; xác nhận mới trừ 3 LT và mở video.
     page.locator(".taq-dish").nth(1).click()
-    page.wait_for_timeout(400)
+    page.wait_for_timeout(600)
+    assert page.locator("#taqNpcFallbackCfm").evaluate("e=>getComputedStyle(e).display !== 'none'")
+    assert page.locator("#taqNpcImgCfm").evaluate("e=>getComputedStyle(e).display === 'none'")
+    assert "Xác nhận (-3 LT)" in page.locator("#taqCfmOk").inner_text()
+    page.locator("#taqCfmOk").click()
+    page.wait_for_timeout(700)
     assert page.locator("#kloLinhThach").text_content() == "9997", "món 3 LT phải còn 9997"
     assert json.loads(page.evaluate("localStorage.getItem('hdttl_phien')"))["linh_thach"] == 9997
+    assert not page.locator("#taqVidModal").evaluate("e=>e.classList.contains('hidden')")
     assert page.locator("#taqVidDem").text_content().startswith("Nguồn 1/")
     assert "playlist" in page.locator("#taqVidNote").text_content()
     assert "video đơn" in page.locator("#taqVidNote").text_content()
@@ -62,6 +91,46 @@ def chay_viewport(browser, rong, cao):
     assert ms["has"], "Chromium phải có Media Session"
     assert "Bánh Đậu Xanh" in ms["title"], ms
     assert "enablejsapi=1" in ms["jsapi"], ms
+
+    # 4. Đóng video, bấm lại #2: Xem lại 0 LT, không trừ lần 2.
+    page.evaluate("taqDongVideo()")
+    page.wait_for_timeout(100)
+    page.locator(".taq-dish").nth(1).click()
+    page.wait_for_timeout(400)
+    assert "Xem lại (0 LT)" in page.locator("#taqCfmOk").inner_text()
+    assert page.locator("#kloLinhThach").text_content() == "9997"
+    page.locator("#taqCfmOk").click()
+    page.wait_for_timeout(700)
+    assert page.locator("#kloLinhThach").text_content() == "9997", "mở lại không được trừ"
+    assert not page.locator("#taqVidModal").evaluate("e=>e.classList.contains('hidden')")
+
+    # 5. Ví 2 LT, chọn #3 (4 LT): chặn xác nhận, không mở video, báo đúng.
+    page.evaluate("taqDongVideo(); st.linh_thach=2; kloCapNhatVi();")
+    page.wait_for_timeout(100)
+    page.locator(".taq-dish").nth(2).click()
+    page.wait_for_timeout(250)
+    page.locator("#taqCfmOk").click()
+    page.wait_for_timeout(250)
+    assert page.locator("#kloLinhThach").text_content() == "2"
+    assert page.locator("#taqVidModal").evaluate("e=>e.classList.contains('hidden')")
+    assert not page.locator("#taqCfmBox").evaluate("e=>e.classList.contains('show')")
+    thong_bao = page.locator("#kloThoaiChu").text_content()
+    assert "cần 4 LT" in thong_bao and "đang có 2 LT" in thong_bao, thong_bao
+
+    # 6. Món đặc biệt 20 LT: xác nhận trừ đúng 20, HUD/iframe vẫn tách đúng.
+    page.evaluate("st.linh_thach=100; kloCapNhatVi();")
+    page.wait_for_timeout(100)
+    page.locator(".taq-dish").nth(4).click()
+    page.wait_for_timeout(400)
+    page.locator("#taqCfmOk").click()
+    page.wait_for_timeout(700)
+    assert page.locator("#kloLinhThach").text_content() == "80", "món 20 LT phải còn 80"
+    assert page.locator("#taqVidDem").text_content().startswith("Nguồn 1/")
+    assert "video đơn" in page.locator("#taqVidNote").text_content()
+    sub = page.locator(".taq-vid-sub").evaluate("e=>[e.clientWidth,e.scrollWidth]")
+    assert sub[1] <= sub[0] + 1, ("HUD bị cắt", sub)
+    kiem_tra_kich_thuoc(page, f"{rong}x{cao} đặc biệt")
+
     assert page.evaluate("taqNguon('https://x.test/a.mp3').kind") == "audio"
     assert page.evaluate("taqNguon('https://x.test/a.m4a').kind") == "audio"
     assert page.evaluate("taqNguon('https://x.test/a.mp4').kind") == "video"
@@ -75,36 +144,8 @@ def chay_viewport(browser, rong, cao):
       return navigator.mediaSession.metadata.title;
     }""")
     assert ms_audio == "Thử audio (1/1)", ms_audio
-    kiem_tra_kich_thuoc(page, f"{rong}x{cao}")
-
-    page.evaluate("taqDongVideo()")
-    page.wait_for_timeout(100)
-    page.locator(".taq-dish").nth(1).click()
-    page.wait_for_timeout(300)
-    assert page.locator("#kloLinhThach").text_content() == "9997", "mở lại không được trừ"
-
-    page.evaluate("taqDongVideo(); st.linh_thach=2; kloCapNhatVi();")
-    page.wait_for_timeout(100)
-    page.locator(".taq-dish").nth(2).click()
-    page.wait_for_timeout(250)
-    assert page.locator("#kloLinhThach").text_content() == "2"
-    assert page.locator("#taqVidModal").evaluate("e=>e.classList.contains('hidden')")
-    thong_bao = page.locator("#kloThoaiChu").text_content()
-    assert "cần 4 LT" in thong_bao and "đang có 2 LT" in thong_bao, thong_bao
-
-    page.evaluate("st.linh_thach=100; kloCapNhatVi();")
-    page.wait_for_timeout(100)
-    page.locator(".taq-dish").nth(4).click()
-    page.wait_for_timeout(400)
-    assert page.locator("#kloLinhThach").text_content() == "80", "món 20 LT phải còn 80"
-    assert page.locator("#taqVidDem").text_content().startswith("Nguồn 1/")
-    assert "video đơn" in page.locator("#taqVidNote").text_content()
-    sub = page.locator(".taq-vid-sub").evaluate("e=>[e.clientWidth,e.scrollWidth]")
-    assert sub[1] <= sub[0] + 1, ("HUD bị cắt", sub)
-    kiem_tra_kich_thuoc(page, f"{rong}x{cao} đặc biệt")
     assert not loi, loi
     page.close()
-
 
 def kiem_xuong(browser, rong, cao):
     page = browser.new_context(viewport={"width": rong, "height": cao}).new_page()
@@ -186,6 +227,6 @@ if __name__ == "__main__":
                 chay_viewport(browser, rong, cao)
                 kiem_xuong(browser, rong, cao)
             browser.close()
-        print("OK: trừ linh thạch, không trừ lặp, HUD nguồn/playlist, Xưởng video 390/1280, không tràn chữ")
+        print("OK: xác nhận tiểu nhị, trừ LT, mở lại 0 LT, chặn thiếu tiền, HUD/Media Session, Xưởng video 390/1280")
     finally:
         server.shutdown()
