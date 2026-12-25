@@ -12,7 +12,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - Nút `Lướt tiếp ↗` mở youtube.com/shorts tab mới.
 - Playwright 390×844: header 0..52, feed/iframe từ 52, 0 pageerror.
 - Engine 360/0; API 728/0; prompt SACH.
-- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+- **Đã push `50d3d20`** — CI **Kiểm thử** xanh (run `51796075004`); Pages xanh (run `51796074977`).
 
 ## 2026-12-25 · Sửa 3 lỗi Thanh Âm quán + nạp 4 Shorts
 - Menu Gọi món mặc định đóng; chỉ mở bằng `🍽 Gọi món`; reset khi vào KLO/chuyển khu.

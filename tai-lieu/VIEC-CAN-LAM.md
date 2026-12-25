@@ -9,7 +9,7 @@
 - [x] Nhận diện Playlist YouTube trong game + Xưởng đếm `(Playlist)`.
 - [x] Nút `Lướt tiếp ↗` mở youtube.com/shorts.
 - [x] Playwright 390×844; engine 360/0; API 728/0; prompt SACH.
-- [ ] Push `main`, ghi mã commit + CI vào 3 tài liệu bàn giao.
+- [x] **Đã push `50d3d20`** — CI **Kiểm thử** xanh (run `51796075004`); Pages xanh (run `51796074977`); đã ghi vào 3 tài liệu bàn giao.
 
 ## ✅ XONG 2026-12-25 — Sửa 3 lỗi Thanh Âm quán
 - [x] Menu Gọi món mặc định đóng, chỉ mở bằng nút 🍽.
