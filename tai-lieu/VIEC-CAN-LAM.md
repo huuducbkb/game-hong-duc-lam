@@ -10,7 +10,7 @@
 - [x] 8 slot `klo_npc_taq_mon_01..08.png`; upload PNG giữ alpha, chặn JPEG.
 - [x] `taq-mon-video.json` + 8 input video MP4/TikTok + nút lưu JSON trong Xưởng.
 - [x] Playwright 390×844 menu/Xưởng đạt; engine 360/0; API 708/0; prompt SACH.
-- [ ] Push `main`, ghi mã commit + CI vào `HOP-THU-AI.md`, `NHAT-KY.md`, `TRANG-THAI-DU-AN.md`.
+- [x] **Đã push `a15db54`** — CI **Kiểm thử** xanh (run `51772795411`); Pages xanh (run `51772795494`); đã ghi vào 3 tài liệu bàn giao.
 
 ## ✅ XONG 2026-12-25 — Đổi 25 giai nhân Di Hồng Viện (7 cũ + 18 PNTT)
 - [x] Giữ 7 gốc + ảnh/điểm; video xếp lại 01–07.

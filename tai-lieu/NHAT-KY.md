@@ -13,7 +13,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - `docs/assets/klo/taq-mon-video.json` + 8 ô URL video MP4/TikTok và nút lưu JSON trong Xưởng.
 - Playwright 390×844: menu 8 món, ví đúng, đóng/mở panel, không tràn; Xưởng 8 thẻ/8 PNG/8 video input, JSON 8 món; 0 pageerror.
 - Engine 360/0; API 708/0; prompt SACH; đồng bộ khớp.
-- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+- **Đã push `a15db54`** — CI **Kiểm thử** xanh (run `51772795411`); Pages xanh (run `51772795494`).
 
 ## 2026-12-25 · Đổi 25 giai nhân Di Hồng Viện (7 cũ + 18 PNTT)
 - Giữ 7 gốc đúng tên/ảnh/điểm: Liễu Như Yên 20, Hồng Điệp 10, Bạch Lãnh Sương 5, Ngao Thanh Lam 0, Hổ Bạch Vũ 0, Hồ Cẩm Tú 0, Xà Mặc Ngân 0; video xếp lại 01–07.
