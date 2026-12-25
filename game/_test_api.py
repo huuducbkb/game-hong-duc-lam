@@ -3048,17 +3048,24 @@ check("Gọi món đúng 8 tên Việt",
        "Gỏi Ngó Sen Tôm Thịt", "Phở Gà Đêm Sương", "Rượu Bầu Đá Cửu Chưng", "Nem Công Chả Phượng"])
 check("Gọi món đúng giá 2/3/4/5/20/25/30/35",
       [m["price"] for m in _E.TAQ_MON], [2, 3, 4, 5, 20, 25, 30, 35])
-check("Gọi món đúng 4 món đặc biệt + maxClips 1..8",
-      (sum(1 for m in _E.TAQ_MON if m["special"]), [m["maxClips"] for m in _E.TAQ_MON]),
-      (4, [1, 2, 3, 4, 5, 6, 7, 8]))
-check("Gọi món có badge ⭐ Đặc biệt", _pg_klo.count("⭐ Đặc biệt"), 1)
-check("Gọi món có nút Clip tiếp + Mở TikTok",
-      'id="taqVidTiep"' in _pg_klo and "taqTiepVideo" in _pg_klo
-      and "Mở TikTok ↗" in _pg_klo and "tiktok.com/embed/v2/" in _pg_klo, True)
+check("Gọi món đúng 4 món đặc biệt + maxClips theo giá",
+      (sum(1 for m in _E.TAQ_MON if m["dacBiet"]), [m["maxClips"] for m in _E.TAQ_MON]),
+      (4, [5, 10, 15, 20, 30, 40, 50, 0]))
+check("Gọi món có nhãn ▶ clip + Toàn bộ kho",
+      all(x in _pg_klo for x in ("▶ Toàn bộ kho", "· Kho đặc biệt", "taqNhanClip")), True)
+check("Gọi món có badge ⭐ Đặc biệt", _pg_klo.count("⭐ Đặc biệt"), 2)
+check("Gọi món có feed TikTok + phím + 5 nguồn",
+      all(x in _pg_klo for x in ('id="taqVidFeed"', "scroll-snap-type: y mandatory",
+                                 "100dvh", "ArrowUp", "ArrowDown", "youtube.com/embed/",
+                                 "tiktok.com/embed/v2/", "player.vimeo.com/video/",
+                                 "dailymotion.com/embed/video/", "taqVidTruoc", "taqVidSau")), True)
+check("Gọi món có kho chung + localStorage chống lặp",
+      all(x in _pg_klo for x in ("kho_thuong", "kho_dac_biet", "hdttl_taq_da_xem", "taqXaoTron")), True)
 _taq_json = json.load(open(os.path.join(_GOC_GAME, "docs/assets/klo/taq-mon-video.json"), encoding="utf-8"))
-check("taq-mon-video.json đúng 8 key + mảng rỗng",
+check("taq-mon-video.json đúng 10 key + mảng rỗng",
       list(_taq_json), ["tra_sen", "banh_dau", "che_hat_sen", "ruou_nep_cam",
-                        "goi_ngo_sen", "pho_ga", "ruou_bau_da", "nem_cong"])
+                        "goi_ngo_sen", "pho_ga", "ruou_bau_da", "nem_cong",
+                        "kho_thuong", "kho_dac_biet"])
 check("taq-mon-video.json giá trị là mảng", all(isinstance(v, list) for v in _taq_json.values()), True)
 check("KLO Đổ phường đủ 3 tab + xúc xắc chấm + cược",
       all(x in _pg_klo for x in ("🎲 Tài Xỉu", "🃏 Đoán Linh Thạch", "👑 Làm Nhà Cái",
@@ -3166,6 +3173,10 @@ check("Xưởng video quản lý taq-mon-video.json",
       "docs/assets/klo/taq-mon-video.json" in _pv_klo and "taqLuuVideo" in _pv_klo, True)
 check("Xưởng video có 3 lô copy Boba AI",
       _pv_klo.count("📋 Copy lô Boba AI"), 3)
+check("Xưởng video có 2 ô kho chung + đếm nền tảng",
+      (_pv_klo.count("data-taq-kho="), all(x in _pv_klo for x in
+       ("Kho thường (kho_thuong)", "Kho đặc biệt (kho_dac_biet)", "taqDemKho",
+        "vt.tiktok.com", "Dailymotion", "Vimeo"))), (2, True))
 check("Xưởng video có luật PURE TRANSPARENT BACKGROUND",
       "PURE TRANSPARENT BACKGROUND — isolated character cutout only, NO background scenery, "
       "NO room, NO border" in _pv_klo, True)

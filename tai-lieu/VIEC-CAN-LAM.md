@@ -4,6 +4,15 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-23** (xưởng âm Khoái Lạc Oa + nối audio)
 
+## ✅ XONG 2026-12-25 — TikTok dọc + kho chung
+- [x] maxClips theo giá 5/10/15/20/30/40/50/0; nhãn menu đúng.
+- [x] JSON 8 key món + `kho_thuong` + `kho_dac_biet`.
+- [x] Xáo trộn, ưu tiên chưa xem, localStorage `hdttl_taq_da_xem`, tự reset, báo thiếu clip.
+- [x] Modal full-screen scroll-snap, chỉ media active, HUD + phím + 5 nguồn.
+- [x] Xưởng 2 ô kho chung + đếm nền tảng + cảnh báo.
+- [x] Playwright 390×844; engine 360/0; API 720/0; prompt SACH.
+- [ ] Push `main`, ghi mã commit + CI vào 3 tài liệu bàn giao.
+
 ## ✅ XONG 2026-12-25 — Vá 8 món Việt + 3 lô Boba AI
 - [x] `TAQ_MON` đúng 8 tên/giá; 4 badge ⭐ Đặc biệt; maxClips 1–8.
 - [x] `taq-mon-video.json` 8 key, mảng clip rỗng.

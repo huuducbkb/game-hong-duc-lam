@@ -355,6 +355,29 @@ def _taq_lo_html() -> str:
   </details>"""
 
 
+def _taq_kho_html() -> str:
+    return f"""
+  <div class="klo-kho-chung" id="taq-kho-chung">
+    <h3 class="klo-phu">📚 Kho clip chung — xáo trộn & chống lặp</h3>
+    <p class="mota">Dán hàng loạt, mỗi dòng một link. <b>Kho thường</b> dùng cho mọi món;
+    <b>Kho đặc biệt</b> chỉ dùng cho 4 món ⭐ Đặc biệt (20/25/30/35 LT).</p>
+    <label class="klo-npc-ten" for="taq-kho-thuong">Kho thường (kho_thuong)</label>
+    <textarea id="taq-kho-thuong" data-taq-kho="kho_thuong" rows="5"
+              placeholder="Mỗi dòng một link YouTube / TikTok / Vimeo / Dailymotion / MP4"
+              style="width:100%;padding:8px;border-radius:8px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:11px"
+              oninput="taqDemKho()"></textarea>
+    <div class="taq-kho-dem" data-taq-kho-dem="kho_thuong">Chưa có link.</div>
+    <label class="klo-npc-ten" for="taq-kho-dac-biet" style="margin-top:10px">Kho đặc biệt (kho_dac_biet)</label>
+    <textarea id="taq-kho-dac-biet" data-taq-kho="kho_dac_biet" rows="5"
+              placeholder="Mỗi dòng một link YouTube / TikTok / Vimeo / Dailymotion / MP4"
+              style="width:100%;padding:8px;border-radius:8px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:11px"
+              oninput="taqDemKho()"></textarea>
+    <div class="taq-kho-dem" data-taq-kho-dem="kho_dac_biet">Chưa có link.</div>
+    <div class="klo-note">Link rút gọn <b>vt.tiktok.com</b> chưa có <code>/video/&lt;ID&gt;</code>
+    sẽ bị cảnh báo và không được tính là TikTok hợp lệ.</div>
+  </div>"""
+
+
 def _taq_mon_section() -> str:
     the = []
     for idx, m in enumerate(E.TAQ_MON, 1):
@@ -367,8 +390,8 @@ def _taq_mon_section() -> str:
           {'✅ Đã có PNG' if K.co_anh(file) else '⬜ Chưa có PNG'}</span>
       </div>
       {_taq_anh(file, slot)}
-      <div class="klo-npc-ten">{m['icon']} #{idx} · {H.escape(m['name'])}</div>
-      <div class="klo-npc-mo">{m['price']} linh thạch · tối đa {m['maxClips']} clip · PNG tách nền</div>
+      <div class="klo-npc-ten">{m['icon']} #{idx} · {H.escape(m['name'])}{' · ⭐ Đặc biệt' if m.get('dacBiet') else ''}</div>
+      <div class="klo-npc-mo">{m['price']} linh thạch · {'Toàn bộ kho' if m['maxClips'] == 0 else 'tối đa ' + str(m['maxClips']) + ' clip'} · PNG tách nền</div>
       <div class="klo-npc-pc">{H.escape(m['desc'])}</div>
       <div style="display:flex;flex-direction:column;gap:4px;margin-top:7px">
         <textarea data-taq-video="{H.escape(m['id'])}" data-taq-ten="{H.escape(m['name'])}"
@@ -391,6 +414,7 @@ def _taq_mon_section() -> str:
   </div>
   <div class="klo-npc-grid">{''.join(the)}</div>
   {_taq_lo_html()}
+  {_taq_kho_html()}
   <details class="gop-phan">
     <summary>📄 Xem JSON video từng món</summary>
     <textarea readonly rows="14" id="taq-video-json"></textarea>
@@ -1352,8 +1376,40 @@ function taqDienVideo(ds){
     if(!Array.isArray(v)) v=(v&&typeof v==='object')?[v.video||v.tiktok]:[];
     inp.value=(v||[]).filter(Boolean).join('\\n');
   });
+  document.querySelectorAll('[data-taq-kho]').forEach(ta=>{
+    const v=ds[ta.dataset.taqKho];
+    ta.value=Array.isArray(v)?v.filter(Boolean).join('\\n'):'';
+  });
+  taqDemKho();
   taqJsonHien(ds);
 }
+function taqNenTang(url){
+  const u=String(url||'').trim();
+  if(/(?:youtube\.com\/(?:shorts\/|watch\?v=)|youtu\.be\/)[\w-]{6,}/i.test(u)) return 'YouTube';
+  if(/tiktok\.com\/(?:@[^/]+\/)?video\/\d+/i.test(u)) return 'TikTok';
+  if(/vimeo\.com\/(?:video\/)?\d+/i.test(u)) return 'Vimeo';
+  if(/(?:dailymotion\.com\/video\/|dai\.ly\/)[\w]+/i.test(u)) return 'Dailymotion';
+  if(/\.(mp4|webm)(\?|#|$)/i.test(u)) return 'MP4';
+  if(/vt\.tiktok\.com/i.test(u)) return 'short';
+  return 'invalid';
+}
+function taqDemKho(){
+  document.querySelectorAll('[data-taq-kho]').forEach(ta=>{
+    const ds=ta.value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+    const dem={YouTube:0,TikTok:0,Vimeo:0,Dailymotion:0,MP4:0,short:0,invalid:0};
+    ds.forEach(u=>{dem[taqNenTang(u)]++;});
+    const hopLe=ds.length-dem.short-dem.invalid;
+    const out=document.querySelector('[data-taq-kho-dem="'+ta.dataset.taqKho+'"]');
+    if(!out) return;
+    let html='<b class="ok">'+hopLe+' link hợp lệ</b> · YouTube '+dem.YouTube
+      +' · TikTok '+dem.TikTok+' · Vimeo '+dem.Vimeo+' · Dailymotion '+dem.Dailymotion
+      +' · MP4 '+dem.MP4;
+    if(dem.short) html+='<br><b class="warn">⚠ '+dem.short+' link vt.tiktok.com rút gọn — cần /video/&lt;ID&gt;.</b>';
+    if(dem.invalid) html+='<br><b class="warn">⚠ '+dem.invalid+' link không hợp lệ.</b>';
+    out.innerHTML=html;
+  });
+}
+
 async function taqTaiJson(){
   const tt=document.getElementById('taq-video-tt');
   if(tt) tt.textContent='Đang tải JSON…';
@@ -1379,7 +1435,11 @@ async function taqLuuVideo(){
   document.querySelectorAll('[data-taq-video]').forEach(inp=>{
     const ma=inp.dataset.taqVideo;
     const max=parseInt(inp.dataset.taqMax,10)||0;
-    ds[ma]=inp.value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean).slice(0,max);
+    const arr=inp.value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
+    ds[ma]=max===0?arr:arr.slice(0,max);
+  });
+  document.querySelectorAll('[data-taq-kho]').forEach(ta=>{
+    ds[ta.dataset.taqKho]=ta.value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
   });
   if(tt) tt.textContent='Đang lưu JSON lên GitHub…';
   try{
@@ -1394,6 +1454,7 @@ async function taqLuuVideo(){
 
 khoiTaoKloUp();
 taqTaiJson();
+taqDemKho();
 
 document.addEventListener('DOMContentLoaded',khoiTaoKiemTra);
 </script>

@@ -1126,7 +1126,8 @@
         "name": "Trà Sen Tây Hồ",
         "price": 2,
         "special": false,
-        "maxClips": 1,
+        "dacBiet": false,
+        "maxClips": 5,
         "img": "../assets/klo/klo_npc_taq_mon_01.png",
         "desc": "Ướp hương sen sớm trong sương, uống một ngụm thanh mát tận tâm can ạ."
     },
@@ -1136,7 +1137,8 @@
         "name": "Bánh Đậu Xanh",
         "price": 3,
         "special": false,
-        "maxClips": 2,
+        "dacBiet": false,
+        "maxClips": 10,
         "img": "../assets/klo/klo_npc_taq_mon_02.png",
         "desc": "Nhuyễn mịn tan ngay đầu lưỡi, dùng cùng trà sen nóng thì đúng bài."
     },
@@ -1146,7 +1148,8 @@
         "name": "Chè Hạt Sen Long Nhãn",
         "price": 4,
         "special": false,
-        "maxClips": 3,
+        "dacBiet": false,
+        "maxClips": 15,
         "img": "../assets/klo/klo_npc_taq_mon_03.png",
         "desc": "Hạt sen bùi gói trong cùi nhãn ngọt thanh, mát lòng cả đêm khuya."
     },
@@ -1156,7 +1159,8 @@
         "name": "Rượu Nếp Cẩm",
         "price": 5,
         "special": false,
-        "maxClips": 4,
+        "dacBiet": false,
+        "maxClips": 20,
         "img": "../assets/klo/klo_npc_taq_mon_04.png",
         "desc": "Men nếp cẩm tím ủ chum đất, vị ngọt dịu mà hậu ấm nồng rất đưa chuyện."
     },
@@ -1166,7 +1170,8 @@
         "name": "Gỏi Ngó Sen Tôm Thịt",
         "price": 20,
         "special": true,
-        "maxClips": 5,
+        "dacBiet": true,
+        "maxClips": 30,
         "img": "../assets/klo/klo_npc_taq_mon_05.png",
         "desc": "Ngó sen giòn sần sật, tôm thịt ngọt tự nhiên kèm chút rau thơm cay nhẹ."
     },
@@ -1176,7 +1181,8 @@
         "name": "Phở Gà Đêm Sương",
         "price": 25,
         "special": true,
-        "maxClips": 6,
+        "dacBiet": true,
+        "maxClips": 40,
         "img": "../assets/klo/klo_npc_taq_mon_06.png",
         "desc": "Nước dùng trong ngọt mùi quế hồi, nóng hổi sưởi ấm ngay giữa đêm lạnh."
     },
@@ -1186,7 +1192,8 @@
         "name": "Rượu Bầu Đá Cửu Chưng",
         "price": 30,
         "special": true,
-        "maxClips": 7,
+        "dacBiet": true,
+        "maxClips": 50,
         "img": "../assets/klo/klo_npc_taq_mon_07.png",
         "desc": "Rượu đất võ trong vắt như nước suối, nồng đượm lắm — công tử uống từ từ nhé."
     },
@@ -1196,7 +1203,8 @@
         "name": "Nem Công Chả Phượng",
         "price": 35,
         "special": true,
-        "maxClips": 8,
+        "dacBiet": true,
+        "maxClips": 0,
         "img": "../assets/klo/klo_npc_taq_mon_08.png",
         "desc": "Món quý của yến tiệc đêm nay, bày biện cầu kỳ — đặc sản đắt khách nhất quán."
     }

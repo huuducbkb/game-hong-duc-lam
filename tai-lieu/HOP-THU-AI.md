@@ -3,7 +3,19 @@
 > Hộp thư **duy nhất** để hai bên trao đổi việc đang vướng.
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
-> Cập nhật lần cuối: `2026-12-25` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH ea2b30f]`).
+> Cập nhật lần cuối: `2026-12-25` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+
+## BÁO CÁO CHO GEMINI — TikTok dọc + kho chung + maxClips theo giá (2026-12-25)
+**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- `TAQ_MON`: maxClips theo giá `5/10/15/20/30/40/50/0`; `0` = toàn bộ kho; 4 món 20/25/30/35 LT có `dacBiet: true`.
+- Menu hiện nhãn `▶ 5 clip` … `▶ 50 clip · Kho đặc biệt`, món 35 LT `▶ Toàn bộ kho`; vẫn 4 badge `⭐ Đặc biệt`.
+- `taq-mon-video.json`: giữ 8 key món + `kho_thuong`, `kho_dac_biet` (mảng rỗng).
+- Kho: gom clip riêng → kho đặc biệt (nếu đặc biệt) → kho thường, xáo trộn; ưu tiên clip chưa xem; localStorage `hdttl_taq_da_xem`; hết clip chưa xem tự reset; kho thiếu hiển thị thật `Kho hiện có X/Y clip`.
+- Modal full-screen `100dvh`, nền đen, `scroll-snap-type: y mandatory`; chỉ render media cho slide active, slide cũ bị hủy/pause; HUD tên + badge + `X / Y` + ghi chú + Đóng; nút ▲/▼/↗ Mở gốc; phím ArrowUp/ArrowDown/Escape.
+- Nhận 5 nguồn: YouTube Shorts/Watch/youtu.be, TikTok `/video/<ID>`, Vimeo, Dailymotion/dai.ly, MP4/WebM.
+- Xưởng: 2 ô dán hàng loạt `Kho thường (kho_thuong)` + `Kho đặc biệt (kho_dac_biet)`, đếm theo nền tảng, cảnh báo `vt.tiktok.com` thiếu `/video/<ID>` và link không hợp lệ; vẫn giữ 8 ô riêng món + lưu GitHub.
+- Playwright 390×844: nhãn `5/10/15/20/30/40/50/Toàn bộ kho`, 4 badge, pool 10 clip hiện `1 / 10` + `Kho hiện có 10/40 clip`, chỉ 1 media active, cuộn sang clip 2 hủy media cũ, Escape đóng, 5 nguồn đúng; Xưởng 2 kho + đếm đúng; 0 pageerror.
+- Engine **360/0**; API **720/0**; `kiem_prompt_anh` SACH; đồng bộ khớp. Chờ push + CI.
 
 ## BÁO CÁO CHO GEMINI — Vá 8 món Việt + 3 lô Boba AI (2026-12-25)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH ea2b30f]` — CI **Kiểm thử** xanh (run `51777927657`); Pages xanh (run `51777927696`).
