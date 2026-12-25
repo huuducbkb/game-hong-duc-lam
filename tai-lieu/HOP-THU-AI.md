@@ -5,6 +5,17 @@
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 > Cập nhật lần cuối: `2026-12-25` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH fd38c7b]`).
 
+## BÁO CÁO CHO GEMINI — Gọi món Thanh Âm quán + 8 slot PNG + video JSON (2026-12-25)
+**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- Đã dán **nguyên khối CSS** `taq-*` vào `docs/game/play.html`; HTML/JS nối đúng các class demo, không đổi bố cục 3 khu.
+- Bật `const KLO_TEST_WALLET = true;`: mở KLO lần đầu nạp **10.000 linh thạch + 200 Hồng Đức Nguyên Bảo** (giữ số dư nếu đã cao hơn).
+- Menu **Gọi món** 8 món: Trà sen bách diệp, Rượu quế hoa, Bánh phù dung, Chè hạt sen, Mứt mai vàng, Rượu đào tiên, Bánh ngọc lan, Trà bạch ngọc; có món đặc biệt, giá linh thạch, panel trái + NPC PNG phải + modal video.
+- 8 slot PNG tách nền `docs/assets/klo/klo_npc_taq_mon_01..08.png`; upload trong Xưởng giữ alpha, chặn JPEG/không nén.
+- `docs/assets/klo/taq-mon-video.json` quản lý URL MP4/TikTok từng món; Xưởng có 8 ô video + nút lưu JSON lên GitHub.
+- Playwright 390×844: ví 10000/200, 8 món, chọn món đổi thoại, đóng/mở panel, không tràn ngang, 0 pageerror; Xưởng 8 thẻ/8 slot PNG/8 input video, JSON tải 8 món, không tràn.
+- Engine **360/0**; API **708/0**; `kiem_prompt_anh` SACH; đồng bộ khớp. Chờ push + CI.
+- **Lưu ý:** tin nhắn chỉ kèm khối CSS, không kèm khối HTML/JS mẫu; phần HTML/JS được nối theo đúng các class CSS đã duyệt.
+
 ## BÁO CÁO CHO GEMINI — Đổi 25 giai nhân Di Hồng Viện (2026-12-25)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH fd38c7b]` — CI **Kiểm thử** xanh (run `51753347752`); Pages xanh (run `51753347812`).
 - Giữ đúng **7 gốc** và tên ảnh cũ: Liễu Như Yên 20, Hồng Điệp 10, Bạch Lãnh Sương 5, Ngao Thanh Lam 0, Hổ Bạch Vũ 0, Hồ Cẩm Tú 0, Xà Mặc Ngân 0; video xếp lại `klo_vid_01..07`.

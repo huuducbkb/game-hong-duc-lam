@@ -3029,7 +3029,20 @@ check("KLO khung thoại kính mờ trong suốt bo 22px + nút active đỏ đ�
                                  "color:#f7efe2", "text-shadow:0 1px 4px rgba(0,0,0,.85)",
                                  "background:rgba(32,18,15,.60)", "background:rgba(124,36,36,.88)")), True)
 check("KLO Thanh Âm quán đủ tag + 3 nút mới",
-      all(x in _pg_klo for x in ("♪ Tỳ bà", "🫖 Gọi trà", "🎵 Ca múa", "🎁 Thưởng hoa")), True)
+      all(x in _pg_klo for x in ("♪ Tỳ bà", "🍵 Gọi món", "🎵 Ca múa", "🎁 Thưởng hoa")), True)
+check("Gọi món có đúng 8 món", len(_E.TAQ_MON), 8)
+check("Gọi món có panel + NPC tách nền + modal video",
+      all(x in _pg_klo for x in ("taq-menu-panel", "taq-npc-wrap", "taq-vid-modal",
+                                 "taqMenuHtml", "taqChonMon", "taqMoVideo")), True)
+check("Gọi món bật ví test 10000 LT + 200 HDB",
+      "const KLO_TEST_WALLET = true;" in _pg_klo and "function kloNapViTest" in _pg_klo
+      and "st.linh_thach = 10000" in _pg_klo and "200 - kloHDB()" in _pg_klo, True)
+check("Gọi món đọc danh sách video từng món",
+      "assets/klo/taq-mon-video.json" in _pg_klo and "taqVideoCua" in _pg_klo, True)
+check("Gọi món đủ 8 tên PNG tách nền",
+      all(f"klo_npc_taq_mon_{i:02d}.png" in m["anh"] for i, m in enumerate(_E.TAQ_MON, 1)), True)
+_taq_json = json.load(open(os.path.join(_GOC_GAME, "docs/assets/klo/taq-mon-video.json"), encoding="utf-8"))
+check("taq-mon-video.json đủ 8 món", len(_taq_json), 8)
 check("KLO Đổ phường đủ 3 tab + xúc xắc chấm + cược",
       all(x in _pg_klo for x in ("🎲 Tài Xỉu", "🃏 Đoán Linh Thạch", "👑 Làm Nhà Cái",
                                  "Chọn cửa cược và bấm Lắc bát", "Tài (11–17 · 1:1)",
@@ -3052,7 +3065,7 @@ _pv_klo = open(os.path.join(_GOC_GAME, "docs/xuong-video/index.html"), encoding=
 check("Xưởng video có mục Khoái Lạc Oa riêng", 'id="phan-khoai-lac-oa"' in _pv_klo, True)
 check("Xưởng video KLO đủ 3 khu",
       all(f'id="klo-{k["ma"]}"' in _pv_klo for k in _E.KLO_MEDIA), True)
-check("Xưởng video KLO đủ 25 chân dung", _pv_klo.count('class="klo-npc"'), 25)
+check("Xưởng video KLO đủ 25 chân dung + 8 món", _pv_klo.count('class="klo-npc"'), 33)
 check("Xưởng video KLO đủ 25 slot video",
       all(f'klo_vid_{i:02d}' in _pv_klo for i in range(1, 26)), True)
 check("Xưởng video KLO có nhãn Chưa có video (sẵn sàng úp)",
@@ -3062,7 +3075,7 @@ check("Xưởng video KLO dùng SHARED ART STYLE mới",
 check("Xưởng video KLO nhắc người lớn trưởng thành",
       "ADULT CHARACTER RULE" in _pv_klo, True)
 check("Xưởng video KLO có nút úp ảnh từng slot",
-      _pv_klo.count('data-klo-up="anh"'), 28)
+      _pv_klo.count('data-klo-up="anh"'), 36)
 check("Xưởng video KLO có nút úp video từng slot",
       _pv_klo.count('data-klo-up="video"'), 28)
 check("Xưởng video KLO có ô token GitHub dùng chung Xưởng ảnh",
@@ -3074,7 +3087,7 @@ check("Xưởng video KLO đẩy file lên GitHub Contents API đúng docs/asset
 check("Xưởng video KLO nén ảnh + xem trước ngay trên thẻ, không khung lặp",
       "kloNenAnh" in _pv_klo and "kloHienAnh" in _pv_klo and "kloHienVideo" in _pv_klo
       and 'class="klo-preview"' not in _pv_klo
-      and _pv_klo.count('class="klo-anh" data-klo-anh-khung'), 28)
+      and _pv_klo.count('class="klo-anh" data-klo-anh-khung'), 36)
 check("Xưởng video KLO có đúng 1 khung video mỗi thẻ",
       _pv_klo.count('class="klo-video-khung" data-klo-video-khung'), 28)
 check("Xưởng video KLO dò file đã có trên GitHub khi mở trang",
@@ -3098,8 +3111,8 @@ check("Xưởng video KLO tự kiểm tra lại sau khi úp",
 check("Xưởng video KLO có ghi chú đích + link GitHub úp tay",
       "docs/assets/klo/" in _pv_klo
       and "github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" in _pv_klo, True)
-check("Xưởng video KLO có thanh tiến trình ở 56 nút úp",
-      _pv_klo.count('class="klo-thanh"'), 56)
+check("Xưởng video KLO có thanh tiến trình ở 64 nút úp",
+      _pv_klo.count('class="klo-thanh"'), 64)
 check("Xưởng video KLO gắn lại ảnh/video khi Kiểm tra Đạt",
       "kloHienAnh(hop,r.url)" in _pv_klo and "kloHienVideo(hop,r.url)" in _pv_klo, True)
 check("Xưởng video KLO phá cache khi gắn lại ảnh/video",
@@ -3127,7 +3140,14 @@ check("Xưởng video KLO có nút Kiểm tra từng thẻ + Kiểm tra tất c�
 check("Xưởng video KLO có tỷ lệ kỳ vọng trên từng slot",
       _pv_klo.count('data-klo-ti-le="9/16"'), 6)
 check("Xưởng video KLO có tỷ lệ 3/4 trên từng slot",
-      _pv_klo.count('data-klo-ti-le="3/4"'), 50)
+      _pv_klo.count('data-klo-ti-le="3/4"'), 58)
+check("Xưởng video có 8 slot PNG Gọi món giữ alpha",
+      _pv_klo.count('data-klo-giu-png="1"'), 8)
+check("Xưởng video có 8 input video + JSON Gọi món",
+      _pv_klo.count('data-taq-video='), 8)
+check("Xưởng video quản lý taq-mon-video.json",
+      "docs/assets/klo/taq-mon-video.json" in _pv_klo and "taqLuuVideo" in _pv_klo, True)
+
 check("Xưởng video có nút nổi lên/xuống + safe-area mobile",
       'class="nav-noi"' in _pv_klo and "safe-area-inset-bottom" in _pv_klo
       and 'id="dau-trang"' in _pv_klo and 'id="cuoi-trang"' in _pv_klo, True)

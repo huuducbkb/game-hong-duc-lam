@@ -1119,6 +1119,88 @@
         "diem_dau": 0
     }
 ]
+  const TAQ_MON = [
+    {
+        "so": 1,
+        "ma": "tra_sen",
+        "ten": "Trà sen bách diệp",
+        "loai": "Trà",
+        "gia": 5,
+        "dac_biet": false,
+        "anh": "assets/klo/klo_npc_taq_mon_01.png",
+        "mo_ta": "Trà ướp sen bách diệp, hương thanh, vị hậu ngọt."
+    },
+    {
+        "so": 2,
+        "ma": "ruou_que",
+        "ten": "Rượu quế hoa",
+        "loai": "Rượu",
+        "gia": 8,
+        "dac_biet": false,
+        "anh": "assets/klo/klo_npc_taq_mon_02.png",
+        "mo_ta": "Rượu quế hoa ủ mật ong, thơm nồng mà không gắt."
+    },
+    {
+        "so": 3,
+        "ma": "banh_phu_dung",
+        "ten": "Bánh phù dung",
+        "loai": "Bánh",
+        "gia": 6,
+        "dac_biet": false,
+        "anh": "assets/klo/klo_npc_taq_mon_03.png",
+        "mo_ta": "Bánh phù dung nhân hạt sen, vỏ mềm như cánh hoa."
+    },
+    {
+        "so": 4,
+        "ma": "che_hat_sen",
+        "ten": "Chè hạt sen",
+        "loai": "Chè",
+        "gia": 4,
+        "dac_biet": false,
+        "anh": "assets/klo/klo_npc_taq_mon_04.png",
+        "mo_ta": "Chè hạt sen tuyết, ngọt dịu, ăn cùng long nhãn."
+    },
+    {
+        "so": 5,
+        "ma": "mut_mai",
+        "ten": "Mứt mai vàng",
+        "loai": "Mứt",
+        "gia": 7,
+        "dac_biet": false,
+        "anh": "assets/klo/klo_npc_taq_mon_05.png",
+        "mo_ta": "Mứt mai vàng dẻo, chua nhẹ, hợp với trà nóng."
+    },
+    {
+        "so": 6,
+        "ma": "ruou_dao",
+        "ten": "Rượu đào tiên",
+        "loai": "Rượu",
+        "gia": 12,
+        "dac_biet": false,
+        "anh": "assets/klo/klo_npc_taq_mon_06.png",
+        "mo_ta": "Rượu đào ủ trong bình ngọc, hương hoa đào thoảng."
+    },
+    {
+        "so": 7,
+        "ma": "banh_ngoc_lan",
+        "ten": "Bánh ngọc lan",
+        "loai": "Bánh",
+        "gia": 9,
+        "dac_biet": true,
+        "anh": "assets/klo/klo_npc_taq_mon_07.png",
+        "mo_ta": "Bánh ngọc lan cánh mỏng, phủ đường phèn và hoa lan."
+    },
+    {
+        "so": 8,
+        "ma": "tra_bach_ngoc",
+        "ten": "Trà bạch ngọc",
+        "loai": "Trà",
+        "gia": 15,
+        "dac_biet": true,
+        "anh": "assets/klo/klo_npc_taq_mon_08.png",
+        "mo_ta": "Trà bạch ngọc cực phẩm, chỉ pha một ấm mỗi đêm."
+    }
+]
   const KLO_BAC_THIEN_CAM = [
     {
         "ma": "khach_la",
@@ -4580,7 +4662,7 @@
     TL_PHAM_GIAI, TL_THANH_THUC, TL_CONG_PHAP, TL_VO_KY, TL_PHAP_THUAT,
     _pham_giai, _thanh_thuc, _gia_hoc, _gia_nang,
     tl_ky_nang_cua, tl_nang_cap, tl_phan_thuong_an, KLO_MEDIA,
-    KLO_NPC, KLO_BAC_THIEN_CAM, KLO_HANH_DONG,
+    KLO_NPC, TAQ_MON, KLO_BAC_THIEN_CAM, KLO_HANH_DONG,
     klo_moi, klo_dam_bao, klo_bac, klo_thien_cam, klo_tang, klo_npc,
     TL_VIEC, TL_YEU_THU, TL_CONG_THUC, TL_CHO_HANG, TL_BAN_GIA, TL_TU_VI_THUA, TRAN_CANH_GIOI,
     NGAY_MOI_NAM, THANG_MOI_NAM, NGAY_MOI_THANG,

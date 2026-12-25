@@ -390,9 +390,104 @@ body{
 .klo-dem .tl-nut{background:rgba(255,255,255,.08);color:#f1d9c8;border-color:rgba(241,217,200,.4)}
 .klo-dialog.klo-an-ui .klo-top,.klo-dialog.klo-an-ui .klo-khu-nav,.klo-dialog.klo-an-ui .klo-thoai,
 .klo-dialog.klo-an-ui .klo-sheet,.klo-dialog.klo-an-ui .klo-khu-noi{display:none!important}
+.klo-dialog.klo-an-ui .taq-npc-wrap,.klo-dialog.klo-an-ui .taq-menu-panel,
+.klo-dialog.klo-an-ui .taq-vid-modal{display:none!important}
 .klo-dialog.klo-sheet-mo .klo-congcu{display:none}
 .klo-dialog.klo-an-ui .klo-congcu{bottom:calc(env(safe-area-inset-bottom) + 14px)}
 .klo-dialog.klo-an-ui #kloAmNut{display:none}
+/* ===== KLO · Thanh Âm quán — Gọi món (khớp bản demo) ===== */
+.taq-npc-wrap {
+  position: absolute; right: -16px;
+  bottom: calc(var(--klo-thoai-cao, 148px) + env(safe-area-inset-bottom) + 6px);
+  width: 60%; max-width: 280px; z-index: 8; pointer-events: none;
+  transition: opacity .26s ease, transform .26s ease;
+}
+.taq-npc-wrap.hidden { opacity: 0; transform: translateX(18px); }
+.taq-npc-img {
+  display: block; width: 100%; height: auto;
+  background: transparent; border: none; object-fit: contain;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,.58));
+  transition: opacity .2s ease;
+}
+.taq-npc-img.swap { opacity: .15; }
+
+.taq-menu-panel {
+  position: absolute; left: 10px;
+  top: calc(112px + env(safe-area-inset-top));
+  bottom: calc(var(--klo-thoai-cao, 152px) + env(safe-area-inset-bottom) + 52px);
+  width: 53%; z-index: 10; display: flex; flex-direction: column;
+  border-radius: 18px; overflow: hidden;
+  background: rgba(20,12,10,.52);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,220,175,.28);
+  box-shadow: 0 10px 26px rgba(0,0,0,.4);
+  transition: opacity .26s ease, transform .26s ease;
+}
+.taq-menu-panel.hidden { opacity: 0; pointer-events: none; transform: translateX(-14px); }
+.taq-menu-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 10px; border-bottom: 1px solid rgba(255,220,175,.18);
+  background: rgba(124,36,36,.32);
+}
+.taq-menu-head span { font-size: 12.5px; font-weight: 700; color: #f7e7c4; }
+.taq-menu-close {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 1px solid rgba(255,215,160,.3); background: rgba(24,14,12,.55);
+  color: #f7efe2; font-size: 13px; line-height: 1; cursor: pointer;
+}
+.taq-menu-list {
+  flex: 1; overflow-y: auto; padding: 6px;
+  display: flex; flex-direction: column; gap: 5px; scrollbar-width: none;
+}
+.taq-menu-list::-webkit-scrollbar { display: none; }
+.taq-dish {
+  display: flex; flex-direction: column; gap: 3px; width: 100%; text-align: left;
+  padding: 7px 8px; border-radius: 11px; cursor: pointer;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: rgba(32,18,15,.58); border: 1px solid rgba(255,215,160,.2); color: #f7efe2;
+}
+.taq-dish.active { background: rgba(124,36,36,.86); border-color: rgba(255,220,165,.62); }
+.taq-dish.special { border-color: rgba(255,210,105,.5); }
+.taq-dish-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.taq-dish-name { font-size: 11.5px; font-weight: 600; line-height: 1.2; }
+.taq-dish-meta { display: flex; align-items: center; gap: 5px; font-size: 10px; color: #f7dfb0; }
+.taq-badge-sp {
+  display: inline-block; padding: 1px 5px; border-radius: 999px; font-size: 9.5px; font-weight: 700;
+  background: rgba(255,196,61,.2); border: 1px solid rgba(255,210,105,.65); color: #ffe08a;
+}
+
+/* Modal xem video món (TikTok embed / MP4) */
+.taq-vid-modal {
+  position: absolute; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center;
+  padding: 16px; background: rgba(10,6,5,.82);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.taq-vid-modal.hidden { display: none; }
+.taq-vid-card {
+  width: 100%; max-width: 360px; border-radius: 20px; overflow: hidden;
+  background: rgba(24,14,12,.92); border: 1px solid rgba(255,220,175,.32);
+  display: flex; flex-direction: column;
+}
+.taq-vid-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px; border-bottom: 1px solid rgba(255,220,175,.18);
+  font-size: 13px; color: #f7e7c4; font-weight: 700;
+}
+.taq-vid-stage {
+  position: relative; width: 100%; aspect-ratio: 9/14; background: #000;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 16px; color: #f7efe2; font-size: 13px;
+}
+.taq-vid-stage video, .taq-vid-stage iframe { width: 100%; height: 100%; border: 0; object-fit: cover; }
+.taq-vid-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px;
+}
+.taq-vid-btn {
+  flex: 1; padding: 8px 10px; border-radius: 12px; cursor: pointer; font-size: 12px; font-weight: 600;
+  background: rgba(32,18,15,.72); border: 1px solid rgba(255,215,160,.35); color: #f7efe2; text-decoration: none; text-align: center;
+}
+.taq-vid-btn.primary { background: rgba(124,36,36,.92); border-color: rgba(255,220,165,.55); color: #fff4df; }
+
 .tl-bar{height:7px;border-radius:4px;background:rgba(40,34,26,.13);overflow:hidden;margin-top:6px}
 .tl-bar i{display:block;height:100%;border-radius:4px;background:var(--seal);transition:width .35s}
 .tl-ba-so{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:9px}
@@ -1834,6 +1929,29 @@ body{
     <div class="klo-shade"></div>
     <div class="klo-petals" id="kloPetals"></div>
     <div class="klo-khu-noi" id="kloKhuNoi"></div>
+    <div class="taq-npc-wrap hidden" id="taqNpcWrap">
+      <img class="taq-npc-img" id="taqNpcImg" alt="" decoding="async">
+    </div>
+    <div class="taq-menu-panel hidden" id="taqMenuPanel" aria-label="Gọi món Thanh Âm quán">
+      <div class="taq-menu-head">
+        <span>🍵 Gọi món</span>
+        <button class="taq-menu-close" id="taqMenuClose" type="button" aria-label="Đóng">×</button>
+      </div>
+      <div class="taq-menu-list" id="taqMenuList"></div>
+    </div>
+    <div class="taq-vid-modal hidden" id="taqVidModal" role="dialog" aria-modal="true" aria-label="Video món">
+      <div class="taq-vid-card">
+        <div class="taq-vid-head">
+          <span id="taqVidTen">Video món</span>
+          <button class="taq-menu-close" id="taqVidDong" type="button" aria-label="Đóng">×</button>
+        </div>
+        <div class="taq-vid-stage" id="taqVidStage"></div>
+        <div class="taq-vid-foot">
+          <button class="taq-vid-btn primary" id="taqVidDong2" type="button">Đóng</button>
+          <a class="taq-vid-btn" id="taqVidLink" href="#" target="_blank" rel="noopener" hidden>Mở link ↗</a>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="klo-top">
     <button class="klo-back" id="dongPhanThuongAn" type="button">← Rời quán</button>
@@ -5611,6 +5729,138 @@ let kloXucXacHtml = kloXucXacTu([1, 2, 3]);
 let kloKqHtml = "";
 let kloLichSu = [];
 
+// ===== KLO · Thanh Âm quán — Gọi món =====
+// Cờ test: bật ví 10.000 linh thạch + 200 Hồng Đức Nguyên Bảo cho sếp kiểm tra.
+const KLO_TEST_WALLET = true;
+const TAQ_VIDEO_JSON = "assets/klo/taq-mon-video.json";
+let taqMonMa = (Engine.TAQ_MON[0] || {}).ma || "";
+let taqMenuDong = false;
+let taqVideoDs = null;
+let taqVideoHen = null;
+let kloTestWalletDaNap = false;
+
+function taqMonHienTai() {
+  return Engine.TAQ_MON.find(m => m.ma === taqMonMa) || Engine.TAQ_MON[0] || null;
+}
+function taqVideoCua(ma) {
+  return (taqVideoDs && taqVideoDs[ma]) || {};
+}
+function taqNapVideo() {
+  if (taqVideoHen) return taqVideoHen;
+  taqVideoHen = fetch(kloDuong(TAQ_VIDEO_JSON), { cache: "no-store" })
+    .then(r => r.ok ? r.json() : {})
+    .catch(() => ({}))
+    .then(ds => { taqVideoDs = ds || {}; return taqVideoDs; });
+  return taqVideoHen;
+}
+function taqMenuHtml() {
+  return Engine.TAQ_MON.map(m => {
+    const active = m.ma === taqMonMa;
+    const video = taqVideoCua(m.ma);
+    const coVideo = !!(video.video || video.tiktok);
+    return '<button class="taq-dish' + (active ? " active" : "") + (m.dac_biet ? " special" : "") +
+      '" type="button" onclick="taqChonMon(\'' + m.ma + '\')">' +
+      '<span class="taq-dish-top"><span class="taq-dish-name">' + esc(m.ten) + '</span>' +
+      (m.dac_biet ? '<span class="taq-badge-sp">Đặc biệt</span>' : '') + '</span>' +
+      '<span class="taq-dish-meta"><span>💎 ' + (parseInt(m.gia, 10) || 0) + '</span>' +
+      '<span>' + esc(m.loai) + '</span>' + (coVideo ? '<span>🎬</span>' : '') + '</span></button>';
+  }).join('');
+}
+function taqDatNpc(mon) {
+  const img = $("#taqNpcImg");
+  if (!img || !mon) return;
+  if (img.dataset.ma === mon.ma) return;
+  img.dataset.ma = mon.ma;
+  img.classList.add("swap");
+  img.style.visibility = "hidden";
+  img.onload = () => { img.classList.remove("swap"); img.style.visibility = "visible"; };
+  img.onerror = () => { img.classList.remove("swap"); img.style.visibility = "hidden"; };
+  img.src = kloDuong(mon.anh);
+}
+function taqVe() {
+  const thanh = kloKhu === "thanh_am_quan";
+  const panel = $("#taqMenuPanel"), wrap = $("#taqNpcWrap"), list = $("#taqMenuList");
+  const an = !thanh || taqMenuDong;
+  if (panel) panel.classList.toggle("hidden", an);
+  if (wrap) wrap.classList.toggle("hidden", an);
+  if (!thanh) return;
+  const mon = taqMonHienTai();
+  if (list && !taqMenuDong) list.innerHTML = taqMenuHtml();
+  if (!taqMenuDong) taqDatNpc(mon);
+}
+function taqMoMenu() {
+  taqMenuDong = false;
+  taqVe();
+}
+function taqDongMenu() {
+  taqMenuDong = true;
+  taqVe();
+}
+function taqChonMon(ma) {
+  const mon = Engine.TAQ_MON.find(m => m.ma === ma);
+  if (!mon) return;
+  if (ma === taqMonMa) {
+    const video = taqVideoCua(ma);
+    if (video.video || video.tiktok) { taqMoVideo(mon); return; }
+  }
+  taqMonMa = ma;
+  taqMenuDong = false;
+  kloAmPhat("goi_tra");
+  kloNoiDung(mon.ten + " — " + mon.mo_ta);
+  taqVe();
+}
+function taqTikTokEmbed(url) {
+  const s = String(url || "");
+  const m = s.match(/tiktok\.com\/(?:@[^/]+\/video\/|embed\/v2\/|v\/)(\d{8,})/);
+  return m ? "https://www.tiktok.com/embed/v2/" + m[1] : "";
+}
+function taqMoVideo(mon) {
+  const modal = $("#taqVidModal"), stage = $("#taqVidStage"), ten = $("#taqVidTen"),
+    link = $("#taqVidLink");
+  if (!modal || !stage) return;
+  const video = taqVideoCua(mon.ma);
+  const url = String(video.video || video.tiktok || "");
+  if (!url) { kloNoiDung(mon.ten + " chưa có video."); return; }
+  if (ten) ten.textContent = "🎬 " + mon.ten;
+  stage.innerHTML = "";
+  const embed = taqTikTokEmbed(url);
+  if (embed) {
+    const iframe = document.createElement("iframe");
+    iframe.src = embed; iframe.allow = "autoplay; encrypted-media; picture-in-picture";
+    iframe.allowFullscreen = true;
+    stage.appendChild(iframe);
+  } else if (/\.(mp4|webm)(\?|$)/i.test(url)) {
+    const v = document.createElement("video");
+    v.src = url; v.controls = true; v.playsInline = true; v.autoplay = true; v.muted = true;
+    stage.appendChild(v);
+  } else {
+    const iframe = document.createElement("iframe");
+    iframe.src = url; iframe.allow = "autoplay; encrypted-media; picture-in-picture";
+    iframe.allowFullscreen = true;
+    stage.appendChild(iframe);
+  }
+  if (link) { link.href = url; link.hidden = false; }
+  modal.classList.remove("hidden");
+}
+function taqDongVideo() {
+  const modal = $("#taqVidModal"), stage = $("#taqVidStage"), link = $("#taqVidLink");
+  if (modal) modal.classList.add("hidden");
+  if (stage) stage.innerHTML = "";
+  if (link) link.hidden = true;
+}
+function kloNapViTest() {
+  if (!KLO_TEST_WALLET || kloTestWalletDaNap || !st) return;
+  kloTestWalletDaNap = true;
+  if (kloTien() < 10000) st.linh_thach = 10000;
+  if (kloHDB() < 200) {
+    const thieu = 200 - kloHDB();
+    const o = (st.tui_do || []).find(v => v && v.ten === "Hồng Đức Nguyên Bảo");
+    if (o) o.so = (parseInt(o.so, 10) || 0) + thieu;
+    else st.tui_do = (st.tui_do || []).concat([{ ten: "Hồng Đức Nguyên Bảo", so: thieu }]);
+  }
+}
+
+
 function kloTien() { return Math.max(0, parseInt((st && st.linh_thach) || 0, 10) || 0); }
 function kloHDB() {
   return (st && st.tui_do || []).reduce((tong, v) =>
@@ -5760,7 +6010,7 @@ function kloThoaiNutHtml() {
   if (kloKhu === "thanh_am_quan") {
     return '<span class="klo-tag">♪ Tỳ bà</span>' +
       '<div class="klo-hang">' +
-      '<button class="klo-nut" type="button" onclick="kloBam(\'thanh_am\',\'goi_tra\')">🫖 Gọi trà</button>' +
+      '<button class="klo-nut" type="button" onclick="taqMoMenu()">🍵 Gọi món</button>' +
       '<button class="klo-nut" type="button" onclick="kloBam(\'thanh_am\',\'ca_mua\')">🎵 Ca múa</button>' +
       '<button class="klo-nut" type="button" onclick="kloBam(\'thanh_am\',\'thuong_hoa\')">🎁 Thưởng hoa</button>' +
       '</div>';
@@ -5842,6 +6092,7 @@ function kloVe() {
   }
   const trangThai = $("#ptAnTrangThai");
   if (trangThai) trangThai.textContent = "ĐÃ MỞ";
+  taqVe();
   kloDoCaoThoai();
 }
 function kloDoCaoThoai() {
@@ -5855,6 +6106,7 @@ window.addEventListener("resize", kloDoCaoThoai);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(kloDoCaoThoai);
 function kloChonKhu(ma) {
   kloKhu = ma;
+  if (ma === "thanh_am_quan") taqMenuDong = false;
   kloSheetMo = false;
   kloKqHtml = "";
   const khu = kloKhuHienTai();
@@ -6189,6 +6441,8 @@ function ptAnMo() {
   kloSheetMo = false;
   kloNenKhu = "";
   kloAmNenHet = false;
+  kloNapViTest();
+  taqNapVideo();
   kloAmNapTruoc();
   $("#phanThuongAn").classList.remove("klo-an-ui");
   $("#phanThuongAn").classList.add("on");
@@ -6206,6 +6460,9 @@ function ptAnDong() {
 }
 gan("#moPhanThuongAn", "onclick", ptAnMo);
 gan("#dongPhanThuongAn", "onclick", ptAnDong);
+gan("#taqMenuClose", "onclick", taqDongMenu);
+gan("#taqVidDong", "onclick", taqDongVideo);
+gan("#taqVidDong2", "onclick", taqDongVideo);
 gan("#dongNhacDongPhu", "onclick", dongNhacDongPhu);
 
 // ---------------------------------------------------------- xuất / nhập file save

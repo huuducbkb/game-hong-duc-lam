@@ -205,7 +205,7 @@ a.gui-gui{display:block;text-align:center;text-decoration:none;padding:10px 14px
 
 <h1>Xưởng video</h1>
 <div id="nhac-cho" class="nhac-cho" hidden></div>
-<p class="muted">Hồng Đức Tu Tiên Lộ · <b>Khoái Lạc Oa 🔞</b> · 3 khu · 25 giai nhân · 25 slot video.</p>
+<p class="muted">Hồng Đức Tu Tiên Lộ · <b>Khoái Lạc Oa 🔞</b> · 3 khu · 25 giai nhân · 25 slot video · 8 món Gọi món.</p>
 
 <div class="card">
   <p class="mota">Khu media riêng cho <b>Khoái Lạc Oa</b>. Ảnh nền <b>9:16</b>, chân dung
@@ -218,13 +218,13 @@ a.gui-gui{display:block;text-align:center;text-decoration:none;padding:10px 14px
 
 <div class="ml-phan">
   <a class="ml-ten" href="#phan-khoai-lac-oa">🔞 Khoái Lạc Oa — media riêng</a>
-  <div class="ml-con"><a href="#klo-thanh_am_quan">🫖 Thanh Âm quán</a> · <a href="#klo-do_phuong">🎲 Đổ phường</a> · <a href="#klo-di_hong_vien">👩🏻‍❤️‍💋‍👩🏼 Di Hồng Viện</a> · <a href="#klo-25-giai-nhan">25 giai nhân</a></div>
+  <div class="ml-con"><a href="#klo-thanh_am_quan">🫖 Thanh Âm quán</a> · <a href="#klo-do_phuong">🎲 Đổ phường</a> · <a href="#klo-di_hong_vien">👩🏻‍❤️‍💋‍👩🏼 Di Hồng Viện</a> · <a href="#klo-25-giai-nhan">25 giai nhân</a> · <a href="#phan-goi-mon">🍵 Gọi món</a></div>
 </div>
 </div>
 
 
 <section class="phan klo" id="phan-khoai-lac-oa">
-  <h2>🔞 Khoái Lạc Oa <span class="dem">3 khu · 25 giai nhân · media riêng</span></h2>
+  <h2>🔞 Khoái Lạc Oa <span class="dem">3 khu · 25 giai nhân · 8 món Gọi món · media riêng</span></h2>
   <p class="mota">Khu media riêng cho <b>Khoái Lạc Oa 🔞</b>.
   Ảnh nền 9:16, chân dung 3:4, video chờ 9:16/3:4. Ảnh/video chưa có thì hiện placeholder gọn,
   không vỡ bố cục. Dán token ở mục <b>🔑 Kết nối GitHub</b> rồi chạm <b>Úp ảnh / Úp video</b>:
@@ -2055,6 +2055,296 @@ COURTESAN ATTIRE RULE: dress every woman as an elegant high-class courtesan of D
   </details>
 </article>
 </section>
+<section class="phan" id="phan-goi-mon">
+  <h2>🍵 Gọi món — Thanh Âm quán <span class="dem">8 slot PNG · video JSON</span></h2>
+  <p class="mota">8 slot ảnh <b>PNG tách nền</b> cho menu Gọi món. Úp PNG <b>giữ nguyên alpha</b>,
+  không nén JPEG. Danh sách video từng món lưu ở
+  <code>docs/assets/klo/taq-mon-video.json</code>.</p>
+  <div class="klo-note">Video có thể là link <b>MP4/WebM</b> hoặc link <b>TikTok</b>.
+  Dán URL vào từng món rồi bấm <b>💾 Lưu danh sách video</b>; game đọc cùng file JSON.</div>
+  <div class="klo-tong-ket">
+    <div><b>Danh sách video món</b> <span id="taq-video-tt">Chưa tải.</span></div>
+    <button class="gui-kt" type="button" onclick="taqLuuVideo()">💾 Lưu danh sách video</button>
+  </div>
+  <div class="klo-npc-grid">
+    <div class="klo-npc" id="taq-mon-tra_sen">
+      <div class="klo-status" data-klo-slot="taq-mon-tra_sen">
+        <span class="badge thieu" data-klo-badge="anh">
+          ⬜ Chưa có PNG</span>
+      </div>
+      <div class="klo-anh" data-klo-anh-khung style="--klo-ti-le:3/4"><span class="klo-anh-cho" data-klo-anh-cho>⬜ Chưa có PNG<br>tách nền</span></div><div class="klo-file"><code>assets/klo/klo_npc_taq_mon_01.png</code> · PNG 3:4</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="taq-mon-tra_sen"
+       data-klo-file="klo_npc_taq_mon_01.png" data-klo-ti-le="3/4"
+       data-klo-src="../assets/klo/klo_npc_taq_mon_01.png">
+    <label class="klo-up-nut">📤 Úp PNG (giữ alpha)
+      <input type="file" accept="image/png" data-klo-input="anh">
+    </label>
+    <div class="gui-hang">
+      <button class="gui-kt" type="button" onclick="kloKiemTra(this.closest('[data-klo-up]'))"
+              title="Kiểm tra tên slot, PNG và tỷ lệ 3:4">🔄 Kiểm tra</button>
+    </div>
+    <div class="klo-kt-tt" hidden></div>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-thanh" hidden><div class="klo-thanh-ruot"></div></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_taq_mon_01.png</code> · PNG giữ alpha ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
+      <div class="klo-npc-ten">#1 · Trà sen bách diệp</div>
+      <div class="klo-npc-mo">Trà · 5 linh thạch · PNG tách nền</div>
+      <div class="klo-npc-pc">Trà ướp sen bách diệp, hương thanh, vị hậu ngọt.</div>
+      <div style="display:flex;flex-direction:column;gap:4px;margin-top:7px">
+        <input data-taq-video="tra_sen" data-taq-ten="Trà sen bách diệp"
+               placeholder="URL video MP4/WebM" autocomplete="off" spellcheck="false"
+               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+        <input data-taq-tiktok="tra_sen" data-taq-ten="Trà sen bách diệp"
+               placeholder="URL TikTok" autocomplete="off" spellcheck="false"
+               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+      </div>
+    </div>
+    <div class="klo-npc" id="taq-mon-ruou_que">
+      <div class="klo-status" data-klo-slot="taq-mon-ruou_que">
+        <span class="badge thieu" data-klo-badge="anh">
+          ⬜ Chưa có PNG</span>
+      </div>
+      <div class="klo-anh" data-klo-anh-khung style="--klo-ti-le:3/4"><span class="klo-anh-cho" data-klo-anh-cho>⬜ Chưa có PNG<br>tách nền</span></div><div class="klo-file"><code>assets/klo/klo_npc_taq_mon_02.png</code> · PNG 3:4</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="taq-mon-ruou_que"
+       data-klo-file="klo_npc_taq_mon_02.png" data-klo-ti-le="3/4"
+       data-klo-src="../assets/klo/klo_npc_taq_mon_02.png">
+    <label class="klo-up-nut">📤 Úp PNG (giữ alpha)
+      <input type="file" accept="image/png" data-klo-input="anh">
+    </label>
+    <div class="gui-hang">
+      <button class="gui-kt" type="button" onclick="kloKiemTra(this.closest('[data-klo-up]'))"
+              title="Kiểm tra tên slot, PNG và tỷ lệ 3:4">🔄 Kiểm tra</button>
+    </div>
+    <div class="klo-kt-tt" hidden></div>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-thanh" hidden><div class="klo-thanh-ruot"></div></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_taq_mon_02.png</code> · PNG giữ alpha ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
+      <div class="klo-npc-ten">#2 · Rượu quế hoa</div>
+      <div class="klo-npc-mo">Rượu · 8 linh thạch · PNG tách nền</div>
+      <div class="klo-npc-pc">Rượu quế hoa ủ mật ong, thơm nồng mà không gắt.</div>
+      <div style="display:flex;flex-direction:column;gap:4px;margin-top:7px">
+        <input data-taq-video="ruou_que" data-taq-ten="Rượu quế hoa"
+               placeholder="URL video MP4/WebM" autocomplete="off" spellcheck="false"
+               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+        <input data-taq-tiktok="ruou_que" data-taq-ten="Rượu quế hoa"
+               placeholder="URL TikTok" autocomplete="off" spellcheck="false"
+               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+      </div>
+    </div>
+    <div class="klo-npc" id="taq-mon-banh_phu_dung">
+      <div class="klo-status" data-klo-slot="taq-mon-banh_phu_dung">
+        <span class="badge thieu" data-klo-badge="anh">
+          ⬜ Chưa có PNG</span>
+      </div>
+      <div class="klo-anh" data-klo-anh-khung style="--klo-ti-le:3/4"><span class="klo-anh-cho" data-klo-anh-cho>⬜ Chưa có PNG<br>tách nền</span></div><div class="klo-file"><code>assets/klo/klo_npc_taq_mon_03.png</code> · PNG 3:4</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="taq-mon-banh_phu_dung"
+       data-klo-file="klo_npc_taq_mon_03.png" data-klo-ti-le="3/4"
+       data-klo-src="../assets/klo/klo_npc_taq_mon_03.png">
+    <label class="klo-up-nut">📤 Úp PNG (giữ alpha)
+      <input type="file" accept="image/png" data-klo-input="anh">
+    </label>
+    <div class="gui-hang">
+      <button class="gui-kt" type="button" onclick="kloKiemTra(this.closest('[data-klo-up]'))"
+              title="Kiểm tra tên slot, PNG và tỷ lệ 3:4">🔄 Kiểm tra</button>
+    </div>
+    <div class="klo-kt-tt" hidden></div>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-thanh" hidden><div class="klo-thanh-ruot"></div></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_taq_mon_03.png</code> · PNG giữ alpha ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
+      <div class="klo-npc-ten">#3 · Bánh phù dung</div>
+      <div class="klo-npc-mo">Bánh · 6 linh thạch · PNG tách nền</div>
+      <div class="klo-npc-pc">Bánh phù dung nhân hạt sen, vỏ mềm như cánh hoa.</div>
+      <div style="display:flex;flex-direction:column;gap:4px;margin-top:7px">
+        <input data-taq-video="banh_phu_dung" data-taq-ten="Bánh phù dung"
+               placeholder="URL video MP4/WebM" autocomplete="off" spellcheck="false"
+               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+        <input data-taq-tiktok="banh_phu_dung" data-taq-ten="Bánh phù dung"
+               placeholder="URL TikTok" autocomplete="off" spellcheck="false"
+               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+      </div>
+    </div>
+    <div class="klo-npc" id="taq-mon-che_hat_sen">
+      <div class="klo-status" data-klo-slot="taq-mon-che_hat_sen">
+        <span class="badge thieu" data-klo-badge="anh">
+          ⬜ Chưa có PNG</span>
+      </div>
+      <div class="klo-anh" data-klo-anh-khung style="--klo-ti-le:3/4"><span class="klo-anh-cho" data-klo-anh-cho>⬜ Chưa có PNG<br>tách nền</span></div><div class="klo-file"><code>assets/klo/klo_npc_taq_mon_04.png</code> · PNG 3:4</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="taq-mon-che_hat_sen"
+       data-klo-file="klo_npc_taq_mon_04.png" data-klo-ti-le="3/4"
+       data-klo-src="../assets/klo/klo_npc_taq_mon_04.png">
+    <label class="klo-up-nut">📤 Úp PNG (giữ alpha)
+      <input type="file" accept="image/png" data-klo-input="anh">
+    </label>
+    <div class="gui-hang">
+      <button class="gui-kt" type="button" onclick="kloKiemTra(this.closest('[data-klo-up]'))"
+              title="Kiểm tra tên slot, PNG và tỷ lệ 3:4">🔄 Kiểm tra</button>
+    </div>
+    <div class="klo-kt-tt" hidden></div>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-thanh" hidden><div class="klo-thanh-ruot"></div></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_taq_mon_04.png</code> · PNG giữ alpha ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
+      <div class="klo-npc-ten">#4 · Chè hạt sen</div>
+      <div class="klo-npc-mo">Chè · 4 linh thạch · PNG tách nền</div>
+      <div class="klo-npc-pc">Chè hạt sen tuyết, ngọt dịu, ăn cùng long nhãn.</div>
+      <div style="display:flex;flex-direction:column;gap:4px;margin-top:7px">
+        <input data-taq-video="che_hat_sen" data-taq-ten="Chè hạt sen"
+               placeholder="URL video MP4/WebM" autocomplete="off" spellcheck="false"
+               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+        <input data-taq-tiktok="che_hat_sen" data-taq-ten="Chè hạt sen"
+               placeholder="URL TikTok" autocomplete="off" spellcheck="false"
+               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+      </div>
+    </div>
+    <div class="klo-npc" id="taq-mon-mut_mai">
+      <div class="klo-status" data-klo-slot="taq-mon-mut_mai">
+        <span class="badge thieu" data-klo-badge="anh">
+          ⬜ Chưa có PNG</span>
+      </div>
+      <div class="klo-anh" data-klo-anh-khung style="--klo-ti-le:3/4"><span class="klo-anh-cho" data-klo-anh-cho>⬜ Chưa có PNG<br>tách nền</span></div><div class="klo-file"><code>assets/klo/klo_npc_taq_mon_05.png</code> · PNG 3:4</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="taq-mon-mut_mai"
+       data-klo-file="klo_npc_taq_mon_05.png" data-klo-ti-le="3/4"
+       data-klo-src="../assets/klo/klo_npc_taq_mon_05.png">
+    <label class="klo-up-nut">📤 Úp PNG (giữ alpha)
+      <input type="file" accept="image/png" data-klo-input="anh">
+    </label>
+    <div class="gui-hang">
+      <button class="gui-kt" type="button" onclick="kloKiemTra(this.closest('[data-klo-up]'))"
+              title="Kiểm tra tên slot, PNG và tỷ lệ 3:4">🔄 Kiểm tra</button>
+    </div>
+    <div class="klo-kt-tt" hidden></div>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-thanh" hidden><div class="klo-thanh-ruot"></div></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_taq_mon_05.png</code> · PNG giữ alpha ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
+      <div class="klo-npc-ten">#5 · Mứt mai vàng</div>
+      <div class="klo-npc-mo">Mứt · 7 linh thạch · PNG tách nền</div>
+      <div class="klo-npc-pc">Mứt mai vàng dẻo, chua nhẹ, hợp với trà nóng.</div>
+      <div style="display:flex;flex-direction:column;gap:4px;margin-top:7px">
+        <input data-taq-video="mut_mai" data-taq-ten="Mứt mai vàng"
+               placeholder="URL video MP4/WebM" autocomplete="off" spellcheck="false"
+               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+        <input data-taq-tiktok="mut_mai" data-taq-ten="Mứt mai vàng"
+               placeholder="URL TikTok" autocomplete="off" spellcheck="false"
+               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+      </div>
+    </div>
+    <div class="klo-npc" id="taq-mon-ruou_dao">
+      <div class="klo-status" data-klo-slot="taq-mon-ruou_dao">
+        <span class="badge thieu" data-klo-badge="anh">
+          ⬜ Chưa có PNG</span>
+      </div>
+      <div class="klo-anh" data-klo-anh-khung style="--klo-ti-le:3/4"><span class="klo-anh-cho" data-klo-anh-cho>⬜ Chưa có PNG<br>tách nền</span></div><div class="klo-file"><code>assets/klo/klo_npc_taq_mon_06.png</code> · PNG 3:4</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="taq-mon-ruou_dao"
+       data-klo-file="klo_npc_taq_mon_06.png" data-klo-ti-le="3/4"
+       data-klo-src="../assets/klo/klo_npc_taq_mon_06.png">
+    <label class="klo-up-nut">📤 Úp PNG (giữ alpha)
+      <input type="file" accept="image/png" data-klo-input="anh">
+    </label>
+    <div class="gui-hang">
+      <button class="gui-kt" type="button" onclick="kloKiemTra(this.closest('[data-klo-up]'))"
+              title="Kiểm tra tên slot, PNG và tỷ lệ 3:4">🔄 Kiểm tra</button>
+    </div>
+    <div class="klo-kt-tt" hidden></div>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-thanh" hidden><div class="klo-thanh-ruot"></div></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_taq_mon_06.png</code> · PNG giữ alpha ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
+      <div class="klo-npc-ten">#6 · Rượu đào tiên</div>
+      <div class="klo-npc-mo">Rượu · 12 linh thạch · PNG tách nền</div>
+      <div class="klo-npc-pc">Rượu đào ủ trong bình ngọc, hương hoa đào thoảng.</div>
+      <div style="display:flex;flex-direction:column;gap:4px;margin-top:7px">
+        <input data-taq-video="ruou_dao" data-taq-ten="Rượu đào tiên"
+               placeholder="URL video MP4/WebM" autocomplete="off" spellcheck="false"
+               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+        <input data-taq-tiktok="ruou_dao" data-taq-ten="Rượu đào tiên"
+               placeholder="URL TikTok" autocomplete="off" spellcheck="false"
+               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+      </div>
+    </div>
+    <div class="klo-npc" id="taq-mon-banh_ngoc_lan">
+      <div class="klo-status" data-klo-slot="taq-mon-banh_ngoc_lan">
+        <span class="badge thieu" data-klo-badge="anh">
+          ⬜ Chưa có PNG</span>
+      </div>
+      <div class="klo-anh" data-klo-anh-khung style="--klo-ti-le:3/4"><span class="klo-anh-cho" data-klo-anh-cho>⬜ Chưa có PNG<br>tách nền</span></div><div class="klo-file"><code>assets/klo/klo_npc_taq_mon_07.png</code> · PNG 3:4</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="taq-mon-banh_ngoc_lan"
+       data-klo-file="klo_npc_taq_mon_07.png" data-klo-ti-le="3/4"
+       data-klo-src="../assets/klo/klo_npc_taq_mon_07.png">
+    <label class="klo-up-nut">📤 Úp PNG (giữ alpha)
+      <input type="file" accept="image/png" data-klo-input="anh">
+    </label>
+    <div class="gui-hang">
+      <button class="gui-kt" type="button" onclick="kloKiemTra(this.closest('[data-klo-up]'))"
+              title="Kiểm tra tên slot, PNG và tỷ lệ 3:4">🔄 Kiểm tra</button>
+    </div>
+    <div class="klo-kt-tt" hidden></div>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-thanh" hidden><div class="klo-thanh-ruot"></div></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_taq_mon_07.png</code> · PNG giữ alpha ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
+      <div class="klo-npc-ten">#7 · Bánh ngọc lan</div>
+      <div class="klo-npc-mo">Bánh · 9 linh thạch · PNG tách nền</div>
+      <div class="klo-npc-pc">Bánh ngọc lan cánh mỏng, phủ đường phèn và hoa lan.</div>
+      <div style="display:flex;flex-direction:column;gap:4px;margin-top:7px">
+        <input data-taq-video="banh_ngoc_lan" data-taq-ten="Bánh ngọc lan"
+               placeholder="URL video MP4/WebM" autocomplete="off" spellcheck="false"
+               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+        <input data-taq-tiktok="banh_ngoc_lan" data-taq-ten="Bánh ngọc lan"
+               placeholder="URL TikTok" autocomplete="off" spellcheck="false"
+               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+      </div>
+    </div>
+    <div class="klo-npc" id="taq-mon-tra_bach_ngoc">
+      <div class="klo-status" data-klo-slot="taq-mon-tra_bach_ngoc">
+        <span class="badge thieu" data-klo-badge="anh">
+          ⬜ Chưa có PNG</span>
+      </div>
+      <div class="klo-anh" data-klo-anh-khung style="--klo-ti-le:3/4"><span class="klo-anh-cho" data-klo-anh-cho>⬜ Chưa có PNG<br>tách nền</span></div><div class="klo-file"><code>assets/klo/klo_npc_taq_mon_08.png</code> · PNG 3:4</div>
+  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="taq-mon-tra_bach_ngoc"
+       data-klo-file="klo_npc_taq_mon_08.png" data-klo-ti-le="3/4"
+       data-klo-src="../assets/klo/klo_npc_taq_mon_08.png">
+    <label class="klo-up-nut">📤 Úp PNG (giữ alpha)
+      <input type="file" accept="image/png" data-klo-input="anh">
+    </label>
+    <div class="gui-hang">
+      <button class="gui-kt" type="button" onclick="kloKiemTra(this.closest('[data-klo-up]'))"
+              title="Kiểm tra tên slot, PNG và tỷ lệ 3:4">🔄 Kiểm tra</button>
+    </div>
+    <div class="klo-kt-tt" hidden></div>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-thanh" hidden><div class="klo-thanh-ruot"></div></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_taq_mon_08.png</code> · PNG giữ alpha ·
+      <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>
+      <div class="klo-npc-ten">#8 · Trà bạch ngọc</div>
+      <div class="klo-npc-mo">Trà · 15 linh thạch · PNG tách nền</div>
+      <div class="klo-npc-pc">Trà bạch ngọc cực phẩm, chỉ pha một ấm mỗi đêm.</div>
+      <div style="display:flex;flex-direction:column;gap:4px;margin-top:7px">
+        <input data-taq-video="tra_bach_ngoc" data-taq-ten="Trà bạch ngọc"
+               placeholder="URL video MP4/WebM" autocomplete="off" spellcheck="false"
+               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+        <input data-taq-tiktok="tra_bach_ngoc" data-taq-ten="Trà bạch ngọc"
+               placeholder="URL TikTok" autocomplete="off" spellcheck="false"
+               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+      </div>
+    </div></div>
+  <details class="gop-phan">
+    <summary>📄 Xem JSON video từng món</summary>
+    <textarea readonly rows="14" id="taq-video-json"></textarea>
+    <div class="row"><button class="cp" type="button" onclick="taqTaiJson()">🔄 Tải lại JSON</button></div>
+  </details>
+</section>
 
 <a id="cuoi-trang"></a>
 <div class="nav-noi">
@@ -2538,11 +2828,25 @@ async function kloUpMot(hop, file){
   try{
     let blob=file, dich=goc, ext='';
     if(loai==='anh'){
-      kloTt(hop,'<span class="muted">Đang nén ảnh trên máy…</span>');
-      kloThanh(hop,15);
-      blob=await kloNenAnh(file);
-      kloThanh(hop,55);
-      kloTt(hop,`<span class="muted">Đang đưa ảnh lên GitHub (${(blob.size/1024).toFixed(0)} KB)…</span>`);
+      if(hop.dataset.kloGiuPng==='1'){
+        if(!/\.png$/i.test(file.name) && file.type!=='image/png')
+          throw new Error('Slot này chỉ nhận PNG tách nền (.png).');
+        if(file.size > 20*1024*1024)
+          throw new Error('PNG quá lớn (>20 MB). Giảm kích thước nhưng giữ alpha rồi thử lại.');
+        const sig=new Uint8Array(await file.slice(0,8).arrayBuffer());
+        const png=[137,80,78,71,13,10,26,10];
+        if(!png.every((v,i)=>sig[i]===v))
+          throw new Error('Tệp không phải PNG thật. Không nén JPEG cho slot tách nền.');
+        blob=file;
+        kloThanh(hop,55);
+        kloTt(hop,`<span class="muted">Đang đưa PNG lên GitHub, giữ nguyên alpha (${(blob.size/1024).toFixed(0)} KB)…</span>`);
+      }else{
+        kloTt(hop,'<span class="muted">Đang nén ảnh trên máy…</span>');
+        kloThanh(hop,15);
+        blob=await kloNenAnh(file);
+        kloThanh(hop,55);
+        kloTt(hop,`<span class="muted">Đang đưa ảnh lên GitHub (${(blob.size/1024).toFixed(0)} KB)…</span>`);
+      }
     }else{
       ext=kloDuoiVideo(file);
       if(!ext) throw new Error('Chỉ nhận video .mp4 hoặc .webm.');
@@ -2739,7 +3043,65 @@ async function kloKiemTraTatCa(){
   if(nut){nut.disabled=false;nut.classList.remove('dang');nut.textContent='🔄 Kiểm tra tất cả';}
 }
 
+/* ===== Gọi món: danh sách video từng món ===== */
+const TAQ_JSON_PATH='docs/assets/klo/taq-mon-video.json';
+const TAQ_JSON_RAW=KLO_RAW+TAQ_JSON_PATH;
+const TAQ_JSON_LOCAL='../assets/klo/taq-mon-video.json';
+function taqJsonHien(ds){
+  const o=document.getElementById('taq-video-json');
+  if(o) o.value=JSON.stringify(ds||{},null,2);
+}
+function taqDienVideo(ds){
+  ds=ds||{};
+  document.querySelectorAll('[data-taq-video]').forEach(inp=>{
+    const ma=inp.dataset.taqVideo;
+    const v=ds[ma]||{};
+    inp.value=v.video||'';
+    const tk=document.querySelector('[data-taq-tiktok="'+ma+'"]');
+    if(tk) tk.value=v.tiktok||'';
+  });
+  taqJsonHien(ds);
+}
+async function taqTaiJson(){
+  const tt=document.getElementById('taq-video-tt');
+  if(tt) tt.textContent='Đang tải JSON…';
+  try{
+    let r=await fetch(TAQ_JSON_RAW+'?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) r=await fetch(TAQ_JSON_LOCAL+'?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const ds=await r.json();
+    taqDienVideo(ds);
+    if(tt) tt.innerHTML='<b class="ok">Đã tải '+Object.keys(ds).length+' món.</b>';
+  }catch(e){
+    if(tt) tt.innerHTML='<b class="warn">Chưa tải được JSON — điền tay rồi Lưu.</b>';
+    taqJsonHien({});
+  }
+}
+async function taqLuuVideo(){
+  const tt=document.getElementById('taq-video-tt');
+  if(!XG.token()){
+    if(tt) tt.innerHTML='<b class="warn">⚠️ Chưa kết nối GitHub. Dán token ở mục 🔑 phía trên.</b>';
+    return;
+  }
+  const ds={};
+  document.querySelectorAll('[data-taq-video]').forEach(inp=>{
+    const ma=inp.dataset.taqVideo;
+    const tk=document.querySelector('[data-taq-tiktok="'+ma+'"]');
+    ds[ma]={ten:inp.dataset.taqTen||'',video:inp.value.trim(),tiktok:tk?tk.value.trim():''};
+  });
+  if(tt) tt.textContent='Đang lưu JSON lên GitHub…';
+  try{
+    const blob=new Blob([JSON.stringify(ds,null,2)+'\n'],{type:'application/json'});
+    await kloPutGitHub(TAQ_JSON_PATH,blob,'Xưởng video: cập nhật taq-mon-video.json');
+    taqJsonHien(ds);
+    if(tt) tt.innerHTML='<b class="ok">✅ Đã lưu '+Object.keys(ds).length+' món lên GitHub.</b>';
+  }catch(e){
+    if(tt) tt.innerHTML='<b class="warn">⚠️ '+(window.XG?XG.loi(e):(e.message||e))+'</b>';
+  }
+}
+
 khoiTaoKloUp();
+taqTaiJson();
 
 document.addEventListener('DOMContentLoaded',khoiTaoKiemTra);
 </script>

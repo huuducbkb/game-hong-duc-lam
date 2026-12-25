@@ -1499,6 +1499,88 @@ KLO_NPC = [
         "diem_dau": 0
     }
 ]
+TAQ_MON = [
+    {
+        "so": 1,
+        "ma": "tra_sen",
+        "ten": "Trà sen bách diệp",
+        "loai": "Trà",
+        "gia": 5,
+        "dac_biet": False,
+        "anh": "assets/klo/klo_npc_taq_mon_01.png",
+        "mo_ta": "Trà ướp sen bách diệp, hương thanh, vị hậu ngọt."
+    },
+    {
+        "so": 2,
+        "ma": "ruou_que",
+        "ten": "Rượu quế hoa",
+        "loai": "Rượu",
+        "gia": 8,
+        "dac_biet": False,
+        "anh": "assets/klo/klo_npc_taq_mon_02.png",
+        "mo_ta": "Rượu quế hoa ủ mật ong, thơm nồng mà không gắt."
+    },
+    {
+        "so": 3,
+        "ma": "banh_phu_dung",
+        "ten": "Bánh phù dung",
+        "loai": "Bánh",
+        "gia": 6,
+        "dac_biet": False,
+        "anh": "assets/klo/klo_npc_taq_mon_03.png",
+        "mo_ta": "Bánh phù dung nhân hạt sen, vỏ mềm như cánh hoa."
+    },
+    {
+        "so": 4,
+        "ma": "che_hat_sen",
+        "ten": "Chè hạt sen",
+        "loai": "Chè",
+        "gia": 4,
+        "dac_biet": False,
+        "anh": "assets/klo/klo_npc_taq_mon_04.png",
+        "mo_ta": "Chè hạt sen tuyết, ngọt dịu, ăn cùng long nhãn."
+    },
+    {
+        "so": 5,
+        "ma": "mut_mai",
+        "ten": "Mứt mai vàng",
+        "loai": "Mứt",
+        "gia": 7,
+        "dac_biet": False,
+        "anh": "assets/klo/klo_npc_taq_mon_05.png",
+        "mo_ta": "Mứt mai vàng dẻo, chua nhẹ, hợp với trà nóng."
+    },
+    {
+        "so": 6,
+        "ma": "ruou_dao",
+        "ten": "Rượu đào tiên",
+        "loai": "Rượu",
+        "gia": 12,
+        "dac_biet": False,
+        "anh": "assets/klo/klo_npc_taq_mon_06.png",
+        "mo_ta": "Rượu đào ủ trong bình ngọc, hương hoa đào thoảng."
+    },
+    {
+        "so": 7,
+        "ma": "banh_ngoc_lan",
+        "ten": "Bánh ngọc lan",
+        "loai": "Bánh",
+        "gia": 9,
+        "dac_biet": True,
+        "anh": "assets/klo/klo_npc_taq_mon_07.png",
+        "mo_ta": "Bánh ngọc lan cánh mỏng, phủ đường phèn và hoa lan."
+    },
+    {
+        "so": 8,
+        "ma": "tra_bach_ngoc",
+        "ten": "Trà bạch ngọc",
+        "loai": "Trà",
+        "gia": 15,
+        "dac_biet": True,
+        "anh": "assets/klo/klo_npc_taq_mon_08.png",
+        "mo_ta": "Trà bạch ngọc cực phẩm, chỉ pha một ấm mỗi đêm."
+    }
+]
 KLO_BAC_THIEN_CAM = [
     {"ma": "khach_la", "ten": "Khách lạ", "tu": 0, "den": 24},
     {"ma": "quen_mat", "ten": "Quen mặt", "tu": 25, "den": 49},

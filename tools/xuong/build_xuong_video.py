@@ -14,6 +14,7 @@ Chạy: python3 tools/xuong/build_xuong_video.py
 from __future__ import annotations
 
 import html as H
+import json
 import os
 import sys
 
@@ -23,6 +24,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.path.insert(0, os.path.join(ROOT, "tools", "xuong"))
 
 import xuong_khoai_lac as K  # noqa: E402
+from game import engine as E  # noqa: E402
 
 OUT = os.path.join(ROOT, "docs", "xuong-video", "index.html")
 
@@ -200,7 +202,7 @@ def _klo_lo_html() -> str:
 def _khoai_lac_oa() -> str:
     return f"""
 <section class="phan klo" id="phan-khoai-lac-oa">
-  <h2>🔞 Khoái Lạc Oa <span class="dem">3 khu · 25 giai nhân · media riêng</span></h2>
+  <h2>🔞 Khoái Lạc Oa <span class="dem">3 khu · 25 giai nhân · 8 món Gọi món · media riêng</span></h2>
   <p class="mota">Khu media riêng cho <b>Khoái Lạc Oa 🔞</b>.
   Ảnh nền 9:16, chân dung 3:4, video chờ 9:16/3:4. Ảnh/video chưa có thì hiện placeholder gọn,
   không vỡ bố cục. Dán token ở mục <b>🔑 Kết nối GitHub</b> rồi chạm <b>Úp ảnh / Úp video</b>:
@@ -241,10 +243,89 @@ def _khoai_lac_oa() -> str:
 
 
 
+def _taq_up_anh(file: str, slot: str) -> str:
+    ten = os.path.basename(file)
+    return f"""
+  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="{H.escape(slot)}"
+       data-klo-file="{H.escape(ten)}" data-klo-ti-le="3/4"
+       data-klo-src="{H.escape(K.duong_anh(file))}">
+    <label class="klo-up-nut">📤 Úp PNG (giữ alpha)
+      <input type="file" accept="image/png" data-klo-input="anh">
+    </label>
+    <div class="gui-hang">
+      <button class="gui-kt" type="button" onclick="kloKiemTra(this.closest('[data-klo-up]'))"
+              title="Kiểm tra tên slot, PNG và tỷ lệ 3:4">🔄 Kiểm tra</button>
+    </div>
+    <div class="klo-kt-tt" hidden></div>
+    <div class="klo-up-tt" hidden></div>
+    <div class="klo-thanh" hidden><div class="klo-thanh-ruot"></div></div>
+    <div class="klo-up-dich">Đích: <code>docs/assets/klo/{H.escape(ten)}</code> · PNG giữ alpha ·
+      <a href="{GH_UP}" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+  </div>"""
+
+
+def _taq_anh(file: str, slot: str) -> str:
+    co = K.co_anh(file)
+    if co:
+        inner = (f'<img data-klo-anh-img src="{K.duong_anh(file)}" alt="" loading="lazy" '
+                 'onerror="this.hidden=true;this.nextElementSibling.hidden=false">')
+        span = '<span class="klo-anh-cho" data-klo-anh-cho hidden>⬜ Chưa tải được PNG</span>'
+    else:
+        inner = ""
+        span = '<span class="klo-anh-cho" data-klo-anh-cho>⬜ Chưa có PNG<br>tách nền</span>'
+    return (f'<div class="klo-anh" data-klo-anh-khung style="--klo-ti-le:3/4">{inner}{span}</div>'
+            f'<div class="klo-file"><code>{H.escape(file)}</code> · PNG 3:4</div>'
+            + _taq_up_anh(file, slot))
+
+
+def _taq_mon_section() -> str:
+    the = []
+    for m in E.TAQ_MON:
+        slot = "taq-mon-" + m["ma"]
+        the.append(f"""
+    <div class="klo-npc" id="taq-mon-{H.escape(m['ma'])}">
+      <div class="klo-status" data-klo-slot="{H.escape(slot)}">
+        <span class="badge {'chac' if K.co_anh(m['anh']) else 'thieu'}" data-klo-badge="anh">
+          {'✅ Đã có PNG' if K.co_anh(m['anh']) else '⬜ Chưa có PNG'}</span>
+      </div>
+      {_taq_anh(m['anh'], slot)}
+      <div class="klo-npc-ten">#{m['so']} · {H.escape(m['ten'])}</div>
+      <div class="klo-npc-mo">{H.escape(m['loai'])} · {m['gia']} linh thạch · PNG tách nền</div>
+      <div class="klo-npc-pc">{H.escape(m['mo_ta'])}</div>
+      <div style="display:flex;flex-direction:column;gap:4px;margin-top:7px">
+        <input data-taq-video="{H.escape(m['ma'])}" data-taq-ten="{H.escape(m['ten'])}"
+               placeholder="URL video MP4/WebM" autocomplete="off" spellcheck="false"
+               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+        <input data-taq-tiktok="{H.escape(m['ma'])}" data-taq-ten="{H.escape(m['ten'])}"
+               placeholder="URL TikTok" autocomplete="off" spellcheck="false"
+               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+      </div>
+    </div>""")
+    return f"""
+<section class="phan" id="phan-goi-mon">
+  <h2>🍵 Gọi món — Thanh Âm quán <span class="dem">8 slot PNG · video JSON</span></h2>
+  <p class="mota">8 slot ảnh <b>PNG tách nền</b> cho menu Gọi món. Úp PNG <b>giữ nguyên alpha</b>,
+  không nén JPEG. Danh sách video từng món lưu ở
+  <code>docs/assets/klo/taq-mon-video.json</code>.</p>
+  <div class="klo-note">Video có thể là link <b>MP4/WebM</b> hoặc link <b>TikTok</b>.
+  Dán URL vào từng món rồi bấm <b>💾 Lưu danh sách video</b>; game đọc cùng file JSON.</div>
+  <div class="klo-tong-ket">
+    <div><b>Danh sách video món</b> <span id="taq-video-tt">Chưa tải.</span></div>
+    <button class="gui-kt" type="button" onclick="taqLuuVideo()">💾 Lưu danh sách video</button>
+  </div>
+  <div class="klo-npc-grid">{''.join(the)}</div>
+  <details class="gop-phan">
+    <summary>📄 Xem JSON video từng món</summary>
+    <textarea readonly rows="14" id="taq-video-json"></textarea>
+    <div class="row"><button class="cp" type="button" onclick="taqTaiJson()">🔄 Tải lại JSON</button></div>
+  </details>
+</section>"""
+
+
 def _muc_luc() -> str:
     dong = " · ".join(
         f'<a href="#klo-{k["ma"]}">{k["icon"]} {H.escape(k["ten"])}</a>' for k in K.KHU)
-    dong += ' · <a href="#klo-25-giai-nhan">25 giai nhân</a>'
+    dong += ' · <a href="#klo-25-giai-nhan">25 giai nhân</a> · <a href="#phan-goi-mon">🍵 Gọi món</a>'
     return f"""
 <div class="ml-phan">
   <a class="ml-ten" href="#phan-khoai-lac-oa">🔞 Khoái Lạc Oa — media riêng</a>
@@ -255,7 +336,7 @@ def _muc_luc() -> str:
 def build() -> str:
     return (TEMPLATE
             .replace("__MUC_LUC__", _muc_luc())
-            .replace("__KHOAI_LAC_OA__", _khoai_lac_oa()))
+            .replace("__KHOAI_LAC_OA__", _khoai_lac_oa() + _taq_mon_section()))
 
 
 TEMPLATE = """<!DOCTYPE html>
@@ -465,7 +546,7 @@ a.gui-gui{display:block;text-align:center;text-decoration:none;padding:10px 14px
 
 <h1>Xưởng video</h1>
 <div id="nhac-cho" class="nhac-cho" hidden></div>
-<p class="muted">Hồng Đức Tu Tiên Lộ · <b>Khoái Lạc Oa 🔞</b> · 3 khu · 25 giai nhân · 25 slot video.</p>
+<p class="muted">Hồng Đức Tu Tiên Lộ · <b>Khoái Lạc Oa 🔞</b> · 3 khu · 25 giai nhân · 25 slot video · 8 món Gọi món.</p>
 
 <div class="card">
   <p class="mota">Khu media riêng cho <b>Khoái Lạc Oa</b>. Ảnh nền <b>9:16</b>, chân dung
@@ -962,11 +1043,25 @@ async function kloUpMot(hop, file){
   try{
     let blob=file, dich=goc, ext='';
     if(loai==='anh'){
-      kloTt(hop,'<span class="muted">Đang nén ảnh trên máy…</span>');
-      kloThanh(hop,15);
-      blob=await kloNenAnh(file);
-      kloThanh(hop,55);
-      kloTt(hop,`<span class="muted">Đang đưa ảnh lên GitHub (${(blob.size/1024).toFixed(0)} KB)…</span>`);
+      if(hop.dataset.kloGiuPng==='1'){
+        if(!/\\.png$/i.test(file.name) && file.type!=='image/png')
+          throw new Error('Slot này chỉ nhận PNG tách nền (.png).');
+        if(file.size > 20*1024*1024)
+          throw new Error('PNG quá lớn (>20 MB). Giảm kích thước nhưng giữ alpha rồi thử lại.');
+        const sig=new Uint8Array(await file.slice(0,8).arrayBuffer());
+        const png=[137,80,78,71,13,10,26,10];
+        if(!png.every((v,i)=>sig[i]===v))
+          throw new Error('Tệp không phải PNG thật. Không nén JPEG cho slot tách nền.');
+        blob=file;
+        kloThanh(hop,55);
+        kloTt(hop,`<span class="muted">Đang đưa PNG lên GitHub, giữ nguyên alpha (${(blob.size/1024).toFixed(0)} KB)…</span>`);
+      }else{
+        kloTt(hop,'<span class="muted">Đang nén ảnh trên máy…</span>');
+        kloThanh(hop,15);
+        blob=await kloNenAnh(file);
+        kloThanh(hop,55);
+        kloTt(hop,`<span class="muted">Đang đưa ảnh lên GitHub (${(blob.size/1024).toFixed(0)} KB)…</span>`);
+      }
     }else{
       ext=kloDuoiVideo(file);
       if(!ext) throw new Error('Chỉ nhận video .mp4 hoặc .webm.');
@@ -1163,7 +1258,65 @@ async function kloKiemTraTatCa(){
   if(nut){nut.disabled=false;nut.classList.remove('dang');nut.textContent='🔄 Kiểm tra tất cả';}
 }
 
+/* ===== Gọi món: danh sách video từng món ===== */
+const TAQ_JSON_PATH='docs/assets/klo/taq-mon-video.json';
+const TAQ_JSON_RAW=KLO_RAW+TAQ_JSON_PATH;
+const TAQ_JSON_LOCAL='../assets/klo/taq-mon-video.json';
+function taqJsonHien(ds){
+  const o=document.getElementById('taq-video-json');
+  if(o) o.value=JSON.stringify(ds||{},null,2);
+}
+function taqDienVideo(ds){
+  ds=ds||{};
+  document.querySelectorAll('[data-taq-video]').forEach(inp=>{
+    const ma=inp.dataset.taqVideo;
+    const v=ds[ma]||{};
+    inp.value=v.video||'';
+    const tk=document.querySelector('[data-taq-tiktok="'+ma+'"]');
+    if(tk) tk.value=v.tiktok||'';
+  });
+  taqJsonHien(ds);
+}
+async function taqTaiJson(){
+  const tt=document.getElementById('taq-video-tt');
+  if(tt) tt.textContent='Đang tải JSON…';
+  try{
+    let r=await fetch(TAQ_JSON_RAW+'?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) r=await fetch(TAQ_JSON_LOCAL+'?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const ds=await r.json();
+    taqDienVideo(ds);
+    if(tt) tt.innerHTML='<b class="ok">Đã tải '+Object.keys(ds).length+' món.</b>';
+  }catch(e){
+    if(tt) tt.innerHTML='<b class="warn">Chưa tải được JSON — điền tay rồi Lưu.</b>';
+    taqJsonHien({});
+  }
+}
+async function taqLuuVideo(){
+  const tt=document.getElementById('taq-video-tt');
+  if(!XG.token()){
+    if(tt) tt.innerHTML='<b class="warn">⚠️ Chưa kết nối GitHub. Dán token ở mục 🔑 phía trên.</b>';
+    return;
+  }
+  const ds={};
+  document.querySelectorAll('[data-taq-video]').forEach(inp=>{
+    const ma=inp.dataset.taqVideo;
+    const tk=document.querySelector('[data-taq-tiktok="'+ma+'"]');
+    ds[ma]={ten:inp.dataset.taqTen||'',video:inp.value.trim(),tiktok:tk?tk.value.trim():''};
+  });
+  if(tt) tt.textContent='Đang lưu JSON lên GitHub…';
+  try{
+    const blob=new Blob([JSON.stringify(ds,null,2)+'\\n'],{type:'application/json'});
+    await kloPutGitHub(TAQ_JSON_PATH,blob,'Xưởng video: cập nhật taq-mon-video.json');
+    taqJsonHien(ds);
+    if(tt) tt.innerHTML='<b class="ok">✅ Đã lưu '+Object.keys(ds).length+' món lên GitHub.</b>';
+  }catch(e){
+    if(tt) tt.innerHTML='<b class="warn">⚠️ '+(window.XG?XG.loi(e):(e.message||e))+'</b>';
+  }
+}
+
 khoiTaoKloUp();
+taqTaiJson();
 
 document.addEventListener('DOMContentLoaded',khoiTaoKiemTra);
 </script>
@@ -1183,4 +1336,4 @@ def build_va_ghi() -> str:
 if __name__ == "__main__":
     duong_dan = build_va_ghi()
     print(f"Đã dựng {duong_dan}")
-    print(f"  {len(K.KHU)} khu · {sum(1 + len(k.get('npc', [])) for k in K.KHU)} ảnh · 25 slot video")
+    print(f"  {len(K.KHU)} khu · {sum(1 + len(k.get('npc', [])) for k in K.KHU)} ảnh · 25 slot video · {len(E.TAQ_MON)} món Gọi món")
