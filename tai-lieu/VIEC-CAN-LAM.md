@@ -4,6 +4,13 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-23** (xưởng âm Khoái Lạc Oa + nối audio)
 
+## ✅ XONG 2026-12-25 — Tách nền AI + mobile Xưởng video
+- [x] Script rembg 900×1200 + workflow tách nền + inbox.
+- [x] 8 slot nhận `.jpg/.webp/.png`, upload inbox, checkbox PNG đã tách.
+- [x] Chống tràn đường dẫn + 1 cột iPhone.
+- [x] Logic test, Playwright 390/1280, Engine 360/0, API 736/0, prompt SACH, đồng bộ.
+- [ ] Push `main`, ghi commit + CI/Pages vào 3 tài liệu bàn giao.
+
 ## ✅ XONG 2026-12-25 — Bung playlist + Media Session
 - [x] Script bung playlist + workflow; đã bung 7 → 85 video đơn, backup 6 playlist.
 - [x] `enablejsapi=1`, Media Session metadata/handler, audio MP3/M4A, video MP4.

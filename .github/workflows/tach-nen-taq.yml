@@ -1,0 +1,37 @@
+name: Tách nền ảnh Thanh Âm quán
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Model rembg (isnet-anime cho nhân vật vẽ, u2net cho món ăn/ảnh thật)"
+        required: false
+        default: "isnet-anime"
+  push:
+    branches: [main]
+    paths:
+      - "xuong-inbox/taq-mon/**"
+
+permissions:
+  contents: write
+
+jobs:
+  tach-nen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    if: ${{ !contains(github.event.head_commit.message || '', '[skip tach-nen]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install "rembg[cpu]" pillow onnxruntime
+      - run: python3 tools/xuong/tach_nen_taq.py --model "${{ github.event.inputs.model || 'isnet-anime' }}"
+      - name: Commit PNG đã tách nền nếu có thay đổi
+        run: |
+          git add docs/assets/klo/klo_npc_taq_mon_*.png 2>/dev/null || true
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Tự tách nền & căn 3:4 ảnh Thanh Âm quán [skip tach-nen]"
+          git push

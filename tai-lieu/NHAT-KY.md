@@ -6,6 +6,13 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-25 · Tách nền AI + sửa tràn chữ Xưởng video
+- Thêm script rembg `tools/xuong/tach_nen_taq.py`, workflow `tach-nen-taq.yml`, inbox `.gitkeep`.
+- 8 slot Gọi món nhận `.jpg/.webp/.png`, upload gốc vào inbox, workflow sinh PNG 900×1200; checkbox PNG đã tách đưa thẳng.
+- Mobile: chống tràn đường dẫn, 1 cột ở ≤520px.
+- Test logic 900×1200 RGBA; Playwright 390/1280 Xưởng; Engine 360/0; API 736/0; prompt SACH; đồng bộ khớp.
+- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+
 ## 2026-12-25 · Bung playlist + Media Session
 - Thêm script `tools/xuong/bung_playlist_youtube.py` + workflow `.github/workflows/bung-playlist.yml`.
 - Đã chạy yt-dlp: `kho_thuong` 7 → 85 video đơn; backup 6 playlist; `kho_dac_biet` vẫn 3 Shorts.

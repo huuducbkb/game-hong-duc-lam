@@ -3203,8 +3203,8 @@ check("Xưởng video KLO có tỷ lệ kỳ vọng trên từng slot",
       _pv_klo.count('data-klo-ti-le="9/16"'), 6)
 check("Xưởng video KLO có tỷ lệ 3/4 trên từng slot",
       _pv_klo.count('data-klo-ti-le="3/4"'), 58)
-check("Xưởng video có 8 slot PNG Gọi món giữ alpha",
-      _pv_klo.count('data-klo-giu-png="1"'), 8)
+check("Xưởng video có 8 slot Gọi món đưa ảnh vào inbox",
+      _pv_klo.count('data-klo-inbox="1"'), 8)
 check("Xưởng video có 8 input video + JSON Gọi món",
       _pv_klo.count('data-taq-video='), 8)
 check("Xưởng video quản lý taq-mon-video.json",
@@ -3225,6 +3225,16 @@ check("Xưởng video ghi chú Safari iOS + có script/workflow bung playlist",
       ("chỉ file MP3/MP4 trực tiếp mới chạy nền ổn định" in _pv_klo
        and os.path.exists(os.path.join(_GOC_GAME, "tools/xuong/bung_playlist_youtube.py"))
        and os.path.exists(os.path.join(_GOC_GAME, ".github/workflows/bung-playlist.yml"))), True)
+check("Xưởng video: 8 slot Gọi món nhận mọi ảnh + đưa vào inbox + 1 cột iPhone",
+      (all(x in _pv_klo for x in (
+          'accept="image/*,.png,.jpg,.jpeg,.webp"', 'data-klo-inbox="1"',
+          'Úp ảnh (tự tách nền 3:4)', 'xuong-inbox/taq-mon/', 'data-klo-alpha',
+          '@media (max-width:520px)', '#phan-goi-mon .klo-npc-grid{grid-template-columns:1fr}',
+          'overflow-wrap:anywhere', 'kloDuoiAnh', 'guiInbox')),
+       os.path.exists(os.path.join(_GOC_GAME, "tools/xuong/tach_nen_taq.py")),
+       os.path.exists(os.path.join(_GOC_GAME, ".github/workflows/tach-nen-taq.yml")),
+       os.path.exists(os.path.join(_GOC_GAME, "tools/xuong/kiem_tach_nen_taq.py"))),
+      (True, True, True, True))
 check("Xưởng video có luật PURE TRANSPARENT BACKGROUND",
       "PURE TRANSPARENT BACKGROUND — isolated character cutout only, NO background scenery, "
       "NO room, NO border" in _pv_klo, True)

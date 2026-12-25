@@ -245,22 +245,28 @@ def _khoai_lac_oa() -> str:
 
 def _taq_up_anh(file: str, slot: str) -> str:
     ten = os.path.basename(file)
+    base = os.path.splitext(ten)[0]
     return f"""
-  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="{H.escape(slot)}"
+  <div class="klo-up" data-klo-up="anh" data-klo-inbox="1" data-klo-slot="{H.escape(slot)}"
        data-klo-file="{H.escape(ten)}" data-klo-ti-le="3/4"
        data-klo-src="{H.escape(K.duong_anh(file))}">
-    <label class="klo-up-nut">📤 Úp PNG (giữ alpha)
-      <input type="file" accept="image/png" data-klo-input="anh">
+    <label class="klo-up-nut">📤 Úp ảnh (tự tách nền 3:4)
+      <input type="file" accept="image/*,.png,.jpg,.jpeg,.webp" data-klo-input="anh">
     </label>
     <div class="gui-hang">
       <button class="gui-kt" type="button" onclick="kloKiemTra(this.closest('[data-klo-up]'))"
-              title="Kiểm tra tên slot, PNG và tỷ lệ 3:4">🔄 Kiểm tra</button>
+              title="Kiểm tra tên slot và tỷ lệ 3:4">🔄 Kiểm tra</button>
     </div>
     <div class="klo-kt-tt" hidden></div>
     <div class="klo-up-tt" hidden></div>
     <div class="klo-thanh" hidden><div class="klo-thanh-ruot"></div></div>
-    <div class="klo-up-dich">Đích: <code>docs/assets/klo/{H.escape(ten)}</code> · PNG giữ alpha ·
+    <div class="klo-up-dich">Gốc: <code>xuong-inbox/taq-mon/{H.escape(base)}.&lt;ext&gt;</code><br>
+      Đích PNG: <code>docs/assets/klo/{H.escape(ten)}</code> ·
       <a href="{GH_UP}" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
+    <label class="klo-alpha"><input type="checkbox" data-klo-alpha>
+      PNG đã tách nền — đưa thẳng, không qua AI</label>
+    <div class="klo-note">Nhận .jpg / .webp / .png — GitHub Actions tự tách nền AI &amp; căn 3:4
+      trong ~1–2 phút.</div>
   </div>"""
 
 
@@ -407,9 +413,9 @@ def _taq_mon_section() -> str:
     </div>""")
     return f"""
 <section class="phan" id="phan-goi-mon">
-  <h2>🍵 Gọi món — Thanh Âm quán <span class="dem">8 slot ảnh PNG tách nền · video JSON</span></h2>
-  <p class="mota">8 slot ảnh <b>PNG tách nền</b> cho menu Gọi món. Úp PNG <b>giữ nguyên alpha</b>,
-  không nén JPEG. Danh sách video từng món lưu ở
+  <h2>🍵 Gọi món — Thanh Âm quán <span class="dem">8 slot ảnh · tự tách nền 3:4 · video JSON</span></h2>
+  <p class="mota">8 slot ảnh cho menu Gọi món. Úp <b>.jpg / .webp / .png</b>; GitHub Actions
+  tự tách nền AI và căn <b>3:4 (900×1200)</b>, ghi đè PNG đích. Danh sách video từng món lưu ở
   <code>docs/assets/klo/taq-mon-video.json</code>; mỗi món tối đa theo <code>maxClips</code>.</p>
   <div class="klo-note">Video có thể là link <b>MP4/WebM/MP3/M4A</b> hoặc link <b>TikTok</b>.
   Mỗi dòng một URL; dán tối đa <b>maxClips</b> rồi bấm <b>💾 Lưu danh sách video</b>.</div>
@@ -526,9 +532,15 @@ th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;
 .klo-up-tt .warn{display:block;color:#ffcf7a}
 .klo-up-tt .muted{display:block;color:#c9a9ba}
 .klo-video-khung{width:100%;max-width:260px;margin:8px auto}
-.klo-up-dich{margin-top:6px;font-size:10.5px;line-height:1.5;color:#b9a8b7;text-align:center}
-.klo-up-dich code{font-size:10px}
+.klo-up-dich{margin-top:6px;font-size:10.5px;line-height:1.5;color:#b9a8b7;text-align:center;
+  overflow-wrap:anywhere;word-break:break-all;max-width:100%;min-width:0}
+.klo-up-dich code{font-size:10px;overflow-wrap:anywhere;word-break:break-all}
+.klo-file{overflow-wrap:anywhere;word-break:break-all;max-width:100%;min-width:0}
+.klo-file code{overflow-wrap:anywhere;word-break:break-all}
 .klo-up-dich a{color:#9fd8ff;text-decoration:none;white-space:nowrap}
+.klo-alpha{display:flex;align-items:flex-start;gap:6px;margin-top:6px;font-size:10.5px;
+  line-height:1.4;color:#c9a9ba;overflow-wrap:anywhere}
+.klo-alpha input{flex:0 0 auto;margin-top:2px}
 .gui-hang{display:flex;gap:8px;margin-top:8px}
 .gui-kt{flex:0 0 auto;background:#1d2b45;color:var(--jade);border:1px solid #4a628c;
   padding:8px 12px;border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer}
@@ -646,6 +658,10 @@ a.gui-gui{display:block;text-align:center;text-decoration:none;padding:10px 14px
   color:#ffd98a;box-shadow:0 2px 12px rgba(0,0,0,.55);-webkit-tap-highlight-color:transparent}
 .nav-noi a:active{background:#3a2435}
 @media (max-width:640px){.nav-noi{bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
+@media (max-width:520px){
+  #phan-goi-mon .klo-npc-grid{grid-template-columns:1fr}
+  .klo-up-dich,.klo-file{overflow-wrap:anywhere;word-break:break-all;max-width:100%}
+}
 </style>
 </head>
 <body>
@@ -1136,6 +1152,14 @@ function kloDuoiVideo(file){
   if(ten.endsWith('.mp4') || file.type==='video/mp4') return 'mp4';
   return '';
 }
+function kloDuoiAnh(file){
+  const ten=(file.name||'').toLowerCase();
+  if(ten.endsWith('.jpeg')) return 'jpeg';
+  if(ten.endsWith('.jpg') || file.type==='image/jpeg') return 'jpg';
+  if(ten.endsWith('.png') || file.type==='image/png') return 'png';
+  if(ten.endsWith('.webp') || file.type==='image/webp') return 'webp';
+  return '';
+}
 async function kloUpMot(hop, file){
   const loai=hop.dataset.kloUp;
   const goc=hop.dataset.kloFile||'';
@@ -1148,11 +1172,22 @@ async function kloUpMot(hop, file){
   }
   hop.dataset.dangGui='1';
   try{
-    let blob=file, dich=goc, ext='';
+    let blob=file, dich=goc, ext='', guiInbox=false;
     if(loai==='anh'){
-      if(hop.dataset.kloGiuPng==='1'){
+      const directPng=!!(hop.querySelector('[data-klo-alpha]')||{}).checked;
+      if(hop.dataset.kloInbox==='1' && !directPng){
+        ext=kloDuoiAnh(file);
+        if(!ext) throw new Error('Chỉ nhận ảnh .png, .jpg, .jpeg hoặc .webp.');
+        if(file.size > 20*1024*1024)
+          throw new Error('Ảnh quá lớn (>20 MB). Giảm kích thước rồi thử lại.');
+        dich='xuong-inbox/taq-mon/'+goc.replace(/\\.[^.]+$/,'')+'.'+ext;
+        blob=file;
+        kloThanh(hop,55);
+        kloTt(hop,`<span class="muted">Đang đưa ảnh gốc lên GitHub (${(blob.size/1024).toFixed(0)} KB)…</span>`);
+        guiInbox=true;
+      }else if(directPng){
         if(!/\\.png$/i.test(file.name) && file.type!=='image/png')
-          throw new Error('Slot này chỉ nhận PNG tách nền (.png).');
+          throw new Error('Ô "PNG đã tách nền" chỉ nhận file .png.');
         if(file.size > 20*1024*1024)
           throw new Error('PNG quá lớn (>20 MB). Giảm kích thước nhưng giữ alpha rồi thử lại.');
         const sig=new Uint8Array(await file.slice(0,8).arrayBuffer());
@@ -1177,9 +1212,16 @@ async function kloUpMot(hop, file){
       kloThanh(hop,35);
       kloTt(hop,`<span class="muted">Đang đưa video lên GitHub (${(file.size/1024/1024).toFixed(1)} MB)…</span>`);
     }
-    await kloPutGitHub('docs/assets/klo/'+dich, blob, 'Xưởng video: '+dich);
+    await kloPutGitHub((guiInbox?'':'docs/assets/klo/')+dich, blob, 'Xưởng video: '+dich);
     kloThanh(hop,100);
     const url=URL.createObjectURL(blob);
+    if(loai==='anh' && guiInbox){
+      kloHienAnh(hop,url);
+      hop.dataset.kloLocal=url;
+      kloTt(hop,'<span class="ok">✅ Đã đưa ảnh gốc lên xuong-inbox/taq-mon.</span>'
+        +'<span class="muted">GitHub Actions đang tách nền AI &amp; căn 3:4; PNG đích cập nhật sau ~1–2 phút. Ảnh xem là bản gốc.</span>');
+      return;
+    }
     if(loai==='anh'){
       kloHienAnh(hop,url);
       hop.dataset.kloLocal=url;

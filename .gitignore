@@ -36,6 +36,8 @@ package-lock.json
 xuong-inbox/*
 !xuong-inbox/README.md
 !xuong-inbox/.gitkeep
+!xuong-inbox/taq-mon/
+!xuong-inbox/taq-mon/.gitkeep
 xuong-am-inbox/*
 !xuong-am-inbox/README.md
 !xuong-am-inbox/.gitkeep

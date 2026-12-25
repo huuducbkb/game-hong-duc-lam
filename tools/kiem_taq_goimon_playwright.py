@@ -2,6 +2,7 @@
 """Kiểm tra thật Thanh Âm quán: trừ linh thạch, HUD nguồn/playlist, Xưởng video."""
 import json
 import os
+import tempfile
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
@@ -105,10 +106,44 @@ def chay_viewport(browser, rong, cao):
     page.close()
 
 
-def kiem_xuong(browser):
-    page = browser.new_context(viewport={"width": 390, "height": 844}).new_page()
+def kiem_xuong(browser, rong, cao):
+    page = browser.new_context(viewport={"width": rong, "height": cao}).new_page()
+    loi = []
+    page.on("pageerror", lambda e: loi.append(str(e)))
+    gui = []
+    page.add_init_script("localStorage.setItem('hdttl_gh_token','token-gia-de-test')")
+    def api_route(route):
+        if route.request.method == "PUT":
+            gui.append(route.request.url)
+            route.fulfill(status=201, content_type="application/json", body='{"content":{"sha":"fake"}}')
+        else:
+            route.fulfill(status=404, content_type="application/json", body='{"message":"Not Found"}')
+    page.route("https://api.github.com/**", api_route)
     mo_trang(page, "docs/xuong-video/index.html")
     page.wait_for_timeout(600)
+    slots = page.locator("#phan-goi-mon .klo-npc")
+    assert slots.count() == 8, slots.count()
+    inputs = page.locator('#phan-goi-mon [data-klo-up="anh"] input[type=file]')
+    assert inputs.count() == 8, inputs.count()
+    for i in range(inputs.count()):
+        accept = inputs.nth(i).get_attribute("accept") or ""
+        assert "image/*" in accept and ".webp" in accept and ".jpg" in accept and ".png" in accept, accept
+    assert page.locator('#phan-goi-mon [data-klo-inbox="1"]').count() == 8
+    assert page.locator('#phan-goi-mon [data-klo-alpha]').count() == 8
+    assert "tự tách nền 3:4" in page.locator("#phan-goi-mon .klo-up-nut").first.inner_text()
+    assert "GitHub Actions tự tách nền AI" in page.locator("#phan-goi-mon .klo-up .klo-note").first.inner_text()
+    cot = page.locator("#phan-goi-mon .klo-npc-grid").evaluate(
+        "e=>getComputedStyle(e).gridTemplateColumns.split(' ').filter(Boolean).length")
+    if rong <= 520:
+        assert cot == 1, ("iPhone phải 1 cột", cot)
+    else:
+        assert cot >= 2, ("Desktop phải nhiều cột", cot)
+    for i in range(8):
+        do = page.locator("#phan-goi-mon .klo-up-dich").nth(i).evaluate(
+            "e=>[e.clientWidth,e.scrollWidth]")
+        assert do[1] <= do[0] + 1, ("đường dẫn tràn", rong, i, do)
+    than = page.evaluate("()=>[document.documentElement.clientWidth,document.documentElement.scrollWidth]")
+    assert than[1] <= than[0] + 1, ("trang tràn ngang", rong, than)
     page.fill("#taq-kho-thuong", "\n".join([
         "https://youtube.com/playlist?list=PL123abc&playnext=1",
         "https://youtube.com/playlist?list=PL999xyz&playnext=1",
@@ -120,6 +155,21 @@ def kiem_xuong(browser):
     assert "YouTube 1 (Playlist 2)" in chu, chu
     assert "nhiều bài trong 1 khung" in chu, chu
     assert "1 video đơn/liên kết khác" in chu, chu
+    if rong == 390:
+        anh_goc = os.path.join(ROOT, "docs/assets/klo/klo_npc_taq_mon_01.png")
+        fd, tmp = tempfile.mkstemp(suffix=".webp")
+        os.close(fd)
+        with open(tmp, "wb") as f:
+            f.write(open(anh_goc, "rb").read() if os.path.exists(anh_goc) else b"RIFF")
+        try:
+            page.locator('#phan-goi-mon [data-klo-up="anh"] input[type=file]').first.set_input_files(tmp)
+            page.wait_for_timeout(900)
+        finally:
+            os.unlink(tmp)
+        assert gui, "không thấy PUT GitHub khi úp ảnh"
+        assert any("/contents/xuong-inbox/taq-mon/klo_npc_taq_mon_01.webp" in u for u in gui), gui
+        assert "Đã đưa ảnh gốc lên xuong-inbox/taq-mon" in page.locator("#phan-goi-mon .klo-up-tt").first.inner_text()
+    assert not loi, loi
     page.close()
 
 
@@ -134,8 +184,8 @@ if __name__ == "__main__":
                                         args=["--no-sandbox", "--autoplay-policy=no-user-gesture-required"])
             for rong, cao in ((390, 844), (1280, 800)):
                 chay_viewport(browser, rong, cao)
-            kiem_xuong(browser)
+                kiem_xuong(browser, rong, cao)
             browser.close()
-        print("OK: trừ linh thạch, không trừ lặp, HUD nguồn/playlist, Xưởng video")
+        print("OK: trừ linh thạch, không trừ lặp, HUD nguồn/playlist, Xưởng video 390/1280, không tràn chữ")
     finally:
         server.shutdown()
