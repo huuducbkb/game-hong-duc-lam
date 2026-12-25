@@ -11,7 +11,7 @@
 - [x] Modal full-screen scroll-snap, chỉ media active, HUD + phím + 5 nguồn.
 - [x] Xưởng 2 ô kho chung + đếm nền tảng + cảnh báo.
 - [x] Playwright 390×844; engine 360/0; API 720/0; prompt SACH.
-- [ ] Push `main`, ghi mã commit + CI vào 3 tài liệu bàn giao.
+- [x] **Đã push `5cff0cf`** — CI **Kiểm thử** xanh (run `51784843726`); Pages xanh (run `51784843770`); đã ghi vào 3 tài liệu bàn giao.
 
 ## ✅ XONG 2026-12-25 — Vá 8 món Việt + 3 lô Boba AI
 - [x] `TAQ_MON` đúng 8 tên/giá; 4 badge ⭐ Đặc biệt; maxClips 1–8.

@@ -12,7 +12,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - Modal full-screen `100dvh` scroll-snap; chỉ media active; HUD + ▲▼ + ↗ Mở gốc; ArrowUp/Down/Escape; 5 nguồn.
 - Xưởng 2 ô kho chung + đếm nền tảng + cảnh báo link rút gọn/sai.
 - Playwright 390×844 đạt; engine 360/0; API 720/0; prompt SACH.
-- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+- **Đã push `5cff0cf`** — CI **Kiểm thử** xanh (run `51784843726`); Pages xanh (run `51784843770`).
 
 ## 2026-12-25 · Vá 8 món Việt + 3 lô Boba AI cho Gọi món
 - `TAQ_MON` đúng 8 món Việt, giá 2/3/4/5/20/25/30/35, 4 badge ⭐ Đặc biệt, maxClips 1–8.
