@@ -1501,84 +1501,84 @@ KLO_NPC = [
 ]
 TAQ_MON = [
     {
-        "so": 1,
-        "ma": "tra_sen",
-        "ten": "Trà sen bách diệp",
-        "loai": "Trà",
-        "gia": 5,
-        "dac_biet": False,
-        "anh": "assets/klo/klo_npc_taq_mon_01.png",
-        "mo_ta": "Trà ướp sen bách diệp, hương thanh, vị hậu ngọt."
+        "id": "tra_sen",
+        "icon": "🍵",
+        "name": "Trà Sen Tây Hồ",
+        "price": 2,
+        "special": False,
+        "maxClips": 1,
+        "img": "../assets/klo/klo_npc_taq_mon_01.png",
+        "desc": "Ướp hương sen sớm trong sương, uống một ngụm thanh mát tận tâm can ạ."
     },
     {
-        "so": 2,
-        "ma": "ruou_que",
-        "ten": "Rượu quế hoa",
-        "loai": "Rượu",
-        "gia": 8,
-        "dac_biet": False,
-        "anh": "assets/klo/klo_npc_taq_mon_02.png",
-        "mo_ta": "Rượu quế hoa ủ mật ong, thơm nồng mà không gắt."
+        "id": "banh_dau",
+        "icon": "🥮",
+        "name": "Bánh Đậu Xanh",
+        "price": 3,
+        "special": False,
+        "maxClips": 2,
+        "img": "../assets/klo/klo_npc_taq_mon_02.png",
+        "desc": "Nhuyễn mịn tan ngay đầu lưỡi, dùng cùng trà sen nóng thì đúng bài."
     },
     {
-        "so": 3,
-        "ma": "banh_phu_dung",
-        "ten": "Bánh phù dung",
-        "loai": "Bánh",
-        "gia": 6,
-        "dac_biet": False,
-        "anh": "assets/klo/klo_npc_taq_mon_03.png",
-        "mo_ta": "Bánh phù dung nhân hạt sen, vỏ mềm như cánh hoa."
+        "id": "che_hat_sen",
+        "icon": "🥣",
+        "name": "Chè Hạt Sen Long Nhãn",
+        "price": 4,
+        "special": False,
+        "maxClips": 3,
+        "img": "../assets/klo/klo_npc_taq_mon_03.png",
+        "desc": "Hạt sen bùi gói trong cùi nhãn ngọt thanh, mát lòng cả đêm khuya."
     },
     {
-        "so": 4,
-        "ma": "che_hat_sen",
-        "ten": "Chè hạt sen",
-        "loai": "Chè",
-        "gia": 4,
-        "dac_biet": False,
-        "anh": "assets/klo/klo_npc_taq_mon_04.png",
-        "mo_ta": "Chè hạt sen tuyết, ngọt dịu, ăn cùng long nhãn."
+        "id": "ruou_nep_cam",
+        "icon": "🍶",
+        "name": "Rượu Nếp Cẩm",
+        "price": 5,
+        "special": False,
+        "maxClips": 4,
+        "img": "../assets/klo/klo_npc_taq_mon_04.png",
+        "desc": "Men nếp cẩm tím ủ chum đất, vị ngọt dịu mà hậu ấm nồng rất đưa chuyện."
     },
     {
-        "so": 5,
-        "ma": "mut_mai",
-        "ten": "Mứt mai vàng",
-        "loai": "Mứt",
-        "gia": 7,
-        "dac_biet": False,
-        "anh": "assets/klo/klo_npc_taq_mon_05.png",
-        "mo_ta": "Mứt mai vàng dẻo, chua nhẹ, hợp với trà nóng."
+        "id": "goi_ngo_sen",
+        "icon": "🥗",
+        "name": "Gỏi Ngó Sen Tôm Thịt",
+        "price": 20,
+        "special": True,
+        "maxClips": 5,
+        "img": "../assets/klo/klo_npc_taq_mon_05.png",
+        "desc": "Ngó sen giòn sần sật, tôm thịt ngọt tự nhiên kèm chút rau thơm cay nhẹ."
     },
     {
-        "so": 6,
-        "ma": "ruou_dao",
-        "ten": "Rượu đào tiên",
-        "loai": "Rượu",
-        "gia": 12,
-        "dac_biet": False,
-        "anh": "assets/klo/klo_npc_taq_mon_06.png",
-        "mo_ta": "Rượu đào ủ trong bình ngọc, hương hoa đào thoảng."
+        "id": "pho_ga",
+        "icon": "🍜",
+        "name": "Phở Gà Đêm Sương",
+        "price": 25,
+        "special": True,
+        "maxClips": 6,
+        "img": "../assets/klo/klo_npc_taq_mon_06.png",
+        "desc": "Nước dùng trong ngọt mùi quế hồi, nóng hổi sưởi ấm ngay giữa đêm lạnh."
     },
     {
-        "so": 7,
-        "ma": "banh_ngoc_lan",
-        "ten": "Bánh ngọc lan",
-        "loai": "Bánh",
-        "gia": 9,
-        "dac_biet": True,
-        "anh": "assets/klo/klo_npc_taq_mon_07.png",
-        "mo_ta": "Bánh ngọc lan cánh mỏng, phủ đường phèn và hoa lan."
+        "id": "ruou_bau_da",
+        "icon": "🏺",
+        "name": "Rượu Bầu Đá Cửu Chưng",
+        "price": 30,
+        "special": True,
+        "maxClips": 7,
+        "img": "../assets/klo/klo_npc_taq_mon_07.png",
+        "desc": "Rượu đất võ trong vắt như nước suối, nồng đượm lắm — công tử uống từ từ nhé."
     },
     {
-        "so": 8,
-        "ma": "tra_bach_ngoc",
-        "ten": "Trà bạch ngọc",
-        "loai": "Trà",
-        "gia": 15,
-        "dac_biet": True,
-        "anh": "assets/klo/klo_npc_taq_mon_08.png",
-        "mo_ta": "Trà bạch ngọc cực phẩm, chỉ pha một ấm mỗi đêm."
+        "id": "nem_cong",
+        "icon": "🍗",
+        "name": "Nem Công Chả Phượng",
+        "price": 35,
+        "special": True,
+        "maxClips": 8,
+        "img": "../assets/klo/klo_npc_taq_mon_08.png",
+        "desc": "Món quý của yến tiệc đêm nay, bày biện cầu kỳ — đặc sản đắt khách nhất quán."
     }
 ]
 KLO_BAC_THIEN_CAM = [

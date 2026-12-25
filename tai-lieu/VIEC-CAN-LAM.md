@@ -4,6 +4,14 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-23** (xưởng âm Khoái Lạc Oa + nối audio)
 
+## ✅ XONG 2026-12-25 — Vá 8 món Việt + 3 lô Boba AI
+- [x] `TAQ_MON` đúng 8 tên/giá; 4 badge ⭐ Đặc biệt; maxClips 1–8.
+- [x] `taq-mon-video.json` 8 key, mảng clip rỗng.
+- [x] Modal maxClips + MP4/WebM + TikTok + Clip tiếp + Mở TikTok.
+- [x] Xưởng 8 slot PNG + 3 lô Boba AI đủ PURE/STYLE/ADULT/TEXT + 8 bộ Việt.
+- [x] Playwright 390×844; engine 360/0; API 717/0; prompt SACH.
+- [ ] Push `main`, ghi mã commit + CI vào `HOP-THU-AI.md`, `NHAT-KY.md`, `TRANG-THAI-DU-AN.md`.
+
 ## ✅ XONG 2026-12-25 — Gọi món Thanh Âm quán + 8 slot PNG + video JSON
 - [x] Dán nguyên CSS `taq-*`; panel Gọi món 8 món + NPC PNG phải + modal video.
 - [x] `KLO_TEST_WALLET = true`, ví test 10.000 LT + 200 HDB.

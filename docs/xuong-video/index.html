@@ -2056,12 +2056,12 @@ COURTESAN ATTIRE RULE: dress every woman as an elegant high-class courtesan of D
 </article>
 </section>
 <section class="phan" id="phan-goi-mon">
-  <h2>🍵 Gọi món — Thanh Âm quán <span class="dem">8 slot PNG · video JSON</span></h2>
+  <h2>🍵 Gọi món — Thanh Âm quán <span class="dem">8 slot ảnh PNG tách nền · video JSON</span></h2>
   <p class="mota">8 slot ảnh <b>PNG tách nền</b> cho menu Gọi món. Úp PNG <b>giữ nguyên alpha</b>,
   không nén JPEG. Danh sách video từng món lưu ở
-  <code>docs/assets/klo/taq-mon-video.json</code>.</p>
+  <code>docs/assets/klo/taq-mon-video.json</code>; mỗi món tối đa theo <code>maxClips</code>.</p>
   <div class="klo-note">Video có thể là link <b>MP4/WebM</b> hoặc link <b>TikTok</b>.
-  Dán URL vào từng món rồi bấm <b>💾 Lưu danh sách video</b>; game đọc cùng file JSON.</div>
+  Mỗi dòng một URL; dán tối đa <b>maxClips</b> rồi bấm <b>💾 Lưu danh sách video</b>.</div>
   <div class="klo-tong-ket">
     <div><b>Danh sách video món</b> <span id="taq-video-tt">Chưa tải.</span></div>
     <button class="gui-kt" type="button" onclick="taqLuuVideo()">💾 Lưu danh sách video</button>
@@ -2089,25 +2089,23 @@ COURTESAN ATTIRE RULE: dress every woman as an elegant high-class courtesan of D
     <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_taq_mon_01.png</code> · PNG giữ alpha ·
       <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
   </div>
-      <div class="klo-npc-ten">#1 · Trà sen bách diệp</div>
-      <div class="klo-npc-mo">Trà · 5 linh thạch · PNG tách nền</div>
-      <div class="klo-npc-pc">Trà ướp sen bách diệp, hương thanh, vị hậu ngọt.</div>
+      <div class="klo-npc-ten">🍵 #1 · Trà Sen Tây Hồ</div>
+      <div class="klo-npc-mo">2 linh thạch · tối đa 1 clip · PNG tách nền</div>
+      <div class="klo-npc-pc">Ướp hương sen sớm trong sương, uống một ngụm thanh mát tận tâm can ạ.</div>
       <div style="display:flex;flex-direction:column;gap:4px;margin-top:7px">
-        <input data-taq-video="tra_sen" data-taq-ten="Trà sen bách diệp"
-               placeholder="URL video MP4/WebM" autocomplete="off" spellcheck="false"
-               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
-        <input data-taq-tiktok="tra_sen" data-taq-ten="Trà sen bách diệp"
-               placeholder="URL TikTok" autocomplete="off" spellcheck="false"
-               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+        <textarea data-taq-video="tra_sen" data-taq-ten="Trà Sen Tây Hồ"
+                  data-taq-max="1" rows="3" placeholder="Mỗi dòng một URL MP4/WebM hoặc TikTok (tối đa 1)"
+                  autocomplete="off" spellcheck="false"
+                  style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px"></textarea>
       </div>
     </div>
-    <div class="klo-npc" id="taq-mon-ruou_que">
-      <div class="klo-status" data-klo-slot="taq-mon-ruou_que">
+    <div class="klo-npc" id="taq-mon-banh_dau">
+      <div class="klo-status" data-klo-slot="taq-mon-banh_dau">
         <span class="badge thieu" data-klo-badge="anh">
           ⬜ Chưa có PNG</span>
       </div>
       <div class="klo-anh" data-klo-anh-khung style="--klo-ti-le:3/4"><span class="klo-anh-cho" data-klo-anh-cho>⬜ Chưa có PNG<br>tách nền</span></div><div class="klo-file"><code>assets/klo/klo_npc_taq_mon_02.png</code> · PNG 3:4</div>
-  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="taq-mon-ruou_que"
+  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="taq-mon-banh_dau"
        data-klo-file="klo_npc_taq_mon_02.png" data-klo-ti-le="3/4"
        data-klo-src="../assets/klo/klo_npc_taq_mon_02.png">
     <label class="klo-up-nut">📤 Úp PNG (giữ alpha)
@@ -2123,25 +2121,23 @@ COURTESAN ATTIRE RULE: dress every woman as an elegant high-class courtesan of D
     <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_taq_mon_02.png</code> · PNG giữ alpha ·
       <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
   </div>
-      <div class="klo-npc-ten">#2 · Rượu quế hoa</div>
-      <div class="klo-npc-mo">Rượu · 8 linh thạch · PNG tách nền</div>
-      <div class="klo-npc-pc">Rượu quế hoa ủ mật ong, thơm nồng mà không gắt.</div>
+      <div class="klo-npc-ten">🥮 #2 · Bánh Đậu Xanh</div>
+      <div class="klo-npc-mo">3 linh thạch · tối đa 2 clip · PNG tách nền</div>
+      <div class="klo-npc-pc">Nhuyễn mịn tan ngay đầu lưỡi, dùng cùng trà sen nóng thì đúng bài.</div>
       <div style="display:flex;flex-direction:column;gap:4px;margin-top:7px">
-        <input data-taq-video="ruou_que" data-taq-ten="Rượu quế hoa"
-               placeholder="URL video MP4/WebM" autocomplete="off" spellcheck="false"
-               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
-        <input data-taq-tiktok="ruou_que" data-taq-ten="Rượu quế hoa"
-               placeholder="URL TikTok" autocomplete="off" spellcheck="false"
-               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+        <textarea data-taq-video="banh_dau" data-taq-ten="Bánh Đậu Xanh"
+                  data-taq-max="2" rows="3" placeholder="Mỗi dòng một URL MP4/WebM hoặc TikTok (tối đa 2)"
+                  autocomplete="off" spellcheck="false"
+                  style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px"></textarea>
       </div>
     </div>
-    <div class="klo-npc" id="taq-mon-banh_phu_dung">
-      <div class="klo-status" data-klo-slot="taq-mon-banh_phu_dung">
+    <div class="klo-npc" id="taq-mon-che_hat_sen">
+      <div class="klo-status" data-klo-slot="taq-mon-che_hat_sen">
         <span class="badge thieu" data-klo-badge="anh">
           ⬜ Chưa có PNG</span>
       </div>
       <div class="klo-anh" data-klo-anh-khung style="--klo-ti-le:3/4"><span class="klo-anh-cho" data-klo-anh-cho>⬜ Chưa có PNG<br>tách nền</span></div><div class="klo-file"><code>assets/klo/klo_npc_taq_mon_03.png</code> · PNG 3:4</div>
-  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="taq-mon-banh_phu_dung"
+  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="taq-mon-che_hat_sen"
        data-klo-file="klo_npc_taq_mon_03.png" data-klo-ti-le="3/4"
        data-klo-src="../assets/klo/klo_npc_taq_mon_03.png">
     <label class="klo-up-nut">📤 Úp PNG (giữ alpha)
@@ -2157,25 +2153,23 @@ COURTESAN ATTIRE RULE: dress every woman as an elegant high-class courtesan of D
     <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_taq_mon_03.png</code> · PNG giữ alpha ·
       <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
   </div>
-      <div class="klo-npc-ten">#3 · Bánh phù dung</div>
-      <div class="klo-npc-mo">Bánh · 6 linh thạch · PNG tách nền</div>
-      <div class="klo-npc-pc">Bánh phù dung nhân hạt sen, vỏ mềm như cánh hoa.</div>
+      <div class="klo-npc-ten">🥣 #3 · Chè Hạt Sen Long Nhãn</div>
+      <div class="klo-npc-mo">4 linh thạch · tối đa 3 clip · PNG tách nền</div>
+      <div class="klo-npc-pc">Hạt sen bùi gói trong cùi nhãn ngọt thanh, mát lòng cả đêm khuya.</div>
       <div style="display:flex;flex-direction:column;gap:4px;margin-top:7px">
-        <input data-taq-video="banh_phu_dung" data-taq-ten="Bánh phù dung"
-               placeholder="URL video MP4/WebM" autocomplete="off" spellcheck="false"
-               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
-        <input data-taq-tiktok="banh_phu_dung" data-taq-ten="Bánh phù dung"
-               placeholder="URL TikTok" autocomplete="off" spellcheck="false"
-               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+        <textarea data-taq-video="che_hat_sen" data-taq-ten="Chè Hạt Sen Long Nhãn"
+                  data-taq-max="3" rows="3" placeholder="Mỗi dòng một URL MP4/WebM hoặc TikTok (tối đa 3)"
+                  autocomplete="off" spellcheck="false"
+                  style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px"></textarea>
       </div>
     </div>
-    <div class="klo-npc" id="taq-mon-che_hat_sen">
-      <div class="klo-status" data-klo-slot="taq-mon-che_hat_sen">
+    <div class="klo-npc" id="taq-mon-ruou_nep_cam">
+      <div class="klo-status" data-klo-slot="taq-mon-ruou_nep_cam">
         <span class="badge thieu" data-klo-badge="anh">
           ⬜ Chưa có PNG</span>
       </div>
       <div class="klo-anh" data-klo-anh-khung style="--klo-ti-le:3/4"><span class="klo-anh-cho" data-klo-anh-cho>⬜ Chưa có PNG<br>tách nền</span></div><div class="klo-file"><code>assets/klo/klo_npc_taq_mon_04.png</code> · PNG 3:4</div>
-  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="taq-mon-che_hat_sen"
+  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="taq-mon-ruou_nep_cam"
        data-klo-file="klo_npc_taq_mon_04.png" data-klo-ti-le="3/4"
        data-klo-src="../assets/klo/klo_npc_taq_mon_04.png">
     <label class="klo-up-nut">📤 Úp PNG (giữ alpha)
@@ -2191,25 +2185,23 @@ COURTESAN ATTIRE RULE: dress every woman as an elegant high-class courtesan of D
     <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_taq_mon_04.png</code> · PNG giữ alpha ·
       <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
   </div>
-      <div class="klo-npc-ten">#4 · Chè hạt sen</div>
-      <div class="klo-npc-mo">Chè · 4 linh thạch · PNG tách nền</div>
-      <div class="klo-npc-pc">Chè hạt sen tuyết, ngọt dịu, ăn cùng long nhãn.</div>
+      <div class="klo-npc-ten">🍶 #4 · Rượu Nếp Cẩm</div>
+      <div class="klo-npc-mo">5 linh thạch · tối đa 4 clip · PNG tách nền</div>
+      <div class="klo-npc-pc">Men nếp cẩm tím ủ chum đất, vị ngọt dịu mà hậu ấm nồng rất đưa chuyện.</div>
       <div style="display:flex;flex-direction:column;gap:4px;margin-top:7px">
-        <input data-taq-video="che_hat_sen" data-taq-ten="Chè hạt sen"
-               placeholder="URL video MP4/WebM" autocomplete="off" spellcheck="false"
-               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
-        <input data-taq-tiktok="che_hat_sen" data-taq-ten="Chè hạt sen"
-               placeholder="URL TikTok" autocomplete="off" spellcheck="false"
-               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+        <textarea data-taq-video="ruou_nep_cam" data-taq-ten="Rượu Nếp Cẩm"
+                  data-taq-max="4" rows="3" placeholder="Mỗi dòng một URL MP4/WebM hoặc TikTok (tối đa 4)"
+                  autocomplete="off" spellcheck="false"
+                  style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px"></textarea>
       </div>
     </div>
-    <div class="klo-npc" id="taq-mon-mut_mai">
-      <div class="klo-status" data-klo-slot="taq-mon-mut_mai">
+    <div class="klo-npc" id="taq-mon-goi_ngo_sen">
+      <div class="klo-status" data-klo-slot="taq-mon-goi_ngo_sen">
         <span class="badge thieu" data-klo-badge="anh">
           ⬜ Chưa có PNG</span>
       </div>
       <div class="klo-anh" data-klo-anh-khung style="--klo-ti-le:3/4"><span class="klo-anh-cho" data-klo-anh-cho>⬜ Chưa có PNG<br>tách nền</span></div><div class="klo-file"><code>assets/klo/klo_npc_taq_mon_05.png</code> · PNG 3:4</div>
-  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="taq-mon-mut_mai"
+  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="taq-mon-goi_ngo_sen"
        data-klo-file="klo_npc_taq_mon_05.png" data-klo-ti-le="3/4"
        data-klo-src="../assets/klo/klo_npc_taq_mon_05.png">
     <label class="klo-up-nut">📤 Úp PNG (giữ alpha)
@@ -2225,25 +2217,23 @@ COURTESAN ATTIRE RULE: dress every woman as an elegant high-class courtesan of D
     <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_taq_mon_05.png</code> · PNG giữ alpha ·
       <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
   </div>
-      <div class="klo-npc-ten">#5 · Mứt mai vàng</div>
-      <div class="klo-npc-mo">Mứt · 7 linh thạch · PNG tách nền</div>
-      <div class="klo-npc-pc">Mứt mai vàng dẻo, chua nhẹ, hợp với trà nóng.</div>
+      <div class="klo-npc-ten">🥗 #5 · Gỏi Ngó Sen Tôm Thịt</div>
+      <div class="klo-npc-mo">20 linh thạch · tối đa 5 clip · PNG tách nền</div>
+      <div class="klo-npc-pc">Ngó sen giòn sần sật, tôm thịt ngọt tự nhiên kèm chút rau thơm cay nhẹ.</div>
       <div style="display:flex;flex-direction:column;gap:4px;margin-top:7px">
-        <input data-taq-video="mut_mai" data-taq-ten="Mứt mai vàng"
-               placeholder="URL video MP4/WebM" autocomplete="off" spellcheck="false"
-               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
-        <input data-taq-tiktok="mut_mai" data-taq-ten="Mứt mai vàng"
-               placeholder="URL TikTok" autocomplete="off" spellcheck="false"
-               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+        <textarea data-taq-video="goi_ngo_sen" data-taq-ten="Gỏi Ngó Sen Tôm Thịt"
+                  data-taq-max="5" rows="3" placeholder="Mỗi dòng một URL MP4/WebM hoặc TikTok (tối đa 5)"
+                  autocomplete="off" spellcheck="false"
+                  style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px"></textarea>
       </div>
     </div>
-    <div class="klo-npc" id="taq-mon-ruou_dao">
-      <div class="klo-status" data-klo-slot="taq-mon-ruou_dao">
+    <div class="klo-npc" id="taq-mon-pho_ga">
+      <div class="klo-status" data-klo-slot="taq-mon-pho_ga">
         <span class="badge thieu" data-klo-badge="anh">
           ⬜ Chưa có PNG</span>
       </div>
       <div class="klo-anh" data-klo-anh-khung style="--klo-ti-le:3/4"><span class="klo-anh-cho" data-klo-anh-cho>⬜ Chưa có PNG<br>tách nền</span></div><div class="klo-file"><code>assets/klo/klo_npc_taq_mon_06.png</code> · PNG 3:4</div>
-  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="taq-mon-ruou_dao"
+  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="taq-mon-pho_ga"
        data-klo-file="klo_npc_taq_mon_06.png" data-klo-ti-le="3/4"
        data-klo-src="../assets/klo/klo_npc_taq_mon_06.png">
     <label class="klo-up-nut">📤 Úp PNG (giữ alpha)
@@ -2259,25 +2249,23 @@ COURTESAN ATTIRE RULE: dress every woman as an elegant high-class courtesan of D
     <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_taq_mon_06.png</code> · PNG giữ alpha ·
       <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
   </div>
-      <div class="klo-npc-ten">#6 · Rượu đào tiên</div>
-      <div class="klo-npc-mo">Rượu · 12 linh thạch · PNG tách nền</div>
-      <div class="klo-npc-pc">Rượu đào ủ trong bình ngọc, hương hoa đào thoảng.</div>
+      <div class="klo-npc-ten">🍜 #6 · Phở Gà Đêm Sương</div>
+      <div class="klo-npc-mo">25 linh thạch · tối đa 6 clip · PNG tách nền</div>
+      <div class="klo-npc-pc">Nước dùng trong ngọt mùi quế hồi, nóng hổi sưởi ấm ngay giữa đêm lạnh.</div>
       <div style="display:flex;flex-direction:column;gap:4px;margin-top:7px">
-        <input data-taq-video="ruou_dao" data-taq-ten="Rượu đào tiên"
-               placeholder="URL video MP4/WebM" autocomplete="off" spellcheck="false"
-               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
-        <input data-taq-tiktok="ruou_dao" data-taq-ten="Rượu đào tiên"
-               placeholder="URL TikTok" autocomplete="off" spellcheck="false"
-               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+        <textarea data-taq-video="pho_ga" data-taq-ten="Phở Gà Đêm Sương"
+                  data-taq-max="6" rows="3" placeholder="Mỗi dòng một URL MP4/WebM hoặc TikTok (tối đa 6)"
+                  autocomplete="off" spellcheck="false"
+                  style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px"></textarea>
       </div>
     </div>
-    <div class="klo-npc" id="taq-mon-banh_ngoc_lan">
-      <div class="klo-status" data-klo-slot="taq-mon-banh_ngoc_lan">
+    <div class="klo-npc" id="taq-mon-ruou_bau_da">
+      <div class="klo-status" data-klo-slot="taq-mon-ruou_bau_da">
         <span class="badge thieu" data-klo-badge="anh">
           ⬜ Chưa có PNG</span>
       </div>
       <div class="klo-anh" data-klo-anh-khung style="--klo-ti-le:3/4"><span class="klo-anh-cho" data-klo-anh-cho>⬜ Chưa có PNG<br>tách nền</span></div><div class="klo-file"><code>assets/klo/klo_npc_taq_mon_07.png</code> · PNG 3:4</div>
-  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="taq-mon-banh_ngoc_lan"
+  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="taq-mon-ruou_bau_da"
        data-klo-file="klo_npc_taq_mon_07.png" data-klo-ti-le="3/4"
        data-klo-src="../assets/klo/klo_npc_taq_mon_07.png">
     <label class="klo-up-nut">📤 Úp PNG (giữ alpha)
@@ -2293,25 +2281,23 @@ COURTESAN ATTIRE RULE: dress every woman as an elegant high-class courtesan of D
     <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_taq_mon_07.png</code> · PNG giữ alpha ·
       <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
   </div>
-      <div class="klo-npc-ten">#7 · Bánh ngọc lan</div>
-      <div class="klo-npc-mo">Bánh · 9 linh thạch · PNG tách nền</div>
-      <div class="klo-npc-pc">Bánh ngọc lan cánh mỏng, phủ đường phèn và hoa lan.</div>
+      <div class="klo-npc-ten">🏺 #7 · Rượu Bầu Đá Cửu Chưng</div>
+      <div class="klo-npc-mo">30 linh thạch · tối đa 7 clip · PNG tách nền</div>
+      <div class="klo-npc-pc">Rượu đất võ trong vắt như nước suối, nồng đượm lắm — công tử uống từ từ nhé.</div>
       <div style="display:flex;flex-direction:column;gap:4px;margin-top:7px">
-        <input data-taq-video="banh_ngoc_lan" data-taq-ten="Bánh ngọc lan"
-               placeholder="URL video MP4/WebM" autocomplete="off" spellcheck="false"
-               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
-        <input data-taq-tiktok="banh_ngoc_lan" data-taq-ten="Bánh ngọc lan"
-               placeholder="URL TikTok" autocomplete="off" spellcheck="false"
-               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+        <textarea data-taq-video="ruou_bau_da" data-taq-ten="Rượu Bầu Đá Cửu Chưng"
+                  data-taq-max="7" rows="3" placeholder="Mỗi dòng một URL MP4/WebM hoặc TikTok (tối đa 7)"
+                  autocomplete="off" spellcheck="false"
+                  style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px"></textarea>
       </div>
     </div>
-    <div class="klo-npc" id="taq-mon-tra_bach_ngoc">
-      <div class="klo-status" data-klo-slot="taq-mon-tra_bach_ngoc">
+    <div class="klo-npc" id="taq-mon-nem_cong">
+      <div class="klo-status" data-klo-slot="taq-mon-nem_cong">
         <span class="badge thieu" data-klo-badge="anh">
           ⬜ Chưa có PNG</span>
       </div>
       <div class="klo-anh" data-klo-anh-khung style="--klo-ti-le:3/4"><span class="klo-anh-cho" data-klo-anh-cho>⬜ Chưa có PNG<br>tách nền</span></div><div class="klo-file"><code>assets/klo/klo_npc_taq_mon_08.png</code> · PNG 3:4</div>
-  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="taq-mon-tra_bach_ngoc"
+  <div class="klo-up" data-klo-up="anh" data-klo-giu-png="1" data-klo-slot="taq-mon-nem_cong"
        data-klo-file="klo_npc_taq_mon_08.png" data-klo-ti-le="3/4"
        data-klo-src="../assets/klo/klo_npc_taq_mon_08.png">
     <label class="klo-up-nut">📤 Úp PNG (giữ alpha)
@@ -2327,18 +2313,105 @@ COURTESAN ATTIRE RULE: dress every woman as an elegant high-class courtesan of D
     <div class="klo-up-dich">Đích: <code>docs/assets/klo/klo_npc_taq_mon_08.png</code> · PNG giữ alpha ·
       <a href="https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
   </div>
-      <div class="klo-npc-ten">#8 · Trà bạch ngọc</div>
-      <div class="klo-npc-mo">Trà · 15 linh thạch · PNG tách nền</div>
-      <div class="klo-npc-pc">Trà bạch ngọc cực phẩm, chỉ pha một ấm mỗi đêm.</div>
+      <div class="klo-npc-ten">🍗 #8 · Nem Công Chả Phượng</div>
+      <div class="klo-npc-mo">35 linh thạch · tối đa 8 clip · PNG tách nền</div>
+      <div class="klo-npc-pc">Món quý của yến tiệc đêm nay, bày biện cầu kỳ — đặc sản đắt khách nhất quán.</div>
       <div style="display:flex;flex-direction:column;gap:4px;margin-top:7px">
-        <input data-taq-video="tra_bach_ngoc" data-taq-ten="Trà bạch ngọc"
-               placeholder="URL video MP4/WebM" autocomplete="off" spellcheck="false"
-               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
-        <input data-taq-tiktok="tra_bach_ngoc" data-taq-ten="Trà bạch ngọc"
-               placeholder="URL TikTok" autocomplete="off" spellcheck="false"
-               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+        <textarea data-taq-video="nem_cong" data-taq-ten="Nem Công Chả Phượng"
+                  data-taq-max="8" rows="3" placeholder="Mỗi dòng một URL MP4/WebM hoặc TikTok (tối đa 8)"
+                  autocomplete="off" spellcheck="false"
+                  style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px"></textarea>
       </div>
     </div></div>
+
+  <details class="gop-lo klo-lo">
+    <summary>📦 Prompt Boba AI theo lô — 3 lô ảnh PNG tách nền (1–3 · 4–6 · 7–8)</summary>
+    <div class="lo-list">
+      <details class="lo">
+        <summary>Lô 1 — món 1–3 (3 ảnh)</summary>
+        <textarea readonly rows="10" id="taq-lo-1">TASK: Create 3 images for the &quot;Gọi món&quot; menu of the Vietnamese cultivation game &quot;Hồng Đức Tu Tiên Lộ&quot; — Thanh Âm quán.
+PURE TRANSPARENT BACKGROUND — isolated character cutout only, NO background scenery, NO room, NO border.
+
+SHARED ART STYLE (apply to EVERY image): Richly detailed 2D eastern fantasy painting style (xianxia visual novel &amp; mobile game illustration). TECHNIQUE: fine, delicate dark-brown ink linework softly blended with layered painterly shading, translucent watercolor-gouache coloring, and rich tactile textures on aged wood, carved stone, packed earth, tree bark, and woven cloth. Clear foreground-to-background depth with soft atmospheric mist and layered lighting. Crisp rendering on characters, hands, foliage, and architecture in focus, softer painterly brushwork in the distance. Not photorealistic, not 3D render, not glossy plastic digital sheen, not cel-shaded flat anime. No decorative border, no torn paper frame, no vignette rectangle. PALETTE: rich, cohesive, grounded eastern fantasy tones — warm timber browns, weathered grey-slate stones, dusty earth beiges, deep night indigos and soft teal shadows, contrasted with cinematic key light (pale silver moonlight, harsh warm afternoon sun, faint glowing cold cyan-blue light under the roots, small crimson blood accents). Balanced saturation and rich atmosphere — vivid enough to feel alive and immersive, yet mature and restrained. Positive guard: realistic mature young-adult facial proportions, expressive grounded eyes, natural matte hand-painted skin and clothing. AVOID: oversized round chibi/anime eyes, flat even lighting, glossy 3D/plastic skin, harsh pure-black cartoon outlines, muddy washed-out bare-paper backgrounds, overly symmetrical straight-on composition.
+
+ADULT CHARACTER RULE: every woman is a young adult aged 18–20, clearly an adult, with natural adult facial proportions, adult bone structure and a fully developed adult figure. No childlike features, no chibi, no moe proportions, no school-uniform look, no 3D render, no glossy anime cel shading. Tasteful, elegant, non-explicit.
+
+SAME SERVER GIRL RULE: use the SAME Vietnamese serving girl in every image — one consistent adult face, warm friendly dimples on both cheeks, dark hair in a neat traditional updo, natural adult proportions. She is 18–20 years old and clearly an adult. Only her Vietnamese costume and the dish she presents change between images.
+
+FRAMING: 3:4 vertical character cutout, three-quarter upper body, head and face clearly visible, centered with a little transparent margin; no floor, no furniture, no scenery.
+
+TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo in ANY image.
+
+1. assets/klo/klo_npc_taq_mon_01.png — Trà Sen Tây Hồ
+   Outfit: pale lotus-pink and cream Vietnamese giao lĩnh / tứ thân, soft flowing silk, modest fully lined bodice; holding a steaming celadon lotus teacup.
+
+2. assets/klo/klo_npc_taq_mon_02.png — Bánh Đậu Xanh
+   Outfit: pastel butter-yellow and cream Vietnamese yếm with a translucent ivory outer blouse, modest fully lined; holding a tray of golden mung bean cakes.
+
+3. assets/klo/klo_npc_taq_mon_03.png — Chè Hạt Sen Long Nhãn
+   Outfit: pale jade-green and pearl-white Vietnamese tứ thân, modest fully lined; holding a porcelain bowl of lotus-seed longan sweet soup.
+</textarea>
+        <div class="row">
+          <button class="cp" onclick="cpText('taq-lo-1', this)">📋 Copy lô Boba AI</button>
+          <button class="dl" onclick="taiTxt('taq-lo-1', 'taq-lo-1.txt')">⬇️ .txt</button>
+        </div>
+      </details>
+      <details class="lo">
+        <summary>Lô 2 — món 4–6 (3 ảnh)</summary>
+        <textarea readonly rows="10" id="taq-lo-2">TASK: Create 3 images for the &quot;Gọi món&quot; menu of the Vietnamese cultivation game &quot;Hồng Đức Tu Tiên Lộ&quot; — Thanh Âm quán.
+PURE TRANSPARENT BACKGROUND — isolated character cutout only, NO background scenery, NO room, NO border.
+
+SHARED ART STYLE (apply to EVERY image): Richly detailed 2D eastern fantasy painting style (xianxia visual novel &amp; mobile game illustration). TECHNIQUE: fine, delicate dark-brown ink linework softly blended with layered painterly shading, translucent watercolor-gouache coloring, and rich tactile textures on aged wood, carved stone, packed earth, tree bark, and woven cloth. Clear foreground-to-background depth with soft atmospheric mist and layered lighting. Crisp rendering on characters, hands, foliage, and architecture in focus, softer painterly brushwork in the distance. Not photorealistic, not 3D render, not glossy plastic digital sheen, not cel-shaded flat anime. No decorative border, no torn paper frame, no vignette rectangle. PALETTE: rich, cohesive, grounded eastern fantasy tones — warm timber browns, weathered grey-slate stones, dusty earth beiges, deep night indigos and soft teal shadows, contrasted with cinematic key light (pale silver moonlight, harsh warm afternoon sun, faint glowing cold cyan-blue light under the roots, small crimson blood accents). Balanced saturation and rich atmosphere — vivid enough to feel alive and immersive, yet mature and restrained. Positive guard: realistic mature young-adult facial proportions, expressive grounded eyes, natural matte hand-painted skin and clothing. AVOID: oversized round chibi/anime eyes, flat even lighting, glossy 3D/plastic skin, harsh pure-black cartoon outlines, muddy washed-out bare-paper backgrounds, overly symmetrical straight-on composition.
+
+ADULT CHARACTER RULE: every woman is a young adult aged 18–20, clearly an adult, with natural adult facial proportions, adult bone structure and a fully developed adult figure. No childlike features, no chibi, no moe proportions, no school-uniform look, no 3D render, no glossy anime cel shading. Tasteful, elegant, non-explicit.
+
+SAME SERVER GIRL RULE: use the SAME Vietnamese serving girl in every image — one consistent adult face, warm friendly dimples on both cheeks, dark hair in a neat traditional updo, natural adult proportions. She is 18–20 years old and clearly an adult. Only her Vietnamese costume and the dish she presents change between images.
+
+FRAMING: 3:4 vertical character cutout, three-quarter upper body, head and face clearly visible, centered with a little transparent margin; no floor, no furniture, no scenery.
+
+TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo in ANY image.
+
+1. assets/klo/klo_npc_taq_mon_04.png — Rượu Nếp Cẩm
+   Outfit: deep plum-purple and antique-gold Vietnamese áo dài / giao lĩnh, modest fully lined; standing beside an earthenware wine pitcher and purple-glazed cups.
+
+2. assets/klo/klo_npc_taq_mon_05.png — Gỏi Ngó Sen Tôm Thịt
+   Outfit: coral-peach and soft mint-green Vietnamese giao lĩnh, modest fully lined; holding a dish of Vietnamese lotus-stem salad with shrimp and pork.
+
+3. assets/klo/klo_npc_taq_mon_06.png — Phở Gà Đêm Sương
+   Outfit: warm cinnamon-brown and cream lightweight Vietnamese áo nhật bình, modest fully lined; holding a steaming blue-and-white chicken pho bowl.
+</textarea>
+        <div class="row">
+          <button class="cp" onclick="cpText('taq-lo-2', this)">📋 Copy lô Boba AI</button>
+          <button class="dl" onclick="taiTxt('taq-lo-2', 'taq-lo-2.txt')">⬇️ .txt</button>
+        </div>
+      </details>
+      <details class="lo">
+        <summary>Lô 3 — món 7–8 (2 ảnh)</summary>
+        <textarea readonly rows="10" id="taq-lo-3">TASK: Create 2 images for the &quot;Gọi món&quot; menu of the Vietnamese cultivation game &quot;Hồng Đức Tu Tiên Lộ&quot; — Thanh Âm quán.
+PURE TRANSPARENT BACKGROUND — isolated character cutout only, NO background scenery, NO room, NO border.
+
+SHARED ART STYLE (apply to EVERY image): Richly detailed 2D eastern fantasy painting style (xianxia visual novel &amp; mobile game illustration). TECHNIQUE: fine, delicate dark-brown ink linework softly blended with layered painterly shading, translucent watercolor-gouache coloring, and rich tactile textures on aged wood, carved stone, packed earth, tree bark, and woven cloth. Clear foreground-to-background depth with soft atmospheric mist and layered lighting. Crisp rendering on characters, hands, foliage, and architecture in focus, softer painterly brushwork in the distance. Not photorealistic, not 3D render, not glossy plastic digital sheen, not cel-shaded flat anime. No decorative border, no torn paper frame, no vignette rectangle. PALETTE: rich, cohesive, grounded eastern fantasy tones — warm timber browns, weathered grey-slate stones, dusty earth beiges, deep night indigos and soft teal shadows, contrasted with cinematic key light (pale silver moonlight, harsh warm afternoon sun, faint glowing cold cyan-blue light under the roots, small crimson blood accents). Balanced saturation and rich atmosphere — vivid enough to feel alive and immersive, yet mature and restrained. Positive guard: realistic mature young-adult facial proportions, expressive grounded eyes, natural matte hand-painted skin and clothing. AVOID: oversized round chibi/anime eyes, flat even lighting, glossy 3D/plastic skin, harsh pure-black cartoon outlines, muddy washed-out bare-paper backgrounds, overly symmetrical straight-on composition.
+
+ADULT CHARACTER RULE: every woman is a young adult aged 18–20, clearly an adult, with natural adult facial proportions, adult bone structure and a fully developed adult figure. No childlike features, no chibi, no moe proportions, no school-uniform look, no 3D render, no glossy anime cel shading. Tasteful, elegant, non-explicit.
+
+SAME SERVER GIRL RULE: use the SAME Vietnamese serving girl in every image — one consistent adult face, warm friendly dimples on both cheeks, dark hair in a neat traditional updo, natural adult proportions. She is 18–20 years old and clearly an adult. Only her Vietnamese costume and the dish she presents change between images.
+
+FRAMING: 3:4 vertical character cutout, three-quarter upper body, head and face clearly visible, centered with a little transparent margin; no floor, no furniture, no scenery.
+
+TEXT RULE: no text, no letters, no numbers, no calligraphy, no signature, no watermark, no logo in ANY image.
+
+1. assets/klo/klo_npc_taq_mon_07.png — Rượu Bầu Đá Cửu Chưng
+   Outfit: vermilion-red and warm amber Vietnamese tứ thân with a golden yếm, modest fully lined; holding a ceramic gourd wine flask.
+
+2. assets/klo/klo_npc_taq_mon_08.png — Nem Công Chả Phượng
+   Outfit: royal-gold and emerald-green lightweight Vietnamese áo tấc / giao lĩnh, modest fully lined; presenting an opulent lacquered platter of royal spring rolls.
+</textarea>
+        <div class="row">
+          <button class="cp" onclick="cpText('taq-lo-3', this)">📋 Copy lô Boba AI</button>
+          <button class="dl" onclick="taiTxt('taq-lo-3', 'taq-lo-3.txt')">⬇️ .txt</button>
+        </div>
+      </details></div>
+  </details>
   <details class="gop-phan">
     <summary>📄 Xem JSON video từng món</summary>
     <textarea readonly rows="14" id="taq-video-json"></textarea>
@@ -3055,10 +3128,9 @@ function taqDienVideo(ds){
   ds=ds||{};
   document.querySelectorAll('[data-taq-video]').forEach(inp=>{
     const ma=inp.dataset.taqVideo;
-    const v=ds[ma]||{};
-    inp.value=v.video||'';
-    const tk=document.querySelector('[data-taq-tiktok="'+ma+'"]');
-    if(tk) tk.value=v.tiktok||'';
+    let v=ds[ma];
+    if(!Array.isArray(v)) v=(v&&typeof v==='object')?[v.video||v.tiktok]:[];
+    inp.value=(v||[]).filter(Boolean).join('\n');
   });
   taqJsonHien(ds);
 }
@@ -3066,8 +3138,8 @@ async function taqTaiJson(){
   const tt=document.getElementById('taq-video-tt');
   if(tt) tt.textContent='Đang tải JSON…';
   try{
-    let r=await fetch(TAQ_JSON_RAW+'?t='+Date.now(),{cache:'no-store'});
-    if(!r.ok) r=await fetch(TAQ_JSON_LOCAL+'?t='+Date.now(),{cache:'no-store'});
+    let r=await fetch(TAQ_JSON_LOCAL+'?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) r=await fetch(TAQ_JSON_RAW+'?t='+Date.now(),{cache:'no-store'});
     if(!r.ok) throw new Error('HTTP '+r.status);
     const ds=await r.json();
     taqDienVideo(ds);
@@ -3086,8 +3158,8 @@ async function taqLuuVideo(){
   const ds={};
   document.querySelectorAll('[data-taq-video]').forEach(inp=>{
     const ma=inp.dataset.taqVideo;
-    const tk=document.querySelector('[data-taq-tiktok="'+ma+'"]');
-    ds[ma]={ten:inp.dataset.taqTen||'',video:inp.value.trim(),tiktok:tk?tk.value.trim():''};
+    const max=parseInt(inp.dataset.taqMax,10)||0;
+    ds[ma]=inp.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).slice(0,max);
   });
   if(tt) tt.textContent='Đang lưu JSON lên GitHub…';
   try{

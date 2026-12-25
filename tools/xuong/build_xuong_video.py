@@ -278,48 +278,126 @@ def _taq_anh(file: str, slot: str) -> str:
             + _taq_up_anh(file, slot))
 
 
+def _taq_img(path: str) -> str:
+    return (path or "").replace("../", "", 1)
+
+
+TAQ_OUTFIT = [
+    "pale lotus-pink and cream Vietnamese giao lĩnh / tứ thân, soft flowing silk, modest fully lined bodice; holding a steaming celadon lotus teacup",
+    "pastel butter-yellow and cream Vietnamese yếm with a translucent ivory outer blouse, modest fully lined; holding a tray of golden mung bean cakes",
+    "pale jade-green and pearl-white Vietnamese tứ thân, modest fully lined; holding a porcelain bowl of lotus-seed longan sweet soup",
+    "deep plum-purple and antique-gold Vietnamese áo dài / giao lĩnh, modest fully lined; standing beside an earthenware wine pitcher and purple-glazed cups",
+    "coral-peach and soft mint-green Vietnamese giao lĩnh, modest fully lined; holding a dish of Vietnamese lotus-stem salad with shrimp and pork",
+    "warm cinnamon-brown and cream lightweight Vietnamese áo nhật bình, modest fully lined; holding a steaming blue-and-white chicken pho bowl",
+    "vermilion-red and warm amber Vietnamese tứ thân with a golden yếm, modest fully lined; holding a ceramic gourd wine flask",
+    "royal-gold and emerald-green lightweight Vietnamese áo tấc / giao lĩnh, modest fully lined; presenting an opulent lacquered platter of royal spring rolls",
+]
+
+
+def _taq_prompt_lo(ds: list) -> str:
+    so = "2 images" if len(ds) == 2 else "3 images"
+    dong = [
+        f'TASK: Create {so} for the "Gọi món" menu of the Vietnamese cultivation game '
+        '"Hồng Đức Tu Tiên Lộ" — Thanh Âm quán.',
+        "PURE TRANSPARENT BACKGROUND — isolated character cutout only, NO background scenery, "
+        "NO room, NO border.",
+        "",
+        "SHARED ART STYLE (apply to EVERY image): " + K.TSA.STYLE_MOI,
+        "",
+        K.ADULT_RULE,
+        "",
+        "SAME SERVER GIRL RULE: use the SAME Vietnamese serving girl in every image — one consistent "
+        "adult face, warm friendly dimples on both cheeks, dark hair in a neat traditional updo, "
+        "natural adult proportions. She is 18–20 years old and clearly an adult. Only her Vietnamese "
+        "costume and the dish she presents change between images.",
+        "",
+        "FRAMING: 3:4 vertical character cutout, three-quarter upper body, head and face clearly "
+        "visible, centered with a little transparent margin; no floor, no furniture, no scenery.",
+        "",
+        K.TEXT_RULE,
+        "",
+    ]
+    for i, (file, ten, outfit) in enumerate(ds, 1):
+        dong += [
+            f"{i}. {file} — {ten}",
+            f"   Outfit: {outfit}.",
+            "",
+        ]
+    return "\n".join(dong)
+
+
+def _taq_lo_item(tid: str, nhan: str, prompt: str) -> str:
+    return f"""
+      <details class="lo">
+        <summary>{H.escape(nhan)}</summary>
+        <textarea readonly rows="10" id="{tid}">{H.escape(prompt)}</textarea>
+        <div class="row">
+          <button class="cp" onclick="cpText('{tid}', this)">📋 Copy lô Boba AI</button>
+          <button class="dl" onclick="taiTxt('{tid}', '{tid}.txt')">⬇️ .txt</button>
+        </div>
+      </details>"""
+
+
+def _taq_lo_html() -> str:
+    lo = [E.TAQ_MON[0:3], E.TAQ_MON[3:6], E.TAQ_MON[6:8]]
+    than = []
+    for i, nhom in enumerate(lo, 1):
+        dau = E.TAQ_MON.index(nhom[0])
+        ds = [(_taq_img(m["img"]), m["name"], TAQ_OUTFIT[dau + j])
+              for j, m in enumerate(nhom)]
+        than.append(_taq_lo_item(
+            f"taq-lo-{i}", f"Lô {i} — món {dau + 1}–{dau + len(nhom)} ({len(nhom)} ảnh)",
+            _taq_prompt_lo(ds)))
+    return f"""
+  <details class="gop-lo klo-lo">
+    <summary>📦 Prompt Boba AI theo lô — 3 lô ảnh PNG tách nền (1–3 · 4–6 · 7–8)</summary>
+    <div class="lo-list">{''.join(than)}</div>
+  </details>"""
+
+
 def _taq_mon_section() -> str:
     the = []
-    for m in E.TAQ_MON:
-        slot = "taq-mon-" + m["ma"]
+    for idx, m in enumerate(E.TAQ_MON, 1):
+        slot = "taq-mon-" + m["id"]
+        file = _taq_img(m["img"])
         the.append(f"""
-    <div class="klo-npc" id="taq-mon-{H.escape(m['ma'])}">
+    <div class="klo-npc" id="taq-mon-{H.escape(m['id'])}">
       <div class="klo-status" data-klo-slot="{H.escape(slot)}">
-        <span class="badge {'chac' if K.co_anh(m['anh']) else 'thieu'}" data-klo-badge="anh">
-          {'✅ Đã có PNG' if K.co_anh(m['anh']) else '⬜ Chưa có PNG'}</span>
+        <span class="badge {'chac' if K.co_anh(file) else 'thieu'}" data-klo-badge="anh">
+          {'✅ Đã có PNG' if K.co_anh(file) else '⬜ Chưa có PNG'}</span>
       </div>
-      {_taq_anh(m['anh'], slot)}
-      <div class="klo-npc-ten">#{m['so']} · {H.escape(m['ten'])}</div>
-      <div class="klo-npc-mo">{H.escape(m['loai'])} · {m['gia']} linh thạch · PNG tách nền</div>
-      <div class="klo-npc-pc">{H.escape(m['mo_ta'])}</div>
+      {_taq_anh(file, slot)}
+      <div class="klo-npc-ten">{m['icon']} #{idx} · {H.escape(m['name'])}</div>
+      <div class="klo-npc-mo">{m['price']} linh thạch · tối đa {m['maxClips']} clip · PNG tách nền</div>
+      <div class="klo-npc-pc">{H.escape(m['desc'])}</div>
       <div style="display:flex;flex-direction:column;gap:4px;margin-top:7px">
-        <input data-taq-video="{H.escape(m['ma'])}" data-taq-ten="{H.escape(m['ten'])}"
-               placeholder="URL video MP4/WebM" autocomplete="off" spellcheck="false"
-               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
-        <input data-taq-tiktok="{H.escape(m['ma'])}" data-taq-ten="{H.escape(m['ten'])}"
-               placeholder="URL TikTok" autocomplete="off" spellcheck="false"
-               style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px">
+        <textarea data-taq-video="{H.escape(m['id'])}" data-taq-ten="{H.escape(m['name'])}"
+                  data-taq-max="{m['maxClips']}" rows="3" placeholder="Mỗi dòng một URL MP4/WebM hoặc TikTok (tối đa {m['maxClips']})"
+                  autocomplete="off" spellcheck="false"
+                  style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px"></textarea>
       </div>
     </div>""")
     return f"""
 <section class="phan" id="phan-goi-mon">
-  <h2>🍵 Gọi món — Thanh Âm quán <span class="dem">8 slot PNG · video JSON</span></h2>
+  <h2>🍵 Gọi món — Thanh Âm quán <span class="dem">8 slot ảnh PNG tách nền · video JSON</span></h2>
   <p class="mota">8 slot ảnh <b>PNG tách nền</b> cho menu Gọi món. Úp PNG <b>giữ nguyên alpha</b>,
   không nén JPEG. Danh sách video từng món lưu ở
-  <code>docs/assets/klo/taq-mon-video.json</code>.</p>
+  <code>docs/assets/klo/taq-mon-video.json</code>; mỗi món tối đa theo <code>maxClips</code>.</p>
   <div class="klo-note">Video có thể là link <b>MP4/WebM</b> hoặc link <b>TikTok</b>.
-  Dán URL vào từng món rồi bấm <b>💾 Lưu danh sách video</b>; game đọc cùng file JSON.</div>
+  Mỗi dòng một URL; dán tối đa <b>maxClips</b> rồi bấm <b>💾 Lưu danh sách video</b>.</div>
   <div class="klo-tong-ket">
     <div><b>Danh sách video món</b> <span id="taq-video-tt">Chưa tải.</span></div>
     <button class="gui-kt" type="button" onclick="taqLuuVideo()">💾 Lưu danh sách video</button>
   </div>
   <div class="klo-npc-grid">{''.join(the)}</div>
+  {_taq_lo_html()}
   <details class="gop-phan">
     <summary>📄 Xem JSON video từng món</summary>
     <textarea readonly rows="14" id="taq-video-json"></textarea>
     <div class="row"><button class="cp" type="button" onclick="taqTaiJson()">🔄 Tải lại JSON</button></div>
   </details>
 </section>"""
+
 
 
 def _muc_luc() -> str:
@@ -1270,10 +1348,9 @@ function taqDienVideo(ds){
   ds=ds||{};
   document.querySelectorAll('[data-taq-video]').forEach(inp=>{
     const ma=inp.dataset.taqVideo;
-    const v=ds[ma]||{};
-    inp.value=v.video||'';
-    const tk=document.querySelector('[data-taq-tiktok="'+ma+'"]');
-    if(tk) tk.value=v.tiktok||'';
+    let v=ds[ma];
+    if(!Array.isArray(v)) v=(v&&typeof v==='object')?[v.video||v.tiktok]:[];
+    inp.value=(v||[]).filter(Boolean).join('\\n');
   });
   taqJsonHien(ds);
 }
@@ -1281,8 +1358,8 @@ async function taqTaiJson(){
   const tt=document.getElementById('taq-video-tt');
   if(tt) tt.textContent='Đang tải JSON…';
   try{
-    let r=await fetch(TAQ_JSON_RAW+'?t='+Date.now(),{cache:'no-store'});
-    if(!r.ok) r=await fetch(TAQ_JSON_LOCAL+'?t='+Date.now(),{cache:'no-store'});
+    let r=await fetch(TAQ_JSON_LOCAL+'?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) r=await fetch(TAQ_JSON_RAW+'?t='+Date.now(),{cache:'no-store'});
     if(!r.ok) throw new Error('HTTP '+r.status);
     const ds=await r.json();
     taqDienVideo(ds);
@@ -1301,8 +1378,8 @@ async function taqLuuVideo(){
   const ds={};
   document.querySelectorAll('[data-taq-video]').forEach(inp=>{
     const ma=inp.dataset.taqVideo;
-    const tk=document.querySelector('[data-taq-tiktok="'+ma+'"]');
-    ds[ma]={ten:inp.dataset.taqTen||'',video:inp.value.trim(),tiktok:tk?tk.value.trim():''};
+    const max=parseInt(inp.dataset.taqMax,10)||0;
+    ds[ma]=inp.value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean).slice(0,max);
   });
   if(tt) tt.textContent='Đang lưu JSON lên GitHub…';
   try{

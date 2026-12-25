@@ -1947,8 +1947,9 @@ body{
         </div>
         <div class="taq-vid-stage" id="taqVidStage"></div>
         <div class="taq-vid-foot">
-          <button class="taq-vid-btn primary" id="taqVidDong2" type="button">Đóng</button>
-          <a class="taq-vid-btn" id="taqVidLink" href="#" target="_blank" rel="noopener" hidden>Mở link ↗</a>
+          <button class="taq-vid-btn primary" id="taqVidTiep" type="button">Clip tiếp (1/1)</button>
+          <button class="taq-vid-btn" id="taqVidDong2" type="button">Đóng</button>
+          <a class="taq-vid-btn" id="taqVidLink" href="#" target="_blank" rel="noopener" hidden>Mở TikTok ↗</a>
         </div>
       </div>
     </div>
@@ -5733,49 +5734,69 @@ let kloLichSu = [];
 // Cờ test: bật ví 10.000 linh thạch + 200 Hồng Đức Nguyên Bảo cho sếp kiểm tra.
 const KLO_TEST_WALLET = true;
 const TAQ_VIDEO_JSON = "assets/klo/taq-mon-video.json";
-let taqMonMa = (Engine.TAQ_MON[0] || {}).ma || "";
+const TAQ_MON = [
+  { id: "tra_sen",      icon: "🍵", name: "Trà Sen Tây Hồ",         price: 2,  special: false, maxClips: 1, img: "../assets/klo/klo_npc_taq_mon_01.png", desc: "Ướp hương sen sớm trong sương, uống một ngụm thanh mát tận tâm can ạ." },
+  { id: "banh_dau",     icon: "🥮", name: "Bánh Đậu Xanh",          price: 3,  special: false, maxClips: 2, img: "../assets/klo/klo_npc_taq_mon_02.png", desc: "Nhuyễn mịn tan ngay đầu lưỡi, dùng cùng trà sen nóng thì đúng bài." },
+  { id: "che_hat_sen",  icon: "🥣", name: "Chè Hạt Sen Long Nhãn",  price: 4,  special: false, maxClips: 3, img: "../assets/klo/klo_npc_taq_mon_03.png", desc: "Hạt sen bùi gói trong cùi nhãn ngọt thanh, mát lòng cả đêm khuya." },
+  { id: "ruou_nep_cam", icon: "🍶", name: "Rượu Nếp Cẩm",           price: 5,  special: false, maxClips: 4, img: "../assets/klo/klo_npc_taq_mon_04.png", desc: "Men nếp cẩm tím ủ chum đất, vị ngọt dịu mà hậu ấm nồng rất đưa chuyện." },
+  { id: "goi_ngo_sen",  icon: "🥗", name: "Gỏi Ngó Sen Tôm Thịt",   price: 20, special: true,  maxClips: 5, img: "../assets/klo/klo_npc_taq_mon_05.png", desc: "Ngó sen giòn sần sật, tôm thịt ngọt tự nhiên kèm chút rau thơm cay nhẹ." },
+  { id: "pho_ga",       icon: "🍜", name: "Phở Gà Đêm Sương",       price: 25, special: true,  maxClips: 6, img: "../assets/klo/klo_npc_taq_mon_06.png", desc: "Nước dùng trong ngọt mùi quế hồi, nóng hổi sưởi ấm ngay giữa đêm lạnh." },
+  { id: "ruou_bau_da",  icon: "🏺", name: "Rượu Bầu Đá Cửu Chưng",  price: 30, special: true,  maxClips: 7, img: "../assets/klo/klo_npc_taq_mon_07.png", desc: "Rượu đất võ trong vắt như nước suối, nồng đượm lắm — công tử uống từ từ nhé." },
+  { id: "nem_cong",     icon: "🍗", name: "Nem Công Chả Phượng",    price: 35, special: true,  maxClips: 8, img: "../assets/klo/klo_npc_taq_mon_08.png", desc: "Món quý của yến tiệc đêm nay, bày biện cầu kỳ — đặc sản đắt khách nhất quán." }
+];
+let taqMonMa = (TAQ_MON[0] || {}).id || "";
 let taqMenuDong = false;
-let taqVideoDs = null;
+let taqMonVideos = null;
 let taqVideoHen = null;
+let taqVideoListNow = [];
+let taqVideoIndex = 0;
+let taqVideoMon = null;
 let kloTestWalletDaNap = false;
 
 function taqMonHienTai() {
-  return Engine.TAQ_MON.find(m => m.ma === taqMonMa) || Engine.TAQ_MON[0] || null;
+  return TAQ_MON.find(m => m.id === taqMonMa) || TAQ_MON[0] || null;
 }
-function taqVideoCua(ma) {
-  return (taqVideoDs && taqVideoDs[ma]) || {};
+function taqVideoList(ma) {
+  const v = taqMonVideos && taqMonVideos[ma];
+  if (Array.isArray(v)) return v.filter(Boolean).map(String);
+  if (v && typeof v === "object") return [v.video || v.tiktok].filter(Boolean).map(String);
+  return [];
 }
 function taqNapVideo() {
   if (taqVideoHen) return taqVideoHen;
   taqVideoHen = fetch(kloDuong(TAQ_VIDEO_JSON), { cache: "no-store" })
     .then(r => r.ok ? r.json() : {})
     .catch(() => ({}))
-    .then(ds => { taqVideoDs = ds || {}; return taqVideoDs; });
+    .then(ds => {
+      taqMonVideos = ds || {};
+      if (kloKhu === "thanh_am_quan") taqVe();
+      return taqMonVideos;
+    });
   return taqVideoHen;
 }
 function taqMenuHtml() {
-  return Engine.TAQ_MON.map(m => {
-    const active = m.ma === taqMonMa;
-    const video = taqVideoCua(m.ma);
-    const coVideo = !!(video.video || video.tiktok);
-    return '<button class="taq-dish' + (active ? " active" : "") + (m.dac_biet ? " special" : "") +
-      '" type="button" onclick="taqChonMon(\'' + m.ma + '\')">' +
-      '<span class="taq-dish-top"><span class="taq-dish-name">' + esc(m.ten) + '</span>' +
-      (m.dac_biet ? '<span class="taq-badge-sp">Đặc biệt</span>' : '') + '</span>' +
-      '<span class="taq-dish-meta"><span>💎 ' + (parseInt(m.gia, 10) || 0) + '</span>' +
-      '<span>' + esc(m.loai) + '</span>' + (coVideo ? '<span>🎬</span>' : '') + '</span></button>';
+  return TAQ_MON.map(m => {
+    const active = m.id === taqMonMa;
+    const coVideo = taqVideoList(m.id).length > 0;
+    return '<button class="taq-dish' + (active ? " active" : "") + (m.special ? " special" : "") +
+      '" type="button" onclick="taqChonMon(\'' + m.id + '\')"' +
+      (coVideo ? ' title="Chạm lại để xem clip"' : '') + '>' +
+      '<span class="taq-dish-top"><span class="taq-dish-name">' + m.icon + " " + esc(m.name) + '</span>' +
+      (m.special ? '<span class="taq-badge-sp">⭐ Đặc biệt</span>' : '') + '</span>' +
+      '<span class="taq-dish-meta"><span>💎 ' + (parseInt(m.price, 10) || 0) + '</span>' +
+      (coVideo ? '<span>🎬 ' + taqVideoList(m.id).length + '</span>' : '') + '</span></button>';
   }).join('');
 }
 function taqDatNpc(mon) {
   const img = $("#taqNpcImg");
   if (!img || !mon) return;
-  if (img.dataset.ma === mon.ma) return;
-  img.dataset.ma = mon.ma;
+  if (img.dataset.ma === mon.id) return;
+  img.dataset.ma = mon.id;
   img.classList.add("swap");
   img.style.visibility = "hidden";
   img.onload = () => { img.classList.remove("swap"); img.style.visibility = "visible"; };
   img.onerror = () => { img.classList.remove("swap"); img.style.visibility = "hidden"; };
-  img.src = kloDuong(mon.anh);
+  img.src = mon.img;
 }
 function taqVe() {
   const thanh = kloKhu === "thanh_am_quan";
@@ -5797,31 +5818,23 @@ function taqDongMenu() {
   taqVe();
 }
 function taqChonMon(ma) {
-  const mon = Engine.TAQ_MON.find(m => m.ma === ma);
+  const mon = TAQ_MON.find(m => m.id === ma);
   if (!mon) return;
-  if (ma === taqMonMa) {
-    const video = taqVideoCua(ma);
-    if (video.video || video.tiktok) { taqMoVideo(mon); return; }
-  }
+  if (ma === taqMonMa && taqVideoList(ma).length) { taqMoVideo(mon); return; }
   taqMonMa = ma;
   taqMenuDong = false;
   kloAmPhat("goi_tra");
-  kloNoiDung(mon.ten + " — " + mon.mo_ta);
+  kloNoiDung(mon.icon + " " + mon.name + " — " + mon.desc);
   taqVe();
 }
 function taqTikTokEmbed(url) {
-  const s = String(url || "");
-  const m = s.match(/tiktok\.com\/(?:@[^/]+\/video\/|embed\/v2\/|v\/)(\d{8,})/);
+  const m = String(url || "").match(/video\/(\d+)/);
   return m ? "https://www.tiktok.com/embed/v2/" + m[1] : "";
 }
-function taqMoVideo(mon) {
-  const modal = $("#taqVidModal"), stage = $("#taqVidStage"), ten = $("#taqVidTen"),
-    link = $("#taqVidLink");
-  if (!modal || !stage) return;
-  const video = taqVideoCua(mon.ma);
-  const url = String(video.video || video.tiktok || "");
-  if (!url) { kloNoiDung(mon.ten + " chưa có video."); return; }
-  if (ten) ten.textContent = "🎬 " + mon.ten;
+function taqVeVideo() {
+  const stage = $("#taqVidStage"), link = $("#taqVidLink"), tiep = $("#taqVidTiep");
+  if (!stage) return;
+  const url = taqVideoListNow[taqVideoIndex] || "";
   stage.innerHTML = "";
   const embed = taqTikTokEmbed(url);
   if (embed) {
@@ -5829,25 +5842,49 @@ function taqMoVideo(mon) {
     iframe.src = embed; iframe.allow = "autoplay; encrypted-media; picture-in-picture";
     iframe.allowFullscreen = true;
     stage.appendChild(iframe);
+    if (link) { link.href = url; link.textContent = "Mở TikTok ↗"; link.hidden = false; }
   } else if (/\.(mp4|webm)(\?|$)/i.test(url)) {
     const v = document.createElement("video");
-    v.src = url; v.controls = true; v.playsInline = true; v.autoplay = true; v.muted = true;
+    v.src = url; v.controls = true; v.playsInline = true; v.autoplay = true;
     stage.appendChild(v);
+    if (link) link.hidden = true;
   } else {
     const iframe = document.createElement("iframe");
     iframe.src = url; iframe.allow = "autoplay; encrypted-media; picture-in-picture";
     iframe.allowFullscreen = true;
     stage.appendChild(iframe);
+    if (link) { link.href = url; link.textContent = "Mở link ↗"; link.hidden = false; }
   }
-  if (link) { link.href = url; link.hidden = false; }
+  if (tiep) tiep.textContent = "Clip tiếp (" + (taqVideoIndex + 1) + "/" + taqVideoListNow.length + ")";
+}
+function taqMoVideo(mon) {
+  const modal = $("#taqVidModal"), ten = $("#taqVidTen");
+  if (!modal) return;
+  const toiDa = Math.max(0, parseInt(mon.maxClips, 10) || 0);
+  const ds = taqVideoList(mon.id).slice(0, toiDa);
+  if (!ds.length) { kloNoiDung(mon.icon + " " + mon.name + " chưa có clip."); return; }
+  taqVideoMon = mon;
+  taqVideoListNow = ds;
+  taqVideoIndex = 0;
+  if (ten) ten.textContent = mon.icon + " " + mon.name;
   modal.classList.remove("hidden");
+  taqVeVideo();
+}
+function taqTiepVideo() {
+  if (!taqVideoListNow.length) return;
+  taqVideoIndex = (taqVideoIndex + 1) % taqVideoListNow.length;
+  taqVeVideo();
 }
 function taqDongVideo() {
   const modal = $("#taqVidModal"), stage = $("#taqVidStage"), link = $("#taqVidLink");
   if (modal) modal.classList.add("hidden");
   if (stage) stage.innerHTML = "";
   if (link) link.hidden = true;
+  taqVideoListNow = [];
+  taqVideoIndex = 0;
+  taqVideoMon = null;
 }
+
 function kloNapViTest() {
   if (!KLO_TEST_WALLET || kloTestWalletDaNap || !st) return;
   kloTestWalletDaNap = true;
@@ -6463,6 +6500,7 @@ gan("#dongPhanThuongAn", "onclick", ptAnDong);
 gan("#taqMenuClose", "onclick", taqDongMenu);
 gan("#taqVidDong", "onclick", taqDongVideo);
 gan("#taqVidDong2", "onclick", taqDongVideo);
+gan("#taqVidTiep", "onclick", taqTiepVideo);
 gan("#dongNhacDongPhu", "onclick", dongNhacDongPhu);
 
 // ---------------------------------------------------------- xuất / nhập file save
