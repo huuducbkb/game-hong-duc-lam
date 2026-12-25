@@ -13,7 +13,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - Không xoá ảnh cũ trong `docs/assets/klo/`.
 - Playwright 390×844: 25 thẻ, 7 ảnh gốc thật, 18 placeholder, không tràn ngang, chọn Vân Lộ đúng; xưởng 25 thẻ/28 video upload.
 - `kiem_prompt_anh` SACH; engine **360/0**; API **699/0**; đồng bộ khớp.
-- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+- **Đã push `fd38c7b`** — CI **Kiểm thử** xanh (run `51753347752`); Pages xanh (run `51753347812`).
 
 ## 2026-12-23 · Tắt loop 3 âm nền Khoái Lạc Oa
 - `docs/game/play.html`: `a.loop = false` cho cả 3 nền (`klo_am_taq_nen`, `klo_am_dp_nen`, `klo_am_dhv_nen` — dùng chung `kloAmPhatNen`).

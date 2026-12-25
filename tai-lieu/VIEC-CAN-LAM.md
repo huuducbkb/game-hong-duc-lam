@@ -11,7 +11,7 @@
 - [x] Dựng lại `docs/xuong-video/`: 25 thẻ, 28 slot ảnh/video, 25 prompt lẻ + 1 lô nền + 9 lô chân dung, đủ 6 khối luật.
 - [x] Không xoá ảnh cũ trong `docs/assets/klo/`.
 - [x] Playwright 390×844 + `kiem_prompt_anh` SACH; engine 360/0; API 699/0; đồng bộ khớp.
-- [ ] Push `main`, ghi mã commit + CI vào `HOP-THU-AI.md`, `NHAT-KY.md`, `TRANG-THAI-DU-AN.md`.
+- [x] **Đã push `fd38c7b`** — CI **Kiểm thử** xanh (run `51753347752`); Pages xanh (run `51753347812`); đã ghi vào 3 tài liệu bàn giao.
 
 ## ✅ XONG 2026-12-23 — Tắt loop 3 nền Khoái Lạc Oa
 - [x] `a.loop = false` cho cả 3 nền; thêm `kloAmNenHet` chặn phát lại cùng khu sau khi hết bài.
