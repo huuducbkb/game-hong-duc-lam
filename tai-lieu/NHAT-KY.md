@@ -6,6 +6,15 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-25 · Bung playlist + Media Session
+- Thêm script `tools/xuong/bung_playlist_youtube.py` + workflow `.github/workflows/bung-playlist.yml`.
+- Đã chạy yt-dlp: `kho_thuong` 7 → 85 video đơn; backup 6 playlist; `kho_dac_biet` vẫn 3 Shorts.
+- `play.html`: `enablejsapi=1`, Media Session metadata/handler, audio MP3/M4A, video MP4; không pause khi visibilitychange.
+- Xưởng ghi chú Safari iOS; nhận MP3/M4A.
+- Playwright 390×844/1280×800: giá 10000→9997, mở lại không trừ, ví 2 chặn món 4, 20→80, Media Session OK, 0 pageerror.
+- Engine 360/0; API 733/0; prompt SACH; đồng bộ khớp.
+- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+
 ## 2026-12-25 · Trừ linh thạch + HUD nguồn/Playlist
 - `taqChonMon`: món active chỉ mở lại; món mới kiểm tra `mon.price`, thiếu báo cần/đang có, đủ trừ + `luuPhien` + cập nhật ví.
 - HUD: `Nguồn 1/7 · kho 7/10`; note `6 playlist + 1 video đơn`; title giải thích playlist phát nhiều bài/khung.

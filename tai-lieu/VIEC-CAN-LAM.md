@@ -4,6 +4,13 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-23** (xưởng âm Khoái Lạc Oa + nối audio)
 
+## ✅ XONG 2026-12-25 — Bung playlist + Media Session
+- [x] Script bung playlist + workflow; đã bung 7 → 85 video đơn, backup 6 playlist.
+- [x] `enablejsapi=1`, Media Session metadata/handler, audio MP3/M4A, video MP4.
+- [x] Xưởng ghi chú Safari iOS + nhận MP3/M4A.
+- [x] Playwright 390×844/1280×800; engine 360/0; API 733/0; prompt SACH.
+- [ ] Push `main`, ghi commit + CI/Pages vào 3 tài liệu bàn giao.
+
 ## ✅ XONG 2026-12-25 — Trừ linh thạch + HUD nguồn/Playlist
 - [x] `taqChonMon` trừ đúng `mon.price`, chặn thiếu tiền, mở lại không trừ lần 2.
 - [x] Lưu phiên + cập nhật ví `#kloLinhThach` ngay.

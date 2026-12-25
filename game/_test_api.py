@@ -3080,6 +3080,11 @@ check("Gọi món mới trừ đúng giá, đủ tiền mới mở, mở lại k
 check("HUD phân biệt mục nguồn / playlist / video đơn",
       all(x in _pg_klo for x in ("Nguồn ", "taqDemNguon", "playlist", "video đơn",
                                  "nhiều bài trong 1 khung")), True)
+check("YouTube embed có enablejsapi + Media Session + audio trực tiếp",
+      (_pg_klo.count("enablejsapi=1"), all(x in _pg_klo for x in
+       ("taqCapNhatMediaSession", "new MediaMetadata", "nexttrack", "previoustrack",
+        "taqXoaMediaSession", 'kind: "audio"', "(mp3|m4a)", ".taq-vid-slide audio"))),
+      (2, True))
 check("Gọi món mặc định ĐÓNG + chỉ mở bằng nút 🍽",
       ("let taqMenuDong = true;" in _pg_klo and "taqMenuDong = true" in _pg_klo
        and "taqCapNhatActive" in _pg_klo and "contain: layout paint" in _pg_klo), True)
@@ -3091,11 +3096,11 @@ check("taq-mon-video.json đúng 10 key + mảng rỗng",
                         "goi_ngo_sen", "pho_ga", "ruou_bau_da", "nem_cong",
                         "kho_thuong", "kho_dac_biet"])
 check("taq-mon-video.json giá trị là mảng", all(isinstance(v, list) for v in _taq_json.values()), True)
-check("kho_thuong giữ 7 mục: 6 playlist + 1 video đơn",
-      (len(_taq_json.get("kho_thuong", [])),
-       sum(1 for u in _taq_json.get("kho_thuong", []) if "playlist?list=" in u),
-       sum(1 for u in _taq_json.get("kho_thuong", []) if "youtu.be/" in u)),
-      (7, 6, 1))
+_taq_thuong = _taq_json.get("kho_thuong", [])
+check("kho_thuong giữ link YouTube hợp lệ (playlist hoặc video đã bung)",
+      (len(_taq_thuong) >= 7,
+       all(("youtube.com" in u or "youtu.be/" in u) for u in _taq_thuong)),
+      (True, True))
 check("kho_dac_biet giữ 3 YouTube Shorts",
       (len(_taq_json.get("kho_dac_biet", [])),
        all("youtube.com/shorts/" in u for u in _taq_json.get("kho_dac_biet", []))),
@@ -3209,13 +3214,17 @@ check("Xưởng video có 3 lô copy Boba AI",
 check("Xưởng video có 2 ô kho chung + đếm nền tảng",
       (_pv_klo.count("data-taq-kho="), all(x in _pv_klo for x in
        ("Kho thường (kho_thuong)", "Kho đặc biệt (kho_dac_biet)", "taqDemKho",
-        "vt.tiktok.com", "Dailymotion", "Vimeo"))), (2, True))
+        "vt.tiktok.com", "Dailymotion", "Vimeo", "MP3", "M4A"))), (2, True))
 check("Xưởng video có nút Lưu kho clip lên GitHub + cảnh báo token",
       all(x in _pv_klo for x in ("Lưu kho clip lên GitHub", "hdttl_gh_token", "taq-kho-tt")), True)
 check("Xưởng video nhận diện Playlist YouTube + ghi rõ mục nguồn",
       all(x in _pv_klo for x in ("YouTube Playlist", "(Playlist ",
                                  "mục nguồn hợp lệ", "nhiều bài trong 1 khung",
                                  "video đơn/liên kết khác")), True)
+check("Xưởng video ghi chú Safari iOS + có script/workflow bung playlist",
+      ("chỉ file MP3/MP4 trực tiếp mới chạy nền ổn định" in _pv_klo
+       and os.path.exists(os.path.join(_GOC_GAME, "tools/xuong/bung_playlist_youtube.py"))
+       and os.path.exists(os.path.join(_GOC_GAME, ".github/workflows/bung-playlist.yml"))), True)
 check("Xưởng video có luật PURE TRANSPARENT BACKGROUND",
       "PURE TRANSPARENT BACKGROUND — isolated character cutout only, NO background scenery, "
       "NO room, NO border" in _pv_klo, True)

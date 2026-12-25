@@ -49,9 +49,31 @@ def chay_viewport(browser, rong, cao):
     page.wait_for_timeout(400)
     assert page.locator("#kloLinhThach").text_content() == "9997", "món 3 LT phải còn 9997"
     assert json.loads(page.evaluate("localStorage.getItem('hdttl_phien')"))["linh_thach"] == 9997
-    assert "Nguồn 1/7" in page.locator("#taqVidDem").text_content()
-    assert "6 playlist" in page.locator("#taqVidNote").text_content()
-    assert "1 video đơn" in page.locator("#taqVidNote").text_content()
+    assert page.locator("#taqVidDem").text_content().startswith("Nguồn 1/")
+    assert "playlist" in page.locator("#taqVidNote").text_content()
+    assert "video đơn" in page.locator("#taqVidNote").text_content()
+    ms = page.evaluate("""() => ({
+      has: 'mediaSession' in navigator,
+      title: navigator.mediaSession && navigator.mediaSession.metadata
+        ? navigator.mediaSession.metadata.title : '',
+      jsapi: (document.querySelector('#taqVidFeed iframe') || {}).src || ''
+    })""")
+    assert ms["has"], "Chromium phải có Media Session"
+    assert "Bánh Đậu Xanh" in ms["title"], ms
+    assert "enablejsapi=1" in ms["jsapi"], ms
+    assert page.evaluate("taqNguon('https://x.test/a.mp3').kind") == "audio"
+    assert page.evaluate("taqNguon('https://x.test/a.m4a').kind") == "audio"
+    assert page.evaluate("taqNguon('https://x.test/a.mp4').kind") == "video"
+    playlist_src = page.evaluate("taqNguon('https://youtube.com/playlist?list=PL123abc').src")
+    assert "videoseries?list=PL123abc" in playlist_src and "enablejsapi=1" in playlist_src
+    ms_audio = page.evaluate("""() => {
+      const a = document.createElement('audio');
+      a.src = '/docs/assets/klo-am/klo_am_taq_nen.mp3';
+      a.setAttribute('playsinline', '');
+      taqCapNhatMediaSession('Thử audio', 0, 1, a);
+      return navigator.mediaSession.metadata.title;
+    }""")
+    assert ms_audio == "Thử audio (1/1)", ms_audio
     kiem_tra_kich_thuoc(page, f"{rong}x{cao}")
 
     page.evaluate("taqDongVideo()")
@@ -74,8 +96,8 @@ def chay_viewport(browser, rong, cao):
     page.locator(".taq-dish").nth(4).click()
     page.wait_for_timeout(400)
     assert page.locator("#kloLinhThach").text_content() == "80", "món 20 LT phải còn 80"
-    assert "Nguồn 1/10" in page.locator("#taqVidDem").text_content()
-    assert "4 video đơn" in page.locator("#taqVidNote").text_content()
+    assert page.locator("#taqVidDem").text_content().startswith("Nguồn 1/")
+    assert "video đơn" in page.locator("#taqVidNote").text_content()
     sub = page.locator(".taq-vid-sub").evaluate("e=>[e.clientWidth,e.scrollWidth]")
     assert sub[1] <= sub[0] + 1, ("HUD bị cắt", sub)
     kiem_tra_kich_thuoc(page, f"{rong}x{cao} đặc biệt")

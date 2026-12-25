@@ -1,0 +1,43 @@
+name: Bung playlist YouTube
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_mix:
+        description: "Số bài tối đa cho mỗi Mix RD..."
+        required: false
+        default: "15"
+      max_playlist:
+        description: "Số bài tối đa cho mỗi Playlist thường PL..."
+        required: false
+        default: "30"
+  push:
+    branches: [main]
+    paths:
+      - "docs/assets/klo/taq-mon-video.json"
+
+permissions:
+  contents: write
+
+jobs:
+  bung:
+    runs-on: ubuntu-latest
+    if: ${{ !contains(github.event.head_commit.message || '', '[skip bung]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -U yt-dlp
+      - run: |
+          python3 tools/xuong/bung_playlist_youtube.py \
+            --max-mix "${{ github.event.inputs.max_mix || '15' }}" \
+            --max-playlist "${{ github.event.inputs.max_playlist || '30' }}"
+      - name: Commit nếu có thay đổi
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/assets/klo/taq-mon-video.json tai-lieu/xuong/taq-playlist-goc.json
+          git commit -m "Tự bung playlist YouTube thành video đơn [skip bung]"
+          git push

@@ -482,6 +482,9 @@ body{
 .taq-vid-slide iframe, .taq-vid-slide video {
   width: 100%; height: 100%; border: 0; background: #000; object-fit: contain;
 }
+.taq-vid-slide audio {
+  width: 84%; max-width: 320px; background: #000;
+}
 .taq-vid-cho {
   width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
   color: rgba(255,255,255,.5); font: 600 13px/1.4 system-ui, -apple-system, sans-serif;
@@ -5979,15 +5982,16 @@ function taqNguon(url) {
   if (!m && /youtube\.com/i.test(u) && /[?&]list=([\w-]+)/i.test(u) && !/[?&]v=/i.test(u)) {
     m = u.match(/[?&]list=([\w-]+)/i);
   }
-  if (m) return { kind: "iframe", src: "https://www.youtube.com/embed/videoseries?list=" + m[1] + "&playsinline=1&rel=0" };
+  if (m) return { kind: "iframe", src: "https://www.youtube.com/embed/videoseries?list=" + m[1] + "&playsinline=1&rel=0&enablejsapi=1" };
   m = u.match(/(?:youtube\.com\/(?:shorts\/|watch\?v=)|youtu\.be\/)([\w-]{6,})/i);
-  if (m) return { kind: "iframe", src: "https://www.youtube.com/embed/" + m[1] + "?autoplay=1&playsinline=1&rel=0" };
+  if (m) return { kind: "iframe", src: "https://www.youtube.com/embed/" + m[1] + "?autoplay=1&playsinline=1&rel=0&enablejsapi=1" };
   m = u.match(/tiktok\.com\/(?:@[^/]+\/)?video\/(\d+)/i) || u.match(/tiktok\.com\/embed\/v2\/(\d+)/i);
   if (m) return { kind: "iframe", src: "https://www.tiktok.com/embed/v2/" + m[1] };
   m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/i);
   if (m) return { kind: "iframe", src: "https://player.vimeo.com/video/" + m[1] + "?autoplay=1" };
   m = u.match(/(?:dailymotion\.com\/video\/|dai\.ly\/)([\w]+)/i);
   if (m) return { kind: "iframe", src: "https://www.dailymotion.com/embed/video/" + m[1] + "?autoplay=1" };
+  if (/\.(mp3|m4a)(\?|#|$)/i.test(u)) return { kind: "audio", src: u };
   if (/\.(mp4|webm)(\?|#|$)/i.test(u)) return { kind: "video", src: u };
   return null;
 }
@@ -5996,9 +6000,39 @@ function taqHuySlide(i) {
   if (!feed || i < 0) return;
   const slide = feed.querySelector('.taq-vid-slide[data-i="' + i + '"]');
   if (!slide) return;
-  const v = slide.querySelector("video");
+  const v = slide.querySelector("video,audio");
   if (v) { try { v.pause(); } catch (e) {} v.removeAttribute("src"); try { v.load(); } catch (e) {} }
   slide.innerHTML = '<div class="taq-vid-cho">Clip ' + (i + 1) + '</div>';
+}
+function taqGanMediaSession(action, fn) {
+  try { navigator.mediaSession.setActionHandler(action, fn); } catch (e) {}
+}
+// Không pause media khi visibilitychange: iOS Safari cần giữ phát nền.
+function taqCapNhatMediaSession(tenMon, idx, tong, el) {
+  if (!("mediaSession" in navigator)) return;
+  try {
+    if (typeof MediaMetadata !== "undefined") {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: tenMon + " (" + (idx + 1) + "/" + tong + ")",
+        artist: "Thanh Âm quán — Hồng Đức Lâm",
+        album: "Nhạc & Clip Tu Tiên",
+      });
+    }
+    taqGanMediaSession("play", () => { if (el && el.play) el.play().catch(() => {}); });
+    taqGanMediaSession("pause", () => { if (el && el.pause) el.pause(); });
+    taqGanMediaSession("nexttrack", () => {
+      const feed = document.getElementById("taqVidFeed");
+      if (feed) feed.scrollBy({ top: feed.clientHeight, behavior: "smooth" });
+    });
+    taqGanMediaSession("previoustrack", () => {
+      const feed = document.getElementById("taqVidFeed");
+      if (feed) feed.scrollBy({ top: -feed.clientHeight, behavior: "smooth" });
+    });
+  } catch (e) {}
+}
+function taqXoaMediaSession() {
+  if (!("mediaSession" in navigator)) return;
+  try { navigator.mediaSession.metadata = null; } catch (e) {}
 }
 function taqCapNhatHud() {
   const mon = taqVideoMon, url = taqVideoListNow[taqVideoIndex] || "";
@@ -6035,13 +6069,16 @@ function taqDatActive(i) {
   const slide = feed.querySelector('.taq-vid-slide[data-i="' + i + '"]');
   if (!slide) return;
   const nguon = taqNguon(taqVideoListNow[i]);
+  let mediaEl = null;
   slide.innerHTML = "";
   if (!nguon) {
     slide.innerHTML = '<div class="taq-vid-cho">Link không hỗ trợ<br>' + esc(taqVideoListNow[i]) + '</div>';
-  } else if (nguon.kind === "video") {
-    const v = document.createElement("video");
+  } else if (nguon.kind === "video" || nguon.kind === "audio") {
+    const v = document.createElement(nguon.kind);
     v.src = nguon.src; v.controls = true; v.playsInline = true; v.autoplay = true; v.loop = true;
+    v.setAttribute("playsinline", "");
     slide.appendChild(v);
+    mediaEl = v;
   } else {
     const f = document.createElement("iframe");
     f.src = nguon.src;
@@ -6049,6 +6086,7 @@ function taqDatActive(i) {
     f.allowFullscreen = true;
     slide.appendChild(f);
   }
+  taqCapNhatMediaSession(taqVideoMon ? taqVideoMon.name : "Video món", i, taqVideoListNow.length, mediaEl);
   taqCapNhatHud();
 }
 function taqVeVideo() {
@@ -6098,6 +6136,7 @@ function taqDongVideo() {
   taqVideoIndex = 0;
   taqVideoActive = -1;
   taqVideoMon = null;
+  taqXoaMediaSession();
 }
 function taqPhim(e) {
   const modal = $("#taqVidModal");

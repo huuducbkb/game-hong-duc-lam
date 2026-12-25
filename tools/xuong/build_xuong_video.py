@@ -363,13 +363,13 @@ def _taq_kho_html() -> str:
     <b>Kho đặc biệt</b> chỉ dùng cho 4 món ⭐ Đặc biệt (20/25/30/35 LT).</p>
     <label class="klo-npc-ten" for="taq-kho-thuong">Kho thường (kho_thuong)</label>
     <textarea id="taq-kho-thuong" data-taq-kho="kho_thuong" rows="5"
-              placeholder="Mỗi dòng một link YouTube / TikTok / Vimeo / Dailymotion / MP4"
+              placeholder="Mỗi dòng một link YouTube / TikTok / Vimeo / Dailymotion / MP4 / MP3 / M4A"
               style="width:100%;padding:8px;border-radius:8px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:11px"
               oninput="taqDemKho()"></textarea>
     <div class="taq-kho-dem" data-taq-kho-dem="kho_thuong">Chưa có link.</div>
     <label class="klo-npc-ten" for="taq-kho-dac-biet" style="margin-top:10px">Kho đặc biệt (kho_dac_biet)</label>
     <textarea id="taq-kho-dac-biet" data-taq-kho="kho_dac_biet" rows="5"
-              placeholder="Mỗi dòng một link YouTube / TikTok / Vimeo / Dailymotion / MP4"
+              placeholder="Mỗi dòng một link YouTube / TikTok / Vimeo / Dailymotion / MP4 / MP3 / M4A"
               style="width:100%;padding:8px;border-radius:8px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:11px"
               oninput="taqDemKho()"></textarea>
     <div class="taq-kho-dem" data-taq-kho-dem="kho_dac_biet">Chưa có link.</div>
@@ -379,6 +379,7 @@ def _taq_kho_html() -> str:
     <div class="taq-kho-dem" id="taq-kho-tt">Bản nháp chỉ nằm trên máy cho tới khi bấm Lưu kho clip lên GitHub.</div>
     <div class="klo-note">Link rút gọn <b>vt.tiktok.com</b> chưa có <code>/video/&lt;ID&gt;</code>
     sẽ bị cảnh báo và không được tính là TikTok hợp lệ.</div>
+    <div class="klo-note" style="color:#ffcf8a">⚠ Safari iOS: chỉ file MP3/MP4 trực tiếp mới chạy nền ổn định khi chuyển sang app khác; iframe YouTube bị Apple/YouTube chặn chạy nền.</div>
   </div>"""
 
 
@@ -399,7 +400,7 @@ def _taq_mon_section() -> str:
       <div class="klo-npc-pc">{H.escape(m['desc'])}</div>
       <div style="display:flex;flex-direction:column;gap:4px;margin-top:7px">
         <textarea data-taq-video="{H.escape(m['id'])}" data-taq-ten="{H.escape(m['name'])}"
-                  data-taq-max="{m['maxClips']}" rows="3" placeholder="Mỗi dòng một URL MP4/WebM hoặc TikTok (tối đa {m['maxClips']})"
+                  data-taq-max="{m['maxClips']}" rows="3" placeholder="Mỗi dòng một URL MP4/WebM/MP3/M4A hoặc TikTok (tối đa {m['maxClips']})"
                   autocomplete="off" spellcheck="false"
                   style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px"></textarea>
       </div>
@@ -410,7 +411,7 @@ def _taq_mon_section() -> str:
   <p class="mota">8 slot ảnh <b>PNG tách nền</b> cho menu Gọi món. Úp PNG <b>giữ nguyên alpha</b>,
   không nén JPEG. Danh sách video từng món lưu ở
   <code>docs/assets/klo/taq-mon-video.json</code>; mỗi món tối đa theo <code>maxClips</code>.</p>
-  <div class="klo-note">Video có thể là link <b>MP4/WebM</b> hoặc link <b>TikTok</b>.
+  <div class="klo-note">Video có thể là link <b>MP4/WebM/MP3/M4A</b> hoặc link <b>TikTok</b>.
   Mỗi dòng một URL; dán tối đa <b>maxClips</b> rồi bấm <b>💾 Lưu danh sách video</b>.</div>
   <div class="klo-tong-ket">
     <div><b>Danh sách video món</b> <span id="taq-video-tt">Chưa tải.</span></div>
@@ -1395,6 +1396,7 @@ function taqNenTang(url){
   if(/tiktok\.com\/(?:@[^/]+\/)?video\/\d+/i.test(u)) return 'TikTok';
   if(/vimeo\.com\/(?:video\/)?\d+/i.test(u)) return 'Vimeo';
   if(/(?:dailymotion\.com\/video\/|dai\.ly\/)[\w]+/i.test(u)) return 'Dailymotion';
+  if(/\.(mp3|m4a)(\?|#|$)/i.test(u)) return 'MP3';
   if(/\.(mp4|webm)(\?|#|$)/i.test(u)) return 'MP4';
   if(/vt\.tiktok\.com/i.test(u)) return 'short';
   return 'invalid';
@@ -1402,14 +1404,14 @@ function taqNenTang(url){
 function taqDemKho(){
   document.querySelectorAll('[data-taq-kho]').forEach(ta=>{
     const ds=ta.value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
-    const dem={YouTube:0,'YouTube Playlist':0,TikTok:0,Vimeo:0,Dailymotion:0,MP4:0,short:0,invalid:0};
+    const dem={YouTube:0,'YouTube Playlist':0,TikTok:0,Vimeo:0,Dailymotion:0,MP4:0,MP3:0,short:0,invalid:0};
     ds.forEach(u=>{dem[taqNenTang(u)]++;});
     const hopLe=ds.length-dem.short-dem.invalid;
     const out=document.querySelector('[data-taq-kho-dem="'+ta.dataset.taqKho+'"]');
     if(!out) return;
     let html='<b class="ok">'+hopLe+' mục nguồn hợp lệ</b> · YouTube '+dem.YouTube+' (Playlist '+dem['YouTube Playlist']+')'
       +' · TikTok '+dem.TikTok+' · Vimeo '+dem.Vimeo+' · Dailymotion '+dem.Dailymotion
-      +' · MP4 '+dem.MP4;
+      +' · MP4 '+dem.MP4+' · MP3 '+dem.MP3;
     if(dem['YouTube Playlist']) html+='<br><b class="ok">📺 '+dem['YouTube Playlist']+' playlist YouTube — mỗi playlist phát nhiều bài trong 1 khung; còn '+(hopLe-dem['YouTube Playlist'])+' video đơn/liên kết khác.</b>';
     if(dem.short) html+='<br><b class="warn">⚠ '+dem.short+' link vt.tiktok.com rút gọn — cần /video/&lt;ID&gt;.</b>';
     if(dem.invalid) html+='<br><b class="warn">⚠ '+dem.invalid+' link không hợp lệ.</b>';
