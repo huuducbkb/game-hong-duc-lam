@@ -10,6 +10,7 @@
 - [x] HUD `Nguồn X/Y` + note `playlist` / `video đơn`; Xưởng ghi `mục nguồn hợp lệ`.
 - [x] Test Playwright mới 390×844 + 1280×800; engine 360/0; API 731/0; prompt SACH.
 - [x] **Đã push `11879e6`** — CI **Kiểm thử** xanh (run `51804685953`); Pages xanh (run `51804685945`); đã ghi vào 3 tài liệu bàn giao.
+- [x] Đã chạy `kiem_ban_giao.py --cay` + `ban_giao.py`, gửi đủ 6 link.
 
 ## ✅ XONG 2026-12-25 — Tách HUD + Playlist + Lướt tiếp
 - [x] HUD tách khỏi iframe, header 52px + safe-area, feed flex dưới.

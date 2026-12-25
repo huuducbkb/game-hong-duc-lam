@@ -5,6 +5,14 @@
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 > Cập nhật lần cuối: `2026-12-25` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 11879e6]`).
 
+## LINK BÀN GIAO CUỐI PHIÊN — 2026-12-25
+1. Xưởng âm thanh — https://huuducbkb.github.io/game-hong-duc-lam/xuong-am/
+2. Xưởng ảnh — https://huuducbkb.github.io/game-hong-duc-lam/xuong/
+3. Xưởng video — https://huuducbkb.github.io/game-hong-duc-lam/xuong-video/
+4. Game để chơi — https://huuducbkb.github.io/game-hong-duc-lam/game/
+5. Sơ đồ cốt truyện — https://github.com/huuducbkb/game-hong-duc-lam/blob/main/tai-lieu/nhap/so-do-cot-truyen.html
+6. Bản thảo — https://github.com/huuducbkb/game-hong-duc-lam/tree/main/tai-lieu/luu-tru/ban-thao
+
 ## BÁO CÁO CHO GEMINI — Trừ linh thạch + HUD nguồn/Playlist (2026-12-25)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 11879e6]` — CI **Kiểm thử** xanh (run `51804685953`); Pages xanh (run `51804685945`).
 - `taqChonMon(ma)`:

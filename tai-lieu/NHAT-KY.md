@@ -14,6 +14,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - Playwright mới `tools/kiem_taq_goimon_playwright.py`: 390×844 + 1280×800; trừ 10000→9997, mở lại không trừ, ví 2 LT chặn món 4 LT, món 20 LT còn 80, 0 pageerror.
 - Engine 360/0; API 731/0; prompt SACH; đồng bộ khớp.
 - **Đã push `11879e6`** — CI **Kiểm thử** xanh (run `51804685953`); Pages xanh (run `51804685945`).
+- Đã chạy `kiem_ban_giao.py --cay` + `ban_giao.py`, gửi đủ 6 link bàn giao.
 
 ## 2026-12-25 · Tách HUD + Playlist YouTube + Lướt tiếp
 - Header HUD cố định 52px + safe-area, feed flex dưới; iframe không bị đè.
