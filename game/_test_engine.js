@@ -1572,7 +1572,10 @@ for (const did of ["c2_p24"]) {
         ["Liễu Như Yên", "assets/klo/klo_npc_lieu_nhu_yen.jpg", "assets/klo/klo_vid_01"]);
       check("JS KLO_NPC #25 đúng tên/ảnh/video",
         [Engine.KLO_NPC[24].ten, Engine.KLO_NPC[24].anh, Engine.KLO_NPC[24].video],
-        ["Thương Lan Dạ", "assets/klo/klo_npc_25_thuong_lan_da.jpg", "assets/klo/klo_vid_25"]);
+        ["Vân Lộ", "assets/klo/klo_npc_pntt_25_van_lo.jpg", "assets/klo/klo_vid_25"]);
+      check("JS KLO_NPC #8 Nam Cung Uyển đúng ảnh/video",
+        [Engine.KLO_NPC[7].ten, Engine.KLO_NPC[7].anh, Engine.KLO_NPC[7].video],
+        ["Nam Cung Uyển", "assets/klo/klo_npc_pntt_08_nam_cung_uyen.jpg", "assets/klo/klo_vid_08"]);
       check("JS KLO_NPC 25 người đều 18–20 tuổi",
         [...new Set(Engine.KLO_NPC.map((n) => n.tuoi))], ["18–20"]);
       check("JS KLO_MEDIA ảnh nền Thanh Âm quán đúng tên",
@@ -1583,7 +1586,7 @@ for (const did of ["c2_p24"]) {
       const kloMoi = Engine.klo_moi();
       check("JS KLO điểm khởi đầu #1/#2/#3/#4",
         [kloMoi.thien_cam.lieu_nhu_yen, kloMoi.thien_cam.hong_diep,
-         kloMoi.thien_cam.bach_lanh_suong, kloMoi.thien_cam.elena],
+         kloMoi.thien_cam.bach_lanh_suong, kloMoi.thien_cam.ngao_thanh_lam],
         [20, 10, 5, 0]);
       check("JS KLO bậc 0/24/25/49/50/79/80/100",
         [0, 24, 25, 49, 50, 79, 80, 100].map((d) => Engine.klo_bac(d).ma),

@@ -6,6 +6,15 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-25 · Đổi 25 giai nhân Di Hồng Viện (7 cũ + 18 PNTT)
+- Giữ 7 gốc đúng tên/ảnh/điểm: Liễu Như Yên 20, Hồng Điệp 10, Bạch Lãnh Sương 5, Ngao Thanh Lam 0, Hổ Bạch Vũ 0, Hồ Cẩm Tú 0, Xà Mặc Ngân 0; video xếp lại 01–07.
+- Thay 18 cũ bằng 18 nữ PNTT #8–25, ảnh `klo_npc_pntt_08..25_*.jpg`, video `klo_vid_08..25`, tất cả `0/100`, `18–20`.
+- `KLO_NPC` trong `game/engine.py` + `docs/game/engine.js`; dựng lại `docs/xuong-video/` 25 thẻ, 28 slot ảnh/video, 25 prompt lẻ + 10 lô (1 nền + 9 chân dung), đủ 6 khối luật prompt.
+- Không xoá ảnh cũ trong `docs/assets/klo/`.
+- Playwright 390×844: 25 thẻ, 7 ảnh gốc thật, 18 placeholder, không tràn ngang, chọn Vân Lộ đúng; xưởng 25 thẻ/28 video upload.
+- `kiem_prompt_anh` SACH; engine **360/0**; API **699/0**; đồng bộ khớp.
+- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+
 ## 2026-12-23 · Tắt loop 3 âm nền Khoái Lạc Oa
 - `docs/game/play.html`: `a.loop = false` cho cả 3 nền (`klo_am_taq_nen`, `klo_am_dp_nen`, `klo_am_dhv_nen` — dùng chung `kloAmPhatNen`).
 - Thêm `kloAmNenHet`: khi bài hết thì `kloVe()` cùng khu không phát lại; đổi khu vẫn crossfade ~1s và phát bài mới; quay lại khu cũ phát lại.

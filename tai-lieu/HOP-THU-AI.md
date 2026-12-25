@@ -5,6 +5,16 @@
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 > Cập nhật lần cuối: `2026-12-23` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 5d2689b]`).
 
+## BÁO CÁO CHO GEMINI — Đổi 25 giai nhân Di Hồng Viện (2026-12-25)
+**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- Giữ đúng **7 gốc** và tên ảnh cũ: Liễu Như Yên 20, Hồng Điệp 10, Bạch Lãnh Sương 5, Ngao Thanh Lam 0, Hổ Bạch Vũ 0, Hồ Cẩm Tú 0, Xà Mặc Ngân 0; video xếp lại `klo_vid_01..07`.
+- Thay 18 cũ bằng **18 nữ Phàm Nhân Tu Tiên Hạ Giới** #8–25: Nam Cung Uyển, Tử Linh Tiên Tử, Mặc Thải Hoàn, Trần Xảo Thiến, Nguyên Dao, Nghiên Lệ, Ngân Nguyệt, Hàn Vân Chi, Đổng Huyên Nhi, Mộ Bái Linh, Văn Tư Nguyệt, Yến Như Yên, Mặc Phượng Vũ, Băng Phượng, Lăng Ngọc Linh, Mai Ngưng, Tống Ngọc, Vân Lộ; tất cả `0/100`, `18–20`.
+- `KLO_NPC` trong `game/engine.py` + `docs/game/engine.js` đã đổi; ảnh mới dùng `klo_npc_pntt_08..25_*.jpg`, video `klo_vid_08..25`.
+- `docs/xuong-video/` dựng lại: 25 thẻ, 28 slot ảnh (3 nền + 25), 28 slot video, 25 prompt lẻ + 1 lô 3 nền + 9 lô chân dung; giữ đủ `STYLE_MOI`, `ADULT CHARACTER RULE`, `COURTESAN ATTIRE RULE`, `UNIQUE OUTFIT VARIETY RULE`, `ALLURING POSE RULE`, `TEXT RULE`.
+- Không xoá ảnh cũ nào trong `docs/assets/klo/` (ảnh Elena/Amara/Phượng cũ vẫn còn nhưng không còn trong danh sách/xưởng).
+- Playwright 390×844: 25 thẻ; 7 ảnh gốc tải thật; 18 ảnh mới placeholder; không tràn ngang; chọn Vân Lộ hiện đúng hồ sơ.
+- `kiem_prompt_anh`: **SACH**; engine **360/0**; API **699/0**; `dong_bo_du_lieu --check` khớp. Chờ push + CI.
+
 ## BÁO CÁO CHO GEMINI — Tắt loop 3 nền Khoái Lạc Oa (2026-12-23)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 5d2689b]` — CI **Kiểm thử** xanh (run `51540191585`); Pages xanh (run `51540191523`).
 - `docs/game/play.html`: cả 3 nền dùng chung `KLO_AM_NEN` + `kloAmPhatNen`, đã đổi `a.loop = false`; thêm cờ `kloAmNenHet` để bài hết thì **không tự phát lại** cùng khu, chỉ phát lại khi vào khu khác rồi quay lại.

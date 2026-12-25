@@ -2973,13 +2973,16 @@ check("KLO_NPC #1 đúng tên/ảnh/video",
       ["Liễu Như Yên", "assets/klo/klo_npc_lieu_nhu_yen.jpg", "assets/klo/klo_vid_01"])
 check("KLO_NPC #25 đúng tên/ảnh/video",
       [_E.KLO_NPC[24]["ten"], _E.KLO_NPC[24]["anh"], _E.KLO_NPC[24]["video"]],
-      ["Thương Lan Dạ", "assets/klo/klo_npc_25_thuong_lan_da.jpg", "assets/klo/klo_vid_25"])
+      ["Vân Lộ", "assets/klo/klo_npc_pntt_25_van_lo.jpg", "assets/klo/klo_vid_25"])
+check("KLO_NPC #8 Nam Cung Uyển đúng ảnh/video",
+      [_E.KLO_NPC[7]["ten"], _E.KLO_NPC[7]["anh"], _E.KLO_NPC[7]["video"]],
+      ["Nam Cung Uyển", "assets/klo/klo_npc_pntt_08_nam_cung_uyen.jpg", "assets/klo/klo_vid_08"])
 check("KLO_NPC 25 người đều 18–20 tuổi",
       sorted({n.get("tuoi") for n in _E.KLO_NPC}), ["18–20"])
 _klo_moi = _E.klo_moi()
 check("KLO điểm khởi đầu #1/#2/#3/#4",
       [_klo_moi["thien_cam"]["lieu_nhu_yen"], _klo_moi["thien_cam"]["hong_diep"],
-       _klo_moi["thien_cam"]["bach_lanh_suong"], _klo_moi["thien_cam"]["elena"]],
+       _klo_moi["thien_cam"]["bach_lanh_suong"], _klo_moi["thien_cam"]["ngao_thanh_lam"]],
       [20, 10, 5, 0])
 check("KLO bậc 0/24/25/49/50/79/80/100",
       [_E.klo_bac(d)["ma"] for d in (0, 24, 25, 49, 50, 79, 80, 100)],
@@ -3086,8 +3089,8 @@ check("Xưởng video KLO lưu danh sách file vào localStorage",
 check("Xưởng video KLO có fallback kiểm tra trực tiếp khi GitHub lỗi",
       "catch(e){\n    kloDoFile();" in _pv_klo, True)
 check("Xưởng video KLO đánh dấu sẵn ảnh thật #4/#5 khi rebuild",
-      "<div class='klo-status' data-klo-slot='npc-elena'><span class='badge chac' data-klo-badge='anh'>✅ Đã có ảnh</span>" in _pv_klo
-      and "<div class='klo-status' data-klo-slot='npc-amara'><span class='badge chac' data-klo-badge='anh'>✅ Đã có ảnh</span>" in _pv_klo, True)
+      "<div class='klo-status' data-klo-slot='npc-ngao_thanh_lam'><span class='badge chac' data-klo-badge='anh'>✅ Đã có ảnh</span>" in _pv_klo
+      and "<div class='klo-status' data-klo-slot='npc-ho_bach_vu'><span class='badge chac' data-klo-badge='anh'>✅ Đã có ảnh</span>" in _pv_klo, True)
 check("Xưởng video KLO không còn báo Chưa bật tools_server",
       "Chưa bật tools_server" not in _pv_klo, True)
 check("Xưởng video KLO tự kiểm tra lại sau khi úp",
@@ -3107,13 +3110,12 @@ check("Xưởng video KLO có luật hoa khôi trong prompt lẻ + lô",
       [_pv_klo.count(x) for x in ("COURTESAN ATTIRE RULE", "UNIQUE OUTFIT VARIETY RULE",
                                   "ALLURING POSE RULE")], [35, 35, 35])
 check("Xưởng video KLO 25 kiểu trang phục khác nhau",
-      len(set(re.findall(r"She wears (.*?);", _pv_klo))), 25)
+      len({n["trang_phuc"] for n in _E.KLO_NPC}), 25)
 check("Xưởng video KLO đủ nhóm ren / lụa trơn / đặc trưng tộc",
       all(x in _pv_klo for x in (
-          "delicate floral lace trim", "plain glossy", "plain silk",
-          "wrapped asymmetrically off one shoulder", "leather shoulder harness",
-          "jade scales", "feather tufts", "vine tendrils",
-          "silver thread frost", "pleated low-rise")), True)
+          "delicate violet floral lace", "no lace", "wolf ears",
+          "ice-clan", "star-sapphire", "moonlit-silver",
+          "plum-blossom", "lotus-pink")), True)
 check("Xưởng video KLO có 1 lô 3 nền + 9 lô chân dung",
       _pv_klo.count("📋 Copy lô 3 ảnh"), 10)
 check("Xưởng ảnh có nút Copy lô 3 ảnh",

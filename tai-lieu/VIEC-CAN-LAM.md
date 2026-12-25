@@ -4,6 +4,15 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-23** (xưởng âm Khoái Lạc Oa + nối audio)
 
+## ✅ XONG 2026-12-25 — Đổi 25 giai nhân Di Hồng Viện (7 cũ + 18 PNTT)
+- [x] Giữ 7 gốc + ảnh/điểm; video xếp lại 01–07.
+- [x] 18 nữ PNTT #8–25, ảnh `pntt_08..25`, video `klo_vid_08..25`, `0/100`, `18–20`.
+- [x] Đổi `KLO_NPC` trong `game/engine.py` + `docs/game/engine.js`.
+- [x] Dựng lại `docs/xuong-video/`: 25 thẻ, 28 slot ảnh/video, 25 prompt lẻ + 1 lô nền + 9 lô chân dung, đủ 6 khối luật.
+- [x] Không xoá ảnh cũ trong `docs/assets/klo/`.
+- [x] Playwright 390×844 + `kiem_prompt_anh` SACH; engine 360/0; API 699/0; đồng bộ khớp.
+- [ ] Push `main`, ghi mã commit + CI vào `HOP-THU-AI.md`, `NHAT-KY.md`, `TRANG-THAI-DU-AN.md`.
+
 ## ✅ XONG 2026-12-23 — Tắt loop 3 nền Khoái Lạc Oa
 - [x] `a.loop = false` cho cả 3 nền; thêm `kloAmNenHet` chặn phát lại cùng khu sau khi hết bài.
 - [x] Giữ crossfade 1s, nền 0.30, SFX 0.80, nút loa.
