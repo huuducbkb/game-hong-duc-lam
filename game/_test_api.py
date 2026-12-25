@@ -3061,6 +3061,17 @@ check("Gọi món có feed TikTok + phím + 5 nguồn",
                                  "dailymotion.com/embed/video/", "taqVidTruoc", "taqVidSau")), True)
 check("Gọi món có kho chung + localStorage chống lặp",
       all(x in _pg_klo for x in ("kho_thuong", "kho_dac_biet", "hdttl_taq_da_xem", "taqXaoTron")), True)
+check("HUD tách khỏi iframe: modal flex dọc + header cố định + feed co giãn",
+      all(x in _pg_klo for x in ("display: flex; flex-direction: column",
+                                 "flex: 0 0 auto", "flex: 1 1 auto; min-height: 0",
+                                 "height: calc(52px + env(safe-area-inset-top))",
+                                 "background: #0b0b0d")), True)
+check("Nhận diện Playlist YouTube trong game",
+      all(x in _pg_klo for x in ("playlist", "videoseries?list=",
+                                 "playsinline=1&rel=0")), True)
+check("Có nút Lướt tiếp ↗ mở YouTube Shorts",
+      ('id="taqVidLuot"' in _pg_klo and 'href="https://www.youtube.com/shorts"' in _pg_klo
+       and "Lướt tiếp ↗" in _pg_klo and 'target="_blank"' in _pg_klo), True)
 check("Gọi món mặc định ĐÓNG + chỉ mở bằng nút 🍽",
       ("let taqMenuDong = true;" in _pg_klo and "taqMenuDong = true" in _pg_klo
        and "taqCapNhatActive" in _pg_klo and "contain: layout paint" in _pg_klo), True)
@@ -3191,6 +3202,8 @@ check("Xưởng video có 2 ô kho chung + đếm nền tảng",
         "vt.tiktok.com", "Dailymotion", "Vimeo"))), (2, True))
 check("Xưởng video có nút Lưu kho clip lên GitHub + cảnh báo token",
       all(x in _pv_klo for x in ("Lưu kho clip lên GitHub", "hdttl_gh_token", "taq-kho-tt")), True)
+check("Xưởng video nhận diện Playlist YouTube",
+      all(x in _pv_klo for x in ("YouTube Playlist", "(Playlist ")), True)
 check("Xưởng video có luật PURE TRANSPARENT BACKGROUND",
       "PURE TRANSPARENT BACKGROUND — isolated character cutout only, NO background scenery, "
       "NO room, NO border" in _pv_klo, True)

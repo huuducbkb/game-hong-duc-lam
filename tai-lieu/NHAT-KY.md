@@ -6,6 +6,14 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-25 · Tách HUD + Playlist YouTube + Lướt tiếp
+- Header HUD cố định 52px + safe-area, feed flex dưới; iframe không bị đè.
+- Playlist `videoseries?list=`; URL `list=` không `v=` là playlist; Xưởng đếm `YouTube (Playlist Y)`.
+- Nút `Lướt tiếp ↗` mở youtube.com/shorts tab mới.
+- Playwright 390×844: header 0..52, feed/iframe từ 52, 0 pageerror.
+- Engine 360/0; API 728/0; prompt SACH.
+- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+
 ## 2026-12-25 · Sửa 3 lỗi Thanh Âm quán + nạp 4 Shorts
 - Menu Gọi món mặc định đóng; chỉ mở bằng `🍽 Gọi món`; reset khi vào KLO/chuyển khu.
 - Khóa layout panel + không render lại list khi chọn món; bấm 1 món mở modal ngay.

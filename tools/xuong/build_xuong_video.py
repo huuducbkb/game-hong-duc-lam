@@ -1389,6 +1389,8 @@ function taqDienVideo(ds){
 }
 function taqNenTang(url){
   const u=String(url||'').trim();
+  if(/youtube\.com\/playlist\?[^#]*[?&]list=[\w-]+/i.test(u)
+     || (/youtube\.com/i.test(u) && /[?&]list=[\w-]+/i.test(u) && !/[?&]v=/i.test(u))) return 'YouTube Playlist';
   if(/(?:youtube\.com\/(?:shorts\/|watch\?v=)|youtu\.be\/)[\w-]{6,}/i.test(u)) return 'YouTube';
   if(/tiktok\.com\/(?:@[^/]+\/)?video\/\d+/i.test(u)) return 'TikTok';
   if(/vimeo\.com\/(?:video\/)?\d+/i.test(u)) return 'Vimeo';
@@ -1400,12 +1402,12 @@ function taqNenTang(url){
 function taqDemKho(){
   document.querySelectorAll('[data-taq-kho]').forEach(ta=>{
     const ds=ta.value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
-    const dem={YouTube:0,TikTok:0,Vimeo:0,Dailymotion:0,MP4:0,short:0,invalid:0};
+    const dem={YouTube:0,'YouTube Playlist':0,TikTok:0,Vimeo:0,Dailymotion:0,MP4:0,short:0,invalid:0};
     ds.forEach(u=>{dem[taqNenTang(u)]++;});
     const hopLe=ds.length-dem.short-dem.invalid;
     const out=document.querySelector('[data-taq-kho-dem="'+ta.dataset.taqKho+'"]');
     if(!out) return;
-    let html='<b class="ok">'+hopLe+' link hợp lệ</b> · YouTube '+dem.YouTube
+    let html='<b class="ok">'+hopLe+' link hợp lệ</b> · YouTube '+dem.YouTube+' (Playlist '+dem['YouTube Playlist']+')'
       +' · TikTok '+dem.TikTok+' · Vimeo '+dem.Vimeo+' · Dailymotion '+dem.Dailymotion
       +' · MP4 '+dem.MP4;
     if(dem.short) html+='<br><b class="warn">⚠ '+dem.short+' link vt.tiktok.com rút gọn — cần /video/&lt;ID&gt;.</b>';

@@ -3,7 +3,19 @@
 > Hộp thư **duy nhất** để hai bên trao đổi việc đang vướng.
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
-> Cập nhật lần cuối: `2026-12-25` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 89c266d]`).
+> Cập nhật lần cuối: `2026-12-25` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+
+## BÁO CÁO CHO GEMINI — Tách HUD + Playlist YouTube + Lướt tiếp (2026-12-25)
+**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- Modal đổi sang flex dọc: header `flex:0 0 auto`, cao `52px + safe-area`, nền `#0b0b0d`; feed `flex:1 1 auto; min-height:0`, `scroll-snap`; iframe/video nằm trọn dưới header, không bị HUD đè.
+- Playwright 390×844: header `y=0..52`, feed/iframe bắt đầu `y=52`, iframe cao `792`; `separated=True`, `iframe below=True`, 0 pageerror.
+- Nhận diện Playlist YouTube:
+  - `youtube.com/playlist?list=<ID>` → `https://www.youtube.com/embed/videoseries?list=<ID>&playsinline=1&rel=0`.
+  - URL có `list=` nhưng không có `v=` cũng là playlist; `watch?v=...&list=...` vẫn ưu tiên video đơn.
+  - Xưởng đếm `YouTube X (Playlist Y)`; test mẫu `3 link hợp lệ · YouTube 1 (Playlist 2)`.
+- Thêm nút `Lướt tiếp ↗` (`#taqVidLuot`) mở `https://www.youtube.com/shorts`, `target="_blank"`, `rel="noopener"`.
+- Giữ nguyên 4 Shorts trong `kho_thuong`, `KLO_TEST_WALLET = true`, 8 slot PNG, file bảo vệ.
+- Engine **360/0**; API **728/0**; `kiem_prompt_anh` SACH; đồng bộ khớp. Chờ push + CI.
 
 ## BÁO CÁO CHO GEMINI — Sửa 3 lỗi Thanh Âm quán + nạp 4 Shorts (2026-12-25)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 89c266d]` — CI **Kiểm thử** xanh (run `51789947768`); Pages xanh (run `51789947788`).
