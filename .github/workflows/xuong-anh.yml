@@ -13,7 +13,9 @@ on:
     types: [created]
   push:
     branches: [main, 'kho-tam-*']
-    paths: ["xuong-inbox/**"]
+    paths:
+      - "xuong-inbox/**"
+      - "!xuong-inbox/taq-mon/**"
   workflow_dispatch:
 
 permissions:
