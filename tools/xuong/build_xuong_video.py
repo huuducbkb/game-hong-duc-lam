@@ -373,6 +373,10 @@ def _taq_kho_html() -> str:
               style="width:100%;padding:8px;border-radius:8px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:11px"
               oninput="taqDemKho()"></textarea>
     <div class="taq-kho-dem" data-taq-kho-dem="kho_dac_biet">Chưa có link.</div>
+    <div class="row" style="margin-top:10px">
+      <button class="gui-kt" id="taq-luu-kho" type="button" onclick="taqLuuVideo()">💾 Lưu kho clip lên GitHub</button>
+    </div>
+    <div class="taq-kho-dem" id="taq-kho-tt">Bản nháp chỉ nằm trên máy cho tới khi bấm Lưu kho clip lên GitHub.</div>
     <div class="klo-note">Link rút gọn <b>vt.tiktok.com</b> chưa có <code>/video/&lt;ID&gt;</code>
     sẽ bị cảnh báo và không được tính là TikTok hợp lệ.</div>
   </div>"""
@@ -1425,12 +1429,13 @@ async function taqTaiJson(){
     taqJsonHien({});
   }
 }
+function taqBaoLuu(html){
+  ['taq-video-tt','taq-kho-tt'].forEach(id=>{
+    const e=document.getElementById(id);
+    if(e) e.innerHTML=html;
+  });
+}
 async function taqLuuVideo(){
-  const tt=document.getElementById('taq-video-tt');
-  if(!XG.token()){
-    if(tt) tt.innerHTML='<b class="warn">⚠️ Chưa kết nối GitHub. Dán token ở mục 🔑 phía trên.</b>';
-    return;
-  }
   const ds={};
   document.querySelectorAll('[data-taq-video]').forEach(inp=>{
     const ma=inp.dataset.taqVideo;
@@ -1441,14 +1446,19 @@ async function taqLuuVideo(){
   document.querySelectorAll('[data-taq-kho]').forEach(ta=>{
     ds[ta.dataset.taqKho]=ta.value.split(/\\r?\\n/).map(x=>x.trim()).filter(Boolean);
   });
-  if(tt) tt.textContent='Đang lưu JSON lên GitHub…';
+  taqJsonHien(ds);
+  if(!XG.token()){
+    taqBaoLuu('<b class="warn">⚠️ Chưa có token GitHub (<code>hdttl_gh_token</code>) — bản nháp vẫn giữ trên máy, CHƯA đẩy lên GitHub.</b>');
+    return;
+  }
+  taqBaoLuu('Đang lưu kho clip lên GitHub…');
   try{
     const blob=new Blob([JSON.stringify(ds,null,2)+'\\n'],{type:'application/json'});
     await kloPutGitHub(TAQ_JSON_PATH,blob,'Xưởng video: cập nhật taq-mon-video.json');
     taqJsonHien(ds);
-    if(tt) tt.innerHTML='<b class="ok">✅ Đã lưu '+Object.keys(ds).length+' món lên GitHub.</b>';
+    taqBaoLuu('<b class="ok">✅ Đã lưu kho clip lên GitHub ('+Object.keys(ds).length+' key).</b>');
   }catch(e){
-    if(tt) tt.innerHTML='<b class="warn">⚠️ '+(window.XG?XG.loi(e):(e.message||e))+'</b>';
+    taqBaoLuu('<b class="warn">⚠️ '+(window.XG?XG.loi(e):(e.message||e))+' — bản nháp vẫn giữ, CHƯA đẩy lên GitHub.</b>');
   }
 }
 

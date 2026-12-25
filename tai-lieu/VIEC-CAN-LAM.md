@@ -4,6 +4,14 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-23** (xưởng âm Khoái Lạc Oa + nối audio)
 
+## ✅ XONG 2026-12-25 — Sửa 3 lỗi Thanh Âm quán
+- [x] Menu Gọi món mặc định đóng, chỉ mở bằng nút 🍽.
+- [x] Khóa layout panel, chọn món không giật; bấm 1 món mở modal.
+- [x] Nạp 4 YouTube Shorts vào `kho_thuong`.
+- [x] Kho 0 clip báo rõ; Xưởng thêm nút Lưu kho + cảnh báo token/giữ nháp.
+- [x] Playwright 390×844; engine 360/0; API 724/0; prompt SACH.
+- [ ] Push `main`, ghi mã commit + CI vào 3 tài liệu bàn giao.
+
 ## ✅ XONG 2026-12-25 — TikTok dọc + kho chung
 - [x] maxClips theo giá 5/10/15/20/30/40/50/0; nhãn menu đúng.
 - [x] JSON 8 key món + `kho_thuong` + `kho_dac_biet`.

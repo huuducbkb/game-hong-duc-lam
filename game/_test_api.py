@@ -3029,7 +3029,7 @@ check("KLO khung thoại kính mờ trong suốt bo 22px + nút active đỏ đ�
                                  "color:#f7efe2", "text-shadow:0 1px 4px rgba(0,0,0,.85)",
                                  "background:rgba(32,18,15,.60)", "background:rgba(124,36,36,.88)")), True)
 check("KLO Thanh Âm quán đủ tag + 3 nút mới",
-      all(x in _pg_klo for x in ("♪ Tỳ bà", "🍵 Gọi món", "🎵 Ca múa", "🎁 Thưởng hoa")), True)
+      all(x in _pg_klo for x in ("♪ Tỳ bà", "🍽 Gọi món", "🎵 Ca múa", "🎁 Thưởng hoa")), True)
 check("Gọi món có đúng 8 món", len(_E.TAQ_MON), 8)
 check("Gọi món có panel + NPC tách nền + modal video",
       all(x in _pg_klo for x in ("taq-menu-panel", "taq-npc-wrap", "taq-vid-modal",
@@ -3061,12 +3061,24 @@ check("Gọi món có feed TikTok + phím + 5 nguồn",
                                  "dailymotion.com/embed/video/", "taqVidTruoc", "taqVidSau")), True)
 check("Gọi món có kho chung + localStorage chống lặp",
       all(x in _pg_klo for x in ("kho_thuong", "kho_dac_biet", "hdttl_taq_da_xem", "taqXaoTron")), True)
+check("Gọi món mặc định ĐÓNG + chỉ mở bằng nút 🍽",
+      ("let taqMenuDong = true;" in _pg_klo and "taqMenuDong = true" in _pg_klo
+       and "taqCapNhatActive" in _pg_klo and "contain: layout paint" in _pg_klo), True)
+check("Gọi món báo rõ khi kho 0 clip",
+      "Kho video chưa có clip — dán & bấm Lưu lên GitHub trong Xưởng video." in _pg_klo, True)
 _taq_json = json.load(open(os.path.join(_GOC_GAME, "docs/assets/klo/taq-mon-video.json"), encoding="utf-8"))
 check("taq-mon-video.json đúng 10 key + mảng rỗng",
       list(_taq_json), ["tra_sen", "banh_dau", "che_hat_sen", "ruou_nep_cam",
                         "goi_ngo_sen", "pho_ga", "ruou_bau_da", "nem_cong",
                         "kho_thuong", "kho_dac_biet"])
 check("taq-mon-video.json giá trị là mảng", all(isinstance(v, list) for v in _taq_json.values()), True)
+check("kho_thuong có đúng 4 YouTube Shorts",
+      _taq_json.get("kho_thuong"), [
+          "https://youtube.com/shorts/NB15qMPlTmk",
+          "https://youtube.com/shorts/SZ6bUe9E9VY",
+          "https://youtube.com/shorts/m8TPi9WA1g4",
+          "https://youtube.com/shorts/RjlkaxRrRYo",
+      ])
 check("KLO Đổ phường đủ 3 tab + xúc xắc chấm + cược",
       all(x in _pg_klo for x in ("🎲 Tài Xỉu", "🃏 Đoán Linh Thạch", "👑 Làm Nhà Cái",
                                  "Chọn cửa cược và bấm Lắc bát", "Tài (11–17 · 1:1)",
@@ -3177,6 +3189,8 @@ check("Xưởng video có 2 ô kho chung + đếm nền tảng",
       (_pv_klo.count("data-taq-kho="), all(x in _pv_klo for x in
        ("Kho thường (kho_thuong)", "Kho đặc biệt (kho_dac_biet)", "taqDemKho",
         "vt.tiktok.com", "Dailymotion", "Vimeo"))), (2, True))
+check("Xưởng video có nút Lưu kho clip lên GitHub + cảnh báo token",
+      all(x in _pv_klo for x in ("Lưu kho clip lên GitHub", "hdttl_gh_token", "taq-kho-tt")), True)
 check("Xưởng video có luật PURE TRANSPARENT BACKGROUND",
       "PURE TRANSPARENT BACKGROUND — isolated character cutout only, NO background scenery, "
       "NO room, NO border" in _pv_klo, True)

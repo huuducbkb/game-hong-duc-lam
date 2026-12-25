@@ -415,7 +415,9 @@ body{
   position: absolute; left: 10px;
   top: calc(112px + env(safe-area-inset-top));
   bottom: calc(var(--klo-thoai-cao, 152px) + env(safe-area-inset-bottom) + 52px);
-  width: 53%; z-index: 10; display: flex; flex-direction: column;
+  width: 53%; max-width: 53%; min-width: 0; box-sizing: border-box;
+  z-index: 10; display: flex; flex-direction: column;
+  contain: layout paint; transform: translateZ(0);
   border-radius: 18px; overflow: hidden;
   background: rgba(20,12,10,.52);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
@@ -441,7 +443,8 @@ body{
 }
 .taq-menu-list::-webkit-scrollbar { display: none; }
 .taq-dish {
-  display: flex; flex-direction: column; gap: 3px; width: 100%; text-align: left;
+  display: flex; flex-direction: column; gap: 3px; width: 100%; box-sizing: border-box;
+  min-height: 43px; text-align: left;
   padding: 7px 8px; border-radius: 11px; cursor: pointer;
   font-family: system-ui, -apple-system, sans-serif;
   background: rgba(32,18,15,.58); border: 1px solid rgba(255,215,160,.2); color: #f7efe2;
@@ -1970,7 +1973,7 @@ body.taq-vid-open { overflow: hidden; }
     </div>
     <div class="taq-menu-panel hidden" id="taqMenuPanel" aria-label="Gọi món Thanh Âm quán">
       <div class="taq-menu-head">
-        <span>🍵 Gọi món</span>
+        <span>🍽 Gọi món</span>
         <button class="taq-menu-close" id="taqMenuClose" type="button" aria-label="Đóng">×</button>
       </div>
       <div class="taq-menu-list" id="taqMenuList"></div>
@@ -5784,7 +5787,8 @@ const TAQ_MON = [
   { id: "nem_cong", icon: "🍗", name: "Nem Công Chả Phượng", price: 35, special: true, dacBiet: true, maxClips: 0, img: "../assets/klo/klo_npc_taq_mon_08.png", desc: "Món quý của yến tiệc đêm nay, bày biện cầu kỳ — đặc sản đắt khách nhất quán." }
 ];
 let taqMonMa = (TAQ_MON[0] || {}).id || "";
-let taqMenuDong = false;
+let taqMenuDong = true;
+let taqMenuDaVe = false;
 let taqMonVideos = null;
 let taqKhoThuong = [];
 let taqKhoDacBiet = [];
@@ -5859,6 +5863,7 @@ function taqNapVideo() {
       taqMonVideos = ds || {};
       taqKhoThuong = Array.isArray(ds.kho_thuong) ? ds.kho_thuong.filter(Boolean).map(String) : [];
       taqKhoDacBiet = Array.isArray(ds.kho_dac_biet) ? ds.kho_dac_biet.filter(Boolean).map(String) : [];
+      taqMenuDaVe = false;
       if (kloKhu === "thanh_am_quan") taqVe();
       return taqMonVideos;
     });
@@ -5899,10 +5904,24 @@ function taqVe() {
   const an = !thanh || taqMenuDong;
   if (panel) panel.classList.toggle("hidden", an);
   if (wrap) wrap.classList.toggle("hidden", an);
-  if (!thanh) return;
+  if (!thanh) { taqMenuDaVe = false; return; }
   const mon = taqMonHienTai();
-  if (list && !taqMenuDong) list.innerHTML = taqMenuHtml();
-  if (!taqMenuDong) taqDatNpc(mon);
+  if (!taqMenuDong) {
+    if (list && (!taqMenuDaVe || !list.children.length)) {
+      list.innerHTML = taqMenuHtml();
+      taqMenuDaVe = true;
+    }
+    taqDatNpc(mon);
+  } else {
+    taqMenuDaVe = false;
+  }
+}
+function taqCapNhatActive() {
+  const list = $("#taqMenuList");
+  if (!list) return;
+  [...list.querySelectorAll(".taq-dish")].forEach((b, i) => {
+    b.classList.toggle("active", (TAQ_MON[i] || {}).id === taqMonMa);
+  });
 }
 function taqMoMenu() {
   taqMenuDong = false;
@@ -5920,7 +5939,9 @@ function taqChonMon(ma) {
   taqMenuDong = false;
   kloAmPhat("goi_tra");
   kloNoiDung(mon.icon + " " + mon.name + " — " + mon.desc);
-  taqVe();
+  taqCapNhatActive();
+  taqDatNpc(mon);
+  taqMoVideo(mon);
 }
 function taqNguon(url) {
   const u = String(url || "").trim();
@@ -6002,7 +6023,10 @@ function taqMoVideo(mon) {
   const modal = $("#taqVidModal");
   if (!modal) return;
   const kq = taqDanhSachMon(mon);
-  if (!kq.ds.length) { kloNoiDung(mon.icon + " " + mon.name + " chưa có clip trong kho."); return; }
+  if (!kq.ds.length) {
+    kloNoiDung("Kho video chưa có clip — dán & bấm Lưu lên GitHub trong Xưởng video.");
+    return;
+  }
   taqVideoMon = mon;
   taqVideoListNow = kq.ds;
   taqVideoTong = kq.tong;
@@ -6205,7 +6229,7 @@ function kloThoaiNutHtml() {
   if (kloKhu === "thanh_am_quan") {
     return '<span class="klo-tag">♪ Tỳ bà</span>' +
       '<div class="klo-hang">' +
-      '<button class="klo-nut" type="button" onclick="taqMoMenu()">🍵 Gọi món</button>' +
+      '<button class="klo-nut" type="button" onclick="taqMoMenu()">🍽 Gọi món</button>' +
       '<button class="klo-nut" type="button" onclick="kloBam(\'thanh_am\',\'ca_mua\')">🎵 Ca múa</button>' +
       '<button class="klo-nut" type="button" onclick="kloBam(\'thanh_am\',\'thuong_hoa\')">🎁 Thưởng hoa</button>' +
       '</div>';
@@ -6301,7 +6325,7 @@ window.addEventListener("resize", kloDoCaoThoai);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(kloDoCaoThoai);
 function kloChonKhu(ma) {
   kloKhu = ma;
-  if (ma === "thanh_am_quan") taqMenuDong = false;
+  if (ma === "thanh_am_quan") { taqMenuDong = true; taqMenuDaVe = false; }
   kloSheetMo = false;
   kloKqHtml = "";
   const khu = kloKhuHienTai();
@@ -6637,6 +6661,8 @@ function ptAnMo() {
   kloNenKhu = "";
   kloAmNenHet = false;
   kloNapViTest();
+  taqMenuDong = true;
+  taqMenuDaVe = false;
   taqNapVideo();
   kloAmNapTruoc();
   $("#phanThuongAn").classList.remove("klo-an-ui");

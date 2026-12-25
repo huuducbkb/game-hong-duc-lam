@@ -6,6 +6,14 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-25 · Sửa 3 lỗi Thanh Âm quán + nạp 4 Shorts
+- Menu Gọi món mặc định đóng; chỉ mở bằng `🍽 Gọi món`; reset khi vào KLO/chuyển khu.
+- Khóa layout panel + không render lại list khi chọn món; bấm 1 món mở modal ngay.
+- `kho_thuong` có 4 YouTube Shorts: NB15qMPlTmk, SZ6bUe9E9VY, m8TPi9WA1g4, RjlkaxRrRYo.
+- Kho 0 clip báo rõ; Xưởng có nút `Lưu kho clip lên GitHub` + cảnh báo token `hdttl_gh_token`, giữ nháp.
+- Playwright 390×844 đạt; engine 360/0; API 724/0; prompt SACH.
+- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ commit/CI.
+
 ## 2026-12-25 · TikTok dọc + kho chung + maxClips theo giá
 - maxClips `5/10/15/20/30/40/50/0`; 4 món đặc biệt; nhãn `▶ X clip` / `▶ Toàn bộ kho`.
 - JSON thêm `kho_thuong`, `kho_dac_biet`; xáo trộn, ưu tiên chưa xem, localStorage `hdttl_taq_da_xem`, tự reset khi hết.
