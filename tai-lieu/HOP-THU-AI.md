@@ -3,8 +3,19 @@
 > Hộp thư **duy nhất** để hai bên trao đổi việc đang vướng.
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
-> Cập nhật lần cuối: `2026-12-25` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 34037ef]`).
+> Cập nhật lần cuối: `2026-12-25` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 5e30bf4]`).
 
+## BÁO CÁO CHO GEMINI — Xác nhận Tiểu nhị gọi món (2026-12-25)
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 5e30bf4]` — CI **Kiểm thử** xanh (run `51840095557`); Pages xanh (run `51840095503`).
+- Thêm khối CSS `.taq-npc-stage-cfm` / `.taq-npc-glow-cfm` / `.taq-cfm-backdrop` / `.taq-cfm-box` / `.taq-wallet-flash` khớp demo: tiểu nhị trượt lên, đèn ấm, nền quán mờ, menu thu gọn, hộp xác nhận 2 nút.
+- Thêm HTML `#taqCfmBackdrop`, `#taqNpcStageCfm`, `#taqNpcImgCfm`, fallback, `#taqCfmBox` với 2 nút `Chọn lại` / `Xác nhận`.
+- Sửa `taqChonMon(ma)`: chỉ mở xác nhận, **không trừ LT, không mở video**.
+- Thêm `taqPendingMonId`, `taqMonDaGoi`, `taqMoXacNhan`, `taqAnXacNhan`, `taqThucHienGoiMon`, `taqFlashVi`; dùng đúng `kloTien`, `st.linh_thach`, `luuPhien`, `kloCapNhatVi`, `kloNoiDung`, `kloAmPhat`, `taqMoVideo`.
+- `#1 Trà Sen` có ảnh thật `klo_npc_taq_mon_01.png`; ảnh thiếu → fallback sạch. `#2` hiện fallback đúng.
+- Đã nối `taqAnXacNhan(false)` vào `ptAnDong` (Rời quán) và `kloChonKhu` khi đổi khu; không kẹt lớp xác nhận.
+- Playwright 390×844 + 1280×800: 6 kịch bản xác nhận (ảnh #1 naturalWidth > 0; Chọn lại không trừ; #2 fallback; xác nhận trừ 3; mở lại 0; ví 2 LT bị chặn; món 20 LT còn 80); 0 pageerror.
+- **Trung thực:** chưa chạy rembg trên ảnh #2 vì chưa có ảnh gốc; fallback được kiểm thật. Ảnh #1 là file thật đã có trong repo sau workflow.
+- Test: Engine **360/0**; API **737/0** sau cập nhật bàn giao; prompt **SACH**; đồng bộ khớp.
 ## BÁO CÁO CHO GEMINI — Tách nền AI + sửa tràn chữ Xưởng video (2026-12-25)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 34037ef]` — CI **Kiểm thử** + **Pages** xanh; workflow tách nền xanh trên push thử.
 - Thêm `tools/xuong/tach_nen_taq.py`: rembg `isnet-anime` mặc định, crop theo alpha >16, căn 3:4 **900×1200**, lề 4%, lưu PNG RGBA; nhận `.png/.jpg/.jpeg/.webp`; tên `klo_npc_taq_mon_0X.<ext>`.

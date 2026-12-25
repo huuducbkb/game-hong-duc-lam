@@ -4,6 +4,12 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-23** (xưởng âm Khoái Lạc Oa + nối audio)
 
+## ✅ XONG 2026-12-25 — Xác nhận Tiểu nhị gọi món
+- [x] CSS/HTML/JS xác nhận khớp demo, ảnh #1 thật + fallback #2.
+- [x] Không trừ LT trước xác nhận; trừ đúng; mở lại 0 LT; chặn thiếu tiền.
+- [x] Playwright 390/1280 đủ 6 bước; Engine 360/0; API 737/0; prompt SACH; đồng bộ.
+- [x] **Đã push `5e30bf4`** — CI **Kiểm thử** xanh (run `51840095557`); Pages xanh (run `51840095503`); ghi 3 tài liệu.
+
 ## ✅ XONG 2026-12-25 — Tách nền AI + mobile Xưởng video
 - [x] Script rembg 900×1200 + workflow tách nền + inbox.
 - [x] 8 slot nhận `.jpg/.webp/.png`, upload inbox, checkbox PNG đã tách.

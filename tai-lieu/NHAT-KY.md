@@ -6,6 +6,14 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-25 · Xác nhận Tiểu nhị gọi món
+- Thêm giao diện xác nhận tiểu nhị khớp demo (sân khấu ảnh, đèn ấm, backdrop mờ, menu thu gọn, hộp 2 nút, nhấp nháy ví).
+- `taqChonMon` chỉ mở xác nhận; trừ LT và mở video chỉ sau `Xác nhận`.
+- `Chọn lại` giữ ví và mở menu; `Xem lại (0 LT)` không trừ lần 2; thiếu tiền bị chặn.
+- Playwright 390/1280 đủ 6 kịch bản, ảnh #1 naturalWidth > 0, #2 fallback, 0 pageerror.
+- Engine 360/0; API 737/0; prompt SACH; đồng bộ khớp.
+- **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 5e30bf4]` — CI **Kiểm thử** xanh (run `51840095557`); Pages xanh (run `51840095503`).
+
 ## 2026-12-25 · Tách nền AI + sửa tràn chữ Xưởng video
 - Thêm script rembg `tools/xuong/tach_nen_taq.py`, workflow `tach-nen-taq.yml`, inbox `.gitkeep`.
 - 8 slot Gọi món nhận `.jpg/.webp/.png`, upload gốc vào inbox, workflow sinh PNG 900×1200; checkbox PNG đã tách đưa thẳng.
