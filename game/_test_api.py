@@ -3248,12 +3248,10 @@ check("Xưởng video: 8 slot Gọi món nhận nhiều ảnh + album + 1 cột 
        os.path.exists(os.path.join(_GOC_GAME, "tools/xuong/kiem_tach_nen_taq.py")),
        os.path.exists(os.path.join(_GOC_GAME, "docs/assets/klo/taq-mon-anh.json"))),
       (True, True, True, True, True))
-check("Album ảnh tiểu nhị đúng 8 key + chỉ file thật",
+_taq_album_mod = _nap_tool("taq_album_test", "xuong/taq_album.py")
+check("Album ảnh tiểu nhị đúng 8 key + khớp file thật trên đĩa",
       json.load(open(os.path.join(_GOC_GAME, "docs/assets/klo/taq-mon-anh.json"), encoding="utf-8")),
-      {"tra_sen": ["klo_npc_taq_mon_01.png"],
-       "banh_dau": [], "che_hat_sen": [], "ruou_nep_cam": [],
-       "goi_ngo_sen": ["klo_npc_taq_mon_05.png"], "pho_ga": [],
-       "ruou_bau_da": [], "nem_cong": []})
+      _taq_album_mod.manifest_tu_thu_muc(os.path.join(_GOC_GAME, "docs/assets/klo")))
 check("Xưởng video có luật PURE TRANSPARENT BACKGROUND",
       "PURE TRANSPARENT BACKGROUND — isolated character cutout only, NO background scenery, "
       "NO room, NO border" in _pv_klo, True)

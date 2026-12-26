@@ -11,6 +11,7 @@
 - Game `docs/game/play.html`: tải manifest 1 lần khi mở quán; bốc **chỉ** album của đúng món; 1 ảnh hiện ảnh đó; >=2 ảnh dùng `hdttl_taq_anh_da_xem` riêng từng món, hết album thì reset và tránh tấm vừa hiện; album rỗng fallback ảnh cũ.
 - Xưởng video: mỗi món có input `multiple`, đặt tên nối tiếp từ số lớn nhất (`_02`, `_03`…), dải thumbnail + `X ảnh` + nút `✕`; tick PNG alpha up thẳng, bỏ tick đưa ảnh gốc vào inbox; cập nhật manifest sau khi up/xoá.
 - Workflow `tach-nen-taq`: giữ hậu tố biến thể khi xuất PNG, xử lý `klo_npc_taq_mon_0[1-8]_*.png`, ghi lại manifest và commit cả manifest.
+- API check manifest đọc động từ đĩa nên không chặn khi up thêm biến thể hợp lệ.
 - Test: Playwright 390×844/1280×800 giả lập `tra_sen` 3 ảnh — 9 lượt chỉ bốc 3 ảnh của `tra_sen`, không lặp ngay, không lẫn món; #2 rỗng fallback; Xưởng multi-upload + manifest + xoá; 0 pageerror. Engine **360/0**; API **739/0** sau cập nhật bàn giao; prompt **SACH**; đồng bộ khớp; unit tách nền OK.
 - **Trung thực:** chưa chạy rembg trên ảnh biến thể mới vì chưa có ảnh gốc biến thể; đã test quy ước tên + workflow logic. Ảnh `01` và `05` là file thật.
 - Không xoá file nào; giữ 6 link bảo vệ, `KLO_TEST_WALLET`, 85 video thường / 3 Shorts, HUD 52px, Media Session.

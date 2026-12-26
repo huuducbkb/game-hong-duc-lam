@@ -11,6 +11,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - Game bốc ảnh theo album từng món, local key `hdttl_taq_anh_da_xem`, reset khi hết, fallback khi rỗng.
 - Xưởng multi-upload, thumbnail, đếm `X ảnh`, xoá `✕`, tên nối tiếp `_02`…, cập nhật manifest.
 - Workflow tách nền giữ biến thể + đồng bộ manifest.
+- API manifest check đọc động từ đĩa.
 - Playwright 390/1280: 3 ảnh tra_sen không lặp/không lẫn; 0 pageerror; Engine 360/0; API 739/0; prompt SACH; đồng bộ.
 - **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH a01df4c]`; Kiểm thử `51969709130` xanh, Pages `51969709126` xanh.
 
