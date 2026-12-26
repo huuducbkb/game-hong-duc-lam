@@ -1,6 +1,8 @@
 # BẢNG TRẠNG THÁI DỰ ÁN — HỒNG ĐỨC TU TIÊN LỘ
 
 > **Một nơi duy nhất** để **sếp**, **Gemini**, và **OpenHands** nhìn vào là biết ngay việc gì xong, việc gì đang dở, AI nào đang chạy ở đâu.
+- Chốt bàn giao album: code `a01df4c`, test manifest động `40e2e74`, HEAD tài liệu `8856fc3`.
+
 > Cập nhật lần cuối: `2026-12-26` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH a01df4c]`).
 
 | Mã việc | Nội dung công việc | Phụ trách | Trạng thái | Nơi chạy / Ghi chú |

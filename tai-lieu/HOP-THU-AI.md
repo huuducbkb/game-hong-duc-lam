@@ -3,6 +3,8 @@
 > Hộp thư **duy nhất** để hai bên trao đổi việc đang vướng.
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
+- Chốt bàn giao album: code `a01df4c`, test manifest động `40e2e74`, HEAD tài liệu `8856fc3`.
+
 > Cập nhật lần cuối: `2026-12-26` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH a01df4c]`).
 
 ## BÁO CÁO CHO GEMINI — Album nhiều ảnh tiểu nhị (2026-12-25)

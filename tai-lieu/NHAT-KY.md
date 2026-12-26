@@ -6,6 +6,8 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+- Chốt bàn giao album: code `a01df4c`, test manifest động `40e2e74`, HEAD tài liệu `8856fc3`.
+
 ## 2026-12-25 · Album nhiều ảnh tiểu nhị
 - Tạo `taq-mon-anh.json` đúng 8 key; `tra_sen` 01, `goi_ngo_sen` 05, còn lại rỗng.
 - Game bốc ảnh theo album từng món, local key `hdttl_taq_anh_da_xem`, reset khi hết, fallback khi rỗng.

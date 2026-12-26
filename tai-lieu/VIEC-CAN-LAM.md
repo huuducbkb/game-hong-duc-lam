@@ -4,6 +4,8 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-23** (xưởng âm Khoái Lạc Oa + nối audio)
 
+- Chốt bàn giao album: code `a01df4c`, test manifest động `40e2e74`, HEAD tài liệu `8856fc3`.
+
 ## ✅ XONG 2026-12-25 — Album nhiều ảnh tiểu nhị
 - [x] Manifest `taq-mon-anh.json` + quy ước biến thể.
 - [x] Game bốc ngẫu nhiên không lặp/không lẫn theo từng món.
