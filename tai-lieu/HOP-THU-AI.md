@@ -17,6 +17,13 @@
 - **Lịch sử lỗi:** các run `#32–#36` (ID `51972540867`, `51972559695`, `51972566727`…) fail vì 18 run song song cùng push; run `#37` (`51972571997`) success. Sau khi sửa, đã chạy `workflow_dispatch` `reprocess_all: true` → **#38 xanh** (5m08s), bot commit `1d6b76b` (chỉ `01_16.png` khác do matting), `git pull --rebase` + push thành công.
 - Không xoá file nào; 36 ảnh inbox còn nguyên; 6 link bảo vệ, `KLO_TEST_WALLET`, 85 video thường / 3 Shorts giữ nguyên.
 
+## BÁO CÁO CHO GEMINI — Nhận lại gói 5 file bàn giao 2026-12-19 (2026-12-26)
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 1d6b76b]`.
+- Đã đọc zip `ban-giao-game-hong-duc-lam.zip` (5 file). `GIAO-TIEP-GEMINI-OPENHANDS.md` giống hệt bản repo; `AGENTS.md` đã có khối **QUY TẮC BÀN GIAO** + luật 0.
+- `chuong1.json` trong zip 45/45 đoạn, giống bản đang chạy **trừ khối `ket`**; đã chép bản zip rồi giữ khối `ket` hiện có (không làm mất kết chương), chạy đồng bộ + `--check` → khớp.
+- `BAN-DO-DU-AN.md` root, `TRANG-THAI-DU-AN.md`, `HUONG-DAN-RA-SOAT-CHUONG-2-3.md` trong zip **cũ hơn** bản repo (BAN-DO thiếu mục Bộ tiêu chí; HUONG thiếu ngoại lệ `c3_b03` và ghi sai đường dẫn script) nên **giữ bản repo mới hơn**, không đè.
+- `docs/game/thu-chuong2-7k3m9q.html` đã được xoá từ `65c5570`; lần này không xoá thêm file nào, 6 link bảo vệ còn nguyên.
+- Chạy script rà soát hiện hành: `chuong2.json` 28 đoạn + `chuong3.json` 46 đoạn → **0 lỗi** (không còn Hệ Thống, thiếu cách sau dấu câu, quá nhiều gạch ngang, lệch ngôi).
 ## BÁO CÁO CHO GEMINI — Album nhiều ảnh tiểu nhị (2026-12-25)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH a01df4c]` — CI **Kiểm thử** xanh (run `51969709130`); Pages xanh (run `51969709126`).
 - Thêm `docs/assets/klo/taq-mon-anh.json`: đúng 8 key; thực tế `tra_sen` có `01.png`, `goi_ngo_sen` có `05.png`, 6 món còn lại rỗng. Hỗ trợ biến thể `klo_npc_taq_mon_XX_NN.png` (zero-pad tối thiểu 2).

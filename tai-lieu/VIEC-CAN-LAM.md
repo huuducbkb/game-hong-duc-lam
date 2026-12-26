@@ -5,6 +5,13 @@
 > Cập nhật lần cuối: **2026-12-23** (xưởng âm Khoái Lạc Oa + nối audio)
 
 
+## ✅ XONG 2026-12-26 — Nhận lại gói 5 file bàn giao 2026-12-19
+- [x] Đọc zip; `GIAO` giống hệt, `AGENTS` đã có quy tắc.
+- [x] `chuong1` 45/45, giữ khối `ket`, đồng bộ + `--check` khớp.
+- [x] Giữ `BAN-DO`/`TRANG`/`HUONG` bản repo mới hơn; không đè bản cũ.
+- [x] Trang test đã xoá từ `65c5570`; không xoá thêm file, 6 link còn.
+- [x] Rà soát Ch.2 28 đoạn + Ch.3 46 đoạn: 0 lỗi.
+
 ## ✅ XONG 2026-12-26 — Tách nền TAQ: chống chạy chồng + chất lượng viền
 - [x] Workflow `concurrency` gom run, `git pull --rebase`, dispatch `reprocess_all`.
 - [x] `isnet-general-use` mặc định, `birefnet-general`/auto fallback; alpha matting 240/10/8 + fallback.

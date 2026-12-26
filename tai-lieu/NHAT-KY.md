@@ -7,6 +7,12 @@ Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · vi�
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
 
+## 2026-12-26 · Nhận lại gói 5 file bàn giao 2026-12-19
+- Zip `ban-giao-game-hong-duc-lam.zip`: `GIAO` giống hệt; `chuong1` 45/45 giống bản chạy trừ `ket` → giữ `ket`, đồng bộ khớp.
+- `BAN-DO`/`TRANG`/`HUONG` zip cũ hơn bản repo nên giữ bản mới; `AGENTS` đã có quy tắc; trang test đã xoá từ `65c5570`.
+- Rà soát Ch.2 28 đoạn + Ch.3 46 đoạn: **0 lỗi**.
+- **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 1d6b76b]`.
+
 ## 2026-12-26 · Tách nền TAQ: chống chạy chồng + khử viền tối
 - Workflow thêm concurrency gom run, `git pull --rebase` trước push, dispatch `reprocess_all`.
 - Script: `isnet-general-use` mặc định, `birefnet-general`/auto fallback, alpha matting 240/10/8, lỗi matting fallback; `lam_sach_vien` alpha <18 + lan màu foreground.
