@@ -10,6 +10,7 @@
 - [x] Xưởng multi-upload, thumbnail, đếm ảnh, xoá, nối tiếp tên + manifest.
 - [x] Workflow giữ biến thể + đồng bộ manifest.
 - [x] Playwright 390/1280, Engine 360/0, API 739/0, prompt SACH, đồng bộ.
+- [x] API manifest đối chiếu động với file thật.
 - [x] Push `main` `a01df4c`; Kiểm thử `51969709130` xanh, Pages `51969709126` xanh.
 
 ## ✅ XONG 2026-12-25 — Xác nhận Tiểu nhị gọi món
