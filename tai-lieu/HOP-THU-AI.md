@@ -3,9 +3,19 @@
 > Hộp thư **duy nhất** để hai bên trao đổi việc đang vướng.
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
-- Chốt bàn giao album: code `a01df4c`, test manifest động `40e2e74`, HEAD tài liệu `8856fc3`.
 
-> Cập nhật lần cuối: `2026-12-26` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH a01df4c]`).
+> Cập nhật lần cuối: `2026-12-26` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+
+## BÁO CÁO CHO GEMINI — Tách nền TAQ: chống chạy chồng + chất lượng viền (2026-12-26)
+**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — đang chờ commit/CI/Pages/workflow.
+- **Workflow `tach-nen-taq.yml`:** thêm `concurrency: group: tach-nen-taq, cancel-in-progress: true`; `git pull --rebase origin main` trước `git push`; `workflow_dispatch` có `model` + `reprocess_all` (boolean), timeout 30 phút, checkout `fetch-depth: 0`. Úp 18 ảnh liên tiếp chỉ còn 1 run cuối; run cũ bị huỷ, không còn 18 run tranh push.
+- **Chất lượng tách nền:** `tools/xuong/tach_nen_taq.py` mặc định `isnet-general-use`; hỗ trợ `birefnet-general` / `auto` (fallback isnet). Bật `alpha_matting=True` với `foreground=240`, `background=10`, `erode=8`; lỗi matting tự fallback không matting. Thêm `lam_sach_vien`: alpha `<18` → 0 (trước và sau resize), lan màu foreground vào vùng semi-trong suốt để khử ám nền tối, rồi mới crop/căn 3:4 `900×1200`.
+- **Đã chạy lại thật 36/36 ảnh** trong `xuong-inbox/taq-mon/` bằng `isnet-general-use` + matting; giữ nguyên 17 `tra_sen` + 19 `goi_ngo_sen`, không xoá ảnh gốc. Manifest vẫn 17/19.
+- **Đo 05 trước/sau:** pixel semi-trong suốt bị tối (`alpha 1..234`, RGB mean <80) **31.094 → 5.769** (giảm ~81%); alpha nhỏ nhất **1 → 18**; ảnh vẫn `900×1200`; viền lông/tay sạch hơn rõ.
+- **Xưởng video:** sau khi úp ảnh gốc, báo đúng: *“Đã up xong lên inbox — bot GitHub Actions đang tách nền (khoảng 1–3 phút), bấm Kiểm tra lại sau khi bot chạy xong.”*
+- **Kiểm chứng:** Engine **360/0**; API **742/0** (thêm check workflow/matting/ghi chú); Playwright 390×844/1280×800 xác nhận Xưởng **tra_sen 17 ảnh**, **goi_ngo_sen 19 ảnh**, multi-upload nối tiếp `_18/_19`, ảnh gốc `_20.webp`, xoá còn 18, 0 pageerror; unit `tach_nen` + đồng bộ chương OK; YAML parse OK.
+- **Lịch sử lỗi:** các run `#32–#36` (ID `51972540867`, `51972559695`, `51972566727`…) fail vì 18 run song song cùng push; run `#37` (`51972571997`) success. Sau khi sửa, sẽ chạy `workflow_dispatch` `reprocess_all: true` để xác nhận.
+- Không xoá file nào; 36 ảnh inbox còn nguyên; 6 link bảo vệ, `KLO_TEST_WALLET`, 85 video thường / 3 Shorts giữ nguyên.
 
 ## BÁO CÁO CHO GEMINI — Album nhiều ảnh tiểu nhị (2026-12-25)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH a01df4c]` — CI **Kiểm thử** xanh (run `51969709130`); Pages xanh (run `51969709126`).

@@ -219,9 +219,10 @@ def kiem_xuong(browser, rong, cao):
     assert page.locator('#phan-goi-mon [data-klo-alpha]').count() == 8
     assert page.locator('#phan-goi-mon input[multiple]').count() == 8
     assert page.locator('#phan-goi-mon [data-taq-album]').count() == 8
-    assert page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-thumb]').count() == 1
-    assert page.locator('#phan-goi-mon [data-taq-album="goi_ngo_sen"] [data-taq-album-thumb]').count() == 1
+    assert page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-thumb]').count() == 17
+    assert page.locator('#phan-goi-mon [data-taq-album="goi_ngo_sen"] [data-taq-album-thumb]').count() == 19
     assert page.locator('#phan-goi-mon [data-taq-album="banh_dau"] [data-taq-album-thumb]').count() == 0
+    assert page.locator('#phan-goi-mon [data-taq-album-thumb]').count() == 36
     assert "Úp nhiều ảnh (album)" in page.locator("#phan-goi-mon .klo-up-nut").first.inner_text()
     assert "Chọn nhiều tấm cùng lúc" in page.locator("#phan-goi-mon .klo-up .klo-note").first.inner_text()
     cot = page.locator("#phan-goi-mon .klo-npc-grid").evaluate(
@@ -264,13 +265,13 @@ def kiem_xuong(browser, rong, cao):
             for tmp in tmp_files:
                 os.unlink(tmp)
         assert len(gui) >= 3, gui
-        assert any("/contents/docs/assets/klo/klo_npc_taq_mon_01_02.png" in u for u in gui), gui
-        assert any("/contents/docs/assets/klo/klo_npc_taq_mon_01_03.png" in u for u in gui), gui
+        assert any("/contents/docs/assets/klo/klo_npc_taq_mon_01_18.png" in u for u in gui), gui
+        assert any("/contents/docs/assets/klo/klo_npc_taq_mon_01_19.png" in u for u in gui), gui
         assert any("/contents/docs/assets/klo/taq-mon-anh.json" in u for u in gui), gui
-        assert "3 ảnh" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-count]').inner_text()
+        assert "19 ảnh" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-count]').inner_text()
         assert "giữ alpha" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-tt]').inner_text()
 
-        # Ảnh gốc không tick alpha: vào inbox, tên nối tiếp _04.webp.
+        # Ảnh gốc không tick alpha: vào inbox, tên nối tiếp _20.webp.
         fd, tmp = tempfile.mkstemp(suffix=".webp")
         os.close(fd)
         with open(tmp, "wb") as f:
@@ -281,13 +282,14 @@ def kiem_xuong(browser, rong, cao):
             page.wait_for_timeout(700)
         finally:
             os.unlink(tmp)
-        assert any("/contents/xuong-inbox/taq-mon/klo_npc_taq_mon_01_04.webp" in u for u in gui), gui
+        assert any("/contents/xuong-inbox/taq-mon/klo_npc_taq_mon_01_20.webp" in u for u in gui), gui
+        assert "Đã up xong lên inbox — bot GitHub Actions đang tách nền (khoảng 1–3 phút), bấm Kiểm tra lại sau khi bot chạy xong." in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-tt]').inner_text()
 
         page.once("dialog", lambda d: d.accept())
         page.locator('#phan-goi-mon [data-taq-album="tra_sen"] .taq-album-xoa').first.click()
         page.wait_for_timeout(600)
         assert any("klo_npc_taq_mon_01.png" in u for u in xoa), xoa
-        assert "2 ảnh" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-count]').inner_text()
+        assert "18 ảnh" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-count]').inner_text()
         assert any("/contents/docs/assets/klo/taq-mon-anh.json" in u for u in gui[-2:]), gui
     assert not loi, loi
     page.close()

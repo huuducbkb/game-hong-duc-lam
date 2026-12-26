@@ -1578,8 +1578,8 @@ async function taqAlbumUp(hop, files){
     if(direct){
       taqAlbumTt(ma,'<span class="ok">✅ Đã up '+daUp+' PNG, giữ alpha. Manifest đã cập nhật.</span>');
     }else{
-      taqAlbumTt(ma,'<span class="ok">✅ Đã đưa '+daUp+' ảnh gốc lên xuong-inbox/taq-mon.</span> '
-        +'<span class="muted">GitHub Actions đang tách nền &amp; cập nhật album sau ~1–2 phút.</span>');
+      taqAlbumTt(ma,'<span class="ok">✅ Đã up xong lên inbox — bot GitHub Actions đang tách nền '
+        +'(khoảng 1–3 phút), bấm Kiểm tra lại sau khi bot chạy xong.</span>');
     }
   }catch(e){
     kloThanh(hop,0);

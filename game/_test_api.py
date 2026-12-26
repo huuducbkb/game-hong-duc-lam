@@ -3249,6 +3249,21 @@ check("Xưởng video: 8 slot Gọi món nhận nhiều ảnh + album + 1 cột 
        os.path.exists(os.path.join(_GOC_GAME, "docs/assets/klo/taq-mon-anh.json"))),
       (True, True, True, True, True))
 _taq_album_mod = _nap_tool("taq_album_test", "xuong/taq_album.py")
+_wf_taq = open(os.path.join(_GOC_GAME, ".github/workflows/tach-nen-taq.yml"), encoding="utf-8").read()
+_script_taq = open(os.path.join(_GOC_GAME, "tools/xuong/tach_nen_taq.py"), encoding="utf-8").read()
+check("Tách nền TAQ: concurrency gom run + rebase trước push + reprocess_all",
+      all(x in _wf_taq for x in ("concurrency:", "group: tach-nen-taq",
+                                 "cancel-in-progress: true", "git pull --rebase origin main",
+                                 "reprocess_all", "workflow_dispatch")), True)
+check("Tách nền TAQ: model isnet-general-use + alpha matting + làm sạch viền",
+      all(x in _script_taq for x in ("isnet-general-use", "alpha_matting=True",
+                                     "alpha_matting_foreground_threshold=240",
+                                     "alpha_matting_background_threshold=10",
+                                     "alpha_matting_erode_size=8", "ALPHA_SACH = 18",
+                                     "lam_sach_vien", "--reprocess-all")), True)
+check("Xưởng báo đúng ghi chú bot tách nền 1–3 phút",
+      all(x in _pv_klo for x in ("Đã up xong lên inbox — bot GitHub Actions đang tách nền",
+                                 "(khoảng 1–3 phút), bấm Kiểm tra lại sau khi bot chạy xong.")), True)
 check("Album ảnh tiểu nhị đúng 8 key + khớp file thật trên đĩa",
       json.load(open(os.path.join(_GOC_GAME, "docs/assets/klo/taq-mon-anh.json"), encoding="utf-8")),
       _taq_album_mod.manifest_tu_thu_muc(os.path.join(_GOC_GAME, "docs/assets/klo")))

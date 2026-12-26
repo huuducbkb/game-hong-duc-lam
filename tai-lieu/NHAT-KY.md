@@ -6,7 +6,13 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
-- Chốt bàn giao album: code `a01df4c`, test manifest động `40e2e74`, HEAD tài liệu `8856fc3`.
+
+## 2026-12-26 · Tách nền TAQ: chống chạy chồng + khử viền tối
+- Workflow thêm concurrency gom run, `git pull --rebase` trước push, dispatch `reprocess_all`.
+- Script: `isnet-general-use` mặc định, `birefnet-general`/auto fallback, alpha matting 240/10/8, lỗi matting fallback; `lam_sach_vien` alpha <18 + lan màu foreground.
+- Chạy lại 36/36 ảnh; manifest 17/19; 05: semi-tối 31.094 → 5.769, alpha min 1 → 18; 900×1200.
+- Xưởng báo đúng ghi chú bot 1–3 phút; Playwright 17/19 + 0 pageerror; Engine 360/0; API 742/0; unit + đồng bộ OK.
+- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]`.
 
 ## 2026-12-25 · Album nhiều ảnh tiểu nhị
 - Tạo `taq-mon-anh.json` đúng 8 key; `tra_sen` 01, `goi_ngo_sen` 05, còn lại rỗng.

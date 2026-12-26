@@ -4,13 +4,22 @@ on:
   workflow_dispatch:
     inputs:
       model:
-        description: "Model rembg (isnet-anime cho nhân vật vẽ, u2net cho món ăn/ảnh thật)"
+        description: "Model rembg: isnet-general-use (mặc định), birefnet-general (chậm hơn), hoặc auto"
         required: false
-        default: "isnet-anime"
+        default: "isnet-general-use"
+      reprocess_all:
+        description: "Tách nền lại toàn bộ ảnh đã có PNG đích"
+        type: boolean
+        required: false
+        default: false
   push:
     branches: [main]
     paths:
       - "xuong-inbox/taq-mon/**"
+
+concurrency:
+  group: tach-nen-taq
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -18,15 +27,24 @@ permissions:
 jobs:
   tach-nen:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     if: ${{ !contains(github.event.head_commit.message || '', '[skip tach-nen]') }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install "rembg[cpu]" pillow onnxruntime
-      - run: python3 tools/xuong/tach_nen_taq.py --model "${{ github.event.inputs.model || 'isnet-anime' }}"
+      - run: pip install "rembg[cpu]" pillow numpy onnxruntime
+      - name: Tách nền AI + căn 3:4
+        env:
+          TAQ_MODEL: ${{ github.event.inputs.model || 'isnet-general-use' }}
+          TAQ_REPROCESS: ${{ github.event.inputs.reprocess_all || 'false' }}
+        run: |
+          args=()
+          if [ "$TAQ_REPROCESS" = "true" ]; then args+=(--reprocess-all); fi
+          python3 tools/xuong/tach_nen_taq.py --model "$TAQ_MODEL" "${args[@]}"
       - name: Commit PNG đã tách nền nếu có thay đổi
         run: |
           git add docs/assets/klo/klo_npc_taq_mon_*.png docs/assets/klo/taq-mon-anh.json 2>/dev/null || true
@@ -34,4 +52,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Tự tách nền & căn 3:4 ảnh Thanh Âm quán [skip tach-nen]"
+          git pull --rebase origin main
           git push

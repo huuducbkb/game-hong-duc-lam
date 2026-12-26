@@ -35,6 +35,21 @@ def main() -> int:
     assert TA.so_lon_nhat(["klo_npc_taq_mon_01.png", "klo_npc_taq_mon_01_02.png",
                            "klo_npc_taq_mon_01_20.png"]) == 20
 
+    # Viền semi-trong suốt bị ám tối phải được thay bằng màu foreground gần nhất.
+    import numpy as np
+    fringe = np.zeros((80, 80, 4), dtype=np.uint8)
+    fringe[20:60, 20:60] = (240, 220, 200, 255)
+    fringe[16:20, 20:60] = (18, 18, 18, 100)
+    fringe[60:64, 20:60] = (18, 18, 18, 100)
+    fringe[20:60, 16:20] = (18, 18, 18, 100)
+    fringe[20:60, 60:64] = (18, 18, 18, 100)
+    fringe[0:8, 0:8, 3] = 5
+    sach = mod.lam_sach_vien(Image.fromarray(fringe, "RGBA"))
+    a = np.array(sach)[..., 3]
+    assert a[0:8, 0:8].max() == 0, "alpha rác < 18 phải về 0"
+    vien = np.array(sach)[16:64, 16:64][:, :, :3]
+    assert vien.mean() > 120, "viền tối phải được khử ám màu"
+
     img = Image.new("RGBA", (400, 300), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
     draw.ellipse((80, 30, 320, 270), fill=(200, 120, 80, 255))

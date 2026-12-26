@@ -4,7 +4,14 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-23** (xưởng âm Khoái Lạc Oa + nối audio)
 
-- Chốt bàn giao album: code `a01df4c`, test manifest động `40e2e74`, HEAD tài liệu `8856fc3`.
+
+## ✅ XONG 2026-12-26 — Tách nền TAQ: chống chạy chồng + chất lượng viền
+- [x] Workflow `concurrency` gom run, `git pull --rebase`, dispatch `reprocess_all`.
+- [x] `isnet-general-use` mặc định, `birefnet-general`/auto fallback; alpha matting 240/10/8 + fallback.
+- [x] Khử viền alpha <18, lan màu foreground, giữ 3:4 900×1200 + biến thể + manifest.
+- [x] Chạy lại 36/36; 05 semi-tối 31.094 → 5.769; manifest 17/19.
+- [x] Xưởng ghi chú bot 1–3 phút; Playwright 17/19 + 0 pageerror; Engine 360/0; API 742/0.
+- [ ] Push `main` + xác nhận `tach-nen-taq`/CI/Pages.
 
 ## ✅ XONG 2026-12-25 — Album nhiều ảnh tiểu nhị
 - [x] Manifest `taq-mon-anh.json` + quy ước biến thể.
