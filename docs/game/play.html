@@ -5895,6 +5895,7 @@ let kloLichSu = [];
 // Cờ test: bật ví 10.000 linh thạch + 200 Hồng Đức Nguyên Bảo cho sếp kiểm tra.
 const KLO_TEST_WALLET = true;
 const TAQ_VIDEO_JSON = "assets/klo/taq-mon-video.json";
+const TAQ_ANH_JSON = "assets/klo/taq-mon-anh.json";
 const TAQ_MON = [
   { id: "tra_sen", icon: "🍵", name: "Trà Sen Tây Hồ", price: 2, special: false, dacBiet: false, maxClips: 5, img: "../assets/klo/klo_npc_taq_mon_01.png", desc: "Ướp hương sen sớm trong sương, uống một ngụm thanh mát tận tâm can ạ." },
   { id: "banh_dau", icon: "🥮", name: "Bánh Đậu Xanh", price: 3, special: false, dacBiet: false, maxClips: 10, img: "../assets/klo/klo_npc_taq_mon_02.png", desc: "Nhuyễn mịn tan ngay đầu lưỡi, dùng cùng trà sen nóng thì đúng bài." },
@@ -5911,6 +5912,9 @@ let taqMenuDaVe = false;
 let taqPendingMonId = null;
 let taqMonDaGoi = null;
 let taqMonVideos = null;
+let taqMonAnh = null;
+let taqMonAnhHen = null;
+const TAQ_ANH_DA_XEM = "hdttl_taq_anh_da_xem";
 let taqKhoThuong = [];
 let taqKhoDacBiet = [];
 let taqVideoHen = null;
@@ -6066,12 +6070,65 @@ function taqDongMenu() {
   taqMenuDong = true;
   taqVe();
 }
+function taqDocAnhDaXem() {
+  try {
+    const o = JSON.parse(localStorage.getItem(TAQ_ANH_DA_XEM) || "{}");
+    return o && typeof o === "object" && !Array.isArray(o) ? o : {};
+  } catch (e) { return {}; }
+}
+
+function taqLuuAnhDaXem(o) {
+  try { localStorage.setItem(TAQ_ANH_DA_XEM, JSON.stringify(o)); } catch (e) {}
+}
+
+function taqAlbumCuaMon(mon) {
+  if (!mon || !taqMonAnh) return [];
+  const ds = taqMonAnh[mon.id];
+  if (!Array.isArray(ds)) return [];
+  return ds.map(x => String(x || "").split("/").pop()).filter(Boolean);
+}
+
+function taqBocAnhMon(mon) {
+  const album = taqAlbumCuaMon(mon);
+  if (!album.length) return "";
+  if (album.length === 1) return "../assets/klo/" + album[0];
+
+  const kho = taqDocAnhDaXem();
+  let daXem = Array.isArray(kho[mon.id]) ? kho[mon.id].filter(x => album.indexOf(x) >= 0) : [];
+  let chua = album.filter(x => daXem.indexOf(x) < 0);
+  if (!chua.length) {
+    const vuaRoi = daXem.length ? daXem[daXem.length - 1] : "";
+    daXem = [];
+    chua = album.filter(x => x !== vuaRoi);
+    if (!chua.length) chua = album.slice();
+  }
+  const chon = chua[Math.floor(Math.random() * chua.length)];
+  daXem.push(chon);
+  kho[mon.id] = daXem;
+  taqLuuAnhDaXem(kho);
+  return "../assets/klo/" + chon;
+}
+
 function taqDuongDanAnhMon(mon) {
   if (!mon) return "";
+  const chon = taqBocAnhMon(mon);
+  if (chon) return chon;
   if (mon.img) return mon.img;
   const idx = TAQ_MON.findIndex(m => m.id === mon.id);
   if (idx < 0) return "";
   return "../assets/klo/klo_npc_taq_mon_" + String(idx + 1).padStart(2, "0") + ".png";
+}
+
+function taqNapAnh() {
+  if (taqMonAnhHen) return taqMonAnhHen;
+  taqMonAnhHen = fetch(kloDuong(TAQ_ANH_JSON), { cache: "no-store" })
+    .then(r => r.ok ? r.json() : {})
+    .catch(() => ({}))
+    .then(ds => {
+      taqMonAnh = ds && typeof ds === "object" ? ds : {};
+      return taqMonAnh;
+    });
+  return taqMonAnhHen;
 }
 
 function taqClipLabel(mon) {
@@ -6971,6 +7028,7 @@ function ptAnMo() {
   taqMenuDong = true;
   taqMenuDaVe = false;
   taqNapVideo();
+  taqNapAnh();
   kloAmNapTruoc();
   $("#phanThuongAn").classList.remove("klo-an-ui");
   $("#phanThuongAn").classList.add("on");

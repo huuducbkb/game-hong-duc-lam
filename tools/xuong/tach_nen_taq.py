@@ -2,10 +2,14 @@
 """Tự tách nền AI (rembg) + cắt viền + căn tỉ lệ 3:4 (900x1200) cho ảnh Thanh Âm quán."""
 import argparse
 import re
+import sys
 from io import BytesIO
 from pathlib import Path
 from PIL import Image
 from rembg import new_session, remove
+
+sys.path.insert(0, str(Path(__file__).parent))
+import taq_album as TA  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 INBOX_DIR = ROOT / "xuong-inbox/taq-mon"
@@ -42,10 +46,15 @@ def can_ti_le_3_4(img: Image.Image) -> Image.Image:
 
 
 def tim_slot(name: str) -> str | None:
-    m = re.search(r"(?:mon_)?0?([1-8])(?:\D|$)", name, re.I)
-    if not m:
+    slot, _ = TA.tach_ten(name)
+    return slot
+
+
+def ten_dich(name: str) -> str | None:
+    slot, so = TA.tach_ten(name)
+    if not slot:
         return None
-    return f"{int(m.group(1)):02d}"
+    return TA.ten_cho(slot, so, ".png")
 
 
 def main() -> int:
@@ -71,19 +80,20 @@ def main() -> int:
     da_xu_ly = 0
 
     for f in files:
-        slot = tim_slot(f.stem)
-        if not slot:
+        dich = ten_dich(f.name)
+        if not dich:
             print(f"[BO QUA] Khong nhan dien duoc slot 01..08 tu ten file: {f.name}")
             continue
         raw_bytes = f.read_bytes()
         cut_bytes = remove(raw_bytes, session=session, alpha_matting=False)
         cut_img = Image.open(BytesIO(cut_bytes))
         final_img = can_ti_le_3_4(cut_img)
-        dest = out_dir / f"klo_npc_taq_mon_{slot}.png"
+        dest = out_dir / dich
         final_img.save(dest, format="PNG", optimize=True)
         print(f"[OK] {f.name} -> {dest.relative_to(ROOT)} ({TARGET_W}x{TARGET_H})")
         da_xu_ly += 1
 
+    TA.ghi_manifest(out_dir)
     print(f"Tong da tach nen: {da_xu_ly} anh")
     return 0
 

@@ -23,9 +23,17 @@ spec.loader.exec_module(mod)
 def main() -> int:
     assert mod.tim_slot("klo_npc_taq_mon_01.webp") == "01"
     assert mod.tim_slot("klo_npc_taq_mon_08.jpg") == "08"
-    assert mod.tim_slot("mon_3.png") == "03"
+    assert mod.tim_slot("klo_npc_taq_mon_01_02.webp") == "01"
+    assert mod.ten_dich("klo_npc_taq_mon_01_02.webp") == "klo_npc_taq_mon_01_02.png"
+    assert mod.ten_dich("klo_npc_taq_mon_05.webp") == "klo_npc_taq_mon_05.png"
     assert mod.tim_slot("klo_npc_taq_mon_09.png") is None
     assert mod.tim_slot("random.png") is None
+    import taq_album as TA
+    assert TA.ten_cho("01", 1) == "klo_npc_taq_mon_01.png"
+    assert TA.ten_cho("01", 2) == "klo_npc_taq_mon_01_02.png"
+    assert TA.ten_cho("05", 21) == "klo_npc_taq_mon_05_21.png"
+    assert TA.so_lon_nhat(["klo_npc_taq_mon_01.png", "klo_npc_taq_mon_01_02.png",
+                           "klo_npc_taq_mon_01_20.png"]) == 20
 
     img = Image.new("RGBA", (400, 300), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)

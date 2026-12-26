@@ -3072,6 +3072,10 @@ check("Nhận diện Playlist YouTube trong game",
 check("Có nút Lướt tiếp ↗ mở YouTube Shorts",
       ('id="taqVidLuot"' in _pg_klo and 'href="https://www.youtube.com/shorts"' in _pg_klo
        and "Lướt tiếp ↗" in _pg_klo and 'target="_blank"' in _pg_klo), True)
+check("Gọi món bốc album riêng từng món, không lặp ngay, fallback khi rỗng",
+      all(x in _pg_klo for x in ("taq-mon-anh.json", "hdttl_taq_anh_da_xem",
+                                 "taqNapAnh", "taqAlbumCuaMon", "taqBocAnhMon",
+                                 "taqDuongDanAnhMon", "vuaRoi")), True)
 check("Gọi món xác nhận tiểu nhị: chưa trừ trước, trừ đúng giá, mở lại 0 LT",
       all(x in _pg_klo for x in ("let taqPendingMonId = null;", "taqMoXacNhan(mon)",
                                  "const gia = Number(mon.price) || 0",
@@ -3231,16 +3235,25 @@ check("Xưởng video ghi chú Safari iOS + có script/workflow bung playlist",
       ("chỉ file MP3/MP4 trực tiếp mới chạy nền ổn định" in _pv_klo
        and os.path.exists(os.path.join(_GOC_GAME, "tools/xuong/bung_playlist_youtube.py"))
        and os.path.exists(os.path.join(_GOC_GAME, ".github/workflows/bung-playlist.yml"))), True)
-check("Xưởng video: 8 slot Gọi món nhận mọi ảnh + đưa vào inbox + 1 cột iPhone",
+check("Xưởng video: 8 slot Gọi món nhận nhiều ảnh + album + 1 cột iPhone",
       (all(x in _pv_klo for x in (
           'accept="image/*,.png,.jpg,.jpeg,.webp"', 'data-klo-inbox="1"',
-          'Úp ảnh (tự tách nền 3:4)', 'xuong-inbox/taq-mon/', 'data-klo-alpha',
+          'data-klo-album="1"', 'multiple accept=', 'Úp nhiều ảnh (album)',
+          'xuong-inbox/taq-mon/', 'data-klo-alpha', 'data-taq-album="tra_sen"',
+          'taqAlbumUp', 'taqAlbumXoa', 'taqAlbumLuu', 'taq-mon-anh.json',
           '@media (max-width:520px)', '#phan-goi-mon .klo-npc-grid{grid-template-columns:1fr}',
-          'overflow-wrap:anywhere', 'kloDuoiAnh', 'guiInbox')),
+          'overflow-wrap:anywhere', 'kloDuoiAnh')),
        os.path.exists(os.path.join(_GOC_GAME, "tools/xuong/tach_nen_taq.py")),
        os.path.exists(os.path.join(_GOC_GAME, ".github/workflows/tach-nen-taq.yml")),
-       os.path.exists(os.path.join(_GOC_GAME, "tools/xuong/kiem_tach_nen_taq.py"))),
-      (True, True, True, True))
+       os.path.exists(os.path.join(_GOC_GAME, "tools/xuong/kiem_tach_nen_taq.py")),
+       os.path.exists(os.path.join(_GOC_GAME, "docs/assets/klo/taq-mon-anh.json"))),
+      (True, True, True, True, True))
+check("Album ảnh tiểu nhị đúng 8 key + chỉ file thật",
+      json.load(open(os.path.join(_GOC_GAME, "docs/assets/klo/taq-mon-anh.json"), encoding="utf-8")),
+      {"tra_sen": ["klo_npc_taq_mon_01.png"],
+       "banh_dau": [], "che_hat_sen": [], "ruou_nep_cam": [],
+       "goi_ngo_sen": ["klo_npc_taq_mon_05.png"], "pho_ga": [],
+       "ruou_bau_da": [], "nem_cong": []})
 check("Xưởng video có luật PURE TRANSPARENT BACKGROUND",
       "PURE TRANSPARENT BACKGROUND — isolated character cutout only, NO background scenery, "
       "NO room, NO border" in _pv_klo, True)

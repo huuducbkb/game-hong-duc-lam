@@ -24,11 +24,13 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.path.insert(0, os.path.join(ROOT, "tools", "xuong"))
 
 import xuong_khoai_lac as K  # noqa: E402
+import taq_album as TAQ_ALBUM_MOD  # noqa: E402
 from game import engine as E  # noqa: E402
 
 OUT = os.path.join(ROOT, "docs", "xuong-video", "index.html")
 
 GH_UP = "https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo"
+TAQ_ALBUM = TAQ_ALBUM_MOD.manifest_tu_thu_muc(os.path.join(ROOT, "docs", "assets", "klo"))
 
 
 def _klo_nhan(co_anh: bool, co_video: bool, slot: str) -> str:
@@ -246,12 +248,14 @@ def _khoai_lac_oa() -> str:
 def _taq_up_anh(file: str, slot: str) -> str:
     ten = os.path.basename(file)
     base = os.path.splitext(ten)[0]
+    ma = slot.replace("taq-mon-", "", 1)
     return f"""
   <div class="klo-up" data-klo-up="anh" data-klo-inbox="1" data-klo-slot="{H.escape(slot)}"
+       data-klo-album="1" data-taq-ma="{H.escape(ma)}"
        data-klo-file="{H.escape(ten)}" data-klo-ti-le="3/4"
        data-klo-src="{H.escape(K.duong_anh(file))}">
-    <label class="klo-up-nut">📤 Úp ảnh (tự tách nền 3:4)
-      <input type="file" accept="image/*,.png,.jpg,.jpeg,.webp" data-klo-input="anh">
+    <label class="klo-up-nut">📤 Úp nhiều ảnh (album)
+      <input type="file" multiple accept="image/*,.png,.jpg,.jpeg,.webp" data-klo-input="anh">
     </label>
     <div class="gui-hang">
       <button class="gui-kt" type="button" onclick="kloKiemTra(this.closest('[data-klo-up]'))"
@@ -260,14 +264,36 @@ def _taq_up_anh(file: str, slot: str) -> str:
     <div class="klo-kt-tt" hidden></div>
     <div class="klo-up-tt" hidden></div>
     <div class="klo-thanh" hidden><div class="klo-thanh-ruot"></div></div>
-    <div class="klo-up-dich">Gốc: <code>xuong-inbox/taq-mon/{H.escape(base)}.&lt;ext&gt;</code><br>
-      Đích PNG: <code>docs/assets/klo/{H.escape(ten)}</code> ·
+    <div class="klo-up-dich">Gốc album: <code>xuong-inbox/taq-mon/{H.escape(base)}.&lt;ext&gt;</code>
+      hoặc <code>{H.escape(base)}_NN.&lt;ext&gt;</code><br>
+      Đích PNG: <code>docs/assets/klo/{H.escape(ten)}</code> · tự nối tiếp <code>_02</code>, <code>_03</code>… ·
       <a href="{GH_UP}" target="_blank" rel="noopener">Mở GitHub ↗</a></div>
     <label class="klo-alpha"><input type="checkbox" data-klo-alpha>
       PNG đã tách nền — đưa thẳng, không qua AI</label>
-    <div class="klo-note">Nhận .jpg / .webp / .png — GitHub Actions tự tách nền AI &amp; căn 3:4
-      trong ~1–2 phút.</div>
+    <div class="klo-note">Chọn nhiều tấm cùng lúc. .jpg / .webp / .png — GitHub Actions tự tách nền AI
+      &amp; căn 3:4; tick PNG đã tách nền để giữ alpha và up thẳng.</div>
   </div>"""
+
+
+def _taq_album_html(key: str, base: str, album: list[str]) -> str:
+    thumbs = []
+    for ten in album:
+        src = K.duong_anh(ten)
+        thumbs.append(
+            f'<span class="taq-album-thumb" data-taq-album-thumb="{H.escape(ten)}">'
+            f'<img src="{H.escape(src)}" alt="" loading="lazy">'
+            f'<button type="button" class="taq-album-xoa" data-taq-ma="{H.escape(key)}" '
+            f'data-taq-ten="{H.escape(ten)}" onclick="taqAlbumXoa(this)" '
+            f'title="Xoá {H.escape(ten)}">✕</button></span>')
+    rong = (f'<span class="taq-album-rong">Chưa có ảnh — up ảnh đầu tiên cho món này.</span>'
+            if not album else '')
+    return f"""
+    <div class="taq-album" data-taq-album="{H.escape(key)}" data-taq-base="{H.escape(base)}">
+      <div class="taq-album-head"><b data-taq-album-count>{len(album)} ảnh</b>
+        <span>Album tiểu nhị · bốc ngẫu nhiên</span></div>
+      <div class="taq-album-thumbs" data-taq-album-thumbs>{''.join(thumbs)}{rong}</div>
+      <div class="taq-album-tt" data-taq-album-tt hidden></div>
+    </div>"""
 
 
 def _taq_anh(file: str, slot: str) -> str:
@@ -279,9 +305,12 @@ def _taq_anh(file: str, slot: str) -> str:
     else:
         inner = ""
         span = '<span class="klo-anh-cho" data-klo-anh-cho>⬜ Chưa có PNG<br>tách nền</span>'
+    key = slot.replace("taq-mon-", "", 1)
+    album = TAQ_ALBUM.get(key, [])
     return (f'<div class="klo-anh" data-klo-anh-khung style="--klo-ti-le:3/4">{inner}{span}</div>'
             f'<div class="klo-file"><code>{H.escape(file)}</code> · PNG 3:4</div>'
-            + _taq_up_anh(file, slot))
+            + _taq_up_anh(file, slot)
+            + _taq_album_html(key, os.path.basename(file), album))
 
 
 def _taq_img(path: str) -> str:
@@ -424,6 +453,7 @@ def _taq_mon_section() -> str:
     <button class="gui-kt" type="button" onclick="taqLuuVideo()">💾 Lưu danh sách video</button>
   </div>
   <div class="klo-npc-grid">{''.join(the)}</div>
+  <script type="application/json" id="taq-album-nhap">{json.dumps(TAQ_ALBUM, ensure_ascii=False).replace('</', '<\\/')}</script>
   {_taq_lo_html()}
   {_taq_kho_html()}
   <details class="gop-phan">
@@ -515,6 +545,16 @@ th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;
 .klo-npc-mo{font-size:11px;color:var(--muted);margin:2px 0 4px}
 .klo-npc-pc{font-size:10.5px;line-height:1.45;color:#b9a8b7;margin:0 0 4px}
 .klo-npc .gop-phan{margin:8px 0 6px}
+.taq-album{margin:6px 0 2px;border:1px solid #3d2a3b;border-radius:9px;background:#0f0b15;padding:7px}
+.taq-album-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10.5px;color:#b9a8b7;margin-bottom:5px}
+.taq-album-head b{color:#ffd98a;font-size:11.5px}
+.taq-album-thumbs{display:flex;flex-wrap:wrap;gap:5px}
+.taq-album-thumb{position:relative;width:44px;height:58px;border-radius:6px;overflow:hidden;background:#1b1220;border:1px solid #4a3550}
+.taq-album-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.taq-album-xoa{position:absolute;top:2px;right:2px;width:17px;height:17px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(40,10,15,.82);color:#fff;font-size:11px;line-height:1;padding:0;cursor:pointer}
+.taq-album-rong{font-size:10px;color:#b9a8b7;line-height:1.4;padding:2px 0}
+.taq-album-tt{margin-top:5px;font-size:10.5px;line-height:1.4;color:#ffcf8a}
+.taq-album-tt .ok{color:#6ee7b7}.taq-album-tt .warn{color:#ffcf8a}.taq-album-tt .muted{color:#b9a8b7}
 .klo-nhay{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:10px 0 4px;
   font-size:12px;color:#c9a9ba}
 .klo-nhay b{color:#ffb3c8;font-size:12px}
@@ -1276,8 +1316,13 @@ function khoiTaoKloUp(){
     const inp=hop.querySelector('input[data-klo-input]');
     if(!inp) return;
     inp.addEventListener('change',()=>{
-      const f=inp.files&&inp.files[0];
-      if(f) kloUpMot(hop,f);
+      const ds=[...(inp.files||[])];
+      if(hop.dataset.kloAlbum==='1'){
+        if(ds.length) taqAlbumUp(hop,ds);
+      }else{
+        const f=ds[0];
+        if(f) kloUpMot(hop,f);
+      }
     });
   });
   if(document.readyState==='loading')
@@ -1411,6 +1456,160 @@ async function kloKiemTraTatCa(){
 const TAQ_JSON_PATH='docs/assets/klo/taq-mon-video.json';
 const TAQ_JSON_RAW=KLO_RAW+TAQ_JSON_PATH;
 const TAQ_JSON_LOCAL='../assets/klo/taq-mon-video.json';
+const TAQ_ANH_PATH='docs/assets/klo/taq-mon-anh.json';
+const TAQ_ANH_RAW=KLO_RAW+TAQ_ANH_PATH;
+const TAQ_ANH_LOCAL='../assets/klo/taq-mon-anh.json';
+let TAQ_ANH={};
+
+function taqAlbumEsc(s){
+  return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function taqAlbumChuan(ds){
+  const out={};
+  (ds&&typeof ds==='object'?Object.keys(ds):[]).forEach(k=>{
+    out[k]=Array.isArray(ds[k])?ds[k].map(x=>String(x||'').split('/').pop()).filter(Boolean):[];
+  });
+  return out;
+}
+function taqAlbumHien(ma){
+  const hop=document.querySelector('[data-taq-album="'+ma+'"]');
+  if(!hop) return;
+  const ds=TAQ_ANH[ma]||[];
+  const count=hop.querySelector('[data-taq-album-count]');
+  const thumbs=hop.querySelector('[data-taq-album-thumbs]');
+  if(count) count.textContent=ds.length+' ảnh';
+  if(!thumbs) return;
+  if(!ds.length){
+    thumbs.innerHTML='<span class="taq-album-rong">Chưa có ảnh — up ảnh đầu tiên cho món này.</span>';
+    return;
+  }
+  thumbs.innerHTML=ds.map(ten=>'<span class="taq-album-thumb" data-taq-album-thumb="'+taqAlbumEsc(ten)+'">'
+    +'<img src="../assets/klo/'+encodeURIComponent(ten)+'?v='+Date.now()+'" alt="" loading="lazy">'
+    +'<button type="button" class="taq-album-xoa" data-taq-ma="'+taqAlbumEsc(ma)+'" data-taq-ten="'+taqAlbumEsc(ten)+'" '
+    +'onclick="taqAlbumXoa(this)" title="Xoá '+taqAlbumEsc(ten)+'">✕</button></span>').join('');
+}
+function taqAlbumHienTatCa(){
+  document.querySelectorAll('[data-taq-album]').forEach(h=>taqAlbumHien(h.dataset.taqAlbum));
+}
+function taqAlbumTt(ma, html){
+  const hop=document.querySelector('[data-taq-album="'+ma+'"]');
+  const tt=hop && hop.querySelector('[data-taq-album-tt]');
+  if(!tt) return;
+  tt.hidden=false; tt.innerHTML=html;
+}
+async function taqAlbumTai(){
+  const e=document.getElementById('taq-album-nhap');
+  try{
+    if(e) TAQ_ANH=taqAlbumChuan(JSON.parse(e.textContent||'{}'));
+  }catch(err){ TAQ_ANH={}; }
+  taqAlbumHienTatCa();
+  try{
+    let r=await fetch(TAQ_ANH_LOCAL+'?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) r=await fetch(TAQ_ANH_RAW+'?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    TAQ_ANH=taqAlbumChuan(await r.json());
+    taqAlbumHienTatCa();
+  }catch(err){
+    taqAlbumHienTatCa();
+  }
+}
+async function taqAlbumLuu(){
+  const blob=new Blob([JSON.stringify(TAQ_ANH,null,1)+'\\n'],{type:'application/json'});
+  await kloPutGitHub(TAQ_ANH_PATH,blob,'Xưởng video: cập nhật taq-mon-anh.json');
+}
+function taqAlbumSoLonNhat(ds){
+  let lon=0;
+  (ds||[]).forEach(ten=>{
+    const m=String(ten).match(/_mon_0[1-8](?:_(\\d{2,}))?\\.png$/i);
+    if(!m) return;
+    lon=Math.max(lon,m[1]?parseInt(m[1],10):1);
+  });
+  return lon;
+}
+function taqAlbumTenMoi(base, so, ext){
+  const stem=String(base||'').replace(/\\.[^.]+$/,'');
+  return stem+(so<=1?'':'_'+String(so).padStart(2,'0'))+ext;
+}
+function taqAlbumPngThat(file){
+  return file.arrayBuffer().then(buf=>{
+    const b=new Uint8Array(buf.slice(0,8));
+    return [137,80,78,71,13,10,26,10].every((v,i)=>b[i]===v);
+  });
+}
+async function taqAlbumUp(hop, files){
+  const ma=hop.dataset.taqMa;
+  const ds=(TAQ_ANH[ma]||[]).slice();
+  const direct=!!(hop.querySelector('[data-klo-alpha]')||{}).checked;
+  const inp=hop.querySelector('input[data-klo-input]');
+  files=Array.prototype.slice.call(files||[]);
+  if(!ma || !files.length) return;
+  if(!XG.token()){
+    taqAlbumTt(ma,'<span class="warn">⚠️ Chưa kết nối GitHub. Dán token ở mục 🔑 phía trên.</span>');
+    if(inp) inp.value='';
+    return;
+  }
+  if(direct && files.some(f=>!/\\.png$/i.test(f.name) && f.type!=='image/png')){
+    taqAlbumTt(ma,'<span class="warn">⚠️ Ô PNG đã tách nền chỉ nhận file .png. Bỏ tick để up ảnh gốc qua AI.</span>');
+    if(inp) inp.value='';
+    return;
+  }
+  let max=taqAlbumSoLonNhat(ds), daUp=0;
+  const themMoi=[];
+  hop.dataset.dangGui='1';
+  try{
+    for(let i=0;i<files.length;i++){
+      const f=files[i];
+      let ext=direct?'.png':'.'+kloDuoiAnh(f);
+      if(!direct && ext==='.') throw new Error('Chỉ nhận ảnh .png, .jpg, .jpeg hoặc .webp.');
+      if(!direct && f.size>20*1024*1024) throw new Error('Ảnh quá lớn (>20 MB).');
+      if(direct && f.size>20*1024*1024) throw new Error('PNG quá lớn (>20 MB).');
+      if(direct && !(await taqAlbumPngThat(f))) throw new Error('Tệp không phải PNG thật — không nén JPEG cho album tách nền.');
+      const so=++max;
+      const ten=taqAlbumTenMoi(hop.dataset.kloFile,so,ext);
+      const duong=direct?'docs/assets/klo/'+ten:'xuong-inbox/taq-mon/'+ten;
+      kloThanh(hop,Math.round(i/files.length*90));
+      taqAlbumTt(ma,'<span class="muted">Đang up '+taqAlbumEsc(f.name)+' ('+(i+1)+'/'+files.length+')…</span>');
+      await kloPutGitHub(duong,f,'Xưởng video: album '+taqAlbumEsc(ma)+' — '+taqAlbumEsc(ten));
+      if(direct){ ds.push(ten); themMoi.push(ten); TAQ_ANH[ma]=ds.slice(); taqAlbumHien(ma); }
+      daUp++;
+    }
+    kloThanh(hop,100);
+    if(themMoi.length) await taqAlbumLuu();
+    if(direct){
+      taqAlbumTt(ma,'<span class="ok">✅ Đã up '+daUp+' PNG, giữ alpha. Manifest đã cập nhật.</span>');
+    }else{
+      taqAlbumTt(ma,'<span class="ok">✅ Đã đưa '+daUp+' ảnh gốc lên xuong-inbox/taq-mon.</span> '
+        +'<span class="muted">GitHub Actions đang tách nền &amp; cập nhật album sau ~1–2 phút.</span>');
+    }
+  }catch(e){
+    kloThanh(hop,0);
+    taqAlbumTt(ma,'<span class="warn">⚠️ '+(window.XG?XG.loi(e):(e.message||e))+'</span>');
+  }finally{
+    hop.dataset.dangGui='';
+    if(inp) inp.value='';
+  }
+}
+async function taqAlbumXoa(btn){
+  const ma=btn.dataset.taqMa, ten=btn.dataset.taqTen;
+  if(!ma || !ten) return;
+  if(!confirm('Xoá ảnh '+ten+' khỏi album '+ma+' trên GitHub?')) return;
+  if(!XG.token()){
+    taqAlbumTt(ma,'<span class="warn">⚠️ Chưa kết nối GitHub.</span>');
+    return;
+  }
+  try{
+    const duong='docs/assets/klo/'+ten;
+    const cu=await XG.api('/repos/'+XG.REPO+'/contents/'+duong+'?ref=main');
+    await XG.api('/repos/'+XG.REPO+'/contents/'+duong,{method:'DELETE',
+      body:{message:'Xưởng video: xoá album '+ma+' — '+ten,sha:cu.sha,branch:'main'}});
+    TAQ_ANH[ma]=(TAQ_ANH[ma]||[]).filter(x=>x!==ten);
+    taqAlbumHien(ma);
+    await taqAlbumLuu();
+    taqAlbumTt(ma,'<span class="ok">✅ Đã xoá '+taqAlbumEsc(ten)+' và cập nhật manifest.</span>');
+  }catch(e){
+    taqAlbumTt(ma,'<span class="warn">⚠️ '+(window.XG?XG.loi(e):(e.message||e))+'</span>');
+  }
+}
 function taqJsonHien(ds){
   const o=document.getElementById('taq-video-json');
   if(o) o.value=JSON.stringify(ds||{},null,2);
@@ -1511,6 +1710,7 @@ async function taqLuuVideo(){
 
 khoiTaoKloUp();
 taqTaiJson();
+taqAlbumTai();
 taqDemKho();
 
 document.addEventListener('DOMContentLoaded',khoiTaoKiemTra);

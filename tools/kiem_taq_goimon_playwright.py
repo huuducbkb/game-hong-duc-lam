@@ -21,7 +21,7 @@ def mo_trang(page, duong_dan):
 
 
 def vao_quan(page):
-    page.evaluate("localStorage.removeItem('hdttl_taq_da_xem')")
+    page.evaluate("localStorage.removeItem('hdttl_taq_da_xem'); localStorage.removeItem('hdttl_taq_anh_da_xem')")
     page.evaluate("st=Engine.trang_thai_moi('Test','kẻ vô danh','mon_phai'); st.chuong=2; ptAnMo();")
     page.wait_for_timeout(900)
     page.locator('button:has-text("Gọi món")').first.click()
@@ -38,12 +38,54 @@ def kiem_tra_kich_thuoc(page, nhan):
     return hud, feed
 
 
+def kiem_album_ba_anh(page):
+    page.evaluate("localStorage.removeItem('hdttl_taq_anh_da_xem')")
+    srcs = []
+    for _ in range(9):
+        page.locator(".taq-dish").nth(0).click()
+        page.wait_for_timeout(180)
+        page.wait_for_function(
+            "() => { const i=document.getElementById('taqNpcImgCfm'); return i && i.naturalWidth > 0; }",
+            timeout=5000)
+        src = page.locator("#taqNpcImgCfm").get_attribute("src") or ""
+        ten = src.split("/")[-1].split("?")[0]
+        assert ten in ("klo_npc_taq_mon_01.png", "klo_npc_taq_mon_01_02.png",
+                       "klo_npc_taq_mon_01_03.png"), ten
+        if srcs:
+            assert ten != srcs[-1], ("lặp ngay tấm vừa hiện", srcs[-1], ten)
+        srcs.append(ten)
+        page.locator("#taqCfmCancel").click()
+        page.wait_for_timeout(90)
+    assert set(srcs) == {"klo_npc_taq_mon_01.png", "klo_npc_taq_mon_01_02.png",
+                         "klo_npc_taq_mon_01_03.png"}, srcs
+
+
 def chay_viewport(browser, rong, cao):
     page = browser.new_context(viewport={"width": rong, "height": cao}).new_page()
     loi = []
     page.on("pageerror", lambda e: loi.append(str(e)))
+    anh_goc = os.path.join(ROOT, "docs/assets/klo/klo_npc_taq_mon_01.png")
+    anh_bytes = open(anh_goc, "rb").read() if os.path.exists(anh_goc) else b""
+    manifest_ba = {
+        "tra_sen": ["klo_npc_taq_mon_01.png", "klo_npc_taq_mon_01_02.png", "klo_npc_taq_mon_01_03.png"],
+        "banh_dau": [], "che_hat_sen": [], "ruou_nep_cam": [],
+        "goi_ngo_sen": [], "pho_ga": [], "ruou_bau_da": [], "nem_cong": [],
+    }
+
+    def route_anh(route):
+        u = route.request.url
+        if "taq-mon-anh.json" in u:
+            route.fulfill(status=200, content_type="application/json",
+                          body=json.dumps(manifest_ba, ensure_ascii=False))
+        elif "klo_npc_taq_mon_01" in u and anh_bytes:
+            route.fulfill(status=200, content_type="image/png", body=anh_bytes)
+        else:
+            route.continue_()
+
+    page.route("**/assets/klo/*", route_anh)
     mo_trang(page, "docs/game/play.html")
     vao_quan(page)
+    kiem_album_ba_anh(page)
 
     assert page.locator("#kloLinhThach").text_content() == "10000"
 
@@ -152,13 +194,17 @@ def kiem_xuong(browser, rong, cao):
     loi = []
     page.on("pageerror", lambda e: loi.append(str(e)))
     gui = []
+    xoa = []
     page.add_init_script("localStorage.setItem('hdttl_gh_token','token-gia-de-test')")
     def api_route(route):
-        if route.request.method == "PUT":
+        if route.request.method == "DELETE":
+            xoa.append(route.request.url)
+            route.fulfill(status=200, content_type="application/json", body='{}')
+        elif route.request.method == "PUT":
             gui.append(route.request.url)
             route.fulfill(status=201, content_type="application/json", body='{"content":{"sha":"fake"}}')
         else:
-            route.fulfill(status=404, content_type="application/json", body='{"message":"Not Found"}')
+            route.fulfill(status=200, content_type="application/json", body='{"sha":"fake"}')
     page.route("https://api.github.com/**", api_route)
     mo_trang(page, "docs/xuong-video/index.html")
     page.wait_for_timeout(600)
@@ -171,8 +217,13 @@ def kiem_xuong(browser, rong, cao):
         assert "image/*" in accept and ".webp" in accept and ".jpg" in accept and ".png" in accept, accept
     assert page.locator('#phan-goi-mon [data-klo-inbox="1"]').count() == 8
     assert page.locator('#phan-goi-mon [data-klo-alpha]').count() == 8
-    assert "tự tách nền 3:4" in page.locator("#phan-goi-mon .klo-up-nut").first.inner_text()
-    assert "GitHub Actions tự tách nền AI" in page.locator("#phan-goi-mon .klo-up .klo-note").first.inner_text()
+    assert page.locator('#phan-goi-mon input[multiple]').count() == 8
+    assert page.locator('#phan-goi-mon [data-taq-album]').count() == 8
+    assert page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-thumb]').count() == 1
+    assert page.locator('#phan-goi-mon [data-taq-album="goi_ngo_sen"] [data-taq-album-thumb]').count() == 1
+    assert page.locator('#phan-goi-mon [data-taq-album="banh_dau"] [data-taq-album-thumb]').count() == 0
+    assert "Úp nhiều ảnh (album)" in page.locator("#phan-goi-mon .klo-up-nut").first.inner_text()
+    assert "Chọn nhiều tấm cùng lúc" in page.locator("#phan-goi-mon .klo-up .klo-note").first.inner_text()
     cot = page.locator("#phan-goi-mon .klo-npc-grid").evaluate(
         "e=>getComputedStyle(e).gridTemplateColumns.split(' ').filter(Boolean).length")
     if rong <= 520:
@@ -198,18 +249,46 @@ def kiem_xuong(browser, rong, cao):
     assert "1 video đơn/liên kết khác" in chu, chu
     if rong == 390:
         anh_goc = os.path.join(ROOT, "docs/assets/klo/klo_npc_taq_mon_01.png")
+        tmp_files = []
+        try:
+            for _ in range(2):
+                fd, tmp = tempfile.mkstemp(suffix=".png")
+                os.close(fd)
+                with open(tmp, "wb") as f:
+                    f.write(open(anh_goc, "rb").read())
+                tmp_files.append(tmp)
+            page.locator('#phan-goi-mon [data-klo-up="anh"] [data-klo-alpha]').first.check()
+            page.locator('#phan-goi-mon [data-klo-up="anh"] input[type=file]').first.set_input_files(tmp_files)
+            page.wait_for_timeout(1200)
+        finally:
+            for tmp in tmp_files:
+                os.unlink(tmp)
+        assert len(gui) >= 3, gui
+        assert any("/contents/docs/assets/klo/klo_npc_taq_mon_01_02.png" in u for u in gui), gui
+        assert any("/contents/docs/assets/klo/klo_npc_taq_mon_01_03.png" in u for u in gui), gui
+        assert any("/contents/docs/assets/klo/taq-mon-anh.json" in u for u in gui), gui
+        assert "3 ảnh" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-count]').inner_text()
+        assert "giữ alpha" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-tt]').inner_text()
+
+        # Ảnh gốc không tick alpha: vào inbox, tên nối tiếp _04.webp.
         fd, tmp = tempfile.mkstemp(suffix=".webp")
         os.close(fd)
         with open(tmp, "wb") as f:
-            f.write(open(anh_goc, "rb").read() if os.path.exists(anh_goc) else b"RIFF")
+            f.write(open(anh_goc, "rb").read())
         try:
+            page.locator('#phan-goi-mon [data-klo-up="anh"] [data-klo-alpha]').first.uncheck()
             page.locator('#phan-goi-mon [data-klo-up="anh"] input[type=file]').first.set_input_files(tmp)
-            page.wait_for_timeout(900)
+            page.wait_for_timeout(700)
         finally:
             os.unlink(tmp)
-        assert gui, "không thấy PUT GitHub khi úp ảnh"
-        assert any("/contents/xuong-inbox/taq-mon/klo_npc_taq_mon_01.webp" in u for u in gui), gui
-        assert "Đã đưa ảnh gốc lên xuong-inbox/taq-mon" in page.locator("#phan-goi-mon .klo-up-tt").first.inner_text()
+        assert any("/contents/xuong-inbox/taq-mon/klo_npc_taq_mon_01_04.webp" in u for u in gui), gui
+
+        page.once("dialog", lambda d: d.accept())
+        page.locator('#phan-goi-mon [data-taq-album="tra_sen"] .taq-album-xoa').first.click()
+        page.wait_for_timeout(600)
+        assert any("klo_npc_taq_mon_01.png" in u for u in xoa), xoa
+        assert "2 ảnh" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-count]').inner_text()
+        assert any("/contents/docs/assets/klo/taq-mon-anh.json" in u for u in gui[-2:]), gui
     assert not loi, loi
     page.close()
 
@@ -227,6 +306,6 @@ if __name__ == "__main__":
                 chay_viewport(browser, rong, cao)
                 kiem_xuong(browser, rong, cao)
             browser.close()
-        print("OK: xác nhận tiểu nhị, trừ LT, mở lại 0 LT, chặn thiếu tiền, HUD/Media Session, Xưởng video 390/1280")
+        print("OK: album 3 ảnh không lặp/không lẫn, xác nhận tiểu nhị, trừ LT, chặn thiếu tiền, multi-upload + manifest, 0 pageerror")
     finally:
         server.shutdown()
