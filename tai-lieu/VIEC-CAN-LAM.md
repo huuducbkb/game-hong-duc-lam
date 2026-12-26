@@ -4,6 +4,14 @@
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
 > Cập nhật lần cuối: **2026-12-23** (xưởng âm Khoái Lạc Oa + nối audio)
 
+## ✅ XONG 2026-12-25 — Album nhiều ảnh tiểu nhị
+- [x] Manifest `taq-mon-anh.json` + quy ước biến thể.
+- [x] Game bốc ngẫu nhiên không lặp/không lẫn theo từng món.
+- [x] Xưởng multi-upload, thumbnail, đếm ảnh, xoá, nối tiếp tên + manifest.
+- [x] Workflow giữ biến thể + đồng bộ manifest.
+- [x] Playwright 390/1280, Engine 360/0, API 739/0, prompt SACH, đồng bộ.
+- [x] Push `main` `a01df4c`; Kiểm thử `51969709130` xanh, Pages `51969709126` xanh.
+
 ## ✅ XONG 2026-12-25 — Xác nhận Tiểu nhị gọi món
 - [x] CSS/HTML/JS xác nhận khớp demo, ảnh #1 thật + fallback #2.
 - [x] Không trừ LT trước xác nhận; trừ đúng; mở lại 0 LT; chặn thiếu tiền.

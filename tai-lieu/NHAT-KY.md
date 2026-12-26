@@ -6,6 +6,14 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-25 · Album nhiều ảnh tiểu nhị
+- Tạo `taq-mon-anh.json` đúng 8 key; `tra_sen` 01, `goi_ngo_sen` 05, còn lại rỗng.
+- Game bốc ảnh theo album từng món, local key `hdttl_taq_anh_da_xem`, reset khi hết, fallback khi rỗng.
+- Xưởng multi-upload, thumbnail, đếm `X ảnh`, xoá `✕`, tên nối tiếp `_02`…, cập nhật manifest.
+- Workflow tách nền giữ biến thể + đồng bộ manifest.
+- Playwright 390/1280: 3 ảnh tra_sen không lặp/không lẫn; 0 pageerror; Engine 360/0; API 739/0; prompt SACH; đồng bộ.
+- **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH a01df4c]`; Kiểm thử `51969709130` xanh, Pages `51969709126` xanh.
+
 ## 2026-12-25 · Xác nhận Tiểu nhị gọi món
 - Thêm giao diện xác nhận tiểu nhị khớp demo (sân khấu ảnh, đèn ấm, backdrop mờ, menu thu gọn, hộp 2 nút, nhấp nháy ví).
 - `taqChonMon` chỉ mở xác nhận; trừ LT và mở video chỉ sau `Xác nhận`.
