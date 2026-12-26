@@ -11,7 +11,7 @@
 - [x] Khử viền alpha <18, lan màu foreground, giữ 3:4 900×1200 + biến thể + manifest.
 - [x] Chạy lại 36/36; 05 semi-tối 31.094 → 5.769; manifest 17/19.
 - [x] Xưởng ghi chú bot 1–3 phút; Playwright 17/19 + 0 pageerror; Engine 360/0; API 742/0.
-- [ ] Push `main` + xác nhận `tach-nen-taq`/CI/Pages.
+- [x] Push `main` (`9a7bbbb`) + bot `1d6b76b`; `tach-nen-taq` #38 `51980295752` xanh; CI `51980159846` xanh; Pages `51981032291` xanh; ảnh live khớp SHA-256.
 
 ## ✅ XONG 2026-12-25 — Album nhiều ảnh tiểu nhị
 - [x] Manifest `taq-mon-anh.json` + quy ước biến thể.

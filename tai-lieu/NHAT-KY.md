@@ -12,7 +12,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - Script: `isnet-general-use` mặc định, `birefnet-general`/auto fallback, alpha matting 240/10/8, lỗi matting fallback; `lam_sach_vien` alpha <18 + lan màu foreground.
 - Chạy lại 36/36 ảnh; manifest 17/19; 05: semi-tối 31.094 → 5.769, alpha min 1 → 18; 900×1200.
 - Xưởng báo đúng ghi chú bot 1–3 phút; Playwright 17/19 + 0 pageerror; Engine 360/0; API 742/0; unit + đồng bộ OK.
-- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 1d6b76b]` — code `9a7bbbb`; CI `51980159846` xanh; Pages `51981032291` xanh; `tach-nen-taq` #38 `51980295752` xanh (5m08s); ảnh live `01_16` khớp SHA-256.
 
 ## 2026-12-25 · Album nhiều ảnh tiểu nhị
 - Tạo `taq-mon-anh.json` đúng 8 key; `tra_sen` 01, `goi_ngo_sen` 05, còn lại rỗng.
