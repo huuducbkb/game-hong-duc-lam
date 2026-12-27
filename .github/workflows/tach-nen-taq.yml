@@ -23,6 +23,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write   # để gọi workflow_dispatch cho Pages
 
 jobs:
   tach-nen:
@@ -60,6 +61,7 @@ jobs:
           if [ "$TAQ_REPROCESS" = "true" ]; then args+=(--reprocess-all); fi
           python3 tools/xuong/tach_nen_taq.py --model "$TAQ_MODEL" "${args[@]}"
       - name: Commit PNG đã tách nền nếu có thay đổi
+        id: commit
         run: |
           git add docs/assets/klo/klo_npc_taq_mon_*.png docs/assets/klo/taq-mon-anh.json 2>/dev/null || true
           if git diff --cached --quiet; then exit 0; fi
@@ -68,3 +70,9 @@ jobs:
           git commit -m "Tự tách nền & căn 3:4 ảnh Thanh Âm quán [skip tach-nen]"
           git pull --rebase origin main
           git push
+          echo "da_commit=1" >> "$GITHUB_OUTPUT"
+      - name: Kích hoạt deploy Pages
+        if: steps.commit.outputs.da_commit == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "${{ github.repository }}" --ref main

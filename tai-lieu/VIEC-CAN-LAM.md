@@ -12,7 +12,8 @@
 - [x] Workflow: birefnet mặc định, swap 8 GB, timeout 45 phút; giữ concurrency/rebase.
 - [x] Engine 360/0; API 743/0; Playwright 390/1280 pass 0 pageerror; unit tách nền + đồng bộ chương OK.
 - [x] Push code `01e2511` + dispatch birefnet 36 ảnh (`52090887689`) + bot `e25d56b`; cập nhật HOP/TRANG.
-- [x] CI `52090879979` xanh; Pages `52090879986` xanh.
+- [x] CI `52090879979` xanh; Pages `52090879986` xanh; deploy lại `52093979339` xanh, live 05 khớp SHA-256.
+- [x] Workflow tách nền tự gọi `pages.yml` sau bot commit.
 
 ## ✅ XONG 2026-12-26 — Nhận lại gói 5 file bàn giao 2026-12-19
 - [x] Đọc zip; `GIAO` giống hệt, `AGENTS` đã có quy tắc.

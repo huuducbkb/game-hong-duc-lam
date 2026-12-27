@@ -12,8 +12,8 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - `tools/xuong/tach_nen_taq.py`: birefnet mặc định + fallback isnet; tắt matting; alpha<24, bỏ đảo <48 px, defringe, feather 0.8 px, giữ ruột 255; guard RAM+swap.
 - `tach-nen-taq.yml`: birefnet mặc định, swap 8 GB idempotent, timeout 45 phút; giữ concurrency/rebase.
 - **Đo:** Engine 360/0; Playwright 390×844 + 1280×800 pass, 0 pageerror; API 743/0; unit tách nền + đồng bộ chương OK.
-- **Workflow #39** `52090887689` xanh 14m34s, birefnet 36/36; bot `e25d56b` 37 tệp, album 17+19; CI `52090879979` xanh, Pages `52090879986` xanh.
-- **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH e25d56b]`.
+- **Workflow #39** `52090887689` xanh 14m34s, birefnet 36/36; bot `e25d56b` 37 tệp, album 17+19; CI `52090879979` xanh, Pages `52090879986` xanh; deploy lại `52093979339` xanh, live 05 khớp SHA-256.
+- **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 5b99fdd]`.
 
 ## 2026-12-26 · Nhận lại gói 5 file bàn giao 2026-12-19
 - Zip `ban-giao-game-hong-duc-lam.zip`: `GIAO` giống hệt; `chuong1` 45/45 giống bản chạy trừ `ket` → giữ `ket`, đồng bộ khớp.
