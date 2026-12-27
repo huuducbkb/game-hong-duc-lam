@@ -403,33 +403,48 @@ body{
   transition: opacity .26s ease, transform .26s ease;
 }
 .taq-npc-wrap.hidden { opacity: 0; transform: translateX(18px); }
-.taq-npc-img, .taq-npc-img-cfm {
+.taq-npc-fade-x {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  justify-content: center;
+  align-items: flex-end;
+  max-height: 100%;
+  max-width: min(86vw, 340px);
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0%,
-    rgba(0, 0, 0, 0.22) 7%,
-    rgba(0, 0, 0, 0.85) 15%,
-    #000 23%,
-    #000 77%,
-    rgba(0, 0, 0, 0.85) 85%,
-    rgba(0, 0, 0, 0.22) 93%,
+    rgba(0, 0, 0, 0.16) 8%,
+    rgba(0, 0, 0, 0.80) 17%,
+    #000 26%,
+    #000 74%,
+    rgba(0, 0, 0, 0.80) 83%,
+    rgba(0, 0, 0, 0.16) 92%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to right,
     transparent 0%,
-    rgba(0, 0, 0, 0.22) 7%,
-    rgba(0, 0, 0, 0.85) 15%,
-    #000 23%,
-    #000 77%,
-    rgba(0, 0, 0, 0.85) 85%,
-    rgba(0, 0, 0, 0.22) 93%,
+    rgba(0, 0, 0, 0.16) 8%,
+    rgba(0, 0, 0, 0.80) 17%,
+    #000 26%,
+    #000 74%,
+    rgba(0, 0, 0, 0.80) 83%,
+    rgba(0, 0, 0, 0.16) 92%,
     transparent 100%
   );
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
+}
+.taq-npc-wrap .taq-npc-fade-x {
+  width: 100%;
+  max-width: 100%;
+}
+.taq-npc-img, .taq-npc-img-cfm {
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 .taq-npc-img {
   display: block; width: 100%; height: auto;
@@ -514,7 +529,7 @@ body{
 }
 .taq-npc-img-cfm {
   position: relative; z-index: 1; max-height: 100%;
-  max-width: min(86vw, 340px); object-fit: contain; object-position: bottom center;
+  max-width: 100%; object-fit: contain; object-position: bottom center;
   filter: brightness(0.84) contrast(0.95) saturate(0.90) sepia(0.11);
   transform-origin: 50% 0%;
   transition: transform .26s ease, transform-origin .26s ease;
@@ -2098,7 +2113,9 @@ body.taq-vid-open { overflow: hidden; }
     <div class="klo-petals" id="kloPetals"></div>
     <div class="klo-khu-noi" id="kloKhuNoi"></div>
     <div class="taq-npc-wrap hidden" id="taqNpcWrap">
-      <img class="taq-npc-img" id="taqNpcImg" alt="" decoding="async">
+      <div class="taq-npc-fade-x">
+        <img class="taq-npc-img" id="taqNpcImg" alt="" decoding="async">
+      </div>
     </div>
     <div class="taq-menu-panel hidden" id="taqMenuPanel" aria-label="Gọi món Thanh Âm quán">
       <div class="taq-menu-head">
@@ -2110,7 +2127,9 @@ body.taq-vid-open { overflow: hidden; }
     <div id="taqCfmBackdrop" class="taq-cfm-backdrop" aria-hidden="true"></div>
     <div id="taqNpcStageCfm" class="taq-npc-stage-cfm" aria-hidden="true">
       <div class="taq-npc-glow-cfm"></div>
-      <img id="taqNpcImgCfm" class="taq-npc-img-cfm" alt="" style="display:none;" />
+      <div class="taq-npc-fade-x">
+        <img id="taqNpcImgCfm" class="taq-npc-img-cfm" alt="" style="display:none;" />
+      </div>
       <div id="taqNpcFallbackCfm" class="taq-npc-fallback-cfm" style="display:none;">
         <div id="taqFallbackIco" class="ico">🍵</div>
         <div id="taqFallbackTtl" class="ttl">Chưa có ảnh tiểu nhị riêng</div>
