@@ -3265,12 +3265,12 @@ check("Gọi món: fade nhạc nền 1.5s + fade-in + tiểu nhị đổi ảnh 
       all(x in _pg_klo for x in ("kloAmNenFadeOut(1500)", "kloAmNenFadeIn(1000)",
                                  "taqAmNenFadeInNeuRanh", "taqBocNpcChoMon",
                                  "taqNpcAnh", "dataset.src", "taqMoXacNhan(mon, src)")), True)
-check("Gọi món: mask fade 4 cạnh + zoom ảnh toàn thân theo meta",
+check("Gọi món: mask mờ ngang wrapper iOS + zoom ảnh toàn thân theo meta",
       all(x in _pg_klo for x in (
-          "-webkit-mask-image:", "-webkit-mask-composite: source-in",
-          "mask-composite: intersect", "taqApZoom(img, src)",
-          'taqMonAnh.meta', 'img.style.transform = "scale("',
-          "brightness(0.94) sepia(0.06)")), True)
+          ".taq-npc-fade-x", "-webkit-mask-image:", "mask-image:",
+          "taqApZoom(img, src)", 'taqMonAnh.meta',
+          'img.style.transform = "scale("',
+          "brightness(0.84) contrast(0.95) saturate(0.90) sepia(0.11)")), True)
 check("Gọi món: fade nhạc bằng GainNode cho iOS Safari",
       all(x in _pg_klo for x in (
           "createMediaElementSource", "createGain", "_kloGainA",
