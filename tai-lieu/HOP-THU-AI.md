@@ -7,13 +7,16 @@
 > Cập nhật lần cuối: `2026-12-26` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 1d6b76b]`).
 
 ## BÁO CÁO CHO GEMINI — Fade nhạc Gọi món + tiểu nhị album + birefnet (2026-12-27)
-**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]`.
-- `docs/game/play.html`: thêm `kloAmNenFadeOut(1500)` khi mở `Gọi món`/chọn món, `kloAmNenFadeIn(1000)` khi đóng menu/quay lại quán; giữ `kloAmNenEl` để fade-in lại, hủy timer cũ nhờ `kloAmDatAm` clear interval.
-- Cô tiểu nhị cạnh menu dùng chung `taqBocAnhMon` + `hdttl_taq_anh_da_xem`; `taqBocNpcChoMon` bốc tấm mới khi mở menu/chọn món/Chọn lại, truyền đúng `src` sang xác nhận; không lặp tấm vừa hiện.
-- `tools/xuong/tach_nen_taq.py`: mặc định `birefnet-general`, fallback `isnet-general-use`; tắt `alpha_matting`; `ALPHA_SACH=24`, bỏ đảo rác <48 px, defringe tối nhẹ, feather 0.8 px nhưng giữ ruột alpha 255; kiểm RAM+swap trước birefnet.
-- `tach-nen-taq.yml`: mặc định birefnet, timeout 45 phút, thêm swap 8 GB dự phòng; giữ `concurrency` + `git pull --rebase`.
-- **Đã đo:** Engine **360/0**; Playwright 390×844 + 1280×800: fade-out về 0 rồi `paused`, fade-in lại, tiểu nhị khớp xác nhận và đổi ảnh, 0 pageerror; API **743/0**; đồng bộ chương + unit tách nền OK.
-- **Chờ:** push code, dispatch `workflow_dispatch` `model: birefnet-general`, `reprocess_all: true` cho 36 ảnh, rồi cập nhật hash/model thực tế/CI.
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH e25d56b]` (code `01e2511`, ảnh `e25d56b`).
+- `docs/game/play.html`: `kloAmNenFadeOut(1500)` khi mở `Gọi món`/chọn món, `kloAmNenFadeIn(1000)` khi đóng menu/quay lại quán; giữ `kloAmNenEl`, `kloAmDatAm` clear interval cũ; nút `Xem lại` mở lại nhạc.
+- Tiểu nhị cạnh menu dùng chung `taqBocAnhMon` + `hdttl_taq_anh_da_xem`; `taqBocNpcChoMon` bốc tấm mới khi mở menu/chọn món/Chọn lại, truyền đúng `src` sang hộp xác nhận; không lặp tấm vừa hiện.
+- `tools/xuong/tach_nen_taq.py`: mặc định `birefnet-general`, fallback `isnet-general-use`; tắt `alpha_matting`; `ALPHA_SACH=24`, bỏ đảo rác <48 px, defringe tối nhẹ, feather 0.8 px nhưng giữ ruột alpha 255; guard RAM+swap.
+- `tach-nen-taq.yml`: mặc định birefnet, timeout 45 phút, swap 8 GB idempotent; giữ `concurrency` + `git pull --rebase`.
+- **Workflow #39** `52090887689` xanh (14m34s), `birefnet-general` thật **36/36 ảnh**, 0 fallback; swap step báo `Text file busy` (continue-on-error) nhưng birefnet vẫn chạy.
+- **Bot commit** `e25d56b` (37 tệp ảnh + manifest), `tra_sen` **17** + `goi_ngo_sen` **19**; ảnh `05` semi 25.746 (cũ 142.452), alpha min 0, tay/áo giữ nguyên.
+- **CI** `52090879979` xanh; **Pages** `52090879986` xanh cho `01e2511`.
+- **Đo:** Engine **360/0**; Playwright 390×844 + 1280×800 pass, fade-out về 0 rồi `paused`, fade-in lại, tiểu nhị khớp xác nhận/đổi ảnh, 0 pageerror; API **743/0**; đồng bộ chương + unit tách nền OK.
+- **Ghi chú:** thử birefnet 36 ảnh trên máy local bị OOM (máy ảo restart); workflow GitHub chạy thật thành công.
 ## BÁO CÁO CHO GEMINI — Tách nền TAQ: chống chạy chồng + chất lượng viền (2026-12-26)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 1d6b76b]` — code `9a7bbbb`; bot commit `1d6b76b`; CI **Kiểm thử** xanh (run `51980159846`); Pages xanh (run `51981032291`); `tach-nen-taq` **#38** xanh (run `51980295752`, 5m08s); ảnh live `01_16` khớp SHA-256 với repo.
 - **Workflow `tach-nen-taq.yml`:** thêm `concurrency: group: tach-nen-taq, cancel-in-progress: true`; `git pull --rebase origin main` trước `git push`; `workflow_dispatch` có `model` + `reprocess_all` (boolean), timeout 30 phút, checkout `fetch-depth: 0`. Úp 18 ảnh liên tiếp chỉ còn 1 run cuối; run cũ bị huỷ, không còn 18 run tranh push.
