@@ -7,7 +7,6 @@
   "klo_npc_taq_mon_01_07.png",
   "klo_npc_taq_mon_01_08.png",
   "klo_npc_taq_mon_01_09.png",
-  "klo_npc_taq_mon_01_10.png",
   "klo_npc_taq_mon_01_11.png",
   "klo_npc_taq_mon_01_12.png",
   "klo_npc_taq_mon_01_13.png",
@@ -43,10 +42,5 @@
  "pho_ga": [],
  "ruou_bau_da": [],
  "nem_cong": [],
-  "meta": {
-    "klo_npc_taq_mon_01_03.png": {
-      "zoom": 1.35,
-      "originY": 0
-    }
-  }
+ "meta": []
 }
