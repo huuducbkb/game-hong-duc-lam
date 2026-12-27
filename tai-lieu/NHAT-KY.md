@@ -7,6 +7,12 @@ Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · vi�
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
 
+## 2026-12-27 · Nhận lại gói 5 file bàn giao 2026-12-19 (lần 3)
+- Zip `ban-giao-game-hong-duc-lam.zip`: `chuong1` 45/45 đoạn giống hệt bản repo, chỉ thiếu `ket` → giữ `ket`, không đè; `BAN-DO`/`TRANG`/`HUONG` repo mới hơn nên giữ; `GIAO` giống hệt.
+- `AGENTS.md` đã có khối 6 quy tắc; trang test `thu-chuong2-7k3m9q.html` đã xoá từ `65c5570`; 6 link bảo vệ còn đủ.
+- Chạy script rà soát: Ch.2 **28 đoạn, 0 lỗi**; Ch.3 **46 đoạn, 0 lỗi**; đồng bộ chương `--check` khớp.
+- **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 9c4aeb9]`.
+
 ## 2026-12-27 · Fade nhạc Gọi món + tiểu nhị đổi ảnh + birefnet
 - `docs/game/play.html`: fade-out 1.5s rồi pause, fade-in 1s khi đóng menu; tiểu nhị cạnh menu bốc album chung, truyền cùng ảnh sang xác nhận; `Chọn lại` bốc tấm khác.
 - `tools/xuong/tach_nen_taq.py`: birefnet mặc định + fallback isnet; tắt matting; alpha<24, bỏ đảo <48 px, defringe, feather 0.8 px, giữ ruột 255; guard RAM+swap.

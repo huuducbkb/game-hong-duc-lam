@@ -5,6 +5,13 @@
 > Cập nhật lần cuối: **2026-12-23** (xưởng âm Khoái Lạc Oa + nối audio)
 
 
+## ✅ XONG 2026-12-27 — Nhận lại gói 5 file bàn giao 2026-12-19 (lần 3)
+- [x] Đọc zip; `chuong1` 45/45 giống hệt, giữ thêm khối `ket` của repo, không đè.
+- [x] `BAN-DO`/`TRANG`/`HUONG` repo mới hơn nên giữ; `GIAO` giống hệt; `AGENTS` đã có 6 quy tắc.
+- [x] Trang test đã xoá từ `65c5570`; 6 link bảo vệ còn đủ; không xoá thêm file.
+- [x] Audit Ch.2 28 + Ch.3 46 = 0 lỗi; đồng bộ chương `--check` khớp.
+- [x] Cập nhật `TRANG-THAI-DU-AN.md` mục `DOC-07`.
+
 ## ✅ XONG 2026-12-27 — Fade nhạc Gọi món + tiểu nhị album + birefnet
 - [x] `play.html`: fade-out 1.5s rồi pause, fade-in 1s; hủy timer khi thao tác nhanh.
 - [x] Tiểu nhị cạnh menu đổi ảnh theo album chung, khớp xác nhận; Chọn lại bốc tấm khác.

@@ -2,10 +2,11 @@
 
 > **Một nơi duy nhất** để **sếp**, **Gemini**, và **OpenHands** nhìn vào là biết ngay việc gì xong, việc gì đang dở, AI nào đang chạy ở đâu.
 
-> Cập nhật lần cuối: `2026-12-26` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 1d6b76b]`).
+> Cập nhật lần cuối: `2026-12-27` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 9c4aeb9]`).
 
 | Mã việc | Nội dung công việc | Phụ trách | Trạng thái | Nơi chạy / Ghi chú |
 | :--- | :--- | :--- | :--- | :--- |
+| `DOC-07` | Nhận lại gói 5 file bàn giao 2026-12-19 (lần 3) | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 9c4aeb9]` Zip trùng bản DOC-04/DOC-06: `chuong1` 45/45 đoạn giống hệt, chỉ thiếu `ket` nên **giữ `ket` + bản repo**, không đè; `BAN-DO`/`TRANG`/`HUONG` repo mới hơn nên giữ; `GIAO` giống hệt; `AGENTS` đã có 6 quy tắc; trang test đã xoá từ `65c5570`; audit Ch.2 28 + Ch.3 46 = **0 lỗi**; 6 link bảo vệ còn đủ |
 | `SYS-01` | Bỏ hoàn toàn **Hệ Thống** khỏi Chương 1 (`c1_p01` → `c1_p19`) | Gemini → OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 65c5570]` Đã chép bản Gemini vào `game/chapters/chuong1.json` (45/45 đoạn) và đồng bộ `docs/game/du-lieu/chuong1.json`. Quét lại: không còn Hệ Thống; `c1_p01` chỉ còn câu phủ định *"không có bất kỳ bàn tay vàng…"* |
 | `C1-01` | Viết lại toàn bộ **Chương 1** văn phong tiên hiệp, khớp Ch.2–3, chuẩn tính cách `nvc` / Tuyết Cơ / Hàn Lập | Gemini → OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 65c5570]` Đã nhận bản viết lại. **Đã giữ lại khối `ket` cuối chương từ bản cũ** vì file bàn giao thiếu khối này (xem ghi chú dưới) |
 | `DATA-01` | Đồng bộ dữ liệu chương 1 sang bản web | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 65c5570]` `python3 tools/ban-giao/dong_bo_du_lieu.py` rồi `--check` → "Dữ liệu chương đã đồng bộ" |
