@@ -404,14 +404,28 @@ body{
 }
 .taq-npc-wrap.hidden { opacity: 0; transform: translateX(18px); }
 .taq-npc-img, .taq-npc-img-cfm {
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0%, #000 6%, #000 76%, transparent 100%),
-    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to bottom, transparent 0%, #000 6%, #000 76%, transparent 100%),
-    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.22) 7%,
+    rgba(0, 0, 0, 0.85) 15%,
+    #000 23%,
+    #000 77%,
+    rgba(0, 0, 0, 0.85) 85%,
+    rgba(0, 0, 0, 0.22) 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.22) 7%,
+    rgba(0, 0, 0, 0.85) 15%,
+    #000 23%,
+    #000 77%,
+    rgba(0, 0, 0, 0.85) 85%,
+    rgba(0, 0, 0, 0.22) 93%,
+    transparent 100%
+  );
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-size: 100% 100%;
@@ -420,7 +434,7 @@ body{
 .taq-npc-img {
   display: block; width: 100%; height: auto;
   background: transparent; border: none; object-fit: contain;
-  filter: brightness(0.94) sepia(0.06) drop-shadow(0 12px 30px rgba(0, 0, 0, 0.45));
+  filter: brightness(0.84) contrast(0.95) saturate(0.90) sepia(0.11);
   transform-origin: 50% 0%;
   transition: opacity .2s ease, transform .26s ease, transform-origin .26s ease;
 }
@@ -501,12 +515,12 @@ body{
 .taq-npc-img-cfm {
   position: relative; z-index: 1; max-height: 100%;
   max-width: min(86vw, 340px); object-fit: contain; object-position: bottom center;
-  filter: brightness(0.94) sepia(0.06) drop-shadow(0 12px 30px rgba(0, 0, 0, 0.45));
+  filter: brightness(0.84) contrast(0.95) saturate(0.90) sepia(0.11);
   transform-origin: 50% 0%;
   transition: transform .26s ease, transform-origin .26s ease;
 }
 .taq-npc-fallback-cfm {
-  position: relative; z-index: 1; width: 210px; min-height: 250px; margin-bottom: 18px;
+  position: relative; z-index: 1; width: 210px; min-height: 250px; margin-bottom: 124px;
   border-radius: 18px;
   background: linear-gradient(180deg, rgba(46, 30, 26, 0.92), rgba(20, 14, 15, 0.95));
   border: 1px dashed rgba(235, 193, 126, 0.55);
@@ -6310,6 +6324,8 @@ function taqMoXacNhan(mon, srcChon) {
 function taqChonMon(ma) {
   const mon = TAQ_MON.find(m => m.id === ma);
   if (!mon) return;
+  taqMonMa = ma;
+  if (typeof taqCapNhatActive === "function") taqCapNhatActive();
   kloAmNenFadeOut(1500);
   const giu = taqMenuNpcMon === ma && taqMenuNpcSrc;
   const src = giu ? taqMenuNpcSrc : taqBocNpcChoMon(mon);
