@@ -71,6 +71,16 @@ th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;
 .taq-album-rong{font-size:10px;color:#b9a8b7;line-height:1.4;padding:2px 0}
 .taq-album-tt{margin-top:5px;font-size:10.5px;line-height:1.4;color:#ffcf8a}
 .taq-album-tt .ok{color:#6ee7b7}.taq-album-tt .warn{color:#ffcf8a}.taq-album-tt .muted{color:#b9a8b7}
+.taq-album-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 6px;flex-wrap:wrap}
+.taq-album-bar-btns{display:flex;align-items:center;gap:6px}
+.taq-album-btn{border:1px solid #5d4160;background:#1f1526;color:#f5e6ef;border-radius:7px;padding:4px 8px;font-size:10.5px;cursor:pointer;font-family:inherit}
+.taq-album-btn-del{border-color:#9f1239;background:rgba(159,18,57,.85);color:#fff;font-weight:600}
+.taq-album-btn-del:disabled{opacity:.4;cursor:not-allowed}
+.taq-album-thumb{cursor:pointer}
+.taq-album-thumb.chon{border-color:#fb7185;box-shadow:0 0 0 1.5px #fb7185}
+.taq-album-tick{position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:5px;border:1.5px solid rgba(255,255,255,.78);background:rgba(18,12,24,.72);color:#fff;font-size:12px;font-weight:700;line-height:16px;text-align:center;padding:0;cursor:pointer;z-index:2}
+.taq-album-thumb.chon .taq-album-tick{background:#e11d48;border-color:#fecdd3}
+.taq-album-thumb.chon img{opacity:.72}
 .klo-nhay{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:10px 0 4px;
   font-size:12px;color:#c9a9ba}
 .klo-nhay b{color:#ffb3c8;font-size:12px}
@@ -3312,10 +3322,32 @@ function taqAlbumEsc(s){
 function taqAlbumChuan(ds){
   const out={};
   (ds&&typeof ds==='object'?Object.keys(ds):[]).forEach(k=>{
+    if(k==='meta') return;
     out[k]=Array.isArray(ds[k])?ds[k].map(x=>String(x||'').split('/').pop()).filter(Boolean):[];
   });
   if(ds && ds.meta && typeof ds.meta==='object' && !Array.isArray(ds.meta)) out.meta=ds.meta;
   return out;
+}
+const TAQ_CHON={};
+let TAQ_DANG_XOA=false;
+
+function taqAlbumSet(ma){
+  if(!TAQ_CHON[ma]) TAQ_CHON[ma]=new Set();
+  return TAQ_CHON[ma];
+}
+function taqAlbumToggleChon(ma, ten){
+  if(TAQ_DANG_XOA) return;
+  const s=taqAlbumSet(ma);
+  if(s.has(ten)) s.delete(ten); else s.add(ten);
+  taqAlbumHien(ma);
+}
+function taqAlbumChonTatCa(ma){
+  if(TAQ_DANG_XOA) return;
+  const ds=TAQ_ANH[ma]||[];
+  const s=taqAlbumSet(ma);
+  if(s.size>=ds.length && ds.length>0) s.clear();
+  else ds.forEach(t=>s.add(t));
+  taqAlbumHien(ma);
 }
 function taqAlbumHien(ma){
   const hop=document.querySelector('[data-taq-album="'+ma+'"]');
@@ -3325,14 +3357,26 @@ function taqAlbumHien(ma){
   const thumbs=hop.querySelector('[data-taq-album-thumbs]');
   if(count) count.textContent=ds.length+' ảnh';
   if(!thumbs) return;
+  const s=taqAlbumSet(ma);
+  [...s].forEach(t=>{ if(!ds.includes(t)) s.delete(t); });
   if(!ds.length){
     thumbs.innerHTML='<span class="taq-album-rong">Chưa có ảnh — up ảnh đầu tiên cho món này.</span>';
     return;
   }
-  thumbs.innerHTML=ds.map(ten=>'<span class="taq-album-thumb" data-taq-album-thumb="'+taqAlbumEsc(ten)+'">'
-    +'<img src="../assets/klo/'+encodeURIComponent(ten)+'?v='+Date.now()+'" alt="" loading="lazy">'
-    +'<button type="button" class="taq-album-xoa" data-taq-ma="'+taqAlbumEsc(ma)+'" data-taq-ten="'+taqAlbumEsc(ten)+'" '
-    +'onclick="taqAlbumXoa(this)" title="Xoá '+taqAlbumEsc(ten)+'">✕</button></span>').join('');
+  const tatCa=(s.size===ds.length && ds.length>0);
+  const bar='<div class="taq-album-bar" style="width:100%">'
+    +'<div class="taq-album-bar-btns">'
+    +'<button type="button" class="taq-album-btn" data-taq-ma="'+taqAlbumEsc(ma)+'" onclick="taqAlbumChonTatCa(this.dataset.taqMa)"'+(TAQ_DANG_XOA?' disabled':'')+'>'+(tatCa?'Bỏ chọn hết':'Chọn tất cả')+'</button>'
+    +'<button type="button" class="taq-album-btn taq-album-btn-del" data-taq-ma="'+taqAlbumEsc(ma)+'" onclick="taqAlbumXoaHangLoat(this.dataset.taqMa)"'+((!s.size||TAQ_DANG_XOA)?' disabled':'')+'>🗑 Xoá'+(s.size?' '+s.size+' ảnh':' hàng loạt')+'</button>'
+    +'</div></div>';
+  thumbs.innerHTML=bar+ds.map(ten=>{
+    const chon=s.has(ten);
+    return '<span class="taq-album-thumb'+(chon?' chon':'')+'" data-taq-album-thumb="'+taqAlbumEsc(ten)+'" data-taq-ma="'+taqAlbumEsc(ma)+'" data-taq-ten="'+taqAlbumEsc(ten)+'" onclick="taqAlbumToggleChon(this.dataset.taqMa,this.dataset.taqTen)">'
+      +'<img src="../assets/klo/'+encodeURIComponent(ten)+'?v='+Date.now()+'" alt="" loading="lazy">'
+      +'<button type="button" class="taq-album-tick" aria-label="Chọn '+taqAlbumEsc(ten)+'" onclick="event.stopPropagation();taqAlbumToggleChon(this.parentNode.dataset.taqMa,this.parentNode.dataset.taqTen)">'+(chon?'✓':'')+'</button>'
+      +'<button type="button" class="taq-album-xoa" data-taq-ma="'+taqAlbumEsc(ma)+'" data-taq-ten="'+taqAlbumEsc(ten)+'" '
+      +'onclick="event.stopPropagation();taqAlbumXoa(this)" title="Xoá '+taqAlbumEsc(ten)+'">✕</button></span>';
+  }).join('');
 }
 function taqAlbumHienTatCa(){
   document.querySelectorAll('[data-taq-album]').forEach(h=>taqAlbumHien(h.dataset.taqAlbum));
@@ -3455,6 +3499,54 @@ async function taqAlbumXoa(btn){
     taqAlbumTt(ma,'<span class="ok">✅ Đã xoá '+taqAlbumEsc(ten)+' và cập nhật manifest.</span>');
   }catch(e){
     taqAlbumTt(ma,'<span class="warn">⚠️ '+(window.XG?XG.loi(e):(e.message||e))+'</span>');
+  }
+}
+async function taqAlbumXoaHangLoat(ma){
+  if(TAQ_DANG_XOA) return;
+  const s=taqAlbumSet(ma);
+  const dsXoa=(TAQ_ANH[ma]||[]).filter(t=>s.has(t));
+  if(!dsXoa.length) return;
+  if(!confirm('Xoá hàng loạt '+dsXoa.length+' ảnh đã chọn khỏi game ('+ma+')?\n\n'+dsXoa.slice(0,12).join('\n')+(dsXoa.length>12?'\n… và '+(dsXoa.length-12)+' ảnh khác':''))) return;
+  if(!XG.token()){
+    taqAlbumTt(ma,'<span class="warn">⚠ Chưa kết nối GitHub.</span>');
+    return;
+  }
+  TAQ_DANG_XOA=true;
+  taqAlbumHien(ma);
+  let daXoa=0, loi=[];
+  try{
+    for(let i=0;i<dsXoa.length;i++){
+      const ten=dsXoa[i];
+      taqAlbumTt(ma,'<span class="muted">⏳ Đang xoá '+(i+1)+'/'+dsXoa.length+' ảnh ('+taqAlbumEsc(ten)+')…</span>');
+      try{
+        const duong='docs/assets/klo/'+ten;
+        const cu=await XG.api('/repos/'+XG.REPO+'/contents/'+duong+'?ref=main');
+        await XG.api('/repos/'+XG.REPO+'/contents/'+duong,{method:'DELETE',
+          body:{message:'Xưởng video: xoá album '+ma+' — '+ten+' [skip tach-nen]',sha:cu.sha,branch:'main'}});
+        TAQ_ANH[ma]=(TAQ_ANH[ma]||[]).filter(x=>x!==ten);
+        if(TAQ_ANH.meta) delete TAQ_ANH.meta[ten];
+        s.delete(ten);
+        daXoa++;
+      }catch(err){
+        loi.push(ten+': '+(window.XG?XG.loi(err):(err.message||err)));
+      }
+    }
+    if(daXoa>0){
+      taqAlbumTt(ma,'<span class="muted">⏳ Đang cập nhật manifest (taq-mon-anh.json)…</span>');
+      await taqAlbumLuu();
+    }
+    if(!loi.length){
+      const msg='Đã xoá xong '+daXoa+'/'+dsXoa.length+' ảnh khỏi game và cập nhật manifest!';
+      taqAlbumTt(ma,'<span class="ok">✅ '+taqAlbumEsc(msg)+'</span>');
+      alert('✅ '+msg);
+    }else{
+      const msg='Đã xoá '+daXoa+'/'+dsXoa.length+' ảnh ('+loi.length+' ảnh lỗi).';
+      taqAlbumTt(ma,'<span class="warn">⚠ '+taqAlbumEsc(msg)+' '+taqAlbumEsc(loi.slice(0,3).join(' | '))+'</span>');
+      alert('⚠ '+msg+'\n'+loi.slice(0,5).join('\n'));
+    }
+  }finally{
+    TAQ_DANG_XOA=false;
+    taqAlbumHien(ma);
   }
 }
 function taqJsonHien(ds){
