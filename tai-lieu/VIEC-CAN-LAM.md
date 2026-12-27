@@ -5,6 +5,14 @@
 > Cập nhật lần cuối: **2026-12-23** (xưởng âm Khoái Lạc Oa + nối audio)
 
 
+## ✅ XONG 2026-12-27 — Fade nhạc Gọi món + tiểu nhị album + birefnet
+- [x] `play.html`: fade-out 1.5s rồi pause, fade-in 1s; hủy timer khi thao tác nhanh.
+- [x] Tiểu nhị cạnh menu đổi ảnh theo album chung, khớp xác nhận; Chọn lại bốc tấm khác.
+- [x] `tach_nen_taq.py`: birefnet mặc định, fallback isnet, tắt matting, bỏ rác/defringe/feather.
+- [x] Workflow: birefnet mặc định, swap 8 GB, timeout 45 phút; giữ concurrency/rebase.
+- [x] Engine 360/0; API 743/0; Playwright 390/1280 pass 0 pageerror; unit tách nền + đồng bộ chương OK.
+- [ ] Push code + dispatch birefnet 36 ảnh + cập nhật HOP/TRANG.
+
 ## ✅ XONG 2026-12-26 — Nhận lại gói 5 file bàn giao 2026-12-19
 - [x] Đọc zip; `GIAO` giống hệt, `AGENTS` đã có quy tắc.
 - [x] `chuong1` 45/45, giữ khối `ket`, đồng bộ + `--check` khớp.

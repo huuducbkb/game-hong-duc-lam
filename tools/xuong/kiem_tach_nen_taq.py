@@ -44,9 +44,11 @@ def main() -> int:
     fringe[20:60, 16:20] = (18, 18, 18, 100)
     fringe[20:60, 60:64] = (18, 18, 18, 100)
     fringe[0:8, 0:8, 3] = 5
+    fringe[70:74, 70:74] = (255, 255, 255, 255)  # đảo nhỏ 16 px phải bị bỏ
     sach = mod.lam_sach_vien(Image.fromarray(fringe, "RGBA"))
     a = np.array(sach)[..., 3]
-    assert a[0:8, 0:8].max() == 0, "alpha rác < 18 phải về 0"
+    assert a[0:8, 0:8].max() == 0, "alpha rác < 24 phải về 0"
+    assert a[70:74, 70:74].max() == 0, "đảo alpha nhỏ phải bị bỏ"
     vien = np.array(sach)[16:64, 16:64][:, :, :3]
     assert vien.mean() > 120, "viền tối phải được khử ám màu"
 

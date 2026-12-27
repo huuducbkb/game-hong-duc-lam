@@ -41,6 +41,7 @@ def kiem_tra_kich_thuoc(page, nhan):
 def kiem_album_ba_anh(page):
     page.evaluate("localStorage.removeItem('hdttl_taq_anh_da_xem')")
     srcs = []
+    last_side = ""
     for _ in range(9):
         page.locator(".taq-dish").nth(0).click()
         page.wait_for_timeout(180)
@@ -51,13 +52,57 @@ def kiem_album_ba_anh(page):
         ten = src.split("/")[-1].split("?")[0]
         assert ten in ("klo_npc_taq_mon_01.png", "klo_npc_taq_mon_01_02.png",
                        "klo_npc_taq_mon_01_03.png"), ten
-        if srcs:
-            assert ten != srcs[-1], ("lặp ngay tấm vừa hiện", srcs[-1], ten)
+        side = page.locator("#taqNpcImg").get_attribute("src") or ""
+        side_ten = side.split("/")[-1].split("?")[0]
+        assert side_ten == ten, ("cô tiểu nhị cạnh menu không khớp xác nhận", side_ten, ten)
+        if last_side:
+            assert ten != last_side, ("lặp ngay tấm vừa hiện", last_side, ten)
         srcs.append(ten)
         page.locator("#taqCfmCancel").click()
-        page.wait_for_timeout(90)
+        page.wait_for_timeout(140)
+        side_sau = page.locator("#taqNpcImg").get_attribute("src") or ""
+        last_side = side_sau.split("/")[-1].split("?")[0]
+        if len(srcs) < 3:
+            assert last_side != ten, ("Chọn lại phải bốc tấm khác", ten, last_side)
     assert set(srcs) == {"klo_npc_taq_mon_01.png", "klo_npc_taq_mon_01_02.png",
                          "klo_npc_taq_mon_01_03.png"}, srcs
+
+def doc_am_nen(page):
+    return page.evaluate("""() => {
+      try {
+        const el = kloAmNenEl;
+        return { co: !!el, vol: el ? el.volume : -1, paused: el ? el.paused : true,
+                 tam: el ? !!el._kloTamDung : false, khu: kloAmNenKhu || '' };
+      } catch (e) { return { err: String(e) }; }
+    }""")
+
+def kiem_fade_nhac(page):
+    # Đang mở menu sau kiem_album; đóng menu để nhạc fade-in lại.
+    page.locator("#taqMenuClose").click()
+    page.wait_for_timeout(1200)
+    page.wait_for_function(
+        "() => { try { return kloAmNenEl && !kloAmNenEl.paused && kloAmNenEl.volume > 0.20; } catch (e) { return false; } }",
+        timeout=5000)
+    d0 = doc_am_nen(page)
+    assert d0["co"] and not d0["paused"] and d0["vol"] > 0.05, d0
+    # Mở Gọi món: fade-out 1.5s, âm lượng phải giảm trước khi pause.
+    page.locator('button:has-text("Gọi món")').first.click()
+    page.wait_for_timeout(450)
+    d1 = doc_am_nen(page)
+    assert not d1["paused"], ("nhạc phải còn phát trong lúc fade", d1)
+    assert d1["vol"] < d0["vol"] - 0.03, ("âm lượng phải giảm dần", d0, d1)
+    page.wait_for_timeout(1250)
+    d2 = doc_am_nen(page)
+    assert d2["vol"] <= 0.01, ("phải fade về 0", d2)
+    assert d2["paused"], ("phải pause sau fade-out, không cắt ngang", d2)
+    # Đóng menu: fade-in lại ~1s.
+    page.locator("#taqMenuClose").click()
+    page.wait_for_timeout(1200)
+    d3 = doc_am_nen(page)
+    assert d3["co"] and not d3["paused"] and d3["vol"] > 0.20, ("phải fade-in lại", d3)
+    # Mở lại menu cho kịch bản xác nhận bên dưới.
+    page.locator('button:has-text("Gọi món")').first.click()
+    page.wait_for_timeout(150)
 
 
 def chay_viewport(browser, rong, cao):
@@ -86,6 +131,7 @@ def chay_viewport(browser, rong, cao):
     mo_trang(page, "docs/game/play.html")
     vao_quan(page)
     kiem_album_ba_anh(page)
+    kiem_fade_nhac(page)
 
     assert page.locator("#kloLinhThach").text_content() == "10000"
 

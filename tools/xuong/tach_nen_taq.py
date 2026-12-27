@@ -7,7 +7,7 @@ from io import BytesIO
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 from rembg import new_session, remove
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -19,13 +19,9 @@ OUT_DIR = ROOT / "docs/assets/klo"
 EXTS = {".png", ".jpg", ".jpeg", ".webp"}
 TARGET_W, TARGET_H = 900, 1200  # 3:4
 MARGIN_RATIO = 0.04  # chừa lề 4% mỗi cạnh
-ALPHA_SACH = 18
-MATTING = dict(
-    alpha_matting=True,
-    alpha_matting_foreground_threshold=240,
-    alpha_matting_background_threshold=10,
-    alpha_matting_erode_size=8,
-)
+ALPHA_SACH = 24
+MIN_RAC = 48
+MATTING = dict(alpha_matting=False)
 
 
 def _lan_mau_vien(rgb: np.ndarray, known: np.ndarray, so_vong: int = 12) -> np.ndarray:
@@ -55,19 +51,49 @@ def _lan_mau_vien(rgb: np.ndarray, known: np.ndarray, so_vong: int = 12) -> np.n
     return np.clip(fill, 0, 255).astype(np.uint8)
 
 
+def _bo_rac_nho(alpha: np.ndarray, min_area: int = MIN_RAC) -> np.ndarray:
+    """Bỏ các đảo alpha nhỏ rời rạc (rác nền), giữ vùng liền mạch của nhân vật."""
+    mask = alpha > 0
+    if not mask.any():
+        return alpha
+    seen = np.zeros(mask.shape, dtype=bool)
+    h, w = mask.shape
+    for y, x in zip(*np.nonzero(mask)):
+        y, x = int(y), int(x)
+        if seen[y, x]:
+            continue
+        stack = [(y, x)]
+        seen[y, x] = True
+        pts = []
+        while stack:
+            cy, cx = stack.pop()
+            pts.append((cy, cx))
+            for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                ny, nx = cy + dy, cx + dx
+                if 0 <= ny < h and 0 <= nx < w and mask[ny, nx] and not seen[ny, nx]:
+                    seen[ny, nx] = True
+                    stack.append((ny, nx))
+        if len(pts) < min_area:
+            for py, px in pts:
+                alpha[py, px] = 0
+    return alpha
+
+
 def lam_sach_vien(img: Image.Image) -> Image.Image:
-    """Khử quầng tối ở viền: ngưỡng alpha rác + lan màu foreground vào biên mờ."""
+    """Bỏ rác nền, ngưỡng alpha rác và khử ám tối ở viền (không ăn mòn chi tiết)."""
     arr = np.array(img.convert("RGBA"), dtype=np.uint8)
     alpha = arr[..., 3].copy()
     alpha[alpha < ALPHA_SACH] = 0
+    alpha = _bo_rac_nho(alpha)
     # Chỉ lấy pixel gần đục làm nguồn màu; màu semi-trong suốt thường đã bị ám nền.
     nguon = alpha >= 235
     if not nguon.any():
         nguon = alpha >= 128
     if nguon.any():
         mau = _lan_mau_vien(arr[..., :3], nguon)
-        # Thay cả pixel semi-trong suốt bằng màu foreground gần nhất.
-        arr[..., :3] = np.where((alpha < 235)[..., None], mau, arr[..., :3])
+        # Chỉ đổi các pixel viền còn tối; giữ màu tóc/voan/da mảnh.
+        am_toi = (alpha < 235) & (arr[..., :3].mean(axis=2) < 110)
+        arr[..., :3] = np.where(am_toi[..., None], mau, arr[..., :3])
     arr[..., 3] = alpha
     return Image.fromarray(arr, "RGBA")
 
@@ -75,7 +101,7 @@ def lam_sach_vien(img: Image.Image) -> Image.Image:
 def can_ti_le_3_4(img: Image.Image) -> Image.Image:
     rgba = img.convert("RGBA")
     alpha = rgba.getchannel("A")
-    # Lấy khung bao chủ thể theo alpha > 18 để bỏ vùng nhiễu mờ sát rìa.
+    # Lấy khung bao chủ thể theo alpha > 24 để bỏ vùng nhiễu mờ sát rìa.
     mask = alpha.point(lambda a: 255 if a > ALPHA_SACH else 0)
     bbox = mask.getbbox()
     if bbox:
@@ -96,7 +122,11 @@ def can_ti_le_3_4(img: Image.Image) -> Image.Image:
         offset_y = (TARGET_H - new_h) // 2
     canvas.paste(resized, (offset_x, offset_y), resized)
     arr = np.array(canvas)
-    alpha_cuoi = arr[..., 3]
+    # Feather ~1px cho mép mềm tự nhiên, rồi dọn alpha rác sau khi resize.
+    alpha_mem = Image.fromarray(arr[..., 3], "L").filter(ImageFilter.GaussianBlur(0.8))
+    alpha_cuoi = np.array(alpha_mem)
+    # Giữ ruột nhân vật đục hoàn toàn; chỉ feather dải mép mỏng.
+    alpha_cuoi[alpha_cuoi >= 250] = 255
     alpha_cuoi[alpha_cuoi < ALPHA_SACH] = 0
     arr[..., 3] = alpha_cuoi
     return Image.fromarray(arr, "RGBA")
@@ -114,12 +144,33 @@ def ten_dich(name: str) -> str | None:
     return TA.ten_cho(slot, so, ".png")
 
 
+def _ram_con_trong_gb() -> float | None:
+    """RAM + swap còn trống; birefnet cần khoảng 9 GB lúc suy luận."""
+    try:
+        tong = 0
+        thay = False
+        for dong in Path("/proc/meminfo").read_text(encoding="utf-8").splitlines():
+            if dong.startswith("MemAvailable:"):
+                tong += int(dong.split()[1]) / 1024 / 1024
+                thay = True
+            elif dong.startswith("SwapFree:"):
+                tong += int(dong.split()[1]) / 1024 / 1024
+        return tong if thay else None
+    except Exception:
+        return None
+
+
 def tao_session(model: str):
-    """Tạo session; auto thử birefnet trước rồi fallback isnet-general-use."""
-    ds = ["birefnet-general", "isnet-general-use"] if model == "auto" else [model]
+    """Tạo session; birefnet mặc định, fallback isnet-general-use nếu thiếu RAM/tải lỗi."""
+    ds = ["birefnet-general", "isnet-general-use"] if model in ("auto", "birefnet-general") else [model]
     if "isnet-general-use" not in ds:
         ds.append("isnet-general-use")
-    for ten in ds:
+    ram = _ram_con_trong_gb()
+    # birefnet-general cần ~9 GB RAM lúc suy luận; runner GitHub 7 GB sẽ bị OOM.
+    if ds[0] == "birefnet-general" and ram is not None and ram < 10:
+        print(f"[MODEL] RAM trống {ram:.1f} GB < 10 GB — bỏ qua birefnet-general, dùng isnet-general-use")
+        ds = ["isnet-general-use"]
+    for ten in dict.fromkeys(ds):
         try:
             print(f"[MODEL] Đang nạp {ten}…")
             return new_session(ten), ten
@@ -129,19 +180,16 @@ def tao_session(model: str):
 
 
 def tach_nen(raw_bytes: bytes, session) -> bytes:
-    try:
-        return remove(raw_bytes, session=session, **MATTING)
-    except Exception as e:
-        print(f"[MATTING] Lỗi matting ({type(e).__name__}: {e}) — thử lại không matting")
-        return remove(raw_bytes, session=session, alpha_matting=False)
+    """Tách nền không alpha matting để không ăn mất cánh tay/vùng tối."""
+    return remove(raw_bytes, session=session, **MATTING)
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--inbox", default=str(INBOX_DIR))
     ap.add_argument("--out", default=str(OUT_DIR))
-    ap.add_argument("--model", default="isnet-general-use",
-                    help="isnet-general-use (mặc định), birefnet-general, hoặc auto")
+    ap.add_argument("--model", default="birefnet-general",
+                    help="birefnet-general (mặc định), isnet-general-use, hoặc auto")
     ap.add_argument("--reprocess-all", action="store_true",
                     help="Tách nền lại cả ảnh đã có PNG đích")
     args = ap.parse_args()
@@ -173,15 +221,26 @@ def main() -> int:
             bo_qua += 1
             continue
         raw_bytes = f.read_bytes()
-        cut_bytes = tach_nen(raw_bytes, session)
+        try:
+            cut_bytes = tach_nen(raw_bytes, session)
+        except Exception as e:
+            if model_dung == "isnet-general-use":
+                raise
+            print(f"[FALLBACK] {model_dung} lỗi khi xử lý {f.name}: {type(e).__name__}: {e}")
+            session, model_dung = tao_session("isnet-general-use")
+            cut_bytes = tach_nen(raw_bytes, session)
         cut_img = Image.open(BytesIO(cut_bytes))
         final_img = can_ti_le_3_4(lam_sach_vien(cut_img))
         final_img.save(dest, format="PNG", optimize=True)
-        print(f"[OK] {f.name} -> {dest.resolve().relative_to(ROOT)} ({TARGET_W}x{TARGET_H})")
+        try:
+            rel = dest.resolve().relative_to(ROOT)
+        except ValueError:
+            rel = dest
+        print(f"[OK] {f.name} -> {rel} ({TARGET_W}x{TARGET_H}) · model={model_dung}")
         da_xu_ly += 1
 
     TA.ghi_manifest(out_dir)
-    print(f"Model: {model_dung} · đã tách nền: {da_xu_ly} · bỏ qua: {bo_qua}")
+    print(f"Model thực tế: {model_dung} · đã tách nền: {da_xu_ly} · bỏ qua: {bo_qua}")
     return 0
 
 

@@ -3077,7 +3077,7 @@ check("Gọi món bốc album riêng từng món, không lặp ngay, fallback kh
                                  "taqNapAnh", "taqAlbumCuaMon", "taqBocAnhMon",
                                  "taqDuongDanAnhMon", "vuaRoi")), True)
 check("Gọi món xác nhận tiểu nhị: chưa trừ trước, trừ đúng giá, mở lại 0 LT",
-      all(x in _pg_klo for x in ("let taqPendingMonId = null;", "taqMoXacNhan(mon)",
+      all(x in _pg_klo for x in ("let taqPendingMonId = null;", "taqMoXacNhan(mon, src)",
                                  "const gia = Number(mon.price) || 0",
                                  "if (dangCo < gia)", "st.linh_thach = dangCo - gia",
                                  "taqMonDaGoi = mon.id", "taqFlashVi()", "Xem lại (0 LT)",
@@ -3255,12 +3255,16 @@ check("Tách nền TAQ: concurrency gom run + rebase trước push + reprocess_a
       all(x in _wf_taq for x in ("concurrency:", "group: tach-nen-taq",
                                  "cancel-in-progress: true", "git pull --rebase origin main",
                                  "reprocess_all", "workflow_dispatch")), True)
-check("Tách nền TAQ: model isnet-general-use + alpha matting + làm sạch viền",
-      all(x in _script_taq for x in ("isnet-general-use", "alpha_matting=True",
-                                     "alpha_matting_foreground_threshold=240",
-                                     "alpha_matting_background_threshold=10",
-                                     "alpha_matting_erode_size=8", "ALPHA_SACH = 18",
-                                     "lam_sach_vien", "--reprocess-all")), True)
+check("Tách nền TAQ: birefnet mặc định + tắt matting + hậu xử lý an toàn",
+      all(x in _script_taq for x in ("birefnet-general", "isnet-general-use",
+                                     "alpha_matting=False", "ALPHA_SACH = 24", "MIN_RAC = 48",
+                                     "_bo_rac_nho", "lam_sach_vien", "GaussianBlur(0.8)",
+                                     "am_toi", "_ram_con_trong_gb", "RAM trống", "--reprocess-all"))
+      and "alpha_matting=True" not in _script_taq, True)
+check("Gọi món: fade nhạc nền 1.5s + fade-in + tiểu nhị đổi ảnh theo album",
+      all(x in _pg_klo for x in ("kloAmNenFadeOut(1500)", "kloAmNenFadeIn(1000)",
+                                 "taqAmNenFadeInNeuRanh", "taqBocNpcChoMon",
+                                 "taqNpcAnh", "dataset.src", "taqMoXacNhan(mon, src)")), True)
 check("Xưởng báo đúng ghi chú bot tách nền 1–3 phút",
       all(x in _pv_klo for x in ("Đã up xong lên inbox — bot GitHub Actions đang tách nền",
                                  "(khoảng 1–3 phút), bấm Kiểm tra lại sau khi bot chạy xong.")), True)

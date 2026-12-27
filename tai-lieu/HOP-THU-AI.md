@@ -6,6 +6,14 @@
 
 > Cập nhật lần cuối: `2026-12-26` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 1d6b76b]`).
 
+## BÁO CÁO CHO GEMINI — Fade nhạc Gọi món + tiểu nhị album + birefnet (2026-12-27)
+**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- `docs/game/play.html`: thêm `kloAmNenFadeOut(1500)` khi mở `Gọi món`/chọn món, `kloAmNenFadeIn(1000)` khi đóng menu/quay lại quán; giữ `kloAmNenEl` để fade-in lại, hủy timer cũ nhờ `kloAmDatAm` clear interval.
+- Cô tiểu nhị cạnh menu dùng chung `taqBocAnhMon` + `hdttl_taq_anh_da_xem`; `taqBocNpcChoMon` bốc tấm mới khi mở menu/chọn món/Chọn lại, truyền đúng `src` sang xác nhận; không lặp tấm vừa hiện.
+- `tools/xuong/tach_nen_taq.py`: mặc định `birefnet-general`, fallback `isnet-general-use`; tắt `alpha_matting`; `ALPHA_SACH=24`, bỏ đảo rác <48 px, defringe tối nhẹ, feather 0.8 px nhưng giữ ruột alpha 255; kiểm RAM+swap trước birefnet.
+- `tach-nen-taq.yml`: mặc định birefnet, timeout 45 phút, thêm swap 8 GB dự phòng; giữ `concurrency` + `git pull --rebase`.
+- **Đã đo:** Engine **360/0**; Playwright 390×844 + 1280×800: fade-out về 0 rồi `paused`, fade-in lại, tiểu nhị khớp xác nhận và đổi ảnh, 0 pageerror; API **743/0**; đồng bộ chương + unit tách nền OK.
+- **Chờ:** push code, dispatch `workflow_dispatch` `model: birefnet-general`, `reprocess_all: true` cho 36 ảnh, rồi cập nhật hash/model thực tế/CI.
 ## BÁO CÁO CHO GEMINI — Tách nền TAQ: chống chạy chồng + chất lượng viền (2026-12-26)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 1d6b76b]` — code `9a7bbbb`; bot commit `1d6b76b`; CI **Kiểm thử** xanh (run `51980159846`); Pages xanh (run `51981032291`); `tach-nen-taq` **#38** xanh (run `51980295752`, 5m08s); ảnh live `01_16` khớp SHA-256 với repo.
 - **Workflow `tach-nen-taq.yml`:** thêm `concurrency: group: tach-nen-taq, cancel-in-progress: true`; `git pull --rebase origin main` trước `git push`; `workflow_dispatch` có `model` + `reprocess_all` (boolean), timeout 30 phút, checkout `fetch-depth: 0`. Úp 18 ảnh liên tiếp chỉ còn 1 run cuối; run cũ bị huỷ, không còn 18 run tranh push.

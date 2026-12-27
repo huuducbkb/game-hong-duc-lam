@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       model:
-        description: "Model rembg: isnet-general-use (mặc định), birefnet-general (chậm hơn), hoặc auto"
+        description: "Model rembg: birefnet-general (mặc định), isnet-general-use, hoặc auto"
         required: false
-        default: "isnet-general-use"
+        default: "birefnet-general"
       reprocess_all:
         description: "Tách nền lại toàn bộ ảnh đã có PNG đích"
         type: boolean
@@ -27,7 +27,7 @@ permissions:
 jobs:
   tach-nen:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     if: ${{ !contains(github.event.head_commit.message || '', '[skip tach-nen]') }}
     steps:
       - uses: actions/checkout@v4
@@ -36,10 +36,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Tạo swap dự phòng cho birefnet-general
+        continue-on-error: true
+        run: |
+          sudo fallocate -l 8G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=8192
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
       - run: pip install "rembg[cpu]" pillow numpy onnxruntime
       - name: Tách nền AI + căn 3:4
         env:
-          TAQ_MODEL: ${{ github.event.inputs.model || 'isnet-general-use' }}
+          TAQ_MODEL: ${{ github.event.inputs.model || 'birefnet-general' }}
           TAQ_REPROCESS: ${{ github.event.inputs.reprocess_all || 'false' }}
         run: |
           args=()
