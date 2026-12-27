@@ -46,31 +46,33 @@ def kiem_album_ba_anh(page):
       Math.random = () => seq[i++ % seq.length];
     })()""")
     srcs = []
-    last_side = ""
-    for _ in range(9):
+    for lan in range(6):
+        page.wait_for_function(
+            "() => { const p=document.getElementById('taqMenuPanel'); return p && !p.classList.contains('hidden'); }",
+            timeout=5000)
+        side_truoc = page.locator("#taqNpcImg").get_attribute("src") or ""
+        a = side_truoc.split("/")[-1].split("?")[0]
+        assert a in ("klo_npc_taq_mon_01.png", "klo_npc_taq_mon_01_02.png",
+                     "klo_npc_taq_mon_01_03.png"), a
         page.locator(".taq-dish").nth(0).click()
-        page.wait_for_timeout(180)
         page.wait_for_function(
             "() => { const i=document.getElementById('taqNpcImgCfm'); return i && i.naturalWidth > 0; }",
             timeout=5000)
-        src = page.locator("#taqNpcImgCfm").get_attribute("src") or ""
-        ten = src.split("/")[-1].split("?")[0]
-        assert ten in ("klo_npc_taq_mon_01.png", "klo_npc_taq_mon_01_02.png",
-                       "klo_npc_taq_mon_01_03.png"), ten
-        side = page.locator("#taqNpcImg").get_attribute("src") or ""
-        side_ten = side.split("/")[-1].split("?")[0]
-        assert side_ten == ten, ("cô tiểu nhị cạnh menu không khớp xác nhận", side_ten, ten)
-        if last_side:
-            assert ten != last_side, ("lặp ngay tấm vừa hiện", last_side, ten)
+        cfm = page.locator("#taqNpcImgCfm").get_attribute("src") or ""
+        ten = cfm.split("/")[-1].split("?")[0]
+        assert ten == a, ("cùng món phải giữ đúng cô A", a, ten)
         srcs.append(ten)
         page.locator("#taqCfmCancel").click()
-        page.wait_for_timeout(140)
+        page.wait_for_timeout(160)
         side_sau = page.locator("#taqNpcImg").get_attribute("src") or ""
-        last_side = side_sau.split("/")[-1].split("?")[0]
-        if len(srcs) < 3:
-            assert last_side != ten, ("Chọn lại phải bốc tấm khác", ten, last_side)
-    assert set(srcs) == {"klo_npc_taq_mon_01.png", "klo_npc_taq_mon_01_02.png",
-                         "klo_npc_taq_mon_01_03.png"}, srcs
+        b = side_sau.split("/")[-1].split("?")[0]
+        assert b != a, ("Chọn lại phải bốc tấm khác", a, b)
+        if lan < 5:
+            page.locator("#taqMenuClose").click()
+            page.wait_for_timeout(180)
+            page.locator('button:has-text("Gọi món")').first.click()
+            page.wait_for_timeout(180)
+    assert len(set(srcs)) >= 2, ("album phải có ít nhất 2 cô khác nhau", srcs)
 
 def kiem_zoom_va_mask(page):
     # Ảnh toàn thân 01_03 phải được zoom 1.35, neo đỉnh, không cắt đầu.
@@ -108,14 +110,42 @@ def kiem_zoom_va_mask(page):
     assert side_box["y"] >= 0 and side_box["y"] + side_box["height"] >= thoa_i["y"] - 2, (
         "đáy cô tiểu nhị phải chìm sau thanh thoại", side_box, thoa_i)
 
+def kiem_mot_tieu_nhi(page):
+    # A đang đứng cạnh menu phải đi nguyên sang màn xác nhận, không bốc lại B.
+    page.wait_for_function(
+        "() => { const p=document.getElementById('taqMenuPanel'); return p && !p.classList.contains('hidden'); }",
+        timeout=5000)
+    page.wait_for_timeout(250)
+    a = page.locator("#taqNpcImg").get_attribute("src") or ""
+    assert a, "menu phải có ảnh tiểu nhị A"
+    page.locator(".taq-dish").nth(0).click()
+    page.wait_for_function(
+        "() => { const i=document.getElementById('taqNpcImgCfm'); return i && i.naturalWidth > 0 && i.style.display !== 'none'; }",
+        timeout=8000)
+    b = page.locator("#taqNpcImgCfm").get_attribute("src") or ""
+    assert b.split("?")[0] == a.split("?")[0], ("xác nhận phải giữ đúng cô A", a, b)
+    page.locator("#taqCfmCancel").click()
+    page.wait_for_timeout(350)
+    c = page.locator("#taqNpcImgCfm").get_attribute("src") or ""
+    side = page.locator("#taqNpcImg").get_attribute("src") or ""
+    assert c.split("?")[0] == side.split("?")[0], ("Chọn lại phải đổi cả 2 nơi cùng 1 cô", c, side)
+    assert c.split("?")[0] != a.split("?")[0], ("Chọn lại phải bốc cô khác", a, c)
+
 def doc_am_nen(page):
     return page.evaluate("""() => {
       try {
         const el = kloAmNenEl;
-        return { co: !!el, vol: el ? el.volume : -1, paused: el ? el.paused : true,
+        const g = el && el._kloGainA ? el._kloGainA : null;
+        return { co: !!el, vol: el ? el.volume : -1,
+                 gain: g ? g.gain.value : null,
+                 ctx: typeof ctxTieng !== 'undefined' && ctxTieng ? ctxTieng.state : '',
+                 paused: el ? el.paused : true,
                  tam: el ? !!el._kloTamDung : false, khu: kloAmNenKhu || '' };
       } catch (e) { return { err: String(e) }; }
     }""")
+
+def am_luong(d):
+    return d["gain"] if d.get("gain") is not None else d.get("vol", -1)
 
 def kiem_fade_nhac(page):
     # Đang mở menu sau kiem_album; đóng menu để nhạc fade-in lại.
@@ -125,22 +155,32 @@ def kiem_fade_nhac(page):
         "() => { try { return kloAmNenEl && !kloAmNenEl.paused && kloAmNenEl.volume > 0.20; } catch (e) { return false; } }",
         timeout=5000)
     d0 = doc_am_nen(page)
-    assert d0["co"] and not d0["paused"] and d0["vol"] > 0.05, d0
-    # Mở Gọi món: fade-out 1.5s, âm lượng phải giảm trước khi pause.
+    a0 = am_luong(d0)
+    assert d0["co"] and not d0["paused"] and a0 > 0.05, d0
+    assert d0["gain"] is not None, ("phải có GainNode cho iOS Safari", d0)
+    # Mở Gọi món: fade-out 1.5s, gain phải giảm trước khi pause.
     page.locator('button:has-text("Gọi món")').first.click()
     page.wait_for_timeout(450)
     d1 = doc_am_nen(page)
+    a1 = am_luong(d1)
     assert not d1["paused"], ("nhạc phải còn phát trong lúc fade", d1)
-    assert d1["vol"] < d0["vol"] - 0.03, ("âm lượng phải giảm dần", d0, d1)
+    assert a1 < a0 - 0.03, ("gain phải giảm dần", d0, d1)
     page.wait_for_timeout(1250)
     d2 = doc_am_nen(page)
-    assert d2["vol"] <= 0.01, ("phải fade về 0", d2)
+    assert am_luong(d2) <= 0.01, ("phải fade gain về 0", d2)
     assert d2["paused"], ("phải pause sau fade-out, không cắt ngang", d2)
-    # Đóng menu: fade-in lại ~1s.
+    # Đóng menu: fade-in kéo gain lên lại ~1s.
     page.locator("#taqMenuClose").click()
     page.wait_for_timeout(1200)
     d3 = doc_am_nen(page)
-    assert d3["co"] and not d3["paused"] and d3["vol"] > 0.20, ("phải fade-in lại", d3)
+    assert d3["co"] and not d3["paused"] and am_luong(d3) > 0.20, ("phải fade-in gain lại", d3)
+    # Bấm nhanh mở rồi đóng trước 1.5s: timer pause cũ phải bị hủy.
+    page.locator('button:has-text("Gọi món")').first.click()
+    page.wait_for_timeout(300)
+    page.locator("#taqMenuClose").click()
+    page.wait_for_timeout(1700)
+    d4 = doc_am_nen(page)
+    assert not d4["paused"] and am_luong(d4) > 0.20, ("fade-in phải hủy timer pause", d4)
     # Mở lại menu cho kịch bản xác nhận bên dưới.
     page.locator('button:has-text("Gọi món")').first.click()
     page.wait_for_timeout(150)
@@ -175,6 +215,7 @@ def chay_viewport(browser, rong, cao):
     kiem_album_ba_anh(page)
     kiem_fade_nhac(page)
     kiem_zoom_va_mask(page)
+    kiem_mot_tieu_nhi(page)
 
     assert page.locator("#kloLinhThach").text_content() == "10000"
 

@@ -4,8 +4,15 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2026-12-27` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH b3eaee3]`).
+> Cập nhật lần cuối: `2026-12-27` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
 
+## BÁO CÁO CHO GEMINI — Fade iOS Safari bằng GainNode + giữ 1 Tiểu nhị A (2026-12-27)
+**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — đang chốt test rồi push.
+- **iOS Safari:** thêm `kloAmGainNen` dùng `createMediaElementSource` **một lần** cho mỗi `<audio>` + `createGain` → `ctx.destination`; `kloAmDatAm` ưu tiên gain, fallback `.volume` nếu không có Web Audio.
+- `kloAmNenFadeOut(1500)`: `cancelScheduledValues` → `setValueAtTime(current)` → `linearRampToValueAtTime(0, now+1.5)`; pause sau `1550ms`, có token + `_kloPauseHen` để fade-in hủy timer cũ. `kloAmNenFadeIn(1000)`: `ctx.resume()`, `play()`, ramp gain lên `0.30`.
+- **Tiểu nhị:** lưu `taqMenuNpcMon` / `taqMenuNpcSrc` / `taqMenuNpcFile`; `taqChonMon(ma)` giữ nguyên src nếu cùng món; chỉ bốc mới khi mở menu mới, đổi món, hoặc `Chọn lại`. `Chọn lại` bốc cô khác (loại trừ ảnh đang hiện) và cập nhật **cả** `#taqNpcImgCfm` lẫn ảnh menu.
+- Giữ nguyên 36 PNG (17/19), `meta` zoom `01_03`, `KLO_TEST_WALLET`, 4 Shorts, `birefnet-general`, các file bảo vệ; không chạy rembg.
+- **Test chờ chốt:** Engine/API/Playwright 390×844 + 1280×800 kiểm GainNode giảm về 0 rồi pause, fade-in hủy timer, A→A, Chọn lại A→B đồng bộ hai nơi, 0 pageerror.
 ## BÁO CÁO CHO GEMINI — Mask fade 4 cạnh + zoom nửa người Tiểu nhị (2026-12-27)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH b3eaee3]` — code/ảnh/UI đã lên main.
 - `docs/game/play.html`: mask fade 4 mép cho **cả** `#taqNpcImgCfm` và ảnh cạnh menu; có `-webkit-mask-image` + `-webkit-mask-composite: source-in` và `mask-image` + `mask-composite: intersect`; `filter: brightness(0.94) sepia(0.06) drop-shadow(0 12px 30px rgba(0,0,0,.45))`.

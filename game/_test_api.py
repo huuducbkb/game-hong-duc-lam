@@ -3271,6 +3271,15 @@ check("Gọi món: mask fade 4 cạnh + zoom ảnh toàn thân theo meta",
           "mask-composite: intersect", "taqApZoom(img, src)",
           'taqMonAnh.meta', 'img.style.transform = "scale("',
           "brightness(0.94) sepia(0.06)")), True)
+check("Gọi món: fade nhạc bằng GainNode cho iOS Safari",
+      all(x in _pg_klo for x in (
+          "createMediaElementSource", "createGain", "_kloGainA",
+          "cancelScheduledValues", "linearRampToValueAtTime",
+          "_kloPauseHen", "1550")), True)
+check("Gọi món: giữ đúng 1 tiểu nhị từ menu sang xác nhận",
+      all(x in _pg_klo for x in (
+          "taqMenuNpcMon", "taqMenuNpcSrc", "taqMenuNpcFile",
+          "const giu = taqMenuNpcMon === ma && taqMenuNpcSrc")), True)
 check("Xưởng báo đúng ghi chú bot tách nền 1–3 phút",
       all(x in _pv_klo for x in ("Đã up xong lên inbox — bot GitHub Actions đang tách nền",
                                  "(khoảng 1–3 phút), bấm Kiểm tra lại sau khi bot chạy xong.")), True)

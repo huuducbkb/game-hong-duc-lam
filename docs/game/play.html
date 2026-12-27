@@ -5932,6 +5932,9 @@ let taqMonVideos = null;
 let taqMonAnh = null;
 let taqMonAnhHen = null;
 let taqNpcAnh = { ma: "", src: "" };
+let taqMenuNpcMon = "";
+let taqMenuNpcSrc = "";
+let taqMenuNpcFile = "";
 const TAQ_ANH_DA_XEM = "hdttl_taq_anh_da_xem";
 let taqKhoThuong = [];
 let taqKhoDacBiet = [];
@@ -6060,6 +6063,9 @@ function taqDatNpc(mon, src, force) {
   img.src = chon;
   taqApZoom(img, chon);
   taqNpcAnh = { ma: mon.id, src: chon };
+  taqMenuNpcMon = mon.id;
+  taqMenuNpcSrc = chon;
+  taqMenuNpcFile = taqTenAnh(chon);
 }
 function taqVe() {
   const thanh = kloKhu === "thanh_am_quan";
@@ -6089,16 +6095,21 @@ function taqCapNhatActive() {
 }
 function taqMoMenu() {
   taqMenuDong = false;
+  taqMenuDaVe = false;
+  taqMenuNpcMon = "";
+  taqMenuNpcSrc = "";
+  taqMenuNpcFile = "";
+  taqNpcAnh = { ma: "", src: "" };
   taqVe();
   kloAmNenFadeOut(1500);
-  const mon = taqMonHienTai();
-  if (mon) taqBocNpcChoMon(mon);
-  if (!taqMonAnh) taqNapAnh().then(() => {
-    if (!taqMenuDong && kloKhu === "thanh_am_quan") taqBocNpcChoMon(taqMonHienTai());
-  });
+  if (!taqMonAnh) taqNapAnh();
 }
 function taqDongMenu() {
   taqMenuDong = true;
+  taqMenuNpcMon = "";
+  taqMenuNpcSrc = "";
+  taqMenuNpcFile = "";
+  taqNpcAnh = { ma: "", src: "" };
   taqVe();
   taqAmNenFadeInNeuRanh();
 }
@@ -6142,18 +6153,27 @@ function taqApZoom(img, src) {
   }
 }
 
-function taqBocAnhMon(mon) {
+function taqBocAnhMon(mon, loaiTru) {
   const album = taqAlbumCuaMon(mon);
   if (!album.length) return "";
   if (album.length === 1) return "../assets/klo/" + album[0];
 
+  const tranh = loaiTru ? taqTenAnh(loaiTru) : "";
   const kho = taqDocAnhDaXem();
   let daXem = Array.isArray(kho[mon.id]) ? kho[mon.id].filter(x => album.indexOf(x) >= 0) : [];
   let chua = album.filter(x => daXem.indexOf(x) < 0);
+  if (tranh) {
+    const khac = chua.filter(x => x !== tranh);
+    if (khac.length) chua = khac;
+  }
   if (!chua.length) {
     const vuaRoi = daXem.length ? daXem[daXem.length - 1] : "";
     daXem = [];
     chua = album.filter(x => x !== vuaRoi);
+    if (tranh) {
+      const khac = chua.filter(x => x !== tranh);
+      if (khac.length) chua = khac;
+    }
     if (!chua.length) chua = album.slice();
   }
   const chon = chua[Math.floor(Math.random() * chua.length)];
@@ -6163,9 +6183,9 @@ function taqBocAnhMon(mon) {
   return "../assets/klo/" + chon;
 }
 
-function taqBocNpcChoMon(mon) {
+function taqBocNpcChoMon(mon, loaiTru) {
   if (!mon) return "";
-  const src = taqBocAnhMon(mon) || mon.img || "";
+  const src = taqBocAnhMon(mon, loaiTru) || mon.img || "";
   if (!src) return "";
   taqNpcAnh = { ma: mon.id, src };
   taqDatNpc(mon, src, true);
@@ -6226,7 +6246,11 @@ function taqAnXacNhan(moLaiMenu) {
     taqMenuDong = false;
     taqMenuDaVe = false;
     const mon = TAQ_MON.find(m => m.id === pending) || taqMonHienTai();
-    if (mon) taqBocNpcChoMon(mon);
+    if (mon) {
+      const src = taqBocNpcChoMon(mon, taqMenuNpcSrc);
+      const cfm = document.getElementById("taqNpcImgCfm");
+      if (cfm && src) { cfm.src = src; taqApZoom(cfm, src); }
+    }
     taqVe();
     if (typeof taqCapNhatActive === "function") taqCapNhatActive();
   }
@@ -6287,7 +6311,8 @@ function taqChonMon(ma) {
   const mon = TAQ_MON.find(m => m.id === ma);
   if (!mon) return;
   kloAmNenFadeOut(1500);
-  const src = taqBocNpcChoMon(mon);
+  const giu = taqMenuNpcMon === ma && taqMenuNpcSrc;
+  const src = giu ? taqMenuNpcSrc : taqBocNpcChoMon(mon);
   taqMoXacNhan(mon, src);
 }
 
@@ -6897,29 +6922,74 @@ function kloAmKiem(ten) {
 function kloAmNapTruoc() {
   kloAmNapDS();
 }
+function kloAmHuyHen(el) {
+  if (!el) return;
+  if (el._kloHen) { clearTimeout(el._kloHen); clearInterval(el._kloHen); el._kloHen = null; }
+  if (el._kloPauseHen) { clearTimeout(el._kloPauseHen); el._kloPauseHen = null; }
+}
+function kloAmGainNen(el) {
+  if (!el) return null;
+  if (el._kloGainA) return el._kloGainA;
+  if (typeof moKhoaTieng !== "function" || !moKhoaTieng() || !ctxTieng) return null;
+  try {
+    const nguon = ctxTieng.createMediaElementSource(el);
+    const gain = ctxTieng.createGain();
+    const dau = Number.isFinite(el._kloGainDau) ? el._kloGainDau
+      : (Number.isFinite(el.volume) ? el.volume : 0);
+    gain.gain.value = Math.max(0, Math.min(1, dau));
+    nguon.connect(gain);
+    gain.connect(ctxTieng.destination);
+    el.volume = 1;
+    el._kloGainA = gain;
+    return gain;
+  } catch (e) { return null; }
+}
 function kloAmDatAm(el, den, ms, xong) {
   if (!el) return;
-  if (el._kloHen) { clearInterval(el._kloHen); el._kloHen = null; }
-  const tu = Number.isFinite(el.volume) ? el.volume : 0;
+  kloAmHuyHen(el);
+  const gain = kloAmGainNen(el);
+  const tu = gain ? gain.gain.value : (Number.isFinite(el.volume) ? el.volume : 0);
   const dich = Math.max(0, Math.min(1, den));
-  if (ms <= 0) { el.volume = dich; if (xong) xong(); return; }
-  const t0 = performance.now();
-  el._kloHen = setInterval(() => {
-    const p = Math.min(1, (performance.now() - t0) / ms);
-    el.volume = tu + (dich - tu) * p;
-    if (p >= 1) {
-      clearInterval(el._kloHen); el._kloHen = null;
-      if (xong) xong();
-    }
-  }, 30);
+  if (ms <= 0) {
+    if (gain) {
+      const now = gain.context.currentTime;
+      gain.gain.cancelScheduledValues(now);
+      gain.gain.setValueAtTime(dich, now);
+    } else el.volume = dich;
+    if (xong) xong();
+    return;
+  }
+  if (gain) {
+    const now = gain.context.currentTime;
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setValueAtTime(tu, now);
+    gain.gain.linearRampToValueAtTime(dich, now + ms / 1000);
+    el._kloHen = setTimeout(() => { el._kloHen = null; if (xong) xong(); }, ms);
+  } else {
+    const t0 = performance.now();
+    el._kloHen = setInterval(() => {
+      const p = Math.min(1, (performance.now() - t0) / ms);
+      el.volume = tu + (dich - tu) * p;
+      if (p >= 1) {
+        clearInterval(el._kloHen); el._kloHen = null;
+        if (xong) xong();
+      }
+    }, 30);
+  }
 }
 function kloAmNenFadeOut(ms) {
   const el = kloAmNenEl;
   if (!el) return;
   el._kloTamDung = true;
+  const token = (el._kloFadeToken || 0) + 1;
+  el._kloFadeToken = token;
   kloAmDatAm(el, 0, ms || 1500, () => {
-    if (el !== kloAmNenEl) return;
-    try { el.pause(); } catch (e) {}
+    if (el !== kloAmNenEl || !el._kloTamDung || el._kloFadeToken !== token) return;
+    el._kloPauseHen = setTimeout(() => {
+      el._kloPauseHen = null;
+      if (el !== kloAmNenEl || !el._kloTamDung || el._kloFadeToken !== token) return;
+      try { el.pause(); } catch (e) {}
+    }, Math.max(50, 1550 - (ms || 1500)));
   });
 }
 
@@ -6927,18 +6997,25 @@ function kloAmNenFadeIn(ms) {
   if (!kloAmCoThe()) return;
   const el = kloAmNenEl;
   if (!el) { kloAmPhatNen(kloKhu); return; }
-  if (el._kloTamDung || el.paused) {
-    el._kloTamDung = false;
-    el.volume = 0;
+  el._kloFadeToken = (el._kloFadeToken || 0) + 1;
+  if (el._kloPauseHen) { clearTimeout(el._kloPauseHen); el._kloPauseHen = null; }
+  el._kloTamDung = false;
+  const gain = kloAmGainNen(el);
+  if (gain && ctxTieng && ctxTieng.state !== "running") ctxTieng.resume().catch(() => {});
+  const bat = () => {
+    if (el === kloAmNenEl) kloAmDatAm(el, 0.30, ms || 1000);
+  };
+  if (el.paused) {
+    if (gain) {
+      const now = gain.context.currentTime;
+      gain.gain.cancelScheduledValues(now);
+      gain.gain.setValueAtTime(0, now);
+    } else el.volume = 0;
     const p = el.play();
-    const bat = () => {
-      if (el === kloAmNenEl) kloAmDatAm(el, 0.30, ms || 1000);
-    };
     if (p && p.then) p.then(bat).catch(() => {});
     else bat();
   } else {
-    el._kloTamDung = false;
-    kloAmDatAm(el, 0.30, ms || 1000);
+    bat();
   }
 }
 
@@ -6976,6 +7053,7 @@ function kloAmPhatNen(khu) {
     const a = new Audio(kloAmUrl(ten) + "?v=1");
     a.loop = false;
     a.preload = "auto";
+    a._kloGainDau = 0;
     a.volume = 0;
     a._kloTamDung = false;
     a.addEventListener("ended", () => {
@@ -6985,6 +7063,8 @@ function kloAmPhatNen(khu) {
       if (kloAmNenEl === a) { kloAmNenEl = null; kloAmNenKhu = ""; }
     }, { once: true });
     kloAmNenEl = a;
+    const gainMoi = kloAmGainNen(a);
+    if (gainMoi) gainMoi.gain.value = 0;
     const p = a.play();
     const bat = () => {
       kloAmDatAm(a, 0.30, 1000);

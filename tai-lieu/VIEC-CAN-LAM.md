@@ -5,6 +5,12 @@
 > Cập nhật lần cuối: **2026-12-23** (xưởng âm Khoái Lạc Oa + nối audio)
 
 
+## 🔄 ĐANG LÀM 2026-12-27 — Fade GainNode iOS + giữ 1 Tiểu nhị A
+- [x] Web Audio GainNode 1 nguồn/audio, fade-out 1.5s + pause 1550ms có token hủy, fade-in 1s, fallback `.volume`.
+- [x] `taqMenuNpcMon/Src/File`; cùng món giữ A; Chọn lại bốc cô khác và đồng bộ menu + xác nhận.
+- [ ] Chạy đủ Engine/API/Playwright 390×844 + 1280×800.
+- [ ] Push main + cập nhật `TAQ-14`/HOP kèm hash + CI/Pages.
+
 ## ✅ XONG 2026-12-27 — Mask fade 4 cạnh + zoom nửa người Tiểu nhị
 - [x] Mask fade 4 mép menu + xác nhận, filter ấm, neo đáy sau hộp/thanh thoại.
 - [x] Sinh `meta` alpha bbox; `01_03` zoom 1.35, giữ 36 PNG, không chạy rembg.
