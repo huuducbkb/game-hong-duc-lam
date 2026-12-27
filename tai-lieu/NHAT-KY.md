@@ -11,7 +11,10 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - `play.html`: `kloAmGainNen` tạo `createMediaElementSource` đúng 1 lần/`<audio>` + `GainNode`; fade-out `cancelScheduledValues → setValueAtTime → linearRampToValueAtTime(0)`, pause sau 1550ms có token hủy; fade-in resume/play/ramp 0.30; fallback `.volume`.
 - Lưu `taqMenuNpcMon/Src/File`; cùng món giữ nguyên cô A sang xác nhận; đổi món/mở menu mới mới bốc; `Chọn lại` bốc cô khác và cập nhật cả `#taqNpcImgCfm` lẫn menu.
 - Không đụng 36 PNG, `meta` zoom, `KLO_TEST_WALLET`, 4 Shorts, `birefnet-general`, file bảo vệ.
-- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- **Đo:** Engine 360/0; API 749/0; Playwright 390×844 + 1280×800 pass 0 pageerror (3 lần), gồm GainNode, hủy timer, A→A, Chọn lại A→B đồng bộ menu + xác nhận.
+- **CI** `52109951419` xanh; **Pages** `52109951395` xanh; live có `createMediaElementSource`, `GainNode`, `taqMenuNpcSrc`, `1550`.
+- **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH d205c8c]`.
+
 ## 2026-12-27 · Mask fade 4 cạnh + zoom nửa người Tiểu nhị
 - `play.html`: mask fade 4 mép (`-webkit-mask-composite: source-in` + `mask-composite: intersect`), filter ấm, neo đáy sau `#taqCfmBox`/thanh thoại.
 - `taq_anh_meta.py` quét alpha bbox; `klo_npc_taq_mon_01_03.png` (toàn thân, tỉ lệ 0.395) có `zoom=1.35`, `originY=0`; 35 ảnh còn lại giữ nguyên, không chạy rembg, không xoá PNG.
