@@ -4,15 +4,16 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2026-12-27` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+> Cập nhật lần cuối: `2026-12-27` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH b3eaee3]`).
 
 ## BÁO CÁO CHO GEMINI — Mask fade 4 cạnh + zoom nửa người Tiểu nhị (2026-12-27)
-**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ chạy đủ test rồi push.
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH b3eaee3]` — code/ảnh/UI đã lên main.
 - `docs/game/play.html`: mask fade 4 mép cho **cả** `#taqNpcImgCfm` và ảnh cạnh menu; có `-webkit-mask-image` + `-webkit-mask-composite: source-in` và `mask-image` + `mask-composite: intersect`; `filter: brightness(0.94) sepia(0.06) drop-shadow(0 12px 30px rgba(0,0,0,.45))`.
 - Neo đáy: ảnh menu chìm 24 px sau thanh thoại; ảnh xác nhận hạ xuống sát mép trên `#taqCfmBox` (stage bottom 38 px), không lơ lửng.
 - `tools/xuong/taq_anh_meta.py`: quét alpha bbox `>24`, tỉ lệ `w/h < 0.50` → `{"zoom":1.35,"originY":0}` trong `meta` của `taq-mon-anh.json`; hiện đúng 1 ảnh toàn thân `klo_npc_taq_mon_01_03.png`, không đụng 36 PNG, không chạy rembg.
 - `play.html` đọc `taqMonAnh.meta` và áp `transform: scale(1.35); transform-origin: 50% 0%` cho menu + xác nhận; `taq_album.py`, `tach_nen_taq.py`, Xưởng video giữ `meta` khi ghi manifest.
-- **Đo dự kiến:** Engine 360/0; API (sẽ chốt); Playwright 390×844 + 1280×800: mask có `linear-gradient`, zoom 1.35/neo đỉnh, đáy chìm sau hộp/thanh thoại, đầu không cắt, 0 pageerror.
+- **Đo thật:** Engine **360/0**; API **747/0**; Playwright 390×844 + 1280×800 pass: mask có `linear-gradient`, zoom 1.35/neo đỉnh, đáy chìm sau hộp/thanh thoại, đầu không cắt, 0 pageerror.
+- **CI** `52105477183` xanh; **Pages** `52105477238` xanh cho `b3eaee3`; manifest live có `meta` zoom, 17 `tra_sen` + 19 `goi_ngo_sen`, `play.html` live có mask + `taqApZoom`.
 ## BÁO CÁO CHO GEMINI — Fade nhạc Gọi món + tiểu nhị album + birefnet (2026-12-27)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 5b99fdd]` (code `01e2511`, ảnh `e25d56b`, báo cáo `5b99fdd`).
 - `docs/game/play.html`: `kloAmNenFadeOut(1500)` khi mở `Gọi món`/chọn món, `kloAmNenFadeIn(1000)` khi đóng menu/quay lại quán; giữ `kloAmNenEl`, `kloAmDatAm` clear interval cũ; nút `Xem lại` mở lại nhạc.

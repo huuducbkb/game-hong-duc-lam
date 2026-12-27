@@ -11,7 +11,10 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - `play.html`: mask fade 4 mép (`-webkit-mask-composite: source-in` + `mask-composite: intersect`), filter ấm, neo đáy sau `#taqCfmBox`/thanh thoại.
 - `taq_anh_meta.py` quét alpha bbox; `klo_npc_taq_mon_01_03.png` (toàn thân, tỉ lệ 0.395) có `zoom=1.35`, `originY=0`; 35 ảnh còn lại giữ nguyên, không chạy rembg, không xoá PNG.
 - `play.html` áp `scale(1.35)` + `transform-origin: 50% 0%` cho menu + xác nhận; manifest/Xưởng video giữ `meta`.
-- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]`.
+- **Đo:** Engine 360/0; API 747/0; Playwright 390×844 + 1280×800 pass, 0 pageerror.
+- **CI** `52105477183` xanh; **Pages** `52105477238` xanh; manifest live có `meta` zoom.
+- **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH b3eaee3]`.
+
 ## 2026-12-27 · Nhận lại gói 5 file bàn giao 2026-12-19 (lần 3)
 - Zip `ban-giao-game-hong-duc-lam.zip`: `chuong1` 45/45 đoạn giống hệt bản repo, chỉ thiếu `ket` → giữ `ket`, không đè; `BAN-DO`/`TRANG`/`HUONG` repo mới hơn nên giữ; `GIAO` giống hệt.
 - `AGENTS.md` đã có khối 6 quy tắc; trang test `thu-chuong2-7k3m9q.html` đã xoá từ `65c5570`; 6 link bảo vệ còn đủ.
