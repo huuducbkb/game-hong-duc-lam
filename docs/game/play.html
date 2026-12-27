@@ -398,16 +398,31 @@ body{
 /* ===== KLO · Thanh Âm quán — Gọi món (khớp bản demo) ===== */
 .taq-npc-wrap {
   position: absolute; right: -16px;
-  bottom: calc(var(--klo-thoai-cao, 148px) + env(safe-area-inset-bottom) + 6px);
+  bottom: calc(var(--klo-thoai-cao, 148px) + env(safe-area-inset-bottom) - 24px);
   width: 60%; max-width: 280px; z-index: 8; pointer-events: none;
   transition: opacity .26s ease, transform .26s ease;
 }
 .taq-npc-wrap.hidden { opacity: 0; transform: translateX(18px); }
+.taq-npc-img, .taq-npc-img-cfm {
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 6%, #000 76%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 6%, #000 76%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
 .taq-npc-img {
   display: block; width: 100%; height: auto;
   background: transparent; border: none; object-fit: contain;
-  filter: drop-shadow(0 10px 20px rgba(0,0,0,.58));
-  transition: opacity .2s ease;
+  filter: brightness(0.94) sepia(0.06) drop-shadow(0 12px 30px rgba(0, 0, 0, 0.45));
+  transform-origin: 50% 0%;
+  transition: opacity .2s ease, transform .26s ease, transform-origin .26s ease;
 }
 .taq-npc-img.swap { opacity: .15; }
 
@@ -466,7 +481,7 @@ body{
   position: fixed;
   left: 0; right: 0;
   top: calc(env(safe-area-inset-top, 0px) + 56px);
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 142px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 38px);
   display: flex; align-items: flex-end; justify-content: center;
   z-index: 44; pointer-events: none; opacity: 0;
   transform: translateY(28px) scale(0.97);
@@ -486,7 +501,9 @@ body{
 .taq-npc-img-cfm {
   position: relative; z-index: 1; max-height: 100%;
   max-width: min(86vw, 340px); object-fit: contain; object-position: bottom center;
-  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.68));
+  filter: brightness(0.94) sepia(0.06) drop-shadow(0 12px 30px rgba(0, 0, 0, 0.45));
+  transform-origin: 50% 0%;
+  transition: transform .26s ease, transform-origin .26s ease;
 }
 .taq-npc-fallback-cfm {
   position: relative; z-index: 1; width: 210px; min-height: 250px; margin-bottom: 18px;
@@ -6041,6 +6058,7 @@ function taqDatNpc(mon, src, force) {
   img.onload = () => { img.classList.remove("swap"); img.style.visibility = "visible"; };
   img.onerror = () => { img.classList.remove("swap"); img.style.visibility = "hidden"; };
   img.src = chon;
+  taqApZoom(img, chon);
   taqNpcAnh = { ma: mon.id, src: chon };
 }
 function taqVe() {
@@ -6102,6 +6120,28 @@ function taqAlbumCuaMon(mon) {
   return ds.map(x => String(x || "").split("/").pop()).filter(Boolean);
 }
 
+function taqTenAnh(src) {
+  return String(src || "").split("/").pop().split("?")[0];
+}
+
+function taqMetaAnh(src) {
+  const meta = taqMonAnh && taqMonAnh.meta;
+  return meta && typeof meta === "object" ? meta[taqTenAnh(src)] : null;
+}
+
+function taqApZoom(img, src) {
+  if (!img) return;
+  const m = taqMetaAnh(src);
+  const zoom = Number(m && m.zoom);
+  if (zoom > 1.001) {
+    img.style.transform = "scale(" + zoom + ")";
+    img.style.transformOrigin = "50% " + (Number(m.originY) || 0) + "%";
+  } else {
+    img.style.transform = "";
+    img.style.transformOrigin = "";
+  }
+}
+
 function taqBocAnhMon(mon) {
   const album = taqAlbumCuaMon(mon);
   if (!album.length) return "";
@@ -6153,6 +6193,8 @@ function taqNapAnh() {
         const mon = taqMonHienTai();
         if (mon) taqBocNpcChoMon(mon);
       }
+      const cfm = document.getElementById("taqNpcImgCfm");
+      if (cfm && cfm.style.display !== "none") taqApZoom(cfm, cfm.getAttribute("src"));
       return taqMonAnh;
     });
   return taqMonAnhHen;
@@ -6220,6 +6262,7 @@ function taqMoXacNhan(mon, srcChon) {
     img.alt = "Tiểu nhị " + mon.name;
     if (src) img.src = src;
     else img.onerror();
+    taqApZoom(img, src);
   }
 
   const daGoi = (mon.id === taqMonDaGoi && taqCoClip(mon));

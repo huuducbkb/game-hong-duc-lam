@@ -5,6 +5,13 @@
 > Cập nhật lần cuối: **2026-12-23** (xưởng âm Khoái Lạc Oa + nối audio)
 
 
+## 🔄 ĐANG LÀM 2026-12-27 — Mask fade 4 cạnh + zoom nửa người Tiểu nhị
+- [x] Mask fade 4 mép menu + xác nhận, filter ấm, neo đáy sau hộp/thanh thoại.
+- [x] Sinh `meta` alpha bbox; `01_03` zoom 1.35, giữ 36 PNG, không chạy rembg.
+- [x] Áp zoom menu + xác nhận; giữ meta khi ghi manifest/Xưởng video.
+- [ ] Chạy đủ Engine/API/Playwright 390×844 + 1280×800.
+- [ ] Push main + cập nhật `TAQ-13`/HOP kèm hash + CI/Pages.
+
 ## ✅ XONG 2026-12-27 — Nhận lại gói 5 file bàn giao 2026-12-19 (lần 3)
 - [x] Đọc zip; `chuong1` 45/45 giống hệt, giữ thêm khối `ket` của repo, không đè.
 - [x] `BAN-DO`/`TRANG`/`HUONG` repo mới hơn nên giữ; `GIAO` giống hệt; `AGENTS` đã có 6 quy tắc.

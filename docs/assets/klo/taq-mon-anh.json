@@ -44,5 +44,11 @@
  ],
  "pho_ga": [],
  "ruou_bau_da": [],
- "nem_cong": []
+ "nem_cong": [],
+ "meta": {
+  "klo_npc_taq_mon_01_03.png": {
+   "zoom": 1.35,
+   "originY": 0
+  }
+ }
 }

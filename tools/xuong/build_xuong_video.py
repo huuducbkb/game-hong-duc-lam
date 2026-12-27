@@ -1469,6 +1469,7 @@ function taqAlbumChuan(ds){
   (ds&&typeof ds==='object'?Object.keys(ds):[]).forEach(k=>{
     out[k]=Array.isArray(ds[k])?ds[k].map(x=>String(x||'').split('/').pop()).filter(Boolean):[];
   });
+  if(ds && ds.meta && typeof ds.meta==='object' && !Array.isArray(ds.meta)) out.meta=ds.meta;
   return out;
 }
 function taqAlbumHien(ma){
@@ -1603,6 +1604,7 @@ async function taqAlbumXoa(btn){
     await XG.api('/repos/'+XG.REPO+'/contents/'+duong,{method:'DELETE',
       body:{message:'Xưởng video: xoá album '+ma+' — '+ten,sha:cu.sha,branch:'main'}});
     TAQ_ANH[ma]=(TAQ_ANH[ma]||[]).filter(x=>x!==ten);
+    if(TAQ_ANH.meta) delete TAQ_ANH.meta[ten];
     taqAlbumHien(ma);
     await taqAlbumLuu();
     taqAlbumTt(ma,'<span class="ok">✅ Đã xoá '+taqAlbumEsc(ten)+' và cập nhật manifest.</span>');

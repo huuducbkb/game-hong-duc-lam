@@ -56,9 +56,19 @@ def manifest_tu_thu_muc(out_dir: str | Path) -> dict[str, list[str]]:
     return ds
 
 
-def ghi_manifest(out_dir: str | Path, manifest_path: str | Path | None = None) -> dict[str, list[str]]:
+def ghi_manifest(out_dir: str | Path, manifest_path: str | Path | None = None) -> dict:
     out_dir = Path(out_dir)
     manifest_path = Path(manifest_path) if manifest_path else out_dir / "taq-mon-anh.json"
     ds = manifest_tu_thu_muc(out_dir)
+    meta = {}
+    if manifest_path.exists():
+        try:
+            cu = json.loads(manifest_path.read_text(encoding="utf-8"))
+            if isinstance(cu.get("meta"), dict):
+                meta = cu["meta"]
+        except (OSError, ValueError):
+            meta = {}
+    if meta:
+        ds["meta"] = meta
     manifest_path.write_text(json.dumps(ds, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return ds

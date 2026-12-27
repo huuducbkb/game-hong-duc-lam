@@ -12,6 +12,7 @@ from rembg import new_session, remove
 
 sys.path.insert(0, str(Path(__file__).parent))
 import taq_album as TA  # noqa: E402
+import taq_anh_meta as TAQ_META  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 INBOX_DIR = ROOT / "xuong-inbox/taq-mon"
@@ -240,6 +241,7 @@ def main() -> int:
         da_xu_ly += 1
 
     TA.ghi_manifest(out_dir)
+    TAQ_META.ghi_meta(out_dir)
     print(f"Model thực tế: {model_dung} · đã tách nền: {da_xu_ly} · bỏ qua: {bo_qua}")
     return 0
 

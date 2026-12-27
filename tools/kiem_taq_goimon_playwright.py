@@ -40,6 +40,11 @@ def kiem_tra_kich_thuoc(page, nhan):
 
 def kiem_album_ba_anh(page):
     page.evaluate("localStorage.removeItem('hdttl_taq_anh_da_xem')")
+    # Chọn ảnh là random; cố định chuỗi để bài thử không chập chờn bỏ sót 1 tấm.
+    page.evaluate("""(() => {
+      const seq = [0.05, 0.52, 0.93]; let i = 0;
+      Math.random = () => seq[i++ % seq.length];
+    })()""")
     srcs = []
     last_side = ""
     for _ in range(9):
@@ -66,6 +71,42 @@ def kiem_album_ba_anh(page):
             assert last_side != ten, ("Chọn lại phải bốc tấm khác", ten, last_side)
     assert set(srcs) == {"klo_npc_taq_mon_01.png", "klo_npc_taq_mon_01_02.png",
                          "klo_npc_taq_mon_01_03.png"}, srcs
+
+def kiem_zoom_va_mask(page):
+    # Ảnh toàn thân 01_03 phải được zoom 1.35, neo đỉnh, không cắt đầu.
+    page.evaluate("taqMoXacNhan(TAQ_MON[0], '../assets/klo/klo_npc_taq_mon_01_03.png')")
+    page.wait_for_function(
+        "() => { const i=document.getElementById('taqNpcImgCfm'); return i && i.naturalWidth > 0 && i.style.display !== 'none'; }",
+        timeout=8000)
+    page.wait_for_timeout(350)
+    cfm = page.locator("#taqNpcImgCfm")
+    cfm_style = cfm.evaluate("i=>{const s=getComputedStyle(i);return {t:i.style.transform,o:i.style.transformOrigin,mi:s.maskImage||'',wm:s.webkitMaskImage||'',f:s.filter||''}}")
+    assert "1.35" in cfm_style["t"], cfm_style
+    assert cfm_style["o"].startswith("50% 0%"), cfm_style
+    assert "linear-gradient" in (cfm_style["mi"] or cfm_style["wm"]), cfm_style
+    assert "brightness(0.94)" in cfm_style["f"] and "sepia(0.06)" in cfm_style["f"], cfm_style
+    cfm_box = cfm.bounding_box()
+    hop = page.locator("#taqCfmBox").bounding_box()
+    assert cfm_box["y"] >= 0 and cfm_box["y"] < hop["y"], ("đầu ảnh xác nhận không bị cắt", cfm_box, hop)
+    assert cfm_box["y"] + cfm_box["height"] >= hop["y"] - 2, ("đáy ảnh xác nhận phải chìm sau hộp", cfm_box, hop)
+    page.locator("#taqCfmCancel").click()
+    page.wait_for_timeout(350)
+    # Menu Gọi món: cùng mask, ảnh toàn thân zoom và đáy chìm sau thanh thoại quán.
+    page.evaluate("taqDatNpc(TAQ_MON[0], '../assets/klo/klo_npc_taq_mon_01_03.png', true)")
+    side = page.locator("#taqNpcImg")
+    page.wait_for_function(
+        "() => { const i=document.getElementById('taqNpcImg'); return i && i.naturalWidth > 0; }",
+        timeout=5000)
+    page.wait_for_timeout(300)
+    side_style = side.evaluate("i=>{const s=getComputedStyle(i);return {t:i.style.transform,o:i.style.transformOrigin,mi:s.maskImage||'',wm:s.webkitMaskImage||'',f:s.filter||''}}")
+    assert "1.35" in side_style["t"], side_style
+    assert side_style["o"].startswith("50% 0%"), side_style
+    assert "linear-gradient" in (side_style["mi"] or side_style["wm"]), side_style
+    assert "brightness(0.94)" in side_style["f"] and "sepia(0.06)" in side_style["f"], side_style
+    side_box = side.bounding_box()
+    thoa_i = page.locator(".klo-thoai").bounding_box()
+    assert side_box["y"] >= 0 and side_box["y"] + side_box["height"] >= thoa_i["y"] - 2, (
+        "đáy cô tiểu nhị phải chìm sau thanh thoại", side_box, thoa_i)
 
 def doc_am_nen(page):
     return page.evaluate("""() => {
@@ -115,6 +156,7 @@ def chay_viewport(browser, rong, cao):
         "tra_sen": ["klo_npc_taq_mon_01.png", "klo_npc_taq_mon_01_02.png", "klo_npc_taq_mon_01_03.png"],
         "banh_dau": [], "che_hat_sen": [], "ruou_nep_cam": [],
         "goi_ngo_sen": [], "pho_ga": [], "ruou_bau_da": [], "nem_cong": [],
+        "meta": {"klo_npc_taq_mon_01_03.png": {"zoom": 1.35, "originY": 0}},
     }
 
     def route_anh(route):
@@ -132,6 +174,7 @@ def chay_viewport(browser, rong, cao):
     vao_quan(page)
     kiem_album_ba_anh(page)
     kiem_fade_nhac(page)
+    kiem_zoom_va_mask(page)
 
     assert page.locator("#kloLinhThach").text_content() == "10000"
 

@@ -3265,12 +3265,28 @@ check("Gọi món: fade nhạc nền 1.5s + fade-in + tiểu nhị đổi ảnh 
       all(x in _pg_klo for x in ("kloAmNenFadeOut(1500)", "kloAmNenFadeIn(1000)",
                                  "taqAmNenFadeInNeuRanh", "taqBocNpcChoMon",
                                  "taqNpcAnh", "dataset.src", "taqMoXacNhan(mon, src)")), True)
+check("Gọi món: mask fade 4 cạnh + zoom ảnh toàn thân theo meta",
+      all(x in _pg_klo for x in (
+          "-webkit-mask-image:", "-webkit-mask-composite: source-in",
+          "mask-composite: intersect", "taqApZoom(img, src)",
+          'taqMonAnh.meta', 'img.style.transform = "scale("',
+          "brightness(0.94) sepia(0.06)")), True)
 check("Xưởng báo đúng ghi chú bot tách nền 1–3 phút",
       all(x in _pv_klo for x in ("Đã up xong lên inbox — bot GitHub Actions đang tách nền",
                                  "(khoảng 1–3 phút), bấm Kiểm tra lại sau khi bot chạy xong.")), True)
+_taq_manifest = json.load(open(os.path.join(_GOC_GAME, "docs/assets/klo/taq-mon-anh.json"), encoding="utf-8"))
+_taq_arrays = {k: v for k, v in _taq_manifest.items() if k in _taq_album_mod.TAQ_KEYS}
 check("Album ảnh tiểu nhị đúng 8 key + khớp file thật trên đĩa",
-      json.load(open(os.path.join(_GOC_GAME, "docs/assets/klo/taq-mon-anh.json"), encoding="utf-8")),
-      _taq_album_mod.manifest_tu_thu_muc(os.path.join(_GOC_GAME, "docs/assets/klo")))
+      _taq_arrays, _taq_album_mod.manifest_tu_thu_muc(os.path.join(_GOC_GAME, "docs/assets/klo")))
+check("Album ảnh tiểu nhị: meta zoom ảnh toàn thân hợp lệ",
+      (_taq_manifest.get("meta", {}).get("klo_npc_taq_mon_01_03.png", {}).get("zoom") == 1.35
+       and _taq_manifest["meta"]["klo_npc_taq_mon_01_03.png"].get("originY") == 0), True)
+check("Xưởng video giữ meta zoom khi lưu manifest",
+      "if(ds && ds.meta && typeof ds.meta==='object' && !Array.isArray(ds.meta)) out.meta=ds.meta;"
+      in _pv_klo, True)
+check("Có script sinh meta alpha bbox, không chạy rembg",
+      os.path.exists(os.path.join(_GOC_GAME, "tools/xuong/taq_anh_meta.py"))
+      and "TAQ_META.ghi_meta(out_dir)" in _script_taq, True)
 check("Xưởng video có luật PURE TRANSPARENT BACKGROUND",
       "PURE TRANSPARENT BACKGROUND — isolated character cutout only, NO background scenery, "
       "NO room, NO border" in _pv_klo, True)
