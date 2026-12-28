@@ -56,7 +56,35 @@
   "klo_npc_taq_mon_03_17.png",
   "klo_npc_taq_mon_03_18.png"
  ],
- "ruou_nep_cam": [],
+ "ruou_nep_cam": [
+  "klo_npc_taq_mon_04.png",
+  "klo_npc_taq_mon_04_02.png",
+  "klo_npc_taq_mon_04_03.png",
+  "klo_npc_taq_mon_04_04.png",
+  "klo_npc_taq_mon_04_05.png",
+  "klo_npc_taq_mon_04_06.png",
+  "klo_npc_taq_mon_04_07.png",
+  "klo_npc_taq_mon_04_08.png",
+  "klo_npc_taq_mon_04_09.png",
+  "klo_npc_taq_mon_04_10.png",
+  "klo_npc_taq_mon_04_11.png",
+  "klo_npc_taq_mon_04_12.png",
+  "klo_npc_taq_mon_04_13.png",
+  "klo_npc_taq_mon_04_14.png",
+  "klo_npc_taq_mon_04_15.png",
+  "klo_npc_taq_mon_04_16.png",
+  "klo_npc_taq_mon_04_17.png",
+  "klo_npc_taq_mon_04_18.png",
+  "klo_npc_taq_mon_04_19.png",
+  "klo_npc_taq_mon_04_20.png",
+  "klo_npc_taq_mon_04_21.png",
+  "klo_npc_taq_mon_04_22.png",
+  "klo_npc_taq_mon_04_23.png",
+  "klo_npc_taq_mon_04_24.png",
+  "klo_npc_taq_mon_04_25.png",
+  "klo_npc_taq_mon_04_26.png",
+  "klo_npc_taq_mon_04_27.png"
+ ],
  "goi_ngo_sen": [],
  "pho_ga": [],
  "ruou_bau_da": [],
@@ -95,6 +123,42 @@
    "originY": 0
   },
   "klo_npc_taq_mon_03_18.png": {
+   "zoom": 1.35,
+   "originY": 0
+  },
+  "klo_npc_taq_mon_04_11.png": {
+   "zoom": 1.35,
+   "originY": 0
+  },
+  "klo_npc_taq_mon_04_13.png": {
+   "zoom": 1.35,
+   "originY": 0
+  },
+  "klo_npc_taq_mon_04_17.png": {
+   "zoom": 1.35,
+   "originY": 0
+  },
+  "klo_npc_taq_mon_04_18.png": {
+   "zoom": 1.35,
+   "originY": 0
+  },
+  "klo_npc_taq_mon_04_19.png": {
+   "zoom": 1.35,
+   "originY": 0
+  },
+  "klo_npc_taq_mon_04_20.png": {
+   "zoom": 1.35,
+   "originY": 0
+  },
+  "klo_npc_taq_mon_04_24.png": {
+   "zoom": 1.35,
+   "originY": 0
+  },
+  "klo_npc_taq_mon_04_25.png": {
+   "zoom": 1.35,
+   "originY": 0
+  },
+  "klo_npc_taq_mon_04_27.png": {
    "zoom": 1.35,
    "originY": 0
   }
