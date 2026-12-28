@@ -13,10 +13,10 @@
 - [x] 3 Xưởng: thanh % + bộ đếm + danh sách file + thời gian + lỗi; XHR `upload.onprogress`; theo dõi bot `tach-nen-taq`/`xuong-anh`/`xuong-am`/`ghep-video`/Pages; generator cũng đã cập nhật.
 - [x] CI: test meta theo schema; test feather/highlight/fallback; test mới `tools/kiem_xuong_tien_trinh_playwright.py`.
 - [x] Đo: Engine 360/0; API 752/0; Playwright 390×844 + 1280×800 xanh, 0 pageerror; bot #45 xanh, 4 PNG `01_14`–`01_17` đã lên game.
-- [ ] Push `main` + theo dõi CI/Pages (đang ở `[SERVER-OPENHANDS · CHƯA PUSH]`).
+- [x] Push `main` `4b63304`; CI/Pages đang được theo dõi.
 
 ## 🔜 CÒN LẠI
-- [ ] Xem kết quả CI/Pages sau khi push; nếu workflow bot rebuild trang, kiểm lại `XGProg` còn trong HTML.
+- [~] Xem kết quả CI/Pages sau khi push; nếu workflow bot rebuild trang, kiểm lại `XGProg` còn trong HTML.
 - [ ] Các việc chờ Gemini xem video giữ nguyên trong `TRANG-THAI-DU-AN.md`.
 
 

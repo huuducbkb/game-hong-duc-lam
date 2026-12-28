@@ -15,7 +15,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - 3 Xưởng: `XGProg` (thanh %, bộ đếm `x/y tệp`, danh sách file, thời gian, lỗi, thu gọn/thoát), `xhrPut`/`datMain` dùng `upload.onprogress`, theo dõi Actions `tach-nen-taq`/`xuong-anh`/`xuong-am`/`ghep-video` + Pages; nối vào video (single/album/xoá hàng loạt), ảnh (single/nhóm/bìa), âm thanh; cập nhật cả generator `build_xuong.py` + `build_xuong_video.py` để không mất khi bot rebuild.
 - CI: nới kiểm `meta` sang **schema** (`zoom > 0`, `originY ∈ {0, 0.5, 1}`) để người dùng xoá ảnh không làm đỏ test; cập nhật test feather/fallback/highlight và thêm `tools/kiem_xuong_tien_trinh_playwright.py`.
 - **Đo:** Engine **360/0**; API **752/0**; Playwright Gọi món 390×844 + 1280×800 pass 0 pageerror; Playwright 3 Xưởng 390×844 + 1280×800 pass (XHR 0→50→100, 1 file lỗi, bot + Pages, không tràn ngang); bot `tach-nen-taq` #45 (`52262129908`) xanh, 4 PNG `01_14`–`01_17` đã vào game (`604eb06`).
-- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` (cập nhật sau khi push).
+- **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 4b63304]` — CI/Pages kiểm sau khi push.
 
 
 ## 2026-12-27 · Fade iOS Safari bằng GainNode + giữ 1 Tiểu nhị A
