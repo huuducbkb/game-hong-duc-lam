@@ -6037,7 +6037,8 @@ let kloTestWalletDaNap = false;
 const TAQ_DA_XEM = "hdttl_taq_da_xem";
 
 function taqMonHienTai() {
-  return TAQ_MON.find(m => m.id === taqMonMa) || TAQ_MON[0] || null;
+  const id = taqMonDangChon || taqMonMa;
+  return TAQ_MON.find(m => m.id === id) || TAQ_MON[0] || null;
 }
 function taqVideoList(ma) {
   const v = taqMonVideos && taqMonVideos[ma];
@@ -6333,6 +6334,7 @@ function taqAnXacNhan(moLaiMenu) {
   if (moLaiMenu) {
     taqMenuDong = false;
     taqMenuDaVe = false;
+    if (pending) taqMonDangChon = pending;
     const mon = TAQ_MON.find(m => m.id === pending) || taqMonHienTai();
     if (mon) {
       const src = taqBocNpcChoMon(mon, taqMenuNpcSrc);
