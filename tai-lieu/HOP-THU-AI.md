@@ -6,6 +6,12 @@
 
 > Cập nhật lần cuối: `2026-12-28` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH e10461a]`).
 
+## BÁO CÁO — Sửa ảnh Tiểu nhị Thanh Âm quán (2026-12-28)
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 0da9863ad246ed16b5aba21de1b499aa39532306]` — CI và Pages xanh.
+- Khi bấm **Chọn lại**, `taqVe()` từng đọc mã món đã gọi và ghi đè ảnh `banh_dau` bằng ảnh `tra_sen`. `taqMonHienTai()` nay ưu tiên món đang chọn; `taqAnXacNhan(true)` khôi phục `pending` trước khi vẽ lại. `taqNapAnh()` dùng cùng hàm. Diff chỉ sửa `docs/game/play.html`; không đổi ảnh/tài nguyên, ví thử, tính tiền hoặc fade nhạc. Sao lưu: `backup/main-before-taq-20261228`.
+- [CI 52324044180](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52324044180): Engine **360/360**, API **754/754**, 0 hỏng. [Pages 52324044231](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52324044231): triển khai thành công.
+- Hồi quy Chromium trên bản Pages, 390×844 và 1280×800: **4/4** lượt (2 món × 2 cỡ). Ảnh xác nhận thuộc đúng album; khi chọn lại, món vẫn active và ảnh bên menu X trùng ảnh xác nhận ở lần bấm kế tiếp. Ví thử không đổi (123 → 123), không ghi nhận lỗi JS. Kiểm thử bằng thao tác DOM trong khung đúng kích thước; không phải lần chạy Playwright độc lập.
+
 ## BÁO CÁO CHO GEMINI — Chặn bot tách nền hồi sinh ảnh đã xoá (2026-12-28)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH e10461a]` — CI/Pages xanh.
 - **Gốc lỗi:** nút `✕` chỉ xoá `.png` trong `docs/assets/klo/`; file gốc `01_03.webp`/`01_04.webp` còn trong `xuong-inbox/taq-mon/`, bot quét lại và sinh PNG về game.
