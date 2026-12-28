@@ -37,7 +37,26 @@
   "klo_npc_taq_mon_02_19.png",
   "klo_npc_taq_mon_02_20.png"
  ],
- "che_hat_sen": [],
+ "che_hat_sen": [
+  "klo_npc_taq_mon_03.png",
+  "klo_npc_taq_mon_03_02.png",
+  "klo_npc_taq_mon_03_03.png",
+  "klo_npc_taq_mon_03_04.png",
+  "klo_npc_taq_mon_03_05.png",
+  "klo_npc_taq_mon_03_06.png",
+  "klo_npc_taq_mon_03_07.png",
+  "klo_npc_taq_mon_03_08.png",
+  "klo_npc_taq_mon_03_09.png",
+  "klo_npc_taq_mon_03_10.png",
+  "klo_npc_taq_mon_03_11.png",
+  "klo_npc_taq_mon_03_12.png",
+  "klo_npc_taq_mon_03_13.png",
+  "klo_npc_taq_mon_03_14.png",
+  "klo_npc_taq_mon_03_15.png",
+  "klo_npc_taq_mon_03_16.png",
+  "klo_npc_taq_mon_03_17.png",
+  "klo_npc_taq_mon_03_18.png"
+ ],
  "ruou_nep_cam": [],
  "goi_ngo_sen": [],
  "pho_ga": [],
@@ -57,6 +76,26 @@
    "originY": 0
   },
   "klo_npc_taq_mon_02_12.png": {
+   "zoom": 1.35,
+   "originY": 0
+  },
+  "klo_npc_taq_mon_03.png": {
+   "zoom": 1.35,
+   "originY": 0
+  },
+  "klo_npc_taq_mon_03_03.png": {
+   "zoom": 1.35,
+   "originY": 0
+  },
+  "klo_npc_taq_mon_03_05.png": {
+   "zoom": 1.35,
+   "originY": 0
+  },
+  "klo_npc_taq_mon_03_15.png": {
+   "zoom": 1.35,
+   "originY": 0
+  },
+  "klo_npc_taq_mon_03_18.png": {
    "zoom": 1.35,
    "originY": 0
   }
