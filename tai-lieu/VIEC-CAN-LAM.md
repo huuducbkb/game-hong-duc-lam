@@ -5,6 +5,14 @@
 > Cập nhật lần cuối: **2026-12-28** (gói bàn giao lần 4 + 3 Xưởng tiến trình + CI)
 
 
+## ✅ XONG 2026-12-28 — Chặn bot hồi sinh ảnh đã xoá
+- [x] Thêm `taqXoaInboxCungTen` vào HTML + generator: quét inbox 1 lần, cache, xoá `.jpg/.jpeg/.webp/.png` cùng base, `[skip tach-nen]`, thiếu file thì bỏ qua.
+- [x] Xoá lẻ + xoá hàng loạt xoá cả PNG game và gốc inbox; cập nhật `TAQ_ANH`/meta; manifest lưu 1 lần; `XGProg` báo tiến trình; thông báo “vĩnh viễn”.
+- [x] Manifest/`taqAlbumLuu` có `[skip tach-nen]`; generator giữ tick chọn và xoá hàng loạt.
+- [x] Dọn `01_03`, `01_04` cả game + inbox; manifest còn 15 `tra_sen`, meta `{}`; không đụng ảnh khác.
+- [x] Engine 360/0; API 754/0; Playwright 390×844 + 1280×800 xanh, xoá lẻ + hàng loạt gọi DELETE đủ, `XGProg 2/2`, 0 pageerror.
+- [ ] Push `main` `[skip tach-nen]`, theo dõi CI/Pages.
+
 ## ✅ XONG 2026-12-28 — Gói bàn giao lần 4, 3 Xưởng tiến trình, sửa CI
 - [x] Nhận `ban-giao-game-hong-duc-lam.zip`; chép `chuong1` (45/45, giữ `ket`), đồng bộ web + `--check` khớp.
 - [x] `BAN-DO`/`GIAO`/`TRANG`/`HUONG` có đủ; bản zip cũ hơn nên giữ bản repo mới; `AGENTS` đã có 6 quy tắc; trang test đã xoá; 6 link bảo vệ còn đủ.

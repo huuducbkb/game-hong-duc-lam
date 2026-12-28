@@ -280,10 +280,14 @@ def _taq_album_html(key: str, base: str, album: list[str]) -> str:
     for ten in album:
         src = K.duong_anh(ten)
         thumbs.append(
-            f'<span class="taq-album-thumb" data-taq-album-thumb="{H.escape(ten)}">'
+            f'<span class="taq-album-thumb" data-taq-album-thumb="{H.escape(ten)}" '
+            f'data-taq-ma="{H.escape(key)}" data-taq-ten="{H.escape(ten)}" '
+            f'onclick="taqAlbumToggleChon(this.dataset.taqMa,this.dataset.taqTen)">'
             f'<img src="{H.escape(src)}" alt="" loading="lazy">'
+            f'<button type="button" class="taq-album-tick" aria-label="Chọn {H.escape(ten)}" '
+            f'onclick="event.stopPropagation();taqAlbumToggleChon(this.parentNode.dataset.taqMa,this.parentNode.dataset.taqTen)"></button>'
             f'<button type="button" class="taq-album-xoa" data-taq-ma="{H.escape(key)}" '
-            f'data-taq-ten="{H.escape(ten)}" onclick="taqAlbumXoa(this)" '
+            f'data-taq-ten="{H.escape(ten)}" onclick="event.stopPropagation();taqAlbumXoa(this)" '
             f'title="Xoá {H.escape(ten)}">✕</button></span>')
     rong = (f'<span class="taq-album-rong">Chưa có ảnh — up ảnh đầu tiên cho món này.</span>'
             if not album else '')
@@ -1486,6 +1490,7 @@ const TAQ_JSON_LOCAL='../assets/klo/taq-mon-video.json';
 const TAQ_ANH_PATH='docs/assets/klo/taq-mon-anh.json';
 const TAQ_ANH_RAW=KLO_RAW+TAQ_ANH_PATH;
 const TAQ_ANH_LOCAL='../assets/klo/taq-mon-anh.json';
+const TAQ_NL=String.fromCharCode(10);
 let TAQ_ANH={};
 
 function taqAlbumEsc(s){
@@ -1500,6 +1505,45 @@ function taqAlbumChuan(ds){
   if(ds && ds.meta && typeof ds.meta==='object' && !Array.isArray(ds.meta)) out.meta=ds.meta;
   return out;
 }
+function taqAlbumTenGoc(ten){
+  return String(ten||'').replace(/\.png$/i,'');
+}
+async function taqXoaInboxCungTen(tenPng, ma, cache){
+  const base=taqAlbumTenGoc(tenPng);
+  if(!base) return [];
+  const duoiChoPhep=['.jpg','.jpeg','.webp','.png'];
+  let ds=cache && Array.isArray(cache.ds) ? cache.ds : null;
+  if(!ds){
+    try{
+      const r=await XG.api('/repos/'+XG.REPO+'/contents/xuong-inbox/taq-mon?ref=main');
+      ds=Array.isArray(r)?r:[];
+      if(cache) cache.ds=ds;
+    }catch(e){
+      if(e && (e.status===404 || e.status===409)) return [];
+      throw e;
+    }
+  }
+  const can=ds.filter(f=>{
+    if(!f || f.type!=='file' || !f.name) return false;
+    const ten=String(f.name);
+    if(ten.slice(0,base.length).toLowerCase()!==base.toLowerCase()) return false;
+    return duoiChoPhep.includes(ten.slice(base.length).toLowerCase());
+  });
+  const daXoa=[];
+  for(const f of can){
+    try{
+      await XG.api('/repos/'+XG.REPO+'/contents/'+f.path,{method:'DELETE',
+        body:{message:'Xưởng video: xoá gốc inbox '+ma+' — '+f.name+' [skip tach-nen]',
+              sha:f.sha,branch:'main'}});
+      daXoa.push(f.name);
+      if(cache && Array.isArray(cache.ds)) cache.ds=cache.ds.filter(x=>x.path!==f.path);
+    }catch(e){
+      if(!e || e.status!==404) throw e;
+    }
+  }
+  return daXoa;
+}
+
 const TAQ_CHON={};
 let TAQ_DANG_XOA=false;
 
@@ -1550,23 +1594,6 @@ function taqAlbumHien(ma){
       +'onclick="event.stopPropagation();taqAlbumXoa(this)" title="Xoá '+taqAlbumEsc(ten)+'">✕</button></span>';
   }).join('');
 }
-function taqAlbumHien(ma){
-  const hop=document.querySelector('[data-taq-album="'+ma+'"]');
-  if(!hop) return;
-  const ds=TAQ_ANH[ma]||[];
-  const count=hop.querySelector('[data-taq-album-count]');
-  const thumbs=hop.querySelector('[data-taq-album-thumbs]');
-  if(count) count.textContent=ds.length+' ảnh';
-  if(!thumbs) return;
-  if(!ds.length){
-    thumbs.innerHTML='<span class="taq-album-rong">Chưa có ảnh — up ảnh đầu tiên cho món này.</span>';
-    return;
-  }
-  thumbs.innerHTML=ds.map(ten=>'<span class="taq-album-thumb" data-taq-album-thumb="'+taqAlbumEsc(ten)+'">'
-    +'<img src="../assets/klo/'+encodeURIComponent(ten)+'?v='+Date.now()+'" alt="" loading="lazy">'
-    +'<button type="button" class="taq-album-xoa" data-taq-ma="'+taqAlbumEsc(ma)+'" data-taq-ten="'+taqAlbumEsc(ten)+'" '
-    +'onclick="taqAlbumXoa(this)" title="Xoá '+taqAlbumEsc(ten)+'">✕</button></span>').join('');
-}
 function taqAlbumHienTatCa(){
   document.querySelectorAll('[data-taq-album]').forEach(h=>taqAlbumHien(h.dataset.taqAlbum));
 }
@@ -1593,8 +1620,8 @@ async function taqAlbumTai(){
   }
 }
 async function taqAlbumLuu(){
-  const blob=new Blob([JSON.stringify(TAQ_ANH,null,1)+'\\n'],{type:'application/json'});
-  await kloPutGitHub(TAQ_ANH_PATH,blob,'Xưởng video: cập nhật taq-mon-anh.json');
+  const blob=new Blob([JSON.stringify(TAQ_ANH,null,1)+TAQ_NL],{type:'application/json'});
+  await kloPutGitHub(TAQ_ANH_PATH,blob,'Xưởng video: cập nhật taq-mon-anh.json [skip tach-nen]');
 }
 function taqAlbumSoLonNhat(ds){
   let lon=0;
@@ -1694,18 +1721,85 @@ async function taqAlbumXoa(btn){
     taqAlbumTt(ma,'<span class="warn">⚠️ Chưa kết nối GitHub.</span>');
     return;
   }
+  let pid='';
+  if(window.XGProg){ XGProg.batDau('Đang xoá ảnh…',1); pid=XGProg.them(ten); }
   try{
     const duong='docs/assets/klo/'+ten;
     const cu=await XG.api('/repos/'+XG.REPO+'/contents/'+duong+'?ref=main');
     await XG.api('/repos/'+XG.REPO+'/contents/'+duong,{method:'DELETE',
-      body:{message:'Xưởng video: xoá album '+ma+' — '+ten,sha:cu.sha,branch:'main'}});
+      body:{message:'Xưởng video: xoá album '+ma+' — '+ten+' [skip tach-nen]',sha:cu.sha,branch:'main'}});
+    await taqXoaInboxCungTen(ten,ma);
     TAQ_ANH[ma]=(TAQ_ANH[ma]||[]).filter(x=>x!==ten);
     if(TAQ_ANH.meta) delete TAQ_ANH.meta[ten];
     taqAlbumHien(ma);
     await taqAlbumLuu();
-    taqAlbumTt(ma,'<span class="ok">✅ Đã xoá '+taqAlbumEsc(ten)+' và cập nhật manifest.</span>');
+    if(pid && window.XGProg) XGProg.capNhat(pid,'xong');
+    taqAlbumTt(ma,'<span class="ok">✅ Đã xoá vĩnh viễn 1 ảnh (cả file game lẫn file gốc inbox) và cập nhật manifest!</span>');
   }catch(e){
+    if(pid && window.XGProg) XGProg.capNhat(pid,'loi',0,(window.XG?XG.loi(e):(e.message||e)));
     taqAlbumTt(ma,'<span class="warn">⚠️ '+(window.XG?XG.loi(e):(e.message||e))+'</span>');
+  }finally{
+    if(window.XGProg) XGProg.ketThuc();
+  }
+}
+async function taqAlbumXoaHangLoat(ma){
+  if(TAQ_DANG_XOA) return;
+  const s=taqAlbumSet(ma);
+  const dsXoa=(TAQ_ANH[ma]||[]).filter(t=>s.has(t));
+  if(!dsXoa.length) return;
+  if(!confirm('Xoá hàng loạt '+dsXoa.length+' ảnh đã chọn khỏi game ('+ma+')?'+TAQ_NL+TAQ_NL+dsXoa.slice(0,12).join(TAQ_NL)+(dsXoa.length>12?TAQ_NL+'… và '+(dsXoa.length-12)+' ảnh khác':''))) return;
+  if(!XG.token()){
+    taqAlbumTt(ma,'<span class="warn">⚠ Chưa kết nối GitHub.</span>');
+    return;
+  }
+  TAQ_DANG_XOA=true;
+  taqAlbumHien(ma);
+  let daXoa=0, loi=[];
+  let ids=[];
+  if(window.XGProg){
+    XGProg.batDau('Đang xoá '+dsXoa.length+' ảnh album…',dsXoa.length);
+    ids=dsXoa.map(t=>XGProg.them(t));
+  }
+  const cacheInbox={};
+  try{
+    for(let i=0;i<dsXoa.length;i++){
+      const ten=dsXoa[i];
+      if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'dang',0);
+      taqAlbumTt(ma,'<span class="muted">⏳ Đang xoá vĩnh viễn '+(i+1)+'/'+dsXoa.length+' ảnh ('+taqAlbumEsc(ten)+')…</span>');
+      try{
+        const duong='docs/assets/klo/'+ten;
+        const cu=await XG.api('/repos/'+XG.REPO+'/contents/'+duong+'?ref=main');
+        await XG.api('/repos/'+XG.REPO+'/contents/'+duong,{method:'DELETE',
+          body:{message:'Xưởng video: xoá album '+ma+' — '+ten+' [skip tach-nen]',sha:cu.sha,branch:'main'}});
+        await taqXoaInboxCungTen(ten,ma,cacheInbox);
+        TAQ_ANH[ma]=(TAQ_ANH[ma]||[]).filter(x=>x!==ten);
+        if(TAQ_ANH.meta) delete TAQ_ANH.meta[ten];
+        s.delete(ten);
+        daXoa++;
+        if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'xong');
+      }catch(err){
+        loi.push(ten+': '+(window.XG?XG.loi(err):(err.message||err)));
+        if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'loi',0,(window.XG?XG.loi(err):(err.message||err)));
+      }
+    }
+    if(daXoa>0) await taqAlbumLuu();
+    if(!loi.length){
+      const msg='✅ Đã xoá vĩnh viễn '+daXoa+' ảnh (cả file game lẫn file gốc inbox) và cập nhật manifest!';
+      taqAlbumTt(ma,'<span class="ok">'+taqAlbumEsc(msg)+'</span>');
+      alert(msg);
+    }else{
+      const msg='Đã xoá vĩnh viễn '+daXoa+'/'+dsXoa.length+' ảnh ('+loi.length+' ảnh lỗi).';
+      taqAlbumTt(ma,'<span class="warn">⚠ '+taqAlbumEsc(msg)+' '+taqAlbumEsc(loi.slice(0,3).join(' | '))+'</span>');
+      alert('⚠ '+msg+TAQ_NL+loi.slice(0,5).join(TAQ_NL));
+    }
+  }catch(e){
+    const msg=(window.XG?XG.loi(e):(e.message||e));
+    if(ids[daXoa] && window.XGProg) XGProg.capNhat(ids[daXoa],'loi',0,msg);
+    taqAlbumTt(ma,'<span class="warn">⚠️ '+msg+'</span>');
+  }finally{
+    if(window.XGProg) XGProg.ketThuc();
+    TAQ_DANG_XOA=false;
+    taqAlbumHien(ma);
   }
 }
 function taqJsonHien(ds){

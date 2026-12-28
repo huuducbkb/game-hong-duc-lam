@@ -3286,6 +3286,7 @@ check("Gọi món: giữ đúng 1 tiểu nhị từ menu sang xác nhận",
           "taqMenuNpcMon", "taqMenuNpcSrc", "taqMenuNpcFile",
           "const giu = taqMenuNpcMon === ma && taqMenuNpcSrc")), True)
 _x_video = open(os.path.join(_GOC_GAME, "docs/xuong-video/index.html"), encoding="utf-8").read()
+_gen_video = open(os.path.join(_GOC_GAME, "tools/xuong/build_xuong_video.py"), encoding="utf-8").read()
 _x_anh = open(os.path.join(_GOC_GAME, "docs/xuong/index.html"), encoding="utf-8").read()
 _x_am = open(os.path.join(_GOC_GAME, "docs/xuong-am/index.html"), encoding="utf-8").read()
 check("3 Xưởng: module XGProg + XHR upload + theo dõi workflow",
@@ -3296,6 +3297,18 @@ check("3 Xưởng: module XGProg + XHR upload + theo dõi workflow",
 check("3 Xưởng: nút tiến trình có bộ đếm, danh sách file, thời gian",
       all(x in _x_shared for x in ("data-xg-count", "data-xg-files", "data-xg-time",
                                    "data-xg-check", "data-xg-stop")), True)
+check("Xưởng video: xoá lẻ/hàng loạt xoá cả file gốc inbox + [skip tach-nen]",
+      all(x in _x_video and x in _gen_video for x in (
+          "taqXoaInboxCungTen", "xuong-inbox/taq-mon?ref=main",
+          "'.jpg','.jpeg','.webp','.png'", "taqAlbumXoaHangLoat",
+          "taqXoaInboxCungTen(ten,ma,cacheInbox)",
+          "✅ Đã xoá vĩnh viễn", "cả file game lẫn file gốc inbox",
+          "taq-mon-anh.json [skip tach-nen]")), True)
+check("Xưởng video: mọi DELETE ảnh đều có [skip tach-nen]",
+      (_x_video.count("[skip tach-nen]") >= 4
+       and _gen_video.count("[skip tach-nen]") >= 4
+       and "Xưởng video: xoá album '+ma+' — '+ten+' [skip tach-nen]" in _x_video
+       and "Xưởng video: xoá gốc inbox '+ma+' — '+f.name+' [skip tach-nen]" in _x_video), True)
 check("Xưởng báo đúng ghi chú bot tách nền 1–3 phút",
       all(x in _pv_klo for x in ("Đã up xong lên inbox — bot GitHub Actions đang tách nền",
                                  "(khoảng 1–3 phút), bấm Kiểm tra lại sau khi bot chạy xong.")), True)

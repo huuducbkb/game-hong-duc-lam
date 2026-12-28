@@ -236,6 +236,9 @@ def chay_viewport(browser, rong, cao):
         if "taq-mon-anh.json" in u:
             route.fulfill(status=200, content_type="application/json",
                           body=json.dumps(manifest_ba, ensure_ascii=False))
+        elif "klo_npc_taq_mon_02" in u:
+            # Cố định #2 không có ảnh để kiểm fallback, dù kho thật đã có ảnh banh_dau.
+            route.fulfill(status=404, body="")
         elif "klo_npc_taq_mon_01" in u and anh_bytes:
             route.fulfill(status=200, content_type="image/png", body=anh_bytes)
         else:
@@ -273,7 +276,7 @@ def chay_viewport(browser, rong, cao):
     assert not page.locator("#taqMenuPanel").evaluate("e=>e.classList.contains('hidden')")
     assert page.locator("#taqVidModal").evaluate("e=>e.classList.contains('hidden')")
 
-    # 3. #2 không có ảnh riêng → fallback sạch; xác nhận mới trừ 3 LT và mở video.
+    # 3. #2 không có ảnh riêng (route 404) → fallback sạch; xác nhận mới trừ 3 LT và mở video.
     page.locator(".taq-dish").nth(1).click()
     page.wait_for_timeout(600)
     assert page.locator("#taqNpcFallbackCfm").evaluate("e=>getComputedStyle(e).display !== 'none'")
@@ -357,15 +360,37 @@ def kiem_xuong(browser, rong, cao):
     loi = []
     page.on("pageerror", lambda e: loi.append(str(e)))
     gui = []
+    gui_body = []
     xoa = []
+    xoa_body = []
     page.add_init_script("localStorage.setItem('hdttl_gh_token','token-gia-de-test')")
     def api_route(route):
+        u = route.request.url
         if route.request.method == "DELETE":
-            xoa.append(route.request.url)
+            xoa.append(u)
+            try:
+                xoa_body.append(route.request.post_data or "")
+            except Exception:
+                xoa_body.append("")
             route.fulfill(status=200, content_type="application/json", body='{}')
         elif route.request.method == "PUT":
-            gui.append(route.request.url)
+            gui.append(u)
+            try:
+                gui_body.append(route.request.post_data or "")
+            except Exception:
+                gui_body.append("")
             route.fulfill(status=201, content_type="application/json", body='{"content":{"sha":"fake"}}')
+        elif "/contents/xuong-inbox/taq-mon?ref=main" in u:
+            route.fulfill(status=200, content_type="application/json", body=json.dumps([
+                {"type": "file", "name": "klo_npc_taq_mon_01.webp",
+                 "path": "xuong-inbox/taq-mon/klo_npc_taq_mon_01.webp", "sha": "inbox-01"},
+                {"type": "file", "name": "klo_npc_taq_mon_01_18.webp",
+                 "path": "xuong-inbox/taq-mon/klo_npc_taq_mon_01_18.webp", "sha": "inbox-18w"},
+                {"type": "file", "name": "klo_npc_taq_mon_01_18.jpeg",
+                 "path": "xuong-inbox/taq-mon/klo_npc_taq_mon_01_18.jpeg", "sha": "inbox-18j"},
+                {"type": "file", "name": "klo_npc_taq_mon_01_19.png",
+                 "path": "xuong-inbox/taq-mon/klo_npc_taq_mon_01_19.png", "sha": "inbox-19p"},
+            ]))
         else:
             route.fulfill(status=200, content_type="application/json", body='{"sha":"fake"}')
     page.route("https://api.github.com/**", api_route)
@@ -382,10 +407,10 @@ def kiem_xuong(browser, rong, cao):
     assert page.locator('#phan-goi-mon [data-klo-alpha]').count() == 8
     assert page.locator('#phan-goi-mon input[multiple]').count() == 8
     assert page.locator('#phan-goi-mon [data-taq-album]').count() == 8
-    assert page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-thumb]').count() == 17
+    assert page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-thumb]').count() == 15
     assert page.locator('#phan-goi-mon [data-taq-album="goi_ngo_sen"] [data-taq-album-thumb]').count() == 19
-    assert page.locator('#phan-goi-mon [data-taq-album="banh_dau"] [data-taq-album-thumb]').count() == 0
-    assert page.locator('#phan-goi-mon [data-taq-album-thumb]').count() == 36
+    assert page.locator('#phan-goi-mon [data-taq-album="banh_dau"] [data-taq-album-thumb]').count() == 16
+    assert page.locator('#phan-goi-mon [data-taq-album-thumb]').count() == 50
     assert "Úp nhiều ảnh (album)" in page.locator("#phan-goi-mon .klo-up-nut").first.inner_text()
     assert "Chọn nhiều tấm cùng lúc" in page.locator("#phan-goi-mon .klo-up .klo-note").first.inner_text()
     cot = page.locator("#phan-goi-mon .klo-npc-grid").evaluate(
@@ -431,7 +456,7 @@ def kiem_xuong(browser, rong, cao):
         assert any("/contents/docs/assets/klo/klo_npc_taq_mon_01_18.png" in u for u in gui), gui
         assert any("/contents/docs/assets/klo/klo_npc_taq_mon_01_19.png" in u for u in gui), gui
         assert any("/contents/docs/assets/klo/taq-mon-anh.json" in u for u in gui), gui
-        assert "19 ảnh" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-count]').inner_text()
+        assert "17 ảnh" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-count]').inner_text()
         assert "giữ alpha" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-tt]').inner_text()
 
         # Ảnh gốc không tick alpha: vào inbox, tên nối tiếp _20.webp.
@@ -450,10 +475,31 @@ def kiem_xuong(browser, rong, cao):
 
         page.once("dialog", lambda d: d.accept())
         page.locator('#phan-goi-mon [data-taq-album="tra_sen"] .taq-album-xoa').first.click()
-        page.wait_for_timeout(600)
+        page.wait_for_timeout(700)
         assert any("klo_npc_taq_mon_01.png" in u for u in xoa), xoa
-        assert "18 ảnh" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-count]').inner_text()
-        assert any("/contents/docs/assets/klo/taq-mon-anh.json" in u for u in gui[-2:]), gui
+        assert any("xuong-inbox/taq-mon/klo_npc_taq_mon_01.webp" in u for u in xoa), xoa
+        assert any("klo_npc_taq_mon_01.png" in b and "[skip tach-nen]" in b for b in xoa_body), xoa_body
+        assert "16 ảnh" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-count]').inner_text()
+        assert any("/contents/docs/assets/klo/taq-mon-anh.json" in u for u in gui[-3:]), gui
+        assert any("/contents/docs/assets/klo/taq-mon-anh.json" in u and "[skip tach-nen]" in b
+                   for u, b in zip(gui, gui_body)), list(zip(gui, gui_body))
+
+        # Xoá hàng loạt: chọn 2 ảnh vừa up (_18/_19), phải xoá cả PNG game lẫn gốc inbox.
+        page.on("dialog", lambda d: d.accept())
+        for ten in ("klo_npc_taq_mon_01_18.png", "klo_npc_taq_mon_01_19.png"):
+            page.locator(f'#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-ten="{ten}"] .taq-album-tick').click()
+        page.locator('#phan-goi-mon [data-taq-album="tra_sen"] .taq-album-btn-del').click()
+        page.wait_for_timeout(1200)
+        for ten in ("klo_npc_taq_mon_01_18.png", "klo_npc_taq_mon_01_19.png"):
+            assert any(ten in u for u in xoa), (ten, xoa)
+        for ten in ("01_18.webp", "01_18.jpeg", "01_19.png"):
+            assert any(ten in u for u in xoa), (ten, xoa)
+        assert sum(1 for u in gui if "/contents/docs/assets/klo/taq-mon-anh.json" in u) >= 2, gui
+        assert "14 ảnh" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-count]').inner_text()
+        assert "✅ Đã xoá vĩnh viễn 2 ảnh (cả file game lẫn file gốc inbox) và cập nhật manifest!" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-tt]').inner_text()
+        assert page.locator('#xg-progress').is_visible()
+        assert "2/2 tệp" in page.locator('#xg-progress').inner_text(), page.locator('#xg-progress').inner_text()
+        assert "Đã hoàn tất 2/2 tệp!" in page.locator('#xg-progress').inner_text()
     assert not loi, loi
     page.close()
 

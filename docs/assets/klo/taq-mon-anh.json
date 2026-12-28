@@ -2,8 +2,6 @@
  "tra_sen": [
   "klo_npc_taq_mon_01.png",
   "klo_npc_taq_mon_01_02.png",
-  "klo_npc_taq_mon_01_03.png",
-  "klo_npc_taq_mon_01_04.png",
   "klo_npc_taq_mon_01_05.png",
   "klo_npc_taq_mon_01_06.png",
   "klo_npc_taq_mon_01_07.png",
@@ -63,10 +61,6 @@
  "ruou_bau_da": [],
  "nem_cong": [],
  "meta": {
-  "klo_npc_taq_mon_01_03.png": {
-   "zoom": 1.35,
-   "originY": 0
-  },
   "klo_npc_taq_mon_02_09.png": {
    "zoom": 1.35,
    "originY": 0

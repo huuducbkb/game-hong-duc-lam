@@ -7,6 +7,15 @@ Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · vi�
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
 
+## 2026-12-28 · Chặn bot tách nền hồi sinh ảnh đã xoá
+- `docs/xuong-video/index.html` + `tools/xuong/build_xuong_video.py`: thêm `taqXoaInboxCungTen(tenPng, ma, cache)` — lấy base từ `.png`, đọc 1 lần `GET /repos/${XG.REPO}/contents/xuong-inbox/taq-mon?ref=main`, cache khi xoá hàng loạt, xoá mọi file gốc cùng base (`.jpg/.jpeg/.webp/.png`, không phân biệt hoa/thường) bằng `DELETE` có `[skip tach-nen]`; không có file thì bỏ qua.
+- Áp cho **xóa lẻ ✕** và **xóa hàng loạt**: xoá PNG trong `docs/assets/klo/` + gốc inbox, cập nhật `TAQ_ANH`/`meta`, lưu manifest **1 lần** ở cuối, `XGProg` báo `x/y tệp`; thông báo `✅ Đã xoá vĩnh viễn N ảnh (cả file game lẫn file gốc inbox) và cập nhật manifest!`.
+- `taqAlbumLuu()`/message manifest có `[skip tach-nen]`; sửa luôn generator để bot rebuild không mất bản vá và giữ tick chọn/xoá hàng loạt.
+- Dọn đúng 2 ảnh người dùng đã xoá: `01_03.png`, `01_04.png` trong game + `01_03.webp`, `01_04.webp` trong inbox; bỏ 2 key khỏi `taq-mon-anh.json` (còn **15** ảnh `tra_sen`, meta `{}`); không đụng 16 ảnh `banh_dau` hay ảnh khác.
+- **Đo:** Engine **360/0**; API **754/0**; Playwright Gọi món **390×844 + 1280×800** pass, xoá lẻ gọi DELETE PNG + inbox `.webp`, xoá hàng loạt gọi DELETE PNG + inbox `.webp/.jpeg/.png`, `XGProg 2/2 tệp`, 0 pageerror; Playwright 3 Xưởng pass.
+- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` (cập nhật sau khi push).
+
+
 ## 2026-12-28 · Nhận gói bàn giao 2026-12-19 (lần 4) + 3 Xưởng có thanh % & theo dõi bot + sửa CI
 - Nhận zip `ban-giao-game-hong-duc-lam.zip`: `chuong1` 45/45 đoạn, giống bản repo; **giữ khối `ket`** vì zip thiếu, đã chép đè rồi đồng bộ `docs/game/du-lieu/chuong1.json`; `--check` → “Dữ liệu chương đã đồng bộ”.
 - Tài liệu: `GIAO-TIEP` giống hệt; `BAN-DO`/`TRANG`/`HUONG` trong zip cũ hơn bản repo (thiếu ngoại lệ `c3_b03` 2026-12-21 và trỏ `tools/dong_bo_du_lieu.py` cũ) nên giữ bản repo mới hơn. `AGENTS.md` đã có khối 6 quy tắc. Trang test `docs/game/thu-chuong2-7k3m9q.html` đã xoá từ `65c5570`; 6 link bảo vệ còn đủ.
