@@ -3025,8 +3025,9 @@ function kloNenAnh(file, maxCanh=1920, q=0.9){
     im.src=u;
   });
 }
-async function kloPutGitHub(duong, blob, msg){
+async function kloPutGitHub(duong, blob, msg, onProgress){
   if(!XG.token()) throw new Error('Chưa kết nối GitHub. Dán token ở mục 🔑 Kết nối GitHub phía trên.');
+  if(window.XG && XG.datMain) return XG.datMain(duong, blob, msg, onProgress);
   let sha=null;
   try{ const cu=await XG.api('/repos/'+XG.REPO+'/contents/'+duong+'?ref=main'); sha=cu.sha||null; }
   catch(e){ if(e.status!==404) throw e; }
@@ -3066,6 +3067,11 @@ async function kloUpMot(hop, file){
     return;
   }
   hop.dataset.dangGui='1';
+  let pid='';
+  if(window.XGProg){
+    XGProg.batDau(loai==='anh'?'Đang úp ảnh…':'Đang úp video…',1);
+    pid=XGProg.them(file.name||goc||'tệp');
+  }
   try{
     let blob=file, dich=goc, ext='', guiInbox=false;
     if(loai==='anh'){
@@ -3107,14 +3113,22 @@ async function kloUpMot(hop, file){
       kloThanh(hop,35);
       kloTt(hop,`<span class="muted">Đang đưa video lên GitHub (${(file.size/1024/1024).toFixed(1)} MB)…</span>`);
     }
-    await kloPutGitHub((guiInbox?'':'docs/assets/klo/')+dich, blob, 'Xưởng video: '+dich);
+    await kloPutGitHub((guiInbox?'':'docs/assets/klo/')+dich, blob, 'Xưởng video: '+dich, p=>{
+      if(pid) XGProg.capNhat(pid,'dang',p);
+    });
     kloThanh(hop,100);
+    if(pid) XGProg.capNhat(pid,'xong');
     const url=URL.createObjectURL(blob);
     if(loai==='anh' && guiInbox){
       kloHienAnh(hop,url);
       hop.dataset.kloLocal=url;
       kloTt(hop,'<span class="ok">✅ Đã đưa ảnh gốc lên xuong-inbox/taq-mon.</span>'
         +'<span class="muted">GitHub Actions đang tách nền AI &amp; căn 3:4; PNG đích cập nhật sau ~1–2 phút. Ảnh xem là bản gốc.</span>');
+      if(window.XGProg){
+        XGProg.ketThuc();
+        XGProg.theoDoiWorkflow({workflow:'tach-nen-taq.yml', label:'Bot tách nền',
+          onDone:()=>{ if(typeof taqAlbumTai==='function') taqAlbumTai(); }});
+      }
       return;
     }
     if(loai==='anh'){
@@ -3135,10 +3149,13 @@ async function kloUpMot(hop, file){
     else kloTt(hop,'<span class="warn">⚠️ Đã đưa lên nhưng kiểm tra chưa đạt — xem dòng kiểm tra bên dưới.</span>');
   }catch(e){
     kloThanh(hop,0);
+    if(pid && window.XGProg) XGProg.capNhat(pid,'loi',0,(window.XG?XG.loi(e):(e.message||e)));
+    if(window.XGProg) XGProg.ketThuc();
     kloTt(hop,'<span class="warn">⚠️ '+(window.XG?XG.loi(e):(e.message||e))+'</span>');
   }finally{
     hop.dataset.dangGui='';
     if(inp) inp.value='';
+    if(pid && window.XGProg) XGProg.ketThuc();
   }
 }
 async function kloDoFile(){
@@ -3378,6 +3395,23 @@ function taqAlbumHien(ma){
       +'onclick="event.stopPropagation();taqAlbumXoa(this)" title="Xoá '+taqAlbumEsc(ten)+'">✕</button></span>';
   }).join('');
 }
+function taqAlbumHien(ma){
+  const hop=document.querySelector('[data-taq-album="'+ma+'"]');
+  if(!hop) return;
+  const ds=TAQ_ANH[ma]||[];
+  const count=hop.querySelector('[data-taq-album-count]');
+  const thumbs=hop.querySelector('[data-taq-album-thumbs]');
+  if(count) count.textContent=ds.length+' ảnh';
+  if(!thumbs) return;
+  if(!ds.length){
+    thumbs.innerHTML='<span class="taq-album-rong">Chưa có ảnh — up ảnh đầu tiên cho món này.</span>';
+    return;
+  }
+  thumbs.innerHTML=ds.map(ten=>'<span class="taq-album-thumb" data-taq-album-thumb="'+taqAlbumEsc(ten)+'">'
+    +'<img src="../assets/klo/'+encodeURIComponent(ten)+'?v='+Date.now()+'" alt="" loading="lazy">'
+    +'<button type="button" class="taq-album-xoa" data-taq-ma="'+taqAlbumEsc(ma)+'" data-taq-ten="'+taqAlbumEsc(ten)+'" '
+    +'onclick="taqAlbumXoa(this)" title="Xoá '+taqAlbumEsc(ten)+'">✕</button></span>').join('');
+}
 function taqAlbumHienTatCa(){
   document.querySelectorAll('[data-taq-album]').forEach(h=>taqAlbumHien(h.dataset.taqAlbum));
 }
@@ -3445,6 +3479,11 @@ async function taqAlbumUp(hop, files){
   }
   let max=taqAlbumSoLonNhat(ds), daUp=0;
   const themMoi=[];
+  let ids=[];
+  if(window.XGProg){
+    XGProg.batDau('Đang úp '+files.length+' ảnh album…',files.length);
+    ids=files.map(f=>XGProg.them(f.name||'ảnh'));
+  }
   hop.dataset.dangGui='1';
   try{
     for(let i=0;i<files.length;i++){
@@ -3459,20 +3498,33 @@ async function taqAlbumUp(hop, files){
       const duong=direct?'docs/assets/klo/'+ten:'xuong-inbox/taq-mon/'+ten;
       kloThanh(hop,Math.round(i/files.length*90));
       taqAlbumTt(ma,'<span class="muted">Đang up '+taqAlbumEsc(f.name)+' ('+(i+1)+'/'+files.length+')…</span>');
-      await kloPutGitHub(duong,f,'Xưởng video: album '+taqAlbumEsc(ma)+' — '+taqAlbumEsc(ten));
+      if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'dang',0);
+      await kloPutGitHub(duong,f,'Xưởng video: album '+taqAlbumEsc(ma)+' — '+taqAlbumEsc(ten),p=>{
+        if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'dang',p);
+      });
+      if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'xong');
       if(direct){ ds.push(ten); themMoi.push(ten); TAQ_ANH[ma]=ds.slice(); taqAlbumHien(ma); }
       daUp++;
     }
     kloThanh(hop,100);
+    if(window.XGProg) XGProg.ketThuc();
     if(themMoi.length) await taqAlbumLuu();
     if(direct){
       taqAlbumTt(ma,'<span class="ok">✅ Đã up '+daUp+' PNG, giữ alpha. Manifest đã cập nhật.</span>');
+      if(window.XGProg) XGProg.theoDoiWorkflow({workflow:'pages.yml', label:'Pages'});
     }else{
       taqAlbumTt(ma,'<span class="ok">✅ Đã up xong lên inbox — bot GitHub Actions đang tách nền '
         +'(khoảng 1–3 phút), bấm Kiểm tra lại sau khi bot chạy xong.</span>');
+      if(window.XGProg) XGProg.theoDoiWorkflow({workflow:'tach-nen-taq.yml', label:'Bot tách nền',
+        onDone:()=>{ if(typeof taqAlbumTai==='function') taqAlbumTai(); }});
     }
   }catch(e){
     kloThanh(hop,0);
+    if(window.XGProg){
+      const id=ids[daUp];
+      if(id) XGProg.capNhat(id,'loi',0,(window.XG?XG.loi(e):(e.message||e)));
+      XGProg.ketThuc();
+    }
     taqAlbumTt(ma,'<span class="warn">⚠️ '+(window.XG?XG.loi(e):(e.message||e))+'</span>');
   }finally{
     hop.dataset.dangGui='';
@@ -3499,54 +3551,6 @@ async function taqAlbumXoa(btn){
     taqAlbumTt(ma,'<span class="ok">✅ Đã xoá '+taqAlbumEsc(ten)+' và cập nhật manifest.</span>');
   }catch(e){
     taqAlbumTt(ma,'<span class="warn">⚠️ '+(window.XG?XG.loi(e):(e.message||e))+'</span>');
-  }
-}
-async function taqAlbumXoaHangLoat(ma){
-  if(TAQ_DANG_XOA) return;
-  const s=taqAlbumSet(ma);
-  const dsXoa=(TAQ_ANH[ma]||[]).filter(t=>s.has(t));
-  if(!dsXoa.length) return;
-  if(!confirm('Xoá hàng loạt '+dsXoa.length+' ảnh đã chọn khỏi game ('+ma+')?\n\n'+dsXoa.slice(0,12).join('\n')+(dsXoa.length>12?'\n… và '+(dsXoa.length-12)+' ảnh khác':''))) return;
-  if(!XG.token()){
-    taqAlbumTt(ma,'<span class="warn">⚠ Chưa kết nối GitHub.</span>');
-    return;
-  }
-  TAQ_DANG_XOA=true;
-  taqAlbumHien(ma);
-  let daXoa=0, loi=[];
-  try{
-    for(let i=0;i<dsXoa.length;i++){
-      const ten=dsXoa[i];
-      taqAlbumTt(ma,'<span class="muted">⏳ Đang xoá '+(i+1)+'/'+dsXoa.length+' ảnh ('+taqAlbumEsc(ten)+')…</span>');
-      try{
-        const duong='docs/assets/klo/'+ten;
-        const cu=await XG.api('/repos/'+XG.REPO+'/contents/'+duong+'?ref=main');
-        await XG.api('/repos/'+XG.REPO+'/contents/'+duong,{method:'DELETE',
-          body:{message:'Xưởng video: xoá album '+ma+' — '+ten+' [skip tach-nen]',sha:cu.sha,branch:'main'}});
-        TAQ_ANH[ma]=(TAQ_ANH[ma]||[]).filter(x=>x!==ten);
-        if(TAQ_ANH.meta) delete TAQ_ANH.meta[ten];
-        s.delete(ten);
-        daXoa++;
-      }catch(err){
-        loi.push(ten+': '+(window.XG?XG.loi(err):(err.message||err)));
-      }
-    }
-    if(daXoa>0){
-      taqAlbumTt(ma,'<span class="muted">⏳ Đang cập nhật manifest (taq-mon-anh.json)…</span>');
-      await taqAlbumLuu();
-    }
-    if(!loi.length){
-      const msg='Đã xoá xong '+daXoa+'/'+dsXoa.length+' ảnh khỏi game và cập nhật manifest!';
-      taqAlbumTt(ma,'<span class="ok">✅ '+taqAlbumEsc(msg)+'</span>');
-      alert('✅ '+msg);
-    }else{
-      const msg='Đã xoá '+daXoa+'/'+dsXoa.length+' ảnh ('+loi.length+' ảnh lỗi).';
-      taqAlbumTt(ma,'<span class="warn">⚠ '+taqAlbumEsc(msg)+' '+taqAlbumEsc(loi.slice(0,3).join(' | '))+'</span>');
-      alert('⚠ '+msg+'\n'+loi.slice(0,5).join('\n'));
-    }
-  }finally{
-    TAQ_DANG_XOA=false;
-    taqAlbumHien(ma);
   }
 }
 function taqJsonHien(ds){

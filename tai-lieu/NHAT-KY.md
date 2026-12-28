@@ -7,6 +7,17 @@ Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · vi�
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
 
+## 2026-12-28 · Nhận gói bàn giao 2026-12-19 (lần 4) + 3 Xưởng có thanh % & theo dõi bot + sửa CI
+- Nhận zip `ban-giao-game-hong-duc-lam.zip`: `chuong1` 45/45 đoạn, giống bản repo; **giữ khối `ket`** vì zip thiếu, đã chép đè rồi đồng bộ `docs/game/du-lieu/chuong1.json`; `--check` → “Dữ liệu chương đã đồng bộ”.
+- Tài liệu: `GIAO-TIEP` giống hệt; `BAN-DO`/`TRANG`/`HUONG` trong zip cũ hơn bản repo (thiếu ngoại lệ `c3_b03` 2026-12-21 và trỏ `tools/dong_bo_du_lieu.py` cũ) nên giữ bản repo mới hơn. `AGENTS.md` đã có khối 6 quy tắc. Trang test `docs/game/thu-chuong2-7k3m9q.html` đã xoá từ `65c5570`; 6 link bảo vệ còn đủ.
+- Rà soát bằng script trong `HUONG-DAN`: Ch.2 **28 đoạn, 0 lỗi**; Ch.3 **46 đoạn, 0 lỗi** (đã có ngoại lệ “ngươi” phiếm chỉ ở `c3_b03`).
+- UI Gọi món: nền đỏ bám `taqMonDangChon` (không quay về món #1 sau “Chọn lại” / mở lại menu); 2 lớp feather `taq-npc-feather-x/y` + ambient glow, ảnh không còn mask/composite/drop-shadow; fallback #2 nâng trên hộp xác nhận, không che chữ.
+- 3 Xưởng: `XGProg` (thanh %, bộ đếm `x/y tệp`, danh sách file, thời gian, lỗi, thu gọn/thoát), `xhrPut`/`datMain` dùng `upload.onprogress`, theo dõi Actions `tach-nen-taq`/`xuong-anh`/`xuong-am`/`ghep-video` + Pages; nối vào video (single/album/xoá hàng loạt), ảnh (single/nhóm/bìa), âm thanh; cập nhật cả generator `build_xuong.py` + `build_xuong_video.py` để không mất khi bot rebuild.
+- CI: nới kiểm `meta` sang **schema** (`zoom > 0`, `originY ∈ {0, 0.5, 1}`) để người dùng xoá ảnh không làm đỏ test; cập nhật test feather/fallback/highlight và thêm `tools/kiem_xuong_tien_trinh_playwright.py`.
+- **Đo:** Engine **360/0**; API **752/0**; Playwright Gọi món 390×844 + 1280×800 pass 0 pageerror; Playwright 3 Xưởng 390×844 + 1280×800 pass (XHR 0→50→100, 1 file lỗi, bot + Pages, không tràn ngang); bot `tach-nen-taq` #45 (`52262129908`) xanh, 4 PNG `01_14`–`01_17` đã vào game (`604eb06`).
+- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` (cập nhật sau khi push).
+
+
 ## 2026-12-27 · Fade iOS Safari bằng GainNode + giữ 1 Tiểu nhị A
 - `play.html`: `kloAmGainNen` tạo `createMediaElementSource` đúng 1 lần/`<audio>` + `GainNode`; fade-out `cancelScheduledValues → setValueAtTime → linearRampToValueAtTime(0)`, pause sau 1550ms có token hủy; fade-in resume/play/ramp 0.30; fallback `.volume`.
 - Lưu `taqMenuNpcMon/Src/File`; cùng món giữ nguyên cô A sang xác nhận; đổi món/mở menu mới mới bốc; `Chọn lại` bốc cô khác và cập nhật cả `#taqNpcImgCfm` lẫn menu.

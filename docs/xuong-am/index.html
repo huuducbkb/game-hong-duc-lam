@@ -4941,6 +4941,11 @@ async function guiMot(hop){
     return;
   }
   if(nut) nut.disabled = true;
+  let pid = '';
+  if(window.XGProg){
+    XGProg.batDau('Đang úp tiếng…',1);
+    pid = XGProg.them(f.name || ma);
+  }
   try{
     const mb = f.size / 1024 / 1024;
     let blob, ten;
@@ -4959,11 +4964,20 @@ async function guiMot(hop){
     }
     const banTruoc = await bamHienTai(hop);
     const nhanh = await XG.taoNhanh();
-    await XG.guiAm(nhanh, blob, ma, ten, m => ghHienTT(tt,'muted',m));
+    await XG.guiAm(nhanh, blob, ma, ten, m => ghHienTT(tt,'muted',m), p => {
+      if(pid && window.XGProg) XGProg.capNhat(pid,'dang',p);
+    });
     await XG.baoXong(nhanh, 'xuong-am-inbox');
+    if(pid && window.XGProg) XGProg.capNhat(pid,'xong');
+    if(window.XGProg){
+      XGProg.ketThuc();
+      XGProg.theoDoiWorkflow({workflow:'xuong-am.yml', label:'Bot xưởng âm'});
+    }
     ghHienTT(tt,'muted','✅ Đã gửi. Bot cắt/nén rồi đưa vào game — đang theo dõi…');
     theoDoi(hop, banTruoc);
   }catch(e){
+    if(pid && window.XGProg) XGProg.capNhat(pid,'loi',0,(window.XG ? XG.loi(e) : (e.message || e)));
+    if(window.XGProg) XGProg.ketThuc();
     ghHienTT(tt,'warn','⚠️ ' + (window.XG ? XG.loi(e) : (e.message || e)));
   }finally{
     if(nut) nut.disabled = false;

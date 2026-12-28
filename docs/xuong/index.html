@@ -6237,12 +6237,13 @@ async function ghLaySha(duong){
   return null; // 404 = file chưa có
 }
 
-async function ghPutAnh(duong, b64, thayThe){
+async function ghPutAnh(duong, b64, thayThe, onProgress){
   const t=ghToken();
   const body={message:`Xưởng: ${thayThe?'thay':'thêm'} ảnh ${duong.split('/').slice(-2,-1)[0]}`,
               content:b64, branch:GH_BRANCH};
   const sha=await ghLaySha(duong);
   if(sha) body.sha=sha;
+  if(window.XG && XG.xhrPut) return XG.xhrPut(`/repos/${GH_REPO}/contents/${duong}`, JSON.stringify(body), onProgress);
   const r=await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${duong}`,{
     method:'PUT',
     headers:{'Authorization':`Bearer ${t}`,'Accept':'application/vnd.github+json',
@@ -6280,20 +6281,28 @@ async function ghPutAnh(duong, b64, thayThe){
     }
     dangGui=true;
     thanh.hidden=false; ruot.style.width='12%';
+    let pid='';
+    if(window.XGProg){ XGProg.batDau('Đang úp ảnh bìa…',1); pid=XGProg.them(file.name||'bia.jpg'); }
     try{
       ghHienTT(tt,'muted','Đang nén ảnh trên máy…');
       // 1440 đủ nét cho màn hình điện thoại, file nhỏ để mở game nhanh.
       const {blob}=await ghNenAnh(file,1440,0.86);
       ruot.style.width='55%';
       ghHienTT(tt,'muted',`Đang đưa lên (${(blob.size/1024).toFixed(0)} KB)…`);
-      await ghPutAnh('docs/assets/bia.jpg', await blobB64(blob), true);
+      await ghPutAnh('docs/assets/bia.jpg', await blobB64(blob), true, p=>{
+        if(pid) XGProg.capNhat(pid,'dang',p);
+      });
       ruot.style.width='100%';
+      if(pid) XGProg.capNhat(pid,'xong');
+      if(window.XGProg){ XGProg.ketThuc(); XGProg.theoDoiWorkflow({workflow:'pages.yml',label:'Pages'}); }
       xem.src=URL.createObjectURL(blob); xem.hidden=false;
       const url='../assets/bia.jpg';
       const lk=document.getElementById('bia-link'); if(lk) lk.href=url;
       ghHienTT(tt,'ok','✅ Đã đưa ảnh bìa lên. Chờ ~1–2 phút để trang cập nhật, rồi mở game xem.');
     }catch(e){
       ruot.style.width='0';
+      if(pid && window.XGProg) XGProg.capNhat(pid,'loi',0,e.message||e);
+      if(window.XGProg) XGProg.ketThuc();
       ghHienTT(tt,'warn',`⚠️ Lỗi: ${e.message||e}. Thử lại giúp ta.`);
     }
     dangGui=false;
@@ -6620,16 +6629,30 @@ async function guiAnhMot(hop, file){
     return;
   }
   hop.dataset.dangGui='1';
+  let pid='';
+  if(window.XGProg){
+    XGProg.batDau('Đang úp ảnh…',1);
+    pid=XGProg.them(file.name||key);
+  }
   try{
     ghHienTT(tt,'muted','Đang chuẩn bị…');
     const shaTruoc=await shaTep(hop.dataset.file);
     choThem(key, hop.dataset.file, shaTruoc);
     const nhanh=await XG.taoNhanh();
-    await XG.guiAnh(nhanh, file, key, m=>ghHienTT(tt,'muted',m));
+    await XG.guiAnh(nhanh, file, key, m=>ghHienTT(tt,'muted',m), p=>{
+      if(pid) XGProg.capNhat(pid,'dang',p);
+    });
     await XG.baoXong(nhanh,'xuong-inbox');
+    if(pid) XGProg.capNhat(pid,'xong');
+    if(window.XGProg){
+      XGProg.ketThuc();
+      XGProg.theoDoiWorkflow({workflow:'xuong-anh.yml', label:'Bot xưởng ảnh'});
+    }
     ghHienTT(tt,'muted','⏳ Đã gửi. Bot đang xử lý — trang tự báo khi ảnh vào game.');
     theoDoiMot(hop, shaTruoc);
   }catch(e){
+    if(pid && window.XGProg) XGProg.capNhat(pid,'loi',0,XG.loi(e));
+    if(window.XGProg) XGProg.ketThuc();
     ghHienTT(tt,'warn','⚠️ '+XG.loi(e));
   }finally{
     // Nhả ô chọn kể cả khi lỗi, để chọn lại được đúng tệp đó (change vẫn kích hoạt).
@@ -6649,15 +6672,35 @@ async function guiNhom(inp, keys, ds, tt){
       shasTruoc[hop.dataset.key]=await shaTep(hop.dataset.file);
       choThem(hop.dataset.key, hop.dataset.file, shasTruoc[hop.dataset.key]);
     }
+    let ids=[];
+    if(window.XGProg){
+      XGProg.batDau('Đang úp '+ds.length+' ảnh…',ds.length);
+      ids=ds.map((f,i)=>XGProg.them(f.name||keys[i]));
+    }
     const nhanh=await XG.taoNhanh();
     for(let i=0;i<ds.length;i++){
       ghHienTT(tt,'muted',`Đang gửi ${i+1}/${ds.length}: <code>${keys[i]}</code>…`);
-      await XG.guiAnh(nhanh, ds[i], keys[i]);
+      if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'dang',0);
+      await XG.guiAnh(nhanh, ds[i], keys[i], null, p=>{
+        if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'dang',p);
+      });
+      if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'xong');
     }
     await XG.baoXong(nhanh,'xuong-inbox');
+    if(window.XGProg){
+      XGProg.ketThuc();
+      XGProg.theoDoiWorkflow({workflow:'xuong-anh.yml', label:'Bot xưởng ảnh'});
+    }
     ghHienTT(tt,'muted',`⏳ Đã gửi ${ds.length} ảnh. Bot đang xử lý — trang tự báo từng thẻ.`);
     theoDoiNhom(tt, hops, shasTruoc);
-  }catch(e){ ghHienTT(tt,'warn','⚠️ '+XG.loi(e)); }
+  }catch(e){
+    if(window.XGProg){
+      const f=document.querySelector('.xg-progress-file.dang');
+      if(f) XGProg.capNhat(f.dataset.xgId,'loi',0,XG.loi(e));
+      XGProg.ketThuc();
+    }
+    ghHienTT(tt,'warn','⚠️ '+XG.loi(e));
+  }
   finally{ inp.value=''; }
 }
 

@@ -2,7 +2,22 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-23** (xưởng âm Khoái Lạc Oa + nối audio)
+> Cập nhật lần cuối: **2026-12-28** (gói bàn giao lần 4 + 3 Xưởng tiến trình + CI)
+
+
+## ✅ XONG 2026-12-28 — Gói bàn giao lần 4, 3 Xưởng tiến trình, sửa CI
+- [x] Nhận `ban-giao-game-hong-duc-lam.zip`; chép `chuong1` (45/45, giữ `ket`), đồng bộ web + `--check` khớp.
+- [x] `BAN-DO`/`GIAO`/`TRANG`/`HUONG` có đủ; bản zip cũ hơn nên giữ bản repo mới; `AGENTS` đã có 6 quy tắc; trang test đã xoá; 6 link bảo vệ còn đủ.
+- [x] Audit script: Ch.2 28 đoạn / 0 lỗi; Ch.3 46 đoạn / 0 lỗi.
+- [x] Gọi món: giữ nền đỏ đúng món; feather 2 lớp không composite; fallback không che chữ.
+- [x] 3 Xưởng: thanh % + bộ đếm + danh sách file + thời gian + lỗi; XHR `upload.onprogress`; theo dõi bot `tach-nen-taq`/`xuong-anh`/`xuong-am`/`ghep-video`/Pages; generator cũng đã cập nhật.
+- [x] CI: test meta theo schema; test feather/highlight/fallback; test mới `tools/kiem_xuong_tien_trinh_playwright.py`.
+- [x] Đo: Engine 360/0; API 752/0; Playwright 390×844 + 1280×800 xanh, 0 pageerror; bot #45 xanh, 4 PNG `01_14`–`01_17` đã lên game.
+- [ ] Push `main` + theo dõi CI/Pages (đang ở `[SERVER-OPENHANDS · CHƯA PUSH]`).
+
+## 🔜 CÒN LẠI
+- [ ] Xem kết quả CI/Pages sau khi push; nếu workflow bot rebuild trang, kiểm lại `XGProg` còn trong HTML.
+- [ ] Các việc chờ Gemini xem video giữ nguyên trong `TRANG-THAI-DU-AN.md`.
 
 
 ## ✅ XONG 2026-12-27 — Fade GainNode iOS + giữ 1 Tiểu nhị A

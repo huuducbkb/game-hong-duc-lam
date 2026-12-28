@@ -3002,6 +3002,7 @@ check("KLO Đêm riêng thiếu HDB báo lỗi",
       _E.klo_tang(_st_klo, "lieu_nhu_yen", "dem_rieng")["ok"], False)
 check("KLO không đụng tu vi", _st_klo["tu_vi"]["hien"], _klo_tu_vi_truoc)
 _pg_klo = open(os.path.join(_GOC_GAME, "docs/game/play.html"), encoding="utf-8").read()
+_x_shared = open(os.path.join(_GOC_GAME, "docs/assets/xuong-gui.js"), encoding="utf-8").read()
 check("play.html có khung KLO động", 'id="kloNoi"' in _pg_klo and 'id="kloThoaiChu"' in _pg_klo, True)
 check("play.html có băng chuyền scroll-snap", "scroll-snap-type:x mandatory" in _pg_klo, True)
 check("play.html khung thoại tự co theo nội dung", "min-height:0;max-height:240px" in _pg_klo, True)
@@ -3265,12 +3266,16 @@ check("Gọi món: fade nhạc nền 1.5s + fade-in + tiểu nhị đổi ảnh 
       all(x in _pg_klo for x in ("kloAmNenFadeOut(1500)", "kloAmNenFadeIn(1000)",
                                  "taqAmNenFadeInNeuRanh", "taqBocNpcChoMon",
                                  "taqNpcAnh", "dataset.src", "taqMoXacNhan(mon, src)")), True)
-check("Gọi món: mask mờ ngang wrapper iOS + zoom ảnh toàn thân theo meta",
+check("Gọi món: 2 lớp feather trái/phải + trên/dưới iOS + zoom ảnh toàn thân theo meta",
       all(x in _pg_klo for x in (
-          ".taq-npc-fade-x", "-webkit-mask-image:", "mask-image:",
+          ".taq-npc-feather-x", ".taq-npc-feather-y", "-webkit-mask-image:",
+          "mask-image:", "taq-npc-ambient-glow",
           "taqApZoom(img, src)", 'taqMonAnh.meta',
           'img.style.transform = "scale("',
           "brightness(0.84) contrast(0.95) saturate(0.90) sepia(0.11)")), True)
+check("Gọi món: chọn món có state riêng, nền đỏ theo taqMonDangChon",
+      all(x in _pg_klo for x in ("taqMonDangChon", "const maDang = taqMonDangChon || taqMonMa",
+                                 'taqMonDangChon = ma;')), True)
 check("Gọi món: fade nhạc bằng GainNode cho iOS Safari",
       all(x in _pg_klo for x in (
           "createMediaElementSource", "createGain", "_kloGainA",
@@ -3280,6 +3285,17 @@ check("Gọi món: giữ đúng 1 tiểu nhị từ menu sang xác nhận",
       all(x in _pg_klo for x in (
           "taqMenuNpcMon", "taqMenuNpcSrc", "taqMenuNpcFile",
           "const giu = taqMenuNpcMon === ma && taqMenuNpcSrc")), True)
+_x_video = open(os.path.join(_GOC_GAME, "docs/xuong-video/index.html"), encoding="utf-8").read()
+_x_anh = open(os.path.join(_GOC_GAME, "docs/xuong/index.html"), encoding="utf-8").read()
+_x_am = open(os.path.join(_GOC_GAME, "docs/xuong-am/index.html"), encoding="utf-8").read()
+check("3 Xưởng: module XGProg + XHR upload + theo dõi workflow",
+      all(x in _x_shared for x in ("XMLHttpRequest", "upload.onprogress", "XGProg",
+                                   "theoDoiWorkflow"))
+      and "tach-nen-taq.yml" in _x_video and "xuong-anh.yml" in _x_anh
+      and "xuong-am.yml" in _x_am and "pages.yml" in _x_shared, True)
+check("3 Xưởng: nút tiến trình có bộ đếm, danh sách file, thời gian",
+      all(x in _x_shared for x in ("data-xg-count", "data-xg-files", "data-xg-time",
+                                   "data-xg-check", "data-xg-stop")), True)
 check("Xưởng báo đúng ghi chú bot tách nền 1–3 phút",
       all(x in _pv_klo for x in ("Đã up xong lên inbox — bot GitHub Actions đang tách nền",
                                  "(khoảng 1–3 phút), bấm Kiểm tra lại sau khi bot chạy xong.")), True)
@@ -3287,9 +3303,12 @@ _taq_manifest = json.load(open(os.path.join(_GOC_GAME, "docs/assets/klo/taq-mon-
 _taq_arrays = {k: v for k, v in _taq_manifest.items() if k in _taq_album_mod.TAQ_KEYS}
 check("Album ảnh tiểu nhị đúng 8 key + khớp file thật trên đĩa",
       _taq_arrays, _taq_album_mod.manifest_tu_thu_muc(os.path.join(_GOC_GAME, "docs/assets/klo")))
-check("Album ảnh tiểu nhị: meta zoom ảnh toàn thân hợp lệ",
-      (_taq_manifest.get("meta", {}).get("klo_npc_taq_mon_01_03.png", {}).get("zoom") == 1.35
-       and _taq_manifest["meta"]["klo_npc_taq_mon_01_03.png"].get("originY") == 0), True)
+_taq_meta = _taq_manifest.get("meta")
+check("Album ảnh tiểu nhị: meta zoom ảnh toàn thân hợp lệ (schema dict, không fail khi người dùng xoá ảnh)",
+      isinstance(_taq_meta, dict)
+      and all(isinstance(v, dict) and isinstance(v.get("zoom"), (int, float))
+              and v.get("zoom") > 0 and v.get("originY") in (0, 0.5, 1)
+              for v in _taq_meta.values()), True)
 check("Xưởng video giữ meta zoom khi lưu manifest",
       "if(ds && ds.meta && typeof ds.meta==='object' && !Array.isArray(ds.meta)) out.meta=ds.meta;"
       in _pv_klo, True)

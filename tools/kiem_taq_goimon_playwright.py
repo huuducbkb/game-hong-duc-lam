@@ -74,6 +74,34 @@ def kiem_album_ba_anh(page):
             page.wait_for_timeout(180)
     assert len(set(srcs)) >= 2, ("album phải có ít nhất 2 cô khác nhau", srcs)
 
+def kiem_highlight_va_fallback(page):
+    # Nền đỏ phải bám món vừa bấm, không quay về #1 sau khi Chọn lại.
+    for idx in (2, 3, 1):
+        page.locator(".taq-dish").nth(idx).click()
+        page.wait_for_timeout(180)
+        active = page.locator(".taq-dish.active").evaluate("e=>e.textContent")
+        assert active == page.locator(".taq-dish").nth(idx).evaluate("e=>e.textContent"), (idx, active)
+        assert page.locator(".taq-dish").nth(idx).get_attribute("aria-selected") == "true"
+        page.locator("#taqCfmCancel").click()
+        page.wait_for_timeout(180)
+        active = page.locator(".taq-dish.active").evaluate("e=>e.textContent")
+        assert active == page.locator(".taq-dish").nth(idx).evaluate("e=>e.textContent"), ("Chọn lại làm mất nền đỏ", idx, active)
+    # Mở lại menu: giữ món đang chọn (#2), không ép về #1.
+    page.locator("#taqMenuClose").click()
+    page.wait_for_timeout(180)
+    page.locator('button:has-text("Gọi món")').first.click()
+    page.wait_for_timeout(180)
+    assert page.locator(".taq-dish.active").evaluate("e=>e.textContent") == page.locator(".taq-dish").nth(1).evaluate("e=>e.textContent")
+    # Món #2 không có ảnh -> fallback phải cao hơn hộp xác nhận, không che chữ dưới.
+    page.locator(".taq-dish").nth(1).click()
+    page.wait_for_timeout(250)
+    assert page.locator("#taqNpcFallbackCfm").evaluate("e=>getComputedStyle(e).display !== 'none'")
+    sub = page.locator("#taqNpcFallbackCfm .sub").bounding_box()
+    box = page.locator("#taqCfmBox").bounding_box()
+    assert sub and box and sub["y"] + sub["height"] <= box["y"] - 8, ("chữ fallback bị hộp che", sub, box)
+    page.locator("#taqCfmCancel").click()
+    page.wait_for_timeout(180)
+
 def kiem_zoom_va_mask(page):
     # Ảnh toàn thân 01_03 phải được zoom 1.35, neo đỉnh, không cắt đầu.
     page.evaluate("taqMoXacNhan(TAQ_MON[0], '../assets/klo/klo_npc_taq_mon_01_03.png')")
@@ -85,8 +113,10 @@ def kiem_zoom_va_mask(page):
     cfm_style = cfm.evaluate("i=>{const s=getComputedStyle(i);return {t:i.style.transform,o:i.style.transformOrigin,mi:s.maskImage||'',wm:s.webkitMaskImage||'',f:s.filter||''}}")
     assert "1.35" in cfm_style["t"], cfm_style
     assert cfm_style["o"].startswith("50% 0%"), cfm_style
-    assert "linear-gradient" in (cfm_style["mi"] or cfm_style["wm"]), cfm_style
-    assert "brightness(0.94)" in cfm_style["f"] and "sepia(0.06)" in cfm_style["f"], cfm_style
+    assert cfm_style["mi"] == "none" and cfm_style["wm"] == "none", ("mask phải nằm ở 2 lớp bọc, không ở img", cfm_style)
+    assert "brightness(0.84)" in cfm_style["f"] and "sepia(0.11)" in cfm_style["f"], cfm_style
+    cfm_wrap = page.locator("#taqNpcStageCfm .taq-npc-feather-x").evaluate("""e=>{const x=getComputedStyle(e);const y=getComputedStyle(e.firstElementChild);return {x:x.maskImage||x.webkitMaskImage||'',y:y.maskImage||y.webkitMaskImage||''}}""")
+    assert "linear-gradient" in cfm_wrap["x"] and "linear-gradient" in cfm_wrap["y"], cfm_wrap
     cfm_box = cfm.bounding_box()
     hop = page.locator("#taqCfmBox").bounding_box()
     assert cfm_box["y"] >= 0 and cfm_box["y"] < hop["y"], ("đầu ảnh xác nhận không bị cắt", cfm_box, hop)
@@ -103,8 +133,10 @@ def kiem_zoom_va_mask(page):
     side_style = side.evaluate("i=>{const s=getComputedStyle(i);return {t:i.style.transform,o:i.style.transformOrigin,mi:s.maskImage||'',wm:s.webkitMaskImage||'',f:s.filter||''}}")
     assert "1.35" in side_style["t"], side_style
     assert side_style["o"].startswith("50% 0%"), side_style
-    assert "linear-gradient" in (side_style["mi"] or side_style["wm"]), side_style
-    assert "brightness(0.94)" in side_style["f"] and "sepia(0.06)" in side_style["f"], side_style
+    assert side_style["mi"] == "none" and side_style["wm"] == "none", ("mask menu phải ở wrapper", side_style)
+    assert "brightness(0.84)" in side_style["f"] and "sepia(0.11)" in side_style["f"], side_style
+    side_wrap = page.locator("#taqNpcWrap .taq-npc-feather-x").evaluate("""e=>{const x=getComputedStyle(e);const y=getComputedStyle(e.firstElementChild);return {x:x.maskImage||x.webkitMaskImage||'',y:y.maskImage||y.webkitMaskImage||''}}""")
+    assert "linear-gradient" in side_wrap["x"] and "linear-gradient" in side_wrap["y"], side_wrap
     side_box = side.bounding_box()
     thoa_i = page.locator(".klo-thoai").bounding_box()
     assert side_box["y"] >= 0 and side_box["y"] + side_box["height"] >= thoa_i["y"] - 2, (
@@ -216,6 +248,7 @@ def chay_viewport(browser, rong, cao):
     kiem_fade_nhac(page)
     kiem_zoom_va_mask(page)
     kiem_mot_tieu_nhi(page)
+    kiem_highlight_va_fallback(page)
 
     assert page.locator("#kloLinhThach").text_content() == "10000"
 
