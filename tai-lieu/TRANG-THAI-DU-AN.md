@@ -2,11 +2,11 @@
 
 > **Một nơi duy nhất** để **sếp**, **Gemini**, và **OpenHands** nhìn vào là biết ngay việc gì xong, việc gì đang dở, AI nào đang chạy ở đâu.
 
-> Cập nhật lần cuối: `2026-12-28` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+> Cập nhật lần cuối: `2026-12-28` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH e10461a]`).
 
 | Mã việc | Nội dung công việc | Phụ trách | Trạng thái | Nơi chạy / Ghi chú |
 | :--- | :--- | :--- | :--- | :--- |
-| `TAQ-16` | Chặn bot tách nền hồi sinh ảnh đã xoá: xoá cả file gốc inbox + `[skip tach-nen]` | OpenHands | `XONG — CHỜ PUSH` | `[SERVER-OPENHANDS · CHƯA PUSH]` `taqXoaInboxCungTen` quét 1 lần/cache, xoá `.jpg/.jpeg/.webp/.png`; áp xoá lẻ + hàng loạt; manifest 1 lần; đã xoá `01_03`/`01_04` game + inbox, còn 15 `tra_sen`, meta `{}`; Engine 360/0, API 754/0, Playwright 390×844 + 1280×800 xanh (`XGProg 2/2`, 0 pageerror) |
+| `TAQ-16` | Chặn bot tách nền hồi sinh ảnh đã xoá: xoá cả file gốc inbox + `[skip tach-nen]` | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH e10461a]` `taqXoaInboxCungTen` quét 1 lần/cache, xoá `.jpg/.jpeg/.webp/.png`; áp xoá lẻ + hàng loạt; manifest 1 lần; đã xoá `01_03`/`01_04` game + inbox, còn 15 `tra_sen` + 16 `banh_dau`; Engine 360/0, API 754/0, Playwright 390×844 + 1280×800 xanh (`XGProg 2/2`, 0 pageerror); CI `52275166662` success, Pages `52275166709` success, Tách nền `52275166717` skipped |
 | `DOC-08` | Nhận lại gói 5 file bàn giao 2026-12-19 (lần 4) | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 4b63304]` Chép `chuong1` (45/45, giữ `ket` vì zip thiếu) + đồng bộ web `--check` khớp; `GIAO` giống hệt, `BAN-DO`/`TRANG`/`HUONG` zip cũ hơn nên giữ bản repo mới; `AGENTS` đã có 6 quy tắc; trang test đã xoá; audit Ch.2 **28 đoạn/0 lỗi**, Ch.3 **46 đoạn/0 lỗi**; 6 link bảo vệ còn đủ |
 | `UI-05` | Gọi món: nền đỏ bám món vừa chọn; feather trái/phải + trên/dưới iOS; fallback #2 không che chữ | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 4b63304]` `taqMonDangChon` giữ highlight khi Chọn lại/mở lại; 2 lớp `taq-npc-feather-x/y` + ambient glow, bỏ mask/composite/drop-shadow trên ảnh; fallback nâng trên `#taqCfmBox`; Playwright 390×844 + 1280×800 pass 0 pageerror |
 | `TAQ-15` | 3 Xưởng: thanh tiến trình % + theo dõi bot/Pages | OpenHands | `XONG — ĐÃ LÊN GITHUB` | `[GITHUB-MAIN · ĐÃ PUSH 4b63304]` `XGProg` + `xhrPut`/`datMain` (`upload.onprogress`), bộ đếm `x/y tệp`, danh sách file, thời gian, lỗi, thu gọn; nối video (single/album/xoá hàng loạt), ảnh (single/nhóm/bìa), âm thanh; bot `tach-nen-taq`/`xuong-anh`/`xuong-am`/`ghep-video` + Pages; cập nhật generator để bot rebuild không mất |

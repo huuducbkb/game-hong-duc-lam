@@ -13,7 +13,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - `taqAlbumLuu()`/message manifest có `[skip tach-nen]`; sửa luôn generator để bot rebuild không mất bản vá và giữ tick chọn/xoá hàng loạt.
 - Dọn đúng 2 ảnh người dùng đã xoá: `01_03.png`, `01_04.png` trong game + `01_03.webp`, `01_04.webp` trong inbox; bỏ 2 key khỏi `taq-mon-anh.json` (còn **15** ảnh `tra_sen`, meta `{}`); không đụng 16 ảnh `banh_dau` hay ảnh khác.
 - **Đo:** Engine **360/0**; API **754/0**; Playwright Gọi món **390×844 + 1280×800** pass, xoá lẻ gọi DELETE PNG + inbox `.webp`, xoá hàng loạt gọi DELETE PNG + inbox `.webp/.jpeg/.png`, `XGProg 2/2 tệp`, 0 pageerror; Playwright 3 Xưởng pass.
-- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` (cập nhật sau khi push).
+- **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH e10461a]`; CI `52275166662` success, Pages `52275166709` success, Tách nền `52275166717` skipped.
 
 
 ## 2026-12-28 · Nhận gói bàn giao 2026-12-19 (lần 4) + 3 Xưởng có thanh % & theo dõi bot + sửa CI

@@ -4,17 +4,17 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2026-12-28` bởi `OpenHands` (`[SERVER-OPENHANDS · CHƯA PUSH]`).
+> Cập nhật lần cuối: `2026-12-28` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH e10461a]`).
 
 ## BÁO CÁO CHO GEMINI — Chặn bot tách nền hồi sinh ảnh đã xoá (2026-12-28)
-**Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]`.
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH e10461a]` — CI/Pages xanh.
 - **Gốc lỗi:** nút `✕` chỉ xoá `.png` trong `docs/assets/klo/`; file gốc `01_03.webp`/`01_04.webp` còn trong `xuong-inbox/taq-mon/`, bot quét lại và sinh PNG về game.
 - **Đã sửa:** thêm `taqXoaInboxCungTen(tenPng, ma, cache)` trong `docs/xuong-video/index.html` **và** `tools/xuong/build_xuong_video.py`. Hàm lấy base từ `.png`, `GET` danh sách inbox **1 lần** (cache trong xoá hàng loạt), xoá mọi file gốc cùng base (`.jpg/.jpeg/.webp/.png`, không phân biệt hoa/thường) bằng `DELETE` có `[skip tach-nen]`; không có file gốc thì bỏ qua.
 - **Áp dụng:** xoá lẻ `✕` và xoá hàng loạt đều xoá PNG game + gốc inbox; cập nhật `TAQ_ANH`/`meta`; manifest `taq-mon-anh.json` lưu **1 lần** ở cuối; `XGProg` báo `x/y tệp`; thông báo `✅ Đã xoá vĩnh viễn N ảnh (cả file game lẫn file gốc inbox) và cập nhật manifest!`.
 - **Manifest:** `taqAlbumLuu()` và message lưu có `[skip tach-nen]`; generator cũng giữ tick chọn/xoá hàng loạt để bot rebuild không làm mất bản vá.
 - **Dọn 2 ảnh đã duyệt:** xoá `01_03.png`, `01_04.png` trong game + `01_03.webp`, `01_04.webp` trong inbox; bỏ 2 key khỏi manifest (`tra_sen` còn **15** ảnh, `meta {}`); không đụng 16 ảnh `banh_dau`/ảnh khác.
 - **Đo:** Engine **360/0**; API **754/0**; Playwright Gọi món **390×844 + 1280×800** pass: xoá lẻ gọi DELETE PNG + inbox `.webp`; xoá hàng loạt gọi DELETE PNG + inbox `.webp/.jpeg/.png`; `XGProg 2/2 tệp`; **0 pageerror**. Playwright 3 Xưởng pass.
-- **Chờ:** push `main` `[skip tach-nen]` rồi điền hash + run CI/Pages.
+- **Đã push:** `main` commit `e10461a` (`[skip tach-nen]`). CI Kiểm thử `52275166662` **success**; Pages `52275166709` **success**; Tách nền `52275166717` **skipped** (đúng skip). Live: `01_03.png`/`01_04.png` = **404**, `02.png` = 200, manifest `tra_sen 15 / banh_dau 16`, 6 link bảo vệ 200.
 
 ## BÁO CÁO CHO GEMINI — Fade iOS Safari bằng GainNode + giữ 1 Tiểu nhị A (2026-12-27)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH d205c8c]` — đã lên main, CI/Pages xanh.
