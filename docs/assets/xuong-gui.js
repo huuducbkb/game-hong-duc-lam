@@ -325,7 +325,7 @@ window.XGProg = (function () {
       ".xg-progress-file.dang .trang{color:#fbbf24}.xg-progress-file.xong .trang{color:#86efac}.xg-progress-file.loi .trang{color:#fca5a5}" +
       ".xg-progress-bot{display:none;margin:7px 10px 0;padding:7px 8px;border-radius:8px;background:rgba(56,38,25,.8);" +
       "border:1px solid rgba(235,189,112,.28);color:#fde68a;font-size:11px;line-height:1.4;overflow-wrap:anywhere}" +
-      ".xg-progress-bot.show{display:block}.xg-progress-bot.err{color:#fecaca;border-color:rgba(248,113,113,.45)}" +
+      ".xg-progress-bot.show{display:block}.xg-progress-bot.err{color:#fecaca;border-color:rgba(248,113,113,.45)}.xg-bot-track{height:6px;background:rgba(15,10,12,.75);margin-top:6px;border-radius:99px;overflow:hidden}.xg-bot-bar{display:block;height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#fde68a);transition:width .35s ease,background .2s ease}.xg-bot-bar.ok{background:linear-gradient(90deg,#22c55e,#86efac)}.xg-bot-bar.err{background:linear-gradient(90deg,#ef4444,#fb7185)}.xg-bot-meta{display:flex;justify-content:space-between;gap:8px;margin-top:3px;font-size:10px;color:#d6c6b3;font-variant-numeric:tabular-nums}" +
       ".xg-progress-actions{display:flex;gap:6px;align-items:center;padding:7px 10px 9px;flex-wrap:wrap}" +
       ".xg-progress-actions a{color:#93c5fd;font-size:11px;margin-left:auto}.xg-progress-foot{font-size:10.5px;color:#b9a795;" +
       "padding:0 10px 8px}.xg-progress.collapsed .xg-progress-list,.xg-progress.collapsed .xg-progress-bot," +
@@ -475,7 +475,7 @@ window.XGProg = (function () {
     if (root) root.classList.remove("show");
     if (timer) { clearInterval(timer); timer = null; }
   }
-  function setBot(html, cls) {
+  function botHtml(text, pct, subLeft, cls) { var p = Math.max(0, Math.min(100, Math.round(pct || 0))); return "<div>" + text + "</div>" + '<div class="xg-bot-track"><i class="xg-bot-bar ' + (cls || "") + '" style="width:' + p + '%"></i></div>' + '<div class="xg-bot-meta"><span>' + esc(subLeft || "") + '</span><b>' + p + '%</b></div>'; } function setBot(html, cls) {
     ensure();
     var b = el("[data-xg-bot]");
     if (!b) return;
@@ -501,14 +501,14 @@ window.XGProg = (function () {
   async function layStep(runId) {
     try {
       var r = await fetch("https://api.github.com/repos/" + XG.REPO + "/actions/runs/" + runId + "/jobs", { headers: headers(), cache: "no-store" });
-      if (!r.ok) return "";
+      if (!r.ok) return null;
       var d = await r.json();
-      for (var i = 0; i < (d.jobs || []).length; i++) {
-        var steps = d.jobs[i].steps || [];
-        for (var j = 0; j < steps.length; j++) if (steps[j].status === "in_progress") return steps[j].name || "";
+      var total = 0, done = 0, cur = "", inProg = false; if (d.jobs) {
+        d.jobs.forEach(function (job) { (job.steps || []).forEach(function (st) { total++; if (st.status === "completed") done++; else if (st.status === "in_progress") { inProg = true; if (!cur) cur = st.name || ""; } }); });
+        var pct = total ? Math.round(((done + (inProg ? 0.5 : 0)) / total) * 100) : 0; if (pct >= 100 && inProg) pct = 95; return { name: cur, done: done, total: total, pct: pct, inProg: inProg };
       }
     } catch (e) {}
-    return "";
+    return null;
   }
   function theoDoiWorkflow(opt) {
     opt = opt || {};
@@ -531,17 +531,17 @@ window.XGProg = (function () {
           new Date(r.created_at || 0).getTime() >= first - 90000;
       });
       var run = runs[0];
-      if (!run) { bot("📦 Đã xử lý xong — đang chờ GitHub Pages…"); return; }
+      if (!run) { bot(botHtml("📦 Đã xử lý xong — đang chờ GitHub Pages…", 90, "Đang deploy Pages", ""), ""); return; }
       if (run.status !== "completed") {
-        bot("📦 Đang chờ GitHub Pages #" + run.run_number + "… (" + fmt(Date.now() - first) + ")");
+        bot(botHtml("📦 Đang chờ GitHub Pages #" + run.run_number + "… (" + fmt(Date.now() - first) + ")", 94, "Đang triển khai lên web", ""), "");
         return;
       }
       if (run.conclusion === "success") {
-        bot("✅ Đã tách nền &amp; lên game!", "ok");
+        bot(botHtml("✅ Đã tách nền &amp; lên game!", 100, "Hoàn tất", "ok"), "ok");
         stop();
         if (opt.onDone) opt.onDone(run);
       } else {
-        bot("❌ Pages lỗi — mở log để xem.", "err");
+        bot(botHtml("❌ Pages lỗi — mở log để xem.", 100, "Lỗi — mở log để xem", "err"), "err");
         logLink(run.html_url || "");
         stop();
         if (opt.onFail) opt.onFail(run);
@@ -558,7 +558,7 @@ window.XGProg = (function () {
         // Bỏ qua run cancelled do concurrency; chỉ bám run mới nhất còn sống.
         var run = runs.filter(function (r) { return r.conclusion !== "cancelled"; })[0];
         if (!run) {
-          bot("⏳ Đã gửi xong — đang chờ bot nhận việc… (" + fmt(Date.now() - first) + ")");
+          bot(botHtml("⏳ Đã gửi xong — đang chờ bot nhận việc… (" + fmt(Date.now() - first) + ")", 5, "Chờ xếp hàng", ""), "");
           return;
         }
         runId = run.id;
@@ -566,26 +566,26 @@ window.XGProg = (function () {
           if (run.conclusion === "success") {
             if (wf === "tach-nen-taq.yml") {
               mode = "pages";
-              bot("✅ Bot tách nền xong — đang chờ GitHub Pages…");
+              bot(botHtml("✅ Bot tách nền xong — đang chờ GitHub Pages…", 90, "Đang deploy Pages", ""), "");
               await checkPages();
             } else {
-              bot("✅ Đã xử lý &amp; lên trang!", "ok");
+              bot(botHtml("✅ Đã xử lý &amp; lên trang!", 100, "Hoàn tất", "ok"), "ok");
               stop();
               if (opt.onDone) opt.onDone(run);
             }
           } else {
-            bot("❌ Bot lỗi (" + esc(run.conclusion || "failure") + ") — mở log để xem.", "err");
+            bot(botHtml("❌ Bot lỗi (" + esc(run.conclusion || "failure") + ") — mở log để xem.", 100, "Lỗi — mở log để xem", "err"), "err");
             logLink(run.html_url || "");
             stop();
             if (opt.onFail) opt.onFail(run);
           }
           return;
         }
-        var step = await layStep(run.id);
+        var info = await layStep(run.id); var step = info && info.name ? info.name : ""; var pct = info && info.total ? Math.max(5, info.pct) : 8; var stepTxt = info && info.total ? ("Bước " + Math.min(info.done + (info.inProg ? 1 : 0), info.total) + "/" + info.total) : "Đang xử lý…";
         var ten = run.display_title || run.name || label;
-        bot("🤖 " + esc(label) + " #" + run.run_number + " đang chạy" +
+        bot(botHtml("🤖 " + esc(label) + " #" + run.run_number + " đang chạy" +
           (step ? ' — bước: "' + esc(step) + '"' : "") +
-          " (đã chạy " + fmt(Date.now() - first) + ")", "");
+          " (đã chạy " + fmt(Date.now() - first) + ")", pct, stepTxt, ""), "");
       } catch (e) {
         bot("⚠ Không đọc được trạng thái bot: " + esc(e.message || e), "err");
       }
