@@ -2,8 +2,6 @@
  "tra_sen": [
   "klo_npc_taq_mon_01.png",
   "klo_npc_taq_mon_01_02.png",
-  "klo_npc_taq_mon_01_03.png",
-  "klo_npc_taq_mon_01_04.png",
   "klo_npc_taq_mon_01_05.png",
   "klo_npc_taq_mon_01_06.png",
   "klo_npc_taq_mon_01_07.png",
@@ -12,11 +10,7 @@
   "klo_npc_taq_mon_01_10.png",
   "klo_npc_taq_mon_01_11.png",
   "klo_npc_taq_mon_01_12.png",
-  "klo_npc_taq_mon_01_13.png",
-  "klo_npc_taq_mon_01_14.png",
-  "klo_npc_taq_mon_01_15.png",
-  "klo_npc_taq_mon_01_16.png",
-  "klo_npc_taq_mon_01_17.png"
+  "klo_npc_taq_mon_01_13.png"
  ],
  "banh_dau": [],
  "che_hat_sen": [],
@@ -27,10 +21,5 @@
  "pho_ga": [],
  "ruou_bau_da": [],
  "nem_cong": [],
- "meta": {
-  "klo_npc_taq_mon_01_03.png": {
-   "zoom": 1.35,
-   "originY": 0
-  }
- }
+ "meta": {}
 }
