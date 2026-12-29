@@ -17,6 +17,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
   - Trình duyệt (Playwright Chromium): 2 ảnh giả lập → `900×1200`, cao 0.935, lề trên 0.050, góc alpha 0; ảnh thật `01_05.png` → `lech=false` (gửi nguyên byte), `zoom 0.878` **trùng khít** meta Python; **0 pageerror**.
   - `tools/xuong/kiem_tach_nen_taq.py` thêm 3 khối kiểm (cận/toàn thân, alpha, ảnh quá bè) → xanh.
 - **Test:** Engine **360/0**; API **759/0**; Playwright Gọi món 390×844 + 1280×800 và Xưởng tiến trình xanh, 0 pageerror.
+- **Đã push** `main` `da45e1d` (`[skip tach-nen]`): CI `52497797626` success, Pages `52497797601` success, Tách nền không chạy.
 
 ## 2026-12-29 · Thanh Âm quán: dời loa/mắt, cân ảnh Tiểu nhị, phóng to ảnh xác nhận
 - `docs/game/play.html`: 2 nút tròn 🔊/👁 dời lên góc trên-phải **chỉ ở Thanh Âm quán** (`[data-khu="thanh_am_quan"] .klo-congcu{top:calc(env(safe-area-inset-top)+106px);right:10px;bottom:auto}`), thu còn `34×34`, `opacity:.85`; khi ẩn UI (`klo-an-ui`) nút mắt tự về góc dưới-phải như cũ; khu khác (Đồ phường/Di Hồng Viện) giữ nguyên vị trí cũ.

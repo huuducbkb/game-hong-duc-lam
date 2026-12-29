@@ -4,7 +4,21 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2026-12-29` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 6077eab]`).
+> Cập nhật lần cuối: `2026-12-29` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH da45e1d]`).
+
+## BÁO CÁO — Xưởng video tự căn khung 3:4 + meta zoom cho mọi ảnh úp về sau (2026-12-29)
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH da45e1d]` — CI **success**, Pages **success**, Tách nền **không chạy** (commit có `[skip tach-nen]`, không đụng `xuong-inbox/`).
+- **Một nguồn duy nhất:** `tools/xuong/taq_anh_meta.py` có `chuan_bo_cuc()` (cắt alpha bbox `>24` → scale → dán vào canvas `900×1200` trong suốt, nhân vật cao `1 − 5% − 1.5%`, **đỉnh đầu cách mép trên 5%**, bề ngang bị chặn thì neo đáy 1.5%), `do_bo_cuc()` (đo `w_ratio/h_ratio/top_ratio`) và `hop_alpha()`. `tinh_meta()` ghi thêm `w_ratio` để Xưởng tính zoom bằng đúng công thức (`zoom = (trung vị w_ratio / w_ratio)^0,7`, kẹp `0,86–1,35`; `originY` 0 khi phóng, 1 khi thu).
+- **Đường 1 — ảnh thô → bot:** `tach_nen_taq.can_ti_le_3_4()` nay gọi `TAQ_META.chuan_bo_cuc()` rồi mới feather `GaussianBlur(0.8)` + dọn alpha rác; log `nhân vật …% cao · lề trên …%`; cuối vẫn `TAQ_META.ghi_meta(out_dir)` → `taq-mon-anh.json` có `meta` mới, ảnh khác được tính lại chứ không mất. `.github/workflows/tach-nen-taq.yml` vốn đã `git add docs/assets/klo/taq-mon-anh.json` nên **không phải sửa**.
+- **Đường 2 — úp thẳng PNG:** thêm `TAQ_KHUNG`, `taqAnhBBox()`, `taqWChuan()`, `taqMetaTuWR()`, `taqChuanHoaPng()` vào **cả** `docs/xuong-video/index.html` **và** `tools/xuong/build_xuong_video.py` (2 bản JS giống hệt từng ký tự). Đọc alpha trên `<canvas>` (đo ở bản thu ≤ 4 MP cho an toàn giới hạn canvas iOS) trước khi gửi; **lệch quá 1% tỉ lệ khung / 2% chiều cao / 2% lề trên** thì vẽ lại `900×1200` bằng `toBlob('image/png')` (alpha 100%, không đổ nền), ghi `TAQ_ANH.meta[tenFile] = {zoom, originY, w_ratio}` rồi `taqAlbumLuu()`. Áp cho **cả** slot lẻ (`kloUpMot`) lẫn album (`taqAlbumUp`). Ảnh đã đúng khung thì **gửi nguyên byte**, không nén lại.
+- **Đo thật:**
+  - Unit test (`game/_test_api.py`, không mock, ảnh giả lập): cận 800×1000 (chủ thể 600×880) và toàn thân 1400×2000 (chủ thể 280×1600) → **cùng cao 0.935, cùng lề trên 0.050, cùng lề dưới**, `w_ratio` 0.850 vs 0.219 (vẫn khác nhau nên zoom mới là thứ cân bề ngang), 4 góc alpha `0`, ruột `255`.
+  - Bot thật (`tach_nen_taq.main`, rembg giả lập, inbox `klo_npc_taq_mon_07_99.webp`): ra `900×1200`, **cao 93.7%**, **lề trên 4.9%**, meta `{zoom: 1.0, originY: 0, w_ratio: 0.929}`, key `meta` của ảnh khác vẫn còn.
+  - Trình duyệt (Playwright Chromium, gọi thẳng `taqChuanHoaPng`): 2 ảnh giả lập → `900×1200`, cao 0.935, lề trên 0.050, góc alpha 0, ruột 255; ảnh thật `01_05.png` → `lech=false` (blob **trùng byte** file gốc) và `zoom 0.878` **trùng khít** meta Python → hai đường úp ra cùng kết quả.
+  - `tools/xuong/kiem_tach_nen_taq.py`: thêm 3 khối kiểm (cận/toàn thân, alpha trong suốt, ảnh quá bè neo đáy) → xanh.
+- **Test:** Engine **360/0**; API **759/0** (thêm 4 mục kiểm mới); Playwright Gọi món 390×844 + 1280×800 và Xưởng tiến trình **xanh**, **0 pageerror**; `compileall` + `dong_bo_du_lieu.py --check` OK.
+- **Giữ nguyên:** không xoá file nào, không chạy rembg, không sửa pixel PNG cũ; meta 78 ảnh cũ **zoom/originY không đổi** (chỉ thêm `w_ratio`); 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `0da9863`, `taqMonDangChon`, feather x/y, `GainNode`, `XGProg`, xoá hàng loạt.
+- **CI/Pages:** [Kiểm thử 52497797626](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52497797626) **success**; [Pages 52497797601](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52497797601) **success**; live `xuong-video/index.html` đã có `taqChuanHoaPng`/`TAQ_KHUNG`, manifest live có `w_ratio`.
 
 ## BÁO CÁO — Thanh Âm quán: dời loa/mắt, cân ảnh Tiểu nhị, phóng to ảnh xác nhận (2026-12-29)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 6077eab]` — CI **success**, Pages **success**, Tách nền **không chạy** (message có `[skip tach-nen]`).

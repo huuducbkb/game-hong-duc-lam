@@ -11,6 +11,7 @@
 - [x] Xưởng video (HTML + generator): `taqChuanHoaPng()` đọc alpha trên canvas, lệch khung thì vẽ lại `900×1200`, ghi `TAQ_ANH.meta[ten]` `{zoom, originY, w_ratio}` rồi `taqAlbumLuu()`; áp cho slot lẻ và album; ảnh đúng khung gửi nguyên byte.
 - [x] Unit test 2 ảnh giả lập (cận to / toàn thân nhỏ) trong `game/_test_api.py`: cùng cao 0.935, cùng lề trên 0.050, alpha 4 góc = 0; `kiem_tach_nen_taq.py` thêm khối kiểm tương ứng.
 - [x] Test: Engine **360/0**; API **759/0**; Playwright Gọi món + Xưởng tiến trình xanh, 0 pageerror.
+- [x] Push `main` `da45e1d` (`[skip tach-nen]`) — CI `52497797626` xanh, Pages `52497797601` xanh.
 
 ## ✅ XONG 2026-12-29 — Thanh Âm quán: nút loa/mắt + cân ảnh + ảnh xác nhận to
 - [x] Dời 🔊/👁 lên góc trên-phải (`top: safe-area + 106px; right: 10px`), 34×34, `opacity:.85`, chỉ ở Thanh Âm quán; ẩn UI thì nút mắt về đáy như cũ; khu khác không đổi.
