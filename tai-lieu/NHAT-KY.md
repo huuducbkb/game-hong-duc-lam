@@ -15,7 +15,8 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
   - Game: 4/4 món thường **không** hiện nút; món đặc biệt có 3 tranh → ví `10000 → 9990` (đúng **10 LT**), mở lại lần 2 vẫn `9990` và nút đổi `📜 Xem Xuân Thu Đồ (Đã mở · 0 LT)`; album trống → nút `disabled`, ví không đổi; ví 5 LT → không trừ, không mở gallery, hiện đúng câu báo thiếu tiền; gallery `1/3 → 2/3 → 1/3`, đóng ra hộp xác nhận với **cùng `src`** tiểu nhị; **0 pageerror**.
   - Xưởng: đúng **4** khung `data-taq-xtd` (goi_ngo_sen · pho_ga · ruou_bau_da · nem_cong), **0** ở `tra_sen`; úp 2 tranh → `PUT .../xuan-thu-do/xtd_05_03.jpg` + `xtd_05_04.jpg`, manifest `PUT` **1 lần** có `[skip tach-nen]`, `XGProg` “Đã hoàn tất 2/2 tệp!”; tick 2 + xoá hàng loạt → **2 DELETE** + manifest 1 lần + `✅ Đã xoá xong 2/2 tranh Xuân Thu Đồ!`; xoá tiểu nhị có album → confirm cảnh báo, **không** DELETE tranh nào; **0 pageerror**.
   - Ảnh kiểm chứng: `tai-lieu/kiem-chung-klo/xuan-thu-do-*.jpg` (8 ảnh: hộp xác nhận + gallery + Xưởng danh sách + Xưởng khung úp, mỗi cỡ 390/1280).
-- **Test:** Engine **360/0**; API **762/0** (thêm 4 mục kiểm Xuân Thu Đồ); Playwright `kiem_taq_xtd_playwright.py` 2 cỡ xanh.
+- **Test:** Engine **360/0**; API **763/0** (thêm 4 mục kiểm Xuân Thu Đồ); Playwright `kiem_taq_xtd_playwright.py` 2 cỡ xanh; Playwright Gọi món xanh.
+- **Đã push** `main` `045ae8d` (`[skip tach-nen]`): CI `52548024915` success, Pages `52548024973` success, Tách nền không chạy; live `game/play.html` + `xuong-video/index.html` + `assets/klo/taq-xuan-thu-do.json` đều 200.
 - **Giữ nguyên:** không xoá file nào, không chạy rembg, không sửa pixel PNG nào; 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `0da9863`, `taqMonDangChon` (`ee23eeb`), feather x/y, `GainNode` (`d205c8c`), `XGProg` 2 thanh % (`4b63304`, `6cb4cbf`), xoá hàng loạt (`84d06be`).
 
 ## 2026-12-29 · Xưởng video: tự căn khung 3:4 + meta zoom cho mọi ảnh úp về sau

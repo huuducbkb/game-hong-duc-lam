@@ -12,8 +12,8 @@
 - [x] Manifest `docs/assets/klo/taq-xuan-thu-do.json` (key = tên file tiểu nhị), lưu 1 lần, message có `[skip tach-nen]`; tick + xoá hàng loạt; xoá PNG tiểu nhị thì confirm cảnh báo, **không** xoá tranh.
 - [x] `tools/kiem_taq_xtd_playwright.py`: 2 cỡ 390×844 + 1280×800 — 10 LT/0 LT, album trống, thiếu tiền, gallery 1/N, úp/xoá theo tiểu nhị, 0 pageerror.
 - [x] Ảnh kiểm chứng `tai-lieu/kiem-chung-klo/xuan-thu-do-*.jpg` (8 ảnh).
-- [x] Test: Engine **360/0**; API **762/0**.
-- [x] Push `main` (`[skip tach-nen]`) — CI + Pages xanh (xem báo cáo trong `HOP-THU-AI.md`).
+- [x] Test: Engine **360/0**; API **763/0**; Playwright Xuân Thu Đồ + Gọi món xanh.
+- [x] Push `main` `045ae8d` (`[skip tach-nen]`) — CI `52548024915` xanh, Pages `52548024973` xanh.
 
 ## 🔜 CHỜ SẾP — nạp tranh Xuân Thu Đồ đầu tiên
 - [ ] 4 món đặc biệt hiện **chưa có ảnh tiểu nhị** trong kho (`goi_ngo_sen`/`pho_ga`/`ruou_bau_da`/`nem_cong` = 0 ảnh) nên chưa có nút `📜` nào trong Xưởng. Cần úp ảnh tiểu nhị cho 4 món (đường cũ) rồi mới úp tranh Xuân Thu Đồ cho từng cô.
