@@ -92,315 +92,393 @@
  "meta": {
   "klo_npc_taq_mon_01.png": {
    "zoom": 0.963,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.73
   },
   "klo_npc_taq_mon_01_02.png": {
    "zoom": 0.975,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.717
   },
   "klo_npc_taq_mon_01_05.png": {
    "zoom": 0.878,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.833
   },
   "klo_npc_taq_mon_01_06.png": {
    "zoom": 0.999,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.692
   },
   "klo_npc_taq_mon_01_07.png": {
    "zoom": 0.997,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.694
   },
   "klo_npc_taq_mon_01_08.png": {
    "zoom": 0.999,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.692
   },
   "klo_npc_taq_mon_01_09.png": {
    "zoom": 0.999,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.692
   },
   "klo_npc_taq_mon_01_10.png": {
    "zoom": 0.991,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.701
   },
   "klo_npc_taq_mon_01_11.png": {
    "zoom": 0.949,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.746
   },
   "klo_npc_taq_mon_01_12.png": {
    "zoom": 1.038,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.656
   },
   "klo_npc_taq_mon_01_13.png": {
    "zoom": 0.899,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.806
   },
   "klo_npc_taq_mon_01_14.png": {
    "zoom": 0.93,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.767
   },
   "klo_npc_taq_mon_01_15.png": {
    "zoom": 0.981,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.711
   },
   "klo_npc_taq_mon_01_17.png": {
    "zoom": 1.021,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.671
   },
   "klo_npc_taq_mon_02.png": {
    "zoom": 0.906,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.797
   },
   "klo_npc_taq_mon_02_02.png": {
    "zoom": 1.043,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.651
   },
   "klo_npc_taq_mon_02_03.png": {
    "zoom": 1.027,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.666
   },
   "klo_npc_taq_mon_02_04.png": {
    "zoom": 0.995,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.697
   },
   "klo_npc_taq_mon_02_05.png": {
    "zoom": 1.002,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.69
   },
   "klo_npc_taq_mon_02_06.png": {
    "zoom": 0.947,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.748
   },
   "klo_npc_taq_mon_02_07.png": {
    "zoom": 1.027,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.666
   },
   "klo_npc_taq_mon_02_08.png": {
    "zoom": 0.866,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.849
   },
   "klo_npc_taq_mon_02_09.png": {
    "zoom": 1.186,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.542
   },
   "klo_npc_taq_mon_02_10.png": {
    "zoom": 1.156,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.562
   },
   "klo_npc_taq_mon_02_11.png": {
    "zoom": 1.35,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.446
   },
   "klo_npc_taq_mon_02_12.png": {
    "zoom": 1.193,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.538
   },
   "klo_npc_taq_mon_02_13.png": {
    "zoom": 1.009,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.683
   },
   "klo_npc_taq_mon_02_14.png": {
    "zoom": 0.888,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.82
   },
   "klo_npc_taq_mon_02_15.png": {
    "zoom": 0.874,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.839
   },
   "klo_npc_taq_mon_02_16.png": {
    "zoom": 1.015,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.677
   },
   "klo_npc_taq_mon_02_17.png": {
    "zoom": 0.954,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.74
   },
   "klo_npc_taq_mon_02_18.png": {
    "zoom": 1.004,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.688
   },
   "klo_npc_taq_mon_02_19.png": {
    "zoom": 0.926,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.772
   },
   "klo_npc_taq_mon_02_20.png": {
    "zoom": 0.982,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.71
   },
   "klo_npc_taq_mon_03.png": {
    "zoom": 1.207,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.529
   },
   "klo_npc_taq_mon_03_02.png": {
    "zoom": 0.998,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.693
   },
   "klo_npc_taq_mon_03_03.png": {
    "zoom": 1.227,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.517
   },
   "klo_npc_taq_mon_03_04.png": {
    "zoom": 0.939,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.757
   },
   "klo_npc_taq_mon_03_05.png": {
    "zoom": 1.342,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.454
   },
   "klo_npc_taq_mon_03_06.png": {
    "zoom": 0.913,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.788
   },
   "klo_npc_taq_mon_03_07.png": {
    "zoom": 0.992,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.7
   },
   "klo_npc_taq_mon_03_08.png": {
    "zoom": 1.017,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.676
   },
   "klo_npc_taq_mon_03_09.png": {
    "zoom": 0.908,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.794
   },
   "klo_npc_taq_mon_03_10.png": {
    "zoom": 0.885,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.823
   },
   "klo_npc_taq_mon_03_11.png": {
    "zoom": 0.932,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.764
   },
   "klo_npc_taq_mon_03_12.png": {
    "zoom": 1.007,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.684
   },
   "klo_npc_taq_mon_03_14.png": {
    "zoom": 1.035,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.659
   },
   "klo_npc_taq_mon_03_15.png": {
    "zoom": 1.154,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.563
   },
   "klo_npc_taq_mon_03_16.png": {
    "zoom": 1.082,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.618
   },
   "klo_npc_taq_mon_03_17.png": {
    "zoom": 1.001,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.691
   },
   "klo_npc_taq_mon_03_18.png": {
    "zoom": 1.184,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.543
   },
   "klo_npc_taq_mon_04.png": {
    "zoom": 1.026,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.667
   },
   "klo_npc_taq_mon_04_02.png": {
    "zoom": 1.049,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.646
   },
   "klo_npc_taq_mon_04_03.png": {
    "zoom": 1.06,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.637
   },
   "klo_npc_taq_mon_04_04.png": {
    "zoom": 0.86,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.921
   },
   "klo_npc_taq_mon_04_05.png": {
    "zoom": 0.917,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.782
   },
   "klo_npc_taq_mon_04_06.png": {
    "zoom": 0.989,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.702
   },
   "klo_npc_taq_mon_04_07.png": {
    "zoom": 0.993,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.699
   },
   "klo_npc_taq_mon_04_08.png": {
    "zoom": 0.98,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.712
   },
   "klo_npc_taq_mon_04_09.png": {
    "zoom": 1.024,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.669
   },
   "klo_npc_taq_mon_04_10.png": {
    "zoom": 1.039,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.654
   },
   "klo_npc_taq_mon_04_11.png": {
    "zoom": 1.234,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.512
   },
   "klo_npc_taq_mon_04_12.png": {
    "zoom": 1.005,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.687
   },
   "klo_npc_taq_mon_04_13.png": {
    "zoom": 1.11,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.596
   },
   "klo_npc_taq_mon_04_14.png": {
    "zoom": 1.011,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.681
   },
   "klo_npc_taq_mon_04_15.png": {
    "zoom": 0.93,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.767
   },
   "klo_npc_taq_mon_04_16.png": {
    "zoom": 0.93,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.767
   },
   "klo_npc_taq_mon_04_17.png": {
    "zoom": 1.179,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.547
   },
   "klo_npc_taq_mon_04_18.png": {
    "zoom": 1.335,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.458
   },
   "klo_npc_taq_mon_04_19.png": {
    "zoom": 1.184,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.543
   },
   "klo_npc_taq_mon_04_20.png": {
    "zoom": 1.137,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.576
   },
   "klo_npc_taq_mon_04_21.png": {
    "zoom": 0.981,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.711
   },
   "klo_npc_taq_mon_04_22.png": {
    "zoom": 0.997,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.694
   },
   "klo_npc_taq_mon_04_23.png": {
    "zoom": 0.987,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.704
   },
   "klo_npc_taq_mon_04_24.png": {
    "zoom": 1.159,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.56
   },
   "klo_npc_taq_mon_04_25.png": {
    "zoom": 1.174,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.55
   },
   "klo_npc_taq_mon_04_26.png": {
    "zoom": 0.957,
-   "originY": 1
+   "originY": 1,
+   "w_ratio": 0.737
   },
   "klo_npc_taq_mon_04_27.png": {
    "zoom": 1.328,
-   "originY": 0
+   "originY": 0,
+   "w_ratio": 0.461
   }
  }
 }

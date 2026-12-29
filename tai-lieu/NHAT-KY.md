@@ -7,6 +7,17 @@ Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · vi�
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
 
+## 2026-12-29 · Xưởng video: tự căn khung 3:4 + meta zoom cho mọi ảnh úp về sau
+- `tools/xuong/taq_anh_meta.py`: thêm `hop_alpha()`, `chuan_bo_cuc()`, `do_bo_cuc()` — cắt theo alpha bbox `>24`, scale vừa khung, dán vào canvas `900×1200` trong suốt: nhân vật cao `1 − 5% − 1.5%`, **đỉnh đầu cách mép trên đúng 5%** (cùng tầm mắt), bề ngang bị chặn thì neo đáy 1.5% (chân bám mép dưới). `tinh_meta()` ghi thêm `w_ratio` để Xưởng tính zoom bằng đúng công thức.
+- `tools/xuong/tach_nen_taq.py`: `can_ti_le_3_4()` giờ gọi `TAQ_META.chuan_bo_cuc()` (một nguồn duy nhất, hết lệch giữa bot và Xưởng), vẫn feather `GaussianBlur(0.8)` + dọn alpha rác; log mỗi ảnh `nhân vật …% cao · lề trên …%`; cuối vẫn `TAQ_META.ghi_meta(out_dir)` nên `taq-mon-anh.json` có `meta` mới, key ảnh khác giữ nguyên. Workflow `tach-nen-taq.yml` vốn đã commit kèm manifest — không phải sửa.
+- `docs/xuong-video/index.html` + `tools/xuong/build_xuong_video.py` (giữ 2 bản khớp nhau): thêm `TAQ_KHUNG`, `taqAnhBBox()`, `taqWChuan()`, `taqMetaTuWR()`, `taqChuanHoaPng()` — đọc alpha trên `<canvas>` trước khi gửi; **lệch khung quá 1% tỉ lệ / 2% chiều cao / 2% lề trên** thì vẽ lại `900×1200` (alpha giữ 100%, `toBlob('image/png')` không mất alpha), rồi ghi `TAQ_ANH.meta[tenFile] = {zoom, originY, w_ratio}` và `taqAlbumLuu()`. Áp cho **cả** úp slot lẻ (`kloUpMot`) lẫn úp album (`taqAlbumUp`); ảnh đã đúng khung thì gửi nguyên byte (không nén lại).
+- **Đo thật:**
+  - Python (unit test `game/_test_api.py`, ảnh giả lập): cận 800×1000 chủ thể 600×880 và toàn thân 1400×2000 chủ thể 280×1600 → **cùng cao 0.935, cùng lề trên 0.050**, `w_ratio` 0.850 vs 0.219, 4 góc alpha 0, ruột 255.
+  - Bot (`tach_nen_taq.py`, rembg giả lập, inbox `klo_npc_taq_mon_07_99.webp`): ra `900×1200`, **cao 93.7%**, **lề trên 4.9%**, meta `{zoom: 1.0, originY: 0, w_ratio: 0.929}`.
+  - Trình duyệt (Playwright Chromium): 2 ảnh giả lập → `900×1200`, cao 0.935, lề trên 0.050, góc alpha 0; ảnh thật `01_05.png` → `lech=false` (gửi nguyên byte), `zoom 0.878` **trùng khít** meta Python; **0 pageerror**.
+  - `tools/xuong/kiem_tach_nen_taq.py` thêm 3 khối kiểm (cận/toàn thân, alpha, ảnh quá bè) → xanh.
+- **Test:** Engine **360/0**; API **759/0**; Playwright Gọi món 390×844 + 1280×800 và Xưởng tiến trình xanh, 0 pageerror.
+
 ## 2026-12-29 · Thanh Âm quán: dời loa/mắt, cân ảnh Tiểu nhị, phóng to ảnh xác nhận
 - `docs/game/play.html`: 2 nút tròn 🔊/👁 dời lên góc trên-phải **chỉ ở Thanh Âm quán** (`[data-khu="thanh_am_quan"] .klo-congcu{top:calc(env(safe-area-inset-top)+106px);right:10px;bottom:auto}`), thu còn `34×34`, `opacity:.85`; khi ẩn UI (`klo-an-ui`) nút mắt tự về góc dưới-phải như cũ; khu khác (Đồ phường/Di Hồng Viện) giữ nguyên vị trí cũ.
 - `.taq-npc-wrap`: khung cao thống nhất `height:min(50vh,430px)` + `display:flex; align-items:flex-end; justify-content:flex-end`; ảnh `width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; object-position:bottom center`. Giữ 2 lớp feather `taq-npc-feather-x/y`, đáy vẫn chìm sau thanh thoại (`bottom:calc(var(--klo-thoai-cao,148px) + env(safe-area-inset-bottom) - 24px)`).

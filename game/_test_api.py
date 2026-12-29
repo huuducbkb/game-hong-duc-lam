@@ -3328,6 +3328,48 @@ check("Xưởng video giữ meta zoom khi lưu manifest",
 check("Có script sinh meta alpha bbox, không chạy rembg",
       os.path.exists(os.path.join(_GOC_GAME, "tools/xuong/taq_anh_meta.py"))
       and "TAQ_META.ghi_meta(out_dir)" in _script_taq, True)
+check("Tách nền TAQ: bot tự chuẩn hoá bố cục 3:4 bằng hàm dùng chung + đo lại bố cục",
+      all(x in _script_taq for x in ("TAQ_META.chuan_bo_cuc", "TAQ_META.do_bo_cuc",
+                                     "nhân vật", "lề trên")), True)
+check("Xưởng video: úp thẳng PNG tự căn khung 900×1200 + ghi meta zoom/originY",
+      all(x in _x_video and x in _gen_video for x in (
+          "TAQ_KHUNG", "taqChuanHoaPng", "taqMetaTuWR", "taqWChuan",
+          "TAQ_ANH.meta[ten]=metaMoi", "TAQ_ANH.meta[dich]=metaSlot")), True)
+
+# --- Ảnh tiểu nhị: căn đều 2 ảnh giả lập (cận to / toàn thân nhỏ) -------------
+_taq_meta_mod = _nap_tool("taq_anh_meta_test", "xuong/taq_anh_meta.py")
+from PIL import Image as _Im, ImageDraw as _Dr
+
+def _taq_anh_gia(w, h, hop):
+    im = _Im.new("RGBA", (w, h), (0, 0, 0, 0))
+    _Dr.Draw(im).rectangle(hop, fill=(210, 180, 160, 255))
+    return im
+
+_can = _taq_meta_mod.chuan_bo_cuc(_taq_anh_gia(800, 1000, (100, 60, 700, 940)))
+_toan = _taq_meta_mod.chuan_bo_cuc(_taq_anh_gia(1400, 2000, (560, 300, 840, 1900)))
+_bo_can = _taq_meta_mod.do_bo_cuc(_can)
+_bo_toan = _taq_meta_mod.do_bo_cuc(_toan)
+print("      · cận: cao {:.3f} lề trên {:.3f} ngang {:.3f} | toàn thân: cao {:.3f} lề trên {:.3f} ngang {:.3f}".format(
+    _bo_can["h_ratio"], _bo_can["top_ratio"], _bo_can["w_ratio"],
+    _bo_toan["h_ratio"], _bo_toan["top_ratio"], _bo_toan["w_ratio"]))
+check("Ảnh tiểu nhị: cận to & toàn thân nhỏ ra cùng chiều cao + cùng lề trên",
+      abs(_bo_can["h_ratio"] - _bo_toan["h_ratio"]) < 0.01
+      and abs(_bo_can["top_ratio"] - _bo_toan["top_ratio"]) < 0.01
+      and abs(_bo_can["top_ratio"] - 0.05) < 0.01
+      and abs(_bo_can["h_ratio"] - 0.935) < 0.01
+      and _bo_can["w_ratio"] > _bo_toan["w_ratio"] + 0.2, True)
+check("Ảnh tiểu nhị: khung 900×1200, 4 góc trong suốt, ruột đục, alpha không bị đổ nền",
+      (_can.size == (900, 1200) and _toan.size == (900, 1200)
+       and _can.getchannel("A").getpixel((0, 0)) == 0
+       and _can.getchannel("A").getpixel((899, 0)) == 0
+       and _can.getchannel("A").getpixel((450, 600)) == 255
+       and _toan.getchannel("A").getpixel((450, 600)) == 255), True)
+_meta_gia = os.path.join(_GOC_GAME, "docs/assets/klo/taq-mon-anh.json")
+_meta_gia_ds = json.load(open(_meta_gia, encoding="utf-8")).get("meta", {})
+check("Meta ảnh tiểu nhị có w_ratio để Xưởng tính zoom cùng công thức",
+      bool(_meta_gia_ds) and all(isinstance(v.get("w_ratio"), (int, float))
+                                 and 0 < v["w_ratio"] <= 1
+                                 for v in _meta_gia_ds.values()), True)
 check("Xưởng video có luật PURE TRANSPARENT BACKGROUND",
       "PURE TRANSPARENT BACKGROUND — isolated character cutout only, NO background scenery, "
       "NO room, NO border" in _pv_klo, True)

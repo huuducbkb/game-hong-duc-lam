@@ -19,7 +19,7 @@ INBOX_DIR = ROOT / "xuong-inbox/taq-mon"
 OUT_DIR = ROOT / "docs/assets/klo"
 EXTS = {".png", ".jpg", ".jpeg", ".webp"}
 TARGET_W, TARGET_H = 900, 1200  # 3:4
-MARGIN_RATIO = 0.04  # chừa lề 4% mỗi cạnh
+# Lề khung: đỉnh đầu 5%, đáy 1.5% (khớp taq_anh_meta.LE_TREN/LE_DAY).
 ALPHA_SACH = 24
 MIN_RAC = 48
 MATTING = dict(alpha_matting=False)
@@ -100,28 +100,12 @@ def lam_sach_vien(img: Image.Image) -> Image.Image:
 
 
 def can_ti_le_3_4(img: Image.Image) -> Image.Image:
-    rgba = img.convert("RGBA")
-    alpha = rgba.getchannel("A")
-    # Lấy khung bao chủ thể theo alpha > 24 để bỏ vùng nhiễu mờ sát rìa.
-    mask = alpha.point(lambda a: 255 if a > ALPHA_SACH else 0)
-    bbox = mask.getbbox()
-    if bbox:
-        rgba = rgba.crop(bbox)
+    """Chuẩn hoá bố cục 3:4: alpha bbox > 24 → cùng tầm mắt, cùng tỷ lệ thân.
 
-    max_w = int(TARGET_W * (1 - MARGIN_RATIO * 2))
-    max_h = int(TARGET_H * (1 - MARGIN_RATIO * 2))
-    scale = min(max_w / rgba.width, max_h / rgba.height)
-    new_w = max(1, int(round(rgba.width * scale)))
-    new_h = max(1, int(round(rgba.height * scale)))
-    resized = rgba.resize((new_w, new_h), Image.Resampling.LANCZOS)
-
-    canvas = Image.new("RGBA", (TARGET_W, TARGET_H), (0, 0, 0, 0))
-    offset_x = (TARGET_W - new_w) // 2
-    # Căn sát nhẹ xuống đáy khung để nhân vật/món đứng tự nhiên.
-    offset_y = TARGET_H - new_h - int(TARGET_H * 0.02)
-    if offset_y < int(TARGET_H * MARGIN_RATIO):
-        offset_y = (TARGET_H - new_h) // 2
-    canvas.paste(resized, (offset_x, offset_y), resized)
+    Dùng chung `TAQ_META.chuan_bo_cuc` với Xưởng video (bản JS chép đúng thuật
+    toán này) để ảnh úp qua bot và ảnh úp thẳng PNG ra cùng một khung.
+    """
+    canvas = TAQ_META.chuan_bo_cuc(img, TARGET_W, TARGET_H)
     arr = np.array(canvas)
     # Feather ~1px cho mép mềm tự nhiên, rồi dọn alpha rác sau khi resize.
     alpha_mem = Image.fromarray(arr[..., 3], "L").filter(ImageFilter.GaussianBlur(0.8))
@@ -237,7 +221,11 @@ def main() -> int:
             rel = dest.resolve().relative_to(ROOT)
         except ValueError:
             rel = dest
-        print(f"[OK] {f.name} -> {rel} ({TARGET_W}x{TARGET_H}) · model={model_dung}")
+        bo_cuc = TAQ_META.do_bo_cuc(final_img) or {}
+        print(f"[OK] {f.name} -> {rel} ({TARGET_W}x{TARGET_H})"
+              f" · nhân vật {bo_cuc.get('h_ratio', 0) * 100:.1f}% cao"
+              f" · lề trên {bo_cuc.get('top_ratio', 0) * 100:.1f}%"
+              f" · model={model_dung}")
         da_xu_ly += 1
 
     TA.ghi_manifest(out_dir)

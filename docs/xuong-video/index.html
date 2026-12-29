@@ -3073,7 +3073,7 @@ async function kloUpMot(hop, file){
     pid=XGProg.them(file.name||goc||'tệp');
   }
   try{
-    let blob=file, dich=goc, ext='', guiInbox=false;
+    let blob=file, dich=goc, ext='', guiInbox=false, metaSlot=null;
     if(loai==='anh'){
       const directPng=!!(hop.querySelector('[data-klo-alpha]')||{}).checked;
       if(hop.dataset.kloInbox==='1' && !directPng){
@@ -3095,7 +3095,9 @@ async function kloUpMot(hop, file){
         const png=[137,80,78,71,13,10,26,10];
         if(!png.every((v,i)=>sig[i]===v))
           throw new Error('Tệp không phải PNG thật. Không nén JPEG cho slot tách nền.');
-        blob=file;
+        const chuan=await taqChuanHoaPng(file);
+        blob=chuan.blob;
+        metaSlot=taqMetaTuWR(chuan.wRatio);
         kloThanh(hop,55);
         kloTt(hop,`<span class="muted">Đang đưa PNG lên GitHub, giữ nguyên alpha (${(blob.size/1024).toFixed(0)} KB)…</span>`);
       }else{
@@ -3118,6 +3120,11 @@ async function kloUpMot(hop, file){
     });
     kloThanh(hop,100);
     if(pid) XGProg.capNhat(pid,'xong');
+    if(metaSlot){
+      TAQ_ANH.meta=TAQ_ANH.meta||{};
+      TAQ_ANH.meta[dich]=metaSlot;
+      try{ await taqAlbumLuu(); }catch(e){}
+    }
     const url=URL.createObjectURL(blob);
     if(loai==='anh' && guiInbox){
       kloHienAnh(hop,url);
@@ -3477,6 +3484,83 @@ function taqAlbumTenMoi(base, so, ext){
   const stem=String(base||'').replace(/\.[^.]+$/,'');
   return stem+(so<=1?'':'_'+String(so).padStart(2,'0'))+ext;
 }
+// --- Căn đều khung 3:4 cho ảnh tiểu nhị úp thẳng PNG (khớp tools/xuong/taq_anh_meta.py) ---
+const TAQ_KHUNG={rong:900,cao:1200,leTren:0.05,leDay:0.015,leNgang:0.03,alpha:24};
+function taqAnhBBox(dt,w,h){
+  let l=w,t=h,r=-1,b=-1;
+  for(let y=0;y<h;y++){
+    const dong=y*w*4;
+    for(let x=0;x<w;x++){
+      if(dt[dong+x*4+3]>TAQ_KHUNG.alpha){
+        if(x<l)l=x;
+        if(x>r)r=x;
+        if(y<t)t=y;
+        b=y;
+      }
+    }
+  }
+  return r<0?null:{l:l,t:t,r:r+1,b:b+1};
+}
+function taqWChuan(){
+  const m=(typeof TAQ_ANH==='object'&&TAQ_ANH&&TAQ_ANH.meta)||{};
+  const ds=Object.keys(m).map(k=>Number(m[k]&&m[k].w_ratio)).filter(v=>v>0&&isFinite(v));
+  if(!ds.length) return 0.69;
+  ds.sort((a,b)=>a-b);
+  const n=ds.length,giua=Math.floor(n/2);
+  return n%2?ds[giua]:(ds[giua-1]+ds[giua])/2;
+}
+function taqMetaTuWR(wRatio){
+  let z=Math.pow(taqWChuan()/wRatio,0.7);
+  if(!isFinite(z)||z<=0) z=1;
+  z=Math.round(Math.max(0.86,Math.min(1.35,z))*1000)/1000;
+  return {zoom:z,originY:z>=1?0:1,w_ratio:Math.round(wRatio*1000)/1000};
+}
+async function taqAnhBitmap(file){
+  if(window.createImageBitmap){
+    try{ return await createImageBitmap(file); }catch(e){}
+  }
+  return await new Promise((ok,loi)=>{
+    const u=URL.createObjectURL(file), im=new Image();
+    im.onload=()=>{ URL.revokeObjectURL(u); ok(im); };
+    im.onerror=()=>{ URL.revokeObjectURL(u); loi(new Error('Không đọc được ảnh.')); };
+    im.src=u;
+  });
+}
+async function taqChuanHoaPng(file){
+  const K=TAQ_KHUNG;
+  const bmp=await taqAnhBitmap(file);
+  const W=bmp.width||bmp.naturalWidth, H=bmp.height||bmp.naturalHeight;
+  if(!W||!H) return {blob:file,wRatio:0,lech:false};
+  // Đo alpha bbox trên canvas thu nhỏ (an toàn giới hạn canvas của iOS).
+  const f=Math.min(1,Math.sqrt(4000000/(W*H)));
+  const mw=Math.max(1,Math.round(W*f)), mh=Math.max(1,Math.round(H*f));
+  const doCanvas=document.createElement('canvas');
+  doCanvas.width=mw; doCanvas.height=mh;
+  const gd=doCanvas.getContext('2d');
+  gd.drawImage(bmp,0,0,mw,mh);
+  const bb=taqAnhBBox(gd.getImageData(0,0,mw,mh).data,mw,mh);
+  const srcBb=bb?{l:bb.l/f,t:bb.t/f,r:bb.r/f,b:bb.b/f}:{l:0,t:0,r:W,b:H};
+  const sw=srcBb.r-srcBb.l, sh=srcBb.b-srcBb.t;
+  const hRatio=sh/H, topRatio=srcBb.t/H, tyLe=W/H;
+  const lech=Math.abs(tyLe-0.75)>0.01||Math.abs(hRatio-0.935)>0.02||Math.abs(topRatio-0.05)>0.02;
+  if(!lech) return {blob:file,wRatio:sw/W,lech:false};
+  const caoNV=Math.round(K.cao*(1-K.leTren-K.leDay));
+  const rongNV=Math.round(K.rong*(1-2*K.leNgang));
+  const scale=Math.min(caoNV/sh,rongNV/sw);
+  const nw=Math.max(1,Math.round(sw*scale)), nh=Math.max(1,Math.round(sh*scale));
+  const x=Math.floor((K.rong-nw)/2);
+  let y=nh>=caoNV?Math.round(K.cao*K.leTren):(K.cao-nh-Math.round(K.cao*K.leDay));
+  y=Math.max(0,Math.min(K.cao-nh,y));
+  const cx=document.createElement('canvas');
+  cx.width=K.rong; cx.height=K.cao;
+  const gx=cx.getContext('2d');
+  gx.imageSmoothingEnabled=true;
+  gx.imageSmoothingQuality='high';
+  gx.drawImage(bmp,srcBb.l,srcBb.t,sw,sh,x,y,nw,nh);
+  const blob=await new Promise(r=>cx.toBlob(r,'image/png'));
+  if(bmp.close) bmp.close();
+  return {blob:blob||file,wRatio:nw/K.rong,lech:true};
+}
 function taqAlbumPngThat(file){
   return file.arrayBuffer().then(buf=>{
     const b=new Uint8Array(buf.slice(0,8));
@@ -3500,7 +3584,7 @@ async function taqAlbumUp(hop, files){
     if(inp) inp.value='';
     return;
   }
-  let max=taqAlbumSoLonNhat(ds), daUp=0;
+  let max=taqAlbumSoLonNhat(ds), daUp=0, soAnhCan=0;
   const themMoi=[];
   let ids=[];
   if(window.XGProg){
@@ -3519,21 +3603,33 @@ async function taqAlbumUp(hop, files){
       const so=++max;
       const ten=taqAlbumTenMoi(hop.dataset.kloFile,so,ext);
       const duong=direct?'docs/assets/klo/'+ten:'xuong-inbox/taq-mon/'+ten;
+      let blob=f, metaMoi=null;
+      if(direct){
+        const chuan=await taqChuanHoaPng(f);
+        blob=chuan.blob;
+        metaMoi=taqMetaTuWR(chuan.wRatio);
+        if(chuan.lech) soAnhCan++;
+      }
       kloThanh(hop,Math.round(i/files.length*90));
       taqAlbumTt(ma,'<span class="muted">Đang up '+taqAlbumEsc(f.name)+' ('+(i+1)+'/'+files.length+')…</span>');
       if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'dang',0);
-      await kloPutGitHub(duong,f,'Xưởng video: album '+taqAlbumEsc(ma)+' — '+taqAlbumEsc(ten),p=>{
+      await kloPutGitHub(duong,blob,'Xưởng video: album '+taqAlbumEsc(ma)+' — '+taqAlbumEsc(ten),p=>{
         if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'dang',p);
       });
       if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'xong');
-      if(direct){ ds.push(ten); themMoi.push(ten); TAQ_ANH[ma]=ds.slice(); taqAlbumHien(ma); }
+      if(direct){
+        ds.push(ten); themMoi.push(ten); TAQ_ANH[ma]=ds.slice();
+        if(metaMoi){ TAQ_ANH.meta=TAQ_ANH.meta||{}; TAQ_ANH.meta[ten]=metaMoi; }
+        taqAlbumHien(ma);
+      }
       daUp++;
     }
     kloThanh(hop,100);
     if(window.XGProg) XGProg.ketThuc();
     if(themMoi.length) await taqAlbumLuu();
     if(direct){
-      taqAlbumTt(ma,'<span class="ok">✅ Đã up '+daUp+' PNG, giữ alpha. Manifest đã cập nhật.</span>');
+      taqAlbumTt(ma,'<span class="ok">✅ Đã up '+daUp+' PNG, giữ alpha. Manifest đã cập nhật.</span>'
+        +(soAnhCan?'<span class="muted">Đã tự căn lại khung 3:4 + tính zoom cho '+soAnhCan+' ảnh lệch cỡ.</span>':''));
       if(window.XGProg) XGProg.theoDoiWorkflow({workflow:'pages.yml', label:'Pages'});
     }else{
       taqAlbumTt(ma,'<span class="ok">✅ Đã up xong lên inbox — bot GitHub Actions đang tách nền '

@@ -2,8 +2,15 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-29** (Thanh Âm quán: nút loa/mắt góc trên-phải, cân ảnh Tiểu nhị, phóng to ảnh xác nhận; `UI-06`)
+> Cập nhật lần cuối: **2026-12-29** (Xưởng video: tự căn khung 3:4 + meta zoom cho mọi ảnh úp về sau; `TAQ-17`)
 
+
+## ✅ XONG 2026-12-29 — Xưởng video: tự căn khung 3:4 + meta zoom cho mọi ảnh úp về sau
+- [x] `taq_anh_meta.py`: `chuan_bo_cuc()` dùng chung (alpha bbox >24 → canvas `900×1200`, đỉnh đầu 5%, đáy 1.5%, giữ alpha), `do_bo_cuc()` để đo, `tinh_meta()` ghi thêm `w_ratio`.
+- [x] `tach_nen_taq.py`: `can_ti_le_3_4()` gọi `TAQ_META.chuan_bo_cuc()` + feather, log `cao/lề trên`, cuối vẫn `TAQ_META.ghi_meta(out_dir)`; workflow đã commit kèm manifest.
+- [x] Xưởng video (HTML + generator): `taqChuanHoaPng()` đọc alpha trên canvas, lệch khung thì vẽ lại `900×1200`, ghi `TAQ_ANH.meta[ten]` `{zoom, originY, w_ratio}` rồi `taqAlbumLuu()`; áp cho slot lẻ và album; ảnh đúng khung gửi nguyên byte.
+- [x] Unit test 2 ảnh giả lập (cận to / toàn thân nhỏ) trong `game/_test_api.py`: cùng cao 0.935, cùng lề trên 0.050, alpha 4 góc = 0; `kiem_tach_nen_taq.py` thêm khối kiểm tương ứng.
+- [x] Test: Engine **360/0**; API **759/0**; Playwright Gọi món + Xưởng tiến trình xanh, 0 pageerror.
 
 ## ✅ XONG 2026-12-29 — Thanh Âm quán: nút loa/mắt + cân ảnh + ảnh xác nhận to
 - [x] Dời 🔊/👁 lên góc trên-phải (`top: safe-area + 106px; right: 10px`), 34×34, `opacity:.85`, chỉ ở Thanh Âm quán; ẩn UI thì nút mắt về đáy như cũ; khu khác không đổi.

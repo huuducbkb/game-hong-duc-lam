@@ -66,7 +66,42 @@ def main() -> int:
     assert out2.size == (900, 1200), out2.size
     assert out2.getchannel("A").getextrema()[1] == 255
 
-    print("OK: tim_slot + can_ti_le_3_4 (900x1200, RGBA, alpha)")
+    # --- Căn đều 2 ảnh giả lập: "cận to" vs "toàn thân nhỏ" -------------------
+    # Ảnh cận: khung 800×1000, chủ thể 600×880 (bề ngang lớn).
+    can = Image.new("RGBA", (800, 1000), (0, 0, 0, 0))
+    ImageDraw.Draw(can).rounded_rectangle((100, 60, 700, 940), radius=120,
+                                          fill=(220, 180, 160, 255))
+    # Ảnh toàn thân: khung 1400×2000, chủ thể 280×1600 (mảnh, cao).
+    toan = Image.new("RGBA", (1400, 2000), (0, 0, 0, 0))
+    ImageDraw.Draw(toan).rounded_rectangle((560, 300, 840, 1900), radius=80,
+                                           fill=(200, 170, 150, 255))
+    bo_can = mod.TAQ_META.do_bo_cuc(mod.can_ti_le_3_4(can))
+    bo_toan = mod.TAQ_META.do_bo_cuc(mod.can_ti_le_3_4(toan))
+    for ten, bo in (("cận", bo_can), ("toàn thân", bo_toan)):
+        assert abs(bo["h_ratio"] - 0.935) < 0.006, (ten, "cao", bo["h_ratio"])
+        assert abs(bo["top_ratio"] - 0.05) < 0.006, (ten, "lề trên", bo["top_ratio"])
+        assert abs(bo["bottom_ratio"] - 0.015) < 0.006, (ten, "lề dưới", bo["bottom_ratio"])
+    assert abs(bo_can["h_ratio"] - bo_toan["h_ratio"]) < 0.004, (bo_can, bo_toan)
+    assert abs(bo_can["top_ratio"] - bo_toan["top_ratio"]) < 0.004, (bo_can, bo_toan)
+    assert bo_can["w_ratio"] > bo_toan["w_ratio"] + 0.2, (bo_can, bo_toan)
+
+    # Alpha trong suốt giữ nguyên 100%: góc trong, ruột đục.
+    for anh in (mod.can_ti_le_3_4(can), mod.can_ti_le_3_4(toan)):
+        a = np.array(anh)[..., 3]
+        assert a[0, 0] == 0 and a[-1, -1] == 0, "góc phải trong suốt"
+        assert a[600, 450] == 255, "ruột nhân vật phải đục"
+
+    # Ảnh quá bè (rộng hơn 3:4): vẫn nằm trọn khung, neo đáy.
+    be = Image.new("RGBA", (1600, 900), (0, 0, 0, 0))
+    ImageDraw.Draw(be).rectangle((50, 100, 1550, 800), fill=(180, 160, 140, 255))
+    ra = mod.can_ti_le_3_4(be)
+    bo_be = mod.TAQ_META.do_bo_cuc(ra)
+    assert ra.size == (900, 1200) and bo_be["left"] >= 0 and bo_be["right"] <= 900, bo_be
+    assert abs(bo_be["bottom_ratio"] - 0.015) < 0.006, bo_be["bottom_ratio"]
+
+    print("OK: tim_slot + can_ti_le_3_4 (900x1200, RGBA, alpha) "
+          "+ căn đều cận/toàn thân (cao {:.1f}% · lề trên {:.1f}%)".format(
+              bo_can["h_ratio"] * 100, bo_can["top_ratio"] * 100))
     return 0
 
 
