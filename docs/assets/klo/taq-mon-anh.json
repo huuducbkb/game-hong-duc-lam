@@ -79,8 +79,7 @@
   "klo_npc_taq_mon_04_23.png",
   "klo_npc_taq_mon_04_24.png",
   "klo_npc_taq_mon_04_25.png",
-  "klo_npc_taq_mon_04_26.png",
-  "klo_npc_taq_mon_04_27.png"
+  "klo_npc_taq_mon_04_26.png"
  ],
  "goi_ngo_sen": [
   "klo_npc_taq_mon_05.png"
@@ -458,11 +457,6 @@
    "zoom": 0.956,
    "originY": 1,
    "w_ratio": 0.737
-  },
-  "klo_npc_taq_mon_04_27.png": {
-   "zoom": 1.327,
-   "originY": 0,
-   "w_ratio": 0.461
   },
   "klo_npc_taq_mon_05.png": {
    "zoom": 0.983,
