@@ -2,8 +2,18 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-28** (gói bàn giao lần 4 + 3 Xưởng tiến trình + CI; `TAQ-16` chặn bot hồi sinh ảnh)
+> Cập nhật lần cuối: **2026-12-29** (Thanh Âm quán: nút loa/mắt góc trên-phải, cân ảnh Tiểu nhị, phóng to ảnh xác nhận; `UI-06`)
 
+
+## ✅ XONG 2026-12-29 — Thanh Âm quán: nút loa/mắt + cân ảnh + ảnh xác nhận to
+- [x] Dời 🔊/👁 lên góc trên-phải (`top: safe-area + 106px; right: 10px`), 34×34, `opacity:.85`, chỉ ở Thanh Âm quán; ẩn UI thì nút mắt về đáy như cũ; khu khác không đổi.
+- [x] `.taq-npc-wrap` cao thống nhất `min(50vh,430px)`, ảnh `max-height:100%` + `object-fit:contain`, giữ feather x/y, đáy chìm sau thanh thoại.
+- [x] `taq_anh_meta.py` tính `zoom` từ `w_ratio` (luỹ thừa 0,7, kẹp 0,86–1,35) + `originY` 0/1 cho 78 PNG, chỉ ghi `meta`, không chạy rembg.
+- [x] `taqApZoom` áp zoom cho cả ảnh menu lẫn xác nhận (kể cả zoom < 1).
+- [x] Màn xác nhận: stage `top:+44px`, `bottom:+100px`, wrapper `min(100%,168vw)` + `aspect-ratio:3/4`, ảnh cao 581 px (cũ 411) — 78/78 ảnh không cắt đầu, không tràn ngang.
+- [x] Fallback chuyển `absolute` + canh giữa, chữ vẫn trọn trên hộp.
+- [x] Test: Engine **360/0**; API **754/0**; Playwright Gọi món 390×844 + 1280×800 xanh, 0 pageerror.
+- [ ] Push `main` `[skip tach-nen]` + chờ CI/Pages xanh (ghi run ID vào `HOP-THU-AI.md`).
 
 ## ✅ XONG 2026-12-28 — Chặn bot hồi sinh ảnh đã xoá
 - [x] Thêm `taqXoaInboxCungTen` vào HTML + generator: quét inbox 1 lần, cache, xoá `.jpg/.jpeg/.webp/.png` cùng base, `[skip tach-nen]`, thiếu file thì bỏ qua.

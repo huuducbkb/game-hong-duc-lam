@@ -7,6 +7,22 @@ Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · vi�
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
 
+## 2026-12-29 · Thanh Âm quán: dời loa/mắt, cân ảnh Tiểu nhị, phóng to ảnh xác nhận
+- `docs/game/play.html`: 2 nút tròn 🔊/👁 dời lên góc trên-phải **chỉ ở Thanh Âm quán** (`[data-khu="thanh_am_quan"] .klo-congcu{top:calc(env(safe-area-inset-top)+106px);right:10px;bottom:auto}`), thu còn `34×34`, `opacity:.85`; khi ẩn UI (`klo-an-ui`) nút mắt tự về góc dưới-phải như cũ; khu khác (Đồ phường/Di Hồng Viện) giữ nguyên vị trí cũ.
+- `.taq-npc-wrap`: khung cao thống nhất `height:min(50vh,430px)` + `display:flex; align-items:flex-end; justify-content:flex-end`; ảnh `width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; object-position:bottom center`. Giữ 2 lớp feather `taq-npc-feather-x/y`, đáy vẫn chìm sau thanh thoại (`bottom:calc(var(--klo-thoai-cao,148px) + env(safe-area-inset-bottom) - 24px)`).
+- `.taq-npc-stage-cfm`: `top:+44px`, `bottom:+100px` (ảnh chìm ~13 px sau mép trên `#taqCfmBox`), `overflow:hidden`; wrapper cao `min(100%,168vw)` (chặn tràn ngang), `aspect-ratio:3/4`; `#taqNpcImgCfm` phủ kín khung `width/height:100%` + `object-fit:contain`; feather trái/phải 7%, trên 4.5% cho khung lớn; fallback đổi sang `position:absolute; left:50%; bottom:124px` để không bị khung ảnh đẩy lệch.
+- `tools/xuong/taq_anh_meta.py`: quét alpha bbox `>24` toàn bộ 78 PNG, tính `h_ratio`, `w_ratio`; `zoom = (trung vị w_ratio / w_ratio) ** 0.7` kẹp `[0.86,1.35]` (cân cả bề ngang lẫn chiều cao), `originY=0` khi phóng (neo đỉnh, không cắt đầu), `=1` khi thu (neo đáy, chân vẫn chìm); chỉ ghi `meta`, **không chạy rembg**, không sửa/xoá PNG.
+- `taqApZoom(img, src)`: áp `zoom` + `originY` cho **cả** ảnh cạnh menu lẫn ảnh xác nhận, kể cả zoom < 1.
+- `tools/kiem_taq_goimon_playwright.py`: đếm album Xưởng đọc từ `taq-mon-anh.json` thay vì số cứng 15/19/16/50 (người dùng đã thêm/xoá ảnh), để bài thử không đỏ oan.
+- **Đo thật** (Playwright Chromium 390×844 + 1280×800, 78 ảnh):
+  - Nút: `(304,106)–(380,140)` @390, `(794,106)–(870,140)` @1280, 34×34. **Không ảnh nào giao nút**: mép trên ảnh thấp nhất 413,7 px @390 / 370,5 px @1280 (nút đáy 140) → cách 273,7 / 230,5 px.
+  - Ảnh cạnh menu (3 ảnh `tra_sen` 01_05 / 01_11 / 01_17): cao 252,2 / 272,9 / 293,3 px @390 (lệch 1,16 lần; trước đây cả 3 đều 287 px nhưng bề ngang 104–215 px, lệch 2,06 lần); bề ngang nay 135,2–193,3 px @390 / 163,3–234,8 px @1280.
+  - Màn xác nhận: ảnh 01.png cao 581 px (bản cũ 411 px, **+41%**), đầu ở y≈109 (bản cũ 386), đáy chìm sau hộp; 78/78 ảnh **không cắt đầu**, **không tràn ngang**, đáy đều chìm sau `#taqCfmBox`; cao nhỏ nhất 517,4 px.
+  - Fallback món chưa có ảnh: chữ dưới cùng 574,7 px, mép hộp 721,1 px @390 (cách 146 px); @1280 530,7 / 677,1 (cách 146 px).
+  - Loa đổi 🔊→🔇→🔊, ẩn/hiện UI OK, Đồ phường nút về đáy `(290,607)`; `scrollWidth = clientWidth`; **0 pageerror**.
+- **Test:** Engine **360/360**; API **754/754** (sau khi cập nhật bàn giao); Playwright Gọi món 390×844 + 1280×800 xanh.
+- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ push `main` + CI/Pages.
+
 ## 2026-12-28 · Chặn bot tách nền hồi sinh ảnh đã xoá
 - `docs/xuong-video/index.html` + `tools/xuong/build_xuong_video.py`: thêm `taqXoaInboxCungTen(tenPng, ma, cache)` — lấy base từ `.png`, đọc 1 lần `GET /repos/${XG.REPO}/contents/xuong-inbox/taq-mon?ref=main`, cache khi xoá hàng loạt, xoá mọi file gốc cùng base (`.jpg/.jpeg/.webp/.png`, không phân biệt hoa/thường) bằng `DELETE` có `[skip tach-nen]`; không có file thì bỏ qua.
 - Áp cho **xóa lẻ ✕** và **xóa hàng loạt**: xoá PNG trong `docs/assets/klo/` + gốc inbox, cập nhật `TAQ_ANH`/`meta`, lưu manifest **1 lần** ở cuối, `XGProg` báo `x/y tệp`; thông báo `✅ Đã xoá vĩnh viễn N ảnh (cả file game lẫn file gốc inbox) và cập nhật manifest!`.

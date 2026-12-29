@@ -407,10 +407,15 @@ def kiem_xuong(browser, rong, cao):
     assert page.locator('#phan-goi-mon [data-klo-alpha]').count() == 8
     assert page.locator('#phan-goi-mon input[multiple]').count() == 8
     assert page.locator('#phan-goi-mon [data-taq-album]').count() == 8
-    assert page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-thumb]').count() == 15
-    assert page.locator('#phan-goi-mon [data-taq-album="goi_ngo_sen"] [data-taq-album-thumb]').count() == 19
-    assert page.locator('#phan-goi-mon [data-taq-album="banh_dau"] [data-taq-album-thumb]').count() == 16
-    assert page.locator('#phan-goi-mon [data-taq-album-thumb]').count() == 50
+    # Đếm theo manifest thật: người dùng thêm/xoá ảnh thì bài thử vẫn đúng.
+    album = json.load(open(os.path.join(ROOT, "docs/assets/klo/taq-mon-anh.json"),
+                           encoding="utf-8"))
+    album = {k: v for k, v in album.items() if k != "meta" and isinstance(v, list)}
+    for ma, ds in album.items():
+        dem = page.locator(f'#phan-goi-mon [data-taq-album="{ma}"] [data-taq-album-thumb]').count()
+        assert dem == len(ds), (ma, dem, len(ds))
+    assert (page.locator('#phan-goi-mon [data-taq-album-thumb]').count()
+            == sum(len(v) for v in album.values()))
     assert "Úp nhiều ảnh (album)" in page.locator("#phan-goi-mon .klo-up-nut").first.inner_text()
     assert "Chọn nhiều tấm cùng lúc" in page.locator("#phan-goi-mon .klo-up .klo-note").first.inner_text()
     cot = page.locator("#phan-goi-mon .klo-npc-grid").evaluate(
@@ -456,7 +461,8 @@ def kiem_xuong(browser, rong, cao):
         assert any("/contents/docs/assets/klo/klo_npc_taq_mon_01_18.png" in u for u in gui), gui
         assert any("/contents/docs/assets/klo/klo_npc_taq_mon_01_19.png" in u for u in gui), gui
         assert any("/contents/docs/assets/klo/taq-mon-anh.json" in u for u in gui), gui
-        assert "17 ảnh" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-count]').inner_text()
+        n_ts = len(album["tra_sen"])
+        assert f"{n_ts + 2} ảnh" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-count]').inner_text()
         assert "giữ alpha" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-tt]').inner_text()
 
         # Ảnh gốc không tick alpha: vào inbox, tên nối tiếp _20.webp.
@@ -479,7 +485,7 @@ def kiem_xuong(browser, rong, cao):
         assert any("klo_npc_taq_mon_01.png" in u for u in xoa), xoa
         assert any("xuong-inbox/taq-mon/klo_npc_taq_mon_01.webp" in u for u in xoa), xoa
         assert any("klo_npc_taq_mon_01.png" in b and "[skip tach-nen]" in b for b in xoa_body), xoa_body
-        assert "16 ảnh" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-count]').inner_text()
+        assert f"{n_ts + 1} ảnh" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-count]').inner_text()
         assert any("/contents/docs/assets/klo/taq-mon-anh.json" in u for u in gui[-3:]), gui
         assert any("/contents/docs/assets/klo/taq-mon-anh.json" in u and "[skip tach-nen]" in b
                    for u, b in zip(gui, gui_body)), list(zip(gui, gui_body))
@@ -495,7 +501,8 @@ def kiem_xuong(browser, rong, cao):
         for ten in ("01_18.webp", "01_18.jpeg", "01_19.png"):
             assert any(ten in u for u in xoa), (ten, xoa)
         assert sum(1 for u in gui if "/contents/docs/assets/klo/taq-mon-anh.json" in u) >= 2, gui
-        assert "14 ảnh" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-count]').inner_text()
+        _dem_cuoi = page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-count]').inner_text()
+        assert f"{n_ts - 1} ảnh" in _dem_cuoi, (n_ts, _dem_cuoi)
         assert "✅ Đã xoá vĩnh viễn 2 ảnh (cả file game lẫn file gốc inbox) và cập nhật manifest!" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-tt]').inner_text()
         assert page.locator('#xg-progress').is_visible()
         assert "2/2 tệp" in page.locator('#xg-progress').inner_text(), page.locator('#xg-progress').inner_text()

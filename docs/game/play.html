@@ -395,11 +395,20 @@ body{
 .klo-dialog.klo-sheet-mo .klo-congcu{display:none}
 .klo-dialog.klo-an-ui .klo-congcu{bottom:calc(env(safe-area-inset-bottom) + 14px)}
 .klo-dialog.klo-an-ui #kloAmNut{display:none}
+/* Thanh Âm quán: loa + mắt dời lên góc trên-phải, ngang hàng tiêu đề Gọi món */
+.klo-dialog[data-khu="thanh_am_quan"] .klo-congcu{
+  top:calc(env(safe-area-inset-top, 0px) + 106px); right:10px; bottom:auto}
+.klo-dialog[data-khu="thanh_am_quan"] .klo-congcu .klo-tron{
+  width:34px; height:34px; font-size:15px; opacity:.85}
+.klo-dialog[data-khu="thanh_am_quan"].klo-an-ui .klo-congcu{
+  top:auto; bottom:calc(env(safe-area-inset-bottom) + 14px)}
 /* ===== KLO · Thanh Âm quán — Gọi món (khớp bản demo) ===== */
 .taq-npc-wrap {
   position: absolute; right: -16px;
   bottom: calc(var(--klo-thoai-cao, 148px) + env(safe-area-inset-bottom) - 24px);
-  width: 60%; max-width: 280px; z-index: 8; pointer-events: none;
+  width: 60%; max-width: 280px; height: min(50vh, 430px);
+  display: flex; align-items: flex-end; justify-content: flex-end;
+  z-index: 8; pointer-events: none;
   transition: opacity .26s ease, transform .26s ease;
 }
 .taq-npc-wrap.hidden { opacity: 0; transform: translateX(18px); }
@@ -493,8 +502,9 @@ body{
   mask-image: none;
 }
 .taq-npc-img {
-  display: block; width: 100%; height: auto;
-  background: transparent; border: none; object-fit: contain;
+  display: block; width: auto; height: auto;
+  max-width: 100%; max-height: 100%;
+  background: transparent; border: none; object-fit: contain; object-position: bottom center;
   filter: brightness(0.84) contrast(0.95) saturate(0.90) sepia(0.11);
   transform-origin: 50% 0%;
   transition: opacity .2s ease, transform .26s ease, transform-origin .26s ease;
@@ -555,17 +565,31 @@ body{
 .taq-npc-stage-cfm {
   position: fixed;
   left: 0; right: 0;
-  top: calc(env(safe-area-inset-top, 0px) + 56px);
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 38px);
+  top: calc(env(safe-area-inset-top, 0px) + 44px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 100px);
   display: flex; align-items: flex-end; justify-content: center;
-  z-index: 44; pointer-events: none; opacity: 0;
+  z-index: 44; pointer-events: none; overflow: hidden; opacity: 0;
   transform: translateY(28px) scale(0.97);
   transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
               transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .taq-npc-stage-cfm.show { opacity: 1; transform: translateY(0) scale(1); }
+.taq-npc-stage-cfm > .taq-npc-feather-x {
+  /* 168vw = 100vw / (0.79 bề ngang nhân vật rộng nhất × 3/4): không tràn ngang */
+  height: min(100%, 168vw); width: auto; aspect-ratio: 3 / 4;
+  max-height: 100%; max-width: none;
+  align-items: flex-end; justify-content: center; z-index: 1;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+.taq-npc-stage-cfm > .taq-npc-feather-x > .taq-npc-feather-y {
+  width: 100%; height: 100%;
+  align-items: flex-end; justify-content: center;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.7) 2%, #000 4.5%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.7) 2%, #000 4.5%, #000 100%);
+}
 .taq-npc-glow-cfm {
-  position: absolute; width: min(72vw, 280px); height: min(52vh, 380px); bottom: 18px;
+  position: absolute; width: min(88vw, 400px); height: min(66vh, 540px); bottom: 0;
   border-radius: 50%;
   background: radial-gradient(circle,
     rgba(255, 206, 128, 0.34) 0%,
@@ -574,14 +598,15 @@ body{
   filter: blur(18px); z-index: 0;
 }
 .taq-npc-img-cfm {
-  position: relative; z-index: 1; max-height: 100%;
-  max-width: 100%; object-fit: contain; object-position: bottom center;
+  position: relative; z-index: 1; width: 100%; height: 100%;
+  max-width: 100%; max-height: 100%; object-fit: contain; object-position: bottom center;
   filter: brightness(0.84) contrast(0.95) saturate(0.90) sepia(0.11);
   transform-origin: 50% 0%;
   transition: transform .26s ease, transform-origin .26s ease;
 }
 .taq-npc-fallback-cfm {
-  position: relative; z-index: 1; width: 210px; min-height: 250px; margin-bottom: 124px;
+  position: absolute; left: 50%; bottom: 124px; transform: translateX(-50%);
+  z-index: 1; width: 210px; min-height: 250px;
   border-radius: 18px;
   background: linear-gradient(180deg, rgba(46, 30, 26, 0.92), rgba(20, 14, 15, 0.95));
   border: 1px dashed rgba(235, 193, 126, 0.55);
@@ -6233,9 +6258,10 @@ function taqApZoom(img, src) {
   if (!img) return;
   const m = taqMetaAnh(src);
   const zoom = Number(m && m.zoom);
-  if (zoom > 1.001) {
+  if (zoom > 0 && Math.abs(zoom - 1) > 0.001) {
+    const neo = Number(m.originY);
     img.style.transform = "scale(" + zoom + ")";
-    img.style.transformOrigin = "50% " + (Number(m.originY) || 0) + "%";
+    img.style.transformOrigin = "50% " + (neo === 1 ? 100 : neo === 0 ? 0 : 50) + "%";
   } else {
     img.style.transform = "";
     img.style.transformOrigin = "";
