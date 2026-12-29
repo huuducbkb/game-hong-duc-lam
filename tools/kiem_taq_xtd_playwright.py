@@ -54,6 +54,7 @@ def kiem_nut_va_gallery(page, rong, cao):
         page.evaluate(f"taqMoXacNhan(TAQ_MON[{i}], '../assets/klo/klo_npc_taq_mon_0{i + 1}.png')")
         page.wait_for_timeout(220)
         assert page.locator("#taqXtdBtn").evaluate("e=>e.hidden") is True, ("món thường không được hiện nút", i)
+        assert not page.locator("#taqXtdBtn").is_visible(), ("nút món thường vẫn hiện trên màn hình", i)
         page.locator("#taqCfmCancel").click()
         page.wait_for_timeout(140)
 

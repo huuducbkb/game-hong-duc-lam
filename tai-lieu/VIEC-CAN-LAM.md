@@ -11,7 +11,8 @@
 - [x] Xưởng video (HTML + generator khớp từng ký tự): nút `📜 N` trên từng ảnh tiểu nhị của 4 món đặc biệt; khung úp nhiều tranh, tên `xtd_<base>_<NN>`, lưu `docs/assets/klo/xuan-thu-do/` **không qua rembg**.
 - [x] Manifest `docs/assets/klo/taq-xuan-thu-do.json` (key = tên file tiểu nhị), lưu 1 lần, message có `[skip tach-nen]`; tick + xoá hàng loạt; xoá PNG tiểu nhị thì confirm cảnh báo, **không** xoá tranh.
 - [x] `tools/kiem_taq_xtd_playwright.py`: 2 cỡ 390×844 + 1280×800 — 10 LT/0 LT, album trống, thiếu tiền, gallery 1/N, úp/xoá theo tiểu nhị, 0 pageerror.
-- [x] Ảnh kiểm chứng `tai-lieu/kiem-chung-klo/xuan-thu-do-*.jpg` (8 ảnh).
+- [x] Ảnh kiểm chứng `tai-lieu/kiem-chung-klo/xuan-thu-do-*.jpg` (8 ảnh) + `taq-menu-goc-tren-phai-*`, `taq-xac-nhan-mon-thuong-*`, `taq-xac-nhan-mon-dac-biet-*` (6 ảnh đo lại 3 điểm giao diện cũ).
+- [x] Sửa lỗi `.taq-cfm-xtd[hidden]{display:none}` (nút Xuân Thu Đồ từng hiện mờ ở 4 món thường) + bài thử kiểm `is_visible()`.
 - [x] Test: Engine **360/0**; API **763/0**; Playwright Xuân Thu Đồ + Gọi món xanh.
 - [x] Push `main` `045ae8d` (`[skip tach-nen]`) — CI `52548024915` xanh, Pages `52548024973` xanh.
 
