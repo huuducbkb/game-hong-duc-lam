@@ -4,10 +4,10 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2026-12-29` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 045ae8d]`).
+> Cập nhật lần cuối: `2026-12-29` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH e216fdd]`).
 
 ## BÁO CÁO — Xuân Thu Đồ: album tranh gốc riêng từng Tiểu nhị cho 4 món đặc biệt (2026-12-29)
-**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 045ae8d]` — CI **[Kiểm thử 52548024915](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52548024915) success**, Pages **[52548024973](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52548024973) success**, Tách nền **không chạy** (message có `[skip tach-nen]`, không đụng `xuong-inbox/`).
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH e216fdd]` — code `045ae8d`, báo cáo `1f4f6c3`, vá nút `e216fdd`. CI **[Kiểm thử 52550332183](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52550332183) success**, Pages **[52550332322](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52550332322) success**, Tách nền **không chạy** (message có `[skip tach-nen]`, không đụng `xuong-inbox/`).
 - **Chỉ 4 món `dacBiet`:** `goi_ngo_sen` · `pho_ga` · `ruou_bau_da` · `nem_cong`. 4 món thường **không** có nút, không đổi gì.
 - **Giá:** `10 LT` mở **một lần** cho mỗi cặp (món · tiểu nhị); mở lại **0 LT**. Lưu trong phiên (`st.taq_xtd_mo` + `luuPhien()`), không phải localStorage rời nên đi theo save game. Album trống → nút `📜 Xuân Thu Đồ (chưa có)` bị khoá, **không** trừ tiền. Thiếu tiền → `Không đủ linh thạch để mở Xuân Thu Đồ: cần 10 LT…`, **không** mở gallery.
 - **Gallery:** `#taqXtdModal` toàn màn hình, lướt ngang snap từng tranh, nút `‹ ›`, đếm `1 / N`, `Đóng ✕`; đóng ra **đúng** hộp xác nhận và **đúng** tiểu nhị (test so `src` trước/sau).
@@ -16,7 +16,7 @@
 - **Đo thật** (Playwright Chromium 390×844 + 1280×800, mock GitHub API + manifest): ví `10000 → 9990` đúng 10 LT, mở lại vẫn `9990` và nút đổi `(Đã mở · 0 LT)`; 4/4 món thường ẩn nút; album trống + ví 5 LT đều **không** trừ; gallery `1/3 → 2/3 → 1/3`; Xưởng đúng **4** khung, úp 2 tranh → `PUT .../xuan-thu-do/xtd_05_03.jpg` + `xtd_05_04.jpg` + manifest **1** lần, `XGProg` “Đã hoàn tất 2/2 tệp!”, xoá hàng loạt **2 DELETE** + `✅ Đã xoá xong 2/2 tranh Xuân Thu Đồ!`; **0 pageerror**.
 - **Ảnh kiểm chứng** (dựng bằng Playwright, mock GitHub API + manifest, ảnh nền là PNG thật `klo_npc_taq_mon_01.png`): `tai-lieu/kiem-chung-klo/xuan-thu-do-hop-xac-nhan-390.jpg`, `...-gallery-390.jpg`, `...-xuong-danh-sach-390.jpg`, `...-xuong-khung-up-390.jpg` (và bản `-1280`); ảnh đo lại 3 điểm giao diện cũ: `taq-menu-goc-tren-phai-{390,1280}.jpg`, `taq-xac-nhan-mon-thuong-{390,1280}.jpg`, `taq-xac-nhan-mon-dac-biet-{390,1280}.jpg` — nút 🔊/👁 `(304,106)-(380,140)` @390 / `(794,106)-(870,140)` @1280, **0 giao** với ảnh tiểu nhị (ảnh bắt đầu ở y 447/359); 3 ảnh `tra_sen` đều `233×311` / `286×381`; ảnh xác nhận `490×654` = **77%** màn hình, đầu không cắt, đáy chìm 23 px sau hộp.
 - **Test:** Engine **360/0**; API **763/0** (thêm 4 mục kiểm Xuân Thu Đồ); Playwright mới `tools/kiem_taq_xtd_playwright.py` xanh 2 cỡ; Playwright Gọi món cũ cũng xanh (sửa selector `input[multiple]` → `input[data-klo-input="anh"][multiple]` vì khung Xuân Thu Đồ thêm 4 ô chọn tệp).
-- **Live kiểm:** `game/play.html` 200 (11 dấu vết XTD), `xuong-video/index.html` 200 (9 dấu vết), `assets/klo/taq-xuan-thu-do.json` 200 (`{}`).
+- **Live kiểm:** `game/play.html` 200 (11 dấu vết XTD + `.taq-cfm-xtd[hidden]`), `xuong-video/index.html` 200 (9 dấu vết), `assets/klo/taq-xuan-thu-do.json` 200 (`{}`).
 - **Lưu ý cho sếp:** kho hiện **0 ảnh tiểu nhị** ở cả 4 món đặc biệt, nên trong Xưởng chưa có nút `📜` nào để bấm. Cần úp ảnh tiểu nhị cho 4 món trước, rồi mới úp tranh Xuân Thu Đồ cho từng cô.
 - **Giữ nguyên:** không xoá file nào, không chạy rembg, không sửa pixel PNG; 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `0da9863`, `taqMonDangChon` (`ee23eeb`), feather x/y, `GainNode` (`d205c8c`), `XGProg` 2 thanh % (`4b63304`, `6cb4cbf`), xoá hàng loạt (`84d06be`).
 
