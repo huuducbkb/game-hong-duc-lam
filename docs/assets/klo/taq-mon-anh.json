@@ -46,8 +46,6 @@
   "klo_npc_taq_mon_03_09.png",
   "klo_npc_taq_mon_03_10.png",
   "klo_npc_taq_mon_03_11.png",
-  "klo_npc_taq_mon_03_12.png",
-  "klo_npc_taq_mon_03_14.png",
   "klo_npc_taq_mon_03_15.png",
   "klo_npc_taq_mon_03_16.png",
   "klo_npc_taq_mon_03_17.png",
@@ -164,7 +162,7 @@
    "w_ratio": 0.697
   },
   "klo_npc_taq_mon_02_05.png": {
-   "zoom": 1.0,
+   "zoom": 1,
    "originY": 0,
    "w_ratio": 0.69
   },
@@ -297,16 +295,6 @@
    "zoom": 0.931,
    "originY": 1,
    "w_ratio": 0.764
-  },
-  "klo_npc_taq_mon_03_12.png": {
-   "zoom": 1.006,
-   "originY": 0,
-   "w_ratio": 0.684
-  },
-  "klo_npc_taq_mon_03_14.png": {
-   "zoom": 1.033,
-   "originY": 0,
-   "w_ratio": 0.659
   },
   "klo_npc_taq_mon_03_15.png": {
    "zoom": 1.153,
