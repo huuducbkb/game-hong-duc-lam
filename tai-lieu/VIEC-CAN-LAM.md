@@ -13,7 +13,7 @@
 - [x] Màn xác nhận: stage `top:+44px`, `bottom:+100px`, wrapper `min(100%,168vw)` + `aspect-ratio:3/4`, ảnh cao 581 px (cũ 411) — 78/78 ảnh không cắt đầu, không tràn ngang.
 - [x] Fallback chuyển `absolute` + canh giữa, chữ vẫn trọn trên hộp.
 - [x] Test: Engine **360/0**; API **754/0**; Playwright Gọi món 390×844 + 1280×800 xanh, 0 pageerror.
-- [ ] Push `main` `[skip tach-nen]` + chờ CI/Pages xanh (ghi run ID vào `HOP-THU-AI.md`).
+- [x] Push `main` commit `6077eab` (`[skip tach-nen]`) — CI `52494322358` xanh, Pages `52494322357` xanh, Tách nền skipped.
 
 ## ✅ XONG 2026-12-28 — Chặn bot hồi sinh ảnh đã xoá
 - [x] Thêm `taqXoaInboxCungTen` vào HTML + generator: quét inbox 1 lần, cache, xoá `.jpg/.jpeg/.webp/.png` cùng base, `[skip tach-nen]`, thiếu file thì bỏ qua.

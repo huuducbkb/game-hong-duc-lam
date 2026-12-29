@@ -21,7 +21,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
   - Fallback món chưa có ảnh: chữ dưới cùng 574,7 px, mép hộp 721,1 px @390 (cách 146 px); @1280 530,7 / 677,1 (cách 146 px).
   - Loa đổi 🔊→🔇→🔊, ẩn/hiện UI OK, Đồ phường nút về đáy `(290,607)`; `scrollWidth = clientWidth`; **0 pageerror**.
 - **Test:** Engine **360/360**; API **754/754** (sau khi cập nhật bàn giao); Playwright Gọi món 390×844 + 1280×800 xanh.
-- **Trạng thái:** `[SERVER-OPENHANDS · CHƯA PUSH]` — chờ push `main` + CI/Pages.
+- **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 6077eab]` — CI `52494322358` success, Pages `52494322357` success, Tách nền không chạy (`[skip tach-nen]`).
 
 ## 2026-12-28 · Chặn bot tách nền hồi sinh ảnh đã xoá
 - `docs/xuong-video/index.html` + `tools/xuong/build_xuong_video.py`: thêm `taqXoaInboxCungTen(tenPng, ma, cache)` — lấy base từ `.png`, đọc 1 lần `GET /repos/${XG.REPO}/contents/xuong-inbox/taq-mon?ref=main`, cache khi xoá hàng loạt, xoá mọi file gốc cùng base (`.jpg/.jpeg/.webp/.png`, không phân biệt hoa/thường) bằng `DELETE` có `[skip tach-nen]`; không có file thì bỏ qua.

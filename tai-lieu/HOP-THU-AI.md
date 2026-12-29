@@ -4,7 +4,23 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2026-12-28` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH e10461a]`).
+> Cập nhật lần cuối: `2026-12-29` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 6077eab]`).
+
+## BÁO CÁO — Thanh Âm quán: dời loa/mắt, cân ảnh Tiểu nhị, phóng to ảnh xác nhận (2026-12-29)
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 6077eab]` — CI **success**, Pages **success**, Tách nền **không chạy** (message có `[skip tach-nen]`).
+- **Việc 1 — nút 🔊/👁:** thêm luật `.klo-dialog[data-khu="thanh_am_quan"] .klo-congcu{top:calc(env(safe-area-inset-top,0px) + 106px); right:10px; bottom:auto}`, nút tròn `34×34`, `font-size:15px`, `opacity:.85`. Ngang hàng tiêu đề `🍽 Gọi món` + `×`. Khi ẩn UI (`klo-an-ui`) nút mắt tự về `bottom: safe-area + 14px` như cũ; Đồ phường / Di Hồng Viện vẫn ở đáy `(290,607)`. Chức năng giữ nguyên: loa `🔊→🔇→🔊`, ẩn/hiện UI OK.
+- **Việc 2 — cân ảnh cạnh menu:** `.taq-npc-wrap` cao cố định `min(50vh,430px)` + `display:flex; align-items:flex-end; justify-content:flex-end`; ảnh `width:auto; height:auto; max-width:100%; max-height:100%; object-fit:contain; object-position:bottom center`; giữ nguyên 2 lớp `taq-npc-feather-x/y` + glow và đáy chìm sau thanh thoại (`bottom: calc(var(--klo-thoai-cao,148px) + env(safe-area-inset-bottom) - 24px)`).
+- **Meta ảnh:** `tools/xuong/taq_anh_meta.py` quét alpha bbox `>24` cho **78 PNG** (`klo_npc_taq_mon_*.png`), tính `top/bottom/left/right/h_ratio/w_ratio`; `zoom = (trung vị w_ratio / w_ratio) ** 0,7` kẹp `[0,86 · 1,35]`, `originY = 0` khi phóng (neo đỉnh, **không cắt đầu**) và `= 1` khi thu (neo đáy, chân vẫn chìm). Chỉ ghi key `meta` vào `docs/assets/klo/taq-mon-anh.json` — **8 key album giữ nguyên 100%** (so sánh JSON trước/sau: `tra_sen 14`, `banh_dau 20`, `che_hat_sen 17`, `ruou_nep_cam 27`), **không chạy rembg**, **không sửa/xoá pixel PNG nào**.
+- **Việc 3 — màn xác nhận:** `.taq-npc-stage-cfm` `top: safe-area + 44px`, `bottom: safe-area + 100px`, `overflow:hidden`; wrapper `height:min(100%,168vw)` (168vw = 100vw / (0,79 × ¾) để nhân vật rộng nhất không tràn ngang) + `aspect-ratio:3/4`, ảnh `width/height:100%` + `object-fit:contain`, feather trái/phải 7%, trên 4,5%; glow nới `min(88vw,400px)`. Fallback `"chưa có ảnh riêng"` chuyển `position:absolute; left:50%; bottom:124px` để khung ảnh lớn không đẩy lệch.
+- **Đo thật** (Playwright Chromium, 390×844 và 1280×800, quét **cả 78 ảnh**):
+  - Nút `(304,106)–(380,140)` @390 · `(794,106)–(870,140)` @1280. Mép trên **thấp nhất** của ảnh menu là **413,7 px** @390 / **370,5 px** @1280 → cách nút **273,7 / 230,5 px**, **0/78 ảnh giao nút**.
+  - 3 ảnh `tra_sen` (01_05 cận / 01_11 cầm quạt / 01_17 bán thân): cao **252,2 / 272,9 / 293,3 px** @390 (lệch **1,16 lần**), bề ngang **135,2–193,3 px** (trước: cao bằng nhau 287 px nhưng ngang **104–215 px**, lệch **2,06 lần**); @1280 ngang **163,3–234,8 px**.
+  - Màn xác nhận 01.png: ảnh cao **581 px** (bản cũ 411 px, **+41%**), đỉnh đầu ở y≈109 (bản cũ ≈386). Quét 78 ảnh: **78/78 không cắt đầu**, **78/78 không tràn ngang**, **78/78 đáy chìm sau `#taqCfmBox`**; cao nhỏ nhất 517,4 px (bản cũ 411).
+  - Fallback: chữ dưới cùng 574,7 px vs mép hộp 721,1 px @390 (cách 146 px); 530,7 vs 677,1 @1280.
+  - `scrollWidth = clientWidth` cả 2 cỡ; **0 pageerror**.
+- **Test:** Engine **360/360**; API **754/754**; Playwright Gọi món 390×844 + 1280×800 xanh. Sửa thêm `tools/kiem_taq_goimon_playwright.py`: số ảnh album Xưởng đọc từ `taq-mon-anh.json` thay vì số cứng 15/19/16/50 (người dùng đã thêm/xoá ảnh nên bài thử đỏ oan từ trước).
+- **Giữ nguyên:** 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `0da9863` (Tiểu nhị đúng món, cô A → A), `taqMonDangChon` (`ee23eeb`), feather x/y, `GainNode` fade nhạc (`d205c8c`), `XGProg 2 thanh %` (`4b63304`, `6cb4cbf`), xoá hàng loạt (`84d06be`). Không xoá file nào.
+- **CI/Pages:** [Kiểm thử 52494322358](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52494322358) **success** (Engine 360/0, API 754/0); [Pages 52494322357](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52494322357) **success**; live đã có `168vw` trong `game/play.html` và `meta` 78 key (`01_05 → zoom 0,878 / originY 1`).
 
 ## BÁO CÁO — Sửa ảnh Tiểu nhị Thanh Âm quán (2026-12-28)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 0da9863ad246ed16b5aba21de1b499aa39532306]` — CI và Pages xanh.
