@@ -6623,7 +6623,7 @@ function taqAnXacNhan(moLaiMenu) {
   }
 }
 
-function taqMoXacNhan(mon, srcChon) {
+const TAQ_XTD_MOI = { goi_ngo_sen: "Bổn quán còn cất riêng một cuộn <b>Xuân Thu Đồ</b> của muội — công tử có muốn ghé mắt thưởng lãm (10 LT) chăng?", pho_ga: "Ngoài ra muội còn giữ tập <b>Xuân Thu Đồ</b> riêng — thêm 10 LT thôi, công tử xem thử nhé?", ruou_bau_da: "Rượu ngon phải đi kèm họa đẹp — công tử có muốn mở thêm <b>Xuân Thu Đồ</b> (10 LT) không ạ?", nem_cong: "Trong tay muội có sẵn cuộn <b>Xuân Thu Đồ</b> chưa bày ra sảnh — chỉ 10 LT, công tử mở xem chứ?" }; function taqMoXacNhan(mon, srcChon) {
   taqPendingMonId = mon.id;
   taqMenuDong = true;
   taqMenuDaVe = false;
@@ -6673,7 +6673,7 @@ function taqMoXacNhan(mon, srcChon) {
   if (box) box.classList.add("show");
   if (typeof taqDatNpc === "function") taqDatNpc(mon, src, true);
 
-  taqXtdSrc = src || "";
+  if (mon.dacBiet === true) { const tenXtd = taqTenAnh(src); const dsXtd = taqXtdCua(tenXtd); if (dsXtd.length > 0) { const daMo = taqXtdDaMo(tenXtd); if (daMo === true) { txt.innerHTML += '<div style="margin-top:4px;font-size:12px;line-height:1.45;color:#6ee7b7;font-style:italic;">Cuộn <b>Xuân Thu Đồ</b> của muội đã mở sẵn rồi, công tử cứ thong thả xem lại bất cứ lúc nào (0 LT).</div>'; } else { const loiMoi = TAQ_XTD_MOI[mon.id] || "Muội còn giữ tập <b>Xuân Thu Đồ</b> riêng — công tử muốn mở xem (10 LT) chăng?"; txt.innerHTML += '<div style="margin-top:4px;font-size:12px;line-height:1.45;color:#fde68a;font-style:italic;">' + loiMoi + '</div>'; } } } taqXtdSrc = src || "";
   taqCapNhatNutXtd();
   if (mon.dacBiet) taqNapXtd();
 }
