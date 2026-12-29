@@ -405,7 +405,7 @@ def kiem_xuong(browser, rong, cao):
         assert "image/*" in accept and ".webp" in accept and ".jpg" in accept and ".png" in accept, accept
     assert page.locator('#phan-goi-mon [data-klo-inbox="1"]').count() == 8
     assert page.locator('#phan-goi-mon [data-klo-alpha]').count() == 8
-    assert page.locator('#phan-goi-mon input[multiple]').count() == 8
+    assert page.locator('#phan-goi-mon input[data-klo-input="anh"][multiple]').count() == 8
     assert page.locator('#phan-goi-mon [data-taq-album]').count() == 8
     # Đếm theo manifest thật: người dùng thêm/xoá ảnh thì bài thử vẫn đúng.
     album = json.load(open(os.path.join(ROOT, "docs/assets/klo/taq-mon-anh.json"),

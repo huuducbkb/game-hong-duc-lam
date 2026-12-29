@@ -3312,6 +3312,34 @@ check("Xưởng video: mọi DELETE ảnh đều có [skip tach-nen]",
 check("Xưởng báo đúng ghi chú bot tách nền 1–3 phút",
       all(x in _pv_klo for x in ("Đã up xong lên inbox — bot GitHub Actions đang tách nền",
                                  "(khoảng 1–3 phút), bấm Kiểm tra lại sau khi bot chạy xong.")), True)
+_xtd_json_disk = json.load(open(os.path.join(_GOC_GAME, "docs/assets/klo/taq-xuan-thu-do.json"), encoding="utf-8"))
+check("Xuân Thu Đồ: manifest riêng + thư mục tranh gốc tồn tại",
+      (True, True),
+      (isinstance(_xtd_json_disk, dict),
+       os.path.isdir(os.path.join(_GOC_GAME, "docs/assets/klo/xuan-thu-do"))))
+check("Xuân Thu Đồ: chỉ 4 món đặc biệt có nút, 10 LT lần đầu / 0 LT xem lại",
+      True,
+      all(x in _pg_klo for x in (
+          "taqXtdBtn", "taqBamXtd", "taqXtdModal", "taqXtdFeed", "taqPhimXtd",
+          "📜 Xem Xuân Thu Đồ (-", "📜 Xuân Thu Đồ (chưa có)", "Đã mở · 0 LT",
+          "const TAQ_XTD_GIA = 10;", "!mon.dacBiet", "taq-xuan-thu-do.json",
+          "taq_xtd_mo", "taqXtdDaMo", "Không đủ linh thạch để mở Xuân Thu Đồ",
+          "scroll-snap-type: x mandatory")))
+check("Xuân Thu Đồ: Xưởng úp/xoá tranh gốc theo từng tiểu nhị, không qua rembg",
+      (True, True, True, True),
+      (all(x in _x_video for x in (
+          "taq-xuan-thu-do.json", "xuan-thu-do/", "taqXtdUp", "taqXtdXoaHangLoat",
+          "taq-album-xtd", "data-taq-xtd-co", "Tranh gốc",
+          "Xoá PNG tiểu nhị KHÔNG xoá album tranh", "'xtd_'+base+'_")),
+       all(x in _gen_video for x in (
+          "taq-xuan-thu-do.json", "xuan-thu-do/", "taqXtdUp", "taq-album-xtd",
+          "data-taq-xtd-co", "'xtd_'+base+'_")),
+       _x_video.count("async function taqXtdUp") == 1,
+       _gen_video.count("async function taqXtdUp") == 1))
+check("Xuân Thu Đồ: khối JS Xưởng giống hệt giữa trang dựng sẵn và generator",
+      True,
+      (_x_video[_x_video.index("/* ===== Xuân Thu Đồ"):_x_video.index("function taqAlbumPngThat")]
+       == _gen_video[_gen_video.index("/* ===== Xuân Thu Đồ"):_gen_video.index("function taqAlbumPngThat")]))
 _taq_manifest = json.load(open(os.path.join(_GOC_GAME, "docs/assets/klo/taq-mon-anh.json"), encoding="utf-8"))
 _taq_arrays = {k: v for k, v in _taq_manifest.items() if k in _taq_album_mod.TAQ_KEYS}
 check("Album ảnh tiểu nhị đúng 8 key + khớp file thật trên đĩa",

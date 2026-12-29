@@ -32,6 +32,10 @@ OUT = os.path.join(ROOT, "docs", "xuong-video", "index.html")
 GH_UP = "https://github.com/huuducbkb/game-hong-duc-lam/upload/main/docs/assets/klo"
 TAQ_ALBUM = TAQ_ALBUM_MOD.manifest_tu_thu_muc(os.path.join(ROOT, "docs", "assets", "klo"))
 
+# 4 món đặc biệt có album Xuân Thu Đồ riêng theo từng tiểu nhị.
+TAQ_DAC_BIET = ("goi_ngo_sen", "pho_ga", "ruou_bau_da", "nem_cong")
+TAQ_XTD_THU_MUC = os.path.join(ROOT, "docs", "assets", "klo", "xuan-thu-do")
+
 
 def _klo_nhan(co_anh: bool, co_video: bool, slot: str) -> str:
     a = ("<span class='badge chac' data-klo-badge='anh'>✅ Đã có ảnh</span>" if co_anh
@@ -275,7 +279,22 @@ def _taq_up_anh(file: str, slot: str) -> str:
   </div>"""
 
 
-def _taq_album_html(key: str, base: str, album: list[str]) -> str:
+def _taq_xtd_html(key: str) -> str:
+    return f"""
+    <div class="taq-xtd" data-taq-xtd="{H.escape(key)}" hidden>
+      <div class="taq-xtd-head"><b data-taq-xtd-ten>—</b> <span data-taq-xtd-dem>0 tranh</span>
+        <button type="button" class="taq-xtd-dong" data-taq-xtd-ma="{H.escape(key)}"
+                onclick="taqXtdAn(this.dataset.taqXtdMa)">✕ Đóng</button></div>
+      <div class="taq-xtd-note">Tranh gốc <b>Xuân Thu Đồ</b> riêng của tiểu nhị này — <b>không</b> tách nền,
+        giữ nguyên bối cảnh &amp; tỉ lệ gốc. Lưu ở <code>docs/assets/klo/xuan-thu-do/</code>.</div>
+      <label class="taq-xtd-up">📜 Úp nhiều tranh
+        <input type="file" multiple accept="image/*,.png,.jpg,.jpeg,.webp" data-taq-xtd-input></label>
+      <div class="taq-xtd-thumbs" data-taq-xtd-thumbs></div>
+      <div class="taq-xtd-tt" data-taq-xtd-tt hidden></div>
+    </div>"""
+
+
+def _taq_album_html(key: str, base: str, album: list[str], dac_biet: bool = False) -> str:
     thumbs = []
     for ten in album:
         src = K.duong_anh(ten)
@@ -291,13 +310,15 @@ def _taq_album_html(key: str, base: str, album: list[str]) -> str:
             f'title="Xoá {H.escape(ten)}">✕</button></span>')
     rong = (f'<span class="taq-album-rong">Chưa có ảnh — up ảnh đầu tiên cho món này.</span>'
             if not album else '')
+    xtd = _taq_xtd_html(key) if dac_biet else ""
+    co_xtd = ' data-taq-xtd-co="1"' if dac_biet else ""
     return f"""
-    <div class="taq-album" data-taq-album="{H.escape(key)}" data-taq-base="{H.escape(base)}">
+    <div class="taq-album" data-taq-album="{H.escape(key)}" data-taq-base="{H.escape(base)}"{co_xtd}>
       <div class="taq-album-head"><b data-taq-album-count>{len(album)} ảnh</b>
         <span>Album tiểu nhị · bốc ngẫu nhiên</span></div>
       <div class="taq-album-thumbs" data-taq-album-thumbs>{''.join(thumbs)}{rong}</div>
       <div class="taq-album-tt" data-taq-album-tt hidden></div>
-    </div>"""
+    </div>{xtd}"""
 
 
 def _taq_anh(file: str, slot: str) -> str:
@@ -314,7 +335,7 @@ def _taq_anh(file: str, slot: str) -> str:
     return (f'<div class="klo-anh" data-klo-anh-khung style="--klo-ti-le:3/4">{inner}{span}</div>'
             f'<div class="klo-file"><code>{H.escape(file)}</code> · PNG 3:4</div>'
             + _taq_up_anh(file, slot)
-            + _taq_album_html(key, os.path.basename(file), album))
+            + _taq_album_html(key, os.path.basename(file), album, key in TAQ_DAC_BIET))
 
 
 def _taq_img(path: str) -> str:
@@ -549,6 +570,20 @@ th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;
 .klo-npc-mo{font-size:11px;color:var(--muted);margin:2px 0 4px}
 .klo-npc-pc{font-size:10.5px;line-height:1.45;color:#b9a8b7;margin:0 0 4px}
 .klo-npc .gop-phan{margin:8px 0 6px}
+.taq-album-xtd{position:absolute;left:2px;bottom:2px;border:1px solid #7c4a1a;background:rgba(60,26,8,.86);color:#ffd98a;font-size:9px;line-height:1;padding:2px 3px;border-radius:5px;cursor:pointer;z-index:2;font-family:inherit}
+.taq-xtd{margin:6px 0 2px;border:1px solid #6b4a1f;border-radius:9px;background:#14100a;padding:7px}
+.taq-xtd[hidden]{display:none}
+.taq-xtd-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10.5px;color:#b9a8b7;margin-bottom:5px}
+.taq-xtd-head b{color:#ffd98a;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.taq-xtd-dong{border:1px solid #5d4160;background:#1f1526;color:#f5e6ef;border-radius:7px;padding:3px 7px;font-size:10px;cursor:pointer;font-family:inherit}
+.taq-xtd-note{font-size:10px;line-height:1.45;color:#b9a8b7;margin-bottom:6px}
+.taq-xtd-note code{color:#ffd98a}
+.taq-xtd-up{display:inline-flex;align-items:center;gap:5px;border:1px dashed #7c4a1a;background:rgba(60,26,8,.5);color:#ffd98a;border-radius:8px;padding:5px 9px;font-size:10.5px;cursor:pointer;margin-bottom:6px}
+.taq-xtd-up input{display:none}
+.taq-xtd-thumbs{display:flex;flex-wrap:wrap;gap:5px}
+.taq-xtd-thumb{width:52px;height:69px}
+.taq-xtd-tt{margin-top:5px;font-size:10.5px;line-height:1.4;color:#ffcf8a}
+.taq-xtd-tt .ok{color:#6ee7b7}.taq-xtd-tt .warn{color:#ffcf8a}.taq-xtd-tt .muted{color:#b9a8b7}
 .taq-album{margin:6px 0 2px;border:1px solid #3d2a3b;border-radius:9px;background:#0f0b15;padding:7px}
 .taq-album-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10.5px;color:#b9a8b7;margin-bottom:5px}
 .taq-album-head b{color:#ffd98a;font-size:11.5px}
@@ -1598,7 +1633,13 @@ function taqAlbumHien(ma){
       +'<img src="../assets/klo/'+encodeURIComponent(ten)+'?v='+Date.now()+'" alt="" loading="lazy">'
       +'<button type="button" class="taq-album-tick" aria-label="Chọn '+taqAlbumEsc(ten)+'" onclick="event.stopPropagation();taqAlbumToggleChon(this.parentNode.dataset.taqMa,this.parentNode.dataset.taqTen)">'+(chon?'✓':'')+'</button>'
       +'<button type="button" class="taq-album-xoa" data-taq-ma="'+taqAlbumEsc(ma)+'" data-taq-ten="'+taqAlbumEsc(ten)+'" '
-      +'onclick="event.stopPropagation();taqAlbumXoa(this)" title="Xoá '+taqAlbumEsc(ten)+'">✕</button></span>';
+      +'onclick="event.stopPropagation();taqAlbumXoa(this)" title="Xoá '+taqAlbumEsc(ten)+'">✕</button>'
+      +(hop.dataset.taqXtdCo!==undefined
+        ?'<button type="button" class="taq-album-xtd" data-taq-xtd-ma="'+taqAlbumEsc(ma)+'" data-taq-xtd-ten="'+taqAlbumEsc(ten)+'" '
+          +'onclick="event.stopPropagation();taqXtdHien(this.dataset.taqXtdMa,this.dataset.taqXtdTen)" '
+          +'title="Xuân Thu Đồ của '+taqAlbumEsc(ten)+'">📜 '+(TAQ_XTD[ten] instanceof Array?TAQ_XTD[ten].length:0)+'</button>'
+        :'')
+      +'</span>';
   }).join('');
 }
 function taqAlbumHienTatCa(){
@@ -1720,6 +1761,262 @@ async function taqChuanHoaPng(file){
   if(bmp.close) bmp.close();
   return {blob:blob||file,wRatio:nw/K.rong,lech:true};
 }
+/* ===== Xuân Thu Đồ: tranh gốc riêng từng tiểu nhị (4 món đặc biệt) ===== */
+const TAQ_XTD_PATH='docs/assets/klo/taq-xuan-thu-do.json';
+const TAQ_XTD_DIR='docs/assets/klo/xuan-thu-do/';
+const TAQ_XTD_JSON='../assets/klo/taq-xuan-thu-do.json';
+let TAQ_XTD={};
+const TAQ_XTD_CHON={};
+let TAQ_XTD_MA='';
+let TAQ_XTD_DANG='';
+let TAQ_XTD_DANG_XOA=false;
+
+function taqXtdBase(ten){
+  const t=String(ten||'').split('/').pop();
+  const khongPng=t.toLowerCase().endsWith('.png')?t.slice(0,-4):t;
+  return khongPng.indexOf('klo_npc_taq_mon_')===0?khongPng.slice(16):khongPng;
+}
+function taqXtdChuan(ds){
+  const ra={};
+  if(!ds || typeof ds!=='object' || Array.isArray(ds)) return ra;
+  Object.keys(ds).forEach(k=>{
+    ra[k]=Array.isArray(ds[k])?ds[k].map(x=>String(x||'').split('/').pop()).filter(Boolean):[];
+  });
+  return ra;
+}
+function taqXtdCua(ten){
+  const ds=TAQ_XTD[ten];
+  return Array.isArray(ds)?ds.slice():[];
+}
+function taqXtdSet(ten){
+  if(!TAQ_XTD_CHON[ten]) TAQ_XTD_CHON[ten]=new Set();
+  return TAQ_XTD_CHON[ten];
+}
+function taqXtdTt(html){
+  const hop=document.querySelector('[data-taq-xtd="'+TAQ_XTD_MA+'"]');
+  const tt=hop && hop.querySelector('[data-taq-xtd-tt]');
+  if(!tt) return;
+  tt.hidden=false; tt.innerHTML=html;
+}
+async function taqXtdTai(){
+  try{
+    const r=await fetch(TAQ_XTD_JSON+'?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    TAQ_XTD=taqXtdChuan(await r.json());
+  }catch(e){ TAQ_XTD={}; }
+  taqAlbumHienTatCa();
+  if(TAQ_XTD_DANG) taqXtdHien(TAQ_XTD_MA,TAQ_XTD_DANG);
+}
+async function taqXtdLuu(){
+  const blob=new Blob([JSON.stringify(TAQ_XTD,null,1)+TAQ_NL],{type:'application/json'});
+  await kloPutGitHub(TAQ_XTD_PATH,blob,'Xưởng video: cập nhật taq-xuan-thu-do.json [skip tach-nen]');
+}
+function taqXtdSoLonNhat(ds,base){
+  let lon=0;
+  const dau='xtd_'+base+'_';
+  (ds||[]).forEach(t=>{
+    const ten=String(t);
+    if(ten.indexOf(dau)!==0) return;
+    const so=parseInt(ten.slice(dau.length).split('.')[0],10);
+    if(so>lon) lon=so;
+  });
+  return lon;
+}
+function taqXtdAn(ma){
+  const hop=document.querySelector('[data-taq-xtd="'+ma+'"]');
+  if(hop) hop.hidden=true;
+  if(TAQ_XTD_MA===ma) TAQ_XTD_MA='';
+}
+function taqXtdHien(ma,ten){
+  TAQ_XTD_MA=ma||TAQ_XTD_MA;
+  TAQ_XTD_DANG=ten||TAQ_XTD_DANG;
+  const hop=document.querySelector('[data-taq-xtd="'+TAQ_XTD_MA+'"]');
+  if(!hop) return;
+  const ds=taqXtdCua(TAQ_XTD_DANG);
+  const s=taqXtdSet(TAQ_XTD_DANG);
+  [...s].forEach(t=>{ if(ds.indexOf(t)<0) s.delete(t); });
+  hop.hidden=false;
+  const elTen=hop.querySelector('[data-taq-xtd-ten]');
+  if(elTen) elTen.textContent=TAQ_XTD_DANG||'—';
+  const elDem=hop.querySelector('[data-taq-xtd-dem]');
+  if(elDem) elDem.textContent=ds.length+' tranh';
+  const luoi=hop.querySelector('[data-taq-xtd-thumbs]');
+  if(!luoi) return;
+  if(!ds.length){
+    luoi.innerHTML='<span class="taq-album-rong">Chưa có tranh Xuân Thu Đồ cho tiểu nhị này — up tranh gốc đầu tiên.</span>';
+    return;
+  }
+  const tatCa=(s.size===ds.length);
+  const bar='<div class="taq-album-bar" style="width:100%"><div class="taq-album-bar-btns">'
+    +'<button type="button" class="taq-album-btn" data-taq-xtd-ten="'+taqAlbumEsc(TAQ_XTD_DANG)+'" onclick="taqXtdChonTatCa(this.dataset.taqXtdTen)"'+(TAQ_XTD_DANG_XOA?' disabled':'')+'>'+(tatCa?'Bỏ chọn hết':'Chọn tất cả')+'</button>'
+    +'<button type="button" class="taq-album-btn taq-album-btn-del" data-taq-xtd-ten="'+taqAlbumEsc(TAQ_XTD_DANG)+'" onclick="taqXtdXoaHangLoat(this.dataset.taqXtdTen)"'+((!s.size||TAQ_XTD_DANG_XOA)?' disabled':'')+'>🗑 Xoá'+(s.size?' '+s.size+' tranh':'')+'</button>'
+    +'</div><span>'+(s.size?s.size+' chọn':ds.length+' tranh')+'</span></div>';
+  luoi.innerHTML=bar+ds.map(anh=>{
+    const chon=s.has(anh);
+    return '<span class="taq-album-thumb taq-xtd-thumb'+(chon?' chon':'')+'" data-taq-xtd-anh="'+taqAlbumEsc(anh)+'" data-taq-xtd-ten="'+taqAlbumEsc(TAQ_XTD_DANG)+'" '
+      +'onclick="taqXtdToggleChon(this.dataset.taqXtdTen,this.dataset.taqXtdAnh)">'
+      +'<img src="../assets/klo/xuan-thu-do/'+encodeURIComponent(anh)+'?v='+Date.now()+'" alt="" loading="lazy">'
+      +'<button type="button" class="taq-album-tick" aria-label="Chọn '+taqAlbumEsc(anh)+'" onclick="event.stopPropagation();taqXtdToggleChon(this.parentNode.dataset.taqXtdTen,this.parentNode.dataset.taqXtdAnh)">'+(chon?'✓':'')+'</button>'
+      +'<button type="button" class="taq-album-xoa" data-taq-xtd-anh="'+taqAlbumEsc(anh)+'" data-taq-xtd-ten="'+taqAlbumEsc(TAQ_XTD_DANG)+'" '
+      +'onclick="event.stopPropagation();taqXtdXoa(this)" title="Xoá '+taqAlbumEsc(anh)+'">✕</button></span>';
+  }).join('');
+}
+function taqXtdToggleChon(ten,anh){
+  const s=taqXtdSet(ten);
+  if(s.has(anh)) s.delete(anh); else s.add(anh);
+  taqXtdHien(TAQ_XTD_MA,ten);
+}
+function taqXtdChonTatCa(ten){
+  const ds=taqXtdCua(ten), s=taqXtdSet(ten);
+  if(s.size>=ds.length && ds.length) s.clear();
+  else ds.forEach(t=>s.add(t));
+  taqXtdHien(TAQ_XTD_MA,ten);
+}
+async function taqXtdUp(hop,files){
+  files=Array.prototype.slice.call(files||[]);
+  const ten=TAQ_XTD_DANG;
+  if(!ten){
+    taqXtdTt('<span class="warn">⚠ Bấm nút 📜 trên ảnh tiểu nhị trước để chọn cô cần thêm tranh.</span>');
+    return;
+  }
+  if(!files.length) return;
+  if(!XG.token()){
+    taqXtdTt('<span class="warn">⚠ Chưa kết nối GitHub. Dán token ở mục 🔑 phía trên.</span>');
+    return;
+  }
+  const base=taqXtdBase(ten);
+  let ds=taqXtdCua(ten), max=taqXtdSoLonNhat(ds,base), daUp=0;
+  let ids=[];
+  if(window.XGProg){
+    XGProg.batDau('Đang úp '+files.length+' tranh Xuân Thu Đồ…',files.length);
+    ids=files.map(f=>XGProg.them(f.name||'tranh'));
+  }
+  hop.dataset.dangGui='1';
+  try{
+    for(let i=0;i<files.length;i++){
+      const f=files[i];
+      const ext='.'+kloDuoiAnh(f);
+      if(ext==='.') throw new Error('Chỉ nhận ảnh .png, .jpg, .jpeg hoặc .webp.');
+      if(f.size>20*1024*1024) throw new Error('Tranh quá lớn (>20 MB).');
+      const tenAnh='xtd_'+base+'_'+String(++max).padStart(2,'0')+ext;
+      if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'dang',0);
+      taqXtdTt('<span class="muted">Đang up '+taqAlbumEsc(f.name)+' ('+(i+1)+'/'+files.length+')…</span>');
+      await kloPutGitHub(TAQ_XTD_DIR+tenAnh,f,'Xưởng video: Xuân Thu Đồ '+taqAlbumEsc(ten)+' — '+taqAlbumEsc(tenAnh)+' [skip tach-nen]',p=>{
+        if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'dang',p);
+      });
+      if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'xong');
+      ds.push(tenAnh); TAQ_XTD[ten]=ds.slice(); daUp++;
+      taqXtdHien(TAQ_XTD_MA,ten);
+    }
+    if(window.XGProg) XGProg.ketThuc();
+    await taqXtdLuu();
+    taqXtdHien(TAQ_XTD_MA,ten);
+    taqAlbumHienTatCa();
+    taqXtdTt('<span class="ok">✅ Đã úp xong '+daUp+'/'+files.length+' tranh Xuân Thu Đồ!</span>');
+    if(window.XGProg) XGProg.theoDoiWorkflow({workflow:'pages.yml', label:'Pages'});
+  }catch(e){
+    taqXtdTt('<span class="warn">⚠ '+(window.XG?XG.loi(e):(e.message||e))+'</span>');
+  }finally{
+    hop.dataset.dangGui='';
+    const inp=hop.querySelector('input[data-taq-xtd-input]');
+    if(inp) inp.value='';
+    if(window.XGProg) XGProg.ketThuc();
+  }
+}
+async function taqXtdXoaFile(anh){
+  const duong=TAQ_XTD_DIR+anh;
+  const cu=await XG.api('/repos/'+XG.REPO+'/contents/'+duong+'?ref=main');
+  await XG.api('/repos/'+XG.REPO+'/contents/'+duong,{method:'DELETE',
+    body:{message:'Xưởng video: xoá tranh Xuân Thu Đồ — '+anh+' [skip tach-nen]',sha:cu.sha,branch:'main'}});
+}
+async function taqXtdXoa(btn){
+  const ten=btn.dataset.taqXtdTen, anh=btn.dataset.taqXtdAnh;
+  if(!ten || !anh) return;
+  if(!confirm('Xoá tranh '+anh+' khỏi Xuân Thu Đồ của '+ten+'?')) return;
+  if(!XG.token()){
+    taqXtdTt('<span class="warn">⚠ Chưa kết nối GitHub.</span>');
+    return;
+  }
+  let pid='';
+  if(window.XGProg){ XGProg.batDau('Đang xoá tranh…',1); pid=XGProg.them(anh); }
+  try{
+    await taqXtdXoaFile(anh);
+    TAQ_XTD[ten]=taqXtdCua(ten).filter(x=>x!==anh);
+    taqXtdSet(ten).delete(anh);
+    taqXtdHien(TAQ_XTD_MA,ten);
+    await taqXtdLuu();
+    taqAlbumHienTatCa();
+    if(pid && window.XGProg) XGProg.capNhat(pid,'xong');
+    taqXtdTt('<span class="ok">✅ Đã xoá 1 tranh Xuân Thu Đồ và cập nhật manifest!</span>');
+  }catch(e){
+    if(pid && window.XGProg) XGProg.capNhat(pid,'loi',0,(window.XG?XG.loi(e):(e.message||e)));
+    taqXtdTt('<span class="warn">⚠ '+(window.XG?XG.loi(e):(e.message||e))+'</span>');
+  }finally{
+    if(window.XGProg) XGProg.ketThuc();
+  }
+}
+async function taqXtdXoaHangLoat(ten){
+  if(TAQ_XTD_DANG_XOA) return;
+  const s=taqXtdSet(ten);
+  const dsXoa=taqXtdCua(ten).filter(t=>s.has(t));
+  if(!dsXoa.length) return;
+  if(!confirm('Xoá hàng loạt '+dsXoa.length+' tranh Xuân Thu Đồ của '+ten+'?'+TAQ_NL+TAQ_NL+dsXoa.slice(0,12).join(TAQ_NL)+(dsXoa.length>12?TAQ_NL+'… và '+(dsXoa.length-12)+' tranh khác':''))) return;
+  if(!XG.token()){
+    taqXtdTt('<span class="warn">⚠ Chưa kết nối GitHub.</span>');
+    return;
+  }
+  TAQ_XTD_DANG_XOA=true;
+  taqXtdHien(TAQ_XTD_MA,ten);
+  let daXoa=0, loi=[], ids=[];
+  if(window.XGProg){
+    XGProg.batDau('Đang xoá '+dsXoa.length+' tranh Xuân Thu Đồ…',dsXoa.length);
+    ids=dsXoa.map(t=>XGProg.them(t));
+  }
+  try{
+    for(let i=0;i<dsXoa.length;i++){
+      const anh=dsXoa[i];
+      if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'dang',0);
+      taqXtdTt('<span class="muted">⏳ Đang xoá '+(i+1)+'/'+dsXoa.length+' tranh ('+taqAlbumEsc(anh)+')…</span>');
+      try{
+        await taqXtdXoaFile(anh);
+        TAQ_XTD[ten]=taqXtdCua(ten).filter(x=>x!==anh);
+        s.delete(anh);
+        daXoa++;
+        if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'xong');
+      }catch(err){
+        loi.push(anh+': '+(window.XG?XG.loi(err):(err.message||err)));
+        if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'loi',0,(window.XG?XG.loi(err):(err.message||err)));
+      }
+    }
+    if(daXoa>0) await taqXtdLuu();
+    taqXtdHien(TAQ_XTD_MA,ten);
+    taqAlbumHienTatCa();
+    if(!loi.length){
+      const msg='✅ Đã xoá xong '+daXoa+'/'+dsXoa.length+' tranh Xuân Thu Đồ!';
+      taqXtdTt('<span class="ok">'+taqAlbumEsc(msg)+'</span>');
+      alert(msg);
+    }else{
+      const msg='Đã xoá '+daXoa+'/'+dsXoa.length+' tranh ('+loi.length+' tranh lỗi).';
+      taqXtdTt('<span class="warn">⚠ '+taqAlbumEsc(msg)+' '+taqAlbumEsc(loi.slice(0,3).join(' | '))+'</span>');
+      alert('⚠ '+msg+TAQ_NL+loi.slice(0,5).join(TAQ_NL));
+    }
+  }finally{
+    TAQ_XTD_DANG_XOA=false;
+    if(window.XGProg) XGProg.ketThuc();
+  }
+}
+function khoiTaoXtdUp(){
+  document.querySelectorAll('[data-taq-xtd]').forEach(hop=>{
+    const inp=hop.querySelector('input[data-taq-xtd-input]');
+    if(!inp || inp.dataset.ganXtd==='1') return;
+    inp.dataset.ganXtd='1';
+    inp.addEventListener('change',()=>{
+      const ds=[...(inp.files||[])];
+      if(ds.length) taqXtdUp(hop,ds);
+      else inp.value='';
+    });
+  });
+}
 function taqAlbumPngThat(file){
   return file.arrayBuffer().then(buf=>{
     const b=new Uint8Array(buf.slice(0,8));
@@ -1812,7 +2109,10 @@ async function taqAlbumUp(hop, files){
 async function taqAlbumXoa(btn){
   const ma=btn.dataset.taqMa, ten=btn.dataset.taqTen;
   if(!ma || !ten) return;
-  if(!confirm('Xoá ảnh '+ten+' khỏi album '+ma+' trên GitHub?')) return;
+  const xtdCua=taqXtdCua(ten);
+  const canhXtd=xtdCua.length?(TAQ_NL+TAQ_NL+'⚠ Tiểu nhị này đang có '+xtdCua.length+' tranh Xuân Thu Đồ (thư mục xuan-thu-do/). '
+    +'Xoá PNG tiểu nhị KHÔNG xoá album tranh — tranh vẫn giữ nguyên trên GitHub.'):'';
+  if(!confirm('Xoá ảnh '+ten+' khỏi album '+ma+' trên GitHub?'+canhXtd)) return;
   if(!XG.token()){
     taqAlbumTt(ma,'<span class="warn">⚠️ Chưa kết nối GitHub.</span>');
     return;
@@ -1997,8 +2297,12 @@ async function taqLuuVideo(){
 }
 
 khoiTaoKloUp();
+khoiTaoXtdUp();
+if(document.readyState==='loading')
+  document.addEventListener('DOMContentLoaded',khoiTaoXtdUp,{once:true});
 taqTaiJson();
 taqAlbumTai();
+taqXtdTai();
 taqDemKho();
 
 document.addEventListener('DOMContentLoaded',khoiTaoKiemTra);

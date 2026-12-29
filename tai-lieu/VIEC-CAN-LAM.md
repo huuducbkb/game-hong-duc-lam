@@ -5,6 +5,19 @@
 > Cập nhật lần cuối: **2026-12-29** (Xưởng video: tự căn khung 3:4 + meta zoom cho mọi ảnh úp về sau; `TAQ-17`)
 
 
+## ✅ XONG 2026-12-29 — Xuân Thu Đồ: album tranh gốc riêng từng Tiểu nhị (4 món đặc biệt)
+- [x] Game: nút `📜 Xem Xuân Thu Đồ` trong hộp xác nhận, **chỉ 4 món `dacBiet`**; 10 LT mở 1 lần, 0 LT xem lại (`st.taq_xtd_mo`); album trống không trừ tiền; thiếu tiền báo rõ.
+- [x] Gallery toàn màn hình `#taqXtdModal`: lướt ngang snap, nút ‹ ›, đếm `1 / N`, `Đóng ✕`; đóng ra đúng hộp xác nhận + đúng tiểu nhị.
+- [x] Xưởng video (HTML + generator khớp từng ký tự): nút `📜 N` trên từng ảnh tiểu nhị của 4 món đặc biệt; khung úp nhiều tranh, tên `xtd_<base>_<NN>`, lưu `docs/assets/klo/xuan-thu-do/` **không qua rembg**.
+- [x] Manifest `docs/assets/klo/taq-xuan-thu-do.json` (key = tên file tiểu nhị), lưu 1 lần, message có `[skip tach-nen]`; tick + xoá hàng loạt; xoá PNG tiểu nhị thì confirm cảnh báo, **không** xoá tranh.
+- [x] `tools/kiem_taq_xtd_playwright.py`: 2 cỡ 390×844 + 1280×800 — 10 LT/0 LT, album trống, thiếu tiền, gallery 1/N, úp/xoá theo tiểu nhị, 0 pageerror.
+- [x] Ảnh kiểm chứng `tai-lieu/kiem-chung-klo/xuan-thu-do-*.jpg` (8 ảnh).
+- [x] Test: Engine **360/0**; API **762/0**.
+- [x] Push `main` (`[skip tach-nen]`) — CI + Pages xanh (xem báo cáo trong `HOP-THU-AI.md`).
+
+## 🔜 CHỜ SẾP — nạp tranh Xuân Thu Đồ đầu tiên
+- [ ] 4 món đặc biệt hiện **chưa có ảnh tiểu nhị** trong kho (`goi_ngo_sen`/`pho_ga`/`ruou_bau_da`/`nem_cong` = 0 ảnh) nên chưa có nút `📜` nào trong Xưởng. Cần úp ảnh tiểu nhị cho 4 món (đường cũ) rồi mới úp tranh Xuân Thu Đồ cho từng cô.
+
 ## ✅ XONG 2026-12-29 — Xưởng video: tự căn khung 3:4 + meta zoom cho mọi ảnh úp về sau
 - [x] `taq_anh_meta.py`: `chuan_bo_cuc()` dùng chung (alpha bbox >24 → canvas `900×1200`, đỉnh đầu 5%, đáy 1.5%, giữ alpha), `do_bo_cuc()` để đo, `tinh_meta()` ghi thêm `w_ratio`.
 - [x] `tach_nen_taq.py`: `can_ti_le_3_4()` gọi `TAQ_META.chuan_bo_cuc()` + feather, log `cao/lề trên`, cuối vẫn `TAQ_META.ghi_meta(out_dir)`; workflow đã commit kèm manifest.
