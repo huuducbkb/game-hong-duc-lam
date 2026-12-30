@@ -92,6 +92,20 @@ th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;
 .taq-wm-btns{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
 .taq-wm-tt{font-size:10.5px;margin-top:7px;line-height:1.4}
 .taq-wm-tt[hidden]{display:none}
+.taq-wm-lup{margin-top:9px;border:1px solid #3c5c72;border-radius:9px;background:#0c1620;padding:6px}
+.taq-wm-lup[hidden]{display:none}
+.taq-wm-lup-head{font-size:10px;color:#9fd8ff;margin-bottom:5px;line-height:1.4}
+.taq-wm-lup-chon{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.taq-wm-lup-chon button{border:1px solid #3c5c72;background:#10202c;color:#bde3ff;border-radius:7px;padding:4px 7px;font-size:10px;font-family:inherit;cursor:pointer}
+.taq-wm-lup-chon button.chon{border-color:#ffd98a;color:#ffd98a;background:#22180c}
+.taq-wm-chon button.chon{border-color:#ffd98a;color:#ffd98a;background:#22180c}
+.taq-wm-lup-khung{position:relative;line-height:0;touch-action:none}
+.taq-wm-lup-khung canvas{display:block;width:100%;height:190px;cursor:crosshair;touch-action:none;border-radius:6px;background:#000}
+.taq-wm-sosanh{display:flex;gap:8px;margin-top:9px}
+.taq-wm-sosanh[hidden]{display:none}
+.taq-wm-sosanh figure{margin:0;flex:1 1 0;min-width:0}
+.taq-wm-sosanh figcaption{font-size:9.5px;color:#b9a8b7;margin-bottom:3px}
+.taq-wm-sosanh img{width:100%;border-radius:6px;display:block;background:#000}
 .taq-xtd-thumbs{display:flex;flex-wrap:wrap;gap:5px}
 .taq-xtd-thumb{width:52px;height:69px}
 .taq-xtd-tt{margin-top:5px;font-size:10.5px;line-height:1.4;color:#ffcf8a}
@@ -3906,46 +3920,138 @@ function taqXlVaHop(ctx,x,y,bw,bh){
   taqXlLamMemHop(ctx,x-bw*0.06,y-bh*0.4,bw*1.12,bh*1.8,5);
   return true;
 }
-// Xoá chữ/logo trong một hộp: chỉ thay các điểm "chữ sáng", lấy màu từ điểm sạch gần nhất
-// (giữ nguyên nét vẽ phía sau). Nếu hộp có quá nhiều điểm sáng (không phải watermark) → trả false.
+/* eslint-disable */
+// Co mặt nạ nhị phân (hình vuông, tách 2 bước ngang-dọc cho rẻ).
+function taqXlCoNhiPhan(a,W,H,r){
+  const t=new Uint8Array(W*H), o=new Uint8Array(W*H);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    let v=1;
+    for(let k=-r;k<=r;k++){ const nx=x+k; if(nx<0||nx>=W||!a[y*W+nx]){ v=0; break; } }
+    t[y*W+x]=v;
+  }
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    let v=1;
+    for(let k=-r;k<=r;k++){ const ny=y+k; if(ny<0||ny>=H||!t[ny*W+x]){ v=0; break; } }
+    o[y*W+x]=v;
+  }
+  return o;
+}
+// Nền ước lượng "bền với chữ": trung vị theo từng cột và từng hàng (chữ chỉ chiếm một dải
+// nên trung vị vẫn là màu nền), lấy trung bình hai hướng.
+function taqXlNenHop(d,W,H){
+  const trung=m=>{ m.sort((a,b)=>a-b); return m[m.length>>1]; };
+  const cot=new Float32Array(W*3), hang=new Float32Array(H*3);
+  for(let x=0;x<W;x++){
+    const a=[],b=[],c=[];
+    for(let y=0;y<H;y++){ const i=(y*W+x)*4; a.push(d[i]); b.push(d[i+1]); c.push(d[i+2]); }
+    cot[x*3]=trung(a); cot[x*3+1]=trung(b); cot[x*3+2]=trung(c);
+  }
+  for(let y=0;y<H;y++){
+    const a=[],b=[],c=[];
+    for(let x=0;x<W;x++){ const i=(y*W+x)*4; a.push(d[i]); b.push(d[i+1]); c.push(d[i+2]); }
+    hang[y*3]=trung(a); hang[y*3+1]=trung(b); hang[y*3+2]=trung(c);
+  }
+  const ra=new Float32Array(W*H*3);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const p=(y*W+x)*3;
+    ra[p]=(cot[x*3]+hang[y*3])/2;
+    ra[p+1]=(cot[x*3+1]+hang[y*3+1])/2;
+    ra[p+2]=(cot[x*3+2]+hang[y*3+2])/2;
+  }
+  return ra;
+}
+// Nhỏ nhất trong ô 5×5 (tách 2 bước ngang-dọc) — để biết "điểm này có phải đỉnh sáng lồi lên".
+function taqXlNhoNhat(d,W,H){
+  const n=W*H, lum=new Float32Array(n), t=new Float32Array(n), o=new Float32Array(n);
+  for(let p=0;p<n;p++){ const i=p*4; lum[p]=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2]; }
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    let m=lum[y*W+x];
+    for(let k=-2;k<=2;k++){ const nx=x+k; if(nx>=0&&nx<W){ const v=lum[y*W+nx]; if(v<m)m=v; } }
+    t[y*W+x]=m;
+  }
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    let m=t[y*W+x];
+    for(let k=-2;k<=2;k++){ const ny=y+k; if(ny>=0&&ny<H){ const v=t[ny*W+x]; if(v<m)m=v; } }
+    o[y*W+x]=m;
+  }
+  return o;
+}
+// Xoá chữ/logo trong một hộp: chỉ thay điểm "chữ" (nét mảnh sáng/màu khác nền cục bộ),
+// lấy màu của điểm sạch gần nhất nên nét vẽ phía sau vẫn còn. Hộp toàn mảng sáng (da, tất,
+// đèn, cửa sổ) thì trả false để nơi gọi vá gương.
 function taqXlXoaChu(ctx,x0,y0,bw,bh){
-  const W0=ctx.canvas.width, H0=ctx.canvas.height;
+  const W0=ctx.canvas.width,H0=ctx.canvas.height;
   x0=Math.max(0,Math.round(x0)); y0=Math.max(0,Math.round(y0));
   bw=Math.min(Math.round(bw),W0-x0); bh=Math.min(Math.round(bh),H0-y0);
   if(bw<3||bh<3) return false;
-  const vien=Math.max(6,Math.round(Math.min(bw,bh)*0.3));
-  const X=Math.max(0,x0-vien), Y=Math.max(0,y0-vien);
-  const W=Math.min(W0-X,bw+vien*2), H=Math.min(H0-Y,bh+vien*2);
-  const id=ctx.getImageData(X,Y,W,H), d=id.data;
-  // nền ước lượng = ảnh thu nhỏ 1/40 (chữ mảnh biến mất), lấy mẫu gần nhất
-  const sw=Math.max(2,Math.round(W/40)), sh=Math.max(2,Math.round(H/40));
-  const nho=document.createElement('canvas'); nho.width=sw; nho.height=sh;
-  const nc=nho.getContext('2d',{willReadFrequently:true});
-  nc.drawImage(ctx.canvas,X,Y,W,H,0,0,sw,sh);
-  const bd=nc.getImageData(0,0,sw,sh).data;
-  const co=new Uint8Array(W*H);
+  const vien=Math.max(4,Math.round(Math.min(bw,bh)*0.35));
+  const X=Math.max(0,x0-vien),Y=Math.max(0,y0-vien);
+  const W=Math.min(W0-X,bw+vien*2),H=Math.min(H0-Y,bh+vien*2);
+  if(W*H>1500000) return false;
+  const d=ctx.getImageData(X,Y,W,H).data;
+  const nen=taqXlNenHop(d,W,H);
+  const nhoNhat=taqXlNhoNhat(d,W,H);
+  const nghi=new Uint8Array(W*H);
   let dem=0;
-  for(let y=0;y<H;y++){
-    const jy=Math.min(sh-1,(y*sh/H)|0)*sw;
-    for(let x=0;x<W;x++){
-      const i=(y*W+x)*4, j=(jy+Math.min(sw-1,(x*sw/W)|0))*4;
-      const r=d[i],g=d[i+1],b=d[i+2];
-      const lum=0.299*r+0.587*g+0.114*b;
-      const tram=Math.max(r,g,b)-Math.min(r,g,b);
-      const lech=Math.max(Math.abs(r-bd[j]),Math.abs(g-bd[j+1]),Math.abs(b-bd[j+2]));
-      if(lech>40 || (lum>190 && tram<40)){ co[y*W+x]=1; dem++; }
-    }
+  for(let p=0;p<W*H;p++){
+    const i=p*4;
+    const r0=d[i],g0=d[i+1],b0=d[i+2];
+    const lum=0.299*r0+0.587*g0+0.114*b0;
+    const k=p*3;
+    const lumN=0.299*nen[k]+0.587*nen[k+1]+0.114*nen[k+2];
+    const lech=Math.max(Math.abs(r0-nen[k]),Math.abs(g0-nen[k+1]),Math.abs(b0-nen[k+2]));
+    // nét sáng lồi lên khỏi nền cục bộ (chữ trắng) HOẶC khác màu rõ rệt (logo màu)
+    if((lum-lumN>6 && lum-nhoNhat[p]>9) || (lech>26 && lum-nhoNhat[p]>6)){ nghi[p]=1; dem++; }
   }
-  if(dem<12 || dem>W*H*0.45) return false;
-  // nở 2 px cho ăn hết viền mờ của chữ
-  const no=new Uint8Array(co);
+  if(dem<12 || dem>W*H*0.55) return false;
+  // bỏ điểm lẻ (nhiễu) rồi nở 2 px cho ăn hết viền mờ của chữ
+  const gon=new Uint8Array(W*H);
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-    if(!co[y*W+x]) continue;
-    for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){
-      const ny=y+dy, nx=x+dx;
+    const p=y*W+x;
+    if(!nghi[p]) continue;
+    let ke=0;
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+      if(!dx&&!dy) continue;
+      const ny=y+dy,nx=x+dx;
+      if(ny<0||ny>=H||nx<0||nx>=W) continue;
+      if(nghi[ny*W+nx]) ke++;
+    }
+    if(ke>=2) gon[p]=1;
+  }
+  // Bỏ lõi của mảng DÀY (khung cửa, mảng da, tất, đèn) — chỉ giữ nét mảnh như chữ.
+  const loi=taqXlCoNhiPhan(gon,W,H,3);
+  for(let p=0;p<gon.length;p++) if(loi[p]) gon[p]=0;
+  // Bỏ cụm QUÁ TO (một mảng liền khối) — chữ luôn tách thành nhiều cụm nhỏ.
+  const da=new Uint8Array(W*H);
+  for(let py=0;py<H;py++)for(let px=0;px<W;px++){
+    const p0=py*W+px;
+    if(!gon[p0]||da[p0]) continue;
+    const ngan=[p0], cum=[p0];
+    da[p0]=1;
+    while(ngan.length){
+      const q=ngan.pop(), qy=(q/W)|0, qx=q-qy*W;
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+        const ny=qy+dy,nx=qx+dx;
+        if(ny<0||ny>=H||nx<0||nx>=W) continue;
+        const np=ny*W+nx;
+        if(gon[np]&&!da[np]){ da[np]=1; ngan.push(np); cum.push(np); }
+      }
+    }
+    if(cum.length>W*H*0.15) for(const q of cum) gon[q]=0;
+  }
+  let conLai=0;
+  for(let p=0;p<gon.length;p++) if(gon[p]) conLai++;
+  if(conLai<12) return false;
+  const no=new Uint8Array(gon);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    if(!gon[y*W+x]) continue;
+    for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){
+      const ny=y+dy,nx=x+dx;
       if(ny>=0&&ny<H&&nx>=0&&nx<W) no[ny*W+nx]=1;
     }
   }
+  // Lấy màu của điểm sạch gần nhất cho từng điểm bị che, rồi làm mượt vài vòng trong mặt nạ
+  // (chữ biến mất, nền/nét vẽ quanh đó liền mạch, không để lại vệt chữ).
   const ra=new Uint8ClampedArray(d);
   const huong=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){
@@ -3953,7 +4059,7 @@ function taqXlXoaChu(ctx,x0,y0,bw,bh){
     if(!no[p]) continue;
     let sr=0,sg=0,sb=0,n=0;
     for(const [dx,dy] of huong){
-      for(let t=2;t<=26;t++){
+      for(let t=2;t<=30;t++){
         const nx=x+dx*t, ny=y+dy*t;
         if(nx<0||nx>=W||ny<0||ny>=H) break;
         const q=ny*W+nx;
@@ -3967,98 +4073,22 @@ function taqXlXoaChu(ctx,x0,y0,bw,bh){
     const i=p*4;
     ra[i]=sr/n; ra[i+1]=sg/n; ra[i+2]=sb/n;
   }
-  ctx.putImageData(new ImageData(ra,W,H),X,Y);
-  // làm mượt nhẹ đúng chỗ đã vá (giấu vệt chữ còn sót)
-  const mem=document.createElement('canvas');
-  mem.width=Math.max(1,Math.round(W/2)); mem.height=Math.max(1,Math.round(H/2));
-  mem.getContext('2d').drawImage(ctx.canvas,X,Y,W,H,0,0,mem.width,mem.height);
-  const lop=document.createElement('canvas'); lop.width=W; lop.height=H;
-  const lc=lop.getContext('2d');
-  lc.drawImage(mem,0,0,W,H);
-  const mat=lc.createImageData(W,H);
-  for(let p=0;p<no.length;p++) if(no[p]) mat.data[p*4+3]=255;
-  const matCv=document.createElement('canvas'); matCv.width=W; matCv.height=H;
-  matCv.getContext('2d').putImageData(mat,0,0);
-  lc.globalCompositeOperation='destination-in';
-  lc.drawImage(matCv,0,0);
-  ctx.drawImage(lop,X,Y);
-  return true;
-}
-// Dò vết watermark: chữ/logo sáng (hoặc gần trung tính) nằm sát 4 cạnh, khác nền quanh nó.
-function taqXlTimVet(ctx,w,h){
-  const TW=Math.min(1200,w), ti=TW/w, TH=Math.max(8,Math.round(h*ti));
-  const nho=document.createElement('canvas'); nho.width=TW; nho.height=TH;
-  const nc=nho.getContext('2d',{willReadFrequently:true});
-  nc.imageSmoothingEnabled=true; nc.imageSmoothingQuality='high';
-  nc.drawImage(ctx.canvas,0,0,TW,TH);
-  let d;
-  try{ d=nc.getImageData(0,0,TW,TH).data; }catch(e){ return []; }
-  // nền ước lượng = ảnh thu nhỏ 8 lần (trung bình vùng), phóng lại bằng lấy mẫu gần nhất
-  const bw2=Math.max(2,Math.round(TW/12)), bh2=Math.max(2,Math.round(TH/12));
-  const bl=document.createElement('canvas'); bl.width=bw2; bl.height=bh2;
-  const bc=bl.getContext('2d',{willReadFrequently:true});
-  bc.imageSmoothingEnabled=true; bc.imageSmoothingQuality='high';
-  bc.drawImage(ctx.canvas,0,0,bw2,bh2);
-  const bd=bc.getImageData(0,0,bw2,bh2).data;
-  const nghi=new Uint8Array(TW*TH);
-  const mx2=TW*0.13, my2=TH*0.12;
-  for(let y=0;y<TH;y++){
-    const jy=Math.min(bh2-1,(y*bh2/TH)|0)*bw2;
-    const mepY=(y<my2)||(y>TH-my2);
-    for(let x=0;x<TW;x++){
-      if(!mepY && x>=mx2 && x<=TW-mx2) continue;
-      const i=(y*TW+x)*4, j=(jy+Math.min(bw2-1,(x*bw2/TW)|0))*4;
-      const r=d[i],g=d[i+1],b=d[i+2];
-      const lum=0.299*r+0.587*g+0.114*b;
-      const lech=Math.max(Math.abs(r-bd[j]),Math.abs(g-bd[j+1]),Math.abs(b-bd[j+2]));
-      const tram=Math.max(r,g,b)-Math.min(r,g,b);
-      if(lech>55 && lum>200 && tram<32) nghi[y*TW+x]=1;
-    }
-  }
-  // gom cụm 8 hướng
-  const da=new Uint8Array(TW*TH), ngan=[], hop=[];
-  for(let y0=0;y0<TH;y0++)for(let x0=0;x0<TW;x0++){
-    const p0=y0*TW+x0;
-    if(!nghi[p0] || da[p0]) continue;
-    let x1=x0,y1=y0,x2=x0,y2=y0,dem=0;
-    ngan.length=0; ngan.push(p0); da[p0]=1;
-    while(ngan.length){
-      const q=ngan.pop(), qy=(q/TW)|0, qx=q-qy*TW;
-      dem++;
-      if(qx<x1)x1=qx; if(qx>x2)x2=qx; if(qy<y1)y1=qy; if(qy>y2)y2=qy;
-      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
-        const ny=qy+dy, nx=qx+dx;
-        if(ny<0||ny>=TH||nx<0||nx>=TW) continue;
-        const np=ny*TW+nx;
-        if(nghi[np] && !da[np]){ da[np]=1; ngan.push(np); }
+  const vong=Math.max(6,Math.min(40,Math.round(600000/(W*H))));
+  for(let v=0;v<vong;v++){
+    for(let y=1;y<H-1;y++){
+      const hang=y*W;
+      for(let x=1;x<W-1;x++){
+        const p=hang+x;
+        if(!no[p]) continue;
+        const i=p*4, a1=(p-1)*4, a2=(p+1)*4, a3=(p-W)*4, a4=(p+W)*4;
+        ra[i]=(ra[a1]+ra[a2]+ra[a3]+ra[a4])/4;
+        ra[i+1]=(ra[a1+1]+ra[a2+1]+ra[a3+1]+ra[a4+1])/4;
+        ra[i+2]=(ra[a1+2]+ra[a2+2]+ra[a3+2]+ra[a4+2])/4;
       }
     }
-    const bw=x2-x1+1, bh=y2-y1+1;
-    if(dem<8 || bw<2 || bh<2) continue;
-    if(bw>TW*0.45 || bh>TH*0.06) continue;
-    hop.push({x:x1,y:y1,w:bw,h:bh,dem:dem});
   }
-  // gộp hộp chồng/gần nhau rồi nới ra một chút cho ăn hết viền mờ
-  const gop=[];
-  const noi=Math.max(4,Math.round(TW*0.008));
-  hop.sort((a,b)=>b.dem-a.dem).forEach(a=>{
-    const hit=gop.find(b=>!(a.x> b.x+b.w+noi || a.x+a.w+noi< b.x || a.y> b.y+b.h+noi || a.y+a.h+noi< b.y));
-    if(hit){
-      const x1=Math.min(hit.x,a.x), y1=Math.min(hit.y,a.y);
-      const x2=Math.max(hit.x+hit.w,a.x+a.w), y2=Math.max(hit.y+hit.h,a.y+a.h);
-      hit.x=x1; hit.y=y1; hit.w=x2-x1; hit.h=y2-y1;
-    } else gop.push({x:a.x,y:a.y,w:a.w,h:a.h});
-  });
-  const pad=Math.max(3,Math.round(TW*0.012));
-  const ra=gop.filter(b=>b.w*b.h<=TW*TH*0.02 && b.w<=TW*0.45 && b.h<=TH*0.08).slice(0,4).map(b=>{
-    const x=Math.max(0,b.x-pad), y=Math.max(0,b.y-pad);
-    return {
-      x:Math.round(x/ti), y:Math.round(y/ti),
-      w:Math.round(Math.min(TW-x,b.w+pad*2)/ti),
-      h:Math.round(Math.min(TH-y,b.h+pad*2)/ti)
-    };
-  });
-  return ra.filter(b=>b.w>3 && b.h>3);
+  ctx.putImageData(new ImageData(ra,W,H),X,Y);
+  return true;
 }
 function taqXlLamNet(ctx,w,h,luong){
   const a=Math.max(0,Math.min(1.5,Number(luong)||0));
@@ -4130,19 +4160,24 @@ async function taqXtdXuLyLai(btn){
     btn.dataset.dangChay=''; btn.textContent='✨';
   }
 }
-const TAQ_WM={ten:'',anh:'',hop:[],keo:null};
+const TAQ_WM={ten:'',anh:'',hop:[],keo:null,goc:null,cach:[]};
+const TAQ_WM_LUP={mo:false,goc:'tl',muc:6,khung:null};
+const TAQ_WM_LUP_MUC=[4,6,10];
 function taqWmMo(ten,anh){
   const m=document.getElementById('taqWmModal');
   if(!m) return;
   TAQ_WM.ten=ten||''; TAQ_WM.anh=anh||''; TAQ_WM.hop=[]; TAQ_WM.keo=null;
+  TAQ_WM.goc=null; TAQ_WM.cach=[];
   m.hidden=false;
   const elTen=m.querySelector('[data-taq-wm-ten]');
   if(elTen) elTen.textContent=anh||'';
   const tt=m.querySelector('[data-taq-wm-tt]');
   if(tt){ tt.hidden=true; tt.innerHTML=''; }
+  const ss=m.querySelector('[data-taq-wm-sosanh]');
+  if(ss) ss.hidden=true;
   const img=m.querySelector('[data-taq-wm-anh]');
   if(!img) return;
-  img.onload=()=>taqWmVe();
+  img.onload=()=>{ taqWmVe(); taqWmLupVe(); };
   img.src='../assets/klo/xuan-thu-do/'+encodeURIComponent(TAQ_WM.anh)+'?v='+Date.now();
   taqWmNoiKeo();
   taqWmCapNhatNut();
@@ -4170,26 +4205,79 @@ function taqWmPreset(kieu){
   if(!b) return;
   TAQ_WM.hop.push({x:b[0],y:b[1],w:b[2],h:b[3]});
   taqWmVe(); taqWmCapNhatNut();
-  taqWmTt('Đã thêm khung — kéo lại nếu cần cho khít, rồi bấm <b>Xoá vùng</b>.');
+  taqWmTt('Đã thêm khung — kéo lại cho khít (bấm <b>🔎 Xem gần</b> nếu chữ nhỏ), rồi bấm <b>Xoá vùng</b>.');
 }
-async function taqWmTim(){
+// "Xem gần": phóng to 1 góc ảnh để khoanh bằng ngón tay cho khít.
+function taqWmLupKhung(){
   const m=document.getElementById('taqWmModal');
-  if(!m) return;
+  if(!m) return null;
+  const img=m.querySelector('[data-taq-wm-anh]'), cv=m.querySelector('[data-taq-wm-lup-cv]');
+  if(!img||!cv||!img.naturalWidth) return null;
+  const natW=img.naturalWidth, natH=img.naturalHeight;
+  const rc=cv.getBoundingClientRect();
+  const rongCss=rc.width, caoCss=rc.height;
+  if(!rongCss||!caoCss) return null;
+  const hien=img.getBoundingClientRect().width||rongCss;
+  const tiLe=natW/Math.max(1,hien);
+  const sw=Math.min(natW,(rongCss/TAQ_WM_LUP.muc)*tiLe);
+  const sh=Math.min(natH,sw*caoCss/Math.max(1,rongCss));
+  const g=TAQ_WM_LUP.goc;
+  const sx=(g==='tr'||g==='dr')?Math.max(0,natW-sw):0;
+  const sy=(g==='dl'||g==='dr')?Math.max(0,natH-sh):0;
+  return {natW:natW,natH:natH,sw:sw,sh:sh,sx:sx,sy:sy,cv:cv};
+}
+function taqWmLupVe(){
+  const v=taqWmLupKhung();
+  TAQ_WM_LUP.khung=v;
+  const m=document.getElementById('taqWmModal');
+  const lup=m&&m.querySelector('[data-taq-wm-lup]');
+  if(!lup||lup.hidden||!v) return;
   const img=m.querySelector('[data-taq-wm-anh]');
-  if(!img || !img.naturalWidth) return;
-  taqWmTt('Đang dò…');
-  await new Promise(r=>setTimeout(r,20));
-  const cv=document.createElement('canvas');
-  cv.width=img.naturalWidth; cv.height=img.naturalHeight;
-  const ctx=cv.getContext('2d',{willReadFrequently:true});
-  ctx.drawImage(img,0,0);
-  const hop=taqXlTimVet(ctx,cv.width,cv.height);
-  if(!hop.length){ taqWmTt('Không thấy gợi ý nào — kéo khung tay hoặc bấm một nút góc.'); return; }
-  hop.forEach(b=>TAQ_WM.hop.push({
-    x:b.x/cv.width, y:b.y/cv.height, w:b.w/cv.width, h:b.h/cv.height
-  }));
-  taqWmVe(); taqWmCapNhatNut();
-  taqWmTt('Gợi ý '+hop.length+' chỗ — xem khung vàng, bỏ khung nào không phải rồi bấm <b>Xoá vùng</b>.');
+  const cv=v.cv, rc=cv.getBoundingClientRect();
+  const cw=Math.max(2,Math.round(rc.width*2)), ch=Math.max(2,Math.round(rc.height*2));
+  if(cv.width!==cw) cv.width=cw;
+  if(cv.height!==ch) cv.height=ch;
+  const c=cv.getContext('2d');
+  c.clearRect(0,0,cw,ch);
+  c.imageSmoothingEnabled=false;
+  c.drawImage(img,v.sx,v.sy,v.sw,v.sh,0,0,cw,ch);
+  c.lineWidth=2; c.setLineDash([6,4]); c.strokeStyle='#ffd98a'; c.fillStyle='rgba(255,217,138,.16)';
+  const ve=b=>{
+    const x=(b.x*v.natW-v.sx)/v.sw*cw, y=(b.y*v.natH-v.sy)/v.sh*ch;
+    const w=b.w*v.natW/v.sw*cw, h=b.h*v.natH/v.sh*ch;
+    c.fillRect(x,y,w,h); c.strokeRect(x,y,w,h);
+  };
+  TAQ_WM.hop.forEach(ve);
+  if(TAQ_WM.keo) ve(TAQ_WM.keo);
+}
+function taqWmLupBat(){
+  const m=document.getElementById('taqWmModal');
+  const lup=m&&m.querySelector('[data-taq-wm-lup]');
+  if(!lup) return;
+  TAQ_WM_LUP.mo=!TAQ_WM_LUP.mo;
+  lup.hidden=!TAQ_WM_LUP.mo;
+  const b=m.querySelector('[data-taq-wm-lup-nut]');
+  if(b) b.classList.toggle('chon',TAQ_WM_LUP.mo);
+  if(TAQ_WM_LUP.mo){
+    taqWmNoiKeo(); taqWmLupVe();
+    if(lup.scrollIntoView) try{ lup.scrollIntoView({block:'nearest'}); }catch(e){}
+  }
+}
+function taqWmLupGoc(g){
+  TAQ_WM_LUP.goc=g;
+  const m=document.getElementById('taqWmModal');
+  if(m) Array.prototype.forEach.call(m.querySelectorAll('[data-taq-wm-lup-goc]'),b=>{
+    b.classList.toggle('chon',b.getAttribute('data-taq-wm-lup-goc')===g);
+  });
+  taqWmLupVe();
+}
+function taqWmLupMuc(){
+  const i=TAQ_WM_LUP_MUC.indexOf(TAQ_WM_LUP.muc);
+  TAQ_WM_LUP.muc=TAQ_WM_LUP_MUC[(i+1)%TAQ_WM_LUP_MUC.length];
+  const m=document.getElementById('taqWmModal');
+  const b=m&&m.querySelector('[data-taq-wm-lup-muc]');
+  if(b) b.textContent='🔎 '+TAQ_WM_LUP.muc+'×';
+  taqWmLupVe();
 }
 function taqWmTt(html){
   const m=document.getElementById('taqWmModal');
@@ -4198,14 +4286,17 @@ function taqWmTt(html){
 }
 function taqWmCapNhatNut(){
   const m=document.getElementById('taqWmModal');
-  const b=m && m.querySelector('[data-taq-wm-xoa]');
+  if(!m) return;
+  const b=m.querySelector('[data-taq-wm-xoa]');
   if(b){ b.disabled=!TAQ_WM.hop.length; b.textContent=TAQ_WM.hop.length?'Xoá '+TAQ_WM.hop.length+' vùng':'Xoá vùng'; }
+  const u=m.querySelector('[data-taq-wm-hoantac]');
+  if(u) u.hidden=!TAQ_WM.goc;
 }
 function taqWmVe(){
   const m=document.getElementById('taqWmModal');
   if(!m) return;
   const img=m.querySelector('[data-taq-wm-anh]'), cv=m.querySelector('[data-taq-wm-vung]');
-  if(!img||!cv||!img.clientWidth||!img.clientHeight) return;
+  if(!img||!cv||!img.clientWidth||!img.clientHeight){ taqWmLupVe(); return; }
   cv.width=img.clientWidth; cv.height=img.clientHeight;
   const c=cv.getContext('2d');
   c.clearRect(0,0,cv.width,cv.height);
@@ -4217,27 +4308,23 @@ function taqWmVe(){
   };
   TAQ_WM.hop.forEach(ve);
   if(TAQ_WM.keo) ve(TAQ_WM.keo);
+  taqWmLupVe();
 }
-function taqWmNoiKeo(){
-  const m=document.getElementById('taqWmModal');
-  const cv=m && m.querySelector('[data-taq-wm-vung]');
-  if(!cv || cv.dataset.daNoi) return;
+function taqWmGanKeo(cv,toa){
+  if(!cv||cv.dataset.daNoi) return;
   cv.dataset.daNoi='1';
-  const toa=(ev)=>{
-    const r=cv.getBoundingClientRect();
-    const x=Math.min(1,Math.max(0,(ev.clientX-r.left)/Math.max(1,r.width)));
-    const y=Math.min(1,Math.max(0,(ev.clientY-r.top)/Math.max(1,r.height)));
-    return {x:x,y:y};
-  };
   cv.addEventListener('pointerdown',ev=>{
     ev.preventDefault();
     const a=toa(ev);
+    if(!a) return;
     TAQ_WM.keo={x0:a.x,y0:a.y,x:a.x,y:a.y,w:0,h:0};
     if(cv.setPointerCapture) try{ cv.setPointerCapture(ev.pointerId); }catch(e){}
   });
   cv.addEventListener('pointermove',ev=>{
     if(!TAQ_WM.keo) return;
-    const a=toa(ev), k=TAQ_WM.keo;
+    const a=toa(ev);
+    if(!a) return;
+    const k=TAQ_WM.keo;
     k.x=Math.min(k.x0,a.x); k.y=Math.min(k.y0,a.y);
     k.w=Math.abs(a.x-k.x0); k.h=Math.abs(a.y-k.y0);
     taqWmVe();
@@ -4245,12 +4332,83 @@ function taqWmNoiKeo(){
   const xong=()=>{
     const k=TAQ_WM.keo;
     TAQ_WM.keo=null;
-    if(k && k.w>0.004 && k.h>0.004) TAQ_WM.hop.push({x:k.x,y:k.y,w:k.w,h:k.h});
+    if(k && k.w>0.002 && k.h>0.002) TAQ_WM.hop.push({x:k.x,y:k.y,w:k.w,h:k.h});
     taqWmVe(); taqWmCapNhatNut();
   };
   cv.addEventListener('pointerup',xong);
   cv.addEventListener('pointercancel',xong);
-  window.addEventListener('resize',()=>{ if(!document.getElementById('taqWmModal').hidden) taqWmVe(); });
+  // nhả tay ra ngoài khung vẫn phải chốt khung (iPhone hay trượt ngón ra ngoài)
+  window.addEventListener('pointerup',xong);
+}
+function taqWmNoiKeo(){
+  const m=document.getElementById('taqWmModal');
+  if(!m) return;
+  const cv=m.querySelector('[data-taq-wm-vung]');
+  if(cv) taqWmGanKeo(cv,ev=>{
+    const r=cv.getBoundingClientRect();
+    return {
+      x:Math.min(1,Math.max(0,(ev.clientX-r.left)/Math.max(1,r.width))),
+      y:Math.min(1,Math.max(0,(ev.clientY-r.top)/Math.max(1,r.height)))
+    };
+  });
+  const lc=m.querySelector('[data-taq-wm-lup-cv]');
+  if(lc) taqWmGanKeo(lc,ev=>{
+    const v=TAQ_WM_LUP.khung;
+    if(!v) return null;
+    const r=lc.getBoundingClientRect();
+    const fx=(ev.clientX-r.left)/Math.max(1,r.width), fy=(ev.clientY-r.top)/Math.max(1,r.height);
+    return {
+      x:Math.min(1,Math.max(0,(v.sx+fx*v.sw)/v.natW)),
+      y:Math.min(1,Math.max(0,(v.sy+fy*v.sh)/v.natH))
+    };
+  });
+  if(!TAQ_WM.daNoiResize){
+    TAQ_WM.daNoiResize=1;
+    window.addEventListener('resize',()=>{
+      const mm=document.getElementById('taqWmModal');
+      if(mm && !mm.hidden){ taqWmVe(); taqWmLupVe(); }
+    });
+  }
+}
+function taqWmBlobB64(blob){
+  return new Promise((ok,loi)=>{
+    const fr=new FileReader();
+    fr.onload=()=>ok(String(fr.result).split(',')[1]||'');
+    fr.onerror=()=>loi(new Error('không đọc được ảnh'));
+    fr.readAsDataURL(blob);
+  });
+}
+function taqWmB64Blob(b64,mime){
+  const s=atob(b64), u=new Uint8Array(s.length);
+  for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i);
+  return new Blob([u],{type:mime||'application/octet-stream'});
+}
+function taqWmHopGop(hop){
+  let x1=1e9,y1=1e9,x2=-1,y2=-1;
+  hop.forEach(b=>{
+    x1=Math.min(x1,b.x); y1=Math.min(y1,b.y);
+    x2=Math.max(x2,b.x+b.w); y2=Math.max(y2,b.y+b.h);
+  });
+  const pad=6;
+  const x=Math.max(0,x1-pad), y=Math.max(0,y1-pad);
+  return {x:x,y:y,w:Math.max(1,x2-x),h:Math.max(1,y2-y)};
+}
+function taqWmCatAnh(cv,b){
+  const c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(b.w)); c.height=Math.max(1,Math.round(b.h));
+  c.getContext('2d').drawImage(cv,b.x,b.y,b.w,b.h,0,0,c.width,c.height);
+  return c.toDataURL('image/png');
+}
+function taqWmSS(truoc,sau,hop){
+  const m=document.getElementById('taqWmModal');
+  const ss=m&&m.querySelector('[data-taq-wm-sosanh]');
+  if(!ss) return;
+  const a=ss.querySelector('[data-taq-wm-truoc]'), b=ss.querySelector('[data-taq-wm-sau]');
+  if(a) a.src=truoc;
+  if(b) b.src=sau;
+  const t=ss.querySelector('[data-taq-wm-sosanh-ten]');
+  if(t) t.textContent='vùng '+Math.round(hop.w)+'×'+Math.round(hop.h)+' px';
+  ss.hidden=false;
 }
 async function taqWmXoa(){
   const m=document.getElementById('taqWmModal');
@@ -4266,29 +4424,78 @@ async function taqWmXoa(){
   try{
     const r=await fetch('../assets/klo/xuan-thu-do/'+encodeURIComponent(TAQ_WM.anh)+'?t='+Date.now(),{cache:'no-store'});
     if(!r.ok) throw new Error('HTTP '+r.status);
-    const f=new File([await r.blob()],TAQ_WM.anh,{type:'image/png'});
-    const im=await taqXlAnh(f);
+    const blobGoc=await r.blob();
+    const gocB64=await taqWmBlobB64(blobGoc);
+    const im=await taqXlAnh(blobGoc);
     const w=im.naturalWidth||im.width, h=im.naturalHeight||im.height;
     const cv=document.createElement('canvas'); cv.width=w; cv.height=h;
     const ctx=cv.getContext('2d');
     ctx.drawImage(im,0,0);
-    let n=0;
+    const hopAnh=TAQ_WM.hop.map(b=>({x:b.x*w,y:b.y*h,w:b.w*w,h:b.h*h}));
+    const gop=taqWmHopGop(hopAnh);
+    const truoc=taqWmCatAnh(cv,gop);
+    let nChu=0,nGuong=0;
     TAQ_WM.hop.forEach(b=>{
       const x=b.x*w, y=b.y*h, bw=b.w*w, bh=b.h*h;
       // ưu tiên xoá đúng nét chữ (giữ nét vẽ phía sau), không được thì vá gương
-      if(!taqXlXoaChu(ctx,x,y,bw,bh) && taqXlVaHop(ctx,x,y,bw,bh)) n++;
-      else n++;
+      if(taqXlXoaChu(ctx,x,y,bw,bh)) nChu++;
+      else if(taqXlVaHop(ctx,x,y,bw,bh)) nGuong++;
     });
-    const blob=await new Promise((ok,loi)=>cv.toBlob(b=>b?ok(b):loi(new Error('xuất PNG lỗi')),'image/png'));
+    const n=nChu+nGuong;
+    if(!n) throw new Error('khung quá nhỏ — kéo lại khung rộng hơn một chút');
+    const sau=taqWmCatAnh(cv,gop);
+    const duoi=((TAQ_WM.anh.match(/\.([a-z0-9]+)$/i)||[])[1]||'png').toLowerCase();
+    const jpeg=(duoi==='jpg'||duoi==='jpeg'||duoi==='webp');
+    const blob=await new Promise((ok,loi)=>cv.toBlob(
+      b=>b?ok(b):loi(new Error('xuất ảnh lỗi')), jpeg?'image/jpeg':'image/png', 0.95));
     if(tt) tt.innerHTML='<span class="muted">Đang ghi lên GitHub…</span>';
     await kloPutGitHub(TAQ_XTD_DIR+TAQ_WM.anh,blob,
       'Xưởng video: xoá '+n+' vùng watermark tranh Xuân Thu Đồ '+taqAlbumEsc(TAQ_WM.anh)+' [skip tach-nen]');
-    if(tt) tt.innerHTML='<span class="ok">✅ Đã xoá '+n+' vùng — vẫn '+w+'×'+h+' px.</span>';
-    TAQ_WM.hop=[]; taqWmVe(); taqWmCapNhatNut();
+    TAQ_WM.goc={b64:gocB64,mime:blobGoc.type||'image/jpeg'};
+    TAQ_WM.hop=[]; TAQ_WM.keo=null;
+    const img=m.querySelector('[data-taq-wm-anh]');
+    if(img){
+      img.onload=()=>{ taqWmVe(); taqWmLupVe(); };
+      img.src='../assets/klo/xuan-thu-do/'+encodeURIComponent(TAQ_WM.anh)+'?v='+Date.now();
+    }
+    taqWmSS(truoc,sau,gop);
+    taqWmVe(); taqWmCapNhatNut();
+    if(tt) tt.innerHTML='<span class="ok">✅ Đã xoá '+n+' vùng ('+nChu+' xoá chữ, '+nGuong+' vá gương) — '
+      +'ảnh trên đã nạp lại, xem cặp Trước/Sau.</span>';
     taqXtdHien(TAQ_XTD_MA,TAQ_XTD_DANG);
     if(window.XGProg) XGProg.theoDoiWorkflow({workflow:'pages.yml', label:'Pages'});
   }catch(e){
     if(tt) tt.innerHTML='<span class="warn">⚠ '+(window.XG?XG.loi(e):(e.message||e))+'</span>';
+    taqWmCapNhatNut();
+  }
+}
+async function taqWmHoanTac(){
+  const m=document.getElementById('taqWmModal');
+  if(!m || !TAQ_WM.anh || !TAQ_WM.goc) return;
+  const tt=m.querySelector('[data-taq-wm-tt]');
+  const u=m.querySelector('[data-taq-wm-hoantac]');
+  if(u) u.disabled=true;
+  try{
+    if(tt) tt.innerHTML='<span class="muted">Đang trả ảnh về bản gốc…</span>';
+    const goi=TAQ_WM.goc;
+    const blob=taqWmB64Blob(goi.b64,goi.mime);
+    await kloPutGitHub(TAQ_XTD_DIR+TAQ_WM.anh,blob,
+      'Xưởng video: hoàn tác xoá watermark tranh Xuân Thu Đồ '+taqAlbumEsc(TAQ_WM.anh)+' [skip tach-nen]');
+    TAQ_WM.goc=null;
+    const img=m.querySelector('[data-taq-wm-anh]');
+    if(img){
+      img.onload=()=>{ taqWmVe(); taqWmLupVe(); };
+      img.src='../assets/klo/xuan-thu-do/'+encodeURIComponent(TAQ_WM.anh)+'?v='+Date.now();
+    }
+    const ss=m.querySelector('[data-taq-wm-sosanh]');
+    if(ss) ss.hidden=true;
+    if(tt) tt.innerHTML='<span class="ok">✅ Đã trả ảnh về bản gốc (trước khi xoá).</span>';
+    taqWmCapNhatNut();
+    taqXtdHien(TAQ_XTD_MA,TAQ_XTD_DANG);
+  }catch(e){
+    if(tt) tt.innerHTML='<span class="warn">⚠ '+(window.XG?XG.loi(e):(e.message||e))+'</span>';
+  }finally{
+    if(u) u.disabled=false;
     taqWmCapNhatNut();
   }
 }
@@ -4745,8 +4952,9 @@ document.addEventListener('DOMContentLoaded',khoiTaoKiemTra);
   <div class="taq-wm-hop">
     <div class="taq-wm-head"><b>🧽 Xoá vùng watermark</b> <span data-taq-wm-ten></span>
       <button type="button" class="taq-xtd-dong" onclick="taqWmDong()">✕ Đóng</button></div>
-    <div class="taq-wm-note">Kéo một khung quanh chỗ có watermark (kéo được nhiều khung). Bấm
-      <b>Xoá vùng</b> để vá — ảnh ghi đè đúng tên cũ, giữ nguyên kích thước, không ghi manifest.</div>
+    <div class="taq-wm-note">Kéo một khung quanh chỗ có watermark (kéo được nhiều khung). Chữ nhỏ quá thì bấm
+      <b>🔎 Xem gần</b> rồi kéo trong ô phóng to. Bấm <b>Xoá vùng</b> để vá — ảnh ghi đè đúng tên cũ,
+      giữ nguyên kích thước, không ghi manifest.</div>
     <div class="taq-wm-stage" data-taq-wm-stage>
       <img data-taq-wm-anh alt="">
       <canvas data-taq-wm-vung></canvas>
@@ -4757,12 +4965,28 @@ document.addEventListener('DOMContentLoaded',khoiTaoKiemTra);
       <button type="button" onclick="taqWmPreset('dl')">◣ dưới-trái</button>
       <button type="button" onclick="taqWmPreset('dr')">◢ dưới-phải</button>
       <button type="button" onclick="taqWmPreset('day')">▁ dải đáy</button>
-      <button type="button" onclick="taqWmTim()">🔍 Tìm gợi ý</button>
+      <button type="button" data-taq-wm-lup-nut onclick="taqWmLupBat()">🔎 Xem gần</button>
+    </div>
+    <div class="taq-wm-lup" data-taq-wm-lup hidden>
+      <div class="taq-wm-lup-head">🔎 <b>Xem gần</b> — bấm một góc để nhảy tới đó, rồi kéo trong ô dưới cho khít chữ.</div>
+      <div class="taq-wm-lup-chon">
+        <button type="button" data-taq-wm-lup-goc="tl" class="chon" onclick="taqWmLupGoc('tl')">↖ trên-trái</button>
+        <button type="button" data-taq-wm-lup-goc="tr" onclick="taqWmLupGoc('tr')">↗ trên-phải</button>
+        <button type="button" data-taq-wm-lup-goc="dl" onclick="taqWmLupGoc('dl')">↙ dưới-trái</button>
+        <button type="button" data-taq-wm-lup-goc="dr" onclick="taqWmLupGoc('dr')">↘ dưới-phải</button>
+        <button type="button" data-taq-wm-lup-muc onclick="taqWmLupMuc()">🔎 6×</button>
+      </div>
+      <div class="taq-wm-lup-khung"><canvas data-taq-wm-lup-cv></canvas></div>
     </div>
     <div class="taq-wm-btns">
       <button type="button" class="taq-album-btn" data-taq-wm-xoa onclick="taqWmXoa()" disabled>Xoá vùng</button>
       <button type="button" class="taq-album-btn" onclick="taqWmBoCuoi()">↶ Bỏ khung cuối</button>
       <button type="button" class="taq-album-btn" onclick="taqWmBoChon()">Bỏ hết khung</button>
+      <button type="button" class="taq-album-btn" data-taq-wm-hoantac onclick="taqWmHoanTac()" hidden>↩ Hoàn tác</button>
+    </div>
+    <div class="taq-wm-sosanh" data-taq-wm-sosanh hidden>
+      <figure><figcaption>Trước</figcaption><img data-taq-wm-truoc alt=""></figure>
+      <figure><figcaption>Sau <span data-taq-wm-sosanh-ten></span></figcaption><img data-taq-wm-sau alt=""></figure>
     </div>
     <div class="taq-wm-tt" data-taq-wm-tt hidden></div>
   </div>

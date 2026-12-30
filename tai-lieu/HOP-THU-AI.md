@@ -4,23 +4,44 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2026-12-30` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH a1d319b]`).
+> Cập nhật lần cuối: `2026-12-29` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH __HASH__]`).
 
 
-## BÁO CÁO — Xưởng video: 🧽 khoanh tay xoá watermark lệch chỗ (2026-12-30)
-**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH a9c3f28]` (báo cáo: `a1d319b`) — CI **Kiểm thử [52728106104](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52728106104) / [52740190356](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52740190356) success**, Pages **[52739831001](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52739831001) success** (trang `xuong-video` trả `200`), Tách nền **không chạy** (mọi commit đều có `[skip tach-nen]`).
+## BÁO CÁO — Xưởng video: 🧽 xoá watermark ĐÃ XOÁ ĐƯỢC THẬT (kính lúp 4 góc + trước/sau + hoàn tác) (2026-12-29)
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH __HASH__]` — CI **Kiểm thử __CI__**, Pages **__PAGES__**, Tách nền **không chạy** (mọi commit có `[skip tach-nen]`).
 
-- **Sếp báo đúng:** watermark **mỗi ảnh một chỗ** — "lovecutes.com" góc dưới-trái, "t.me/…" góc trên-trái, "MissKON.com" góc dưới-phải. Bản cũ chỉ vá dải đáy nên chỗ khác vẫn còn chữ.
-- **Đã thử cho máy tự dò rồi tự xoá — HỎNG, nên bỏ:** quét 70 tranh thật trong `docs/assets/klo/xuan-thu-do/` thì 35 ảnh có điểm sáng ở góc, phần lớn là **tất trắng, da, đèn, hoa văn**; máy khoanh cả bàn tay, cả chân váy. Vì vậy up ảnh và nút `✨` **không tự xoá vết nữa** (vẫn giữ dải đáy khi người dùng đặt > 0), up xong chỉ nhắc: *"Watermark lệch chỗ thì bấm 🧽 trên từng tranh."*
-- **Hộp `🧽` (mỗi tranh một lần):** 5 nút góc `◤ trên-trái` `◥ trên-phải` `◣ dưới-trái` `◢ dưới-phải` `▁ dải đáy`, `🔍 Tìm gợi ý` (dò chữ/logo sáng rồi **đề xuất** khung), kéo tay để khoanh khít, `↶ Bỏ khung cuối`, `Bỏ hết khung`, `Xoá vùng`. Khung vẽ bằng nét vàng đứt, thấy rõ trước khi xoá.
-- **Xoá đúng nét chữ, không phá tranh:** `taqXlXoaChu` dựng mặt nạ điểm chữ (lệch nền ước lượng từ ảnh thu nhỏ 1/40, hoặc sáng & ít màu), nở mặt nạ 2 px, mỗi điểm chữ lấy màu trung bình của điểm sạch gần nhất theo 8 hướng, rồi làm mượt đúng chỗ vá. Hộp có **> 45% điểm sáng** (nghĩa là không phải watermark) thì tự rơi về `taqXlVaHop` (vá gương) như cũ. Ảnh vẫn ra **PNG, đúng cỡ gốc**, không ghi manifest.
-- **Lỗi thật đã sửa:** hộp khoanh vùng để `z-index: 9999`, trùng thẻ tiến trình `XGProg` (cũng 9999, nằm đáy màn hình) nên thẻ tiến trình nằm trên → **nửa dưới ảnh không kéo khung được** trên iPhone. Đã nâng lên `100000`.
-- **Đo thật** (Playwright, mock GitHub API, tranh thật `xtd_05_01` 1024×1536 có "MissKON.com" góc dưới-phải): kéo khung khít quanh chữ → `Xoá vùng` → PUT `xtd_05_01.png`, vẫn **1024×1536**, chữ biến mất, nét vẽ phía sau (cà vạt, bàn tay, cánh hoa) còn nguyên; ngoài khung không đổi một điểm ảnh.
-- **Test:** Engine **360/0**; API **763/0** (`CI=1`, đúng như máy tự kiểm); Playwright `tools/kiem_xuong_xu_ly_anh_playwright.py` xanh **390×844 + 1280×800**, **0 pageerror** — kiểm: không tự xoá bừa · dải đáy 7% · giữ HD 1200×1600 · tắt công tắc giữ nguyên · phóng 1,5× ảnh nhỏ · `✨` không ghi manifest · nút góc + `🔍` + kéo khung xoá đúng vùng.
-- **Ảnh kiểm chứng:** `tai-lieu/kiem-chung-klo/xuong-wm-truoc-sau.jpg` (trước/sau tranh thật), `xuong-wm-khoanh-390.jpg` (khung + nút góc + `🔍`), `xuong-wm-khoanh-khit-390.jpg` (khung khít quanh chữ), `xuong-nut-xoa-vung-390.jpg` (nút `🧽` trên từng tranh).
-- **Giữ nguyên:** không xoá file nào, không chạy `rembg`, không sửa pixel PNG nào; 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `0da9863`, `taqMonDangChon` (`ee23eeb`), `.taq-npc-feather-x` / `-y`, `GainNode` fade nhạc (`d205c8c`), `XGProg` 2 thanh `%` (`4b63304`, `6cb4cbf`), xoá hàng loạt (`84d06be`).
-- **Bài học đã ghi vào `AGENTS.md`:** (1) đừng cho máy tự dò rồi tự xoá watermark — tranh thật nhiều chi tiết sáng; (2) hộp khoanh vùng phải có `z-index` trên `XGProg`.
-- **Ghi chú nhỏ:** ảnh chụp headless hiện emoji thành ô vuông (máy test thiếu font emoji); trên iPhone vẫn hiện `🧽` `✨` bình thường. Ba điểm giao diện Thanh Âm quán (dời Loa/Mắt, cân 3 ảnh Tiểu nhị, phóng to ảnh xác nhận) đã xong từ `045ae8d`, đợt này không sửa gì thêm.
+**Sếp báo "chức năng watermark không xoá được" — em kiểm lại thì đúng, và tìm ra 5 lỗi thật:**
+
+1. **Lỗi nặng nhất (đúng triệu chứng):** bấm `Xoá vùng` xong app báo `✅ Đã xoá 1 vùng` nhưng **ảnh LỚN trong hộp 🧽 không tự nạp lại** (`src` y nguyên, chỉ thumbnail phía sau đổi `?v=`) → người dùng nhìn ảnh cũ vẫn thấy watermark, tưởng không xoá được.
+2. **`🔍 Tìm gợi ý` gần như luôn chỉ sai:** quét 128 tranh thì 127 bị báo "có watermark" với khung lung tung (cành hoa, mặt trăng, tất, tay). Ví dụ `xtd_05_03_11.jpeg`: watermark thật ở `x 70–430, y 22–45`, gợi ý đề 4 khung `(567,0) (378,90) (443,74) (284,0)` — 3/4 không dính chữ.
+3. **`taqXlXoaChu` bỏ cuộc trên nền sáng/nhoè:** đo trên `xtd_05_03_11.jpeg` mặt nạ **48,1 % > ngưỡng chặn 45 %** → luôn rơi về vá gương; nền ước lượng bằng ảnh thu nhỏ **1/40** (hộp 374×37 → nền 9×2 px) nên vô nghĩa.
+4. **Watermark thật quá nhỏ so với màn hình:** chữ chỉ cao ~6 px trong ảnh 1536 px → hiển thị trên iPhone ~1,4 px, **không thể khoanh khít bằng ngón tay**.
+5. **Ghi PNG vào đuôi `.jpeg`/`.webp`:** `xtd_05_03_09.jpeg` từng phình 205 KB → 1.784 KB.
+
+**Đã sửa:**
+
+- **A. Ảnh lớn tự nạp lại** sau khi ghi (`?v=` mới) + hiện **cặp Trước/Sau** đúng vùng vừa xoá, thông báo rõ `Đã xoá N vùng (x xoá chữ, y vá gương)`.
+- **B. Thay `🔍 Tìm gợi ý` bằng `🔎 Xem gần`:** bấm 1 trong 4 góc (`↖ ↗ ↙ ↘`) → phóng **4×/6×/10×** đúng góc đó, kéo trong ô phóng to để khoanh chính xác; tự cuộn ô vào tầm nhìn.
+- **C. Viết lại `taqXlXoaChu`:** nền = **trung vị theo cột + theo hàng** (chữ chỉ chiếm một dải nên trung vị vẫn là nền) + **đỉnh sáng cục bộ** (nhỏ nhất ô 5×5) để bắt chữ trắng cả trên nền trắng; bỏ **ngưỡng 45 % cứng**, thay bằng: bỏ **lõi mảng dày** (co 3 px) + bỏ **cụm quá to** (>15 % khung là mảng liền khối, không phải chữ); lấp bằng **màu điểm sạch gần nhất rồi làm mượt vài vòng trong mặt nạ** nên không còn vệt chữ mà nét vẽ phía sau vẫn còn.
+- **D. Giữ đúng đuôi tệp:** `.png` → PNG, `.jpg/.jpeg/.webp` → JPEG chất lượng 0.95 (hết cảnh PNG đội lốt .jpeg).
+- **E. Nút `↩ Hoàn tác`:** lưu bản gốc trước khi ghi, bấm là trả lại **đúng byte** ảnh cũ.
+
+**Đo thật (Playwright, mock GitHub API, tranh thật trong `docs/assets/klo/xuan-thu-do/`):**
+
+| Tranh | Watermark | Trước | Sau |
+|---|---|---|---|
+| `xtd_05_03_11.jpeg` (1536×1024) | `https://t.me/vamanimexxx` góc trên-trái, chữ ~6 px trên nền sương | mặt nạ 48 % → bản cũ bỏ cuộc | chữ **mất sạch**, nền sương giữ nguyên |
+| `xtd_05_01.webp` (1024×1536) | `MissKON.com` (hồng) góc dưới-phải | bản cũ xoá được nhưng ảnh lớn không nạp lại | chữ **mất sạch**, cà vạt/tay/cánh hoa còn nguyên |
+| `xtd_05_03_22.jpeg` (1536×1536) | `https://t.me/vamanimexxx` góc trên-trái, **chữ trắng trên tường trắng** | bản cũ để lại vệt chữ | chữ **mất sạch** |
+| `xtd_05_02_04.webp` (đối chứng: không có chữ) | – | – | không bị đụng tới (chỉ mềm mép khung cửa) |
+
+**Test:** Engine **360 đạt / 0 hỏng**; API **__API__** (lúc chạy tay còn 1 hỏng là chốt bàn giao, chính commit này giải); Playwright `tools/kiem_xuong_xu_ly_anh_playwright.py` xanh **390×844 + 1280×800**, **0 pageerror** — kiểm thêm: ảnh lớn tự nạp lại · hiện cặp Trước/Sau · nút Hoàn tác trả đúng byte gốc · kính lúp chọn góc trên-phải thì khung rơi đúng nửa trên-phải · **chữ trắng trên nền sáng vẫn xoá sạch** (ca bản cũ bỏ cuộc).
+
+**Ảnh kiểm chứng** (`tai-lieu/kiem-chung-wm/`): `hop-chuong-390x844.png` (hộp 🧽 + kính lúp mở đúng góc dưới-phải thấy rõ `MissKON.com`), `kinh-lup-da-khoanh-390x844.png` (đã khoanh trong ô phóng to), `truoc-sau-390x844.png` (cặp Trước/Sau), `sau-khi-xoa-390x844.png` (hộp sau khi xoá, ảnh đã nạp lại), + bộ `1280x800`.
+
+**Giữ nguyên:** không xoá file nào, **không chạy `rembg`**, không sửa pixel PNG nào; 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `0da9863`, `taqMonDangChon` (`ee23eeb`), `.taq-npc-feather-x/-y`, `GainNode` fade nhạc (`d205c8c`), `XGProg` 2 thanh `%` (`4b63304`, `6cb4cbf`), xoá hàng loạt (`84d06be`).
+
+**Bài học (đã ghi `AGENTS.md`):** (1) đừng đo "đã xoá chưa" bằng **điểm sáng trắng** — chữ màu hồng/xám sẽ lọt; phải xem ảnh so sánh; (2) nền ước lượng phải **bền với chính chữ** (trung vị hàng/cột), đừng thu nhỏ 1/40 rồi ngưỡng cứng 45 %; (3) ảnh nhỏ trên điện thoại phải có **ô phóng to** mới khoanh nổi.
 
 ## BÁO CÁO — Xưởng video: xoá watermark từng tranh + làm nét ảnh Khoái Lạc Oa (2026-12-30)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 31a43d6]` — CI **[Kiểm thử 52715172611](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52715172611) success**, Pages **[52715172659](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52715172659) success**, Tách nền **không chạy** (message có `[skip tach-nen]`, không có run nào cho `31a43d6`).

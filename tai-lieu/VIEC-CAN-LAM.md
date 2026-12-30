@@ -2,9 +2,21 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-30** (Xưởng video: 🧽 khoanh tay xoá watermark lệch chỗ; `TAQ-20`)
+> Cập nhật lần cuối: **2026-12-29** (Xưởng video: 🧽 xoá watermark xoá được THẬT — kính lúp 4 góc, trước/sau, hoàn tác)
 
 
+
+## ✅ XONG 2026-12-29 — Xưởng video: 🧽 xoá watermark **xoá được thật** (5 lỗi đã sửa)
+- [x] **Lỗi chính:** báo ✅ nhưng **ảnh lớn trong hộp 🧽 không tự nạp lại** → tưởng "không xoá được". Nay nạp lại `?v=` mới + hiện **cặp Trước/Sau** đúng vùng vừa xoá + thông báo `Đã xoá N vùng (x xoá chữ, y vá gương)`.
+- [x] **Bỏ `🔍 Tìm gợi ý`** (127/128 tranh bị báo sai, khung chỉ vào cành hoa/tất/tay) → thay bằng **`🔎 Xem gần`**: 4 góc `↖ ↗ ↙ ↘`, cỡ **4×/6×/10×**, kéo trong ô phóng to cho khít chữ, tự cuộn ô vào tầm nhìn.
+- [x] **Viết lại `taqXlXoaChu`**: nền = trung vị cột + hàng (bền với chính chữ) + đỉnh sáng cục bộ (nhỏ nhất 5×5) bắt được **chữ trắng trên tường trắng**; bỏ ngưỡng 45 % cứng; bỏ lõi mảng dày + cụm > 15 % khung; lấp bằng màu điểm sạch gần nhất + làm mượt trong mặt nạ → **không còn vệt chữ**, nét vẽ phía sau còn.
+- [x] **Giữ đúng đuôi tệp:** `.png` → PNG, `.jpg/.jpeg/.webp` → JPEG 0.95 (hết cảnh PNG đội lốt `.jpeg`).
+- [x] **Nút `↩ Hoàn tác`:** lưu bản gốc trước khi ghi, bấm là trả lại **đúng byte**.
+- [x] Test `tools/kiem_xuong_xu_ly_anh_playwright.py`: thêm chốt ảnh lớn tự nạp lại · cặp Trước/Sau · Hoàn tác đúng byte · kính lúp góc trên-phải → khung đúng nửa trên-phải · chữ trắng trên nền sáng vẫn xoá sạch. Xanh 390×844 + 1280×800, 0 pageerror.
+- [x] Đo trên tranh thật: `xtd_05_03_11.jpeg` (mặt nạ 48 % — bản cũ bỏ cuộc), `xtd_05_01.webp` (MissKON hồng), `xtd_05_03_22.jpeg` (chữ trắng trên nền trắng), `xtd_05_02_04.webp` (đối chứng không có chữ) — 3/3 chữ mất sạch, ảnh đối chứng không bị đụng.
+- [x] Ảnh kiểm chứng: `tai-lieu/kiem-chung-wm/` (10 ảnh: hộp + kính lúp + đã khoanh + trước/sau + sau khi xoá, ở 390×844 và 1280×800).
+- [x] Test: Engine **360/0**; API **763/0**; Playwright xanh 2 cỡ.
+- [x] Push `main` `__HASH__` (`[skip tach-nen]`) — CI `__CI__` xanh, Pages `__PAGES__` xanh.
 
 ## ✅ XONG 2026-12-30 — Xưởng video: 🧽 khoanh tay xoá watermark lệch chỗ (không đoán bừa)
 - [x] **Bỏ tự đoán xoá** khi up/✨: ảnh thật nhiều chi tiết sáng (tất trắng, da, đèn) nên tự dò rồi xoá là ăn mất tranh. Up xong báo "watermark lệch chỗ thì bấm 🧽".

@@ -5862,3 +5862,45 @@ nhiều chi tiết sáng; (2) hộp khoanh vùng phải có `z-index` trên th�
 Đã viết báo cáo đầy đủ vào hộp thư AI (`tai-lieu/HOP-THU-AI.md`), mục
 "Xưởng video: 🧽 khoanh tay xoá watermark lệch chỗ".
 Báo cáo trong hộp thư AI: commit `a1d319b`, CI **Kiểm thử** `52740190356` xanh, **Pages** `52739831001` xanh.
+
+## 2026-12-29 — 🧽 xoá watermark: sửa 5 lỗi để xoá được THẬT
+Sếp báo "chức năng watermark không xoá được". Kiểm lại thì đúng, và lỗi nặng nhất không
+phải thuật toán: **bấm `Xoá vùng` xong app báo ✅ nhưng ảnh LỚN trong hộp 🧽 không tự nạp
+lại** — người dùng vẫn nhìn ảnh cũ còn chữ nên tưởng không xoá được. Ngoài ra:
+
+- `🔍 Tìm gợi ý` (thêm ở đợt trước) **hỏng**: quét 128 tranh thì 127 bị báo "có watermark",
+  khung chỉ vào cành hoa/mặt trăng/tất chứ không vào chữ. **Đã bỏ hẳn.**
+- `taqXlXoaChu` bỏ cuộc khi mặt nạ > 45 % (đo trên `xtd_05_03_11.jpeg`: 48,1 %) và nền ước
+  lượng bằng ảnh thu nhỏ 1/40 (hộp 374×37 → nền 9×2 px) nên vô nghĩa.
+- Watermark thật chỉ cao ~6 px trong ảnh 1536 px → trên iPhone hiện ~1,4 px, không thể
+  khoanh khít bằng ngón tay.
+- Ảnh `.jpeg`/`.webp` bị ghi đè bằng PNG (205 KB → 1.784 KB).
+
+Cách dùng bây giờ:
+
+1. Bấm **🧽** trên đúng tấm tranh.
+2. Bấm **🔎 Xem gần** → chọn góc (`↖ trên-trái` `↗ trên-phải` `↙ dưới-trái` `↘ dưới-phải`),
+   đổi cỡ **4× / 6× / 10×**, rồi **kéo trong ô phóng to** cho khít chữ.
+3. Bấm **Xoá vùng** → hiện ngay **cặp Trước/Sau** và ảnh lớn tự nạp lại. Khoanh nhầm thì
+   bấm **↩ Hoàn tác** (trả lại đúng byte ảnh cũ).
+
+Chi tiết kỹ thuật:
+
+- `taqXlNenHop` ước lượng nền bằng **trung vị theo từng cột + từng hàng** (chữ chỉ chiếm một
+  dải nên trung vị vẫn là màu nền) — bền với chính chữ, khác hẳn kiểu thu nhỏ 1/40 cũ.
+- `taqXlNhoNhat` (nhỏ nhất ô 5×5) để bắt **đỉnh sáng lồi lên**: nhờ nó chữ trắng trên tường
+  trắng vẫn bị bắt (ca `xtd_05_03_22.jpeg`).
+- Mặt nạ: `(sáng hơn nền > 6 và lồi > 9) hoặc (lệch màu > 26 và lồi > 6)`; bỏ **lõi mảng dày**
+  (`taqXlCoNhiPhan` co 3 px — khung cửa, mảng da, tất) và bỏ **cụm > 15 % khung** (mảng liền
+  khối không phải chữ); nở 3 px rồi lấp bằng màu điểm sạch gần nhất + làm mượt vài vòng
+  trong mặt nạ. **Không còn ngưỡng 45 % cứng.**
+- Ghi đúng đuôi: `.png` → PNG; `.jpg/.jpeg/.webp` → JPEG 0.95.
+
+**Test:** Engine **360 đạt / 0 hỏng**; API **763 đạt / 0 hỏng** (sau commit bàn giao);
+Playwright `tools/kiem_xuong_xu_ly_anh_playwright.py` xanh **390×844 + 1280×800**, 0 pageerror
+— thêm các chốt: ảnh lớn tự nạp lại · cặp Trước/Sau · Hoàn tác trả đúng byte · kính lúp
+chọn góc trên-phải thì khung rơi đúng nửa trên-phải · **chữ trắng trên nền sáng vẫn xoá sạch**.
+
+Push: `__HASH__` (`[skip tach-nen]`). CI **Kiểm thử** `__CI__`, **Pages** `__PAGES__`.
+Ảnh kiểm chứng: `tai-lieu/kiem-chung-wm/` (10 ảnh, 2 cỡ màn hình).
+Báo cáo đầy đủ trong hộp thư AI (`tai-lieu/HOP-THU-AI.md`).

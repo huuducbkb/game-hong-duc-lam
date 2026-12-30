@@ -2224,3 +2224,22 @@ Ba nơi chứa chữ trong một đoạn: `ke`, `ke_theo_su_kien[].ke`, `bien_th
 2. Kiểm bằng cách **gọi engine thật** (`_ke_theo_hao_cam` + `_ke_theo_su_kien`) trên
    **mọi mức hảo cảm**, không tin `grep`. Đoạn có đủ 6 `bien_the` thì `ke` gốc là mã chết.
 3. Đoạn nào có `bien_the` mà muốn `ke` gốc còn dùng được thì phải **bỏ bớt biến thể**.
+
+## Xoá watermark: đo bằng ảnh so sánh, không đo bằng "điểm sáng trắng"
+
+Đã xảy ra (2026-12-29): báo "đã xoá được watermark" sau khi đếm **điểm sáng trắng** trong
+khung. Nhưng chữ `MissKON.com` **màu hồng**, chữ `t.me/...` **xám mờ** — phép đo báo "0 điểm
+sáng" trong khi chữ vẫn còn nguyên. Sếp thử trên iPhone và báo lại "không xoá được".
+
+Bốn luật rút ra:
+
+1. **Đo bằng mắt:** xuất **cặp ảnh Trước/Sau** đúng vùng vừa xoá rồi xem, đừng chỉ đếm pixel
+   theo một ngưỡng màu.
+2. **Ghi xong phải nạp lại ảnh lớn** trong hộp (kèm `?v=` mới). Không nạp lại thì người dùng
+   vẫn nhìn ảnh cũ còn chữ và tưởng chức năng hỏng — đây chính là lỗi 2026-12-29.
+3. **Nền ước lượng phải bền với chính chữ:** dùng **trung vị theo cột + theo hàng** (chữ chỉ
+   chiếm một dải nên trung vị vẫn là nền). Đừng thu nhỏ 1/40 rồi chặn cứng "quá 45 % thì bỏ" —
+   tranh nền sương/sáng sẽ vượt ngưỡng và bỏ cuộc đúng lúc cần xoá.
+4. **Đừng cho máy tự dò rồi tự xoá.** `🔍 Tìm gợi ý` từng báo "có watermark" ở 127/128 tranh
+   (khung chỉ vào cành hoa, mặt trăng, tất). Đã bỏ; thay bằng **ô phóng to 4 góc** để người
+   dùng tự khoanh — watermark thật chỉ cao ~6 px trong ảnh 1536 px.
