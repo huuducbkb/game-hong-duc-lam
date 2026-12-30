@@ -4,11 +4,11 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2026-12-29` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH __HASH__]`).
+> Cập nhật lần cuối: `2026-12-29` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 868ad61]`).
 
 
 ## BÁO CÁO — Xưởng video: 🧽 xoá watermark ĐÃ XOÁ ĐƯỢC THẬT (kính lúp 4 góc + trước/sau + hoàn tác) (2026-12-29)
-**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH __HASH__]` — CI **Kiểm thử __CI__**, Pages **__PAGES__**, Tách nền **không chạy** (mọi commit có `[skip tach-nen]`).
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 868ad61]` — CI **Kiểm thử 52761151984**, Pages **52761152092**, Tách nền **không chạy** (mọi commit có `[skip tach-nen]`).
 
 **Sếp báo "chức năng watermark không xoá được" — em kiểm lại thì đúng, và tìm ra 5 lỗi thật:**
 
@@ -35,7 +35,7 @@
 | `xtd_05_03_22.jpeg` (1536×1536) | `https://t.me/vamanimexxx` góc trên-trái, **chữ trắng trên tường trắng** | bản cũ để lại vệt chữ | chữ **mất sạch** |
 | `xtd_05_02_04.webp` (đối chứng: không có chữ) | – | – | không bị đụng tới (chỉ mềm mép khung cửa) |
 
-**Test:** Engine **360 đạt / 0 hỏng**; API **__API__** (lúc chạy tay còn 1 hỏng là chốt bàn giao, chính commit này giải); Playwright `tools/kiem_xuong_xu_ly_anh_playwright.py` xanh **390×844 + 1280×800**, **0 pageerror** — kiểm thêm: ảnh lớn tự nạp lại · hiện cặp Trước/Sau · nút Hoàn tác trả đúng byte gốc · kính lúp chọn góc trên-phải thì khung rơi đúng nửa trên-phải · **chữ trắng trên nền sáng vẫn xoá sạch** (ca bản cũ bỏ cuộc).
+**Test:** Engine **360 đạt / 0 hỏng**; API **763 đạt / 0 hỏng** (lúc chạy tay còn 1 hỏng là chốt bàn giao, chính commit này giải); Playwright `tools/kiem_xuong_xu_ly_anh_playwright.py` xanh **390×844 + 1280×800**, **0 pageerror** — kiểm thêm: ảnh lớn tự nạp lại · hiện cặp Trước/Sau · nút Hoàn tác trả đúng byte gốc · kính lúp chọn góc trên-phải thì khung rơi đúng nửa trên-phải · **chữ trắng trên nền sáng vẫn xoá sạch** (ca bản cũ bỏ cuộc).
 
 **Ảnh kiểm chứng** (`tai-lieu/kiem-chung-wm/`): `hop-chuong-390x844.png` (hộp 🧽 + kính lúp mở đúng góc dưới-phải thấy rõ `MissKON.com`), `kinh-lup-da-khoanh-390x844.png` (đã khoanh trong ô phóng to), `truoc-sau-390x844.png` (cặp Trước/Sau), `sau-khi-xoa-390x844.png` (hộp sau khi xoá, ảnh đã nạp lại), + bộ `1280x800`.
 

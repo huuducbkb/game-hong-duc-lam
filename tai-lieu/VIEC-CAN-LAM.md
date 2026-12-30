@@ -16,7 +16,7 @@
 - [x] Đo trên tranh thật: `xtd_05_03_11.jpeg` (mặt nạ 48 % — bản cũ bỏ cuộc), `xtd_05_01.webp` (MissKON hồng), `xtd_05_03_22.jpeg` (chữ trắng trên nền trắng), `xtd_05_02_04.webp` (đối chứng không có chữ) — 3/3 chữ mất sạch, ảnh đối chứng không bị đụng.
 - [x] Ảnh kiểm chứng: `tai-lieu/kiem-chung-wm/` (10 ảnh: hộp + kính lúp + đã khoanh + trước/sau + sau khi xoá, ở 390×844 và 1280×800).
 - [x] Test: Engine **360/0**; API **763/0**; Playwright xanh 2 cỡ.
-- [x] Push `main` `__HASH__` (`[skip tach-nen]`) — CI `__CI__` xanh, Pages `__PAGES__` xanh.
+- [x] Push `main` `868ad61` (`[skip tach-nen]`) — CI `52761151984` xanh, Pages `52761152092` xanh.
 
 ## ✅ XONG 2026-12-30 — Xưởng video: 🧽 khoanh tay xoá watermark lệch chỗ (không đoán bừa)
 - [x] **Bỏ tự đoán xoá** khi up/✨: ảnh thật nhiều chi tiết sáng (tất trắng, da, đèn) nên tự dò rồi xoá là ăn mất tranh. Up xong báo "watermark lệch chỗ thì bấm 🧽".

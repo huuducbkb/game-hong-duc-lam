@@ -5901,6 +5901,6 @@ Playwright `tools/kiem_xuong_xu_ly_anh_playwright.py` xanh **390×844 + 1280×80
 — thêm các chốt: ảnh lớn tự nạp lại · cặp Trước/Sau · Hoàn tác trả đúng byte · kính lúp
 chọn góc trên-phải thì khung rơi đúng nửa trên-phải · **chữ trắng trên nền sáng vẫn xoá sạch**.
 
-Push: `__HASH__` (`[skip tach-nen]`). CI **Kiểm thử** `__CI__`, **Pages** `__PAGES__`.
+Push: `868ad61` (`[skip tach-nen]`). CI **Kiểm thử** `52761151984`, **Pages** `52761152092`.
 Ảnh kiểm chứng: `tai-lieu/kiem-chung-wm/` (10 ảnh, 2 cỡ màn hình).
 Báo cáo đầy đủ trong hộp thư AI (`tai-lieu/HOP-THU-AI.md`).
