@@ -13,6 +13,8 @@
 - [x] Sửa `z-index` hộp khoanh vùng lên `100000` (thẻ tiến trình `XGProg` từng che, không kéo khung được ở nửa dưới ảnh).
 - [x] Test `tools/kiem_xuong_xu_ly_anh_playwright.py`: 2 cỡ 390×844 + 1280×800 — không tự xoá bừa · dải đáy 7% · giữ HD · tắt công tắc · phóng 1,5× · ✨ · nút góc + 🔍 + kéo khung + ngoài khung không đụng · 0 pageerror.
 - [x] Ảnh kiểm chứng: `xuong-wm-truoc-sau.jpg` (tranh thật `xtd_05_01` — "MissKON.com" góc dưới-phải), `xuong-wm-khoanh-390.jpg`, `xuong-wm-khoanh-khit-390.jpg`, `xuong-nut-xoa-vung-390.jpg`.
+- [x] Test: Engine **360/0**; API **762/1** → sau commit bàn giao **763/0**; Playwright xưởng xử lý ảnh xanh 2 cỡ.
+- [x] Push `main` `69babc5` + dựng lại trang `341a48e` (`[skip tach-nen]`) — CI `52726741722` xanh, Pages `52726741770` xanh.
 
 ## ✅ XONG 2026-12-30 — Xưởng video: xoá watermark + làm nét ảnh (giữ HD)
 - [x] Khung `📜 Xuân Thu Đồ` thêm hàng tuỳ chọn: `🧽 Xoá watermark` (bật), `✨ Làm nét` (bật), `dải đáy … %` (7) — nhớ qua `localStorage['taq_xu_ly_anh']`.

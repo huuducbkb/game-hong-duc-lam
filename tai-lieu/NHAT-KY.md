@@ -5853,3 +5853,7 @@ Chi tiết kỹ thuật:
 
 **Test:** Engine **360 đạt / 0 hỏng**; API **762 đạt / 1 hỏng** (chốt bàn giao — chính
 commit này giải); Playwright xưởng xử lý ảnh **2/2 cỡ** (390×844, 1280×800), 0 pageerror.
+
+Push: `69babc5` (tính năng) + `341a48e` (dựng lại trang sau khi bot thêm
+`klo_npc_taq_mon_05_03.png`), cả hai có `[skip tach-nen]`. CI **Kiểm thử**
+`52726741722` xanh, **Pages** `52726741770` xanh.

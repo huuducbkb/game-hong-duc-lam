@@ -623,4 +623,5 @@ Kiểm:
 - Sửa lỗi thật: hộp khoanh vùng `z-index` 9999 trùng thẻ tiến trình `XGProg` (nằm đáy màn hình) → nửa dưới ảnh không kéo khung được. Đã nâng lên `100000`.
 - **Kiểm:** engine **360/0**; API **762/1** (1 hỏng là chốt bàn giao — commit này giải); Playwright `tools/kiem_xuong_xu_ly_anh_playwright.py` xanh 2 cỡ, 0 pageerror.
 - Ảnh kiểm chứng: `tai-lieu/kiem-chung-klo/xuong-wm-truoc-sau.jpg` (tranh thật `xtd_05_01` — "MissKON.com" góc dưới-phải, trước/sau), `xuong-wm-khoanh-390.jpg`, `xuong-wm-khoanh-khit-390.jpg`, `xuong-nut-xoa-vung-390.jpg`.
-- Trạng thái: `[GITHUB-MAIN · ĐÃ PUSH <hash>]` — CI/Pages: xem mục dưới.
+- Trạng thái: `[GITHUB-MAIN · ĐÃ PUSH 69babc5]` (dựng lại trang: `341a48e`) — CI **Kiểm thử** xanh (run `52726741722`), **Pages** xanh (run `52726741770`).
+- Lưu ý: bản `69babc5` bị Pages đỏ ở lượt đầu (`52726701303`) vì chạy trên commit giữa lúc bot còn đẩy tranh; commit dựng lại trang sau đó xanh.
