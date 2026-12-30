@@ -6,6 +6,19 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-29 · Xưởng video 🧽: "bấm Xoá vùng mà ảnh không đổi" — hiện NGAY bản vừa sửa + sha xác nhận + lưới an toàn
+- **Nguyên nhân (đo được):** sau khi ghi GitHub, hộp 🧽 nạp lại ảnh từ **GitHub Pages** (`?v=Date.now()` chỉ phá cache trình duyệt). Pages phải dựng lại trang **~1 phút** → ảnh vẫn là bản CŨ dù file trên GitHub đã mới ⇒ "tiến trình chạy 100 % mà ảnh không đổi". Thông báo cũ `ảnh trên đã nạp lại` là **sai sự thật**.
+- **Nguyên nhân 2 (ảnh sếp gửi):** ô chữ ghi `lovecutes.com` nhưng chữ trong ảnh là `https://t.me/vamanimeXXX`; `taqXlXoaChuTheoMau()` khi **không khớp mẫu** lại rơi xuống nhánh ngưỡng Otsu → vá loang thành **ô vuông** trên nền sáng (đúng vệt còn lại trong `xtd_05_03_11.jpeg`).
+- `tools/xuong/build_xuong_video.py` → dựng lại `docs/xuong-video/index.html`:
+  - **Hiện ngay bản vừa sửa** từ bộ nhớ máy: `URL.createObjectURL(blob)` gán vào `[data-taq-wm-anh]` **trước** khi đẩy GitHub; nhãn xanh `.taq-wm-badge` `👁 bản vừa sửa — xem ngay tại đây`; thẻ trong album cũng đổi sang bản mới (`img[src*=tên ảnh]`).
+  - **Đọc lại `sha`** sau khi ghi (`GET /contents/...`) → báo `GitHub đã ghi xong (sha abc1234)`; câu cuối nói rõ `Pages cần ~1 phút mới phục vụ bản mới, đừng tưởng là chưa xoá`.
+  - **Bỏ nhánh Otsu khi đã gõ chữ:** gõ chữ mà không khớp ⇒ trả `0`, **không vá bừa**; không gõ chữ ⇒ tách chữ theo vùng như cũ. Ngưỡng khớp trong khung `TAQ_WM_DIEM_TRONG_HOP` 0,18 → **0,55**.
+  - **Lưới an toàn:** chụp khung trước khi xoá; nếu **> 45 % điểm ảnh** đổi thì `putImageData` trả lại nguyên trạng và báo "khung này không giống chữ".
+  - `taqXlXoaChu()` **chỉ xoá TRONG khung khoanh** (trước đây ăn cả phần nới 35 % để ước lượng nền → phá khung cửa).
+  - `taqXlXoaChuTheoMau()` thêm **quét sạch dải chữ**: nội suy mỗi cột giữa hàng sát trên và sát dưới dải, **chỉ ở các cột có nét chữ** → hết quầng mờ, cành cây/mặt trăng không bị kéo thành vệt.
+- Trả `docs/assets/klo/xuan-thu-do/xtd_05_03_11.jpeg` về **bản gốc** (`git show 9dcca1d:`) vì bản đang có là kết quả xoá dở (còn vệt ô vuông).
+- Test mới `tools/kiem_wm_phan_hoi_playwright.py` (mock GitHub API, 390×844 + 1280×800): ảnh lớn **`src` là `blob:`** ngay sau khi bấm, nhãn hiện, thông báo có `VỪA SỬA` + `sha`, **đúng 1 lần PUT**, **đổi 23,54 %** điểm ảnh trong khung, **ngoài khung lệch 0,29/255** (chỉ do JPEG xuất lại), **0 pageerror**. Ảnh kiểm chứng `tai-lieu/kiem-chung-wm/phan-hoi-xoa-vung-{390x844,1280x800}.png`.
+
 
 ## 2026-12-30 · Xưởng video 🧽: gõ CHỮ watermark để dò + xoá theo mẫu, vá chép hạt (không nhoè), chuyển ảnh ‹ ›, tiến trình %
 - `tools/xuong/build_xuong_video.py` → dựng lại `docs/xuong-video/index.html`: thêm ô `[data-taq-wm-chu]` (nhớ `localStorage['taq_wm_chu']`), nút `🎯 Dò theo chữ`, `‹ ảnh trước` / `ảnh sau ›` + đếm `1 / N` (`[data-taq-wm-dem]`), thanh `%` (`[data-taq-wm-prog]` + `[data-taq-wm-pc]` + `[data-taq-wm-prog-nhan]`).

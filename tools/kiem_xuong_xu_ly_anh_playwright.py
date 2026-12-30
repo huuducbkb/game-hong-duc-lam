@@ -460,7 +460,10 @@ def kiem(browser, rong, cao):
         const tim=taqXlDoChuToanAnh(cv,chu);
         const msDo=Math.round(performance.now()-t0);
         const t1=performance.now();
-        const xoa=taqXlXoaChuTheoMau(c,hop.x,hop.y,hop.w,hop.h,chu,false);
+        // Giống app: 🎯 dò ra khung chữ rồi mới xoá đúng khung đó.
+        const hx=tim.length?Math.max(0,tim[0].x):hop.x, hy=tim.length?Math.max(0,tim[0].y):hop.y;
+        const hw=tim.length?tim[0].w:hop.w, hh=tim.length?tim[0].h:hop.h;
+        const xoa=taqXlXoaChuTheoMau(c,hx,hy,hw,hh,chu) || taqXlXoaChu(c,hx,hy,hw,hh);
         const msXoa=Math.round(performance.now()-t1);
         return {hop:hop, tim:tim, xoa:xoa, msDo:msDo, msXoa:msXoa,
                 lechTruoc:Math.round(lechTruoc*10)/10, lechSau:Math.round(lech(c)*10)/10,
@@ -473,7 +476,7 @@ def kiem(browser, rong, cao):
     giua_y = tim0["y"] + tim0["h"] / 2
     assert h0["x"] <= giua_x <= h0["x"] + h0["w"] and h0["y"] <= giua_y <= h0["y"] + h0["h"], (
         "vùng dò được phải nằm đúng chỗ chữ đã dán", tim0, h0)
-    assert kq_chu["xoa"] is True, ("phải xoá được theo mẫu chữ", kq_chu)
+    assert kq_chu["xoa"], ("phải xoá được (theo mẫu chữ hoặc theo vùng chữ)", kq_chu)
     assert kq_chu["lechSau"] < 0.5 * kq_chu["lechTruoc"], (
         "xoá theo mẫu chữ phải làm chữ mất quá nửa (còn lệch quá nhiều = chưa xoá)", kq_chu)
     assert kq_chu["netSau"] > 0.5 * kq_chu["netGoc"], (
@@ -512,8 +515,8 @@ def kiem(browser, rong, cao):
                            "!document.querySelector('[data-taq-wm-prog]').hidden && "
                            "document.querySelector('[data-taq-wm-pc]').innerText.indexOf('100') >= 0",
                            timeout=30000)
-    assert "đã đẩy lên game" in page.locator("#taqWmModal [data-taq-wm-prog-nhan]").inner_text(), (
-        "tiến trình phải báo đã đẩy lên game",
+    assert "GitHub" in page.locator("#taqWmModal [data-taq-wm-prog-nhan]").inner_text(), (
+        "tiến trình phải báo đã ghi lên GitHub",
         page.locator("#taqWmModal [data-taq-wm-prog-nhan]").inner_text())
     if page.locator("#taqWmModal [data-taq-wm-hoantac]").is_visible():
         page.locator("#taqWmModal [data-taq-wm-hoantac]").click()
@@ -527,7 +530,7 @@ def kiem(browser, rong, cao):
           "giữ HD 1200×1600 · tắt công tắc thì giữ nguyên · phóng 1,5× ảnh nhỏ · "
           "✨ xử lý lại không ghi manifest · 🧽 nút góc + kính lúp 4 góc + khoanh tay đúng vùng · ảnh lớn tự nạp lại + Hoàn tác · "
           "xoá được chữ trắng trên nền sáng · gõ chữ watermark thì dò + xoá theo mẫu (không nhoè) · "
-          "nút chuyển ảnh ‹ › (nhớ chữ) · thanh tiến trình tới 100 % + báo đã đẩy lên game · 0 pageerror")
+          "nút chuyển ảnh ‹ › (nhớ chữ) · thanh tiến trình tới 100 % + báo đã ghi lên GitHub · 0 pageerror")
     page.close()
 
 

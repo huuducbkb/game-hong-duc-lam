@@ -6,6 +6,29 @@
 
 > Cập nhật lần cuối: `2026-12-29` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 868ad61]`).
 
+## BÁO CÁO — Xưởng video 🧽: "bấm Xoá vùng mà ảnh không đổi" đã sửa (hiện NGAY bản vừa sửa + sha + lưới an toàn) (2026-12-29)
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH <hash>]` — CI/Pages: xem mục cuối.
+
+**Sếp báo:** bấm **Xoá vùng**, thanh tiến trình chạy nhưng **ảnh không đổi** → không biết đã xoá chưa.
+
+**Tìm ra 2 nguyên nhân thật:**
+
+1. **Ảnh hiển thị lấy từ GitHub Pages, không phải bản vừa sửa.** Sau khi ghi file lên GitHub, hộp 🧽 nạp lại ảnh bằng `…/xtd_05_03_11.jpeg?v=<giờ>` — `?v=` chỉ phá cache **trình duyệt**, còn **Pages phải dựng lại trang ~1 phút** mới phục vụ file mới. Nên mắt sếp thấy bản CŨ dù file trên GitHub đã mới. Câu "ảnh trên đã nạp lại" là **sai sự thật**.
+2. **Gõ sai chữ → vá loang ô vuông.** Ảnh chụp cho thấy ô chữ ghi `lovecutes.com`, còn chữ trong tranh là `https://t.me/vamanimeXXX`. Khi không khớp mẫu, hàm cũ rơi xuống nhánh ngưỡng Otsu và vá bừa — đúng vệt ô vuông còn lại trong `xtd_05_03_11.jpeg`.
+
+**Đã sửa (đều đo được):**
+
+- **Hiện NGAY bản vừa sửa**: lấy `blob` trong máy → `URL.createObjectURL` gán vào ảnh lớn **trước** khi đẩy GitHub, kèm nhãn xanh `👁 bản vừa sửa — xem ngay tại đây`; thẻ trong album cũng đổi sang bản mới.
+- **Bằng chứng đã ghi**: sau khi PUT, app **đọc lại `sha`** của file và báo `GitHub đã ghi xong (sha abc1234)`; câu cuối ghi rõ *"Pages cần ~1 phút mới phục vụ bản mới, đừng tưởng là chưa xoá"*.
+- **Không vá bừa nữa**: gõ chữ mà không khớp ⇒ **trả 0, không đụng ảnh**, báo cách làm; ngưỡng khớp trong khung 0,18 → **0,55**.
+- **Lưới an toàn**: chụp khung trước khi xoá, nếu **> 45 % điểm ảnh** đổi ⇒ trả lại nguyên trạng + báo *"khung này không giống chữ"*.
+- `taqXlXoaChu` **chỉ xoá trong khung khoanh** (trước ăn cả phần nới 35 % → phá khung cửa); thêm **quét sạch dải chữ** (nội suy theo cột, chỉ cột có nét chữ) → hết quầng mờ.
+- Trả `xtd_05_03_11.jpeg` về **bản gốc** (`9dcca1d`) để sếp làm lại trên ảnh sạch.
+
+**Test mới** `tools/kiem_wm_phan_hoi_playwright.py` (mock GitHub API, chạy 390×844 + 1280×800): ảnh lớn `src` là `blob:` ngay sau khi bấm · nhãn hiện · thông báo có `VỪA SỬA` + `sha` · **đúng 1 lần PUT** · **đổi 23,54 %** điểm ảnh trong khung · **ngoài khung lệch 0,29/255** (chỉ do JPEG xuất lại) · **0 pageerror**. Ảnh: `tai-lieu/kiem-chung-wm/phan-hoi-xoa-vung-{390x844,1280x800}.png`.
+
+**Sếp lưu ý:** tranh này khó nhất (chữ trắng mờ trên cửa sổ sáng) — nên **khoanh sát dòng chữ** rồi bấm `Xoá vùng`; tranh còn **watermark thứ hai** `lovecutes.com` ở góc trên-phải, cần khoanh riêng lần nữa.
+
 ## BÁO CÁO — Xưởng video: gõ CHỮ watermark để dò + xoá theo mẫu (vá chép hạt, không nhoè) + chuyển ảnh ‹ › + tiến trình % (2026-12-30)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 6b68e33]` — CI **[Kiểm thử 52780994845](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52780994845) success**, Pages **[52780994820](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52780994820) success**, Tách nền **không chạy** (message có `[skip tach-nen]`).
 

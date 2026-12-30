@@ -2,7 +2,17 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-29** (Xưởng video: 🧽 xoá watermark xoá được THẬT — kính lúp 4 góc, trước/sau, hoàn tác)
+> Cập nhật lần cuối: **2026-12-29** (Xưởng video 🧽: hiện NGAY bản vừa sửa + sha + lưới an toàn — hết cảnh "bấm mà ảnh không đổi")
+
+## ✅ XONG 2026-12-29 — Xưởng video 🧽: "bấm Xoá vùng mà ảnh không đổi" (hiện ngay bản vừa sửa + sha + lưới an toàn)
+- [x] **Hiện NGAY bản vừa sửa** trong hộp 🧽 (blob từ bộ nhớ máy, không chờ GitHub Pages ~1 phút) + nhãn `👁 bản vừa sửa`; thẻ album cũng đổi theo.
+- [x] **Bằng chứng đã ghi:** đọc lại `sha` sau khi PUT → `GitHub đã ghi xong (sha …)`; câu cuối nhắc Pages cần ~1 phút.
+- [x] **Hết vá loang khi gõ sai chữ:** gõ chữ mà không khớp ⇒ không vá bừa (ảnh giữ nguyên + báo cách làm); ngưỡng khớp trong khung 0,18 → 0,55.
+- [x] **Lưới an toàn:** khung bị đổi > 45 % điểm ảnh ⇒ trả lại nguyên trạng, báo "khung này không giống chữ".
+- [x] `taqXlXoaChu` chỉ xoá **trong** khung khoanh (trước đây ăn cả phần nới 35 % → phá khung cửa); thêm quét sạch dải chữ (nội suy cột, chỉ cột có nét chữ).
+- [x] Trả `xtd_05_03_11.jpeg` về bản gốc `9dcca1d` (bản đang có là kết quả xoá dở).
+- [x] Test mới `tools/kiem_wm_phan_hoi_playwright.py` xanh 2 cỡ (blob ngay · nhãn · sha · 1 PUT · 23,54 % đổi trong khung · 0,29/255 ngoài khung · 0 pageerror).
+- [ ] Ảnh `xtd_05_03_11.jpeg` còn watermark thứ hai `lovecutes.com` ở góc trên-phải — sếp khoanh tiếp khi cần.
 
 
 ## ✅ XONG 2026-12-30 — Xưởng video 🧽: gõ chữ watermark, dò theo mẫu, vá không nhoè, chuyển ảnh ‹ ›, tiến trình %

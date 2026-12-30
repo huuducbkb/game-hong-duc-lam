@@ -601,6 +601,9 @@ th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;
 .taq-wm-stage{position:relative;display:inline-block;max-width:100%;line-height:0;touch-action:none}
 .taq-wm-stage img{display:block;max-width:100%;max-height:68vh;width:auto;height:auto}
 .taq-wm-stage canvas{position:absolute;left:0;top:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+.taq-wm-badge{position:absolute;left:8px;top:8px;z-index:3;background:rgba(22,101,52,.92);color:#dcfce7;
+  border:1px solid rgba(134,239,172,.6);border-radius:999px;padding:3px 9px;font-size:10.5px;line-height:1.4;
+  font-weight:600;pointer-events:none}
 .taq-wm-chon{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
 .taq-wm-chon button{border:1px solid #3c5c72;background:#10202c;color:#bde3ff;border-radius:7px;padding:4px 7px;font-size:10px;font-family:inherit;cursor:pointer}
 .taq-wm-chon button:active{transform:scale(.97)}
@@ -2117,7 +2120,7 @@ const TAQ_WM_FONT=[
 const TAQ_WM_BAND={tl:[0.03,0.02,0.44,0.16],tr:[0.53,0.02,0.44,0.16],
                    dl:[0.03,0.80,0.44,0.16],dr:[0.53,0.80,0.44,0.16],day:[0.02,0.85,0.96,0.14]};
 const TAQ_WM_DIEM_TOI_THIEU=0.55;  // dò toàn ảnh: phải khớp rõ mới khoanh
-const TAQ_WM_DIEM_TRONG_HOP=0.18;  // trong khung người dùng khoanh: dễ hơn nhiều
+const TAQ_WM_DIEM_TRONG_HOP=0.30;  // trong khung người dùng khoanh (0,18 từng khớp nhầm); chỉ là GỢI Ý — lưới an toàn mới quyết định
 // Độ lớn đường biên (Sobel) của vùng xám — dùng để so khớp mẫu chữ với ảnh.
 function taqXlBienXam(d,W,H){
   const n=W*H, lum=new Float32Array(n), s=new Float32Array(n);
@@ -2449,69 +2452,42 @@ function taqXlOtsu(hist,n){
   }
   return thr;
 }
-// Xoá chữ theo MẪU trong khung người dùng khoanh: mặt nạ = đúng nét chữ khớp mẫu (∪ điểm
-// lệch nền nếu không khớp được mẫu), vá nền rồi TINH CHỈNH 2–3 vòng cho sạch hẳn vệt chữ.
-// batBuoc=true (dò toàn ảnh): không khớp được mẫu thì trả false.
-function taqXlXoaChuTheoMau(ctx,x0,y0,bw,bh,chu,batBuoc){
-  if(!chu || chu.length<2) return false;
+// Xoá chữ theo MẪU trong khung người dùng khoanh: mặt nạ = đúng nét chữ khớp mẫu, vá nền rồi
+// TINH CHỈNH 2–3 vòng cho sạch hẳn vệt chữ.
+// 1 = đã xoá theo đúng nét chữ mẫu · 0 = không khớp chữ (chưa đụng ảnh, nơi gọi báo lỗi)
+function taqXlXoaChuTheoMau(ctx,x0,y0,bw,bh,chu){
+  if(!chu || chu.length<2) return 0;
   const W0=ctx.canvas.width, H0=ctx.canvas.height;
   const vien=Math.max(6,Math.round(Math.min(bw,bh)*0.3));
   const X=Math.max(0,Math.floor(x0-vien)), Y=Math.max(0,Math.floor(y0-vien));
   const W=Math.min(W0-X,Math.ceil(bw+vien*2)), H=Math.min(H0-Y,Math.ceil(bh+vien*2));
-  if(W*H>1400000) return false;
-  const kq=chu?taqXlTimChuMau(ctx,X,Y,W,H,chu):null;
+  if(W*H>1400000) return 0;
+  const kq=taqXlTimChuMau(ctx,X,Y,W,H,chu);
   const coMau=!!(kq && kq.diem>=TAQ_WM_DIEM_TRONG_HOP);
-  if(batBuoc && !coMau) return false;
+  if(!coMau) return 0;  // không khớp chữ → trả 0: nơi gọi báo lỗi, KHÔNG vá bừa (không loang ô vuông)
   const no=new Uint8Array(W*H);
   let dem=0;
-  let hopChu=null;
-  if(coMau){
-    const mau=kq.mau, sc=kq.sc, ban=1;
-    const x1=Math.round((kq.x-X)), y1=Math.round((kq.y-Y));
-    const x2=Math.round((kq.x-X)+mau.w/sc), y2=Math.round((kq.y-Y)+mau.h/sc);
-    hopChu={x0:Math.max(0,x1-ban), y0:Math.max(0,y1-ban),
-            x1:Math.min(W,x2+ban), y1:Math.min(H,y2+ban)};
-    for(let ty=0;ty<mau.h;ty++)for(let tx=0;tx<mau.w;tx++){
-      if(!mau.m[ty*mau.w+tx]) continue;
-      const gx=x1+Math.round(tx/sc), gy=y1+Math.round(ty/sc);
-      for(let dy=-ban;dy<=ban;dy++)for(let dx=-ban;dx<=ban;dx++){
-        const nx=gx+dx, ny=gy+dy;
-        if(nx<0||nx>=W||ny<0||ny>=H) continue;
-        const p=ny*W+nx;
-        if(!no[p]){ no[p]=1; dem++; }
-      }
+  const mau=kq.mau, sc=kq.sc, ban=1;
+  const x1=Math.round((kq.x-X)), y1=Math.round((kq.y-Y));
+  const x2=Math.round((kq.x-X)+mau.w/sc), y2=Math.round((kq.y-Y)+mau.h/sc);
+  const hopChu={x0:Math.max(0,x1-ban), y0:Math.max(0,y1-ban),
+                x1:Math.min(W,x2+ban), y1:Math.min(H,y2+ban)};
+  for(let ty=0;ty<mau.h;ty++)for(let tx=0;tx<mau.w;tx++){
+    if(!mau.m[ty*mau.w+tx]) continue;
+    const gx=x1+Math.round(tx/sc), gy=y1+Math.round(ty/sc);
+    for(let dy=-ban;dy<=ban;dy++)for(let dx=-ban;dx<=ban;dx++){
+      const nx=gx+dx, ny=gy+dy;
+      if(nx<0||nx>=W||ny<0||ny>=H) continue;
+      const q=ny*W+nx;
+      if(!no[q]){ no[q]=1; dem++; }
     }
-  }else{
-    // Không khớp mẫu: tự tách chữ bằng ngưỡng Otsu trên độ lệch so với nền (trung vị theo cột).
-    const d0=ctx.getImageData(X,Y,W,H).data;
-    const cot=new Float32Array(W);
-    for(let x=0;x<W;x++){
-      const m=[];
-      for(let y=0;y<H;y++){ const i=(y*W+x)*4; m.push(0.299*d0[i]+0.587*d0[i+1]+0.114*d0[i+2]); }
-      m.sort((a,b)=>a-b); cot[x]=m[m.length>>1];
-    }
-    const dev=new Uint8Array(W*H), hist=new Uint32Array(256);
-    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-      const p=y*W+x, i=p*4;
-      const l=0.299*d0[i]+0.587*d0[i+1]+0.114*d0[i+2];
-      const v=Math.max(0,Math.min(255,Math.round(Math.abs(l-cot[x])*1.6)));
-      dev[p]=v; hist[v]++;
-    }
-    let thr=Math.max(14,taqXlOtsu(hist,W*H));
-    for(let lan=0; lan<5; lan++){
-      dem=0;
-      for(let p=0;p<W*H;p++){ no[p]=dev[p]>thr?1:0; if(no[p]) dem++; }
-      if(dem<=W*H*0.45) break;
-      thr+=10;
-    }
-    hopChu={x0:0,y0:0,x1:W,y1:H};
   }
-  if(dem<20 || dem>W*H*0.6) return false;
+  if(dem<20 || dem>W*H*0.6) return 0;
   const d=ctx.getImageData(X,Y,W,H).data;
   const ra=new Uint8ClampedArray(d);
   taqXlVaLap(d,ra,no,W,H);
   // Tinh chỉnh: còn điểm lệch nền trong hộp chữ (do font thật khác font mẫu) thì vá tiếp.
-  const ng = coMau ? Math.max(12, Math.round(kq.diem>1.5?16:20)) : 18;
+  const ng = Math.max(12, Math.round(kq.diem>1.5?16:20));
   for(let vong=0; vong<3; vong++){
     const cot=new Float32Array(W);
     for(let x=0;x<W;x++){
@@ -2544,10 +2520,42 @@ function taqXlXoaChuTheoMau(ctx,x0,y0,bw,bh,chu,batBuoc){
   }
   const noGoc=new Uint8Array(no);
   taqXlVaMau(ra,no,W,H);
+  // Quét sạch cả DẢI chữ: nội suy mỗi cột giữa hàng sát trên và sát dưới dải — chỉ thay điểm
+  // lệch khỏi đường nội suy (nét chữ + quầng mờ), nền phẳng thì giữ nguyên.
+  const yT=Math.max(0,hopChu.y0), yB=Math.min(H-1,hopChu.y1);
+  // Chỉ quét những CỘT có nét chữ trong dải (nới 2 px) — cột khác (cành cây, mặt trăng) giữ nguyên.
+  let xL=W, xR=-1;
+  for(let x=0;x<W;x++)for(let y=yT;y<=yB;y++){
+    if(no[y*W+x]){ if(x<xL) xL=x; if(x>xR) xR=x; break; }
+  }
+  if(yB-yT>=2 && yT>0 && yB<H-1 && xR>=xL){
+    // Chỉ quét SÁT nét chữ (≤2 px) — nền có hạt quanh đó giữ nguyên, không bị thành dải phẳng.
+    const sat=new Uint8Array(W*H);
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+      if(!no[y*W+x]) continue;
+      for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){
+        const ny=y+dy,nx=x+dx;
+        if(ny>=0&&ny<H&&nx>=0&&nx<W) sat[ny*W+nx]=1;
+      }
+    }
+    for(let x=Math.max(0,xL-2);x<=Math.min(W-1,xR+2);x++){
+      const yt=yT-1, yb=yB+1;
+      const it=(yt*W+x)*4, ib=(yb*W+x)*4;
+      for(let y=yT;y<=yB;y++){
+        const p=y*W+x;
+        if(!sat[p]) continue;
+        const t=(y-yt)/(yb-yt), q=p*4;
+        for(let k=0;k<3;k++){
+          const nen=ra[it+k]*(1-t)+ra[ib+k]*t;
+          if(Math.abs(ra[q+k]-nen)>4) ra[q+k]=nen;
+        }
+      }
+    }
+  }
   const tiLe=taqXlDoNet(ra,noGoc,W,H);
   taqXlThemHat(ra,noGoc,W,H,tiLe<0.85?Math.max(0.3,Math.min(1.0,0.85/Math.max(0.05,tiLe))):0.5);
   ctx.putImageData(new ImageData(ra,W,H),X,Y);
-  return true;
+  return 1;
 }
 // Xoá chữ/logo trong một hộp: chỉ thay điểm "chữ" (nét mảnh sáng/màu khác nền cục bộ),
 // lấy màu của điểm sạch gần nhất nên nét vẽ phía sau vẫn còn. Hộp toàn mảng sáng (da, tất,
@@ -2613,6 +2621,15 @@ function taqXlXoaChu(ctx,x0,y0,bw,bh){
     if(cum.length>W*H*0.15) for(const q of cum) gon[q]=0;
   }
   let conLai=0;
+  for(let p=0;p<gon.length;p++) if(gon[p]) conLai++;
+  if(conLai<12) return false;
+  // Chỉ xoá TRONG khung người dùng khoanh; phần nới thêm chỉ để ước lượng nền.
+  const bx0=Math.max(0,x0-X), by0=Math.max(0,y0-Y);
+  const bx1=Math.min(W,bx0+bw), by1=Math.min(H,by0+bh);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    if(y<by0||y>=by1||x<bx0||x>=bx1) gon[y*W+x]=0;
+  }
+  conLai=0;
   for(let p=0;p<gon.length;p++) if(gon[p]) conLai++;
   if(conLai<12) return false;
   const no=new Uint8Array(gon);
@@ -2699,7 +2716,7 @@ async function taqXtdXuLyLai(btn){
     btn.dataset.dangChay=''; btn.textContent='✨';
   }
 }
-const TAQ_WM={ten:'',anh:'',hop:[],keo:null,goc:null,cach:[]};
+const TAQ_WM={ten:'',anh:'',hop:[],keo:null,goc:null,cach:[],xemUrl:null};
 const TAQ_WM_LUP={mo:false,goc:'tl',muc:6,khung:null};
 const TAQ_WM_LUP_MUC=[4,6,10];
 function taqWmMo(ten,anh){
@@ -2714,6 +2731,8 @@ function taqWmMo(ten,anh){
   if(tt){ tt.hidden=true; tt.innerHTML=''; }
   const ss=m.querySelector('[data-taq-wm-sosanh]');
   if(ss) ss.hidden=true;
+  const nhan=m.querySelector('[data-taq-wm-badge]');
+  if(nhan) nhan.hidden=true;
   taqWmTienDo(-1);
   const oChu=m.querySelector('[data-taq-wm-chu]');
   if(oChu){
@@ -3049,29 +3068,67 @@ async function taqWmXoa(){
     const hopAnh=TAQ_WM.hop.map(b=>({x:b.x*w,y:b.y*h,w:b.w*w,h:b.h*h}));
     const gop=taqWmHopGop(hopAnh);
     const truoc=taqWmCatAnh(cv,gop);
-    let nMau=0,nChu=0,nGuong=0;
+    let nMau=0,nChu=0,nGuong=0,hong=0;
     const soHop=TAQ_WM.hop.length;
     for(let i=0;i<soHop;i++){
       const b=TAQ_WM.hop[i];
       const x=b.x*w, y=b.y*h, bw=b.w*w, bh=b.h*h;
       // 1) có chữ người dùng nhập → khớp mẫu chữ, xoá đúng nét (chữ mờ vẫn ăn)
       // 2) không được thì dò theo ngưỡng sáng/màu  3) cuối cùng mới vá gương
+      // Lưới an toàn: chụp lại khung trước khi xoá; nếu sau khi xoá quá nửa số điểm ảnh đổi thì
+      // gần như chắc chắn không phải chữ (khung rộng, mặt trăng, khung cửa) → trả lại nguyên trạng.
+      let anhTruoc=null;
+      try{ anhTruoc=ctx.getImageData(Math.round(x),Math.round(y),Math.max(1,Math.round(bw)),Math.max(1,Math.round(bh))); }catch(e){}
       let xong=false;
-      if(chu.length>=2 && taqXlXoaChuTheoMau(ctx,x,y,bw,bh,chu)){ nMau++; xong=true; }
-      if(!xong && taqXlXoaChu(ctx,x,y,bw,bh)){ nChu++; xong=true; }
-      if(!xong && taqXlVaHop(ctx,x,y,bw,bh)){ nGuong++; xong=true; }
+      if(chu.length>=2){
+        // Khớp đúng mẫu chữ thì ăn cả chữ mờ; không khớp thì vẫn thử tách chữ theo vùng và để
+        // lưới an toàn quyết định (không bao giờ vá bừa cả khung).
+        if(taqXlXoaChuTheoMau(ctx,x,y,bw,bh,chu)===1){ nMau++; xong=true; }
+        else if(taqXlXoaChu(ctx,x,y,bw,bh)){ nChu++; xong=true; }
+      }else{
+        if(taqXlXoaChu(ctx,x,y,bw,bh)){ nChu++; xong=true; }
+        else if(taqXlVaHop(ctx,x,y,bw,bh)){ nGuong++; xong=true; }
+      }
+      if(xong && anhTruoc){
+        const sauHop=ctx.getImageData(Math.round(x),Math.round(y),anhTruoc.width,anhTruoc.height);
+        let doi=0;
+        const a=anhTruoc.data, c2=sauHop.data;
+        for(let q=0;q<a.length;q+=4){
+          if(Math.abs(a[q]-c2[q])>12 || Math.abs(a[q+1]-c2[q+1])>12 || Math.abs(a[q+2]-c2[q+2])>12) doi++;
+        }
+        if(doi > anhTruoc.width*anhTruoc.height*0.45){
+          ctx.putImageData(anhTruoc,Math.round(x),Math.round(y));
+          xong=false; hong++;
+        }
+      }
       taqWmTienDo(18+Math.round(42*(i+1)/soHop),'Đang xoá + vá nền… ('+(i+1)+'/'+soHop+')');
       await new Promise(r=>setTimeout(r,0));
     }
     const n=nMau+nChu+nGuong;
-    if(!n) throw new Error('khung quá nhỏ — kéo lại khung rộng hơn một chút');
+    if(!n){
+      if(chu.length>=2) throw new Error('Không khớp chữ “'+chu+'” trong khung này — CHƯA xoá gì (ảnh giữ nguyên). '
+        +'Bấm 🔎 Xem gần rồi chọn góc để đọc đúng chữ trong ảnh và gõ lại; hoặc để TRỐNG ô chữ để xoá mọi nét chữ trong khung.');
+      if(hong) throw new Error('Khung này không giống chữ (đổi quá nhiều điểm ảnh nên đã trả lại nguyên trạng). '
+        +'Khoanh sát đúng dòng chữ hơn rồi bấm lại — hoặc gõ chữ watermark để máy bám đúng nét.');
+      throw new Error('khung quá nhỏ — kéo lại khung rộng hơn một chút');
+    }
     const sau=taqWmCatAnh(cv,gop);
     const duoi=((TAQ_WM.anh.match(/\.([a-z0-9]+)$/i)||[])[1]||'png').toLowerCase();
     const jpeg=(duoi==='jpg'||duoi==='jpeg'||duoi==='webp');
     const blob=await new Promise((ok,loi)=>cv.toBlob(
       b=>b?ok(b):loi(new Error('xuất ảnh lỗi')), jpeg?'image/jpeg':'image/png', 0.95));
     taqWmTienDo(66,'Đang nén ảnh…');
-    if(tt) tt.innerHTML='<span class="muted">Đang ghi lên GitHub…</span>';
+    // Hiện NGAY bản vừa sửa lấy từ bộ nhớ máy. Nếu chờ ảnh từ GitHub Pages (phải dựng lại trang
+    // ~1 phút) thì người dùng vẫn thấy ảnh cũ và tưởng "bấm mà không xoá được".
+    if(TAQ_WM.xemUrl) URL.revokeObjectURL(TAQ_WM.xemUrl);
+    TAQ_WM.xemUrl=URL.createObjectURL(blob);
+    const img=m.querySelector('[data-taq-wm-anh]');
+    if(img){ img.onload=()=>{ taqWmVe(); taqWmLupVe(); }; img.src=TAQ_WM.xemUrl; }
+    const nhan=m.querySelector('[data-taq-wm-badge]');
+    if(nhan) nhan.hidden=false;
+    taqWmSS(truoc,sau,gop);
+    taqWmVe(); taqWmCapNhatNut();
+    if(tt) tt.innerHTML='<span class="muted">Ảnh trên là bản VỪA SỬA (xem ngay) — đang ghi lên GitHub…</span>';
     taqWmTienDo(74,'Đang đẩy ảnh lên GitHub…');
     await kloPutGitHub(TAQ_XTD_DIR+TAQ_WM.anh,blob,
       'Xưởng video: xoá '+n+' vùng watermark tranh Xuân Thu Đồ '+taqAlbumEsc(TAQ_WM.anh)+' [skip tach-nen]',
@@ -3082,19 +3139,25 @@ async function taqWmXoa(){
     TAQ_WM.goc={b64:gocB64,mime:blobGoc.type||'image/jpeg'};
     TAQ_WM_UNDO[TAQ_WM.anh]=TAQ_WM.goc;
     TAQ_WM.hop=[]; TAQ_WM.keo=null;
-    const img=m.querySelector('[data-taq-wm-anh]');
-    if(img){
-      img.onload=()=>{ taqWmVe(); taqWmLupVe(); };
-      img.src='../assets/klo/xuan-thu-do/'+encodeURIComponent(TAQ_WM.anh)+'?v='+Date.now();
-    }
-    taqWmSS(truoc,sau,gop);
+    let shaMoi='';
+    try{
+      const k=await XG.api('/repos/'+XG.REPO+'/contents/'+TAQ_XTD_DIR+encodeURIComponent(TAQ_WM.anh)
+        +'?ref=main&t='+Date.now());
+      shaMoi=(k&&k.sha)||'';
+    }catch(e){}
     taqWmVe(); taqWmCapNhatNut();
-    taqWmTienDo(96,'Đang báo game dựng lại trang…');
-    if(tt) tt.innerHTML='<span class="ok">✅ Đã xoá '+n+' vùng ('
-      +(nMau?nMau+' theo chữ, ':'')+nChu+' xoá chữ, '+nGuong+' vá gương) — ảnh trên đã nạp lại, xem cặp Trước/Sau.</span>';
     taqXtdHien(TAQ_XTD_MA,TAQ_XTD_DANG);
+    // Thẻ trong album cũng đang lấy ảnh từ Pages (bản cũ) → thay bằng bản vừa sửa.
+    try{
+      document.querySelectorAll('img[src*="'+TAQ_WM.anh+'"]').forEach(i=>{ i.src=TAQ_WM.xemUrl; });
+    }catch(e){}
+    if(tt) tt.innerHTML='<span class="ok">✅ Đã xoá '+n+' vùng ('
+      +(nMau?nMau+' theo chữ, ':'')+nChu+' xoá chữ, '+nGuong+' vá gương). Ảnh ở trên là bản VỪA SỬA — '
+      +(shaMoi?'GitHub đã ghi xong (sha '+shaMoi.slice(0,7)+').':'đã gửi lên GitHub. ')
+      +' Pages cần ~1 phút mới phục vụ bản mới, đừng tưởng là chưa xoá. Bấm ↩ Hoàn tác nếu chưa vừa ý.</span>';
+    taqWmTienDo(96,'Đang báo game dựng lại trang…');
     if(window.XGProg) XGProg.theoDoiWorkflow({workflow:'pages.yml', label:'Pages'});
-    taqWmTienDo(100,'✅ Đã xoá + đã đẩy lên game (Pages đang dựng lại trang)');
+    taqWmTienDo(100,'✅ Đã xoá + đã ghi lên GitHub (Pages dựng lại sau ~1 phút)');
   }catch(e){
     taqWmTienDo(-1);
     if(tt) tt.innerHTML='<span class="warn">⚠ '+(window.XG?XG.loi(e):(e.message||e))+'</span>';
@@ -3593,6 +3656,7 @@ document.addEventListener('DOMContentLoaded',khoiTaoKiemTra);
     <div class="taq-wm-stage" data-taq-wm-stage>
       <img data-taq-wm-anh alt="">
       <canvas data-taq-wm-vung></canvas>
+      <span class="taq-wm-badge" data-taq-wm-badge hidden>👁 bản vừa sửa — xem ngay tại đây</span>
     </div>
     <div class="taq-wm-chon">
       <button type="button" onclick="taqWmPreset('tl')">◤ trên-trái</button>
