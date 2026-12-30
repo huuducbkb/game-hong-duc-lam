@@ -16,7 +16,7 @@
 - [x] Test: Engine **360/0**; API **762/1** → sau commit bàn giao **763/0**; Playwright xưởng xử lý ảnh xanh 2 cỡ.
 - [x] Push `main` `69babc5` + dựng lại trang `341a48e` (`[skip tach-nen]`) — CI `52726741722` xanh, Pages `52726741770` xanh.
 - [x] Ghi bài học vào `AGENTS.md` (máy không tự xoá watermark; `z-index` hộp khoanh vùng phải trên `XGProg`).
-- [x] Báo cáo đầy đủ trong hộp thư AI: `tai-lieu/HOP-THU-AI.md` (số test, hash, run CI/Pages, ảnh kiểm chứng).
+- [x] Báo cáo đầy đủ trong hộp thư AI: `tai-lieu/HOP-THU-AI.md` (số test, hash, run CI/Pages, ảnh kiểm chứng) — commit `a1d319b`, CI `52740190356`, Pages `52739831001`.
 
 ## ✅ XONG 2026-12-30 — Xưởng video: xoá watermark + làm nét ảnh (giữ HD)
 - [x] Khung `📜 Xuân Thu Đồ` thêm hàng tuỳ chọn: `🧽 Xoá watermark` (bật), `✨ Làm nét` (bật), `dải đáy … %` (7) — nhớ qua `localStorage['taq_xu_ly_anh']`.

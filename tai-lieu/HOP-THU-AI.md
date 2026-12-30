@@ -4,11 +4,11 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2026-12-30` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH a9c3f28]`).
+> Cập nhật lần cuối: `2026-12-30` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH a1d319b]`).
 
 
 ## BÁO CÁO — Xưởng video: 🧽 khoanh tay xoá watermark lệch chỗ (2026-12-30)
-**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH a9c3f28]` — CI **[Kiểm thử 52728106104](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52728106104) success**, Pages **[52726741770](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52726741770) success**, Tách nền **không chạy** (mọi commit đều có `[skip tach-nen]`).
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH a9c3f28]` (báo cáo: `a1d319b`) — CI **Kiểm thử [52728106104](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52728106104) / [52740190356](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52740190356) success**, Pages **[52739831001](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52739831001) success** (trang `xuong-video` trả `200`), Tách nền **không chạy** (mọi commit đều có `[skip tach-nen]`).
 
 - **Sếp báo đúng:** watermark **mỗi ảnh một chỗ** — "lovecutes.com" góc dưới-trái, "t.me/…" góc trên-trái, "MissKON.com" góc dưới-phải. Bản cũ chỉ vá dải đáy nên chỗ khác vẫn còn chữ.
 - **Đã thử cho máy tự dò rồi tự xoá — HỎNG, nên bỏ:** quét 70 tranh thật trong `docs/assets/klo/xuan-thu-do/` thì 35 ảnh có điểm sáng ở góc, phần lớn là **tất trắng, da, đèn, hoa văn**; máy khoanh cả bàn tay, cả chân váy. Vì vậy up ảnh và nút `✨` **không tự xoá vết nữa** (vẫn giữ dải đáy khi người dùng đặt > 0), up xong chỉ nhắc: *"Watermark lệch chỗ thì bấm 🧽 trên từng tranh."*

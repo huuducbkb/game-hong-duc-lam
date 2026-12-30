@@ -5861,3 +5861,4 @@ Bài học đã ghi vào `AGENTS.md`: (1) đừng cho máy tự dò rồi tự x
 nhiều chi tiết sáng; (2) hộp khoanh vùng phải có `z-index` trên thẻ `XGProg`.
 Đã viết báo cáo đầy đủ vào hộp thư AI (`tai-lieu/HOP-THU-AI.md`), mục
 "Xưởng video: 🧽 khoanh tay xoá watermark lệch chỗ".
+Báo cáo trong hộp thư AI: commit `a1d319b`, CI **Kiểm thử** `52740190356` xanh, **Pages** `52739831001` xanh.
