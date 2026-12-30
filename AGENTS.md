@@ -330,8 +330,17 @@ trên `main` chỉ còn là đường thủ công dự phòng.
 - **Làm nét ảnh cũ** bằng `python3 tools/xuong/lam_net_anh_klo.py` (ghi đè tại chỗ, giữ `900×1200`
   + alpha, sổ `docs/assets/klo/lam-net-anh-klo.json`; `--thu` xem trước, `--check` kiểm sổ,
   chạy lại thì bỏ qua ảnh đã nét). Bản gốc lấy lại: `git show <hash-trước>:docs/assets/klo/<tên>.png`.
+- **Watermark lệch chỗ → KHÔNG cho máy tự dò rồi tự xoá.** Đã thử và hỏng: tranh thật có tất
+  trắng, da, đèn, hoa văn sáng nên máy khoanh cả bàn tay, cả chân váy. Giờ máy chỉ **đề xuất
+  khung** trong hộp `🧽`, người dùng duyệt rồi mới xoá.
+  - Hộp `🧽`: 5 nút góc (◤ ◥ ◣ ◢ ▁), `🔍 Tìm gợi ý` (`taqXlTimVet`), kéo tay, `↶ Bỏ khung cuối`,
+    `Bỏ hết khung`; `Xoá vùng` gọi `taqXlXoaChu` (chỉ thay nét chữ, lấy màu điểm sạch gần nhất →
+    giữ nét vẽ phía sau), hộp >45% điểm sáng thì rơi về `taqXlVaHop` (vá gương).
+  - Hộp này phải có `z-index` **trên** thẻ `XGProg` (9999) — đang để `100000`; để 9999 là không
+    kéo được khung ở nửa dưới ảnh.
 - Bài thử: `tools/kiem_xuong_xu_ly_anh_playwright.py` (ảnh mẫu có dải đỏ ở đáy → kiểm đáy sạch,
-  giữ 1200×1600, tắt công tắc thì giữ nguyên, ảnh nhỏ phóng 1,5×, nút ✨ không ghi manifest).
+  giữ 1200×1600, tắt công tắc thì giữ nguyên, ảnh nhỏ phóng 1,5×, nút ✨ không ghi manifest,
+  và: up ảnh có vết lệch chỗ thì **không** tự xoá, hộp 🧽 nút góc + 🔍 + kéo khung xoá đúng vùng).
 
 ### Up ảnh là tự vào game (Xưởng studio, cổng 12001)
 
