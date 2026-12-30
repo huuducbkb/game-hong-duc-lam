@@ -7,6 +7,16 @@ Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · vi�
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
 
+## 2026-12-30 · Xưởng video 🧽: gõ CHỮ watermark để dò + xoá theo mẫu, vá chép hạt (không nhoè), chuyển ảnh ‹ ›, tiến trình %
+- `tools/xuong/build_xuong_video.py` → dựng lại `docs/xuong-video/index.html`: thêm ô `[data-taq-wm-chu]` (nhớ `localStorage['taq_wm_chu']`), nút `🎯 Dò theo chữ`, `‹ ảnh trước` / `ảnh sau ›` + đếm `1 / N` (`[data-taq-wm-dem]`), thanh `%` (`[data-taq-wm-prog]` + `[data-taq-wm-pc]` + `[data-taq-wm-prog-nhan]`).
+- **Dò chữ không cần OCR:** `taqXlMauChu()` vẽ chữ người dùng gõ bằng 5 font × 5 cỡ, `taqXlTimChuMau()` lấy biên Sobel rồi trượt trong 5 dải (4 góc + dải đáy); chấm lại 10 ứng viên đầu bằng `tiLe` = "nét chữ lệch nền cục bộ / phần không phải chữ" → **loại sạch khoanh nhầm** (nếp vải, vân tóc, lá): 6 ảnh sạch → **0 khung sai** (trước lọc: `xtd_05_32` sạch bị 0,87 điểm).
+- **Xoá theo mẫu, chống nhoè:** `taqXlXoaChuTheoMau()` — mặt nạ = **đúng nét chữ của mẫu đã khớp** (nới 1 px) nên chữ bán trong suốt vẫn bị phủ; vá 3 tầng: `taqXlVaLap()` **nội suy hai phía theo trục ngắn** → `taqXlVaMau()` **vá mẫu thật 3×3 (cửa sổ ±8, nguồn chỉ điểm sạch)** → `taqXlThemHat()` **chép hạt + nhiễu cùng biên độ RMS** của vùng sạch; thêm **tinh chỉnh 3 vòng** chỉ dọn sát mép (≤3 px), tổng mặt nạ ≤ 60 %.
+- **Đo trên ảnh thật** (dán `lovecutes.com` trắng 55 %, so với bản sạch): lệch `6,9→7,5` · `26,5→7,8` · `7,9→8,6` · `19,2→12,2`; độ nét vùng vá / bản gốc **0,72 · 1,16 · 0,72 · 0,97** (nhoè kiểu cũ còn 0,05–0,1) → chữ mất mà vải/tóc vẫn có hạt.
+- **Đo trên app** (Playwright 390×844 + 1280×800, mock GitHub API, ảnh `xtd_05_07.webp` dán chữ bằng PIL — **không sửa file nào trong repo**): 🎯 khoanh đúng chữ, `Xoá vùng` → **100 %** + `✅ Đã xoá + đã đẩy lên game`; `‹ ›` đổi ảnh `1/N → 2/N` và giữ chữ đã gõ; **0 pageerror**.
+- Test: Engine **360/0**; API **763/0**; Playwright `tools/kiem_xuong_xu_ly_anh_playwright.py` xanh 2 cỡ (thêm 3 chốt: dò đúng chỗ + `lechSau < 0,5·lechTruoc` + `netSau > 0,5·netGoc`; `‹ ›` + nhớ chữ; tiến trình 100 %).
+- **Kiểm chứng lại Thanh Âm quán (3 điểm sếp gửi lại):** nút 🔊/👁 `(304,106)–(380,140)` @390 · `(794,106)–(870,140)` @1280, **không giao** ảnh Tiểu nhị (`184,477 211×281`); 3 ảnh `tra_sen` cạnh menu cao **279,6 · 279,6 · 295,8 px** @390 (lệch 1,06) và **371,1 · 334,5 · 358,4** @1280 (lệch 1,11); màn xác nhận ảnh **480,6×640,8** @390, đỉnh đầu y=153,9 (**không cắt đầu**), hộp xác nhận y=678,1; fallback `Phở Gà Đêm Sương · chưa có ảnh riêng` hiện **trọn chữ** (đáy 620,0 < mép hộp 678,1); 0 pageerror.
+- Ảnh kiểm chứng mới: `tai-lieu/kiem-chung-wm/chu-{do,sau-xoa}-{390x844,1280x800}.png`, `chu-truoc-sau-cat-390x844.png`; `tai-lieu/kiem-chung-klo/taq3-{nut-va-tieunhi,ba-anh-canh-menu,xac-nhan,fallback-chu}-{390x844,1280x800}.png`.
+
 
 ## 2026-12-30 · Xưởng video: xoá watermark dải đáy + làm nét ảnh Khoái Lạc Oa (giữ HD)
 - `tools/xuong/build_xuong_video.py` → dựng lại `docs/xuong-video/index.html` (2 bản khớp): khung `📜 Xuân Thu Đồ` có thêm hàng `.taq-xtd-loc`: ô `🧽 Xoá watermark` (mặc định bật), ô `✨ Làm nét` (mặc định bật), ô số `dải đáy … %` (mặc định **7**), lưu vào `localStorage['taq_xu_ly_anh']` nên mở lại vẫn nhớ.

@@ -6,6 +6,47 @@
 
 > Cập nhật lần cuối: `2026-12-29` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 868ad61]`).
 
+## BÁO CÁO — Xưởng video: gõ CHỮ watermark để dò + xoá theo mẫu (vá chép hạt, không nhoè) + chuyển ảnh ‹ › + tiến trình % (2026-12-30)
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH <hash>]` — CI **<CI>**, Pages **<PAGES>**, Tách nền **không chạy** (message có `[skip tach-nen]`).
+
+**Sếp yêu cầu 4 thứ, đã làm đủ:**
+
+1. **Gõ chữ watermark** (vd `lovecutes.com`) vào ô mới `[data-taq-wm-chu]` — nhớ ở `localStorage['taq_wm_chu']`, đổi ảnh vẫn giữ chữ.
+2. **`🎯 Dò theo chữ`** — không cần OCR: app **tự vẽ chữ sếp gõ** bằng 5 font hệ thống × 5 cỡ (40 % → 100 % chiều cao dải), lấy **biên cạnh** (Sobel) rồi trượt trong **5 dải** (4 góc + dải đáy, đúng chỗ watermark hay đóng). Điểm = (biên *trong* nét − biên *ngoài* nét) / biên trung bình; sau đó **chấm lại 10 ứng viên đầu** bằng tỉ lệ "nét chữ lệch nền cục bộ / phần không phải chữ" → nếp vải, vân tóc, lá cây bị loại (trước khi lọc: `xtd_05_32` sạch vẫn bị 0,87 điểm; sau khi lọc: **0 khung sai trên 6 ảnh sạch**, vẫn bắt đúng chữ dán ở 2/4 ca khó).
+3. **Nút `‹ ảnh trước` / `ảnh sau ›`** + đếm `1 / N` — sửa watermark liên tiếp không phải đóng hộp mở lại.
+4. **Thanh tiến trình `%`** (`[data-taq-wm-prog]`, nhãn `… đang dò chữ`, `… đang vá nền`, `… đang đẩy lên game`) — xong tới **100 %** và báo `✅ Đã xoá + đã đẩy lên game`.
+
+**Chống nhoè — thay hẳn thuật toán cũ (4 tầng, mỗi tầng sửa một kiểu nhoè):**
+
+- **Mặt nạ = đúng nét chữ của mẫu đã khớp** (nới 1 px) chứ không dùng ngưỡng sáng — nên chữ **bán trong suốt 55 %** vẫn bị phủ kín (bản cũ để lại nguyên chữ).
+- **Vá bằng nội suy hai phía theo trục ngắn** (trục cắt ngang nét) → giữ được gradient nếp vải, không thành mảng trung bình tối.
+- **Vá bằng mẫu thật (exemplar)**: mỗi điểm chưa biết lấy màu từ mẩu 3×3 giống nhất trong cửa sổ ±8 (nguồn chỉ là điểm **sạch**) → vùng vá có vân thật.
+- **Chép hạt + nhiễu cùng biên độ**: đo RMS hạt của vùng sạch quanh đó, hạt nguồn quá nhỏ thì thêm nhiễu đúng biên độ → **không còn mảng phẳng lì**.
+- **Tinh chỉnh 3 vòng**: còn điểm lệch nền **sát mép mặt nạ (≤3 px)** thì vá tiếp (font thật khác font mẫu vẫn sạch); tổng mặt nạ ≤ 60 % nên không ăn cả khung.
+
+**Đo thật** (Playwright Chromium, ảnh **thật** trong `docs/assets/klo/xuan-thu-do/`, dán `lovecutes.com` trắng 55 % cỡ 3 % chiều cao, so với **bản sạch**):
+
+| Ảnh | Lệch so bản sạch (0–255) | Độ nét vùng vá / bản gốc |
+|---|---|---|
+| `xtd_05_01.webp` (chữ đè lên tay + cà vạt) | 6,9 → **7,5** | **0,72** |
+| `xtd_05_02.webp` (chữ đè nếp vải) | 26,5 → **7,8** | **1,16** |
+| `xtd_05_07.webp` (chữ đè vải + lá) | 7,9 → **8,6** | **0,72** |
+| `xtd_05_32.webp` (chữ đè vải tối) | 19,2 → **12,2** | **0,97** |
+
+→ chữ mất, **không còn vệt chữ**, độ nét vùng vá **0,72–1,16 lần** bản gốc (nhoè kiểu cũ rơi xuống 0,05–0,1).
+
+**Đo trên app thật** (390×844 + 1280×800, mock GitHub API, ảnh `xtd_05_07.webp` dán chữ bằng PIL để không sửa file nào trong repo):
+
+- `🎯` khoanh đúng chữ (khung vàng trùm `lovecutes.com`), `Xoá vùng` → tiến trình chạy tới **100 %**, báo `✅ Đã xoá + đã đẩy lên game (Pages đang dựng lại trang)`; ảnh sau khi xoá **mất hẳn chữ**, nền vải/lá còn nét (xem `tai-lieu/kiem-chung-wm/chu-truoc-sau-cat-390x844.png`).
+- `‹ ảnh trước` / `ảnh sau ›`: đếm `1 / N` → `2 / N`, giữ nguyên chữ đã gõ, quay lại đúng ảnh cũ.
+- **0 pageerror** ở cả 2 cỡ.
+
+**Test:** Engine **360 đạt / 0 hỏng**; API **763 đạt / 0 hỏng**; Playwright `tools/kiem_xuong_xu_ly_anh_playwright.py` xanh **390×844 + 1280×800**, thêm 3 chốt mới: (a) dán chữ lên ảnh có hạt → dò ra đúng chỗ + `lechSau < 0,5 × lechTruoc` + `netSau > 0,5 × netGoc`; (b) `‹ ›` đổi ảnh + nhớ chữ; (c) tiến trình tới **100 %** + nhãn "đã đẩy lên game".
+
+**Ảnh kiểm chứng:** `tai-lieu/kiem-chung-wm/chu-do-{390x844,1280x800}.png` (gõ chữ + 🎯 khoanh đúng), `chu-sau-xoa-…png` (đã xoá + thanh 100 %), `chu-truoc-sau-cat-390x844.png` (phóng 2× vùng chữ trước/sau).
+
+**Giữ nguyên:** không xoá file nào, **không chạy `rembg`**, không sửa pixel PNG nào; 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `0da9863`, `taqMonDangChon` (`ee23eeb`), `.taq-npc-feather-x/-y`, `GainNode` fade nhạc (`d205c8c`), `XGProg` 2 thanh `%` (`4b63304`, `6cb4cbf`), xoá hàng loạt (`84d06be`).
+
 
 ## BÁO CÁO — Xưởng video: 🧽 xoá watermark ĐÃ XOÁ ĐƯỢC THẬT (kính lúp 4 góc + trước/sau + hoàn tác) (2026-12-29)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 868ad61]` — CI **Kiểm thử 52761151984**, Pages **52761152092**, Tách nền **không chạy** (mọi commit có `[skip tach-nen]`).
@@ -101,6 +142,7 @@
 - **Test:** Engine **360/360**; API **754/754**; Playwright Gọi món 390×844 + 1280×800 xanh. Sửa thêm `tools/kiem_taq_goimon_playwright.py`: số ảnh album Xưởng đọc từ `taq-mon-anh.json` thay vì số cứng 15/19/16/50 (người dùng đã thêm/xoá ảnh nên bài thử đỏ oan từ trước).
 - **Giữ nguyên:** 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `0da9863` (Tiểu nhị đúng món, cô A → A), `taqMonDangChon` (`ee23eeb`), feather x/y, `GainNode` fade nhạc (`d205c8c`), `XGProg 2 thanh %` (`4b63304`, `6cb4cbf`), xoá hàng loạt (`84d06be`). Không xoá file nào.
 - **CI/Pages:** [Kiểm thử 52494322358](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52494322358) **success** (Engine 360/0, API 754/0); [Pages 52494322357](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52494322357) **success**; live đã có `168vw` trong `game/play.html` và `meta` 78 key (`01_05 → zoom 0,878 / originY 1`).
+- **Kiểm chứng lại 2026-12-30** (sếp gửi lại 3 điểm): nút 🔊/👁 `(304,106)–(380,140)` @390 · `(794,106)–(870,140)` @1280, **không giao** với ảnh Tiểu nhị cạnh menu (`184,477 211×281` @390 → cách 337 px dọc); 3 ảnh `tra_sen` cạnh menu hiển thị **279,6 · 279,6 · 295,8 px** @390 (lệch **1,06 lần**) và **371,1 · 334,5 · 358,4 px** @1280 (lệch **1,11 lần**); màn xác nhận ảnh **480,6×640,8 px** @390 (đỉnh đầu y=153,9 — **không cắt đầu**, hộp xác nhận y=678,1 → chìm sau hộp ~116 px), @1280 **489×652,1**; khung `Phở Gà Đêm Sương · chưa có ảnh riêng` hiện **trọn chữ** (đáy chữ 620,0 vs mép hộp 678,1 → cách 58 px); **0 pageerror**. Ảnh mới: `tai-lieu/kiem-chung-klo/taq3-{nut-va-tieunhi,ba-anh-canh-menu,xac-nhan,fallback-chu}-{390x844,1280x800}.png`; `tools/kiem_taq_goimon_playwright.py` xanh 2 cỡ.
 
 ## BÁO CÁO — Sửa ảnh Tiểu nhị Thanh Âm quán (2026-12-28)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 0da9863ad246ed16b5aba21de1b499aa39532306]` — CI và Pages xanh.

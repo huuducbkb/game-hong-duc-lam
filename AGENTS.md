@@ -2243,3 +2243,9 @@ Bốn luật rút ra:
 4. **Đừng cho máy tự dò rồi tự xoá.** `🔍 Tìm gợi ý` từng báo "có watermark" ở 127/128 tranh
    (khung chỉ vào cành hoa, mặt trăng, tất). Đã bỏ; thay bằng **ô phóng to 4 góc** để người
    dùng tự khoanh — watermark thật chỉ cao ~6 px trong ảnh 1536 px.
+5. **Muốn bắt watermark chữ thì hãy *vẽ lại* chữ người dùng gõ** (5 font × 5 cỡ) rồi khớp theo
+   **biên cạnh** — nhưng phải **chấm lại** bằng "nét chữ lệch nền cục bộ nhiều hơn phần không
+   phải chữ", nếu không nếp vải/vân tóc cũng đạt điểm cao (đã đo: ảnh sạch bị 0,87 điểm oan).
+6. **Vá chống nhoè phải 3 tầng**: nội suy hai phía theo trục ngắn → **vá mẫu thật 3×3** → **chép
+   hạt + nhiễu đúng biên độ RMS** của vùng sạch. Chỉ nội suy thì ra mảng phẳng lì; chỉ chép hạt
+   thì hạt nguồn quá nhỏ, vẫn phẳng.

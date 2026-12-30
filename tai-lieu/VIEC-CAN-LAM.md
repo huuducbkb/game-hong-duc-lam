@@ -5,6 +5,16 @@
 > Cập nhật lần cuối: **2026-12-29** (Xưởng video: 🧽 xoá watermark xoá được THẬT — kính lúp 4 góc, trước/sau, hoàn tác)
 
 
+## ✅ XONG 2026-12-30 — Xưởng video 🧽: gõ chữ watermark, dò theo mẫu, vá không nhoè, chuyển ảnh ‹ ›, tiến trình %
+- [x] Ô **`Chữ watermark`** (`lovecutes.com`…) — nhớ ở `localStorage['taq_wm_chu']`, đổi ảnh vẫn giữ.
+- [x] **`🎯 Dò theo chữ`** — tự vẽ chữ đã gõ (5 font × 5 cỡ), khớp **biên cạnh** trong 5 dải (4 góc + dải đáy); chấm lại top 10 bằng "nét chữ lệch nền nhiều hơn phần không phải chữ" → **0 khung sai trên 6 ảnh sạch** (trước lọc `xtd_05_32` bị 0,87 điểm oan).
+- [x] **Xoá theo mẫu, không nhoè** — mặt nạ = đúng nét chữ mẫu (nới 1 px) → nội suy hai phía → **vá mẫu thật 3×3** → **chép hạt + nhiễu đúng biên độ**; tinh chỉnh 3 vòng sát mép. Đo: lệch so bản sạch `26,5→7,8`, độ nét **0,72–1,16 lần** bản gốc.
+- [x] **`‹ ảnh trước` / `ảnh sau ›`** + đếm `1 / N` trong hộp 🧽.
+- [x] **Thanh tiến trình `%`** — `đang dò chữ` → `đang vá nền` → `đang đẩy lên game` → **100 %** + `✅ Đã xoá + đã đẩy lên game`.
+- [x] Test: Engine **360/0**, API **763/0**, Playwright xưởng 2 cỡ xanh (3 chốt mới), Playwright Gọi món 2 cỡ xanh.
+- [x] Ảnh kiểm chứng: `tai-lieu/kiem-chung-wm/chu-*` + `tai-lieu/kiem-chung-klo/taq3-*` (2 cỡ).
+- [x] Kiểm chứng lại 3 điểm Thanh Âm quán sếp gửi lại (nút trên-phải không đè Tiểu nhị · 3 ảnh cân nhau 1,06 lần · ảnh xác nhận 480,6×640,8 px không cắt đầu · fallback trọn chữ) — số đo ghi ở `HOP-THU-AI.md`.
+
 
 ## ✅ XONG 2026-12-29 — Xưởng video: 🧽 xoá watermark **xoá được thật** (5 lỗi đã sửa)
 - [x] **Lỗi chính:** báo ✅ nhưng **ảnh lớn trong hộp 🧽 không tự nạp lại** → tưởng "không xoá được". Nay nạp lại `?v=` mới + hiện **cặp Trước/Sau** đúng vùng vừa xoá + thông báo `Đã xoá N vùng (x xoá chữ, y vá gương)`.
