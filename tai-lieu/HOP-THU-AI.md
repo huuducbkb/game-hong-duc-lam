@@ -7,7 +7,7 @@
 > Cập nhật lần cuối: `2026-12-29` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 868ad61]`).
 
 ## BÁO CÁO — Xưởng video: gõ CHỮ watermark để dò + xoá theo mẫu (vá chép hạt, không nhoè) + chuyển ảnh ‹ › + tiến trình % (2026-12-30)
-**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH <hash>]` — CI **<CI>**, Pages **<PAGES>**, Tách nền **không chạy** (message có `[skip tach-nen]`).
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 6b68e33]` — CI **[Kiểm thử 52780994845](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52780994845) success**, Pages **[52780994820](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52780994820) success**, Tách nền **không chạy** (message có `[skip tach-nen]`).
 
 **Sếp yêu cầu 4 thứ, đã làm đủ:**
 
