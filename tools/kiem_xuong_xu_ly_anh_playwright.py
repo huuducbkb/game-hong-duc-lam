@@ -63,6 +63,37 @@ def _chu(dong, rong, cao, x, y, so_chu, mau=(250, 250, 250)):
                     dong[py][px * 3:px * 3 + 6] = bytes(mau) * 2
 
 
+def tao_png_nhieu(rong, cao, bien=14, seed=12345):
+    """PNG RGB: nền chuyển sắc + hạt nhiễu từng điểm (giống vải/da) — để đo 'vá không nhoè'."""
+    trang = 0x9E3779B9
+    hang = []
+    for y in range(cao):
+        d = bytearray([0])
+        for x in range(rong):
+            lech = (x * 40) // max(1, rong)
+            r, g, b = 70 + lech, 110 - lech // 3, 130 - lech // 2
+            for _ in range(3):
+                seed = (seed * 1103515245 + 12345) & 0x7FFFFFFF
+                nhieu = ((seed >> 16) % (bien * 2 + 1)) - bien
+                if _ == 0:
+                    r += nhieu
+                elif _ == 1:
+                    g += nhieu
+                else:
+                    b += nhieu
+            d += bytes((max(0, min(255, r)), max(0, min(255, g)), max(0, min(255, b))))
+        hang.append(bytes(d))
+    raw = b"".join(hang)
+
+    def khuc(loai, du):
+        return struct.pack(">I", len(du)) + loai + du + struct.pack(">I", zlib.crc32(loai + du))
+
+    return (b"\x89PNG\r\n\x1a\n"
+            + khuc(b"IHDR", struct.pack(">IIBBBBB", rong, cao, 8, 2, 0, 0, 0))
+            + khuc(b"IDAT", zlib.compress(raw, 6))
+            + khuc(b"IEND", b""))
+
+
 def tao_png_vet(rong, cao, vet):
     """PNG RGB: nền chuyển sắc + các vết 'watermark chữ' trắng ở vị trí tuỳ ý.
 
@@ -389,10 +420,114 @@ def kiem(browser, rong, cao):
     assert kq_sang["xoa"] is True, ("phải xoá được chữ trắng trên nền sáng", kq_sang)
     assert kq_sang["con"] == 0, ("chữ trắng trên nền sáng vẫn còn", kq_sang)
 
+    # 6g. CHỮ WATERMARK: dán chữ bán trong suốt lên tranh thật → gõ chữ → dò theo mẫu → xoá.
+    #     Đo bằng so với BẢN SẠCH: chữ phải mất quá nửa độ lệch, mà vùng vá vẫn còn độ nét.
+    kq_chu = page.evaluate("""async ([b64])=>{
+        const im=new Image(); im.src='data:image/png;base64,'+b64;
+        await new Promise(ok=>{ im.onload=ok; im.onerror=ok; });
+        const W=im.width, H=im.height;
+        const sach=document.createElement('canvas'); sach.width=W; sach.height=H;
+        const sctx=sach.getContext('2d',{willReadFrequently:true}); sctx.drawImage(im,0,0);
+        const cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+        const c=cv.getContext('2d',{willReadFrequently:true}); c.drawImage(im,0,0);
+        const px=Math.round(H*0.028);
+        c.save(); c.globalAlpha=0.55; c.fillStyle='#fff';
+        c.font='bold '+px+'px system-ui, Arial, sans-serif'; c.textBaseline='middle';
+        const chu='lovecutes.com', rong=c.measureText(chu).width;
+        const cx=Math.round(W*0.08), cy=Math.round(H*0.91);
+        c.fillText(chu,cx,cy); c.restore();
+        const hop={x:Math.round(cx-px*2),y:Math.round(cy-px),w:Math.round(rong+px*3),h:Math.round(px*3)};
+        const dSach=sctx.getImageData(hop.x,hop.y,hop.w,hop.h).data;
+        const lech=(ctx)=>{
+          const d=ctx.getImageData(hop.x,hop.y,hop.w,hop.h).data;
+          let s=0;
+          for(let i=0;i<d.length;i+=4) s+=Math.abs(d[i]-dSach[i])+Math.abs(d[i+1]-dSach[i+1])+Math.abs(d[i+2]-dSach[i+2]);
+          return s/(d.length/4)/3;
+        };
+        const net=(ctx)=>{
+          const d=ctx.getImageData(hop.x,hop.y,hop.w,hop.h).data;
+          const lu=(q)=>0.299*d[q]+0.587*d[q+1]+0.114*d[q+2];
+          let s=0,n=0;
+          for(let y=1;y<hop.h-1;y++)for(let x=1;x<hop.w-1;x++){
+            const q=(y*hop.w+x)*4;
+            const v=4*lu(q)-lu(q-4)-lu(q+4)-lu(q-hop.w*4)-lu(q+hop.w*4);
+            s+=v*v; n++;
+          }
+          return n?s/n:0;
+        };
+        const lechTruoc=lech(c), netGoc=net(sctx);
+        const t0=performance.now();
+        const tim=taqXlDoChuToanAnh(cv,chu);
+        const msDo=Math.round(performance.now()-t0);
+        const t1=performance.now();
+        const xoa=taqXlXoaChuTheoMau(c,hop.x,hop.y,hop.w,hop.h,chu,false);
+        const msXoa=Math.round(performance.now()-t1);
+        return {hop:hop, tim:tim, xoa:xoa, msDo:msDo, msXoa:msXoa,
+                lechTruoc:Math.round(lechTruoc*10)/10, lechSau:Math.round(lech(c)*10)/10,
+                netSau:Math.round(net(c)), netGoc:Math.round(netGoc)};
+    }""", [base64.b64encode(tao_png_nhieu(640, 960)).decode()])
+    assert kq_chu["tim"], ("gõ chữ phải dò ra được vùng chữ", kq_chu)
+    h0 = kq_chu["hop"]
+    tim0 = kq_chu["tim"][0]
+    giua_x = tim0["x"] + tim0["w"] / 2
+    giua_y = tim0["y"] + tim0["h"] / 2
+    assert h0["x"] <= giua_x <= h0["x"] + h0["w"] and h0["y"] <= giua_y <= h0["y"] + h0["h"], (
+        "vùng dò được phải nằm đúng chỗ chữ đã dán", tim0, h0)
+    assert kq_chu["xoa"] is True, ("phải xoá được theo mẫu chữ", kq_chu)
+    assert kq_chu["lechSau"] < 0.5 * kq_chu["lechTruoc"], (
+        "xoá theo mẫu chữ phải làm chữ mất quá nửa (còn lệch quá nhiều = chưa xoá)", kq_chu)
+    assert kq_chu["netSau"] > 0.5 * kq_chu["netGoc"], (
+        "vùng vá không được nhoè: độ nét phải còn trên nửa bản gốc", kq_chu)
+
+    # 6h. Nút chuyển ảnh ‹ › trong hộp 🧽 + nhớ chữ đã gõ.
+    hop.locator('[data-taq-xtd-anh="xtd_05_01.png"] .taq-album-wm').click()
+    page.wait_for_selector("#taqWmModal:not([hidden])")
+    page.wait_for_function("() => {const i=document.querySelector('[data-taq-wm-anh]');"
+                           " return i && i.complete && i.naturalWidth>0;}", timeout=15000)
+    o_chu = page.locator("#taqWmModal [data-taq-wm-chu]")
+    o_chu.fill("lovecutes.com")
+    page.wait_for_timeout(120)
+    assert page.evaluate("() => localStorage.getItem('taq_wm_chu')") == "lovecutes.com", (
+        "chữ watermark phải được nhớ lại cho lần sau")
+    dem = page.locator("#taqWmModal [data-taq-wm-dem]").inner_text()
+    assert "/" in dem and dem.strip().split("/")[0].strip() == "1", ("phải hiện 1 / N ảnh", dem)
+    src_a = page.evaluate("() => document.querySelector('[data-taq-wm-anh]').src.split('?')[0]")
+    page.locator('#taqWmModal button:has-text("ảnh sau ›")').click()
+    page.wait_for_timeout(400)
+    src_b = page.evaluate("() => document.querySelector('[data-taq-wm-anh]').src.split('?')[0]")
+    assert src_b != src_a, "nút ảnh sau phải chuyển sang ảnh khác"
+    dem_b = page.locator("#taqWmModal [data-taq-wm-dem]").inner_text()
+    assert dem_b.strip().split("/")[0].strip() == "2", ("đếm ảnh phải nhảy sang 2", dem_b)
+    assert page.locator("#taqWmModal [data-taq-wm-chu]").input_value() == "lovecutes.com", (
+        "chuyển ảnh phải giữ chữ watermark đã gõ")
+    page.locator('#taqWmModal button:has-text("‹ ảnh trước")').click()
+    page.wait_for_timeout(400)
+    assert page.evaluate("() => document.querySelector('[data-taq-wm-anh]').src.split('?')[0]") == src_a, (
+        "nút ảnh trước phải quay lại ảnh cũ")
+    # 6i. Thanh tiến trình %: chạy hết phải tới 100 % và báo đã đẩy lên game.
+    page.locator('#taqWmModal button:has-text("◣ dưới-trái")').click()
+    page.wait_for_timeout(120)
+    page.locator("#taqWmModal [data-taq-wm-xoa]").click()
+    page.wait_for_function("() => document.querySelector('[data-taq-wm-prog]') && "
+                           "!document.querySelector('[data-taq-wm-prog]').hidden && "
+                           "document.querySelector('[data-taq-wm-pc]').innerText.indexOf('100') >= 0",
+                           timeout=30000)
+    assert "đã đẩy lên game" in page.locator("#taqWmModal [data-taq-wm-prog-nhan]").inner_text(), (
+        "tiến trình phải báo đã đẩy lên game",
+        page.locator("#taqWmModal [data-taq-wm-prog-nhan]").inner_text())
+    if page.locator("#taqWmModal [data-taq-wm-hoantac]").is_visible():
+        page.locator("#taqWmModal [data-taq-wm-hoantac]").click()
+        page.wait_for_function("() => document.querySelector('[data-taq-wm-tt]')"
+                               ".innerText.indexOf('Đã trả ảnh') >= 0", timeout=30000)
+    page.locator('#taqWmModal [onclick="taqWmDong()"]').click()
+    page.wait_for_timeout(150)
+
     assert not loi, loi
     print(f"  ✓ xưởng xử lý ảnh {rong}×{cao}: không tự đoán xoá watermark lệch chỗ · dải đáy khi đặt 7 · "
           "giữ HD 1200×1600 · tắt công tắc thì giữ nguyên · phóng 1,5× ảnh nhỏ · "
-          "✨ xử lý lại không ghi manifest · 🧽 nút góc + kính lúp 4 góc + khoanh tay đúng vùng · ảnh lớn tự nạp lại + Hoàn tác · xoá được chữ trắng trên nền sáng · 0 pageerror")
+          "✨ xử lý lại không ghi manifest · 🧽 nút góc + kính lúp 4 góc + khoanh tay đúng vùng · ảnh lớn tự nạp lại + Hoàn tác · "
+          "xoá được chữ trắng trên nền sáng · gõ chữ watermark thì dò + xoá theo mẫu (không nhoè) · "
+          "nút chuyển ảnh ‹ › (nhớ chữ) · thanh tiến trình tới 100 % + báo đã đẩy lên game · 0 pageerror")
     page.close()
 
 
