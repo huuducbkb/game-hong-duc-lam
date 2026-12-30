@@ -4,7 +4,23 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2026-12-29` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH e216fdd]`).
+> Cập nhật lần cuối: `2026-12-30` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH <hash>]`).
+
+
+## BÁO CÁO — Xưởng video: xoá watermark từng tranh + làm nét ảnh Khoái Lạc Oa (2026-12-30)
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH <hash>]` — CI **<run>**, Pages **<run>**, Tách nền **không chạy** (message có `[skip tach-nen]`).
+- **Trong khung `📜 Xuân Thu Đồ`** (Xưởng video) có thêm hàng tuỳ chọn: `🧽 Xoá watermark` (mặc định **bật**), `✨ Làm nét` (mặc định **bật**), `dải đáy … %` (mặc định **7**). Mở lại trang vẫn nhớ (localStorage).
+- **Xoá watermark:** vá dải đáy bằng **lật gương** dải ngay phía trên rồi làm mờ lan qua mép, nên chữ/logo sát đáy biến mất mà không lộ vệt trắng. Muốn giữ nguyên thì bỏ tick hoặc đặt `dải đáy = 0`.
+- **Làm nét:** unsharp 3×3 (hệ số 0,62) ngay trong canvas, bỏ qua điểm trong suốt (alpha < 8) nên ảnh tách nền không bị viền sáng.
+- **Giữ HD:** ảnh **không bao giờ bị thu nhỏ**; chỉ ảnh có cạnh dài < 1200 px mới phóng 1,5×. Ảnh up vào Xuân Thu Đồ luôn lưu `.png` (JPEG/WebP cũng ra PNG) với tên `xtd_<tiểu nhị>_<NN>.png`, manifest không đổi.
+- **Nút `✨` trên từng tranh đã có:** tải tranh về, xoá watermark + làm nét, **ghi đè đúng đường dẫn**, không ghi manifest — dùng để dọn những tranh đã up từ trước.
+- **Ảnh úp vào album Khoái Lạc Oa** (đường tick PNG đã tách nền) cũng được làm nét sau khi chuẩn hoá 3:4: không đổi kích thước, không đổi alpha, không đổi `meta`.
+- **73 PNG cũ** `docs/assets/klo/klo_npc_taq_mon_*.png` đã làm nét tại chỗ bằng `tools/xuong/lam_net_anh_klo.py` (bán kính 1,2 · 90% · ngưỡng 3): vẫn `900×1200 RGBA`, tổng `47,0 → 51,1 MB` (+8,6%); chạy lại bỏ qua **73/73**, `--check` **0 hỏng**. Bản gốc lấy lại được bằng `git show <hash-trước>:docs/assets/klo/<tên>.png`.
+- **Gộp với bot:** rebase lên `origin/main` (đi trước 144 commit); 3 ảnh bot đã xoá thì giữ việc xoá, 2 ảnh mới cũng đã làm nét, sổ làm nét tự dọn mục ảnh đã xoá (`--check` 0 hỏng / 73 ảnh).
+- **Đo thật** (Playwright, 390×844 + 1280×800, mock GitHub API, ảnh mẫu 1200×1600 có dải đỏ 7% đáy): ảnh ra `xtd_05_02.png` vẫn **1200×1600**, **0 điểm đỏ** ở hàng đáy, ruột ảnh còn màu; tắt `🧽` thì hàng đáy **vẫn đỏ**; ảnh 400×520 → **600×780**; nút `✨` PUT đúng `xtd_05_01.png` và **không** PUT manifest; **0 pageerror**.
+- **Test:** Engine **360/0**; API **763/0**; Playwright `tools/kiem_xuong_xu_ly_anh_playwright.py` (mới) + `tools/kiem_taq_xtd_playwright.py` xanh 2 cỡ.
+- **Ảnh kiểm chứng:** `tai-lieu/kiem-chung-klo/xuong-xu-ly-anh-{390,1280}.jpg`, `xuong-xu-ly-anh-xong-390.jpg`, `xuong-xoa-watermark-truoc.jpg` / `-sau.jpg` / `-sau-dai-day.jpg`, `klo-lam-net-truoc.jpg` / `klo-lam-net-sau.jpg`.
+- **Giữ nguyên:** không xoá file nào, không chạy rembg; 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `0da9863`, `taqMonDangChon`, feather x/y, `GainNode`, `XGProg` 2 thanh %, xoá hàng loạt, `taqChuanHoaPng`/`TAQ_KHUNG`.
 
 ## BÁO CÁO — Xuân Thu Đồ: album tranh gốc riêng từng Tiểu nhị cho 4 món đặc biệt (2026-12-29)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH e216fdd]` — code `045ae8d`, báo cáo `1f4f6c3`, vá nút `e216fdd`. CI **[Kiểm thử 52550332183](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52550332183) success**, Pages **[52550332322](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52550332322) success**, Tách nền **không chạy** (message có `[skip tach-nen]`, không đụng `xuong-inbox/`).

@@ -7,6 +7,28 @@ Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · vi�
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
 
+
+## 2026-12-30 · Xưởng video: xoá watermark dải đáy + làm nét ảnh Khoái Lạc Oa (giữ HD)
+- `tools/xuong/build_xuong_video.py` → dựng lại `docs/xuong-video/index.html` (2 bản khớp): khung `📜 Xuân Thu Đồ` có thêm hàng `.taq-xtd-loc`: ô `🧽 Xoá watermark` (mặc định bật), ô `✨ Làm nét` (mặc định bật), ô số `dải đáy … %` (mặc định **7**), lưu vào `localStorage['taq_xu_ly_anh']` nên mở lại vẫn nhớ.
+- Xử lý chạy **trong trình duyệt** trước khi đẩy GitHub: `taqXlXuLyAnh()` giải mã ảnh → canvas đúng cỡ gốc (chỉ phóng **1,5×** khi cạnh dài < 1200 px, **không bao giờ thu nhỏ** ảnh HD) → `taqXlXoaWatermark()` vá dải đáy bằng cách **lật gương** dải ngay trên rồi làm mờ lan qua mép (downsample 6×) → `taqXlLamNet()` unsharp 3×3 (hệ số 0,62, bỏ qua điểm alpha < 8) → PNG giữ alpha.
+- `taqXtdUp()` xử lý từng tệp trước khi `kloPutGitHub`, nên tên lưu luôn là `xtd_<base>_<NN>.png` (ảnh JPEG/WebP up vào cũng ra PNG sạch). Thêm nút `✨` (góc dưới-trái mỗi tranh, `.taq-album-xu-ly`) → `taqXtdXuLyLai()` tải tranh cũ, xử lý, **ghi đè đúng đường dẫn**, **không** ghi manifest.
+- Ảnh úp vào album Khoái Lạc Oa (đường tick PNG đã tách nền, `taqAlbumUp`) cũng được làm nét sau khi chuẩn hoá 3:4 (`taqXlLamNetBlob`, hệ số 0,55) — **không đổi kích thước, không đổi alpha, không đổi meta**.
+- File mới `tools/xuong/lam_net_anh_klo.py` (+ sổ `docs/assets/klo/lam-net-anh-klo.json`): unsharp mask bán kính 1,2 · 90% · ngưỡng 3, ghi đè tại chỗ, **giữ 900×1200 + alpha**, chạy lại thì bỏ qua ảnh đã nét, có `--thu` và `--check`.
+- **Đo thật** (Playwright Chromium 390×844 + 1280×800, mock GitHub API, ảnh mẫu 1200×1600 có dải đỏ 7% đáy):
+  - Ảnh up vào Xuân Thu Đồ ra `xtd_05_02.png`, vẫn **1200×1600**, hàng đáy **không còn điểm đỏ** nào (quét mỗi 97 px), ruột ảnh vẫn có màu (không bị xoá trắng).
+  - Tắt ô `🧽` → hàng đáy **vẫn đỏ** (công tắc có tác dụng thật).
+  - Ảnh nhỏ 400×520 → **600×780** (phóng 1,5×).
+  - Nút `✨` → `PUT …/xuan-thu-do/xtd_05_01.png`, **không** PUT manifest (đếm trước/sau bằng nhau).
+  - **0 pageerror** ở cả 2 cỡ.
+  - `tools/kiem_taq_xtd_playwright.py` cũ: ảnh thử đổi sang PNG thật (trước đây là bytes JPEG rác, qua xử lý sẽ hỏng), kỳ vọng tên `xtd_05_03.png` / `xtd_05_04.png`, thêm `XGProg.dong()` trước khi bấm lưới; 2 cỡ xanh.
+  - Làm nét 73 PNG Khoái Lạc Oa: `47,0 MB → 51,1 MB` (+8,6%); chạy lại bỏ qua **73/73**; `--check` **0 hỏng**; kích thước và alpha giữ nguyên (`900×1200 RGBA`).
+- **Ảnh kiểm chứng:** `tai-lieu/kiem-chung-klo/xuong-xu-ly-anh-{390,1280}.jpg` (hàng tuỳ chọn trong khung úp), `xuong-xu-ly-anh-xong-390.jpg`, `xuong-xoa-watermark-truoc.jpg` / `xuong-xoa-watermark-sau.jpg` / `xuong-xoa-watermark-sau-dai-day.jpg` (dải đỏ đáy trước–sau), `klo-lam-net-truoc.jpg` / `klo-lam-net-sau.jpg` (crop mặt `klo_npc_taq_mon_01.png`, bản trước lấy từ `git show HEAD:…`).
+- **Test:** Engine **360/0**; API **763/0**; Playwright mới `tools/kiem_xuong_xu_ly_anh_playwright.py` + `kiem_taq_xtd_playwright.py` xanh 2 cỡ, 0 pageerror.
+- **Gộp với bot:** nhánh `main` trên GitHub đã đi trước 144 commit (bot tách nền + tranh Xuân Thu Đồ). Đã rebase lên `origin/main`: 3 ảnh bot đã xoá (`01_06`, `03_12`, `03_14`) thì **giữ việc xoá**, không hồi sinh; 2 ảnh mới về sau (`05_02`, `08`) cũng đã làm nét; sổ `lam-net-anh-klo.json` tự bỏ mục của ảnh đã xoá nên `--check` **0 hỏng** (73 ảnh).
+- **Lưu ý:** việc này **đổi pixel 73 PNG** trong `docs/assets/klo/` (sếp đã đồng ý "cứ làm theo mặc định"); bản gốc lấy lại được bằng `git show <hash-trước>:docs/assets/klo/<tên>.png`. Ảnh úp về sau là **ảnh HD** nên pipeline không thu nhỏ, chỉ làm nét + xoá dải watermark.
+- **Giữ nguyên:** không xoá file nào, không chạy rembg; 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `0da9863`, `taqMonDangChon` (`ee23eeb`), feather x/y, `GainNode` (`d205c8c`), `XGProg` 2 thanh % (`4b63304`, `6cb4cbf`), xoá hàng loạt (`84d06be`), `taqChuanHoaPng`/`TAQ_KHUNG` (`da45e1d`).
+
+
 ## 2026-12-29 · Xuân Thu Đồ — album tranh gốc riêng từng Tiểu nhị cho 4 món đặc biệt
 - `docs/game/play.html`: thêm nút `📜 Xem Xuân Thu Đồ` trong hộp xác nhận Gọi món, **chỉ hiện khi `mon.dacBiet`** (Gỏi Ngó Sen · Phở Gà · Rượu Bầu Đá · Nem Công). Giá **10 LT mở 1 lần**, mở lại **0 LT**; trạng thái mở lưu trong phiên (`st.taq_xtd_mo` + `luuPhien()`), không mất khi tải lại. Album trống → nút khoá `📜 Xuân Thu Đồ (chưa có)`, không trừ tiền. Thiếu tiền → báo `Không đủ linh thạch để mở Xuân Thu Đồ: cần 10 LT…`, không mở gallery. Gallery toàn màn hình `#taqXtdModal` (lướt ngang `scroll-snap-type: x mandatory`, nút `‹ ›`, đếm `1 / N`, `Đóng ✕`); đóng gallery quay lại **đúng** hộp xác nhận và đúng tiểu nhị.
 - `docs/xuong-video/index.html` + `tools/xuong/build_xuong_video.py` (2 bản JS giống hệt từng ký tự, có test so khớp): mỗi ảnh tiểu nhị của 4 món đặc biệt có nút `📜 N` → mở khung quản lý **theo đúng tiểu nhị đó**; úp nhiều tranh một lượt, tên `xtd_<base>_<NN>.<ext>`, lưu thẳng `docs/assets/klo/xuan-thu-do/` (**không** qua rembg, giữ nguyên pixel gốc), manifest `docs/assets/klo/taq-xuan-thu-do.json` (key = tên file tiểu nhị) lưu **1 lần** ở cuối, message có `[skip tach-nen]`; `XGProg` báo `x/y tệp`; tick chọn + `🗑 Xoá` hàng loạt xoá đúng tranh đã chọn; xoá PNG tiểu nhị đang có album thì `confirm()` **cảnh báo** và **không** xoá tranh.

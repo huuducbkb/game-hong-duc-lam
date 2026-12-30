@@ -215,14 +215,15 @@ def kiem_xuong(browser, rong, cao):
     f1 = os.path.join(tmp, "tranh-a.jpg")
     f2 = os.path.join(tmp, "tranh-b.jpg")
     for f in (f1, f2):
+        # Ảnh thật: Xưởng xoá watermark + làm nét trong canvas trước khi up (ra PNG).
         with open(f, "wb") as fh:
-            fh.write(b"\xff\xd8\xff\xe0" + b"0" * 64)
+            fh.write(PNG_1PX)
     hop.locator("input[data-taq-xtd-input]").set_input_files([f1, f2])
     page.wait_for_timeout(1600)
     up = [u for u in gui if "/xuan-thu-do/" in u]
     assert len(up) == 2, up
-    assert any(u.endswith("/xtd_05_03.jpg") for u in up), up
-    assert any(u.endswith("/xtd_05_04.jpg") for u in up), up
+    assert any(u.endswith("/xtd_05_03.png") for u in up), up
+    assert any(u.endswith("/xtd_05_04.png") for u in up), up
     assert all("contents/docs/assets/klo/xuan-thu-do/" in u for u in up), up
     man = [b for u, b in zip(gui, gui_body) if u.endswith("taq-xuan-thu-do.json")]
     assert len(man) == 1, ("manifest phải lưu 1 lần", len(man))
@@ -233,6 +234,8 @@ def kiem_xuong(browser, rong, cao):
     assert "4 tranh" in hop.locator("[data-taq-xtd-dem]").inner_text()
 
     # 4. Tick 2 tranh + xoá hàng loạt: DELETE cả 2, manifest lưu 1 lần.
+    page.evaluate("XGProg.dong()")  # đóng thẻ tiến trình cho khỏi che lưới tranh
+    page.wait_for_timeout(200)
     n_man = len([u for u in gui if u.endswith("taq-xuan-thu-do.json")])
     for anh in ("xtd_05_01.jpg", "xtd_05_02.jpg"):
         hop.locator(f'[data-taq-xtd-anh="{anh}"] .taq-album-tick').click()

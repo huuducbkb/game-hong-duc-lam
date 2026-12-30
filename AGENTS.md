@@ -317,6 +317,22 @@ Trang Xưởng video cũng có ô chọn file cho từng ảnh trailer (`v01`…
 chọn video intro. Video đi vào `xuong-video-inbox/` trên nhánh tạm; `xuong-video-inbox/`
 trên `main` chỉ còn là đường thủ công dự phòng.
 
+### Ảnh Tiểu nhị Khoái Lạc Oa: xoá watermark + làm nét (2026-12-30)
+
+- **Xưởng video** xử lý ảnh **trong trình duyệt** trước khi đẩy GitHub: khung `📜 Xuân Thu Đồ`
+  có `🧽 Xoá watermark` (mặc định bật, `dải đáy … %` = 7) và `✨ Làm nét` (unsharp 3×3, hệ số 0,62).
+  Xoá watermark = vá dải đáy bằng **lật gương** dải ngay trên + làm mờ lan qua mép; muốn giữ
+  nguyên thì bỏ tick hoặc đặt `dải đáy = 0`.
+- **Không bao giờ thu nhỏ ảnh**: chỉ phóng 1,5× khi cạnh dài < 1200 px, nên ảnh HD giữ nguyên
+  độ phân giải. Ảnh up vào Xuân Thu Đồ luôn ra `.png` (`xtd_<tiểu nhị>_<NN>.png`).
+- Nút `✨` trên từng tranh đã có → xử lý lại, **ghi đè đúng đường dẫn**, không ghi manifest.
+  Album Khoái Lạc Oa (tick PNG đã tách nền) được làm nét sau chuẩn hoá 3:4, không đổi cỡ/alpha/meta.
+- **Làm nét ảnh cũ** bằng `python3 tools/xuong/lam_net_anh_klo.py` (ghi đè tại chỗ, giữ `900×1200`
+  + alpha, sổ `docs/assets/klo/lam-net-anh-klo.json`; `--thu` xem trước, `--check` kiểm sổ,
+  chạy lại thì bỏ qua ảnh đã nét). Bản gốc lấy lại: `git show <hash-trước>:docs/assets/klo/<tên>.png`.
+- Bài thử: `tools/kiem_xuong_xu_ly_anh_playwright.py` (ảnh mẫu có dải đỏ ở đáy → kiểm đáy sạch,
+  giữ 1200×1600, tắt công tắc thì giữ nguyên, ảnh nhỏ phóng 1,5×, nút ✨ không ghi manifest).
+
 ### Up ảnh là tự vào game (Xưởng studio, cổng 12001)
 
 Người dùng **chỉ cần up ảnh** — không cần đặt tên, không cần chọn đúng prompt:

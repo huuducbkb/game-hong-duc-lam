@@ -286,7 +286,13 @@ def _taq_xtd_html(key: str) -> str:
         <button type="button" class="taq-xtd-dong" data-taq-xtd-ma="{H.escape(key)}"
                 onclick="taqXtdAn(this.dataset.taqXtdMa)">✕ Đóng</button></div>
       <div class="taq-xtd-note">Tranh gốc <b>Xuân Thu Đồ</b> riêng của tiểu nhị này — <b>không</b> tách nền,
-        giữ nguyên bối cảnh &amp; tỉ lệ gốc. Lưu ở <code>docs/assets/klo/xuan-thu-do/</code>.</div>
+        giữ nguyên bối cảnh &amp; tỉ lệ gốc. Lưu ở <code>docs/assets/klo/xuan-thu-do/</code>.
+        Ảnh HD giữ nguyên độ phân giải; chỉ phóng khi ảnh nhỏ hơn 1200 px.</div>
+      <div class="taq-xtd-loc" data-taq-xtd-loc>
+        <label><input type="checkbox" data-taq-xtd-wm checked> 🧽 Xoá watermark</label>
+        <label><input type="checkbox" data-taq-xtd-net checked> ✨ Làm nét</label>
+        <label>dải đáy <input type="number" min="0" max="25" step="1" value="7" data-taq-xtd-dai>%</label>
+      </div>
       <label class="taq-xtd-up">📜 Úp nhiều tranh
         <input type="file" multiple accept="image/*,.png,.jpg,.jpeg,.webp" data-taq-xtd-input></label>
       <div class="taq-xtd-thumbs" data-taq-xtd-thumbs></div>
@@ -580,6 +586,11 @@ th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;
 .taq-xtd-note code{color:#ffd98a}
 .taq-xtd-up{display:inline-flex;align-items:center;gap:5px;border:1px dashed #7c4a1a;background:rgba(60,26,8,.5);color:#ffd98a;border-radius:8px;padding:5px 9px;font-size:10.5px;cursor:pointer;margin-bottom:6px}
 .taq-xtd-up input{display:none}
+.taq-xtd-loc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 7px;font-size:10.5px;color:#b9a8b7}
+.taq-xtd-loc label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.taq-xtd-loc input[type=checkbox]{width:13px;height:13px;accent-color:#c2843a;cursor:pointer}
+.taq-xtd-loc input[type=number]{width:42px;background:#0c0910;color:#ffd98a;border:1px solid #5d4160;border-radius:6px;padding:2px 4px;font-size:10.5px;font-family:inherit;text-align:center}
+.taq-album-xu-ly{position:absolute;left:2px;bottom:2px;border:1px solid #7c4a1a;background:rgba(60,26,8,.86);color:#ffd98a;font-size:9px;line-height:1;padding:2px 3px;border-radius:5px;cursor:pointer;z-index:2;font-family:inherit}
 .taq-xtd-thumbs{display:flex;flex-wrap:wrap;gap:5px}
 .taq-xtd-thumb{width:52px;height:69px}
 .taq-xtd-tt{margin-top:5px;font-size:10.5px;line-height:1.4;color:#ffcf8a}
@@ -1836,6 +1847,7 @@ function taqXtdHien(ma,ten){
   const s=taqXtdSet(TAQ_XTD_DANG);
   [...s].forEach(t=>{ if(ds.indexOf(t)<0) s.delete(t); });
   hop.hidden=false;
+  taqXlNoi(hop);
   const elTen=hop.querySelector('[data-taq-xtd-ten]');
   if(elTen) elTen.textContent=TAQ_XTD_DANG||'—';
   const elDem=hop.querySelector('[data-taq-xtd-dem]');
@@ -1857,6 +1869,8 @@ function taqXtdHien(ma,ten){
       +'onclick="taqXtdToggleChon(this.dataset.taqXtdTen,this.dataset.taqXtdAnh)">'
       +'<img src="../assets/klo/xuan-thu-do/'+encodeURIComponent(anh)+'?v='+Date.now()+'" alt="" loading="lazy">'
       +'<button type="button" class="taq-album-tick" aria-label="Chọn '+taqAlbumEsc(anh)+'" onclick="event.stopPropagation();taqXtdToggleChon(this.parentNode.dataset.taqXtdTen,this.parentNode.dataset.taqXtdAnh)">'+(chon?'✓':'')+'</button>'
+      +'<button type="button" class="taq-album-xu-ly" data-taq-xtd-anh="'+taqAlbumEsc(anh)+'" data-taq-xtd-ten="'+taqAlbumEsc(TAQ_XTD_DANG)+'" '
+      +'onclick="event.stopPropagation();taqXtdXuLyLai(this)" title="Xoá watermark + làm nét lại '+taqAlbumEsc(anh)+'">✨</button>'
       +'<button type="button" class="taq-album-xoa" data-taq-xtd-anh="'+taqAlbumEsc(anh)+'" data-taq-xtd-ten="'+taqAlbumEsc(TAQ_XTD_DANG)+'" '
       +'onclick="event.stopPropagation();taqXtdXoa(this)" title="Xoá '+taqAlbumEsc(anh)+'">✕</button></span>';
   }).join('');
@@ -1871,6 +1885,160 @@ function taqXtdChonTatCa(ten){
   if(s.size>=ds.length && ds.length) s.clear();
   else ds.forEach(t=>s.add(t));
   taqXtdHien(TAQ_XTD_MA,ten);
+}
+const TAQ_XL_KHOA='taq_xu_ly_anh';
+let TAQ_XL={wm:true,net:true,dai:7};
+function taqXlDoc(){
+  try{
+    const o=JSON.parse(localStorage.getItem(TAQ_XL_KHOA)||'{}');
+    if(typeof o.wm==='boolean') TAQ_XL.wm=o.wm;
+    if(typeof o.net==='boolean') TAQ_XL.net=o.net;
+    const d=parseInt(o.dai,10);
+    if(d>=0 && d<=25) TAQ_XL.dai=d;
+  }catch(e){}
+}
+function taqXlLuu(){
+  try{ localStorage.setItem(TAQ_XL_KHOA,JSON.stringify(TAQ_XL)); }catch(e){}
+}
+function taqXlNoi(hop){
+  const o=hop && hop.querySelector('[data-taq-xtd-loc]');
+  if(!o) return;
+  const wm=o.querySelector('[data-taq-xtd-wm]'), net=o.querySelector('[data-taq-xtd-net]'), dai=o.querySelector('[data-taq-xtd-dai]');
+  if(wm){ wm.checked=TAQ_XL.wm; wm.onchange=()=>{ TAQ_XL.wm=wm.checked; taqXlLuu(); }; }
+  if(net){ net.checked=TAQ_XL.net; net.onchange=()=>{ TAQ_XL.net=net.checked; taqXlLuu(); }; }
+  if(dai){
+    dai.value=TAQ_XL.dai;
+    dai.onchange=()=>{
+      let v=parseInt(dai.value,10);
+      if(!(v>=0)) v=0;
+      if(v>25) v=25;
+      TAQ_XL.dai=v; dai.value=v; taqXlLuu();
+    };
+  }
+}
+function taqXlTuyChon(hop){
+  const o=hop && hop.querySelector('[data-taq-xtd-loc]');
+  if(!o) return {wm:TAQ_XL.wm, net:TAQ_XL.net, dai:TAQ_XL.dai};
+  const wm=o.querySelector('[data-taq-xtd-wm]'), net=o.querySelector('[data-taq-xtd-net]'), dai=o.querySelector('[data-taq-xtd-dai]');
+  const so=parseInt(dai && dai.value,10);
+  return {
+    wm:wm?wm.checked:TAQ_XL.wm,
+    net:net?net.checked:TAQ_XL.net,
+    dai:so>=0 && so<=25 ? so : TAQ_XL.dai
+  };
+}
+function taqXlAnh(file){
+  return new Promise((ok,loi)=>{
+    const u=URL.createObjectURL(file);
+    const im=new Image();
+    im.onload=()=>{ URL.revokeObjectURL(u); ok(im); };
+    im.onerror=()=>{ URL.revokeObjectURL(u); loi(new Error('không đọc được ảnh (máy này không hỗ trợ định dạng đó)')); };
+    im.src=u;
+  });
+}
+function taqXlLamMem(ctx,w,y0,cao,heSo){
+  const nho=document.createElement('canvas');
+  nho.width=Math.max(1,Math.round(w/heSo));
+  nho.height=Math.max(1,Math.round(cao/heSo));
+  const c=nho.getContext('2d');
+  c.drawImage(ctx.canvas,0,y0,w,cao,0,0,nho.width,nho.height);
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0,y0,w,cao); ctx.clip();
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
+  ctx.drawImage(nho,0,0,nho.width,nho.height,0,y0,w,cao);
+  ctx.restore();
+}
+function taqXlXoaWatermark(ctx,w,h,dai){
+  const phan=Math.max(0,Math.min(25,Number(dai)||0));
+  const cao=Math.round(h*phan/100);
+  if(cao<2) return 0;
+  const y0=h-cao;
+  const nguon=Math.min(cao,Math.max(2,Math.round(h*0.12)));
+  if(nguon<2 || y0<nguon) return 0;
+  const tmp=document.createElement('canvas');
+  tmp.width=w; tmp.height=nguon;
+  const tc=tmp.getContext('2d');
+  tc.translate(0,nguon); tc.scale(1,-1);
+  tc.drawImage(ctx.canvas,0,y0-nguon,w,nguon,0,0,w,nguon);
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0,y0,w,cao); ctx.clip();
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
+  ctx.drawImage(tmp,0,0,w,nguon,0,y0,w,cao);
+  ctx.restore();
+  // làm mờ lan qua mép trên dải để giấu đường nối
+  const yMem=Math.max(0,y0-Math.round(cao*0.35));
+  taqXlLamMem(ctx,w,yMem,h-yMem,6);
+  return cao;
+}
+function taqXlLamNet(ctx,w,h,luong){
+  const a=Math.max(0,Math.min(1.5,Number(luong)||0));
+  if(a<=0 || w<3 || h<3) return;
+  const id=ctx.getImageData(0,0,w,h), d=id.data, ra=new Uint8ClampedArray(d);
+  const giua=1+4*a, canh=-a, W4=w*4;
+  for(let y=1;y<h-1;y++){
+    const r=y*W4, tren=r-W4, duoi=r+W4;
+    for(let x=4;x<W4-4;x+=4){
+      const i=r+x;
+      if(d[i+3]<8) continue;
+      ra[i]  =giua*d[i]  +canh*(d[i-4]+d[i+4]+d[tren+x]+d[duoi+x]);
+      ra[i+1]=giua*d[i+1]+canh*(d[i-3]+d[i+5]+d[tren+x+1]+d[duoi+x+1]);
+      ra[i+2]=giua*d[i+2]+canh*(d[i-2]+d[i+6]+d[tren+x+2]+d[duoi+x+2]);
+    }
+  }
+  ctx.putImageData(new ImageData(ra,w,h),0,0);
+}
+async function taqXlXuLyAnh(file,tuy){
+  const im=await taqXlAnh(file);
+  const wGoc=im.naturalWidth||im.width, hGoc=im.naturalHeight||im.height;
+  if(!wGoc || !hGoc) throw new Error('ảnh rỗng (0 px)');
+  const phong=Math.max(wGoc,hGoc)<1200?1.5:1;
+  const cv=document.createElement('canvas');
+  cv.width=Math.round(wGoc*phong); cv.height=Math.round(hGoc*phong);
+  const ctx=cv.getContext('2d');
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
+  ctx.drawImage(im,0,0,cv.width,cv.height);
+  const dai=tuy && tuy.wm ? taqXlXoaWatermark(ctx,cv.width,cv.height,tuy.dai) : 0;
+  if(tuy && tuy.net) taqXlLamNet(ctx,cv.width,cv.height,0.62);
+  const blob=await new Promise((ok,loi)=>cv.toBlob(b=>b?ok(b):loi(new Error('xuất PNG lỗi')),'image/png'));
+  return {blob:blob, rong:cv.width, cao:cv.height, phong:phong, dai:dai};
+}
+async function taqXlLamNetBlob(blob,luong){
+  const im=await taqXlAnh(blob);
+  const w=im.naturalWidth||im.width, h=im.naturalHeight||im.height;
+  if(!w || !h) return blob;
+  const cv=document.createElement('canvas');
+  cv.width=w; cv.height=h;
+  const ctx=cv.getContext('2d');
+  ctx.drawImage(im,0,0);
+  taqXlLamNet(ctx,w,h,luong);
+  return await new Promise((ok,loi)=>cv.toBlob(b=>b?ok(b):loi(new Error('xuất PNG lỗi')),'image/png'));
+}
+async function taqXtdXuLyLai(btn){
+  const ten=btn.dataset.taqXtdTen, anh=btn.dataset.taqXtdAnh;
+  if(!ten || !anh || btn.dataset.dangChay) return;
+  if(!XG.token()){
+    taqXtdTt('<span class="warn">⚠ Chưa kết nối GitHub. Dán token ở mục 🔑 phía trên.</span>');
+    return;
+  }
+  const hop=document.querySelector('[data-taq-xtd="'+TAQ_XTD_MA+'"]');
+  btn.dataset.dangChay='1'; btn.textContent='…';
+  try{
+    taqXtdTt('<span class="muted">Đang tải '+taqAlbumEsc(anh)+' về để xoá watermark + làm nét…</span>');
+    const r=await fetch('../assets/klo/xuan-thu-do/'+encodeURIComponent(anh)+'?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const f=new File([await r.blob()],anh,{type:'image/png'});
+    const x=await taqXlXuLyAnh(f,taqXlTuyChon(hop));
+    await kloPutGitHub(TAQ_XTD_DIR+anh,x.blob,
+      'Xưởng video: xoá watermark + làm nét tranh Xuân Thu Đồ '+taqAlbumEsc(anh)+' [skip tach-nen]');
+    taqXtdHien(TAQ_XTD_MA,ten);
+    taqXtdTt('<span class="ok">✅ Đã xử lý lại '+taqAlbumEsc(anh)+' — '+x.rong+'×'+x.cao+' px'
+      +(x.dai?' · xoá dải đáy '+x.dai+' px':'')+'.</span>');
+    if(window.XGProg) XGProg.theoDoiWorkflow({workflow:'pages.yml', label:'Pages'});
+  }catch(e){
+    taqXtdTt('<span class="warn">⚠ '+(window.XG?XG.loi(e):(e.message||e))+'</span>');
+  }finally{
+    btn.dataset.dangChay=''; btn.textContent='✨';
+  }
 }
 async function taqXtdUp(hop,files){
   files=Array.prototype.slice.call(files||[]);
@@ -1892,16 +2060,24 @@ async function taqXtdUp(hop,files){
     ids=files.map(f=>XGProg.them(f.name||'tranh'));
   }
   hop.dataset.dangGui='1';
+  const tuy=taqXlTuyChon(hop);
   try{
     for(let i=0;i<files.length;i++){
       const f=files[i];
-      const ext='.'+kloDuoiAnh(f);
+      let ext='.'+kloDuoiAnh(f);
       if(ext==='.') throw new Error('Chỉ nhận ảnh .png, .jpg, .jpeg hoặc .webp.');
       if(f.size>20*1024*1024) throw new Error('Tranh quá lớn (>20 MB).');
+      let blob=f;
+      if(tuy.wm || tuy.net){
+        taqXtdTt('<span class="muted">Đang xử lý '+taqAlbumEsc(f.name)+' ('+(i+1)+'/'+files.length+')…</span>');
+        if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'dang',0);
+        const x=await taqXlXuLyAnh(f,tuy);
+        blob=x.blob; ext='.png';
+      }
       const tenAnh='xtd_'+base+'_'+String(++max).padStart(2,'0')+ext;
       if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'dang',0);
       taqXtdTt('<span class="muted">Đang up '+taqAlbumEsc(f.name)+' ('+(i+1)+'/'+files.length+')…</span>');
-      await kloPutGitHub(TAQ_XTD_DIR+tenAnh,f,'Xưởng video: Xuân Thu Đồ '+taqAlbumEsc(ten)+' — '+taqAlbumEsc(tenAnh)+' [skip tach-nen]',p=>{
+      await kloPutGitHub(TAQ_XTD_DIR+tenAnh,blob,'Xưởng video: Xuân Thu Đồ '+taqAlbumEsc(ten)+' — '+taqAlbumEsc(tenAnh)+' [skip tach-nen]',p=>{
         if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'dang',p);
       });
       if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'xong');
@@ -2006,7 +2182,9 @@ async function taqXtdXoaHangLoat(ten){
   }
 }
 function khoiTaoXtdUp(){
+  taqXlDoc();
   document.querySelectorAll('[data-taq-xtd]').forEach(hop=>{
+    taqXlNoi(hop);
     const inp=hop.querySelector('input[data-taq-xtd-input]');
     if(!inp || inp.dataset.ganXtd==='1') return;
     inp.dataset.ganXtd='1';
@@ -2065,6 +2243,7 @@ async function taqAlbumUp(hop, files){
         blob=chuan.blob;
         metaMoi=taqMetaTuWR(chuan.wRatio);
         if(chuan.lech) soAnhCan++;
+        if(TAQ_XL.net) blob=await taqXlLamNetBlob(blob,0.55);
       }
       kloThanh(hop,Math.round(i/files.length*90));
       taqAlbumTt(ma,'<span class="muted">Đang up '+taqAlbumEsc(f.name)+' ('+(i+1)+'/'+files.length+')…</span>');

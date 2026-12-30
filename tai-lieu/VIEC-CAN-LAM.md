@@ -2,8 +2,19 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-29** (Xưởng video: tự căn khung 3:4 + meta zoom cho mọi ảnh úp về sau; `TAQ-17`)
+> Cập nhật lần cuối: **2026-12-30** (Xưởng video: xoá watermark dải đáy + làm nét ảnh Khoái Lạc Oa; `TAQ-19`)
 
+
+
+## ✅ XONG 2026-12-30 — Xưởng video: xoá watermark + làm nét ảnh (giữ HD)
+- [x] Khung `📜 Xuân Thu Đồ` thêm hàng tuỳ chọn: `🧽 Xoá watermark` (bật), `✨ Làm nét` (bật), `dải đáy … %` (7) — nhớ qua `localStorage['taq_xu_ly_anh']`.
+- [x] Xử lý trong trình duyệt trước khi up: vá dải watermark đáy bằng lật gương + làm mờ mép, unsharp 3×3, ra PNG; **không thu nhỏ ảnh HD**, chỉ phóng 1,5× khi cạnh dài < 1200 px.
+- [x] Nút `✨` trên từng tranh đã có → xoá watermark + làm nét lại, ghi đè đúng đường dẫn, **không** ghi manifest.
+- [x] Ảnh úp album Khoái Lạc Oa (tick PNG) được làm nét sau khi chuẩn hoá 3:4 — không đổi cỡ/alpha/meta.
+- [x] `tools/xuong/lam_net_anh_klo.py` (+ sổ `docs/assets/klo/lam-net-anh-klo.json`): làm nét 73 PNG `klo_npc_taq_mon_*.png` tại chỗ, giữ `900×1200` + alpha; chạy lại bỏ qua 73/73; `--check` 0 hỏng; 47,0 → 51,1 MB.
+- [x] Test: Engine **360/0**; API **763/0**; Playwright mới `tools/kiem_xuong_xu_ly_anh_playwright.py` + `kiem_taq_xtd_playwright.py` xanh 2 cỡ, 0 pageerror.
+- [x] Ảnh kiểm chứng: `xuong-xu-ly-anh-{390,1280}.jpg`, `xuong-xoa-watermark-{truoc,sau,sau-dai-day}.jpg`, `klo-lam-net-{truoc,sau}.jpg`.
+- [ ] (chờ push) CI + Pages xanh cho commit này.
 
 ## ✅ XONG 2026-12-29 — Xuân Thu Đồ: album tranh gốc riêng từng Tiểu nhị (4 món đặc biệt)
 - [x] Game: nút `📜 Xem Xuân Thu Đồ` trong hộp xác nhận, **chỉ 4 món `dacBiet`**; 10 LT mở 1 lần, 0 LT xem lại (`st.taq_xtd_mo`); album trống không trừ tiền; thiếu tiền báo rõ.
