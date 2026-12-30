@@ -17,6 +17,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
   - `taqXlXoaChu()` **chỉ xoá TRONG khung khoanh** (trước đây ăn cả phần nới 35 % để ước lượng nền → phá khung cửa).
   - `taqXlXoaChuTheoMau()` thêm **quét sạch dải chữ**: nội suy mỗi cột giữa hàng sát trên và sát dưới dải, **chỉ ở các cột có nét chữ** → hết quầng mờ, cành cây/mặt trăng không bị kéo thành vệt.
 - Trả `docs/assets/klo/xuan-thu-do/xtd_05_03_11.jpeg` về **bản gốc** (`git show 9dcca1d:`) vì bản đang có là kết quả xoá dở (còn vệt ô vuông).
+- **Đã push `main` `1a2b71a`** — CI **Kiểm thử 52791769815 success**, **Pages 52791769804 success** (`[skip tach-nen]`, không chạy tách nền). Ảnh trước/sau: `tai-lieu/kiem-chung-wm/xoa-chu-truoc-sau.png`.
 - Test mới `tools/kiem_wm_phan_hoi_playwright.py` (mock GitHub API, 390×844 + 1280×800): ảnh lớn **`src` là `blob:`** ngay sau khi bấm, nhãn hiện, thông báo có `VỪA SỬA` + `sha`, **đúng 1 lần PUT**, **đổi 23,54 %** điểm ảnh trong khung, **ngoài khung lệch 0,29/255** (chỉ do JPEG xuất lại), **0 pageerror**. Ảnh kiểm chứng `tai-lieu/kiem-chung-wm/phan-hoi-xoa-vung-{390x844,1280x800}.png`.
 
 

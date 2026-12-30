@@ -11,6 +11,7 @@
 - [x] **Lưới an toàn:** khung bị đổi > 45 % điểm ảnh ⇒ trả lại nguyên trạng, báo "khung này không giống chữ".
 - [x] `taqXlXoaChu` chỉ xoá **trong** khung khoanh (trước đây ăn cả phần nới 35 % → phá khung cửa); thêm quét sạch dải chữ (nội suy cột, chỉ cột có nét chữ).
 - [x] Trả `xtd_05_03_11.jpeg` về bản gốc `9dcca1d` (bản đang có là kết quả xoá dở).
+- [x] Push `main` `1a2b71a` — CI Kiểm thử **52791769815** + Pages **52791769804** đều success.
 - [x] Test mới `tools/kiem_wm_phan_hoi_playwright.py` xanh 2 cỡ (blob ngay · nhãn · sha · 1 PUT · 23,54 % đổi trong khung · 0,29/255 ngoài khung · 0 pageerror).
 - [ ] Ảnh `xtd_05_03_11.jpeg` còn watermark thứ hai `lovecutes.com` ở góc trên-phải — sếp khoanh tiếp khi cần.
 

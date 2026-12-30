@@ -7,7 +7,7 @@
 > Cập nhật lần cuối: `2026-12-29` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 868ad61]`).
 
 ## BÁO CÁO — Xưởng video 🧽: "bấm Xoá vùng mà ảnh không đổi" đã sửa (hiện NGAY bản vừa sửa + sha + lưới an toàn) (2026-12-29)
-**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH <hash>]` — CI/Pages: xem mục cuối.
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 1a2b71a]` — CI **[Kiểm thử 52791769815](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52791769815) success**, Pages **[52791769804](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52791769804) success**, Tách nền **không chạy** (message có `[skip tach-nen]`).
 
 **Sếp báo:** bấm **Xoá vùng**, thanh tiến trình chạy nhưng **ảnh không đổi** → không biết đã xoá chưa.
 
