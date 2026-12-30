@@ -5859,3 +5859,5 @@ Push: `69babc5` (tính năng) + `341a48e` (dựng lại trang sau khi bot thêm
 `52726741722` xanh, **Pages** `52726741770` xanh.
 Bài học đã ghi vào `AGENTS.md`: (1) đừng cho máy tự dò rồi tự xoá watermark — tranh thật
 nhiều chi tiết sáng; (2) hộp khoanh vùng phải có `z-index` trên thẻ `XGProg`.
+Đã viết báo cáo đầy đủ vào hộp thư AI (`tai-lieu/HOP-THU-AI.md`), mục
+"Xưởng video: 🧽 khoanh tay xoá watermark lệch chỗ".
