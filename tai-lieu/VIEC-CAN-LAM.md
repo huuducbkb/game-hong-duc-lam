@@ -14,7 +14,7 @@
 - [x] `tools/xuong/lam_net_anh_klo.py` (+ sổ `docs/assets/klo/lam-net-anh-klo.json`): làm nét 73 PNG `klo_npc_taq_mon_*.png` tại chỗ, giữ `900×1200` + alpha; chạy lại bỏ qua 73/73; `--check` 0 hỏng; 47,0 → 51,1 MB.
 - [x] Test: Engine **360/0**; API **763/0**; Playwright mới `tools/kiem_xuong_xu_ly_anh_playwright.py` + `kiem_taq_xtd_playwright.py` xanh 2 cỡ, 0 pageerror.
 - [x] Ảnh kiểm chứng: `xuong-xu-ly-anh-{390,1280}.jpg`, `xuong-xoa-watermark-{truoc,sau,sau-dai-day}.jpg`, `klo-lam-net-{truoc,sau}.jpg`.
-- [ ] (chờ push) CI + Pages xanh cho commit này.
+- [x] Push `main` `31a43d6` (`[skip tach-nen]`) — CI `52715172611` xanh, Pages `52715172659` xanh, Tách nền không chạy.
 
 ## ✅ XONG 2026-12-29 — Xuân Thu Đồ: album tranh gốc riêng từng Tiểu nhị (4 món đặc biệt)
 - [x] Game: nút `📜 Xem Xuân Thu Đồ` trong hộp xác nhận, **chỉ 4 món `dacBiet`**; 10 LT mở 1 lần, 0 LT xem lại (`st.taq_xtd_mo`); album trống không trừ tiền; thiếu tiền báo rõ.

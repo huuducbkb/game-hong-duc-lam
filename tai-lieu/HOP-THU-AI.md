@@ -4,11 +4,11 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2026-12-30` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH <hash>]`).
+> Cập nhật lần cuối: `2026-12-30` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 31a43d6]`).
 
 
 ## BÁO CÁO — Xưởng video: xoá watermark từng tranh + làm nét ảnh Khoái Lạc Oa (2026-12-30)
-**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH <hash>]` — CI **<run>**, Pages **<run>**, Tách nền **không chạy** (message có `[skip tach-nen]`).
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 31a43d6]` — CI **[Kiểm thử 52715172611](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52715172611) success**, Pages **[52715172659](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52715172659) success**, Tách nền **không chạy** (message có `[skip tach-nen]`, không có run nào cho `31a43d6`).
 - **Trong khung `📜 Xuân Thu Đồ`** (Xưởng video) có thêm hàng tuỳ chọn: `🧽 Xoá watermark` (mặc định **bật**), `✨ Làm nét` (mặc định **bật**), `dải đáy … %` (mặc định **7**). Mở lại trang vẫn nhớ (localStorage).
 - **Xoá watermark:** vá dải đáy bằng **lật gương** dải ngay phía trên rồi làm mờ lan qua mép, nên chữ/logo sát đáy biến mất mà không lộ vệt trắng. Muốn giữ nguyên thì bỏ tick hoặc đặt `dải đáy = 0`.
 - **Làm nét:** unsharp 3×3 (hệ số 0,62) ngay trong canvas, bỏ qua điểm trong suốt (alpha < 8) nên ảnh tách nền không bị viền sáng.

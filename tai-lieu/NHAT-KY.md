@@ -26,6 +26,7 @@ kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" �
 - **Test:** Engine **360/0**; API **763/0**; Playwright mới `tools/kiem_xuong_xu_ly_anh_playwright.py` + `kiem_taq_xtd_playwright.py` xanh 2 cỡ, 0 pageerror.
 - **Gộp với bot:** nhánh `main` trên GitHub đã đi trước 144 commit (bot tách nền + tranh Xuân Thu Đồ). Đã rebase lên `origin/main`: 3 ảnh bot đã xoá (`01_06`, `03_12`, `03_14`) thì **giữ việc xoá**, không hồi sinh; 2 ảnh mới về sau (`05_02`, `08`) cũng đã làm nét; sổ `lam-net-anh-klo.json` tự bỏ mục của ảnh đã xoá nên `--check` **0 hỏng** (73 ảnh).
 - **Lưu ý:** việc này **đổi pixel 73 PNG** trong `docs/assets/klo/` (sếp đã đồng ý "cứ làm theo mặc định"); bản gốc lấy lại được bằng `git show <hash-trước>:docs/assets/klo/<tên>.png`. Ảnh úp về sau là **ảnh HD** nên pipeline không thu nhỏ, chỉ làm nét + xoá dải watermark.
+- **Đã push** `main` `31a43d6` (`[skip tach-nen]`) — CI `52715172611` success, Pages `52715172659` success; live `xuong-video/index.html` 200 (có `taqXlXuLyAnh`) + `assets/klo/lam-net-anh-klo.json` 200.
 - **Giữ nguyên:** không xoá file nào, không chạy rembg; 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `0da9863`, `taqMonDangChon` (`ee23eeb`), feather x/y, `GainNode` (`d205c8c`), `XGProg` 2 thanh % (`4b63304`, `6cb4cbf`), xoá hàng loạt (`84d06be`), `taqChuanHoaPng`/`TAQ_KHUNG` (`da45e1d`).
 
 
