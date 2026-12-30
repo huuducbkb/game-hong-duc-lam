@@ -5822,3 +5822,34 @@ Phù lục trong trận thì ngược lại: ném là **cố ý**, nên tự ch�
 **Test:** Python **406 đạt / 1 hỏng** (chỉ còn chốt bàn giao — phiên này giải), JS
 **312 đạt / 0 hỏng**. Thêm 18 phép kiểm Python + 17 phép kiểm JS cho đan, phù lục,
 giá chợ và làm tròn.
+
+### Xưởng video — 🧽 khoanh tay xoá watermark lệch chỗ (2026-12-30)
+
+Sếp gửi ảnh chụp: tranh có watermark **không nằm ở dải đáy** (ví dụ "lovecutes.com"
+góc dưới-trái, "t.me/…" góc trên-trái, "MissKON.com" góc dưới-phải). Bản trước chỉ
+vá dải đáy nên chỗ khác vẫn còn chữ.
+
+Đã thử cho máy **tự dò rồi tự xoá** — hỏng: tranh thật có tất trắng, da, đèn, hoa
+văn sáng nên máy khoanh cả chân váy, cả bàn tay. Vậy nên chốt: **máy không tự xoá**,
+chỉ **đề xuất khung**, người dùng duyệt.
+
+Cách dùng bây giờ (trên điện thoại):
+
+1. Up tranh như cũ (vẫn có công tắc làm nét + dải đáy cho ai muốn).
+2. Thấy chữ còn thì bấm **🧽** trên đúng tấm đó.
+3. Trong hộp khoanh vùng: bấm **một nút góc** (◤ ◥ ◣ ◢ ▁) hoặc **🔍 Tìm gợi ý**,
+   hoặc **kéo tay** một khung quanh chữ.
+4. Bấm **Xoá vùng** → xoá đúng nét chữ, giữ nét vẽ phía sau, ảnh vẫn đúng cỡ.
+
+Chi tiết kỹ thuật:
+
+- `taqXlTimVet` dò chữ/logo sáng (lệch nền, ít màu) ở 4 mép + dải đáy, gộp cụm rồi
+  trả khung — **chỉ để gợi ý**.
+- `taqXlXoaChu` xoá theo mặt nạ nét chữ: mỗi điểm chữ lấy màu trung bình của điểm
+  sạch gần nhất theo 8 hướng, nở mặt nạ 2 px, làm mượt đúng chỗ vá. Hộp có hơn 45%
+  điểm sáng thì bỏ, chuyển sang `taqXlVaHop` (vá gương) như cũ.
+- Hộp khoanh vùng nâng `z-index` lên `100000`: thẻ tiến trình `XGProg` (z-index 9999,
+  nằm đáy màn hình) từng nằm trên, làm kéo khung ở nửa dưới ảnh không ăn.
+
+**Test:** Engine **360 đạt / 0 hỏng**; API **762 đạt / 1 hỏng** (chốt bàn giao — chính
+commit này giải); Playwright xưởng xử lý ảnh **2/2 cỡ** (390×844, 1280×800), 0 pageerror.

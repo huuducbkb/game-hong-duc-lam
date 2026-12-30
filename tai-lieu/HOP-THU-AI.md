@@ -613,3 +613,14 @@ Kiểm:
 - **Đo:** `docs/xuong/index.html` có **34** khối SHARED, **140** lần style mới, **0** khối cũ; `c1/c2 .txt` mỗi tệp đúng **1** khối style.
 - **Kiểm:** `kiem_prompt_anh` **SACH** (106 prompt · 99 ảnh truyện/nhân vật); API **629/0**; engine **341/341**.
 - Trạng thái: `[GITHUB-MAIN · ĐÃ PUSH 687e97e]` — CI **Kiểm thử** xanh (run `50780064144`).
+
+## BÁO CÁO CHO GEMINI — Xưởng video: 🧽 khoanh tay xoá watermark lệch chỗ (2026-12-30)
+
+- Sếp báo: watermark **mỗi ảnh một chỗ** (dưới-trái, trên-trái, dưới-phải), không phải dải đáy. Bản cũ chỉ vá dải đáy nên chỗ khác vẫn còn chữ.
+- Đã **bỏ tự động xoá** khi up và khi bấm ✨: thử nghiệm trên tranh thật cho thấy máy tự dò rồi xoá là ăn mất chi tiết sáng (tất trắng, da, đèn). Up xong giờ chỉ nhắc: "Watermark lệch chỗ thì bấm 🧽 trên từng tranh."
+- Hộp `🧽` có: 5 nút góc (◤ trên-trái · ◥ trên-phải · ◣ dưới-trái · ◢ dưới-phải · ▁ dải đáy), `🔍 Tìm gợi ý` (dò chữ/logo sáng → đề xuất khung), kéo tay để khoanh khít, `↶ Bỏ khung cuối`, `Bỏ hết khung`.
+- `Xoá vùng` dùng `taqXlXoaChu`: chỉ thay điểm nét chữ bằng màu điểm sạch gần nhất (8 hướng), nở mặt nạ 2 px, làm mượt đúng chỗ vá → **giữ nét vẽ phía sau**. Hộp >45% điểm sáng thì tự chuyển `taqXlVaHop` (vá gương). Ảnh vẫn PNG, đúng cỡ gốc.
+- Sửa lỗi thật: hộp khoanh vùng `z-index` 9999 trùng thẻ tiến trình `XGProg` (nằm đáy màn hình) → nửa dưới ảnh không kéo khung được. Đã nâng lên `100000`.
+- **Kiểm:** engine **360/0**; API **762/1** (1 hỏng là chốt bàn giao — commit này giải); Playwright `tools/kiem_xuong_xu_ly_anh_playwright.py` xanh 2 cỡ, 0 pageerror.
+- Ảnh kiểm chứng: `tai-lieu/kiem-chung-klo/xuong-wm-truoc-sau.jpg` (tranh thật `xtd_05_01` — "MissKON.com" góc dưới-phải, trước/sau), `xuong-wm-khoanh-390.jpg`, `xuong-wm-khoanh-khit-390.jpg`, `xuong-nut-xoa-vung-390.jpg`.
+- Trạng thái: `[GITHUB-MAIN · ĐÃ PUSH <hash>]` — CI/Pages: xem mục dưới.

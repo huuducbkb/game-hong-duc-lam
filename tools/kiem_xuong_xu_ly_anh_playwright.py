@@ -51,6 +51,54 @@ def tao_png(rong, cao, mau_nen=(60, 120, 90), mau_dai=(220, 30, 30), dai=0.07):
             + khuc(b"IEND", b""))
 
 
+def _chu(dong, rong, cao, x, y, so_chu, mau=(250, 250, 250)):
+    """Vẽ một dòng 'chữ' gồm các vạch mảnh (giống watermark chữ) vào mảng dòng."""
+    o = 9
+    for c in range(so_chu):
+        cx = x + c * o
+        for dx in (0, 4):
+            for dy in range(10):
+                px, py = cx + dx, y + dy
+                if 0 <= px < rong - 1 and 0 <= py < cao:
+                    dong[py][px * 3:px * 3 + 6] = bytes(mau) * 2
+
+
+def tao_png_vet(rong, cao, vet):
+    """PNG RGB: nền chuyển sắc + các vết 'watermark chữ' trắng ở vị trí tuỳ ý.
+
+    vet = [(x, y, số_chữ), ...] — mỗi vết cao 10 px, rộng 9 px/chữ.
+    """
+    dong = []
+    for y in range(cao):
+        d = bytearray()
+        for x in range(rong):
+            lech = (x * 40) // max(1, rong)
+            d += bytes((min(255, 60 + lech), 120, 90 - lech // 2))
+        dong.append(d)
+    for x, y, so_chu in vet:
+        _chu(dong, rong, cao, x, y, so_chu)
+    raw = b"".join(b"\x00" + bytes(d) for d in dong)
+
+    def khuc(loai, du):
+        return struct.pack(">I", len(du)) + loai + du + struct.pack(">I", zlib.crc32(loai + du))
+
+    return (b"\x89PNG\r\n\x1a\n"
+            + khuc(b"IHDR", struct.pack(">IIBBBBB", rong, cao, 8, 2, 0, 0, 0))
+            + khuc(b"IDAT", zlib.compress(raw, 6))
+            + khuc(b"IEND", b""))
+
+
+def con_sang(dong, kenh, x0, y0, x1, y1, nguong=185):
+    """Còn điểm gần trắng trong vùng? (dùng để biết watermark đã bị xoá chưa)"""
+    for y in range(max(0, y0), min(len(dong), y1)):
+        d = dong[y]
+        for x in range(max(0, x0), min(len(d) // kenh, x1)):
+            r, g, b = d[x * kenh:x * kenh + 3]
+            if r > nguong and g > nguong and b > nguong:
+                return True
+    return False
+
+
 def doc_png(du):
     """Đọc PNG 8-bit không interlace → (rong, cao, so_kenh, các dòng)."""
     assert du[:8] == b"\x89PNG\r\n\x1a\n", "không phải PNG"
@@ -129,8 +177,15 @@ def kiem(browser, rong, cao):
     page.route(f"http://127.0.0.1:{PORT}/docs/assets/klo/taq-xuan-thu-do.json*", lambda r: r.fulfill(
         status=200, content_type="application/json",
         body=json.dumps({"klo_npc_taq_mon_05.png": ["xtd_05_01.png"]})))
-    page.route(f"http://127.0.0.1:{PORT}/docs/assets/klo/xuan-thu-do/**",
-               lambda r: r.fulfill(status=200, content_type="image/png", body=PNG_1PX))
+    anh_that = tao_png_vet(600, 900, [(40, 780, 13), (400, 30, 12)])
+
+    def xtd_route(r):
+        if r.request.url.split("?")[0].endswith("/xtd_05_01.png"):
+            r.fulfill(status=200, content_type="image/png", body=anh_that)
+        else:
+            r.fulfill(status=200, content_type="image/png", body=PNG_1PX)
+
+    page.route(f"http://127.0.0.1:{PORT}/docs/assets/klo/xuan-thu-do/**", xtd_route)
     page.goto(f"http://127.0.0.1:{PORT}/docs/xuong-video/index.html", wait_until="networkidle", timeout=60000)
     page.wait_for_timeout(900)
 
@@ -142,30 +197,47 @@ def kiem(browser, rong, cao):
     assert hop.is_visible()
     assert hop.locator("[data-taq-xtd-wm]").is_checked(), "mặc định phải bật xoá watermark"
     assert hop.locator("[data-taq-xtd-net]").is_checked(), "mặc định phải bật làm nét"
-    assert hop.locator("[data-taq-xtd-dai]").input_value() == "7"
+    assert hop.locator("[data-taq-xtd-dai]").input_value() == "0", "dải đáy mặc định 0 (đã tự dò vết)"
     assert hop.locator(".taq-album-xu-ly").count() == 1, "mỗi tranh phải có nút ✨ xử lý lại"
 
-    # 2. Up 1 ảnh HD có dải watermark đỏ ở đáy → ảnh lên GitHub đã sạch dải, vẫn 1200×1600.
+    # 2. Up ảnh HD có 3 vết watermark lệch chỗ → KHÔNG tự đoán xoá (an toàn), vẫn 1200×1600.
     tmp = tempfile.mkdtemp()
-    f = os.path.join(tmp, "tranh-co-watermark.png")
+    vet = [(20, 16, 14), (24, 1600 - 70, 18), (1200 - 170, 1600 - 60, 16)]
+    f = os.path.join(tmp, "tranh-3-vet.png")
     with open(f, "wb") as fh:
-        fh.write(tao_png(1200, 1600))
+        fh.write(tao_png_vet(1200, 1600, vet))
     hop.locator("input[data-taq-xtd-input]").set_input_files([f])
     page.wait_for_function("() => document.querySelector('[data-taq-xtd=\"goi_ngo_sen\"] [data-taq-xtd-tt]')"
                            ".innerText.indexOf('Đã úp xong') >= 0", timeout=30000)
     up = [(u, b) for u, b in zip(gui, gui_body) if "/xuan-thu-do/" in u]
     assert len(up) == 1, up
     assert up[0][0].endswith("/xtd_05_02.png"), ("ảnh xử lý phải lưu .png", up[0][0])
-    body = json.loads(up[0][1])
-    anh = base64.b64decode(body["content"])
-    w, h, kenh, dong = doc_png(anh)
+    w, h, kenh, dong = doc_png(base64.b64decode(json.loads(up[0][1])["content"]))
     assert (w, h) == (1200, 1600), ("phải giữ nguyên độ phân giải HD", w, h)
-    day = dong[h - 1]
-    for x in range(0, w, 97):
-        r, g, b = day[x * kenh:x * kenh + 3]
+    for x, y, so_chu in vet:
+        assert con_sang(dong, kenh, x - 2, y - 2, x + so_chu * 9 + 2, y + 12), (
+            "không được tự đoán xoá vết khi chưa xem (dễ ăn mất chi tiết)", (x, y))
+    assert "🧽" in hop.locator("[data-taq-xtd-tt]").inner_text(), "phải nhắc bấm 🧽 khi watermark lệch chỗ"
+
+    # 2b. Dải watermark chạy ngang hết đáy (không phải chữ) → đặt "dải đáy 7" thì mới xoá.
+    hop.locator("[data-taq-xtd-dai]").fill("7")
+    hop.locator("[data-taq-xtd-dai]").dispatch_event("change")
+    page.wait_for_timeout(150)
+    f_dai = os.path.join(tmp, "tranh-dai-do.png")
+    with open(f_dai, "wb") as fh:
+        fh.write(tao_png(1200, 1600))
+    hop.locator("input[data-taq-xtd-input]").set_input_files([f_dai])
+    page.wait_for_function("() => document.querySelector('[data-taq-xtd=\"goi_ngo_sen\"] [data-taq-xtd-tt]')"
+                           ".innerText.indexOf('Đã úp xong') >= 0", timeout=30000)
+    up_dai = [(u, b) for u, b in zip(gui, gui_body) if "/xuan-thu-do/" in u and u.endswith(".png")]
+    w_d, h_d, k_d, dong_d = doc_png(base64.b64decode(json.loads(up_dai[-1][1])["content"]))
+    day = dong_d[h_d - 1]
+    for x in range(0, w_d, 97):
+        r, g, b = day[x * k_d:x * k_d + 3]
         assert not (r > 150 and g < 90 and b < 90), ("dải watermark đỏ còn sót ở đáy", x, (r, g, b))
-    giua = dong[h // 2]
-    assert any(giua[x * kenh] > 40 for x in range(0, w, 97)), "ảnh không được thành trắng/xám trơn"
+    hop.locator("[data-taq-xtd-dai]").fill("0")
+    hop.locator("[data-taq-xtd-dai]").dispatch_event("change")
+    page.wait_for_timeout(150)
 
     # 3. Tắt 🧽 Xoá watermark → dải đỏ giữ nguyên (công tắc có tác dụng).
     hop.locator("[data-taq-xtd-wm]").uncheck()
@@ -176,7 +248,7 @@ def kiem(browser, rong, cao):
     hop.locator("input[data-taq-xtd-input]").set_input_files([f2])
     page.wait_for_function("() => document.querySelector('[data-taq-xtd=\"goi_ngo_sen\"] [data-taq-xtd-tt]')"
                            ".innerText.indexOf('Đã úp xong') >= 0", timeout=30000)
-    up2 = [(u, b) for u, b in zip(gui, gui_body) if u.endswith("/xtd_05_03.png")]
+    up2 = [(u, b) for u, b in zip(gui, gui_body) if "/xuan-thu-do/" in u and u.endswith(".png")][-1:]
     assert up2, [u for u, _ in zip(gui, gui_body)]
     w2, h2, k2, dong2 = doc_png(base64.b64decode(json.loads(up2[0][1])["content"]))
     r, g, b = dong2[h2 - 1][:3]
@@ -204,9 +276,56 @@ def kiem(browser, rong, cao):
     w3, h3, _, _ = doc_png(base64.b64decode(json.loads(up3[-1][1])["content"]))
     assert (w3, h3) == (600, 780), ("ảnh nhỏ phải phóng 1,5×", w3, h3)
 
+    # 6. 🧽 khoanh tay: nút góc + 🔍 gợi ý + kéo khung, rồi xoá đúng vùng đã khoanh.
+    hop.locator('[data-taq-xtd-anh="xtd_05_01.png"] .taq-album-wm').click()
+    page.wait_for_selector("#taqWmModal:not([hidden])")
+    page.wait_for_function("() => {const i=document.querySelector('[data-taq-wm-anh]');"
+                           " return i && i.complete && i.naturalWidth>0;}", timeout=15000)
+    page.wait_for_timeout(250)
+    # 6a. Bấm nút góc ◣ dưới-trái → có ngay 1 khung, nút Xoá bật lên.
+    page.locator('#taqWmModal button:has-text("dưới-trái")').click()
+    page.wait_for_timeout(120)
+    assert "Xoá 1 vùng" in page.locator("#taqWmModal [data-taq-wm-xoa]").inner_text()
+    # 6b. 🔍 Tìm gợi ý → phải thấy vết thứ 2 ở góc trên-phải.
+    page.locator('#taqWmModal button:has-text("Tìm gợi ý")').click()
+    page.wait_for_function("() => document.querySelectorAll('#taqWmModal [data-taq-wm-xoa]').length"
+                           " && /Xoá [2-9] vùng/.test(document.querySelector('[data-taq-wm-xoa]').textContent)",
+                           timeout=15000)
+    page.locator('#taqWmModal button:has-text("Bỏ hết khung")').click()
+    page.wait_for_timeout(120)
+    assert "Xoá vùng" == page.locator("#taqWmModal [data-taq-wm-xoa]").inner_text().strip()
+    # 6c. Kéo khung tay quanh logo dưới-trái rồi xoá.
+    cv = page.locator("#taqWmModal [data-taq-wm-vung]")
+    bb = cv.bounding_box()
+    toa = lambda ix, iy: (bb["x"] + ix / 600 * bb["width"], bb["y"] + iy / 900 * bb["height"])
+    x1, y1 = toa(30, 770)
+    x2, y2 = toa(175, 832)
+    page.mouse.move(x1, y1)
+    page.mouse.down()
+    page.mouse.move((x1 + x2) / 2, (y1 + y2) / 2, steps=4)
+    page.mouse.move(x2, y2, steps=4)
+    page.mouse.up()
+    page.wait_for_timeout(150)
+    nut = page.locator("#taqWmModal [data-taq-wm-xoa]")
+    assert "Xoá 1 vùng" in nut.inner_text(), nut.inner_text()
+    truoc = len([u for u in gui if u.endswith("/xtd_05_01.png")])
+    nut.click()
+    page.wait_for_function("() => {const t=document.querySelector('[data-taq-wm-tt]');"
+                           " return t && t.innerText.indexOf('Đã xoá')>=0;}", timeout=30000)
+    sau = [(u, b) for u, b in zip(gui, gui_body) if u.endswith("/xtd_05_01.png")]
+    assert len(sau) == truoc + 1, ("phải ghi đè đúng tranh đã khoanh", len(sau))
+    w6, h6, k6, dong6 = doc_png(base64.b64decode(json.loads(sau[-1][1])["content"]))
+    assert (w6, h6) == (600, 900), ("khoanh tay phải giữ nguyên kích thước", w6, h6)
+    assert not con_sang(dong6, k6, 30, 770, 175, 832), "vùng khoanh tay vẫn còn watermark trắng"
+    _, _, _, goc = doc_png(anh_that)
+    assert dong6[300][300 * k6:300 * k6 + 3] == goc[300][900:903], "không được đụng vùng ngoài khung"
+    page.locator('#taqWmModal [onclick="taqWmDong()"]').click()
+    page.wait_for_timeout(150)
+
     assert not loi, loi
-    print(f"  ✓ xưởng xử lý ảnh {rong}×{cao}: xoá dải watermark đáy · giữ HD 1200×1600 · "
-          "tắt công tắc thì giữ nguyên · phóng 1,5× ảnh nhỏ · ✨ xử lý lại không ghi manifest · 0 pageerror")
+    print(f"  ✓ xưởng xử lý ảnh {rong}×{cao}: không tự đoán xoá watermark lệch chỗ · dải đáy khi đặt 7 · "
+          "giữ HD 1200×1600 · tắt công tắc thì giữ nguyên · phóng 1,5× ảnh nhỏ · "
+          "✨ xử lý lại không ghi manifest · 🧽 nút góc + 🔍 gợi ý + khoanh tay đúng vùng · 0 pageerror")
     page.close()
 
 

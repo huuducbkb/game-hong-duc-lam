@@ -2,9 +2,17 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-30** (Xưởng video: xoá watermark dải đáy + làm nét ảnh Khoái Lạc Oa; `TAQ-19`)
+> Cập nhật lần cuối: **2026-12-30** (Xưởng video: 🧽 khoanh tay xoá watermark lệch chỗ; `TAQ-20`)
 
 
+
+## ✅ XONG 2026-12-30 — Xưởng video: 🧽 khoanh tay xoá watermark lệch chỗ (không đoán bừa)
+- [x] **Bỏ tự đoán xoá** khi up/✨: ảnh thật nhiều chi tiết sáng (tất trắng, da, đèn) nên tự dò rồi xoá là ăn mất tranh. Up xong báo "watermark lệch chỗ thì bấm 🧽".
+- [x] Nút `🧽` mở hộp khoanh vùng: **5 nút góc** (◤ trên-trái, ◥ trên-phải, ◣ dưới-trái, ◢ dưới-phải, ▁ dải đáy) + **🔍 Tìm gợi ý** (dò chữ/logo sáng rồi đề xuất khung) + **kéo tay** trên ảnh.
+- [x] `Xoá vùng` xoá **đúng nét chữ** (lấy màu từ điểm sạch gần nhất, giữ nét vẽ phía sau); hộp quá nhiều điểm sáng thì tự chuyển sang vá gương. Ảnh giữ nguyên cỡ + PNG.
+- [x] Sửa `z-index` hộp khoanh vùng lên `100000` (thẻ tiến trình `XGProg` từng che, không kéo khung được ở nửa dưới ảnh).
+- [x] Test `tools/kiem_xuong_xu_ly_anh_playwright.py`: 2 cỡ 390×844 + 1280×800 — không tự xoá bừa · dải đáy 7% · giữ HD · tắt công tắc · phóng 1,5× · ✨ · nút góc + 🔍 + kéo khung + ngoài khung không đụng · 0 pageerror.
+- [x] Ảnh kiểm chứng: `xuong-wm-truoc-sau.jpg` (tranh thật `xtd_05_01` — "MissKON.com" góc dưới-phải), `xuong-wm-khoanh-390.jpg`, `xuong-wm-khoanh-khit-390.jpg`, `xuong-nut-xoa-vung-390.jpg`.
 
 ## ✅ XONG 2026-12-30 — Xưởng video: xoá watermark + làm nét ảnh (giữ HD)
 - [x] Khung `📜 Xuân Thu Đồ` thêm hàng tuỳ chọn: `🧽 Xoá watermark` (bật), `✨ Làm nét` (bật), `dải đáy … %` (7) — nhớ qua `localStorage['taq_xu_ly_anh']`.
