@@ -2,7 +2,6 @@
  "tra_sen": [
   "klo_npc_taq_mon_01.png",
   "klo_npc_taq_mon_01_02.png",
-  "klo_npc_taq_mon_01_06.png",
   "klo_npc_taq_mon_01_07.png",
   "klo_npc_taq_mon_01_09.png",
   "klo_npc_taq_mon_01_11.png",
@@ -97,11 +96,6 @@
    "zoom": 0.974,
    "originY": 1,
    "w_ratio": 0.717
-  },
-  "klo_npc_taq_mon_01_06.png": {
-   "zoom": 0.998,
-   "originY": 1,
-   "w_ratio": 0.692
   },
   "klo_npc_taq_mon_01_07.png": {
    "zoom": 0.996,
