@@ -575,8 +575,10 @@ body{
 }
 .taq-npc-stage-cfm.show { opacity: 1; transform: translateY(0) scale(1); }
 .taq-npc-stage-cfm > .taq-npc-feather-x {
-  /* 168vw = 100vw / (0.79 bề ngang nhân vật rộng nhất × 3/4): không tràn ngang */
-  height: min(100%, 168vw); width: auto; aspect-ratio: 3 / 4;
+  /* --taq-cfm-cao do taqApZoom đặt theo bề ngang nhân vật (≤ 96vw, cô bè như
+     04_04 không bị cắt ngang). 168vw = 100vw / (0.79 × 3/4) là mức dự phòng khi
+     ảnh chưa có meta. */
+  height: min(100%, var(--taq-cfm-cao, 168vw)); width: auto; aspect-ratio: 3 / 4;
   max-height: 100%; max-width: none;
   align-items: flex-end; justify-content: center; z-index: 1;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
@@ -6338,8 +6340,25 @@ function taqMetaAnh(src) {
   return meta && typeof meta === "object" ? meta[taqTenAnh(src)] : null;
 }
 
+// Cao khung xác nhận: chừa header + hộp xác nhận, trần 620px, và phải đủ rộng để
+// BỀ NGANG nhân vật (w_ratio trong meta) không vượt 96vw — nếu không cô bè bị cắt ngang.
+function taqCfmCao(src) {
+  const m = taqMetaAnh(src);
+  const w = Number(m && m.w_ratio);
+  const z = Number(m && m.zoom) > 0 ? Number(m.zoom) : 1;
+  const vw = (window.innerWidth || 390) * 0.96;
+  // Chừa header 44px + hộp xác nhận 100px, trần 620px như bản đã duyệt.
+  const vh = Math.min((window.innerHeight || 844) - 144, 620);
+  const cao = w > 0 ? Math.min(vh, 620, vw / (0.75 * z * w)) : Math.min(vh, 620);
+  return Math.max(240, Math.round(cao));
+}
+
 function taqApZoom(img, src) {
   if (!img) return;
+  if (img.id === "taqNpcImgCfm") {
+    const stage = document.getElementById("taqNpcStageCfm");
+    if (stage) stage.style.setProperty("--taq-cfm-cao", taqCfmCao(src) + "px");
+  }
   const m = taqMetaAnh(src);
   const zoom = Number(m && m.zoom);
   if (zoom > 0 && Math.abs(zoom - 1) > 0.001) {
@@ -7161,6 +7180,13 @@ function kloDoCaoThoai() {
   if (cao > 0) hop.style.setProperty("--klo-thoai-cao", cao + "px");
 }
 window.addEventListener("resize", kloDoCaoThoai);
+// Xoay máy / đổi cỡ cửa sổ: tính lại mức cao ảnh xác nhận để không cắt ngang nhân vật.
+window.addEventListener("resize", function () {
+  const img = document.getElementById("taqNpcImgCfm");
+  const stage = document.getElementById("taqNpcStageCfm");
+  if (!img || !stage || !stage.classList.contains("show")) return;
+  taqApZoom(img, img.getAttribute("src") || "");
+});
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(kloDoCaoThoai);
 function kloChonKhu(ma) {
   if (ma !== "thanh_am_quan" && typeof taqAnXacNhan === "function") taqAnXacNhan(false);

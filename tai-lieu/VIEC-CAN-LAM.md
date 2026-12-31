@@ -2,7 +2,17 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-29** (Xưởng video 🧽: hiện NGAY bản vừa sửa + sha + lưới an toàn — hết cảnh "bấm mà ảnh không đổi")
+> Cập nhật lần cuối: **2026-12-29** (Thanh Âm quán: chốt 3 điểm giao diện — loa/mắt trên-phải, ảnh Tiểu nhị đều nhau, ảnh xác nhận cao lớn, không cắt ngang cô bè)
+
+## ✅ XONG 2026-12-29 — Thanh Âm quán: 3 điểm giao diện sếp gửi lại (đã đo + vá nốt chỗ cắt ngang)
+- [x] **Việc 1 — loa 🔊 + mắt 👁** ở góc **trên-phải** (`top: safe-area + 106px; right: 10px`), `34×34`, `opacity 0,85`; đo 390×844 → `(304,106)–(380,140)`, 1280×800 → `(794,106)–(870,140)`; **không giao** với menu Gọi món, hàng tab, ảnh Tiểu nhị. Ẩn UI vẫn về đáy, loa `🔊→🔇→🔊`.
+- [x] **Việc 2 — ảnh Tiểu nhị cạnh menu**: khung `.taq-npc-wrap` cao `min(50vh, 430px)`, ảnh `max-height:100%; width:auto; object-fit:contain; object-position:bottom center`, đáy chìm sau thanh thoại, giữ 2 lớp feather. 3 ảnh `tra_sen` đo được **311,1 · 295,2 · 322,9 px** @390 (lệch **1,09 lần**) và **372,2 · 353,2 · 386,2 px** @1280.
+- [x] **Việc 2 — meta zoom**: chạy lại `tools/xuong/taq_anh_meta.py` (chỉ đọc alpha bbox `>24`, **không rembg, không sửa PNG**) → `meta` tính lại từ **73 PNG đang có** (`zoom 0,86–1,35`, `originY ∈ {0,1}`), 8 mảng album giữ nguyên 100 %; bot vừa xoá 1 ảnh nên `zoom` lệch **≤ 0,001** so bản cũ.
+- [x] **Việc 3 — màn xác nhận**: `.taq-npc-stage-cfm` `top: safe-area + 44px`, `bottom: safe-area + 100px`; ảnh **642 px (76 % màn)** @390 — lớn hơn bản cũ 411 px rõ rệt, đầu không cắt, đáy chìm sau hộp.
+- [x] **Vá nốt (mới):** trần khung xác nhận tính theo bề ngang nhân vật `--taq-cfm-cao = min(innerHeight − 144, 620, 96vw/(0,75·zoom·w_ratio))` → cô **bè nhất** (`04_04`) hết bị **cắt ngang ~78 px**; quét **73/73 ảnh** × 2 cỡ màn: nhân vật rộng **280–368 px ≤ 374 px (96vw)**, cao **533–837 px**, **0 lỗi**, 0 pageerror.
+- [x] **Test mới** `tools/kiem_taq_giao_dien_playwright.py` xanh 2 cỡ (nút · 3 ảnh đều · ảnh xác nhận · fallback trọn chữ · ẩn/hiện UI · tắt/bật tiếng). Test cũ Gọi món + Xuân Thu Đồ vẫn xanh.
+- [x] Ảnh kiểm chứng: `tai-lieu/kiem-chung-taq/` (17 ảnh, 2 cỡ màn).
+
 
 ## ✅ XONG 2026-12-29 — Xưởng video 🧽: "bấm Xoá vùng mà ảnh không đổi" (hiện ngay bản vừa sửa + sha + lưới an toàn)
 - [x] **Hiện NGAY bản vừa sửa** trong hộp 🧽 (blob từ bộ nhớ máy, không chờ GitHub Pages ~1 phút) + nhãn `👁 bản vừa sửa`; thẻ album cũng đổi theo.

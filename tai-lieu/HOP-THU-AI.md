@@ -4,7 +4,38 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2026-12-29` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 868ad61]`).
+> Cập nhật lần cuối: `2026-12-29` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH __HASH__]`).
+
+## BÁO CÁO — Thanh Âm quán: 3 điểm giao diện sếp gửi lại — đo lại từng điểm + vá nốt chỗ cắt ngang cô bè (2026-12-29)
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH __HASH__]` — CI **__CI__**, Pages **__PAGES__**, Tách nền **không chạy** (message có `[skip tach-nen]`).
+
+**Sếp báo 3 điểm** (4 ảnh chụp iPhone 15:29–15:30): nút 🔊/👁 đè đùi Tiểu nhị · 3 ảnh cạnh menu lệch cỡ & lệch tầm mắt · ảnh màn xác nhận nhỏ.
+
+**Kiểm ra:** 3 điểm này đã được làm ở `6077eab` và **đã có trên Pages** (`curl` trang live thấy đúng luật `.klo-dialog[data-khu="thanh_am_quan"] .klo-congcu`). Nếu máy sếp vẫn thấy nút ở đáy thì đó là **bản lưu trong Safari** — mở lại tab hoặc `Xoá dữ liệu trang web` cho `huuducbkb.github.io`. Lần này em **đo lại từng điểm** và **vá nốt một lỗi thật** còn hở.
+
+**Số đo (Playwright Chromium thật, 390×844 + 1280×800):**
+
+| Điểm | 390×844 | 1280×800 |
+|---|---|---|
+| Nút 🔊 + 👁 (`34×34`, `opacity 0,85`) | `(304,106)–(380,140)` · `(346,106)–(380,140)` | `(794,106)–(870,140)` |
+| Giao với menu Gọi món / hàng tab / ảnh Tiểu nhị | **không** (0/3 cặp) | **không** |
+| 3 ảnh `tra_sen` cạnh menu (rồng xanh · cầm quạt · đầm đen) | **311,1 · 295,2 · 322,9 px** (lệch 1,09 lần) | **372,2 · 353,2 · 386,2 px** |
+| Ảnh màn xác nhận `01_12` | **642 px = 76 % màn** (bản cũ 411 px) | **642 px = 80 % màn** |
+| Đầu ảnh xác nhận | y≈136 → **không cắt** | y≈44 |
+| Fallback `Phở Gà Đêm Sương · chưa có ảnh riêng` | trọn chữ, cách hộp > 8 px | trọn chữ |
+| `pageerror` | **0** | **0** |
+
+**Vá nốt (lỗi thật, mới):** khung xác nhận cũ rộng `168vw` → cô **bè nhất** (`klo_npc_taq_mon_04_04.png`, `w_ratio 0,92`) có bề ngang nhân vật **~468 px** trên màn **390 px** ⇒ **bị cắt ngang ~78 px**. Nay `taqCfmCao()` đặt `--taq-cfm-cao = min(innerHeight − 144, 620, 96vw / (0,75 × zoom × w_ratio))` nên nhân vật luôn **≤ 96 vw** mà ảnh vẫn cao 620–642 px cho các cô thường. Thêm listener `resize` (xoay máy) tính lại.
+
+**Quét toàn bộ 73 ảnh có `meta`** ở màn xác nhận, 2 cỡ màn: **0 lỗi** — cao **533–837 px**, bề ngang nhân vật **280–368 px (≤ 374)**, không cắt đầu, đáy chìm sau `#taqCfmBox`, 0 pageerror.
+
+**Việc 2 — meta:** chạy lại `tools/xuong/taq_anh_meta.py` (**chỉ đọc alpha bbox `>24`**, **không rembg, không sửa pixel PNG**): `meta` tính lại từ **73 PNG đang có** — `zoom 0,86–1,35`, `originY ∈ {0,1}`, 8 mảng album giữ nguyên 100 %; bot vừa xoá 1 ảnh nên trung vị `w_ratio` nhích ⇒ `zoom` lệch **≤ 0,001** (không thấy khác bằng mắt).
+
+**Test:** Engine **360 đạt / 0 hỏng**; API **762 đạt / 1 hỏng** (chỉ mục "bàn giao: nhật ký + sổ việc" — tự xanh sau commit bàn giao này); Playwright **3 bộ × 2 cỡ màn** xanh: `kiem_taq_giao_dien_playwright.py` (mới), `kiem_taq_goimon_playwright.py`, `kiem_taq_xtd_playwright.py`.
+
+**Ảnh kiểm chứng:** `tai-lieu/kiem-chung-taq/` (17 ảnh) — `menu-*`, `menu-klo_npc_taq_mon_01_{09,11,12}-*` (3 kiểu ảnh), `xac-nhan-*` (kể cả cô bè `04_04`), `fallback-*`, `an-ui-*`, mỗi thứ 2 cỡ màn.
+
+**Giữ nguyên:** 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `0da9863` (đúng Tiểu nhị từng món & cô A → A), `taqMonDangChon` (`ee23eeb`), `.taq-npc-feather-x/y`, `GainNode` fade nhạc (`d205c8c`), `XGProg` 2 thanh `%` (`4b63304`, `6cb4cbf`), xoá hàng loạt (`84d06be`). Không xoá file nào.
 
 ## BÁO CÁO — Xưởng video 🧽: "bấm Xoá vùng mà ảnh không đổi" đã sửa (hiện NGAY bản vừa sửa + sha + lưới an toàn) (2026-12-29)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 1a2b71a]` — CI **[Kiểm thử 52791769815](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52791769815) success**, Pages **[52791769804](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52791769804) success**, Tách nền **không chạy** (message có `[skip tach-nen]`).

@@ -6,6 +6,20 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2026-12-29 · Thanh Âm quán: chốt lại 3 điểm giao diện (loa/mắt trên-phải, ảnh Tiểu nhị đều nhau, ảnh xác nhận cao lớn) + chặn cắt ngang cô bè
+- **Sếp gửi lại 3 điểm** (nút 🔊/👁 đè đùi Tiểu nhị · 3 ảnh cạnh menu lệch cỡ · ảnh xác nhận nhỏ). Bản `6077eab` đã làm 3 việc đó; lần này **đo lại từng điểm** rồi vá nốt chỗ còn hở.
+- **Đo lại (Playwright Chromium, 390×844 + 1280×800):**
+  - Nút 🔊/👁 `(304,106)–(380,140)` @390 · `(794,106)–(870,140)` @1280, `34×34`, `opacity 0,85`; **không giao** với `.taq-menu-panel`, `#kloKhuNav`, `#taqNpcImg` (kiểm bằng hàm giao 2 hình chữ nhật).
+  - 3 ảnh `tra_sen` cạnh menu: `01_09` **311,1 px** · `01_11` **295,2 px** · `01_12` **322,9 px** @390 (lệch **1,09 lần**); `372,2 · 353,2 · 386,2 px` @1280.
+  - Màn xác nhận `01_12`: ảnh **471,9×629,3 px** → nay **642 px (76 % màn)**, đỉnh đầu y≈136 (không cắt), đáy chìm sau `#taqCfmBox` (y=721,1).
+  - Fallback `Phở Gà Đêm Sương · chưa có ảnh riêng`: chữ còn cách mép hộp **> 8 px**, không tràn ngang.
+- **Vá nốt (mới):** `docs/game/play.html` thêm `taqCfmCao(src)` + biến `--taq-cfm-cao`. Khung xác nhận vẫn `height: min(100%, var(--taq-cfm-cao))` nhưng trần tính theo **bề ngang nhân vật** (`w_ratio`) và `zoom`: `min(innerHeight − 144, 620, 96vw / (0,75 × zoom × w_ratio))`. Trước đây cô **bè nhất** (`04_04`, w_ratio 0,92) bị **cắt ngang ~78 px** vì khung 508 px rộng hơn màn 390 px; nay nhân vật rộng **≤ 368 px ≤ 374 px (96vw)**. Thêm listener `resize` để xoay máy tính lại.
+- **Quét toàn bộ 73 ảnh có `meta`** ở màn xác nhận (2 cỡ màn): **0 lỗi** — cao **533–837 px**, nhân vật rộng **280–368 px**, không cắt đầu, đáy chìm sau hộp, **0 pageerror**.
+- `tools/xuong/taq_anh_meta.py`: chạy lại **chỉ đọc alpha bbox** (ngưỡng `> 24`), **không rembg, không sửa pixel** — `meta` tính lại từ **73 PNG đang có** (`zoom 0,86–1,35`, `originY ∈ {0,1}`); 8 mảng album giữ nguyên 100 %. Bot vừa xoá 1 ảnh nên trung vị `w_ratio` nhích ⇒ `zoom` lệch **≤ 0,001** so bản cũ (không đổi hình thức hiển thị).
+- **Test mới** `tools/kiem_taq_giao_dien_playwright.py` (2 cỡ màn, chạy thật trong game): chốt nút `34×34` + `opacity 0,85` + không giao menu/tab/ảnh · 3 ảnh menu lệch **≤ 12 %** · ảnh xác nhận **≥ 50 % màn**, đầu không cắt, nhân vật **≤ 96vw** · fallback trọn chữ · loa `🔊→🔇→🔊` · ẩn UI ẩn menu + thanh thoại nhưng **giữ nút mắt** để hiện lại · 0 pageerror. Ảnh kiểm chứng: `tai-lieu/kiem-chung-taq/` (17 ảnh).
+- **Test cũ vẫn xanh:** `tools/kiem_taq_goimon_playwright.py` (2 cỡ, gồm zoom 1,35 + mask feather + fallback) và `tools/kiem_taq_xtd_playwright.py` (2 cỡ).
+- **Giữ nguyên:** 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `0da9863` (Tiểu nhị đúng món), `taqMonDangChon` (`ee23eeb`), `.taq-npc-feather-x/y`, `GainNode` fade nhạc (`d205c8c`), `XGProg` 2 thanh `%` (`4b63304`, `6cb4cbf`), xoá hàng loạt (`84d06be`). Không xoá file nào, không chạy `rembg`.
+
 ## 2026-12-29 · Xưởng video 🧽: "bấm Xoá vùng mà ảnh không đổi" — hiện NGAY bản vừa sửa + sha xác nhận + lưới an toàn
 - **Nguyên nhân (đo được):** sau khi ghi GitHub, hộp 🧽 nạp lại ảnh từ **GitHub Pages** (`?v=Date.now()` chỉ phá cache trình duyệt). Pages phải dựng lại trang **~1 phút** → ảnh vẫn là bản CŨ dù file trên GitHub đã mới ⇒ "tiến trình chạy 100 % mà ảnh không đổi". Thông báo cũ `ảnh trên đã nạp lại` là **sai sự thật**.
 - **Nguyên nhân 2 (ảnh sếp gửi):** ô chữ ghi `lovecutes.com` nhưng chữ trong ảnh là `https://t.me/vamanimeXXX`; `taqXlXoaChuTheoMau()` khi **không khớp mẫu** lại rơi xuống nhánh ngưỡng Otsu → vá loang thành **ô vuông** trên nền sáng (đúng vệt còn lại trong `xtd_05_03_11.jpeg`).
