@@ -35,7 +35,7 @@
 
 **Kiểm trên trang LIVE** (`huuducbkb.github.io/game-hong-duc-lam/game/play.html`, Playwright 2 cỡ màn): nút 🔊/👁 `(304,106)`–`(380,140)` 34×34 · ảnh Tiểu nhị cạnh menu nằm phải menu · ảnh xác nhận **576 px** (68 % màn) · **0 pageerror**.
 
-**Ảnh kiểm chứng:** `tai-lieu/kiem-chung-taq/` (21 ảnh, gồm 4 ảnh chụp trang LIVE) — `menu-*`, `menu-klo_npc_taq_mon_01_{09,11,12}-*` (3 kiểu ảnh), `xac-nhan-*` (kể cả cô bè `04_04`), `fallback-*`, `an-ui-*`, mỗi thứ 2 cỡ màn.
+**Ảnh kiểm chứng:** `tai-lieu/kiem-chung-taq/` (20 ảnh, gồm 4 ảnh chụp trang LIVE) — `menu-*`, `menu-klo_npc_taq_mon_01_{09,11,12}-*` (3 kiểu ảnh), `xac-nhan-*` (kể cả cô bè `04_04`), `fallback-*`, `an-ui-*`, mỗi thứ 2 cỡ màn.
 
 **Giữ nguyên:** 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `0da9863` (đúng Tiểu nhị từng món & cô A → A), `taqMonDangChon` (`ee23eeb`), `.taq-npc-feather-x/y`, `GainNode` fade nhạc (`d205c8c`), `XGProg` 2 thanh `%` (`4b63304`, `6cb4cbf`), xoá hàng loạt (`84d06be`). Không xoá file nào.
 
