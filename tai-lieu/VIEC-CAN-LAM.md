@@ -12,7 +12,7 @@
 - [x] **Vá nốt (mới):** trần khung xác nhận tính theo bề ngang nhân vật `--taq-cfm-cao = min(innerHeight − 144, 620, 96vw/(0,75·zoom·w_ratio))` → cô **bè nhất** (`04_04`) hết bị **cắt ngang ~78 px**; quét **73/73 ảnh** × 2 cỡ màn: nhân vật rộng **280–368 px ≤ 374 px (96vw)**, cao **533–837 px**, **0 lỗi**, 0 pageerror.
 - [x] **Test mới** `tools/kiem_taq_giao_dien_playwright.py` xanh 2 cỡ (nút · 3 ảnh đều · ảnh xác nhận · fallback trọn chữ · ẩn/hiện UI · tắt/bật tiếng). Test cũ Gọi món + Xuân Thu Đồ vẫn xanh.
 - [x] Ảnh kiểm chứng: `tai-lieu/kiem-chung-taq/` (17 ảnh, 2 cỡ màn).
-- [x] Kiểm trên trang LIVE (Playwright, 2 cỡ màn): nút `(304,106)` 34×34 · ảnh xác nhận 576 px · 0 pageerror → `tai-lieu/kiem-chung-taq/live-*.png`.
+- [x] Kiểm trên trang LIVE (ảnh lưu cùng đợt, Playwright, 2 cỡ màn): nút `(304,106)` 34×34 · ảnh xác nhận 576 px · 0 pageerror → `tai-lieu/kiem-chung-taq/live-*.png`.
 - [x] Push `main` `fd72949` — CI Kiểm thử **52998522296** (Engine 360/0, API 763/0) + Pages **52998522339** đều success.
 
 
