@@ -4,10 +4,10 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2026-12-29` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH __HASH__]`).
+> Cập nhật lần cuối: `2026-12-29` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH fd72949]`).
 
 ## BÁO CÁO — Thanh Âm quán: 3 điểm giao diện sếp gửi lại — đo lại từng điểm + vá nốt chỗ cắt ngang cô bè (2026-12-29)
-**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH __HASH__]` — CI **__CI__**, Pages **__PAGES__**, Tách nền **không chạy** (message có `[skip tach-nen]`).
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH fd72949]` — CI **[Kiểm thử 52998522296](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52998522296) success (Engine 360/0, API 763/0)**, Pages **[52998522339](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52998522339) success**, Tách nền **không chạy** (message có `[skip tach-nen]`).
 
 **Sếp báo 3 điểm** (4 ảnh chụp iPhone 15:29–15:30): nút 🔊/👁 đè đùi Tiểu nhị · 3 ảnh cạnh menu lệch cỡ & lệch tầm mắt · ảnh màn xác nhận nhỏ.
 
@@ -31,7 +31,7 @@
 
 **Việc 2 — meta:** chạy lại `tools/xuong/taq_anh_meta.py` (**chỉ đọc alpha bbox `>24`**, **không rembg, không sửa pixel PNG**): `meta` tính lại từ **73 PNG đang có** — `zoom 0,86–1,35`, `originY ∈ {0,1}`, 8 mảng album giữ nguyên 100 %; bot vừa xoá 1 ảnh nên trung vị `w_ratio` nhích ⇒ `zoom` lệch **≤ 0,001** (không thấy khác bằng mắt).
 
-**Test:** Engine **360 đạt / 0 hỏng**; API **762 đạt / 1 hỏng** (chỉ mục "bàn giao: nhật ký + sổ việc" — tự xanh sau commit bàn giao này); Playwright **3 bộ × 2 cỡ màn** xanh: `kiem_taq_giao_dien_playwright.py` (mới), `kiem_taq_goimon_playwright.py`, `kiem_taq_xtd_playwright.py`.
+**Test:** Engine **360 đạt / 0 hỏng**; API **763 đạt / 0 hỏng**; Playwright **3 bộ × 2 cỡ màn** xanh: `kiem_taq_giao_dien_playwright.py` (mới), `kiem_taq_goimon_playwright.py`, `kiem_taq_xtd_playwright.py`.
 
 **Ảnh kiểm chứng:** `tai-lieu/kiem-chung-taq/` (17 ảnh) — `menu-*`, `menu-klo_npc_taq_mon_01_{09,11,12}-*` (3 kiểu ảnh), `xac-nhan-*` (kể cả cô bè `04_04`), `fallback-*`, `an-ui-*`, mỗi thứ 2 cỡ màn.
 
