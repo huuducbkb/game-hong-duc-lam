@@ -27,8 +27,8 @@ jobs:
       - name: Chạy bài kiểm tra engine
         run: node game/_test_engine.js
 
-      - name: Cài Pillow cho kiểm thử ảnh
-        run: python3 -m pip install --quiet pillow
+      - name: Cài Pillow + numpy cho kiểm thử ảnh
+        run: python3 -m pip install --quiet pillow numpy
 
       - name: Chạy máy chủ và kiểm thử API
         run: |
