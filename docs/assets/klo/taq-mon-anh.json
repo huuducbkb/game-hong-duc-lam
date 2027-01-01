@@ -79,7 +79,8 @@
  ],
  "goi_ngo_sen": [
   "klo_npc_taq_mon_05.png",
-  "klo_npc_taq_mon_05_02.png"
+  "klo_npc_taq_mon_05_02.png",
+  "klo_npc_taq_mon_05_03.png"
  ],
  "pho_ga": [],
  "ruou_bau_da": [],
@@ -446,6 +447,11 @@
    "zoom": 1.021,
    "originY": 0,
    "w_ratio": 0.669
+  },
+  "klo_npc_taq_mon_05_03.png": {
+   "zoom": 1.067,
+   "originY": 0,
+   "w_ratio": 0.628
   },
   "klo_npc_taq_mon_08.png": {
    "zoom": 1.137,
