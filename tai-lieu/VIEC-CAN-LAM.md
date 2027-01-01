@@ -14,6 +14,7 @@
 - [x] **Test:** Engine **360/0**, API **773/0**, Playwright mới `tools/kiem_taq_lat_playwright.py` (2 cỡ màn) + 5 bộ cũ xanh, **0 pageerror**. Lệnh kiểm: `python3 tools/kiem_taq_lat_playwright.py`.
 - [x] Ảnh kiểm chứng: `tai-lieu/kiem-chung-lat/` (10 ảnh, 2 cỡ màn).
 - [ ] Sếp úp clip thật vào **🎬 N** của 4 món đặc biệt (Xưởng video) để bán Lưu Ảnh Thạch trong game.
+- [x] Push `main` `647439b` — CI Kiểm thử **53103467897** (Engine 360/0, API 774/0) + Pages **53103467924** success; LIVE đã có nút 🎬 và **24 tranh** `mon_05_03` hiện lại, 0 pageerror.
 
 
 ## ✅ XONG 2026-12-29 — Thanh Âm quán: 3 điểm giao diện sếp gửi lại (đã đo + vá nốt chỗ cắt ngang)

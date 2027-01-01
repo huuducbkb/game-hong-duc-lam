@@ -4,10 +4,10 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2027-01-01` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH <hash>]`).
+> Cập nhật lần cuối: `2027-01-01` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 647439b]`).
 
 ## BÁO CÁO — Xoá 404 hết "hồi sinh" mục cũ + thêm **Lưu Ảnh Thạch** (album video riêng từng Tiểu nhị, 20 LT) (2027-01-01)
-**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH <hash>]` — CI **Kiểm thử <run> success (Engine 360/0, API 773/0)**, Pages **<run> success**, Tách nền **không chạy** (mọi commit có `[skip tach-nen]`).
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 647439b]` — CI **[Kiểm thử 53103467897](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53103467897) success (Engine 360/0, API 774/0)**, Pages **[53103467924](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53103467924) success**, Tách nền **không chạy** (mọi commit có `[skip tach-nen]`).
 
 **Sếp báo (video 13:12):** xoá 22 mục `xtd_05_03_01..22.jpeg` → GitHub trả **404 cả 22** → hiện *"Không thấy repo hoặc token không được cấp quyền"*; tải lại trang **vẫn còn 22 mục**. Thanh tiến trình còn bóp tên file thành **1 chữ/dòng** (`x / t / d / _ / 0 / 5…`).
 
@@ -30,6 +30,8 @@
 - Engine **360 đạt / 0 hỏng**; API **773 đạt / 0 hỏng** (thêm 8 bài: schema manifest, 20 LT/0 LT, nhạc nền, Xưởng có 🎬/URL/100 MB, JS Xưởng khớp generator, 404 → gỡ manifest, CSS XGProg, manifest Xuân Thu Đồ sạch).
 - Playwright mới `tools/kiem_taq_lat_playwright.py` — **390×844 + 1280×800**, **0 pageerror**: 4 món thường **không có nút** · lần đầu trừ **đúng 20 LT** · `#taqLatModal` `1/2` → `2/2` → đóng giữ đúng Tiểu nhị · mở lại **0 LT** · `0` clip không trừ · thiếu tiền (`5 LT`) bị chặn · Xưởng úp 2 video → `lat_05_03.mp4` + `lat_05_04.webm`, manifest **1 lần** · dán URL vào manifest · xoá hàng loạt có **1 clip 404** → gỡ manifest, **0 dòng đỏ**, tên file trong `XGProg` rộng **≥ 55 px** (không bóp dọc) · 🧹 dọn manifest báo *"Manifest đã khớp"*.
 - 5 bộ cũ vẫn xanh: `kiem_taq_goimon`, `kiem_taq_xtd`, `kiem_taq_giao_dien`, `kiem_xuong_tien_trinh`, `kiem_xuong_xu_ly_anh`.
+
+**Kiểm trên trang LIVE** (`huuducbkb.github.io/game-hong-duc-lam/game/play.html`, Playwright 2 cỡ màn): nút **`🎬 Lưu Ảnh Thạch (chưa có)`** đã có thật (390×844: `x=26,y=737,338×35` · 1280×800: `x=444,y=693,392×35`), `taqXtdCua('klo_npc_taq_mon_05_03.png')` = **24 tranh** (24 tranh sếp úp đã hiện lại trong game), **0 pageerror**.
 
 **Ảnh kiểm chứng:** `tai-lieu/kiem-chung-lat/` (10 ảnh, mỗi thứ 2 cỡ màn) — `game-hop-xac-nhan-*` (nút 🎬 20 LT trong hộp xác nhận), `game-lat-modal-*` (`1/3`), `game-lat-clip2-*`, `xuong-lat-khung-*` (khung quản lý clip), `xuong-lat-xoa-404-*` (thẻ tiến trình xanh, tên file 1 dòng).
 
