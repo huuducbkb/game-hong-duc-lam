@@ -10,6 +10,7 @@
 - [x] **Up tranh Xuân Thu Đồ = nguyên byte:** `taqXtdUp` gửi thẳng `File`, giữ đuôi gốc (`xtd_05_03.jpg`), không canvas/không phóng/không sửa điểm ảnh.
 - [x] **Xoá script riêng:** `tools/xuong/lam_net_anh_klo.py`, `tools/kiem_xuong_xu_ly_anh_playwright.py`, `tools/chup_xu_ly_anh_playwright.py`, sổ `docs/assets/klo/lam-net-anh-klo.json`. Giữ `do_net_anh.py` (chỉ đo mực).
 - [x] **Test:** Engine **360/0**, API **780/0** (2 bài mới), Playwright 2 cỡ màn xanh 0 pageerror, mọi dấu vết UI đếm = 0; 5 bộ cũ vẫn xanh. Lệnh: `python3 tools/kiem_taq_xtd_playwright.py`.
+- [x] Kiểm trang LIVE (Pages) 2 cỡ màn: mọi dấu vết = 0, dòng tỷ lệ còn, 32 ảnh thật, 0 pageerror; ảnh `live-xuong-xtd-khong-con-wm-*.png`.
 - [x] Ảnh kiểm chứng: `tai-lieu/kiem-chung-go-wm/` (2 ảnh).
 - [ ] Sếp thử úp 1 tranh vào 📜 của 1 món đặc biệt để thấy ảnh lên **đúng nguyên bản** (không bị xử lý gì).
 
