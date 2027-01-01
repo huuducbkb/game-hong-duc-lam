@@ -4,10 +4,10 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2027-01-01` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH <hash>]`).
+> Cập nhật lần cuối: `2027-01-01` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH bc59388]`).
 
 ## BÁO CÁO — Gỡ **hẳn** xoá watermark + làm nét khỏi Xưởng video / Khoái Lạc Oa (2027-01-01)
-**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH <hash>]` — CI **[Kiểm thử <ci>](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/<ci>) success (Engine 360/0, API 780/0)**, Pages **[<pages>](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/<pages>) success**, Tách nền **không chạy** (commit có `[skip tach-nen]`).
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH bc59388]` — CI **[Kiểm thử 53119156169](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53119156169) success (Engine 360/0, API 780/0)**, Pages **[53119156112](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53119156112) success**, Tách nền **không chạy** (commit có `[skip tach-nen]`).
 
 **Rà soát trước khi xoá (đo được):** 2 tính năng nằm **trọn** trong `docs/xuong-video/index.html` (sinh từ `tools/xuong/build_xuong_video.py`) + 3 script riêng. `docs/xuong/index.html` (Xưởng ảnh) và `docs/game/play.html` **không có** — chữ "watermark"/"logo" ở đó chỉ là câu prompt "no watermark" của ảnh AI, **giữ nguyên**. `tools/xuong/xuong_khoai_lac.py`, `xuong_video.py` cũng chỉ có prompt → giữ.
 
@@ -24,6 +24,8 @@
   - `kiem_taq_xtd_playwright.py` (thêm chốt gỡ): `[data-taq-xtd-loc]=0`, `.taq-album-wm=0`, `.taq-album-xu-ly=0`, `#taqWmModal=0`, chữ "Xoá watermark"/"Làm nét"/"dải đáy" = **0**; úp 2 tranh → `xtd_05_03.jpg` + `xtd_05_04.jpg` (giữ đuôi gốc), manifest ghi **1 lần**, tick + xoá hàng loạt, cảnh báo khi xoá tiểu nhị vẫn đúng.
   - 5 bộ cũ vẫn xanh: `kiem_taq_lat`, `kiem_xuong_tien_trinh`, `kiem_taq_giao_dien`, `kiem_taq_goimon` (+ `kiem_taq_xtd` ở trên), 0 pageerror.
 - **Ảnh kiểm chứng:** `tai-lieu/kiem-chung-go-wm/xuong-xtd-khong-con-wm-{390x844,1280x800}.png` — khung 📜 chỉ còn: tên tiểu nhị + `✕ Đóng` + `🧹 Dọn mục thiếu`, ghi chú "nguyên byte gốc", dòng `📐 Tỷ lệ đẹp`, nút `📜 Úp nhiều tranh`, lưới tranh **chỉ có nút ✕** (không còn ✨/🧽).
+
+**Kiểm trên trang LIVE** (`huuducbkb.github.io/game-hong-duc-lam/xuong-video/index.html`, Playwright 2 cỡ màn): mở 📜 của `klo_npc_taq_mon_05.png` → `[data-taq-xtd-loc]=0`, `.taq-album-wm=0`, `.taq-album-xu-ly=0`, `#taqWmModal=0`, dòng `📐 Tỷ lệ đẹp` = 1, lưới tranh **32** ảnh thật (mỗi ảnh chỉ còn nút ✕), **0 pageerror** — ảnh `tai-lieu/kiem-chung-go-wm/live-xuong-xtd-khong-con-wm-{390x844,1280x800}.png`.
 
 **Giữ nguyên:** 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `birefnet-general` (`tach_nen_taq.py`), `meta` zoom (`taq_anh_meta.py`), `GainNode` (`d205c8c`), `0da9863` (A→A), `ee23eeb` (`taqMonDangChon`), `4b63304`/`6cb4cbf` (`XGProg` 2 thanh `%`), `84d06be` (xoá hàng loạt), `d179471` (Xuân Thu Đồ + Lưu Ảnh Thạch cuộn dọc), `.taq-npc-feather-x/y`, `#taqCfmBox`. **Không xoá ảnh nào**, không chạy `rembg`, không sửa pixel ảnh PNG nào.
 
