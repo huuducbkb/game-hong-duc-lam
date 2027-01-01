@@ -14,8 +14,15 @@ on:
         default: false
   push:
     branches: [main]
+    # Nhận MỌI tệp ảnh thả vào xuong-inbox/taq-mon: .png .jpg .jpeg .webp
+    # (client đặt tên đuôi thường; dòng `**` phủ tất cả, 4 dòng dưới ghi rõ
+    # để không ai sửa thành lọc thiếu đuôi).
     paths:
       - "xuong-inbox/taq-mon/**"
+      - "xuong-inbox/taq-mon/**/*.png"
+      - "xuong-inbox/taq-mon/**/*.jpg"
+      - "xuong-inbox/taq-mon/**/*.jpeg"
+      - "xuong-inbox/taq-mon/**/*.webp"
 
 concurrency:
   group: tach-nen-taq

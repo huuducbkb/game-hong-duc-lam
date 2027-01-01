@@ -3364,6 +3364,43 @@ check("Xuân Thu Đồ: khối JS Xưởng giống hệt giữa trang dựng s�
       True,
       (_x_video[_x_video.index("/* ===== Xuân Thu Đồ"):_x_video.index("function taqAlbumPngThat")]
        == _gen_video[_gen_video.index("/* ===== Xuân Thu Đồ"):_gen_video.index("function taqAlbumPngThat")]))
+# --- Bot tách nền: XGProg phải bám ĐÚNG commit vừa up, run `skipped` không phải lỗi -----
+_xg_gui = open(os.path.join(_GOC_GAME, "docs/assets/xuong-gui.js"), encoding="utf-8").read()
+_tn_yaml = open(os.path.join(_GOC_GAME, ".github/workflows/tach-nen-taq.yml"), encoding="utf-8").read()
+check("Bot tách nền: XGProg lọc run theo head_sha của commit vừa up (không bắt run cũ)",
+      True,
+      ("var sha = String(opt.sha || \"\").toLowerCase();" in _xg_gui
+       and 'if (sha && String(r.head_sha || "").toLowerCase() !== sha) return false;' in _xg_gui))
+check("Bot tách nền: run `skipped` / `cancelled` KHÔNG báo đỏ (báo 'Bot bỏ qua')",
+      (True, True, True),
+      (('r.conclusion !== "cancelled" && r.conclusion !== "skipped"' in _xg_gui),
+       ('Bot bỏ qua commit này — không có gì để xử lý (không phải lỗi)' in _xg_gui
+        and "Bot bỏ qua commit này" not in _xg_gui.replace(
+            "Bot bỏ qua commit này — không có gì để xử lý (không phải lỗi)", "")),
+       ('r.conclusion !== "cancelled" && r.conclusion !== "skipped"' in
+        _xg_gui[_xg_gui.index("async function checkPages"):_xg_gui.index("async function check()")])))
+check("Bot tách nền: Xưởng video truyền sha commit vừa up cho cả 1 ảnh lẫn up nhiều ảnh",
+      (True, True, True, True),
+      (all(x in _gen_video for x in ("function taqShaCommit(", "const shaMoi=taqShaCommit(put);",
+                                     "shaCuoi=taqShaCommit(put)||shaCuoi;",
+                                     "label:'Bot tách nền', sha:shaMoi",
+                                     "label:'Bot tách nền', sha:shaCuoi")),
+       all(x in _x_video for x in ("function taqShaCommit(", "sha:shaMoi", "sha:shaCuoi")),
+       _gen_video.count("return await XG.api('/repos/'+XG.REPO+'/contents/'+duong,{method:'PUT',body:body});") == 2,
+       _x_video.count("return await XG.api('/repos/'+XG.REPO+'/contents/'+duong,{method:'PUT',body:body});") == 2))
+check("Bot tách nền: lệnh up ảnh gốc KHÔNG gắn [skip tach-nen] (chỉ lệnh xoá mới gắn)",
+      True,
+      ("'Xưởng video: album '+taqAlbumEsc(ma)+' — '+taqAlbumEsc(ten)" in _gen_video
+       and "'Xưởng video: '+dich" in _gen_video
+       and "[skip tach-nen]" not in "'Xưởng video: album '+taqAlbumEsc(ma)+' — '+taqAlbumEsc(ten)"))
+check("Bot tách nền: workflow nhận đủ .png .jpg .jpeg .webp trong xuong-inbox/taq-mon",
+      True,
+      all('"xuong-inbox/taq-mon/**/*.%s"' % e in _tn_yaml for e in
+          ("png", "jpg", "jpeg", "webp")))
+check("Bot tách nền: script tách nền đọc đủ 4 đuôi ảnh",
+      True,
+      ('EXTS = {".png", ".jpg", ".jpeg", ".webp"}' in
+       open(os.path.join(_GOC_GAME, "tools/xuong/tach_nen_taq.py"), encoding="utf-8").read()))
 # --- Lưu Ảnh Thạch: album video riêng từng tiểu nhị (4 món đặc biệt, 20 LT) ---------
 _lat_path = os.path.join(_GOC_GAME, "docs/assets/klo/taq-luu-anh-thach.json")
 check("Lưu Ảnh Thạch: manifest JSON + thư mục video tồn tại",

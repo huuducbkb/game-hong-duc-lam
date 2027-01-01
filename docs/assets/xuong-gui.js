@@ -518,6 +518,10 @@ window.XGProg = (function () {
     if (monitor && monitor.stop) { try { monitor.stop(); } catch (e) {} }
     ensure();
     var stopped = false, timer = null, mode = "run", runId = null, first = Date.now(), pagesId = null;
+    // sha: commit vừa up (Contents API trả về). Có sha thì chỉ bám run của đúng
+    // commit đó — tránh bắt run `skipped` của commit khác trong cùng 90 giây.
+    var sha = String(opt.sha || "").toLowerCase();
+    var choSkip = opt.choSkip || 45000;
     var label = opt.label || "Bot xử lý";
     function bot(html, cls) { setBot(html, cls); }
     function stop() {
@@ -528,7 +532,7 @@ window.XGProg = (function () {
       if (stopped) return;
       var d = await layRuns("pages.yml");
       var runs = (d.workflow_runs || []).filter(function (r) {
-        return r.conclusion !== "cancelled" &&
+        return r.conclusion !== "cancelled" && r.conclusion !== "skipped" &&
           new Date(r.created_at || 0).getTime() >= first - 90000;
       });
       var run = runs[0];
@@ -554,12 +558,24 @@ window.XGProg = (function () {
         if (mode === "pages") { await checkPages(); return; }
         var d = await layRuns(wf);
         var runs = (d.workflow_runs || []).filter(function (r) {
-          return new Date(r.created_at || 0).getTime() >= first - 90000;
+          if (new Date(r.created_at || 0).getTime() < first - 90000) return false;
+          if (sha && String(r.head_sha || "").toLowerCase() !== sha) return false;
+          return true;
         });
-        // Bỏ qua run cancelled do concurrency; chỉ bám run mới nhất còn sống.
-        var run = runs.filter(function (r) { return r.conclusion !== "cancelled"; })[0];
+        // Run bị concurrency huỷ, hoặc bị `if` của workflow bỏ qua (commit có
+        // [skip tach-nen]) KHÔNG phải lỗi — bỏ qua để chờ đúng run của commit vừa up.
+        var run = runs.filter(function (r) {
+          return r.conclusion !== "cancelled" && r.conclusion !== "skipped";
+        })[0];
         if (!run) {
-          bot(botHtml("⏳ Đã gửi xong — đang chờ bot nhận việc… (" + fmt(Date.now() - first) + ")", 5, "Chờ xếp hàng", ""), "");
+          if (runs.length && Date.now() - first > choSkip) {
+            bot(botHtml("⚪ Bot bỏ qua commit này — không có gì để xử lý (không phải lỗi).", 100, "Bot bỏ qua", "ok"), "ok");
+            stop();
+            if (opt.onSkip) opt.onSkip(runs[0]);
+            return;
+          }
+          bot(botHtml("⏳ Đã gửi xong — đang chờ bot nhận việc… (" + fmt(Date.now() - first) + ")", 5,
+            runs.length ? "Run này đã bị bỏ qua — chờ run mới của commit vừa up" : "Chờ xếp hàng", ""), "");
           return;
         }
         runId = run.id;

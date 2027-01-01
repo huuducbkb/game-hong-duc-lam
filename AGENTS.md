@@ -332,6 +332,22 @@ trên `main` chỉ còn là đường thủ công dự phòng.
   `tools/kiem_taq_xtd_playwright.py` (đếm `[data-taq-xtd-loc]`, `.taq-album-wm`, `.taq-album-xu-ly`,
   `#taqWmModal`, chữ "Xoá watermark"/"Làm nét"/"dải đáy" = **0** ở cả 2 cỡ màn).
 
+### Bot tách nền: theo dõi ĐÚNG run của commit vừa up (2027-01-01)
+
+- `XGProg.theoDoiWorkflow({workflow, sha})` **bắt buộc truyền `sha`** khi theo dõi
+  `tach-nen-taq.yml`: chỉ bám run có `head_sha` = commit vừa up, và **bỏ qua** run
+  `skipped`/`cancelled`. Lý do: `tach-nen-taq.yml` có job-level
+  `if: !contains(head_commit.message, '[skip tach-nen]')`, nên mỗi commit dọn dẹp
+  (`xoá gốc inbox …`, `xoá tranh …`) **vẫn tạo run nhưng `skipped`** — lọc theo thời gian
+  là vớ nhầm và báo đỏ oan `❌ Bot lỗi (skipped)`.
+- Chỉ có run `skipped` ⇒ chờ `opt.choSkip` (mặc định 45 s) rồi báo **⚪ Bot bỏ qua commit này**
+  (xanh), **không** in log đỏ.
+- Lệnh up ảnh gốc **không** gắn `[skip tach-nen]` (`'Xưởng video: album <mã> — <tên>'`,
+  `'Xưởng video: <đường>'`); chỉ lệnh xoá mới gắn.
+- `kloPutGitHub()` **trả JSON của PUT** (`commit.sha`) để lấy `sha`; đừng bỏ `return`.
+- Bài thử chốt: `game/_test_api.py` (6 bài "Bot tách nền: …") +
+  `tools/kiem_xuong_tien_trinh_playwright.py` (3 cảnh `skipped`).
+
 ### Up ảnh là tự vào game (Xưởng studio, cổng 12001)
 
 Người dùng **chỉ cần up ảnh** — không cần đặt tên, không cần chọn đúng prompt:

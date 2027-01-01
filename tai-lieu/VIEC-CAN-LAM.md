@@ -2,7 +2,18 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2027-01-01** (gỡ hẳn xoá watermark + làm nét khỏi Xưởng video / Khoái Lạc Oa)
+> Cập nhật lần cuối: **2027-01-01** (vá `Bot lỗi (skipped)` khi úp ảnh album)
+
+## ✅ XONG 2027-01-01 — Vá `❌ Bot lỗi (skipped)` khi úp ảnh album `.jpeg`
+- [x] **Nguyên nhân gốc:** run của commit úp ảnh `274940e` là **53156449521 = success** (bot tách xong `05_03.jpeg -> klo_npc_taq_mon_05_03.png` 900×1200 lúc 15:10:26); nhưng 41 giây trước có commit *"xoá gốc inbox … `[skip tach-nen]`"* ⇒ job `tach-nen` bị `if` bỏ ⇒ run **`skipped`**. `XGProg` cũ lọc run **chỉ theo thời gian**, không lọc `head_sha`, bỏ mỗi `cancelled` ⇒ lần check đầu tiên vớ phải run `skipped` kia ⇒ báo đỏ oan.
+- [x] **`docs/assets/xuong-gui.js`:** `theoDoiWorkflow(opt)` nhận `opt.sha` (chỉ bám run đúng commit vừa up), bỏ qua `skipped` + `cancelled`, chỉ có run skipped thì chờ rồi báo **⚪ Bot bỏ qua commit này — không có gì để xử lý (không phải lỗi)** (`opt.choSkip`, mặc định 45 s); `checkPages` cũng bỏ `skipped`.
+- [x] **`tools/xuong/build_xuong_video.py` + sinh lại `docs/xuong-video/index.html`:** `kloPutGitHub` trả JSON của PUT, thêm `taqShaCommit()`; `taqAlbumUp` truyền `sha:shaCuoi`, `kloUpMot` truyền `sha:shaMoi`.
+- [x] **`.github/workflows/tach-nen-taq.yml`:** `paths` ghi rõ `.png .jpg .jpeg .webp` cạnh `xuong-inbox/taq-mon/**`.
+- [x] **Trả lại ảnh sếp:** phục hồi `klo_npc_taq_mon_05_03.png` + `meta` từ commit bot `7974ddf` (không chạy lại `rembg`); `goi_ngo_sen` = 3 ảnh.
+- [x] **Test:** Engine **360/0**, API **786/0** (+6 bài), Playwright `kiem_xuong_tien_trinh_playwright.py` (3 Xưởng × 2 cỡ màn, thêm 3 cảnh skipped) + `kiem_taq_goimon` / `kiem_taq_xtd` / `kiem_taq_lat` / `kiem_taq_giao_dien` xanh, 0 pageerror. Lệnh: `python3 tools/kiem_xuong_tien_trinh_playwright.py`.
+- [x] Ảnh kiểm chứng: `tai-lieu/kiem-chung-bot-skip/bot-{chay,skip}-{390x844,1280x800}.png`.
+- [ ] Sếp úp lại ảnh mới vào album để thấy thanh bot chạy đúng (xanh tới "Đã tách nền & lên game!") — không còn báo `skipped` oan.
+- [x] Push `main` `<hash>` — CI Kiểm thử **<ci>** + Pages **<pages>** success.
 
 ## ✅ XONG 2027-01-01 — Gỡ hẳn xoá watermark + làm nét
 - [x] **UI:** bỏ ô `🧽 Xoá watermark` / `✨ Làm nét` / `dải đáy … %`, 2 nút `✨` `🧽` trên từng tranh, cả hộp `#taqWmModal` (nút góc, 🎯 Dò theo chữ, 🔎 Xem gần, Trước/Sau, Hoàn tác, thanh %) + 50 dòng CSS.

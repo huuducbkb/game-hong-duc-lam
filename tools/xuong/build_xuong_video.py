@@ -1265,13 +1265,17 @@ async function kloPutGitHub(duong, blob, msg, onProgress){
   const body={message:msg, content:await XG.b64(blob), branch:'main'};
   if(sha) body.sha=sha;
   try{
-    await XG.api('/repos/'+XG.REPO+'/contents/'+duong,{method:'PUT',body:body});
+    return await XG.api('/repos/'+XG.REPO+'/contents/'+duong,{method:'PUT',body:body});
   }catch(e){
     if(e.status!==409) throw e;
     const cu=await XG.api('/repos/'+XG.REPO+'/contents/'+duong+'?ref=main');
     if(cu && cu.sha) body.sha=cu.sha;
-    await XG.api('/repos/'+XG.REPO+'/contents/'+duong,{method:'PUT',body:body});
+    return await XG.api('/repos/'+XG.REPO+'/contents/'+duong,{method:'PUT',body:body});
   }
+}
+// SHA commit vừa tạo (Contents API trả về) — dùng để bám đúng run Actions của commit đó.
+function taqShaCommit(r){
+  return (r && r.commit && r.commit.sha) || '';
 }
 function kloDuoiVideo(file){
   const ten=(file.name||'').toLowerCase();
@@ -1346,9 +1350,10 @@ async function kloUpMot(hop, file){
       kloThanh(hop,35);
       kloTt(hop,`<span class="muted">Đang đưa video lên GitHub (${(file.size/1024/1024).toFixed(1)} MB)…</span>`);
     }
-    await kloPutGitHub((guiInbox?'':'docs/assets/klo/')+dich, blob, 'Xưởng video: '+dich, p=>{
+    const put=await kloPutGitHub((guiInbox?'':'docs/assets/klo/')+dich, blob, 'Xưởng video: '+dich, p=>{
       if(pid) XGProg.capNhat(pid,'dang',p);
     });
+    const shaMoi=taqShaCommit(put);
     kloThanh(hop,100);
     if(pid) XGProg.capNhat(pid,'xong');
     if(metaSlot){
@@ -1364,7 +1369,7 @@ async function kloUpMot(hop, file){
         +'<span class="muted">GitHub Actions đang tách nền AI &amp; căn 3:4; PNG đích cập nhật sau ~1–2 phút. Ảnh xem là bản gốc.</span>');
       if(window.XGProg){
         XGProg.ketThuc();
-        XGProg.theoDoiWorkflow({workflow:'tach-nen-taq.yml', label:'Bot tách nền',
+        XGProg.theoDoiWorkflow({workflow:'tach-nen-taq.yml', label:'Bot tách nền', sha:shaMoi,
           onDone:()=>{ if(typeof taqAlbumTai==='function') taqAlbumTai(); }});
       }
       return;
@@ -2464,7 +2469,7 @@ async function taqAlbumUp(hop, files){
     if(inp) inp.value='';
     return;
   }
-  let max=taqAlbumSoLonNhat(ds), daUp=0, soAnhCan=0;
+  let max=taqAlbumSoLonNhat(ds), daUp=0, soAnhCan=0, shaCuoi='';
   const themMoi=[];
   let ids=[];
   if(window.XGProg){
@@ -2493,9 +2498,10 @@ async function taqAlbumUp(hop, files){
       kloThanh(hop,Math.round(i/files.length*90));
       taqAlbumTt(ma,'<span class="muted">Đang up '+taqAlbumEsc(f.name)+' ('+(i+1)+'/'+files.length+')…</span>');
       if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'dang',0);
-      await kloPutGitHub(duong,blob,'Xưởng video: album '+taqAlbumEsc(ma)+' — '+taqAlbumEsc(ten),p=>{
+      const put=await kloPutGitHub(duong,blob,'Xưởng video: album '+taqAlbumEsc(ma)+' — '+taqAlbumEsc(ten),p=>{
         if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'dang',p);
       });
+      shaCuoi=taqShaCommit(put)||shaCuoi;
       if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'xong');
       if(direct){
         ds.push(ten); themMoi.push(ten); TAQ_ANH[ma]=ds.slice();
@@ -2514,7 +2520,7 @@ async function taqAlbumUp(hop, files){
     }else{
       taqAlbumTt(ma,'<span class="ok">✅ Đã up xong lên inbox — bot GitHub Actions đang tách nền '
         +'(khoảng 1–3 phút), bấm Kiểm tra lại sau khi bot chạy xong.</span>');
-      if(window.XGProg) XGProg.theoDoiWorkflow({workflow:'tach-nen-taq.yml', label:'Bot tách nền',
+      if(window.XGProg) XGProg.theoDoiWorkflow({workflow:'tach-nen-taq.yml', label:'Bot tách nền', sha:shaCuoi,
         onDone:()=>{ if(typeof taqAlbumTai==='function') taqAlbumTai(); }});
     }
   }catch(e){

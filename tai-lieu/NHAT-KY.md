@@ -6,6 +6,24 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2027-01-01 · Vá `❌ Bot lỗi (skipped)` khi úp ảnh album `.jpeg` (XGProg bám sai run)
+- **Sếp báo (ảnh 22:08):** úp `SnapEdit_20270101_163836839.jpeg` cho `klo_npc_taq_mon_05.png` → thanh trên `✅ Đã hoàn tất 1/1 tệp!` (✓ Đã úp lên GitHub), thanh bot lại `❌ Bot lỗi (skipped)`.
+- **Nguyên nhân gốc (đo từ log thật, không đoán):**
+  - Run của **chính commit úp ảnh** `274940e` là **53156449521 → success**; bot tách nền xong lúc **15:10:26**: `[OK] klo_npc_taq_mon_05_03.jpeg -> docs/assets/klo/klo_npc_taq_mon_05_03.png (900x1200) · nhân vật 93.6% cao`, commit `7974ddf` + entry trong `taq-mon-anh.json`.
+  - Nhưng **41 giây trước** có commit `ad6f866` *"Xưởng video: xoá gốc inbox goi_ngo_sen — klo_npc_taq_mon_05_03.jpeg **[skip tach-nen]**"* (dọn bản gốc của lần up trước) ⇒ `tach-nen-taq.yml` **có chạy** nhưng job bị `if: !contains(head_commit.message,'[skip tach-nen]')` bỏ ⇒ run **53156301571 = `skipped`**.
+  - `XGProg.theoDoiWorkflow` bản cũ lọc run **chỉ theo thời gian** (`created_at >= first - 90s`), chỉ bỏ `cancelled`, **không lọc `head_sha`**; lần `check()` **đầu tiên chạy ngay** nên thấy run `skipped` kia (đã `completed`) là run mới nhất ⇒ in `❌ Bot lỗi (skipped)` rồi `stop()`. Run thật xong sau đó nhưng **không còn ai theo dõi**.
+  - Vì tưởng lỗi, 15:20:54 sếp xoá ảnh `05_03` (nút ✕) ⇒ xoá luôn PNG + bản gốc inbox ⇒ album còn 2 ảnh.
+- **Vá (4 chỗ):**
+  1. `docs/assets/xuong-gui.js` — `theoDoiWorkflow(opt)` nhận thêm **`opt.sha`**: chỉ bám run có `head_sha` = commit vừa up; **bỏ qua cả `skipped` lẫn `cancelled`**; nếu chỉ có run skipped thì chờ (ghi *"Run này đã bị bỏ qua — chờ run mới của commit vừa up"*), quá `opt.choSkip` (mặc định 45 s) mới báo **⚪ Bot bỏ qua commit này — không có gì để xử lý (không phải lỗi)** màu xanh, không log đỏ. `checkPages` cũng bỏ run `skipped`.
+  2. `tools/xuong/build_xuong_video.py` (+ **sinh lại** `docs/xuong-video/index.html`): `kloPutGitHub` **trả JSON của PUT** (cả 2 nhánh `return`), thêm `taqShaCommit(r)= r.commit.sha`; `taqAlbumUp` giữ `shaCuoi` (commit của ảnh cuối), `kloUpMot` giữ `shaMoi`, truyền `sha:` vào `theoDoiWorkflow('tach-nen-taq.yml')`.
+  3. `.github/workflows/tach-nen-taq.yml` — ghi rõ `paths` 4 đuôi (`.png .jpg .jpeg .webp`) bên cạnh `xuong-inbox/taq-mon/**` để không ai sửa thành lọc thiếu đuôi.
+  4. Code up ảnh gốc **không** gắn `[skip tach-nen]` (chỉ lệnh xoá inbox / xoá tranh mới gắn) — nay có test chốt.
+- **Trả lại ảnh của sếp:** phục hồi **đúng** `docs/assets/klo/klo_npc_taq_mon_05_03.png` + entry `meta` (`zoom 1.067, originY 0, w_ratio 0.628`) từ commit bot `7974ddf` — **không chạy lại `rembg`**, không sửa điểm ảnh; `goi_ngo_sen` nay **3 ảnh**.
+- **Test:** Engine **360/0**; API **786/0** (thêm 6 bài: lọc `head_sha`, skipped/cancelled không báo đỏ, truyền `sha` cho 1 ảnh + nhiều ảnh, lệnh up không gắn `[skip tach-nen]`, workflow đủ 4 đuôi, script `EXTS` đủ 4 đuôi); Playwright `kiem_xuong_tien_trinh_playwright.py` **3 Xưởng × 2 cỡ màn** thêm 3 cảnh (`skipped` của commit cũ ⇒ vẫn chờ, **không** "Bot lỗi"; `skipped` của chính commit ⇒ "Bot bỏ qua", không đỏ; `skipped` chen trước run success ⇒ vẫn báo xong) + `kiem_taq_goimon`, `kiem_taq_xtd`, `kiem_taq_lat`, `kiem_taq_giao_dien` xanh, **0 pageerror**.
+- **Ảnh kiểm chứng:** `tai-lieu/kiem-chung-bot-skip/bot-{chay,skip}-{390x844,1280x800}.png` — `bot-chay` = thanh "✅ Đã tách nền & lên game!" dù **có** run skipped chen trước; `bot-skip` = "⚪ Bot bỏ qua commit này — không có gì để xử lý (không phải lỗi)".
+- **Đã push `main` `<hash>`** (`[skip tach-nen]`): CI Kiểm thử **<ci>** (Engine 360/0, API 786/0), Pages **<pages>**.
+- **Giữ nguyên:** 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `bc59388` (gỡ watermark/làm nét), `d179471` (cuộn dọc), `d205c8c` (`GainNode`), `0da9863` (A→A), `ee23eeb`, `4b63304`/`6cb4cbf`, `84d06be`, `.taq-npc-feather-x/y`, `#taqCfmBox`. Không xoá ảnh nào, không chạy `rembg`, không sửa pixel PNG.
+
 ## 2027-01-01 · Gỡ **hẳn** xoá watermark + làm nét khỏi Xưởng video / Khoái Lạc Oa
 - **Sếp giao:** xoá sạch 2 tính năng (xoá watermark, làm nét) trong Khoái Lạc Oa / Xưởng video / Thanh Âm quán — không để rác code, không đụng phần đang chạy tốt.
 - **Rà soát:** 2 tính năng nằm **trọn** trong `docs/xuong-video/index.html` (sinh từ `tools/xuong/build_xuong_video.py`) + 3 script riêng. `docs/xuong/index.html` (Xưởng ảnh) và `docs/game/play.html` **không** có (chữ "watermark" ở đó chỉ là câu prompt "no watermark" — giữ nguyên). `tools/xuong/xuong_khoai_lac.py`, `xuong_video.py` cũng chỉ có prompt — giữ.

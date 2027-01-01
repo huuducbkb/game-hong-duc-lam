@@ -95,6 +95,44 @@ def kiem_trang(page, duong, workflow, rong, cao):
     assert bot["done"] == 1, bot
     assert "lên game" in bot["bot"] or "lên trang" in bot["bot"], bot
 
+    # Run `skipped` KHÔNG được báo đỏ oan: bám đúng head_sha của commit vừa up.
+    loc = page.evaluate("""async (wf) => {
+      const now=new Date().toISOString(), SHA='a'.repeat(40), CU='b'.repeat(40);
+      const mk=(o)=>Object.assign({id:1,run_number:1,status:'completed',conclusion:'success',
+        created_at:now,html_url:'https://github.com/x',display_title:'x',head_sha:SHA},o);
+      let ds=[];
+      window.fetch=async (url)=>{
+        const s=String(url);
+        if(s.includes('/actions/workflows/')){
+          if(s.includes('pages.yml')) return {ok:true,json:async()=>({workflow_runs:[mk({id:9,run_number:99})]})};
+          return {ok:true,json:async()=>({workflow_runs:ds})};
+        }
+        return {ok:true,json:async()=>({jobs:[{steps:[{name:'Tách nền AI + căn 3:4',status:'in_progress'}]}]})};
+      };
+      const chay=async(dsMoi)=>{
+        ds=dsMoi; window.__done=0;
+        XGProg.batDau('t',1); XGProg.ketThuc();
+        XGProg.theoDoiWorkflow({workflow:wf, interval:40, sha:SHA, choSkip:80,
+          onDone:()=>{window.__done=1;}});
+        await new Promise(r=>setTimeout(r,220));
+        return document.querySelector('[data-xg-bot]').innerText;
+      };
+      const cũSkip=mk({id:1,run_number:7,conclusion:'skipped',head_sha:CU});
+      const taSkip=mk({id:2,run_number:8,conclusion:'skipped'});
+      return {
+        // 1. chỉ có run skipped của commit CŨ -> chờ tiếp, không báo lỗi, không báo bỏ qua
+        cuSkip: await chay([cũSkip]),
+        // 2. run skipped của CHÍNH commit này -> "Bot bỏ qua", không phải lỗi
+        taSkip: await chay([taSkip]),
+        // 3. run skipped của commit khác đứng trước run success của mình -> vẫn xong
+        chenNhau: await chay([cũSkip, mk({id:3,run_number:9})]),
+        xong: window.__done
+      };
+    }""", workflow)
+    assert "Bot lỗi" not in loc["cuSkip"] and "bỏ qua" not in loc["cuSkip"], loc
+    assert "Bot bỏ qua" in loc["taSkip"] and "lỗi" not in loc["taSkip"].lower().replace("không phải lỗi", ""), loc
+    assert loc["xong"] == 1 and ("lên game" in loc["chenNhau"] or "lên trang" in loc["chenNhau"]), loc
+
     # Không tràn ngang và thẻ luôn nằm trong màn hình.
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
     box = page.locator("#xg-progress .xg-progress-card").bounding_box()
