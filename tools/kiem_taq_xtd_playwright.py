@@ -10,6 +10,10 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 from playwright.sync_api import sync_playwright
 
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from xuong_gia_lap_github import tra_git, tra_manifest, tra_thu_muc
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 0
 
@@ -19,6 +23,12 @@ XTD_JSON = {
     "klo_npc_taq_mon_05_02.png": ["xtd_05_02_01.jpg", "xtd_05_02_02.webp"],
     "klo_npc_taq_mon_06_02.png": ["xtd_06_02_01.jpg"],
 }
+# Manifest giả cho Xưởng video: đường Pages trả nội dung CŨ (3 tranh) để chắc chắn
+# trang đọc từ Contents API (2 tranh) chứ không dính cache Pages.
+MAN_ANH = {"goi_ngo_sen": ["klo_npc_taq_mon_05.png", "klo_npc_taq_mon_05_02.png"],
+           "tra_sen": ["klo_npc_taq_mon_01.png"]}
+MAN_XTD = {"klo_npc_taq_mon_05.png": ["xtd_05_01.jpg", "xtd_05_02.jpg"]}
+
 PNG_1PX = bytes.fromhex(
     "89504e470d0a1a0a0000000d4948445200000001000000010806000000"
     "1f15c4890000000a49444154789c6300010000050001"
@@ -195,12 +205,28 @@ def kiem_xuong(browser, rong, cao):
     page.on("pageerror", lambda e: loi.append(str(e)))
     page.add_init_script("localStorage.setItem('hdttl_gh_token','token-gia-de-test')")
     gui, gui_body, xoa = [], [], []
-    alerts = []
+    alerts, doc_api, buoc_git = [], [], []
+    man = {
+        "docs/assets/klo/taq-mon-anh.json": MAN_ANH,
+        "docs/assets/klo/taq-xuan-thu-do.json": MAN_XTD,
+        "docs/assets/klo/taq-luu-anh-thach.json": {},
+    }
+    thu_muc = {
+        "docs/assets/klo/xuan-thu-do": ["xtd_05_01.jpg", "xtd_05_02.jpg"],
+        "docs/assets/klo": ["klo_npc_taq_mon_05.png", "klo_npc_taq_mon_05_02.png"],
+        "xuong-inbox/taq-mon": [],
+    }
 
     def api_route(route):
         u = route.request.url
         m = route.request.method
-        if m == "DELETE":
+        if tra_manifest(route, man):
+            doc_api.append((u, route.request.headers.get("accept", "")))
+        elif tra_thu_muc(route, thu_muc):
+            pass
+        elif tra_git(route, buoc_git):
+            pass
+        elif m == "DELETE":
             xoa.append(u)
             route.fulfill(status=200, content_type="application/json", body="{}")
         elif m == "PUT":
@@ -215,19 +241,23 @@ def kiem_xuong(browser, rong, cao):
     page.route("https://api.github.com/**", api_route)
     # Album tiểu nhị giả: kho thật đang trống ở 4 món đặc biệt, bài thử cần tiểu nhị để bấm 📜.
     page.route(f"http://127.0.0.1:{PORT}/docs/assets/klo/taq-mon-anh.json*", lambda r: r.fulfill(
-        status=200, content_type="application/json",
-        body=json.dumps({"goi_ngo_sen": ["klo_npc_taq_mon_05.png", "klo_npc_taq_mon_05_02.png"],
-                         "tra_sen": ["klo_npc_taq_mon_01.png"]})))
+        status=200, content_type="application/json", body=json.dumps(MAN_ANH)))
     page.route(f"http://127.0.0.1:{PORT}/docs/assets/klo/klo_npc_taq_mon_*", lambda r: r.fulfill(
         status=200, content_type="image/png", body=PNG_1PX))
     page.route(f"http://127.0.0.1:{PORT}/docs/assets/klo/taq-xuan-thu-do.json*", lambda r: r.fulfill(
-        status=200, content_type="application/json",
-        body=json.dumps({"klo_npc_taq_mon_05.png": ["xtd_05_01.jpg", "xtd_05_02.jpg"]})))
+        status=200, content_type="application/json", body=json.dumps(MAN_XTD)))
     page.route(f"http://127.0.0.1:{PORT}/docs/assets/klo/xuan-thu-do/**", lambda r: r.fulfill(
         status=200, content_type="image/png", body=PNG_1PX))
     page.on("dialog", lambda d: (alerts.append(d.message), d.accept()))
     mo_trang(page, "docs/xuong-video/index.html")
     page.wait_for_timeout(900)
+
+    # 0. Manifest đọc THẲNG từ GitHub Contents API (Accept raw), không qua Pages.
+    for ten in ("taq-mon-anh.json", "taq-xuan-thu-do.json"):
+        goi = [(u, a) for u, a in doc_api if u.split("?")[0].endswith("/contents/docs/assets/klo/" + ten)]
+        assert goi, ("chưa gọi Contents API cho " + ten, doc_api)
+        assert any("application/vnd.github.raw+json" in a for _, a in goi), goi
+        assert all("ref=main" in u for u, _ in goi), goi
 
     # 1. Chỉ 4 món đặc biệt có khung Xuân Thu Đồ.
     assert page.locator("#phan-goi-mon [data-taq-xtd]").count() == 4
@@ -289,10 +319,17 @@ def kiem_xuong(browser, rong, cao):
     page.wait_for_timeout(200)
     assert "2 chọn" in hop.locator("[data-taq-xtd-thumbs]").inner_text()
     hop.locator(".taq-album-btn-del").click()
-    page.wait_for_timeout(1400)
-    assert len([u for u in xoa if "xuan-thu-do" in u]) == 2, xoa
-    assert len([u for u in gui if u.endswith("taq-xuan-thu-do.json")]) == n_man + 1
+    page.wait_for_timeout(1600)
+    # Gộp 1 commit: KHÔNG xoá lẻ từng tệp, KHÔNG ghi manifest bằng PUT nữa.
+    assert len([u for u in xoa if "xuan-thu-do" in u]) == 0, xoa
+    assert len([u for u in gui if u.endswith("taq-xuan-thu-do.json")]) == n_man, gui
+    commits = [b for b in buoc_git if b[0] == "commit" and b[1] == "POST"]
+    assert len(commits) == 1, buoc_git
+    assert "[skip tach-nen]" in (commits[0][2] or ""), commits[0][2]
+    assert any(b[0] == "cap-nhat-ref" for b in buoc_git), buoc_git
     assert any("✅ Đã xoá xong 2/2 tranh Xuân Thu Đồ!" in a for a in alerts), alerts
+    assert any("(gộp vào 1 commit duy nhất)" in a for a in alerts), alerts
+    assert any("Pages cập nhật ~30–90 giây" in a for a in alerts), alerts
     assert "2 tranh" in hop.locator("[data-taq-xtd-dem]").inner_text()
 
     # 5. Xoá 1 tiểu nhị đang có album tranh: confirm cảnh báo, không xoá tranh.

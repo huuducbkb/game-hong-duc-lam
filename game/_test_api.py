@@ -3401,6 +3401,56 @@ check("Bot tách nền: script tách nền đọc đủ 4 đuôi ảnh",
       True,
       ('EXTS = {".png", ".jpg", ".jpeg", ".webp"}' in
        open(os.path.join(_GOC_GAME, "tools/xuong/tach_nen_taq.py"), encoding="utf-8").read()))
+# --- Xưởng video: đọc manifest từ GitHub Contents API + gộp xoá hàng loạt 1 commit ---------
+check("Xưởng: XG.api nhận Accept tuỳ chọn + trả nguyên văn (raw) cho Contents API",
+      True,
+      ('Accept: opt.accept || "application/vnd.github+json"' in _xg_gui
+       and "if (r.ok && opt.raw) return txt;" in _xg_gui))
+check("Xưởng: manifest đọc THẲNG từ GitHub Contents API (raw+json, ?ref=main) trước, Pages chỉ là dự phòng",
+      (True, True, True, True),
+      ('async function taqDocJsonGithub(duong){' in _gen_video
+       and "{accept:'application/vnd.github.raw+json', raw:true}" in _gen_video,
+       "async function taqDocManifest(duong, dsDuong){" in _gen_video
+       and "{accept:'application/vnd.github.raw+json', raw:true}" in _x_video,
+       _gen_video.count("await taqDocManifest(") == 3 and _x_video.count("await taqDocManifest(") == 3,
+       all(x in _gen_video for x in ("taqDocManifest(TAQ_ANH_PATH,[TAQ_ANH_LOCAL,TAQ_ANH_RAW])",
+                                     "taqDocManifest(TAQ_XTD_PATH,[TAQ_XTD_JSON,KLO_RAW+TAQ_XTD_PATH])",
+                                     "taqDocManifest(TAQ_LAT_PATH,[TAQ_LAT_JSON,KLO_RAW+TAQ_LAT_PATH])"))))
+check("Xưởng: gộp xoá hàng loạt thành 1 commit qua Git Data API (ref → commit → blob → tree → commit → PATCH ref)",
+      (True, True, True),
+      (all(x in _gen_video for x in ("async function xgGitXoaNhieu(dsXoa, tapTin, msg){",
+                                     "'/git/ref/heads/main'", "'/git/commits/'+baseSha",
+                                     "'/git/blobs'", "'/git/trees'", "'/git/commits'",
+                                     "'/git/refs/heads/main'",
+                                     "body:{base_tree:base.tree.sha,tree:cayDs}",
+                                     "({path:p,mode:'100644',type:'blob',sha:null})",
+                                     "if((st===409 || st===422) && lan===0) continue;")),
+       all(x in _x_video for x in ("async function xgGitXoaNhieu(", "'/git/trees'", "base_tree:")),
+       _x_video.count("await xgGitXoaNhieu(") == 2))
+_i_xtd_git = _gen_video.index("await xgGitXoaNhieu(dsXoa.map(a=>TAQ_XTD_DIR+a),")
+_i_anh_git = _gen_video.index("await xgGitXoaNhieu(dsXoa.map(t=>'docs/assets/klo/'+t).concat(xoaInbox),")
+_i_gop1 = _gen_video.index("}catch(eGop){")
+_i_gop2 = _gen_video.index("}catch(eGop){", _i_gop1 + 1)
+check("Xưởng: xoá hàng loạt Xuân Thu Đồ + album dùng 1 commit, lỗi quyền thì lùi về xoá tuần tự",
+      (True, True, True),
+      (_i_xtd_git < _i_gop1 < _i_anh_git < _i_gop2,
+       _gen_video.count("}catch(eGop){") == 2,
+       _gen_video.count("if(daXoa+daDongBo>0) await taqXtdLuu();") == 1
+       and _gen_video.count("if(daXoa+daDongBo>0) await taqAlbumLuu();") == 1))
+check("Xưởng: sau khi xoá có ghi chú chờ Pages ~30–90 giây",
+      (True, True, True),
+      ("const TAQ_GHI_CHU_PAGES='Đã xoá trên GitHub — nếu mở game hãy chờ Pages cập nhật ~30–90 giây.';"
+       in _gen_video,
+       "TAQ_GHI_CHU_PAGES" in _x_video,
+       # 1 chỗ định nghĩa + 2 chỗ dùng (span + alert) × 2 hàm xoá hàng loạt
+       _gen_video.count("TAQ_GHI_CHU_PAGES") == 5
+       and _x_video.count("TAQ_GHI_CHU_PAGES") == 5))
+check("Xưởng: bài thử Playwright chốt Contents API + Git Data API + fallback",
+      True,
+      (os.path.isfile(os.path.join(_GOC_GAME, "tools/kiem_xuong_git_api_playwright.py"))
+       and all(x in open(os.path.join(_GOC_GAME, "tools/kiem_xuong_git_api_playwright.py"),
+                         encoding="utf-8").read()
+               for x in ("Contents API", "1 commit Git Data API", "422", "403"))))
 # --- Lưu Ảnh Thạch: album video riêng từng tiểu nhị (4 món đặc biệt, 20 LT) ---------
 _lat_path = os.path.join(_GOC_GAME, "docs/assets/klo/taq-luu-anh-thach.json")
 check("Lưu Ảnh Thạch: manifest JSON + thư mục video tồn tại",

@@ -332,6 +332,21 @@ trên `main` chỉ còn là đường thủ công dự phòng.
   `tools/kiem_taq_xtd_playwright.py` (đếm `[data-taq-xtd-loc]`, `.taq-album-wm`, `.taq-album-xu-ly`,
   `#taqWmModal`, chữ "Xoá watermark"/"Làm nét"/"dải đáy" = **0** ở cả 2 cỡ màn).
 
+### Xưởng video: manifest đọc từ GitHub API + xoá hàng loạt 1 commit (2027-01-01)
+
+- **Manifest luôn đọc `main`, không đọc cache Pages.** `taqAlbumTai/taqXtdTai/taqLatTai`
+  đi qua `taqDocManifest(đường, dsDựPhòng)` → `XG.api(..., {accept:'application/vnd.github.raw+json', raw:true})`
+  với `?ref=main`. Đừng đổi lại thành `fetch('../assets/...json?t=...')` làm đường chính:
+  Pages trễ 30–90 giây nên vừa xoá xong tải lại vẫn thấy số cũ.
+- **Xoá hàng loạt = 1 commit** (`xgGitXoaNhieu`): `git/ref` → `git/commits/{sha}` →
+  `git/blobs` (manifest) → `git/trees` (`base_tree` + `{path,mode:'100644',type:'blob',sha:null}`)
+  → `git/commits` (`[skip tach-nen]`) → `PATCH git/refs/heads/main`. 409/422 thử lại 1 lần,
+  lỗi khác thì lùi về xoá tuần tự. Đừng quay lại vòng `DELETE /contents/...` cho từng tệp
+  (50 tranh = 50 commit = kẹt hàng đợi Pages, đo được 2 m 33 s).
+- Sau khi xoá phải hiện `TAQ_GHI_CHU_PAGES` (chờ Pages ~30–90 giây) vì game vẫn đọc bản Pages.
+- Bài thử: `tools/kiem_xuong_git_api_playwright.py` + `tools/xuong_gia_lap_github.py`
+  (giả lập Contents API raw / Git Data API / danh sách thư mục).
+
 ### Bot tách nền: theo dõi ĐÚNG run của commit vừa up (2027-01-01)
 
 - `XGProg.theoDoiWorkflow({workflow, sha})` **bắt buộc truyền `sha`** khi theo dõi

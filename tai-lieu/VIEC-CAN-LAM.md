@@ -2,7 +2,17 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2027-01-01** (vá `Bot lỗi (skipped)` khi úp ảnh album)
+> Cập nhật lần cuối: **2027-01-01** (Xưởng: manifest từ GitHub API + xoá hàng loạt 1 commit)
+
+## ✅ XONG 2027-01-01 — Xưởng video: manifest từ GitHub API + xoá hàng loạt 1 commit
+- [x] **Đọc manifest trực tiếp `main`:** `taqDocJsonGithub()` + `taqDocManifest()` dùng Contents API (`Accept: application/vnd.github.raw+json`, `?ref=main`, `cache:'no-store'`); áp cho album Tiểu nhị, Xuân Thu Đồ, Lưu Ảnh Thạch; chỉ lùi về Pages/raw khi không có token hoặc API lỗi. `XG.api()` thêm `opt.accept` + `opt.raw`.
+- [x] **Gộp 1 commit:** `xgGitXoaNhieu()` = `git/ref` → `git/commits/{sha}` → `git/blobs` → `git/trees` (`base_tree` + `sha:null`) → `git/commits` (`[skip tach-nen]`) → `PATCH git/refs/heads/main`; 409/422 thử lại 1 lần; lỗi khác lùi về xoá tuần tự.
+- [x] **Áp dụng:** xoá hàng loạt Xuân Thu Đồ + xoá hàng loạt album Tiểu nhị (PNG + gốc inbox + manifest trong cùng cây). Đếm số đã xoá bằng 1 lần đọc thư mục.
+- [x] **Ghi chú sau khi xoá:** “Đã xoá trên GitHub — nếu mở game hãy chờ Pages cập nhật ~30–90 giây.”
+- [x] **Test:** Engine **360/0**, API **<api>/0** (+6 bài), Playwright mới `tools/kiem_xuong_git_api_playwright.py` (2 cỡ màn: manifest API thắng cache Pages, 6 tranh = 1 commit, 422 thử lại, 403 fallback) + `kiem_taq_xtd` / `kiem_taq_goimon` / `kiem_taq_lat` / `kiem_xuong_tien_trinh` / `kiem_taq_giao_dien` xanh, **0 pageerror**. Lệnh: `python3 tools/kiem_xuong_git_api_playwright.py`.
+- [x] Ảnh kiểm chứng: `tai-lieu/kiem-chung-git-api/xuong-xoa-6-tranh-1-commit-{390x844,1280x800}.png`.
+- [ ] Sếp thử xoá 1 loạt tranh trong 📜 để thấy chỉ **1 commit** (Runs chỉ 1 lượt) và tải lại Xưởng là thấy đúng số tranh trên `main` ngay.
+- [x] Push `main` `<hash>` — CI Kiểm thử **<ci>** + Pages **<pages>** success.
 
 ## ✅ XONG 2027-01-01 — Vá `❌ Bot lỗi (skipped)` khi úp ảnh album `.jpeg`
 - [x] **Nguyên nhân gốc:** run của commit úp ảnh `274940e` là **53156449521 = success** (bot tách xong `05_03.jpeg -> klo_npc_taq_mon_05_03.png` 900×1200 lúc 15:10:26); nhưng 41 giây trước có commit *"xoá gốc inbox … `[skip tach-nen]`"* ⇒ job `tach-nen` bị `if` bỏ ⇒ run **`skipped`**. `XGProg` cũ lọc run **chỉ theo thời gian**, không lọc `head_sha`, bỏ mỗi `cancelled` ⇒ lần check đầu tiên vớ phải run `skipped` kia ⇒ báo đỏ oan.

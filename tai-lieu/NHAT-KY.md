@@ -6,6 +6,22 @@ là hiểu ngay: đã làm gì, đang ở đâu, còn gì chưa xong, đo bằng
 Quy ước ghi: mới nhất ở **trên cùng**. Mỗi mục có **ngày · việc · đã đổi file nào ·
 kiểm chứng bằng số đo nào**. Không ghi "đã sửa cho đẹp hơn" — phải ghi đo được cái gì.
 
+## 2027-01-01 · Xưởng video: đọc manifest từ GitHub API + xoá hàng loạt **1 commit** (Git Data API)
+- **Sếp báo (video 22:20):** xoá 50 tranh Xuân Thu Đồ (`xtd_05_03_01..50`) mất **2 m 33 s** (50 commit lẻ, kẹt hàng đợi build Pages); vừa xoá xong 4 giây, tải lại Xưởng vẫn hiện **50 tranh / 3 ảnh** vì trang đọc `taq-mon-anh.json` + `taq-xuan-thu-do.json` qua **cache GitHub Pages**, không phải bản trên `main`.
+- **Vá 1 — đọc manifest trực tiếp từ GitHub Contents API:**
+  - `XG.api()` (`docs/assets/xuong-gui.js`) nhận thêm `opt.accept` + `opt.raw` (trả nguyên văn body, vẫn `cache:'no-store'` và retry 429/403 như cũ).
+  - Thêm `taqDocJsonGithub()` (gọi `/repos/{owner}/{repo}/contents/<đường>?ref=main` với **`Accept: application/vnd.github.raw+json`**) và `taqDocManifest(đường, dsDựPhòng)`: có token ⇒ đọc **thẳng `main`**; API lỗi/không quyền ⇒ mới lùi về `../assets/...?t=Date.now()` (+ `raw.githubusercontent.com`).
+  - Áp cho **cả 3** manifest: album Tiểu nhị (`taqAlbumTai`), Xuân Thu Đồ (`taqXtdTai`), Lưu Ảnh Thạch (`taqLatTai`).
+- **Vá 2 — gộp xoá hàng loạt thành ĐÚNG 1 commit (Git Data API):**
+  - `xgGitXoaNhieu(dsXoa, tapTin, msg)` → `GET git/ref/heads/main` → `GET git/commits/{base_sha}` (lấy `base_tree`) → `POST git/blobs` (manifest mới) → `POST git/trees` (`base_tree` + `{path, mode:'100644', type:'blob', sha:null}` cho từng tệp xoá) → `POST git/commits` (kèm `[skip tach-nen]`) → `PATCH git/refs/heads/main`. Gặp **409/422** (nhánh vừa đổi) ⇒ **thử lại 1 lần**; lỗi khác/quyền ⇒ ném ra để lùi về xoá tuần tự.
+  - Áp cho **xoá hàng loạt Xuân Thu Đồ** (`taqXtdXoaHangLoat`) và **xoá hàng loạt album Tiểu nhị** (`taqAlbumXoaHangLoat`: PNG game + file gốc inbox cùng tên + manifest trong **1 cây**).
+  - Đếm “đã xoá / đã đồng bộ” bằng **1 lần** đọc danh sách thư mục (`taqThuMucGithub`), không cần `GET` từng tệp nữa.
+  - Xong việc hiện thêm dòng: **“Đã xoá trên GitHub — nếu mở game hãy chờ Pages cập nhật ~30–90 giây.”** (`TAQ_GHI_CHU_PAGES`).
+- **Đo lại:** 6 tranh = **1 commit** (không DELETE lẻ, không PUT manifest), cây commit có 6 mục `sha:null` + blob manifest; 403 ⇒ lùi tuần tự vẫn xong; 422 ⇒ thử lại 1 lần.
+- **Test:** Engine **360/0**; API **<api>/0** (+6 bài: `XG.api` accept/raw, manifest Contents API, 6 bước Git Data API, 1-commit + thứ tự fallback, ghi chú Pages, có bài thử Playwright mới); Playwright **390×844 + 1280×800, 0 pageerror**: mới `tools/kiem_xuong_git_api_playwright.py` (manifest API 8 tranh dù Pages trả 9 · xoá 6 tranh = 1 commit · 422 thử lại · 403 lùi tuần tự) + cập nhật `kiem_taq_xtd` (xoá hàng loạt = 1 commit), `kiem_taq_goimon` (album + inbox = 1 commit), `kiem_taq_lat`, `kiem_xuong_tien_trinh` (API 401 ⇒ vẫn chạy), `kiem_taq_giao_dien` xanh.
+- **Ảnh kiểm chứng:** `tai-lieu/kiem-chung-git-api/xuong-xoa-6-tranh-1-commit-{390x844,1280x800}.png` (2 tranh còn lại + “(gộp vào 1 commit duy nhất)” + ghi chú Pages).
+- **Giữ nguyên:** 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `9de6cb3` (vá `Bot lỗi skipped`), `bc59388` (gỡ watermark/làm nét), `d179471` (cuộn dọc), `d205c8c` (`GainNode`), `0da9863` (A→A), `ee23eeb`, `4b63304`/`6cb4cbf`, `84d06be`, `birefnet-general`, `.taq-npc-feather-x/y`, `#taqCfmBox`. Không xoá ảnh nào, không chạy `rembg`, không sửa pixel PNG.
+
 ## 2027-01-01 · Vá `❌ Bot lỗi (skipped)` khi úp ảnh album `.jpeg` (XGProg bám sai run)
 - **Sếp báo (ảnh 22:08):** úp `SnapEdit_20270101_163836839.jpeg` cho `klo_npc_taq_mon_05.png` → thanh trên `✅ Đã hoàn tất 1/1 tệp!` (✓ Đã úp lên GitHub), thanh bot lại `❌ Bot lỗi (skipped)`.
 - **Nguyên nhân gốc (đo từ log thật, không đoán):**

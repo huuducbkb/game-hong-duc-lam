@@ -1705,14 +1705,9 @@ async function taqAlbumTai(){
   }catch(err){ TAQ_ANH={}; }
   taqAlbumHienTatCa();
   try{
-    let r=await fetch(TAQ_ANH_LOCAL+'?t='+Date.now(),{cache:'no-store'});
-    if(!r.ok) r=await fetch(TAQ_ANH_RAW+'?t='+Date.now(),{cache:'no-store'});
-    if(!r.ok) throw new Error('HTTP '+r.status);
-    TAQ_ANH=taqAlbumChuan(await r.json());
-    taqAlbumHienTatCa();
-  }catch(err){
-    taqAlbumHienTatCa();
-  }
+    TAQ_ANH=taqAlbumChuan(await taqDocManifest(TAQ_ANH_PATH,[TAQ_ANH_LOCAL,TAQ_ANH_RAW]));
+  }catch(err){ /* giữ bản nhúng trong trang */ }
+  taqAlbumHienTatCa();
 }
 async function taqAlbumLuu(){
   const blob=new Blob([JSON.stringify(TAQ_ANH,null,1)+TAQ_NL],{type:'application/json'});
@@ -1847,9 +1842,7 @@ function taqXtdTt(html){
 }
 async function taqXtdTai(){
   try{
-    const r=await fetch(TAQ_XTD_JSON+'?t='+Date.now(),{cache:'no-store'});
-    if(!r.ok) throw new Error('HTTP '+r.status);
-    TAQ_XTD=taqXtdChuan(await r.json());
+    TAQ_XTD=taqXtdChuan(await taqDocManifest(TAQ_XTD_PATH,[TAQ_XTD_JSON,KLO_RAW+TAQ_XTD_PATH]));
   }catch(e){ TAQ_XTD={}; }
   taqAlbumHienTatCa();
   if(TAQ_XTD_DANG) taqXtdHien(TAQ_XTD_MA,TAQ_XTD_DANG);
@@ -1991,6 +1984,74 @@ async function xgXoaFileGitHub(duong, msg){
   }
   return true;
 }
+// Đọc tệp JSON thẳng từ GitHub Contents API (Accept raw) — đúng `main`, KHÔNG dính
+// cache GitHub Pages (xoá/úp xong tải lại trang là thấy số lượng thật ngay).
+async function taqDocJsonGithub(duong){
+  if(!(window.XG && XG.token())) return null;
+  const txt=await XG.api('/repos/'+XG.REPO+'/contents/'+duong+'?ref=main',
+    {accept:'application/vnd.github.raw+json', raw:true});
+  return JSON.parse(txt);
+}
+async function taqDocManifest(duong, dsDuong){
+  if(window.XG && XG.token()){
+    try{
+      const d=await taqDocJsonGithub(duong);
+      if(d && typeof d==='object') return d;
+    }catch(e){ /* API lỗi/không quyền -> rơi xuống đọc qua Pages */ }
+  }
+  let r=null;
+  for(const u of (dsDuong||[])){
+    r=await fetch(u+(u.indexOf('?')>=0?'':'?t='+Date.now()),{cache:'no-store'});
+    if(r.ok) break;
+  }
+  if(!r || !r.ok) throw new Error('HTTP '+(r?r.status:'?'));
+  return await r.json();
+}
+const TAQ_GHI_CHU_PAGES='Đã xoá trên GitHub — nếu mở game hãy chờ Pages cập nhật ~30–90 giây.';
+// Gộp cả loạt xoá + ghi lại manifest vào ĐÚNG 1 commit (Git Data API): xoá 50–100 tranh
+// mất vài giây và chỉ tạo 1 lượt build Pages, thay vì mỗi tệp 1 commit.
+async function xgGitXoaNhieu(dsXoa, tapTin, msg){
+  let cuoi=null;
+  for(let lan=0;lan<2;lan++){
+    try{
+      const ref=await XG.api('/repos/'+XG.REPO+'/git/ref/heads/main');
+      const baseSha=(ref && ref.object && ref.object.sha) || '';
+      if(!baseSha) throw new Error('Không đọc được ref heads/main.');
+      const base=await XG.api('/repos/'+XG.REPO+'/git/commits/'+baseSha);
+      const cayDs=(dsXoa||[]).map(p=>({path:p,mode:'100644',type:'blob',sha:null}));
+      for(const t of (tapTin||[])){
+        const blob=await XG.api('/repos/'+XG.REPO+'/git/blobs',
+          {method:'POST',body:{content:t.content,encoding:'utf-8'}});
+        if(!blob || !blob.sha) throw new Error('Không tạo được blob cho '+t.path);
+        cayDs.push({path:t.path,mode:'100644',type:'blob',sha:blob.sha});
+      }
+      const cay=await XG.api('/repos/'+XG.REPO+'/git/trees',
+        {method:'POST',body:{base_tree:base.tree.sha,tree:cayDs}});
+      const cm=await XG.api('/repos/'+XG.REPO+'/git/commits',
+        {method:'POST',body:{message:msg,tree:cay.sha,parents:[baseSha]}});
+      await XG.api('/repos/'+XG.REPO+'/git/refs/heads/main',
+        {method:'PATCH',body:{sha:cm.sha,force:false}});
+      return cm.sha;
+    }catch(e){
+      cuoi=e;
+      const st=e && e.status;
+      if((st===409 || st===422) && lan===0) continue; // nhánh vừa đổi -> thử lại 1 lần
+      throw e;
+    }
+  }
+  throw cuoi || new Error('Không xoá được.');
+}
+// Danh sách tệp THẬT trong 1 thư mục GitHub (null nếu không đọc được).
+async function taqThuMucGithub(duong){
+  try{
+    const r=await XG.api('/repos/'+XG.REPO+'/contents/'+String(duong).replace(/\/$/,'')+'?ref=main');
+    if(!Array.isArray(r)) return null;
+    return r.filter(f=>f && f.type==='file' && f.name);
+  }catch(e){
+    if(e && e.status===404) return [];
+    return null;
+  }
+}
 async function taqXtdXoaFile(anh){
   return xgXoaFileGitHub(TAQ_XTD_DIR+anh,
     'Xưởng video: xoá tranh Xuân Thu Đồ — '+anh+' [skip tach-nen]');
@@ -2081,36 +2142,60 @@ async function taqXtdXoaHangLoat(ten){
   }
   TAQ_XTD_DANG_XOA=true;
   taqXtdHien(TAQ_XTD_MA,ten);
-  let daXoa=0, daDongBo=0, loi=[], ids=[];
+  let daXoa=0, daDongBo=0, loi=[], ids=[], gopMotCommit=false;
   if(window.XGProg){
     XGProg.batDau('Đang xoá '+dsXoa.length+' tranh Xuân Thu Đồ…',dsXoa.length);
     ids=dsXoa.map(t=>XGProg.them(t));
   }
   try{
-    for(let i=0;i<dsXoa.length;i++){
-      const anh=dsXoa[i];
-      if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'dang',0);
-      taqXtdTt('<span class="muted">⏳ Đang xoá '+(i+1)+'/'+dsXoa.length+' tranh ('+taqAlbumEsc(anh)+')…</span>');
-      try{
-        const conTrenGitHub=await taqXtdXoaFile(anh);
-        TAQ_XTD[ten]=taqXtdCua(ten).filter(x=>x!==anh);
-        s.delete(anh);
-        if(conTrenGitHub) daXoa++; else daDongBo++;
+    // Đường nhanh: gộp cả loạt vào 1 commit (xoá tranh + ghi manifest) qua Git Data API.
+    try{
+      taqXtdTt('<span class="muted">⏳ Đang gộp '+dsXoa.length+' tranh vào 1 commit…</span>');
+      const thuMuc=await taqThuMucGithub(TAQ_XTD_DIR);
+      if(thuMuc===null) throw new Error('Không đọc được thư mục xuan-thu-do/.');
+      const co=new Set(thuMuc.map(f=>f.name));
+      const con=taqXtdCua(ten).filter(t=>!s.has(t));
+      const ban=Object.assign({},TAQ_XTD); ban[ten]=con;
+      await xgGitXoaNhieu(dsXoa.map(a=>TAQ_XTD_DIR+a),
+        [{path:TAQ_XTD_PATH,content:JSON.stringify(ban,null,1)+TAQ_NL}],
+        'Xưởng video: xoá '+dsXoa.length+' tranh Xuân Thu Đồ — '+ten+' [skip tach-nen]');
+      dsXoa.forEach((anh,i)=>{
+        const conTren=co.has(anh);
+        if(conTren) daXoa++; else daDongBo++;
         if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'xong',100,
-          conTrenGitHub?'':'(đã không còn trên GitHub — đã đồng bộ manifest)');
-      }catch(err){
-        loi.push(anh+': '+(window.XG?XG.loi(err):(err.message||err)));
-        if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'loi',0,(window.XG?XG.loi(err):(err.message||err)));
+          conTren?'':'(đã không còn trên GitHub — đã đồng bộ manifest)');
+      });
+      TAQ_XTD[ten]=con; s.clear(); gopMotCommit=true;
+    }catch(eGop){
+      // Không gộp được (quyền/lỗi lạ) -> xoá tuần tự như cũ, không mất việc của sếp.
+      daXoa=0; daDongBo=0; loi=[];
+      for(let i=0;i<dsXoa.length;i++){
+        const anh=dsXoa[i];
+        if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'dang',0);
+        taqXtdTt('<span class="muted">⏳ Đang xoá '+(i+1)+'/'+dsXoa.length+' tranh ('+taqAlbumEsc(anh)+')…</span>');
+        try{
+          const conTrenGitHub=await taqXtdXoaFile(anh);
+          TAQ_XTD[ten]=taqXtdCua(ten).filter(x=>x!==anh);
+          s.delete(anh);
+          if(conTrenGitHub) daXoa++; else daDongBo++;
+          if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'xong',100,
+            conTrenGitHub?'':'(đã không còn trên GitHub — đã đồng bộ manifest)');
+        }catch(err){
+          loi.push(anh+': '+(window.XG?XG.loi(err):(err.message||err)));
+          if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'loi',0,(window.XG?XG.loi(err):(err.message||err)));
+        }
       }
+      if(daXoa+daDongBo>0) await taqXtdLuu();
     }
-    if(daXoa+daDongBo>0) await taqXtdLuu();
     taqXtdHien(TAQ_XTD_MA,ten);
     taqAlbumHienTatCa();
     if(!loi.length){
       const msg='✅ Đã xoá xong '+daXoa+'/'+dsXoa.length+' tranh Xuân Thu Đồ!'
-        +(daDongBo?' Đã đồng bộ / gỡ '+daDongBo+' mục không còn trên GitHub.':'');
-      taqXtdTt('<span class="ok">'+taqAlbumEsc(msg)+'</span>');
-      alert(msg);
+        +(daDongBo?' Đã đồng bộ / gỡ '+daDongBo+' mục không còn trên GitHub.':'')
+        +(gopMotCommit?' (gộp vào 1 commit duy nhất)':'');
+      taqXtdTt('<span class="ok">'+taqAlbumEsc(msg)+'</span>'
+        +'<br><span class="muted">'+taqAlbumEsc(TAQ_GHI_CHU_PAGES)+'</span>');
+      alert(msg+TAQ_NL+TAQ_NL+TAQ_GHI_CHU_PAGES);
     }else{
       const msg='Đã xoá '+daXoa+'/'+dsXoa.length+' tranh ('+loi.length+' tranh lỗi)'
         +(daDongBo?', đã đồng bộ '+daDongBo+' mục không còn trên GitHub':'' )+'.';
@@ -2165,9 +2250,7 @@ function taqLatTt(html){
 }
 async function taqLatTai(){
   try{
-    const r=await fetch(TAQ_LAT_JSON+'?t='+Date.now(),{cache:'no-store'});
-    if(!r.ok) throw new Error('HTTP '+r.status);
-    TAQ_LAT=taqLatChuan(await r.json());
+    TAQ_LAT=taqLatChuan(await taqDocManifest(TAQ_LAT_PATH,[TAQ_LAT_JSON,KLO_RAW+TAQ_LAT_PATH]));
   }catch(e){ TAQ_LAT={}; }
   taqAlbumHienTatCa();
   if(TAQ_LAT_DANG) taqLatHien(TAQ_LAT_MA,TAQ_LAT_DANG);
@@ -2590,32 +2673,75 @@ async function taqAlbumXoaHangLoat(ma){
     ids=dsXoa.map(t=>XGProg.them(t));
   }
   const cacheInbox={};
+  let gopMotCommit=false;
   try{
-    for(let i=0;i<dsXoa.length;i++){
-      const ten=dsXoa[i];
-      if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'dang',0);
-      taqAlbumTt(ma,'<span class="muted">⏳ Đang xoá vĩnh viễn '+(i+1)+'/'+dsXoa.length+' ảnh ('+taqAlbumEsc(ten)+')…</span>');
-      try{
-        const conTrenGitHub=await xgXoaFileGitHub('docs/assets/klo/'+ten,
-          'Xưởng video: xoá album '+ma+' — '+ten+' [skip tach-nen]');
-        await taqXoaInboxCungTen(ten,ma,cacheInbox);
+    // Đường nhanh: 1 commit duy nhất (xoá PNG game + gốc inbox + ghi manifest) qua Git Data API.
+    try{
+      taqAlbumTt(ma,'<span class="muted">⏳ Đang gộp '+dsXoa.length+' ảnh vào 1 commit…</span>');
+      const thuMucAnh=await taqThuMucGithub('docs/assets/klo');
+      const thuMucInbox=await taqThuMucGithub('xuong-inbox/taq-mon');
+      if(thuMucAnh===null || thuMucInbox===null) throw new Error('Không đọc được thư mục trên GitHub.');
+      const coAnh=new Set(thuMucAnh.map(f=>f.name));
+      const duoiInbox=['.jpg','.jpeg','.webp','.png'];
+      const xoaInbox=[];
+      dsXoa.forEach(ten=>{
+        const base=taqAlbumTenGoc(ten).toLowerCase();
+        thuMucInbox.forEach(f=>{
+          const n=String(f.name||'');
+          if(n.slice(0,base.length).toLowerCase()!==base) return;
+          if(duoiInbox.indexOf(n.slice(base.length).toLowerCase())<0) return;
+          xoaInbox.push('xuong-inbox/taq-mon/'+n);
+        });
+      });
+      const ban=JSON.parse(JSON.stringify(TAQ_ANH));
+      dsXoa.forEach(ten=>{
+        ban[ma]=(ban[ma]||[]).filter(x=>x!==ten);
+        if(ban.meta) delete ban.meta[ten];
+      });
+      await xgGitXoaNhieu(dsXoa.map(t=>'docs/assets/klo/'+t).concat(xoaInbox),
+        [{path:TAQ_ANH_PATH,content:JSON.stringify(ban,null,1)+TAQ_NL}],
+        'Xưởng video: xoá '+dsXoa.length+' ảnh album '+ma+' [skip tach-nen]');
+      dsXoa.forEach((ten,i)=>{
+        const conTren=coAnh.has(ten);
         TAQ_ANH[ma]=(TAQ_ANH[ma]||[]).filter(x=>x!==ten);
         if(TAQ_ANH.meta) delete TAQ_ANH.meta[ten];
         s.delete(ten);
-        if(conTrenGitHub) daXoa++; else daDongBo++;
+        if(conTren) daXoa++; else daDongBo++;
         if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'xong',100,
-          conTrenGitHub?'':'(đã không còn trên GitHub — đã đồng bộ manifest)');
-      }catch(err){
-        loi.push(ten+': '+(window.XG?XG.loi(err):(err.message||err)));
-        if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'loi',0,(window.XG?XG.loi(err):(err.message||err)));
+          conTren?'':'(đã không còn trên GitHub — đã đồng bộ manifest)');
+      });
+      gopMotCommit=true;
+    }catch(eGop){
+      // Không gộp được -> xoá tuần tự như cũ.
+      daXoa=0; daDongBo=0; loi=[];
+      for(let i=0;i<dsXoa.length;i++){
+        const ten=dsXoa[i];
+        if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'dang',0);
+        taqAlbumTt(ma,'<span class="muted">⏳ Đang xoá vĩnh viễn '+(i+1)+'/'+dsXoa.length+' ảnh ('+taqAlbumEsc(ten)+')…</span>');
+        try{
+          const conTrenGitHub=await xgXoaFileGitHub('docs/assets/klo/'+ten,
+            'Xưởng video: xoá album '+ma+' — '+ten+' [skip tach-nen]');
+          await taqXoaInboxCungTen(ten,ma,cacheInbox);
+          TAQ_ANH[ma]=(TAQ_ANH[ma]||[]).filter(x=>x!==ten);
+          if(TAQ_ANH.meta) delete TAQ_ANH.meta[ten];
+          s.delete(ten);
+          if(conTrenGitHub) daXoa++; else daDongBo++;
+          if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'xong',100,
+            conTrenGitHub?'':'(đã không còn trên GitHub — đã đồng bộ manifest)');
+        }catch(err){
+          loi.push(ten+': '+(window.XG?XG.loi(err):(err.message||err)));
+          if(ids[i] && window.XGProg) XGProg.capNhat(ids[i],'loi',0,(window.XG?XG.loi(err):(err.message||err)));
+        }
       }
+      if(daXoa+daDongBo>0) await taqAlbumLuu();
     }
-    if(daXoa+daDongBo>0) await taqAlbumLuu();
     if(!loi.length){
       const msg='✅ Đã xoá vĩnh viễn '+daXoa+' ảnh (cả file game lẫn file gốc inbox) và cập nhật manifest!'
-        +(daDongBo?' Đã đồng bộ / gỡ '+daDongBo+' mục không còn trên GitHub.':'');
-      taqAlbumTt(ma,'<span class="ok">'+taqAlbumEsc(msg)+'</span>');
-      alert(msg);
+        +(daDongBo?' Đã đồng bộ / gỡ '+daDongBo+' mục không còn trên GitHub.':'')
+        +(gopMotCommit?' (gộp vào 1 commit duy nhất)':'');
+      taqAlbumTt(ma,'<span class="ok">'+taqAlbumEsc(msg)+'</span>'
+        +'<br><span class="muted">'+taqAlbumEsc(TAQ_GHI_CHU_PAGES)+'</span>');
+      alert(msg+TAQ_NL+TAQ_NL+TAQ_GHI_CHU_PAGES);
     }else{
       const msg='Đã xoá vĩnh viễn '+daXoa+'/'+dsXoa.length+' ảnh ('+loi.length+' ảnh lỗi)'
         +(daDongBo?', đã đồng bộ '+daDongBo+' mục không còn trên GitHub':'')+'.';

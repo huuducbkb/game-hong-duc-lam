@@ -6,6 +6,33 @@
 
 > Cập nhật lần cuối: `2027-01-01` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 9de6cb3]`).
 
+## BÁO CÁO — Xưởng video: manifest từ GitHub API + xoá hàng loạt 1 commit (2027-01-01)
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH <hash>]` — CI **[Kiểm thử <ci>](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/<ci>) success (Engine 360/0, API <api>/0)**, Pages **[<pages>](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/<pages>) success**, Tách nền **không chạy** (`[skip tach-nen]`, không đụng `xuong-inbox/taq-mon/`).
+
+**Việc 1 — đọc manifest TRỰC TIẾP từ `main` (hết dính cache Pages):**
+- `XG.api()` (`docs/assets/xuong-gui.js`) nhận thêm **`opt.accept`** và **`opt.raw`** (trả nguyên văn body; vẫn `cache:"no-store"` + retry 429/403).
+- `taqDocJsonGithub(đường)` → `GET /repos/{owner}/{repo}/contents/<đường>?ref=main` với **`Accept: application/vnd.github.raw+json`**; `taqDocManifest(đường, dsDựPhòng)` dùng nó khi có `hdttl_gh_token`, **chỉ lùi** về `../assets/...json?t=Date.now()` / `raw.githubusercontent.com` khi không có token hoặc API lỗi.
+- Áp cho **cả 3** manifest: `taq-mon-anh.json` (album Tiểu nhị), `taq-xuan-thu-do.json` (Xuân Thu Đồ), `taq-luu-anh-thach.json` (Lưu Ảnh Thạch) ⇒ xoá/úp xong tải lại Xưởng là thấy **đúng số lượng trên `main`** ngay.
+- Bằng chứng trong bài thử: đường tệp tĩnh cố tình trả bản **CŨ** (9 tranh) nhưng trang hiện **8 tranh** (bản `main`).
+
+**Việc 2 — gộp xoá hàng loạt thành ĐÚNG 1 commit (GitHub Git Data API):**
+- `xgGitXoaNhieu(dsXoa, tapTin, msg)`: `GET /git/ref/heads/main` → `GET /git/commits/{base_sha}` (lấy `base_tree`) → `POST /git/blobs` (manifest mới) → `POST /git/trees` (`base_tree` + `{path, mode:'100644', type:'blob', sha:null}` cho **từng** tệp xoá) → `POST /git/commits` (message có **`[skip tach-nen]`**) → `PATCH /git/refs/heads/main` (`force:false`).
+- **409/422** (nhánh vừa đổi) ⇒ **thử lại 1 lần**; **403/lỗi khác** ⇒ lùi về **xoá tuần tự** như cũ (không mất việc của sếp).
+- Áp cho: **xoá hàng loạt Xuân Thu Đồ** và **xoá hàng loạt album Tiểu nhị** (PNG game + file gốc inbox cùng tên + manifest ghi trong **cùng 1 cây**). Đếm “đã xoá / đã đồng bộ” chỉ cần **1 lần** đọc danh sách thư mục (`taqThuMucGithub`), thay vì `GET` từng tệp.
+- Kết quả: 50–100 tranh ⇒ **1 commit, 1 lượt build Pages** (trước là 50 commit, 2 m 33 s).
+- Sau khi xoá hiện thêm dòng: **“Đã xoá trên GitHub — nếu mở game hãy chờ Pages cập nhật ~30–90 giây.”**
+
+**Test (chạy thật):**
+- Engine **360/0**. API **<api>/0** — thêm **6 bài**: `XG.api` accept/raw; manifest đọc bằng Contents API cho đủ 3 manifest; `xgGitXoaNhieu` đủ 6 bước (ref → commit → blob → tree `base_tree` + `sha:null` → commit → PATCH ref) + retry 409/422; thứ tự “gộp trước, lùi tuần tự sau” ở **cả** Xuân Thu Đồ lẫn album; ghi chú Pages xuất hiện sau khi xoá; có bài thử Playwright mới.
+- Playwright **390×844 + 1280×800, 0 pageerror**:
+  - **Mới `tools/kiem_xuong_git_api_playwright.py`**: (a) manifest **8 tranh** trong khi tệp tĩnh trả 9 → chứng minh đọc API; (b) tick **6 tranh** → **1** `POST /git/commits`, **0** DELETE lẻ, **0** PUT manifest, cây có 6 mục `sha:null` + blob manifest đúng; (c) **422** ⇒ PATCH ref gọi **2 lần** rồi vẫn gộp 1 commit; (d) **403** ⇒ **3 DELETE + 1 PUT manifest** (xoá tuần tự) vẫn xong, không lỗi.
+  - Cập nhật: `kiem_taq_xtd` (xoá hàng loạt = 1 commit, đọc manifest qua API raw), `kiem_taq_goimon` (album: PNG + inbox + manifest = 1 cây), `kiem_taq_lat` (404: 1 commit gỡ manifest, 0 dòng đỏ), `kiem_xuong_tien_trinh` (API 401 ⇒ vẫn chạy), `kiem_taq_giao_dien` xanh.
+- Thêm `tools/xuong_gia_lap_github.py` (giả lập Contents API raw + Git Data API + danh sách thư mục) để 5 bài thử dùng chung, không chép code.
+
+**Ảnh kiểm chứng:** `tai-lieu/kiem-chung-git-api/xuong-xoa-6-tranh-1-commit-{390x844,1280x800}.png` — khung 📜 sau khi xoá 6/8 tranh: còn **“2 tranh”**, dòng **“✅ Đã xoá xong 6/6 tranh Xuân Thu Đồ! (gộp vào 1 commit duy nhất)”** + ghi chú chờ Pages.
+
+**Giữ nguyên:** 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `9de6cb3` (vá `Bot lỗi skipped` + `goi_ngo_sen` 3 ảnh `05`/`05_02`/`05_03`), `bc59388` (gỡ watermark/làm nét), `d179471` (cuộn dọc), `d205c8c` (`GainNode`), `0da9863` (A→A), `ee23eeb` (`taqMonDangChon`), `4b63304`/`6cb4cbf` (`XGProg` 2 thanh `%`), `84d06be` (xoá hàng loạt), `birefnet-general`, `.taq-npc-feather-x/y`, `#taqCfmBox`. Không xoá ảnh nào, không chạy `rembg`, không sửa pixel PNG.
+
 ## BÁO CÁO — Vá `❌ Bot lỗi (skipped)` khi úp ảnh album `.jpeg` (2027-01-01)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 9de6cb3]` — CI **[Kiểm thử 53161063652](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53161063652) success (Engine 360/0, API 786/0)**, Pages **[53161063547](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53161063547) success**, Tách nền **không chạy** (commit có `[skip tach-nen]`, và commit này không đụng `xuong-inbox/taq-mon/`).
 

@@ -8,6 +8,10 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 from playwright.sync_api import sync_playwright
 
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from xuong_gia_lap_github import tra_git, tra_manifest, tra_thu_muc
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -363,10 +367,25 @@ def kiem_xuong(browser, rong, cao):
     gui_body = []
     xoa = []
     xoa_body = []
+    buoc_git = []
+    man = {"docs/assets/klo/taq-mon-anh.json":
+           json.load(open(os.path.join(ROOT, "docs/assets/klo/taq-mon-anh.json"), encoding="utf-8"))}
+    thu_muc = {
+        "docs/assets/klo": ["klo_npc_taq_mon_01.png", "klo_npc_taq_mon_01_18.png",
+                            "klo_npc_taq_mon_01_19.png"],
+        "xuong-inbox/taq-mon": ["klo_npc_taq_mon_01.webp", "klo_npc_taq_mon_01_18.webp",
+                                "klo_npc_taq_mon_01_18.jpeg", "klo_npc_taq_mon_01_19.png"],
+    }
     page.add_init_script("localStorage.setItem('hdttl_gh_token','token-gia-de-test')")
     def api_route(route):
         u = route.request.url
-        if route.request.method == "DELETE":
+        if tra_manifest(route, man):
+            pass
+        elif tra_thu_muc(route, thu_muc):
+            pass
+        elif tra_git(route, buoc_git):
+            pass
+        elif route.request.method == "DELETE":
             xoa.append(u)
             try:
                 xoa_body.append(route.request.post_data or "")
@@ -380,17 +399,6 @@ def kiem_xuong(browser, rong, cao):
             except Exception:
                 gui_body.append("")
             route.fulfill(status=201, content_type="application/json", body='{"content":{"sha":"fake"}}')
-        elif "/contents/xuong-inbox/taq-mon?ref=main" in u:
-            route.fulfill(status=200, content_type="application/json", body=json.dumps([
-                {"type": "file", "name": "klo_npc_taq_mon_01.webp",
-                 "path": "xuong-inbox/taq-mon/klo_npc_taq_mon_01.webp", "sha": "inbox-01"},
-                {"type": "file", "name": "klo_npc_taq_mon_01_18.webp",
-                 "path": "xuong-inbox/taq-mon/klo_npc_taq_mon_01_18.webp", "sha": "inbox-18w"},
-                {"type": "file", "name": "klo_npc_taq_mon_01_18.jpeg",
-                 "path": "xuong-inbox/taq-mon/klo_npc_taq_mon_01_18.jpeg", "sha": "inbox-18j"},
-                {"type": "file", "name": "klo_npc_taq_mon_01_19.png",
-                 "path": "xuong-inbox/taq-mon/klo_npc_taq_mon_01_19.png", "sha": "inbox-19p"},
-            ]))
         else:
             route.fulfill(status=200, content_type="application/json", body='{"sha":"fake"}')
     page.route("https://api.github.com/**", api_route)
@@ -496,14 +504,27 @@ def kiem_xuong(browser, rong, cao):
             page.locator(f'#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-ten="{ten}"] .taq-album-tick').click()
         page.locator('#phan-goi-mon [data-taq-album="tra_sen"] .taq-album-btn-del').click()
         page.wait_for_timeout(1200)
-        for ten in ("klo_npc_taq_mon_01_18.png", "klo_npc_taq_mon_01_19.png"):
-            assert any(ten in u for u in xoa), (ten, xoa)
-        for ten in ("01_18.webp", "01_18.jpeg", "01_19.png"):
-            assert any(ten in u for u in xoa), (ten, xoa)
-        assert sum(1 for u in gui if "/contents/docs/assets/klo/taq-mon-anh.json" in u) >= 2, gui
+        # Gộp 1 commit: không DELETE lẻ, không PUT manifest — 1 cây chứa cả PNG + inbox.
+        assert not any("01_18" in u or "01_19" in u for u in xoa), xoa
+        commits = [b for b in buoc_git if b[0] == "commit" and b[1] == "POST"]
+        assert len(commits) == 1, buoc_git
+        assert "xoá 2 ảnh album tra_sen" in (commits[0][2] or ""), commits[0][2]
+        assert "[skip tach-nen]" in (commits[0][2] or ""), commits[0][2]
+        cay = json.loads([b for b in buoc_git if b[0] == "tree"][-1][2] or "{}")
+        da_xoa = {n["path"]: n.get("sha", "x") for n in cay.get("tree", []) if "sha" in n}
+        for ten in ("docs/assets/klo/klo_npc_taq_mon_01_18.png",
+                    "docs/assets/klo/klo_npc_taq_mon_01_19.png",
+                    "xuong-inbox/taq-mon/klo_npc_taq_mon_01_18.webp",
+                    "xuong-inbox/taq-mon/klo_npc_taq_mon_01_18.jpeg",
+                    "xuong-inbox/taq-mon/klo_npc_taq_mon_01_19.png"):
+            assert ten in da_xoa and da_xoa[ten] is None, (ten, da_xoa)
+        assert "docs/assets/klo/taq-mon-anh.json" in da_xoa, da_xoa
         _dem_cuoi = page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-count]').inner_text()
         assert f"{n_ts - 1} ảnh" in _dem_cuoi, (n_ts, _dem_cuoi)
-        assert "✅ Đã xoá vĩnh viễn 2 ảnh (cả file game lẫn file gốc inbox) và cập nhật manifest!" in page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-tt]').inner_text()
+        _tt = page.locator('#phan-goi-mon [data-taq-album="tra_sen"] [data-taq-album-tt]').inner_text()
+        assert "✅ Đã xoá vĩnh viễn 2 ảnh (cả file game lẫn file gốc inbox) và cập nhật manifest!" in _tt, _tt
+        assert "(gộp vào 1 commit duy nhất)" in _tt, _tt
+        assert "Pages cập nhật ~30–90 giây" in _tt, _tt
         assert page.locator('#xg-progress').is_visible()
         assert "2/2 tệp" in page.locator('#xg-progress').inner_text(), page.locator('#xg-progress').inner_text()
         assert "Đã hoàn tất 2/2 tệp!" in page.locator('#xg-progress').inner_text()

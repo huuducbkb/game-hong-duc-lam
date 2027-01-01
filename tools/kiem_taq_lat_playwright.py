@@ -18,6 +18,10 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 from playwright.sync_api import sync_playwright
 
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from xuong_gia_lap_github import tra_git, tra_manifest, tra_thu_muc
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 0
 
@@ -33,6 +37,15 @@ PNG_1PX = bytes.fromhex(
     "1f15c4890000000a49444154789c6300010000050001"
     "1d0d0b2a0000000049454e44ae426082")
 MP4_GIA = b"\x00\x00\x00\x18ftypmp42" + b"\x00" * 64
+MAN_ANH = {"goi_ngo_sen": ["klo_npc_taq_mon_05.png", "klo_npc_taq_mon_05_02.png"],
+           "tra_sen": ["klo_npc_taq_mon_01.png"]}
+THU_MUC = {
+    "docs/assets/klo": ["klo_npc_taq_mon_05.png", "klo_npc_taq_mon_05_02.png",
+                        "klo_npc_taq_mon_01.png"],
+    "docs/assets/klo/xuan-thu-do": ["xtd_05_01.jpg", "xtd_05_02.jpg"],
+    "docs/assets/klo/luu-anh-thach": ["lat_05_01.mp4", "lat_05_02.webm"],
+    "xuong-inbox/taq-mon": [],
+}
 
 
 def noi_dung_put(body):
@@ -218,13 +231,24 @@ def kiem_xuong(browser, rong, cao):
     page.on("pageerror", lambda e: loi.append(str(e)))
     page.add_init_script("localStorage.setItem('hdttl_gh_token','token-gia-de-test')")
     gui, gui_body, xoa = [], [], []
-    alerts = []
+    alerts, buoc_git = [], []
     xoa_404 = {"lat_05_02.webm", "xtd_05_02.jpg"}
+    man = {
+        "docs/assets/klo/taq-mon-anh.json": MAN_ANH,
+        "docs/assets/klo/taq-xuan-thu-do.json": XTD_JSON,
+        "docs/assets/klo/taq-luu-anh-thach.json": LAT_JSON,
+    }
 
     def api_route(route):
         u = route.request.url
         m = route.request.method
-        if m == "DELETE":
+        if tra_manifest(route, man):
+            pass
+        elif tra_thu_muc(route, THU_MUC):
+            pass
+        elif tra_git(route, buoc_git):
+            pass
+        elif m == "DELETE":
             xoa.append(u)
             if any(u.endswith("/" + ten) for ten in xoa_404):
                 route.fulfill(status=404, content_type="application/json",
@@ -375,12 +399,24 @@ def kiem_xoa_404_xtd(browser, rong, cao):
     loi = []
     page.on("pageerror", lambda e: loi.append(str(e)))
     page.add_init_script("localStorage.setItem('hdttl_gh_token','token-gia-de-test')")
-    gui, gui_body, xoa, alerts = [], [], [], []
+    gui, gui_body, xoa, alerts, buoc_git = [], [], [], [], []
+    man = {
+        "docs/assets/klo/taq-mon-anh.json": {"goi_ngo_sen": ["klo_npc_taq_mon_05.png"]},
+        "docs/assets/klo/taq-xuan-thu-do.json": XTD_JSON,
+        "docs/assets/klo/taq-luu-anh-thach.json": {},
+    }
+    thu_muc = dict(THU_MUC, **{"docs/assets/klo/xuan-thu-do": []})
 
     def api_route(route):
         u = route.request.url
         m = route.request.method
-        if m == "DELETE":
+        if tra_manifest(route, man):
+            pass
+        elif tra_thu_muc(route, thu_muc):
+            pass
+        elif tra_git(route, buoc_git):
+            pass
+        elif m == "DELETE":
             xoa.append(u)
             route.fulfill(status=404, content_type="application/json", body='{"message":"Not Found"}')
         elif m == "PUT":
@@ -420,11 +456,12 @@ def kiem_xoa_404_xtd(browser, rong, cao):
     hop.locator(".taq-album-btn-del").click()
     page.wait_for_timeout(1800)
 
-    # xtd_05_01.jpg: DELETE trả 404 · xtd_05_02.jpg: GET đã 404 → không gọi DELETE.
-    assert len([u for u in xoa if "xuan-thu-do" in u]) == 1, xoa
-    man = [b for u, b in zip(gui, gui_body) if u.endswith("taq-xuan-thu-do.json")]
-    assert len(man) == 1, ("manifest phải lưu 1 lần", len(man))
-    noi_dung = noi_dung_put(man[0])
+    # Thư mục GitHub rỗng → cả 2 tranh coi như đã mất: 1 commit, không DELETE lẻ, manifest sạch.
+    assert len([u for u in xoa if "xuan-thu-do" in u]) == 0, xoa
+    commits = [b for b in buoc_git if b[0] == "commit" and b[1] == "POST"]
+    assert len(commits) == 1, buoc_git
+    blob = json.loads([b for b in buoc_git if b[0] == "blob"][-1][2] or "{}")
+    noi_dung = blob.get("content", "")
     assert "xtd_05_01.jpg" not in noi_dung and "xtd_05_02.jpg" not in noi_dung, noi_dung
     assert any("Đã đồng bộ / gỡ 2 mục không còn trên GitHub" in a for a in alerts), alerts
     assert any("Đã xoá xong 0/2 tranh" in a for a in alerts), alerts
@@ -439,7 +476,7 @@ def kiem_xoa_404_xtd(browser, rong, cao):
         hop.locator("[data-taq-xtd-tt]").inner_text()
 
     assert not loi, loi
-    print(f"  ✓ 404 {rong}×{cao}: xoá 2 tranh (1 GET 404, 1 DELETE 404) → gỡ manifest, "
+    print(f"  ✓ 404 {rong}×{cao}: xoá 2 tranh (thư mục GitHub rỗng) → 1 commit gỡ manifest, "
           "0 dòng lỗi đỏ, 🧹 dọn manifest khớp · 0 pageerror")
     page.close()
 

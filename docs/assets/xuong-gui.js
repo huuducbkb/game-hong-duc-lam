@@ -49,7 +49,7 @@ window.XG = (function () {
   async function api(duong, opt) {
     opt = opt || {};
     var h = {
-      Accept: "application/vnd.github+json",
+      Accept: opt.accept || "application/vnd.github+json",
       "X-GitHub-Api-Version": "2022-11-28"
     };
     if (token()) h.Authorization = "Bearer " + token();
@@ -71,6 +71,8 @@ window.XG = (function () {
         throw new Error("Không kết nối được GitHub. Kiểm tra mạng rồi thử lại.");
       }
       var txt = await r.text();
+      // opt.raw: trả nguyên văn (dùng cho Accept: application/vnd.github.raw+json).
+      if (r.ok && opt.raw) return txt;
       var d = null;
       if (txt) { try { d = JSON.parse(txt); } catch (e) { d = { message: txt }; } }
       if (r.ok) return d;

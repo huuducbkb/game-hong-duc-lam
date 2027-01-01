@@ -23,6 +23,9 @@ def kiem_trang(page, duong, workflow, rong, cao):
     loi = []
     page.on("pageerror", lambda e: loi.append(str(e)))
     page.add_init_script("localStorage.setItem('hdttl_gh_token','token-thu');")
+    # Không có quyền API thật -> trang phải rơi về đọc manifest qua tệp tĩnh, không lỗi.
+    page.route("https://api.github.com/**", lambda r: r.fulfill(
+        status=401, content_type="application/json", body='{"message":"Bad credentials"}'))
     page.goto(f"http://127.0.0.1:{PORT}/{duong}", wait_until="domcontentloaded", timeout=60000)
     page.wait_for_timeout(450)
     assert page.evaluate("typeof XGProg === 'object'"), (duong, "thiếu XGProg")
