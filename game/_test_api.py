@@ -3490,7 +3490,7 @@ check("Lưu Ảnh Thạch: đóng modal dừng + gỡ hết video, bật lại n
 check("Xưởng: 2 dòng ghi chú tỷ lệ ngay trên nút úp (ảnh 2:3/3:4 · video 9:16/2:3)",
       True,
       all(x in _x_video and x in _gen_video for x in (
-          "📐 Tỷ lệ đẹp: <b>2:3</b> (1024×1536) hoặc <b>3:4</b> (900×1200 / 1080×1440) · giữ nguyên ảnh gốc",
+          "📐 Tỷ lệ đẹp: <b>2:3</b> (1024×1536) hoặc <b>3:4</b> (1080×1440 / 1350×1800) · giữ nguyên ảnh gốc",
           "📐 Tỷ lệ đẹp: <b>9:16</b> (720×1280 / 1080×1920) hoặc <b>2:3</b> · .mp4 H.264 &lt; 25 MB/clip",
           "data-taq-xtd-tyle", "data-taq-lat-tyle", "class=\"taq-ty-le\"")))
 check("Lưu Ảnh Thạch: nhạc nền quán tắt khi xem video, bật lại khi đóng",
@@ -3547,6 +3547,44 @@ check("Có script sinh meta alpha bbox, không chạy rembg",
 check("Tách nền TAQ: bot tự chuẩn hoá bố cục 3:4 bằng hàm dùng chung + đo lại bố cục",
       all(x in _script_taq for x in ("TAQ_META.chuan_bo_cuc", "TAQ_META.do_bo_cuc",
                                      "nhân vật", "lề trên")), True)
+check("Tách nền TAQ: KHÔNG ép 900×1200 — giữ độ phân giải gốc, kẹp trần 1600×2133",
+      (True, True, True, True),
+      ("MAX_W, MAX_H = 1600, 2133" in _script_taq,
+       "def khung_dich(img: Image.Image) -> tuple[int, int]:" in _script_taq,
+       "can_ti_le_3_4(img: Image.Image, rong: int | None = None," in _script_taq,
+       # khung lấy từ khung_dich() chứ không còn cứng TARGET_W/TARGET_H
+       "canvas = TAQ_META.chuan_bo_cuc(img, rong, cao)" in _script_taq
+       and "TAQ_META.chuan_bo_cuc(img, TARGET_W, TARGET_H)" not in _script_taq))
+# tach_nen_taq.py import rembg ở top-level — cắm bản giả để kiểm phần hình ảnh.
+_rembg_gia = type(sys)("rembg")
+_rembg_gia.new_session = lambda model: object()
+_rembg_gia.remove = lambda data, session=None, alpha_matting=False: data
+sys.modules.setdefault("rembg", _rembg_gia)
+sys.path.insert(0, os.path.join(GOC, "tools", "xuong"))
+_khung_taq_mod = _nap_tool("tach_nen_khung_test", "xuong/tach_nen_taq.py")
+from PIL import Image as _ImK, ImageDraw as _DrK
+
+def _anh_nen_trong(w, h, hop):
+    im = _ImK.new("RGBA", (w, h), (0, 0, 0, 0))
+    _DrK.Draw(im).rectangle(hop, fill=(210, 180, 160, 255))
+    return im
+
+_anh_goc_dt = _anh_nen_trong(1000, 1540, (40, 30, 990, 1520))
+_khung_dt = _khung_taq_mod.khung_dich(_anh_goc_dt)
+_anh_goc_to = _anh_nen_trong(3000, 4000, (20, 20, 2980, 3980))
+check("Tách nền TAQ: khung_dich() giữ nét gốc (ảnh điện thoại > 900×1200) + kẹp trần",
+      (True, True),
+      (_khung_dt[0] > 900 and _khung_dt[1] > 1200
+       and abs(_khung_dt[0] / _khung_dt[1] - 0.75) < 0.002
+       and (_khung_dt[0] * _khung_dt[1]) / (900 * 1200) > 1.5,
+       _khung_taq_mod.khung_dich(_anh_goc_to) == (1600, 2133)))
+print("      · ảnh gốc 1000×1540 → khung {}×{} ({:.2f}× điểm ảnh so với 900×1200)".format(
+    _khung_dt[0], _khung_dt[1], (_khung_dt[0] * _khung_dt[1]) / (900 * 1200)))
+check("Bài thử tách nền: chốt khung giữ nét gốc + sàn 900×1200 + trần 1600×2133",
+      True,
+      all(x in open(os.path.join(_GOC_GAME, "tools/xuong/kiem_tach_nen_taq.py"),
+                    encoding="utf-8").read()
+          for x in ("mod.khung_dich", "(1600, 2133)", "khung_chu_the(3000, 4000)")))
 check("Xưởng video: úp thẳng PNG tự căn khung 900×1200 + ghi meta zoom/originY",
       all(x in _x_video and x in _gen_video for x in (
           "TAQ_KHUNG", "taqChuanHoaPng", "taqMetaTuWR", "taqWChuan",

@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Tự tách nền AI (rembg) + cắt viền + căn tỉ lệ 3:4 (900x1200) cho ảnh Thanh Âm quán."""
+"""Tự tách nền AI (rembg) + cắt viền + căn tỉ lệ 3:4 GIỮ ĐỘ PHÂN GIẢI GỐC cho ảnh Thanh Âm quán.
+
+Khung 3:4 to bằng đúng nhân vật gốc (không ép về 900×1200 nữa) để zoom cận mặt không vỡ;
+chỉ kẹp trần MAX_W×MAX_H và giữ khung tối thiểu 900×1200 cho ảnh gốc nhỏ (không upscale giả).
+"""
 import argparse
 import re
 import sys
@@ -18,7 +22,8 @@ ROOT = Path(__file__).resolve().parents[2]
 INBOX_DIR = ROOT / "xuong-inbox/taq-mon"
 OUT_DIR = ROOT / "docs/assets/klo"
 EXTS = {".png", ".jpg", ".jpeg", ".webp"}
-TARGET_W, TARGET_H = 900, 1200  # 3:4
+TARGET_W, TARGET_H = 900, 1200  # khung 3:4 tối thiểu (ảnh gốc nhỏ vẫn đủ khung)
+MAX_W, MAX_H = 1600, 2133       # trần 3:4: giữ nét gốc mà không phình repo/Pages
 # Lề khung: đỉnh đầu 5%, đáy 1.5% (khớp taq_anh_meta.LE_TREN/LE_DAY).
 ALPHA_SACH = 24
 MIN_RAC = 48
@@ -99,13 +104,36 @@ def lam_sach_vien(img: Image.Image) -> Image.Image:
     return Image.fromarray(arr, "RGBA")
 
 
-def can_ti_le_3_4(img: Image.Image) -> Image.Image:
+def khung_dich(img: Image.Image) -> tuple[int, int]:
+    """Khung 3:4 lớn nhất mà nhân vật vẫn giữ nguyên độ phân giải gốc.
+
+    Lấy alpha bbox rồi nới đúng phần lề của `chuan_bo_cuc` (trên/dưới/ngang) để khung
+    chứa trọn nhân vật mà KHÔNG phải thu nhỏ: ảnh gốc 1024×1536 ra ~1200×1600, ảnh gốc
+    1280×1920 ra ~1480×1975. Chỉ kẹp trần MAX_H/MAX_W và sàn 900×1200 (không upscale giả).
+    """
+    rgba = img.convert("RGBA")
+    hop = TAQ_META.hop_alpha(rgba) or (0, 0, rgba.width, rgba.height)
+    rong_nv = max(1, hop[2] - hop[0])
+    cao_nv = max(1, hop[3] - hop[1])
+    can_cao = cao_nv / max(1e-6, 1 - TAQ_META.LE_TREN - TAQ_META.LE_DAY)
+    can_rong = rong_nv / max(1e-6, 1 - 2 * TAQ_META.LE_NGANG)
+    cao = int(round(max(can_cao, can_rong * 4 / 3)))
+    cao = max(TARGET_H, min(MAX_H, cao))
+    rong = max(TARGET_W, min(MAX_W, int(round(cao * 3 / 4))))
+    return rong, int(round(rong * 4 / 3))
+
+
+def can_ti_le_3_4(img: Image.Image, rong: int | None = None,
+                  cao: int | None = None) -> Image.Image:
     """Chuẩn hoá bố cục 3:4: alpha bbox > 24 → cùng tầm mắt, cùng tỷ lệ thân.
 
     Dùng chung `TAQ_META.chuan_bo_cuc` với Xưởng video (bản JS chép đúng thuật
     toán này) để ảnh úp qua bot và ảnh úp thẳng PNG ra cùng một khung.
+    Khung mặc định lấy từ `khung_dich()` — giữ độ phân giải gốc, không ép 900×1200.
     """
-    canvas = TAQ_META.chuan_bo_cuc(img, TARGET_W, TARGET_H)
+    if not rong or not cao:
+        rong, cao = khung_dich(img)
+    canvas = TAQ_META.chuan_bo_cuc(img, rong, cao)
     arr = np.array(canvas)
     # Feather ~1px cho mép mềm tự nhiên, rồi dọn alpha rác sau khi resize.
     alpha_mem = Image.fromarray(arr[..., 3], "L").filter(ImageFilter.GaussianBlur(0.8))
@@ -222,7 +250,7 @@ def main() -> int:
         except ValueError:
             rel = dest
         bo_cuc = TAQ_META.do_bo_cuc(final_img) or {}
-        print(f"[OK] {f.name} -> {rel} ({TARGET_W}x{TARGET_H})"
+        print(f"[OK] {f.name} -> {rel} ({final_img.width}x{final_img.height})"
               f" · nhân vật {bo_cuc.get('h_ratio', 0) * 100:.1f}% cao"
               f" · lề trên {bo_cuc.get('top_ratio', 0) * 100:.1f}%"
               f" · model={model_dung}")

@@ -291,7 +291,7 @@ def _taq_xtd_html(key: str) -> str:
       <div class="taq-xtd-note">Tranh gốc <b>Xuân Thu Đồ</b> riêng của tiểu nhị này — <b>không</b> tách nền,
         giữ nguyên bối cảnh &amp; tỉ lệ gốc. Lưu ở <code>docs/assets/klo/xuan-thu-do/</code>.
         Ảnh giữ nguyên byte gốc — không nén, không đổi kích thước, không sửa điểm ảnh.</div>
-      <div class="taq-ty-le" data-taq-xtd-tyle>📐 Tỷ lệ đẹp: <b>2:3</b> (1024×1536) hoặc <b>3:4</b> (900×1200 / 1080×1440) · giữ nguyên ảnh gốc</div>
+      <div class="taq-ty-le" data-taq-xtd-tyle>📐 Tỷ lệ đẹp: <b>2:3</b> (1024×1536) hoặc <b>3:4</b> (1080×1440 / 1350×1800) · giữ nguyên ảnh gốc</div>
       <label class="taq-xtd-up">📜 Úp nhiều tranh
         <input type="file" multiple accept="image/*,.png,.jpg,.jpeg,.webp" data-taq-xtd-input></label>
       <div class="taq-xtd-thumbs" data-taq-xtd-thumbs></div>
@@ -499,7 +499,8 @@ def _taq_mon_section() -> str:
 <section class="phan" id="phan-goi-mon">
   <h2>🍵 Gọi món — Thanh Âm quán <span class="dem">8 slot ảnh · tự tách nền 3:4 · video JSON</span></h2>
   <p class="mota">8 slot ảnh cho menu Gọi món. Úp <b>.jpg / .webp / .png</b>; GitHub Actions
-  tự tách nền AI và căn <b>3:4 (900×1200)</b>, ghi đè PNG đích. Danh sách video từng món lưu ở
+  tự tách nền AI và căn <b>3:4 giữ độ phân giải gốc</b> (tối đa 1600×2133), ghi đè PNG đích.
+  Danh sách video từng món lưu ở
   <code>docs/assets/klo/taq-mon-video.json</code>; mỗi món tối đa theo <code>maxClips</code>.</p>
   <div class="klo-note">Video có thể là link <b>MP4/WebM/MP3/M4A</b> hoặc link <b>TikTok</b>.
   Mỗi dòng một URL; dán tối đa <b>maxClips</b> rồi bấm <b>💾 Lưu danh sách video</b>.</div>

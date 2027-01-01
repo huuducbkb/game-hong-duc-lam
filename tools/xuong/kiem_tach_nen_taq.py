@@ -52,6 +52,32 @@ def main() -> int:
     vien = np.array(sach)[16:64, 16:64][:, :, :3]
     assert vien.mean() > 120, "viền tối phải được khử ám màu"
 
+    # --- Khung đích: giữ độ phân giải gốc, chỉ kẹp sàn 900×1200 / trần MAX ----------
+    assert (mod.TARGET_W, mod.TARGET_H) == (900, 1200)
+    assert (mod.MAX_W, mod.MAX_H) == (1600, 2133)
+
+    def khung_chu_the(w, h):
+        """Khung đích cho ảnh có chủ thể đúng w×h (nền trong suốt)."""
+        anh = Image.new("RGBA", (w + 40, h + 40), (0, 0, 0, 0))
+        ImageDraw.Draw(anh).rectangle((20, 20, 20 + w - 1, 20 + h - 1),
+                                      fill=(210, 180, 160, 255))
+        return mod.khung_dich(anh)
+
+    # Ảnh gốc nhỏ: giữ khung tối thiểu, không upscale giả quá 900×1200.
+    assert khung_chu_the(240, 260) == (900, 1200), khung_chu_the(240, 260)
+    assert khung_chu_the(100, 400) == (900, 1200), khung_chu_the(100, 400)
+    # Ảnh gốc 1024×1536 (điện thoại) → ~1200×1600, KHÔNG còn bị ép về 900×1200.
+    r, c = khung_chu_the(950, 1490)
+    assert r > 900 and c > 1200, (r, c)
+    assert abs(r / c - 0.75) < 0.002, (r, c)
+    assert (r * c) / (mod.TARGET_W * mod.TARGET_H) > 1.5, \
+        "số điểm ảnh phải nhiều hơn khung cũ 900×1200 ít nhất 1,5× (nét khi zoom)"
+    # Ảnh gốc 1280×1920 giữ nguyên cỡ, không bị thu nhỏ.
+    r2, c2 = khung_chu_the(1200, 1860)
+    assert c2 > 1900 and c2 <= mod.MAX_H and r2 <= mod.MAX_W, (r2, c2)
+    # Ảnh khổng lồ bị kẹp trần 1600×2133 (3:4), không phình repo.
+    assert khung_chu_the(3000, 4000) == (1600, 2133), khung_chu_the(3000, 4000)
+
     img = Image.new("RGBA", (400, 300), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
     draw.ellipse((80, 30, 320, 270), fill=(200, 120, 80, 255))
@@ -59,6 +85,9 @@ def main() -> int:
     assert out.size == (900, 1200), out.size
     assert out.mode == "RGBA", out.mode
     assert out.getchannel("A").getextrema()[0] == 0, "phải còn vùng trong suốt"
+
+    # Ép khung thủ công vẫn tôn trọng tham số (dùng cho ảnh cũ/khung lạ).
+    assert mod.can_ti_le_3_4(img, 750, 1000).size == (750, 1000)
 
     # Ảnh đã kín alpha vẫn phải ra đúng khung 3:4.
     solid = Image.new("RGBA", (100, 400), (10, 20, 30, 255))
@@ -89,18 +118,21 @@ def main() -> int:
     for anh in (mod.can_ti_le_3_4(can), mod.can_ti_le_3_4(toan)):
         a = np.array(anh)[..., 3]
         assert a[0, 0] == 0 and a[-1, -1] == 0, "góc phải trong suốt"
-        assert a[600, 450] == 255, "ruột nhân vật phải đục"
+        assert a[anh.height // 2, anh.width // 2] == 255, "ruột nhân vật phải đục"
 
     # Ảnh quá bè (rộng hơn 3:4): vẫn nằm trọn khung, neo đáy.
     be = Image.new("RGBA", (1600, 900), (0, 0, 0, 0))
     ImageDraw.Draw(be).rectangle((50, 100, 1550, 800), fill=(180, 160, 140, 255))
     ra = mod.can_ti_le_3_4(be)
     bo_be = mod.TAQ_META.do_bo_cuc(ra)
-    assert ra.size == (900, 1200) and bo_be["left"] >= 0 and bo_be["right"] <= 900, bo_be
+    assert ra.size == mod.khung_dich(be), ra.size
+    assert bo_be["left"] >= 0 and bo_be["right"] <= ra.width, bo_be
     assert abs(bo_be["bottom_ratio"] - 0.015) < 0.006, bo_be["bottom_ratio"]
 
-    print("OK: tim_slot + can_ti_le_3_4 (900x1200, RGBA, alpha) "
-          "+ căn đều cận/toàn thân (cao {:.1f}% · lề trên {:.1f}%)".format(
+    print("OK: tim_slot + khung_dich (giữ nét gốc: 950x1490 → {}x{}, trần {}x{}) "
+          "+ can_ti_le_3_4 (RGBA, alpha) + căn đều cận/toàn thân "
+          "(cao {:.1f}% · lề trên {:.1f}%)".format(
+              r, c, mod.MAX_W, mod.MAX_H,
               bo_can["h_ratio"] * 100, bo_can["top_ratio"] * 100))
     return 0
 
