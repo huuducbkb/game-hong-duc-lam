@@ -13,7 +13,7 @@
 - [x] **Test:** Engine **360/0**, API **786/0** (+6 bài), Playwright `kiem_xuong_tien_trinh_playwright.py` (3 Xưởng × 2 cỡ màn, thêm 3 cảnh skipped) + `kiem_taq_goimon` / `kiem_taq_xtd` / `kiem_taq_lat` / `kiem_taq_giao_dien` xanh, 0 pageerror. Lệnh: `python3 tools/kiem_xuong_tien_trinh_playwright.py`.
 - [x] Ảnh kiểm chứng: `tai-lieu/kiem-chung-bot-skip/bot-{chay,skip}-{390x844,1280x800}.png`.
 - [ ] Sếp úp lại ảnh mới vào album để thấy thanh bot chạy đúng (xanh tới "Đã tách nền & lên game!") — không còn báo `skipped` oan.
-- [x] Push `main` `<hash>` — CI Kiểm thử **<ci>** + Pages **<pages>** success.
+- [x] Push `main` `9de6cb3` — CI Kiểm thử **53161063652** + Pages **53161063547** success.
 
 ## ✅ XONG 2027-01-01 — Gỡ hẳn xoá watermark + làm nét
 - [x] **UI:** bỏ ô `🧽 Xoá watermark` / `✨ Làm nét` / `dải đáy … %`, 2 nút `✨` `🧽` trên từng tranh, cả hộp `#taqWmModal` (nút góc, 🎯 Dò theo chữ, 🔎 Xem gần, Trước/Sau, Hoàn tác, thanh %) + 50 dòng CSS.

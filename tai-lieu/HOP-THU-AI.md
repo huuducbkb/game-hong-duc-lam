@@ -4,10 +4,10 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2027-01-01` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH <hash>]`).
+> Cập nhật lần cuối: `2027-01-01` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 9de6cb3]`).
 
 ## BÁO CÁO — Vá `❌ Bot lỗi (skipped)` khi úp ảnh album `.jpeg` (2027-01-01)
-**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH <hash>]` — CI **[Kiểm thử <ci>](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/<ci>) success (Engine 360/0, API 786/0)**, Pages **[<pages>](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/<pages>) success**, Tách nền **không chạy** (commit có `[skip tach-nen]`, và commit này không đụng `xuong-inbox/taq-mon/`).
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 9de6cb3]` — CI **[Kiểm thử 53161063652](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53161063652) success (Engine 360/0, API 786/0)**, Pages **[53161063547](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53161063547) success**, Tách nền **không chạy** (commit có `[skip tach-nen]`, và commit này không đụng `xuong-inbox/taq-mon/`).
 
 **Nguyên nhân gốc — đo từ log thật, KHÔNG phải `.jpeg` bị bỏ sót:**
 - Ảnh `SnapEdit_20270101_163836839.jpeg` được up thành `xuong-inbox/taq-mon/klo_npc_taq_mon_05_03.jpeg` (commit `274940e`, 15:08:24) ⇒ run **[53156449521](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53156449521) = success**; bot chạy 15:10:26: `[OK] klo_npc_taq_mon_05_03.jpeg -> docs/assets/klo/klo_npc_taq_mon_05_03.png (900x1200) · nhân vật 93.6% cao · lề trên 5.0% · model=birefnet-general`, `đã tách nền: 1 · bỏ qua: 76`, commit `7974ddf` + thêm `klo_npc_taq_mon_05_03.png` vào `taq-mon-anh.json` (`meta.zoom=1.067, originY=0`). ⇒ **Đường ống chạy đúng 100 %**, đủ `.jpeg`.
@@ -27,6 +27,7 @@
 - Playwright **390×844 + 1280×800, 0 pageerror**: `kiem_xuong_tien_trinh_playwright.py` (3 Xưởng) thêm **3 cảnh**: (a) chỉ có run `skipped` của **commit cũ** ⇒ vẫn "đang chờ", **không** "Bot lỗi"; (b) run `skipped` của **chính commit** ⇒ **"⚪ Bot bỏ qua"**, không đỏ; (c) run `skipped` chen trước run **success** của mình ⇒ vẫn báo **xong** (Pages xong).
 - 4 bộ cũ vẫn xanh: `kiem_taq_goimon` (album 3 ảnh, multi-upload + manifest), `kiem_taq_xtd` (Xuân Thu Đồ 10 LT/0 LT + cuộn dọc), `kiem_taq_lat` (20 LT/0 LT + cuộn dọc + 404 êm), `kiem_taq_giao_dien` (nút loa/mắt, ảnh Tiểu nhị đều, ảnh xác nhận cao lớn).
 
+- **Kiểm trên trang LIVE** (`xuong-video/index.html` + `assets/xuong-gui.js` trên Pages): `200` cả 4 tệp; `xuong-gui.js` có `opt.sha` + so `"skipped"` (3 chỗ); `index.html` có `taqShaCommit`/`sha:shaCuoi`; `assets/klo/taq-mon-anh.json` → `goi_ngo_sen` = **3 ảnh** (`05`, `05_02`, `05_03`); `assets/klo/klo_npc_taq_mon_05_03.png` trả **200** (ảnh sếp đã về album).
 **Ảnh kiểm chứng** (`tai-lieu/kiem-chung-bot-skip/`, 2 cỡ màn): `bot-chay-*` — đúng cảnh của sếp (`✅ Đã hoàn tất 1/1 tệp!` + `SnapEdit_20270101_1638…jpeg` + ✓ Đã úp lên GitHub) nhưng thanh bot nay là **`✅ Đã tách nền & lên game!`** dù có run `skipped` chen trước; `bot-skip-*` — **`⚪ Bot bỏ qua commit này — không có gì để xử lý (không phải lỗi)`**.
 
 **Giữ nguyên:** 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `bc59388` (gỡ watermark/làm nét), `d179471` (Xuân Thu Đồ + Lưu Ảnh Thạch cuộn dọc), `d205c8c` (`GainNode`), `0da9863` (A→A), `ee23eeb` (`taqMonDangChon`), `4b63304`/`6cb4cbf` (`XGProg` 2 thanh `%`), `84d06be` (xoá hàng loạt), `.taq-npc-feather-x/y`, `#taqCfmBox`, `birefnet-general`, `meta` zoom. Không xoá ảnh nào, không chạy `rembg`, không sửa pixel PNG nào.
