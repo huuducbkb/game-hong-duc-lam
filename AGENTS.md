@@ -317,30 +317,20 @@ Trang Xưởng video cũng có ô chọn file cho từng ảnh trailer (`v01`…
 chọn video intro. Video đi vào `xuong-video-inbox/` trên nhánh tạm; `xuong-video-inbox/`
 trên `main` chỉ còn là đường thủ công dự phòng.
 
-### Ảnh Tiểu nhị Khoái Lạc Oa: xoá watermark + làm nét (2026-12-30)
+### Ảnh Tiểu nhị Khoái Lạc Oa: ĐÃ GỠ xoá watermark + làm nét (2027-01-01)
 
-- **Xưởng video** xử lý ảnh **trong trình duyệt** trước khi đẩy GitHub: khung `📜 Xuân Thu Đồ`
-  có `🧽 Xoá watermark` (mặc định bật, `dải đáy … %` = 7) và `✨ Làm nét` (unsharp 3×3, hệ số 0,62).
-  Xoá watermark = vá dải đáy bằng **lật gương** dải ngay trên + làm mờ lan qua mép; muốn giữ
-  nguyên thì bỏ tick hoặc đặt `dải đáy = 0`.
-- **Không bao giờ thu nhỏ ảnh**: chỉ phóng 1,5× khi cạnh dài < 1200 px, nên ảnh HD giữ nguyên
-  độ phân giải. Ảnh up vào Xuân Thu Đồ luôn ra `.png` (`xtd_<tiểu nhị>_<NN>.png`).
-- Nút `✨` trên từng tranh đã có → xử lý lại, **ghi đè đúng đường dẫn**, không ghi manifest.
-  Album Khoái Lạc Oa (tick PNG đã tách nền) được làm nét sau chuẩn hoá 3:4, không đổi cỡ/alpha/meta.
-- **Làm nét ảnh cũ** bằng `python3 tools/xuong/lam_net_anh_klo.py` (ghi đè tại chỗ, giữ `900×1200`
-  + alpha, sổ `docs/assets/klo/lam-net-anh-klo.json`; `--thu` xem trước, `--check` kiểm sổ,
-  chạy lại thì bỏ qua ảnh đã nét). Bản gốc lấy lại: `git show <hash-trước>:docs/assets/klo/<tên>.png`.
-- **Watermark lệch chỗ → KHÔNG cho máy tự dò rồi tự xoá.** Đã thử và hỏng: tranh thật có tất
-  trắng, da, đèn, hoa văn sáng nên máy khoanh cả bàn tay, cả chân váy. Giờ máy chỉ **đề xuất
-  khung** trong hộp `🧽`, người dùng duyệt rồi mới xoá.
-  - Hộp `🧽`: 5 nút góc (◤ ◥ ◣ ◢ ▁), `🔍 Tìm gợi ý` (`taqXlTimVet`), kéo tay, `↶ Bỏ khung cuối`,
-    `Bỏ hết khung`; `Xoá vùng` gọi `taqXlXoaChu` (chỉ thay nét chữ, lấy màu điểm sạch gần nhất →
-    giữ nét vẽ phía sau), hộp >45% điểm sáng thì rơi về `taqXlVaHop` (vá gương).
-  - Hộp này phải có `z-index` **trên** thẻ `XGProg` (9999) — đang để `100000`; để 9999 là không
-    kéo được khung ở nửa dưới ảnh.
-- Bài thử: `tools/kiem_xuong_xu_ly_anh_playwright.py` (ảnh mẫu có dải đỏ ở đáy → kiểm đáy sạch,
-  giữ 1200×1600, tắt công tắc thì giữ nguyên, ảnh nhỏ phóng 1,5×, nút ✨ không ghi manifest,
-  và: up ảnh có vết lệch chỗ thì **không** tự xoá, hộp 🧽 nút góc + 🔍 + kéo khung xoá đúng vùng).
+- **Không còn tính năng xoá watermark và làm nét** ở bất kỳ đâu (theo yêu cầu): Xưởng video
+  không còn ô `🧽 Xoá watermark` / `✨ Làm nét` / `dải đáy … %`, không còn nút `✨` `🧽` trên
+  từng tranh, không còn hộp `#taqWmModal`. Đừng thêm lại.
+- **Up tranh Xuân Thu Đồ = úp NGUYÊN BYTE**: `taqXtdUp` gửi thẳng `File` gốc, giữ đúng đuôi tệp
+  (`xtd_<tiểu nhị>_<NN>.<png|jpg|jpeg|webp>`), không qua canvas, không đổi kích thước, không
+  sửa điểm ảnh. Album Tiểu nhị chỉ chuẩn hoá khung 3:4 + `meta` zoom (giữ nguyên, xem mục dưới).
+- Đã xoá hẳn: `tools/xuong/lam_net_anh_klo.py`, `tools/kiem_xuong_xu_ly_anh_playwright.py`,
+  `tools/chup_xu_ly_anh_playwright.py`, sổ `docs/assets/klo/lam-net-anh-klo.json`.
+  `tools/xuong/do_net_anh.py` **giữ lại** — nó chỉ **đo** độ đặc mực của line-art, không sửa ảnh.
+- Bài thử chốt việc đã gỡ: `game/_test_api.py` (2 bài "đã gỡ HẲN…" + "úp NGUYÊN BYTE") và
+  `tools/kiem_taq_xtd_playwright.py` (đếm `[data-taq-xtd-loc]`, `.taq-album-wm`, `.taq-album-xu-ly`,
+  `#taqWmModal`, chữ "Xoá watermark"/"Làm nét"/"dải đáy" = **0** ở cả 2 cỡ màn).
 
 ### Up ảnh là tự vào game (Xưởng studio, cổng 12001)
 

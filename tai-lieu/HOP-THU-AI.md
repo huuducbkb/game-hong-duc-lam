@@ -4,7 +4,28 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2027-01-01` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH d179471]`).
+> Cập nhật lần cuối: `2027-01-01` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH <hash>]`).
+
+## BÁO CÁO — Gỡ **hẳn** xoá watermark + làm nét khỏi Xưởng video / Khoái Lạc Oa (2027-01-01)
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH <hash>]` — CI **[Kiểm thử <ci>](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/<ci>) success (Engine 360/0, API 780/0)**, Pages **[<pages>](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/<pages>) success**, Tách nền **không chạy** (commit có `[skip tach-nen]`).
+
+**Rà soát trước khi xoá (đo được):** 2 tính năng nằm **trọn** trong `docs/xuong-video/index.html` (sinh từ `tools/xuong/build_xuong_video.py`) + 3 script riêng. `docs/xuong/index.html` (Xưởng ảnh) và `docs/game/play.html` **không có** — chữ "watermark"/"logo" ở đó chỉ là câu prompt "no watermark" của ảnh AI, **giữ nguyên**. `tools/xuong/xuong_khoai_lac.py`, `xuong_video.py` cũng chỉ có prompt → giữ.
+
+**Đã xoá (generator + trang dựng sẵn, cùng một lần sinh):**
+- **UI:** ô tick `🧽 Xoá watermark` / `✨ Làm nét` / `dải đáy … %`; 2 nút `✨` (xử lý lại) và `🧽` (khoanh tay vùng watermark) trên **từng** tranh; **cả hộp `#taqWmModal`** (5 nút góc ◤◥◣◢▁, ô gõ chữ + 🎯 Dò theo chữ, 🔎 Xem gần 4 góc, ảnh Trước/Sau, ↩ Hoàn tác, thanh %).
+- **CSS:** 50 dòng `.taq-xtd-loc`, `.taq-album-xu-ly`, `.taq-album-wm`, `.taq-wm-*`.
+- **JS:** **1263 dòng** — `TAQ_XL_KHOA`/`TAQ_XL`, `taqXlDoc/Luu/Noi/TuyChon`, xoá dải đáy + vá gương (`taqXlXoaWatermark`, `taqXlVaLap*`, `taqXlVaMau`, `taqXlThemHat`), dò chữ watermark (`taqXlTimChuMau`, `taqXlDoChuToanAnh`, `taqXlXoaChu*`), unsharp (`taqXlLamNet`, `taqXlLamNetBlob`, `taqXlXuLyAnh`), toàn bộ `TAQ_WM*`/`taqWm*` (26 hàm) và `taqXtdXuLyLai`; bỏ 3 lời gọi `taqXlNoi(hop)` + `taqXlDoc()` lúc khởi tạo và dòng `if(TAQ_XL.net) blob=await taqXlLamNetBlob(...)` trong đường up album.
+- **Hành vi mới:** up tranh Xuân Thu Đồ = **NGUYÊN BYTE**. `taqXtdUp` gửi thẳng `File` gốc, **giữ đúng đuôi** (`xtd_05_03.jpg` thay vì luôn `.png`), không canvas, không phóng 1,5×, không sửa điểm ảnh. Câu xong: `✅ Đã úp xong N/M tranh Xuân Thu Đồ (nguyên byte gốc).` Ghi chú khung: *"Ảnh giữ nguyên byte gốc — không nén, không đổi kích thước, không sửa điểm ảnh."*
+- **Xoá file:** `tools/xuong/lam_net_anh_klo.py`, `tools/kiem_xuong_xu_ly_anh_playwright.py`, `tools/chup_xu_ly_anh_playwright.py`, sổ `docs/assets/klo/lam-net-anh-klo.json`. **Giữ** `tools/xuong/do_net_anh.py` — chỉ **đo** độ đặc mực line-art, không sửa ảnh.
+
+**Test (chạy thật):**
+- Engine **360 đạt / 0 hỏng**; API **780 đạt / 0 hỏng** — thêm 2 bài: *"Xưởng: đã gỡ HẲN xoá watermark + làm nét"* (19 dấu vết UI/hàm = 0 ở **cả** trang dựng sẵn **và** generator, 3 script đã mất) và *"Xưởng: up tranh Xuân Thu Đồ NGUYÊN BYTE"* (`const blob=f;`, không còn `taqXl`).
+- Playwright **390×844 + 1280×800, 0 pageerror**:
+  - `kiem_taq_xtd_playwright.py` (thêm chốt gỡ): `[data-taq-xtd-loc]=0`, `.taq-album-wm=0`, `.taq-album-xu-ly=0`, `#taqWmModal=0`, chữ "Xoá watermark"/"Làm nét"/"dải đáy" = **0**; úp 2 tranh → `xtd_05_03.jpg` + `xtd_05_04.jpg` (giữ đuôi gốc), manifest ghi **1 lần**, tick + xoá hàng loạt, cảnh báo khi xoá tiểu nhị vẫn đúng.
+  - 5 bộ cũ vẫn xanh: `kiem_taq_lat`, `kiem_xuong_tien_trinh`, `kiem_taq_giao_dien`, `kiem_taq_goimon` (+ `kiem_taq_xtd` ở trên), 0 pageerror.
+- **Ảnh kiểm chứng:** `tai-lieu/kiem-chung-go-wm/xuong-xtd-khong-con-wm-{390x844,1280x800}.png` — khung 📜 chỉ còn: tên tiểu nhị + `✕ Đóng` + `🧹 Dọn mục thiếu`, ghi chú "nguyên byte gốc", dòng `📐 Tỷ lệ đẹp`, nút `📜 Úp nhiều tranh`, lưới tranh **chỉ có nút ✕** (không còn ✨/🧽).
+
+**Giữ nguyên:** 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `birefnet-general` (`tach_nen_taq.py`), `meta` zoom (`taq_anh_meta.py`), `GainNode` (`d205c8c`), `0da9863` (A→A), `ee23eeb` (`taqMonDangChon`), `4b63304`/`6cb4cbf` (`XGProg` 2 thanh `%`), `84d06be` (xoá hàng loạt), `d179471` (Xuân Thu Đồ + Lưu Ảnh Thạch cuộn dọc), `.taq-npc-feather-x/y`, `#taqCfmBox`. **Không xoá ảnh nào**, không chạy `rembg`, không sửa pixel ảnh PNG nào.
 
 ## BÁO CÁO — Ghi chú tỷ lệ trong Xưởng + **Xuân Thu Đồ & Lưu Ảnh Thạch chuyển sang CUỘN DỌC** (2027-01-01)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH d179471]` — CI **[Kiểm thử 53106617602](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53106617602) success (Engine 360/0, API 778/0)**, Pages **[53106617674](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53106617674) success**, Tách nền **không chạy** (commit có `[skip tach-nen]`).

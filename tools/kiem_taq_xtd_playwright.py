@@ -248,26 +248,34 @@ def kiem_xuong(browser, rong, cao):
     assert "klo_npc_taq_mon_05.png" in hop.locator("[data-taq-xtd-ten]").first.inner_text()
     assert "2 tranh" in hop.locator("[data-taq-xtd-dem]").inner_text()
     assert hop.locator("[data-taq-xtd-thumbs] .taq-xtd-thumb").count() == 2
+    # Xoá watermark + làm nét đã bị gỡ hẳn: không còn ô tick, nút ✨/🧽, hộp 🧽.
+    assert hop.locator("[data-taq-xtd-loc]").count() == 0
+    assert hop.locator(".taq-album-wm").count() == 0
+    assert hop.locator(".taq-album-xu-ly").count() == 0
+    assert page.locator("#taqWmModal").count() == 0
+    assert page.get_by_text("Xoá watermark").count() == 0
+    assert page.get_by_text("Làm nét").count() == 0
+    assert page.get_by_text("dải đáy").count() == 0
 
     # 3. Úp 2 tranh: đúng quy ước xtd_<base>_<NN>, thẳng vào xuan-thu-do/, manifest 1 lần.
     tmp = tempfile.mkdtemp()
     f1 = os.path.join(tmp, "tranh-a.jpg")
     f2 = os.path.join(tmp, "tranh-b.jpg")
     for f in (f1, f2):
-        # Ảnh thật: Xưởng xoá watermark + làm nét trong canvas trước khi up (ra PNG).
+        # Úp NGUYÊN BYTE: tên tệp giữ đúng đuôi gốc, không qua canvas.
         with open(f, "wb") as fh:
             fh.write(PNG_1PX)
     hop.locator("input[data-taq-xtd-input]").set_input_files([f1, f2])
     page.wait_for_timeout(1600)
     up = [u for u in gui if "/xuan-thu-do/" in u]
     assert len(up) == 2, up
-    assert any(u.endswith("/xtd_05_03.png") for u in up), up
-    assert any(u.endswith("/xtd_05_04.png") for u in up), up
+    assert any(u.endswith("/xtd_05_03.jpg") for u in up), up
+    assert any(u.endswith("/xtd_05_04.jpg") for u in up), up
     assert all("contents/docs/assets/klo/xuan-thu-do/" in u for u in up), up
     man = [b for u, b in zip(gui, gui_body) if u.endswith("taq-xuan-thu-do.json")]
     assert len(man) == 1, ("manifest phải lưu 1 lần", len(man))
     assert "[skip tach-nen]" in man[0]
-    assert "Đã úp xong 2/2 tranh Xuân Thu Đồ!" in hop.locator("[data-taq-xtd-tt]").inner_text()
+    assert "Đã úp xong 2/2 tranh Xuân Thu Đồ (nguyên byte gốc)." in hop.locator("[data-taq-xtd-tt]").inner_text()
     assert page.locator("#xg-progress").is_visible()
     assert "Đã hoàn tất 2/2 tệp!" in page.locator("#xg-progress").inner_text()
     assert "4 tranh" in hop.locator("[data-taq-xtd-dem]").inner_text()

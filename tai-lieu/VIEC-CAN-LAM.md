@@ -2,7 +2,16 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2027-01-01** (ghi chú tỷ lệ trong Xưởng + Xuân Thu Đồ & Lưu Ảnh Thạch chuyển sang CUỘN DỌC)
+> Cập nhật lần cuối: **2027-01-01** (gỡ hẳn xoá watermark + làm nét khỏi Xưởng video / Khoái Lạc Oa)
+
+## ✅ XONG 2027-01-01 — Gỡ hẳn xoá watermark + làm nét
+- [x] **UI:** bỏ ô `🧽 Xoá watermark` / `✨ Làm nét` / `dải đáy … %`, 2 nút `✨` `🧽` trên từng tranh, cả hộp `#taqWmModal` (nút góc, 🎯 Dò theo chữ, 🔎 Xem gần, Trước/Sau, Hoàn tác, thanh %) + 50 dòng CSS.
+- [x] **JS:** xoá 1263 dòng (`TAQ_XL_*`, `taqXl*`, `TAQ_WM*`, `taqWm*`, `taqXtdXuLyLai`), bỏ `taqXlNoi/taqXlDoc` ở khởi tạo và `taqXlLamNetBlob` trong đường up album.
+- [x] **Up tranh Xuân Thu Đồ = nguyên byte:** `taqXtdUp` gửi thẳng `File`, giữ đuôi gốc (`xtd_05_03.jpg`), không canvas/không phóng/không sửa điểm ảnh.
+- [x] **Xoá script riêng:** `tools/xuong/lam_net_anh_klo.py`, `tools/kiem_xuong_xu_ly_anh_playwright.py`, `tools/chup_xu_ly_anh_playwright.py`, sổ `docs/assets/klo/lam-net-anh-klo.json`. Giữ `do_net_anh.py` (chỉ đo mực).
+- [x] **Test:** Engine **360/0**, API **780/0** (2 bài mới), Playwright 2 cỡ màn xanh 0 pageerror, mọi dấu vết UI đếm = 0; 5 bộ cũ vẫn xanh. Lệnh: `python3 tools/kiem_taq_xtd_playwright.py`.
+- [x] Ảnh kiểm chứng: `tai-lieu/kiem-chung-go-wm/` (2 ảnh).
+- [ ] Sếp thử úp 1 tranh vào 📜 của 1 món đặc biệt để thấy ảnh lên **đúng nguyên bản** (không bị xử lý gì).
 
 ## ✅ XONG 2027-01-01 — Ghi chú tỷ lệ trong Xưởng + Xuân Thu Đồ & Lưu Ảnh Thạch cuộn DỌC
 - [x] **Ghi chú tỷ lệ (Xưởng video, cả `docs/xuong-video/index.html` lẫn `tools/xuong/build_xuong_video.py`):** khung 📜 Xuân Thu Đồ có `📐 Tỷ lệ đẹp: 2:3 (1024×1536) hoặc 3:4 (900×1200 / 1080×1440) · giữ nguyên ảnh gốc`; khung 🎬 Lưu Ảnh Thạch có `📐 Tỷ lệ đẹp: 9:16 (720×1280 / 1080×1920) hoặc 2:3 · .mp4 H.264 < 25 MB/clip (nặng hơn dán URL)` — **ngay trên nút úp**, CSS `.taq-ty-le` `display:block` nên chữ chảy 1 dòng.

@@ -3345,6 +3345,21 @@ check("Xuân Thu Đồ: Xưởng úp/xoá tranh gốc theo từng tiểu nhị, 
           "data-taq-xtd-co", "'xtd_'+base+'_")),
        _x_video.count("async function taqXtdUp") == 1,
        _gen_video.count("async function taqXtdUp") == 1))
+_DA_GO = ("data-taq-xtd-wm", "data-taq-xtd-net", "data-taq-xtd-loc", "data-taq-xtd-dai",
+          "taq-album-wm", "taq-album-xu-ly", "taqWmMo", "taqWmXoa", "taqXtdXuLyLai",
+          "taqXlXuLyAnh", "taqXlXoaWatermark", "taqXlLamNet", "taqXlTuyChon",
+          "taq-wm", "taqXuLyAnh", "Xoá watermark", "xoá watermark", "Làm nét", "làm nét")
+check("Xưởng: đã gỡ HẲN xoá watermark + làm nét (không còn nút, ô tick, hàm, CSS)",
+      (True, True, True),
+      (not any(x in _x_video for x in _DA_GO),
+       not any(x in _gen_video for x in _DA_GO),
+       not (os.path.exists(os.path.join(_GOC_GAME, "tools/xuong/lam_net_anh_klo.py"))
+            or os.path.exists(os.path.join(_GOC_GAME, "tools/chup_xu_ly_anh_playwright.py"))
+            or os.path.exists(os.path.join(_GOC_GAME, "tools/kiem_xuong_xu_ly_anh_playwright.py")))))
+check("Xưởng: up tranh Xuân Thu Đồ NGUYÊN BYTE (giữ đuôi gốc, không qua canvas)",
+      True,
+      ("const blob=f;" in _gen_video and "const blob=f;" in _x_video
+       and "taqXl" not in _gen_video and "nguyên byte gốc" in _gen_video))
 check("Xuân Thu Đồ: khối JS Xưởng giống hệt giữa trang dựng sẵn và generator",
       True,
       (_x_video[_x_video.index("/* ===== Xuân Thu Đồ"):_x_video.index("function taqAlbumPngThat")]
