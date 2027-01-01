@@ -11,6 +11,7 @@
 - [x] **Test:** Engine **360/0**, API **777/0**, Playwright `kiem_taq_xtd_playwright.py` + `kiem_taq_lat_playwright.py` (390×844 + 1280×800) xanh, 5 bộ cũ vẫn xanh, **0 pageerror**. Lệnh kiểm: `python3 tools/kiem_taq_xtd_playwright.py && python3 tools/kiem_taq_lat_playwright.py`.
 - [x] Ảnh kiểm chứng: `tai-lieu/kiem-chung-lat/` → `game-xtd-cuon-doc-{1,3}-*`, `game-lat-modal-*`, `xuong-ty-le-{anh,video}-*`.
 - [ ] Sếp úp tranh theo tỷ lệ **2:3 / 3:4** và clip **9:16 / 2:3** cho đẹp (Xưởng đã ghi sẵn tỷ lệ ngay trên nút úp).
+- [x] Push `main` `d179471` — CI Kiểm thử **53106617602** (Engine 360/0, API 778/0) + Pages **53106617674** success; LIVE: Xuân Thu Đồ 32 khung cuộn dọc, tràn ngang 0 px, nút ▲▼, 0 pageerror.
 
 ## ✅ XONG 2027-01-01 — Xoá 404 hết "hồi sinh" mục cũ + thêm Lưu Ảnh Thạch (album video, 20 LT)
 - [x] **404 êm:** `xgXoaFileGitHub()` — `GET`/`DELETE` 404 ⇒ coi là *file đã không còn*, **vẫn gỡ khỏi manifest**, tổng kết `Đã đồng bộ / gỡ N mục không còn trên GitHub.`; áp cho Xuân Thu Đồ, album Tiểu nhị, Lưu Ảnh Thạch (lẻ + hàng loạt).

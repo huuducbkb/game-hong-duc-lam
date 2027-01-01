@@ -4,10 +4,10 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2027-01-01` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH <hash>]`).
+> Cập nhật lần cuối: `2027-01-01` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH d179471]`).
 
 ## BÁO CÁO — Ghi chú tỷ lệ trong Xưởng + **Xuân Thu Đồ & Lưu Ảnh Thạch chuyển sang CUỘN DỌC** (2027-01-01)
-**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH <hash>]` — CI **Kiểm thử <run> success (Engine 360/0, API 777/0)**, Pages **<run> success**, Tách nền **không chạy** (commit có `[skip tach-nen]`).
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH d179471]` — CI **[Kiểm thử 53106617602](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53106617602) success (Engine 360/0, API 778/0)**, Pages **[53106617674](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53106617674) success**, Tách nền **không chạy** (commit có `[skip tach-nen]`).
 
 **Việc 1 — dòng tỷ lệ khuyên dùng (đã có ảnh chụp):** thêm `.taq-ty-le` **ngay trên nút úp** trong cả 2 khung của Xưởng video:
 - 📜 Xuân Thu Đồ: `📐 Tỷ lệ đẹp: 2:3 (1024×1536) hoặc 3:4 (900×1200 / 1080×1440) · giữ nguyên ảnh gốc`
@@ -24,6 +24,8 @@
   - `kiem_taq_xtd_playwright.py`: 3 khung xếp **dọc** (`top` tăng dần), `flexDirection=column`, `overflowY=auto`, `overflowX=hidden`, **không tràn ngang** (`scrollWidth-clientWidth ≤ 1`), nút đúng `▲ ▼` **cạnh phải** và **không đè nhau**, `1/3 → 2/3 → 3/3` bằng nút **và** bằng lướt tay, đóng giữ đúng Tiểu nhị, xem lại **0 LT**.
   - `kiem_taq_lat_playwright.py`: 2 khung clip dọc, mỗi khung có `controls`+`playsinline`, `1/2 ↔ 2/2`, **`paused[0]=true`** sau khi sang clip 2 (clip cũ tự dừng), đóng gỡ **hết** video, 20 LT lần đầu / **0 LT** lần sau.
   - 5 bộ cũ vẫn xanh (`kiem_taq_goimon`, `kiem_taq_giao_dien`, `kiem_xuong_tien_trinh`, `kiem_xuong_xu_ly_anh`, + `chup_lat_playwright`).
+
+**Kiểm trên trang LIVE** (`huuducbkb.github.io/game-hong-duc-lam/game/play.html`, Playwright 2 cỡ màn): Xuân Thu Đồ của `mon_05` = **32 khung**, `scrollSnapType=y mandatory`, `flexDirection=column`, **tràn ngang = 0 px**, bộ đếm **`1 / 32 → 2 / 32`** khi bấm `▼`, nút đúng **`▲ ▼`**, **0 pageerror** — ảnh `tai-lieu/kiem-chung-lat/live-xtd-cuon-doc-{390x844,1280x800}.png`.
 
 **Ảnh kiểm chứng** (`tai-lieu/kiem-chung-lat/`, mỗi thứ 2 cỡ màn): `game-xtd-cuon-doc-1-*` (khung 1/3, `▲` mờ), `game-xtd-cuon-doc-3-*` (khung 3/3, `▼` mờ), `game-lat-modal-*` (khung clip dọc `1/3`, `▲▼` trên thanh điều khiển), `xuong-ty-le-anh-*`, `xuong-ty-le-video-*` (2 dòng tỷ lệ).
 
