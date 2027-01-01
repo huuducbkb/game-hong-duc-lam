@@ -4,7 +4,48 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2027-01-01` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 9de6cb3]`).
+> Cập nhật lần cuối: `2027-01-01` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH ffb0c2b]`).
+
+## BÁO CÁO — Tách nền BỎ ép `900×1200`: giữ độ phân giải gốc để zoom cận mặt không vỡ (2027-01-01)
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH ffb0c2b]` (code, `[skip tach-nen]`) + `8ebcc23` (CI cài numpy) + bot `4f06855` (77 PNG tái tạo).
+CI **[Kiểm thử 53169654264](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53169654264) success (Engine 360/0, API 795/0)** · Pages **[53174093621](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53174093621) success** · Tách nền **[53169437497](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53169437497) success — `birefnet-general`, 77 ảnh, 0 bỏ qua**.
+
+**Nguyên nhân (đúng như sếp đo):** `can_ti_le_3_4()` gọi cứng `TAQ_META.chuan_bo_cuc(img, 900, 1200)` ⇒ **mọi** ảnh gốc (kể cả `2000×3000`) bị LANCZOS thu về `900×1200`. Ảnh Xuân Thu Đồ đi đường khác (nguyên byte) nên zoom vẫn nét — đúng hiện tượng trong video 23:44.
+
+**Đã sửa `tools/xuong/tach_nen_taq.py`:**
+- Thêm `MAX_W, MAX_H = 1600, 2133` (trần 3:4, chọn bản nhẹ để không phình repo/Pages).
+- `khung_dich(img)` — lấy alpha bbox rồi nới **đúng** phần lề của `chuan_bo_cuc` (đỉnh 5 %, đáy 1,5 %, ngang 3 %) ⇒ khung 3:4 **to bằng đúng nhân vật gốc**; kẹp **sàn `900×1200`** (ảnh gốc nhỏ **không** upscale giả) và **trần `1600×2133`**; LANCZOS nằm trong `chuan_bo_cuc`.
+- `can_ti_le_3_4(img, rong=None, cao=None)` dùng khung đó; log bot in **kích thước thật** thay vì hằng số.
+- PNG vẫn `optimize=True`, **không** đổi bit màu, **không** chạy `rembg` ở máy này (chỉ workflow chạy).
+
+**Kích thước thật trước → sau (đo bằng PIL trên file trong repo):**
+
+| Ảnh | Gốc trong `xuong-inbox/taq-mon/` | Trước | Sau | Điểm ảnh |
+| :--- | :--- | :--- | :--- | :--- |
+| `klo_npc_taq_mon_05_03.png` | `2000×3000` | `900×1200` (636 KB) | **`1600×2133`** (1 629 KB) | **3,16×** |
+| `klo_npc_taq_mon_04_22.png` | `1280×1920` | `900×1200` | **`1525×2033`** | 2,87× |
+| `klo_npc_taq_mon_04_20.png` | `1280×1918` | `900×1200` | **`1538×2051`** | 2,92× |
+| `klo_npc_taq_mon_05_02.png` | `1024×1664` | `900×1200` | **`1299×1732`** | 2,08× |
+| `klo_npc_taq_mon_02_05.png` | `1024×1543` | `900×1200` | **`1226×1635`** | 1,86× |
+| `klo_npc_taq_mon_01.png` | `822×1200` | `900×1200` | `957×1276` | 1,13× |
+| `klo_npc_taq_mon_01_13.png` | `600×800` | `900×1200` | **`900×1200`** (đúng luật) | 1× |
+| `klo_npc_taq_mon_08.png` | `640×960` | `900×1200` | **`900×1200`** (đúng luật) | 1× |
+
+- **74 ảnh** Tiểu nhị: `52,0 MB` → **`76,5 MB`**; chỉ **2 ảnh** còn `900×1200` (gốc nhỏ hơn khung tối thiểu — không upscale giả).
+- Bot tự chạy `taq_anh_meta.py`: `meta` **74 khoá**, ví dụ `05_03` → `zoom 1,082 · originY 0 · w_ratio 0,626` (mảng 8 món giữ nguyên).
+
+**Ghi chú trong Xưởng:** khu Gọi món nay ghi *“căn **3:4 giữ độ phân giải gốc** (tối đa 1600×2133)”*; dòng tỷ lệ đổi `900×1200 / 1080×1440` → `1080×1440 / 1350×1800` (bỏ con số cứng của Tiểu nhị). Đã dựng lại `docs/xuong-video/index.html` bằng `build_xuong_video.py`.
+
+**Test (chạy thật):**
+- Engine **360/0**; API **795/0** — thêm 3 bài: script **không** còn `chuan_bo_cuc(img, TARGET_W, TARGET_H)`, có `MAX_W, MAX_H = 1600, 2133` + `khung_dich` + tham số `rong/cao`; `khung_dich()` thật trên ảnh `1000×1540` ra **`1196×1595`** (1,77× điểm ảnh) và ảnh `3000×4000` ra **`1600×2133`**; bài thử `kiem_tach_nen_taq.py` chốt sàn/trần.
+- `python3 tools/xuong/kiem_tach_nen_taq.py` → `OK … 950x1490 → 1196x1595, trần 1600x2133`.
+- Playwright **390×844 + 1280×800, 0 pageerror**: `kiem_taq_giao_dien` (nút 🔊/👁 34×34 góc trên-phải, 3 ảnh menu cao 353–387 px, ảnh xác nhận cao 671 px = 79 % màn, không cắt đầu) + `kiem_taq_goimon` xanh.
+- CI phải thêm **`numpy`** (`kiem-thu.yml`) vì `tach_nen_taq.py` dùng numpy — run `53169428119` đỏ đúng vì thiếu numpy, vá xong `53169654264` xanh.
+
+**Kiểm trang LIVE:** `assets/klo/klo_npc_taq_mon_05_03.png` trả **200 · 1 668 980 byte** (trước 636 KB), `taq-mon-anh.json` **74 khoá meta**, `game/play.html` + `xuong-video/index.html` **200**.
+**Ảnh kiểm chứng:** `tai-lieu/kiem-chung-tach-nen/` — `so-sanh-net-05_03-900x1200-vs-1600x2133.jpg` (cắt đúng vùng đầu ở điểm ảnh gốc rồi phóng cùng 620 px: bản cũ nhoè/răng cưa, bản mới nét), `menu-05_03-{390x844,1280x800}.png`, `xac-nhan-05_03-{390x844,1280x800}.png`.
+
+**Giữ nguyên:** 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `9de6cb3`, `bc59388`, `d179471`, `d205c8c`, `0da9863` (A→A), `ee23eeb` (`taqMonDangChon`), `4b63304`/`6cb4cbf` (`XGProg`), `84d06be` (xoá hàng loạt), `c022858` (manifest API + xoá 1 commit), `birefnet-general`, `.taq-npc-feather-x/y`, `#taqCfmBox`. Không đụng Xuân Thu Đồ / Lưu Ảnh Thạch, không sửa tay pixel nào.
 
 ## BÁO CÁO — Xưởng video: manifest từ GitHub API + xoá hàng loạt 1 commit (2027-01-01)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH c022858]` — CI **[Kiểm thử 53163689296](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53163689296) success (Engine 360/0, API 792/0)**, Pages **[53163689256](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53163689256) success**, Tách nền **không chạy** (`[skip tach-nen]`, không đụng `xuong-inbox/taq-mon/`).

@@ -6022,3 +6022,38 @@ chọn góc trên-phải thì khung rơi đúng nửa trên-phải · **chữ tr
 Push: `868ad61` (`[skip tach-nen]`). CI **Kiểm thử** `52761151984`, **Pages** `52761152092`.
 Ảnh kiểm chứng: `tai-lieu/kiem-chung-wm/` (10 ảnh, 2 cỡ màn hình).
 Báo cáo đầy đủ trong hộp thư AI (`tai-lieu/HOP-THU-AI.md`).
+
+## 2027-01-01 — Tách nền Tiểu nhị: bỏ ép `900×1200`, giữ độ phân giải gốc (zoom cận mặt không vỡ)
+
+**Sếp báo (video iPhone 23:44):** ảnh Xuân Thu Đồ zoom cận mặt **nét căng**, còn ảnh Tiểu nhị
+(qua `tools/xuong/tach_nen_taq.py`) zoom cận mặt **mờ/vỡ** dù cùng một tấm gốc trong Ảnh iPhone.
+
+**Nguyên nhân:** `can_ti_le_3_4()` gọi cứng `TAQ_META.chuan_bo_cuc(img, 900, 1200)` — mọi ảnh
+gốc (kể cả `2000×3000`) đều bị LANCZOS thu về `900×1200`. Xuân Thu Đồ đi đường nguyên byte nên
+không bị.
+
+**Sửa:** thêm `MAX_W, MAX_H = 1600, 2133` và `khung_dich(img)` — lấy alpha bbox rồi nới đúng lề
+`chuan_bo_cuc` (đỉnh 5 %, đáy 1,5 %, ngang 3 %) nên khung 3:4 **to bằng đúng nhân vật gốc**;
+kẹp **sàn `900×1200`** (ảnh gốc nhỏ không upscale giả) và **trần `1600×2133`**;
+`can_ti_le_3_4(img, rong=None, cao=None)`. Log bot in kích thước thật.
+
+**Tái tạo:** `workflow_dispatch` `tach-nen-taq` run **53169437497** (`birefnet-general`,
+`reprocess_all: true`) ⇒ bot commit `4f06855`, **77 ảnh** làm lại, 0 bỏ qua. Tự chạy
+`taq_anh_meta.py` ⇒ `meta` 74 khoá (ví dụ `05_03`: `zoom 1,082 · originY 0 · w_ratio 0,626`).
+
+**Đo thật:** `05_03` (gốc `2000×3000`) `900×1200 → 1600×2133` (**3,16×** điểm ảnh);
+`04_20` → `1538×2051`; `05_02` → `1299×1732`; `02_05` → `1226×1635`; `01` → `957×1276`.
+Chỉ `01_13` (gốc `600×800`) và `08` (gốc `640×960`) vẫn `900×1200` — đúng luật. Cả bộ
+74 ảnh: **52,0 MB → 76,5 MB**.
+
+**Test:** Engine **360/0**; API **795/0** (thêm 3 bài chốt `khung_dich` + sàn/trần);
+`python3 tools/xuong/kiem_tach_nen_taq.py` **OK** (`950x1490 → 1196x1595`);
+Playwright `kiem_taq_giao_dien` + `kiem_taq_goimon` **390×844 + 1280×800, 0 pageerror**
+(ảnh xác nhận cao 671 px = 79 % màn, không cắt đầu; nút 🔊/👁 vẫn 34×34 góc trên-phải).
+
+**CI:** run `53169428119` đỏ vì runner thiếu `numpy` (numpy chỉ có ở workflow tách nền) ⇒ thêm
+`pip install pillow numpy` vào `kiem-thu.yml`, run **`53169654264` xanh**.
+
+Push: `ffb0c2b` (code) · `8ebcc23` (CI) · bot `4f06855`. Pages **53174093621** xanh.
+Ảnh kiểm chứng: `tai-lieu/kiem-chung-tach-nen/` (1 ảnh so nét 900×1200 vs 1600×2133 + 4 ảnh app).
+

@@ -2270,3 +2270,21 @@ Bốn luật rút ra:
 6. **Vá chống nhoè phải 3 tầng**: nội suy hai phía theo trục ngắn → **vá mẫu thật 3×3** → **chép
    hạt + nhiễu đúng biên độ RMS** của vùng sạch. Chỉ nội suy thì ra mảng phẳng lì; chỉ chép hạt
    thì hạt nguồn quá nhỏ, vẫn phẳng.
+
+## Tách nền Tiểu nhị: KHÔNG thu ảnh về `900×1200`
+
+Đã xảy ra (2027-01-01): sếp quay video iPhone lúc 23:44, zoom cận mặt thấy **ảnh Xuân Thu Đồ nét
+căng** còn **ảnh Tiểu nhị mờ/vỡ** dù cùng một tấm gốc. Nguyên nhân: `can_ti_le_3_4()` gọi cứng
+`TAQ_META.chuan_bo_cuc(img, 900, 1200)` nên **mọi** ảnh gốc (kể cả `2000×3000`) bị LANCZOS thu
+nhỏ. Xuân Thu Đồ đi đường nguyên byte nên không bị.
+
+Luật hiện hành (`tools/xuong/tach_nen_taq.py`):
+
+1. `khung_dich(img)` lấy alpha bbox rồi nới **đúng** lề của `chuan_bo_cuc` (đỉnh 5 %, đáy 1,5 %,
+   ngang 3 %) ⇒ khung 3:4 **to bằng đúng nhân vật gốc**.
+2. Kẹp **sàn `900×1200`** (ảnh gốc nhỏ hơn thì giữ khung này, **không upscale giả**) và
+   **trần `1600×2133`** (repo/Pages không phình: cả bộ 74 ảnh 52 → 76,5 MB).
+3. `can_ti_le_3_4(img, rong=None, cao=None)`; đừng gọi lại `chuan_bo_cuc(img, TARGET_W, TARGET_H)`.
+   API test chốt đúng chuỗi này — sửa lại là đỏ ngay.
+4. `chuan_bo_cuc()` mặc định vẫn `900×1200` vì đường **úp thẳng PNG** trong Xưởng video dùng nó;
+   chỉ bot tách nền mới truyền khung riêng.

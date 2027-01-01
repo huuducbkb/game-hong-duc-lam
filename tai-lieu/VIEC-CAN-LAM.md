@@ -2,7 +2,15 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2027-01-01** (Xưởng: manifest từ GitHub API + xoá hàng loạt 1 commit)
+> Cập nhật lần cuối: **2027-01-01** (Tách nền: bỏ ép 900×1200, giữ độ phân giải gốc)
+
+## ✅ XONG 2027-01-01 — Tách nền Tiểu nhị: bỏ ép `900×1200`, giữ độ phân giải gốc
+- [x] **Bỏ thu nhỏ cứng:** `can_ti_le_3_4()` thôi gọi `chuan_bo_cuc(img, 900, 1200)`; thêm `khung_dich(img)` tính khung 3:4 **to bằng đúng nhân vật gốc** (alpha bbox + lề 5 %/1,5 %/3 %), **sàn `900×1200`** (ảnh gốc nhỏ không upscale giả), **trần `1600×2133`**, LANCZOS.
+- [x] **Tái tạo từ ảnh gốc:** `workflow_dispatch tach-nen-taq` (`reprocess_all: true`, `model: birefnet-general`) ⇒ run `53169437497`, 77 ảnh, bot commit `4f06855`; tự chạy `taq_anh_meta.py` (74 khoá `meta`, mảng 8 món giữ nguyên).
+- [x] **Ghi chú Xưởng:** “căn 3:4 giữ độ phân giải gốc (tối đa 1600×2133)”; dòng tỷ lệ `1080×1440 / 1350×1800`; dựng lại `docs/xuong-video/index.html`.
+- [x] **Test:** Engine **360/0**, API **795/0** (+3 bài `khung_dich`), `tools/xuong/kiem_tach_nen_taq.py` OK, Playwright `kiem_taq_giao_dien` + `kiem_taq_goimon` 390×844 + 1280×800 xanh 0 pageerror. CI phải cài thêm `numpy` (`kiem-thu.yml`).
+- [x] **Đo thật:** `05_03` `900×1200 → 1600×2133` (3,16× điểm ảnh), `04_20` → `1538×2051`, `01_13`/`08` vẫn `900×1200` (gốc nhỏ); cả bộ 52,0 → 76,5 MB. Ảnh so nét: `tai-lieu/kiem-chung-tach-nen/`.
+- [x] **Báo cáo:** `tai-lieu/HOP-THU-AI.md` (mục đầu) · push `ffb0c2b` + `8ebcc23` + bot `4f06855`; CI `53169654264`, Pages `53174093621`, Tách nền `53169437497`.
 
 ## ✅ XONG 2027-01-01 — Xưởng video: manifest từ GitHub API + xoá hàng loạt 1 commit
 - [x] **Đọc manifest trực tiếp `main`:** `taqDocJsonGithub()` + `taqDocManifest()` dùng Contents API (`Accept: application/vnd.github.raw+json`, `?ref=main`, `cache:'no-store'`); áp cho album Tiểu nhị, Xuân Thu Đồ, Lưu Ảnh Thạch; chỉ lùi về Pages/raw khi không có token hoặc API lỗi. `XG.api()` thêm `opt.accept` + `opt.raw`.
