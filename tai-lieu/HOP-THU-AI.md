@@ -7,7 +7,7 @@
 > Cập nhật lần cuối: `2027-01-01` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 9de6cb3]`).
 
 ## BÁO CÁO — Xưởng video: manifest từ GitHub API + xoá hàng loạt 1 commit (2027-01-01)
-**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH <hash>]` — CI **[Kiểm thử <ci>](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/<ci>) success (Engine 360/0, API <api>/0)**, Pages **[<pages>](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/<pages>) success**, Tách nền **không chạy** (`[skip tach-nen]`, không đụng `xuong-inbox/taq-mon/`).
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH c022858]` — CI **[Kiểm thử 53163689296](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53163689296) success (Engine 360/0, API 792/0)**, Pages **[53163689256](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53163689256) success**, Tách nền **không chạy** (`[skip tach-nen]`, không đụng `xuong-inbox/taq-mon/`).
 
 **Việc 1 — đọc manifest TRỰC TIẾP từ `main` (hết dính cache Pages):**
 - `XG.api()` (`docs/assets/xuong-gui.js`) nhận thêm **`opt.accept`** và **`opt.raw`** (trả nguyên văn body; vẫn `cache:"no-store"` + retry 429/403).
@@ -23,12 +23,13 @@
 - Sau khi xoá hiện thêm dòng: **“Đã xoá trên GitHub — nếu mở game hãy chờ Pages cập nhật ~30–90 giây.”**
 
 **Test (chạy thật):**
-- Engine **360/0**. API **<api>/0** — thêm **6 bài**: `XG.api` accept/raw; manifest đọc bằng Contents API cho đủ 3 manifest; `xgGitXoaNhieu` đủ 6 bước (ref → commit → blob → tree `base_tree` + `sha:null` → commit → PATCH ref) + retry 409/422; thứ tự “gộp trước, lùi tuần tự sau” ở **cả** Xuân Thu Đồ lẫn album; ghi chú Pages xuất hiện sau khi xoá; có bài thử Playwright mới.
+- Engine **360/0**. API **792/0** — thêm **6 bài**: `XG.api` accept/raw; manifest đọc bằng Contents API cho đủ 3 manifest; `xgGitXoaNhieu` đủ 6 bước (ref → commit → blob → tree `base_tree` + `sha:null` → commit → PATCH ref) + retry 409/422; thứ tự “gộp trước, lùi tuần tự sau” ở **cả** Xuân Thu Đồ lẫn album; ghi chú Pages xuất hiện sau khi xoá; có bài thử Playwright mới.
 - Playwright **390×844 + 1280×800, 0 pageerror**:
   - **Mới `tools/kiem_xuong_git_api_playwright.py`**: (a) manifest **8 tranh** trong khi tệp tĩnh trả 9 → chứng minh đọc API; (b) tick **6 tranh** → **1** `POST /git/commits`, **0** DELETE lẻ, **0** PUT manifest, cây có 6 mục `sha:null` + blob manifest đúng; (c) **422** ⇒ PATCH ref gọi **2 lần** rồi vẫn gộp 1 commit; (d) **403** ⇒ **3 DELETE + 1 PUT manifest** (xoá tuần tự) vẫn xong, không lỗi.
   - Cập nhật: `kiem_taq_xtd` (xoá hàng loạt = 1 commit, đọc manifest qua API raw), `kiem_taq_goimon` (album: PNG + inbox + manifest = 1 cây), `kiem_taq_lat` (404: 1 commit gỡ manifest, 0 dòng đỏ), `kiem_xuong_tien_trinh` (API 401 ⇒ vẫn chạy), `kiem_taq_giao_dien` xanh.
 - Thêm `tools/xuong_gia_lap_github.py` (giả lập Contents API raw + Git Data API + danh sách thư mục) để 5 bài thử dùng chung, không chép code.
 
+- **Kiểm trên trang LIVE** (Pages): `xuong-video/index.html` có `taqDocManifest`/`xgGitXoaNhieu` (7 chỗ), `assets/xuong-gui.js` có `opt.accept`/`opt.raw` (3 chỗ); Playwright 2 cỡ màn trên trang LIVE: **3 lần** gọi Contents API (cả 3 `Accept: application/vnd.github.raw+json`), token giả 401 ⇒ vẫn hiện **73 ảnh album**, **0 pageerror**.
 **Ảnh kiểm chứng:** `tai-lieu/kiem-chung-git-api/xuong-xoa-6-tranh-1-commit-{390x844,1280x800}.png` — khung 📜 sau khi xoá 6/8 tranh: còn **“2 tranh”**, dòng **“✅ Đã xoá xong 6/6 tranh Xuân Thu Đồ! (gộp vào 1 commit duy nhất)”** + ghi chú chờ Pages.
 
 **Giữ nguyên:** 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `9de6cb3` (vá `Bot lỗi skipped` + `goi_ngo_sen` 3 ảnh `05`/`05_02`/`05_03`), `bc59388` (gỡ watermark/làm nét), `d179471` (cuộn dọc), `d205c8c` (`GainNode`), `0da9863` (A→A), `ee23eeb` (`taqMonDangChon`), `4b63304`/`6cb4cbf` (`XGProg` 2 thanh `%`), `84d06be` (xoá hàng loạt), `birefnet-general`, `.taq-npc-feather-x/y`, `#taqCfmBox`. Không xoá ảnh nào, không chạy `rembg`, không sửa pixel PNG.
