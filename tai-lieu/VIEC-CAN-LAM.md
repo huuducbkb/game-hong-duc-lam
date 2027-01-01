@@ -2,7 +2,19 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2026-12-29** (Thanh Âm quán: chốt 3 điểm giao diện — loa/mắt trên-phải, ảnh Tiểu nhị đều nhau, ảnh xác nhận cao lớn, không cắt ngang cô bè)
+> Cập nhật lần cuối: **2027-01-01** (xoá 404 hết hồi sinh mục cũ + Lưu Ảnh Thạch — album video riêng từng Tiểu nhị, 20 LT)
+
+## ✅ XONG 2027-01-01 — Xoá 404 hết "hồi sinh" mục cũ + thêm Lưu Ảnh Thạch (album video, 20 LT)
+- [x] **404 êm:** `xgXoaFileGitHub()` — `GET`/`DELETE` 404 ⇒ coi là *file đã không còn*, **vẫn gỡ khỏi manifest**, tổng kết `Đã đồng bộ / gỡ N mục không còn trên GitHub.`; áp cho Xuân Thu Đồ, album Tiểu nhị, Lưu Ảnh Thạch (lẻ + hàng loạt).
+- [x] **Manifest Xuân Thu Đồ sạch:** bỏ **22 entry** `xtd_05_03_01..22.jpeg` (file không còn trên đĩa), giữ 88 file tranh thật; thêm nút **🧹 Dọn mục thiếu** (rà theo thư mục GitHub thật, ghi 1 lần, danh sách lạ thì dừng).
+- [x] **Cứu 24 tranh sếp đã úp:** `xtd_05_03_24..47.png` có trên GitHub nhưng manifest để `[]` ⇒ thêm lại 24 tên (nay `mon_05_03` = 24 tranh, tổng 112; manifest ↔ đĩa khớp 100 %).
+- [x] **CSS XGProg:** `.xg-progress-file{flex-wrap:wrap}` + `.ten{min-width:9ch}` + `.trang{white-space:normal;overflow-wrap:anywhere;text-align:right}` ⇒ tên file không còn bị bóp 1 chữ/dòng; câu 404 không còn báo nhầm token.
+- [x] **Lưu Ảnh Thạch (game):** `docs/assets/klo/taq-luu-anh-thach.json` + `docs/assets/klo/luu-anh-thach/`; nút 🎬 chỉ ở 4 món đặc biệt: `0` clip → `(chưa có)` disabled · chưa mở → `-20 LT` · đã mở → `(Đã mở · 0 LT)` · thiếu tiền → báo rõ, không mở, không trừ; modal video `1/N` + `‹ ›` + `×`, tắt nhạc nền khi xem.
+- [x] **Lưu Ảnh Thạch (Xưởng):** nút **🎬 N** trên từng ảnh Tiểu nhị (4 món đặc biệt), khung riêng: úp nhiều video nguyên byte (`lat_<base>_<NN>`, cảnh báo > 25 MB, chặn > 100 MB), dán URL `.mp4/.webm`, lưới + tick + `✕` + xoá hàng loạt, manifest ghi 1 lần, cảnh báo khi xoá Tiểu nhị có album.
+- [x] **Test:** Engine **360/0**, API **773/0**, Playwright mới `tools/kiem_taq_lat_playwright.py` (2 cỡ màn) + 5 bộ cũ xanh, **0 pageerror**. Lệnh kiểm: `python3 tools/kiem_taq_lat_playwright.py`.
+- [x] Ảnh kiểm chứng: `tai-lieu/kiem-chung-lat/` (10 ảnh, 2 cỡ màn).
+- [ ] Sếp úp clip thật vào **🎬 N** của 4 món đặc biệt (Xưởng video) để bán Lưu Ảnh Thạch trong game.
+
 
 ## ✅ XONG 2026-12-29 — Thanh Âm quán: 3 điểm giao diện sếp gửi lại (đã đo + vá nốt chỗ cắt ngang)
 - [x] **Việc 1 — loa 🔊 + mắt 👁** ở góc **trên-phải** (`top: safe-area + 106px; right: 10px`), `34×34`, `opacity 0,85`; đo 390×844 → `(304,106)–(380,140)`, 1280×800 → `(794,106)–(870,140)`; **không giao** với menu Gọi món, hàng tab, ảnh Tiểu nhị. Ẩn UI vẫn về đáy, loa `🔊→🔇→🔊`.

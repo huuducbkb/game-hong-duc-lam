@@ -684,6 +684,61 @@ body{
   opacity: 0.5; cursor: not-allowed; background: rgba(255, 255, 255, 0.06);
   color: #d6d3d1; border-color: rgba(255, 255, 255, 0.16);
 }
+/* ===== Lưu Ảnh Thạch: nút + trình phát video toàn màn hình ===== */
+.taq-cfm-lat {
+  width: 100%; margin: 0 0 8px; padding: 9px 10px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  background: linear-gradient(90deg, rgba(12, 58, 82, 0.62), rgba(6, 30, 44, 0.62));
+  border: 1px solid rgba(125, 211, 252, 0.45); color: #bae6fd;
+  font-size: 12.5px; font-weight: 700; cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+.taq-cfm-lat[hidden] { display: none; }
+.taq-cfm-lat:active { transform: scale(0.99); }
+.taq-cfm-lat[disabled] {
+  opacity: 0.5; cursor: not-allowed; background: rgba(255, 255, 255, 0.06);
+  color: #d6d3d1; border-color: rgba(255, 255, 255, 0.16);
+}
+.taq-lat-modal {
+  position: fixed; inset: 0; z-index: 9999; width: 100vw; height: 100dvh;
+  display: flex; flex-direction: column; overflow: hidden;
+  background: rgba(2, 6, 10, 0.98); color: #e0f2fe;
+}
+.taq-lat-modal.hidden { display: none; }
+.taq-lat-hud {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 10px;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px 8px;
+  background: linear-gradient(180deg, rgba(10, 22, 32, 0.98), rgba(10, 22, 32, 0.7));
+  border-bottom: 1px solid rgba(125, 211, 252, 0.26);
+}
+.taq-lat-info { flex: 1 1 auto; min-width: 0; }
+.taq-lat-ten {
+  font-size: 13px; font-weight: 800; color: #7dd3fc;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.taq-lat-sub { font-size: 11px; color: rgba(224, 242, 254, 0.72); margin-top: 2px; }
+.taq-lat-close {
+  flex: 0 0 auto; padding: 8px 12px; border-radius: 999px; cursor: pointer;
+  background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #e0f2fe; font-size: 12px; font-weight: 700;
+}
+.taq-lat-stage {
+  position: relative; flex: 1 1 auto; min-height: 0; display: flex;
+  align-items: center; justify-content: center; background: #000;
+}
+.taq-lat-video {
+  width: 100%; height: 100%; object-fit: contain; background: #000;
+}
+.taq-lat-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 42px; height: 42px; border-radius: 999px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 20, 30, 0.66); border: 1px solid rgba(125, 211, 252, 0.38);
+  color: #bae6fd; font-size: 20px; line-height: 1;
+}
+.taq-lat-truoc { left: 8px; }
+.taq-lat-sau { right: 8px; }
+.taq-lat-nav[disabled] { opacity: 0.3; cursor: default; }
 .taq-xtd-modal {
   position: fixed; inset: 0; z-index: 9998; width: 100vw; height: 100dvh;
   display: flex; flex-direction: column; overflow: hidden;
@@ -2289,6 +2344,8 @@ body.taq-vid-open { overflow: hidden; }
       </div>
       <button id="taqXtdBtn" class="taq-cfm-xtd" type="button" hidden
               onclick="taqBamXtd()">📜 Xem Xuân Thu Đồ</button>
+      <button id="taqLatBtn" class="taq-cfm-lat" type="button" hidden
+              onclick="taqBamLat()">🎬 Xem Lưu Ảnh Thạch</button>
       <div class="taq-cfm-actions">
         <button id="taqCfmCancel" type="button" class="taq-cfm-btn taq-cfm-cancel">Chọn lại</button>
         <button id="taqCfmOk" type="button" class="taq-cfm-btn taq-cfm-ok">Xác nhận</button>
@@ -2308,6 +2365,23 @@ body.taq-vid-open { overflow: hidden; }
               aria-label="Tranh trước">‹</button>
       <button class="taq-xtd-nav taq-xtd-sau" id="taqXtdSau" type="button"
               aria-label="Tranh sau">›</button>
+    </div>
+    <div class="taq-lat-modal hidden" id="taqLatModal" role="dialog" aria-modal="true"
+         aria-label="Lưu Ảnh Thạch">
+      <div class="taq-lat-hud">
+        <div class="taq-lat-info">
+          <div class="taq-lat-ten"><span id="taqLatTen">🎬 Lưu Ảnh Thạch</span></div>
+          <div class="taq-lat-sub"><span id="taqLatDem">1 / 1</span></div>
+        </div>
+        <button class="taq-lat-close" id="taqLatDong" type="button">Đóng ✕</button>
+      </div>
+      <div class="taq-lat-stage" id="taqLatStage">
+        <video class="taq-lat-video" id="taqLatVideo" controls playsinline preload="metadata"></video>
+      </div>
+      <button class="taq-lat-nav taq-lat-truoc" id="taqLatTruoc" type="button"
+              aria-label="Clip trước">‹</button>
+      <button class="taq-lat-nav taq-lat-sau" id="taqLatSau" type="button"
+              aria-label="Clip sau">›</button>
     </div>
     <div class="taq-vid-modal hidden" id="taqVidModal" role="dialog" aria-modal="true" aria-label="Video món">
       <div class="taq-vid-hud">
@@ -6601,6 +6675,179 @@ function taqPhimXtd(e) {
   return false;
 }
 
+// ---------------------------------------------------------- Lưu Ảnh Thạch (album video, 4 món đặc biệt)
+const TAQ_LAT_JSON = "assets/klo/taq-luu-anh-thach.json";
+const TAQ_LAT_GIA = 20;
+const TAQ_LAT_VID = "../assets/klo/luu-anh-thach/";
+let taqLatMap = null;
+let taqLatHen = null;
+let taqLatSrc = "";
+let taqLatDs = [];
+let taqLatIdx = 0;
+
+function taqLatLaUrl(muc) { return /^https?:\/\//i.test(String(muc || "")); }
+
+function taqNapLat() {
+  if (taqLatHen) return taqLatHen;
+  taqLatHen = fetch(kloDuong(TAQ_LAT_JSON), { cache: "no-store" })
+    .then(r => r.ok ? r.json() : {})
+    .catch(() => ({}))
+    .then(ds => {
+      taqLatMap = ds && typeof ds === "object" && !Array.isArray(ds) ? ds : {};
+      taqCapNhatNutLat();
+      return taqLatMap;
+    });
+  return taqLatHen;
+}
+
+function taqLatCua(ten) {
+  const ds = taqLatMap && ten ? taqLatMap[ten] : null;
+  if (!Array.isArray(ds)) return [];
+  return ds.map(x => {
+    const v = String(x || "").trim();
+    return taqLatLaUrl(v) ? v : v.split("/").pop();
+  }).filter(Boolean);
+}
+
+function taqLatNguon(muc) {
+  return taqLatLaUrl(muc) ? muc : TAQ_LAT_VID + encodeURIComponent(muc);
+}
+
+function taqLatDaMo(ten) {
+  const ds = (st && Array.isArray(st.taq_lat_mo)) ? st.taq_lat_mo : [];
+  return !!ten && ds.indexOf(ten) >= 0;
+}
+
+function taqLatGhiDaMo(ten) {
+  if (!st || !ten) return false;
+  if (!Array.isArray(st.taq_lat_mo)) st.taq_lat_mo = [];
+  if (st.taq_lat_mo.indexOf(ten) >= 0) return false;
+  st.taq_lat_mo.push(ten);
+  luuPhien();
+  return true;
+}
+
+function taqCapNhatNutLat() {
+  const nut = document.getElementById("taqLatBtn");
+  if (!nut) return;
+  const mon = taqPendingMonId ? TAQ_MON.find(m => m.id === taqPendingMonId) : null;
+  if (!mon || !mon.dacBiet) {
+    nut.hidden = true;
+    nut.disabled = true;
+    return;
+  }
+  const ten = taqTenAnh(taqLatSrc);
+  const ds = taqLatCua(ten);
+  nut.hidden = false;
+  if (!ds.length) {
+    nut.disabled = true;
+    nut.textContent = "🎬 Lưu Ảnh Thạch (chưa có)";
+    nut.title = "Tiểu nhị này chưa có clip Lưu Ảnh Thạch — không mất linh thạch.";
+    return;
+  }
+  const daMo = taqLatDaMo(ten);
+  nut.disabled = false;
+  nut.textContent = daMo
+    ? "🎬 Xem Lưu Ảnh Thạch (Đã mở · 0 LT)"
+    : "🎬 Xem Lưu Ảnh Thạch (-" + TAQ_LAT_GIA + " LT)";
+  nut.title = daMo
+    ? "Album clip của tiểu nhị này đã mở — xem lại miễn phí."
+    : "Mở album clip riêng của tiểu nhị này · " + TAQ_LAT_GIA + " linh thạch (chỉ trừ 1 lần).";
+}
+
+function taqBamLat() {
+  const mon = TAQ_MON.find(m => m.id === taqPendingMonId);
+  if (!mon || !mon.dacBiet) return;
+  const ten = taqTenAnh(taqLatSrc);
+  const ds = taqLatCua(ten);
+  if (!ds.length) {
+    kloNoiDung("Tiểu nhị này chưa có clip Lưu Ảnh Thạch — không mất linh thạch.");
+    return;
+  }
+  if (!taqLatDaMo(ten)) {
+    const dangCo = kloTien();
+    if (dangCo < TAQ_LAT_GIA) {
+      kloNoiDung("Không đủ linh thạch để mở Lưu Ảnh Thạch: cần " + TAQ_LAT_GIA +
+        " LT, đang có " + dangCo + " LT.");
+      return;
+    }
+    st.linh_thach = dangCo - TAQ_LAT_GIA;
+    taqLatGhiDaMo(ten);
+    kloCapNhatVi();
+    taqFlashVi();
+    kloAmPhat("goi_tra");
+    kloNoiDung("🎬 Mở Lưu Ảnh Thạch của " + mon.name + " — đã trừ " + TAQ_LAT_GIA + " LT.");
+  } else {
+    kloNoiDung("🎬 Xem lại Lưu Ảnh Thạch của " + mon.name + " (0 LT).");
+  }
+  taqCapNhatNutLat();
+  taqMoLat(ten, ds);
+}
+
+function taqMoLat(ten, ds) {
+  const modal = document.getElementById("taqLatModal");
+  const tenEl = document.getElementById("taqLatTen");
+  if (!modal) return;
+  taqLatDs = Array.isArray(ds) ? ds.slice() : [];
+  taqLatIdx = 0;
+  if (tenEl) tenEl.textContent = "🎬 Lưu Ảnh Thạch · " + (ten || "");
+  modal.classList.remove("hidden");
+  document.body.classList.add("taq-lat-open");
+  kloAmNenFadeOut(600);
+  taqLatHienClip(0);
+}
+
+function taqLatHienClip(i) {
+  const video = document.getElementById("taqLatVideo");
+  const dem = document.getElementById("taqLatDem");
+  const tong = taqLatDs.length;
+  taqLatIdx = Math.max(0, Math.min(Math.max(0, tong - 1), Number(i) || 0));
+  if (video) {
+    try { video.pause(); } catch (e) {}
+    if (tong) {
+      video.src = taqLatNguon(taqLatDs[taqLatIdx]);
+      try { video.load(); } catch (e) {}
+    } else {
+      video.removeAttribute("src");
+    }
+  }
+  if (dem) dem.textContent = (taqLatIdx + 1) + " / " + Math.max(1, tong);
+  const truoc = document.getElementById("taqLatTruoc");
+  const sau = document.getElementById("taqLatSau");
+  if (truoc) truoc.disabled = taqLatIdx <= 0;
+  if (sau) sau.disabled = taqLatIdx >= tong - 1;
+}
+
+function taqChuyenLat(delta) {
+  if (!taqLatDs.length) return;
+  taqLatHienClip(taqLatIdx + delta);
+}
+
+function taqDongLat() {
+  const modal = document.getElementById("taqLatModal");
+  const video = document.getElementById("taqLatVideo");
+  if (video) {
+    try { video.pause(); } catch (e) {}
+    video.removeAttribute("src");
+    try { video.load(); } catch (e) {}
+  }
+  if (modal) modal.classList.add("hidden");
+  taqLatDs = [];
+  taqLatIdx = 0;
+  document.body.classList.remove("taq-lat-open");
+  taqAmNenFadeInNeuRanh();
+  taqCapNhatNutLat();
+}
+
+function taqPhimLat(e) {
+  const modal = document.getElementById("taqLatModal");
+  if (!modal || modal.classList.contains("hidden")) return false;
+  if (e.key === "Escape") { taqDongLat(); return true; }
+  if (e.key === "ArrowLeft") { taqChuyenLat(-1); return true; }
+  if (e.key === "ArrowRight") { taqChuyenLat(1); return true; }
+  return false;
+}
+
 function taqClipLabel(mon) {
   const n = Number(mon.maxClips) || 0;
   return n === 0 ? "toàn bộ kho" : (n + " clip");
@@ -6642,6 +6889,7 @@ function taqAnXacNhan(moLaiMenu) {
   }
 }
 
+const TAQ_LAT_MOI = { goi_ngo_sen: "Muội có quay lại một cuộn <b>Lưu Ảnh Thạch</b> của mình — công tử mở xem (20 LT) nhé?", pho_ga: "Đêm sương muội có quay riêng cuộn <b>Lưu Ảnh Thạch</b> — 20 LT, công tử xem thử chăng?", ruou_bau_da: "Bên bầu rượu muội còn cất cuộn <b>Lưu Ảnh Thạch</b> — mở xem chỉ 20 LT thôi ạ.", nem_cong: "Cuộn <b>Lưu Ảnh Thạch</b> của muội chưa chiếu cho ai — công tử mở (20 LT) nhé?" };
 const TAQ_XTD_MOI = { goi_ngo_sen: "Bổn quán còn cất riêng một cuộn <b>Xuân Thu Đồ</b> của muội — công tử có muốn ghé mắt thưởng lãm (10 LT) chăng?", pho_ga: "Ngoài ra muội còn giữ tập <b>Xuân Thu Đồ</b> riêng — thêm 10 LT thôi, công tử xem thử nhé?", ruou_bau_da: "Rượu ngon phải đi kèm họa đẹp — công tử có muốn mở thêm <b>Xuân Thu Đồ</b> (10 LT) không ạ?", nem_cong: "Trong tay muội có sẵn cuộn <b>Xuân Thu Đồ</b> chưa bày ra sảnh — chỉ 10 LT, công tử mở xem chứ?" }; function taqMoXacNhan(mon, srcChon) {
   taqPendingMonId = mon.id;
   taqMenuDong = true;
@@ -6693,8 +6941,20 @@ const TAQ_XTD_MOI = { goi_ngo_sen: "Bổn quán còn cất riêng một cuộn <
   if (typeof taqDatNpc === "function") taqDatNpc(mon, src, true);
 
   if (mon.dacBiet === true) { const tenXtd = taqTenAnh(src); const dsXtd = taqXtdCua(tenXtd); if (dsXtd.length > 0) { const daMo = taqXtdDaMo(tenXtd); if (daMo === true) { txt.innerHTML += '<div style="margin-top:4px;font-size:12px;line-height:1.45;color:#6ee7b7;font-style:italic;">Cuộn <b>Xuân Thu Đồ</b> của muội đã mở sẵn rồi, công tử cứ thong thả xem lại bất cứ lúc nào (0 LT).</div>'; } else { const loiMoi = TAQ_XTD_MOI[mon.id] || "Muội còn giữ tập <b>Xuân Thu Đồ</b> riêng — công tử muốn mở xem (10 LT) chăng?"; txt.innerHTML += '<div style="margin-top:4px;font-size:12px;line-height:1.45;color:#fde68a;font-style:italic;">' + loiMoi + '</div>'; } } } taqXtdSrc = src || "";
+  const tenLat = taqTenAnh(src);
+  const dsLat = taqLatCua(tenLat);
+  if (dsLat.length > 0) {
+    if (taqLatDaMo(tenLat)) {
+      txt.innerHTML += '<div style="margin-top:4px;font-size:12px;line-height:1.45;color:#7dd3fc;font-style:italic;">Cuộn <b>Lưu Ảnh Thạch</b> của muội đã mở rồi — công tử xem lại lúc nào cũng được (0 LT).</div>';
+    } else {
+      const loiLat = TAQ_LAT_MOI[mon.id] || "Muội còn giữ cuộn <b>Lưu Ảnh Thạch</b> riêng — công tử mở xem (20 LT) chăng?";
+      txt.innerHTML += '<div style="margin-top:4px;font-size:12px;line-height:1.45;color:#a5e4ff;font-style:italic;">' + loiLat + '</div>';
+    }
+  }
+  taqLatSrc = src || "";
   taqCapNhatNutXtd();
-  if (mon.dacBiet) taqNapXtd();
+  taqCapNhatNutLat();
+  if (mon.dacBiet) { taqNapXtd(); taqNapLat(); }
 }
 
 function taqChonMon(ma) {
@@ -7422,8 +7682,10 @@ function kloAmNenFadeIn(ms) {
 
 function taqAmNenFadeInNeuRanh() {
   if (!taqMenuDong) return;
-  const modal = document.getElementById("taqVidModal");
-  if (modal && !modal.classList.contains("hidden")) return;
+  const vid = document.getElementById("taqVidModal");
+  if (vid && !vid.classList.contains("hidden")) return;
+  const lat = document.getElementById("taqLatModal");
+  if (lat && !lat.classList.contains("hidden")) return;
   kloAmNenFadeIn(1000);
 }
 
@@ -7649,6 +7911,9 @@ gan("#taqCfmCancel", "onclick", () => {
 });
 gan("#taqCfmBackdrop", "onclick", () => taqAnXacNhan(true));
 gan("#taqCfmOk", "onclick", taqThucHienGoiMon);
+gan("#taqLatDong", "onclick", taqDongLat);
+gan("#taqLatTruoc", "onclick", () => taqChuyenLat(-1));
+gan("#taqLatSau", "onclick", () => taqChuyenLat(1));
 gan("#taqXtdDong", "onclick", taqDongXtd);
 gan("#taqXtdTruoc", "onclick", () => taqChuyenXtd(-1));
 gan("#taqXtdSau", "onclick", () => taqChuyenXtd(1));
@@ -7669,6 +7934,7 @@ if (taqFeedEl) taqFeedEl.addEventListener("scroll", () => {
 }, { passive: true });
 document.addEventListener("keydown", taqPhim);
 document.addEventListener("keydown", e => { if (taqPhimXtd(e)) e.preventDefault(); });
+document.addEventListener("keydown", e => { if (taqPhimLat(e)) e.preventDefault(); });
 gan("#dongNhacDongPhu", "onclick", dongNhacDongPhu);
 
 // ---------------------------------------------------------- xuất / nhập file save

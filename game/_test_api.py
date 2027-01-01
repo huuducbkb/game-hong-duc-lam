@@ -3340,6 +3340,63 @@ check("Xuân Thu Đồ: khối JS Xưởng giống hệt giữa trang dựng s�
       True,
       (_x_video[_x_video.index("/* ===== Xuân Thu Đồ"):_x_video.index("function taqAlbumPngThat")]
        == _gen_video[_gen_video.index("/* ===== Xuân Thu Đồ"):_gen_video.index("function taqAlbumPngThat")]))
+# --- Lưu Ảnh Thạch: album video riêng từng tiểu nhị (4 món đặc biệt, 20 LT) ---------
+_lat_path = os.path.join(_GOC_GAME, "docs/assets/klo/taq-luu-anh-thach.json")
+check("Lưu Ảnh Thạch: manifest JSON + thư mục video tồn tại",
+      (os.path.isfile(_lat_path), os.path.isdir(os.path.join(_GOC_GAME, "docs/assets/klo/luu-anh-thach"))),
+      (True, True))
+_lat_disk = json.load(open(_lat_path, encoding="utf-8")) if os.path.isfile(_lat_path) else None
+check("Lưu Ảnh Thạch: schema {tên tiểu nhị: [tên file .mp4/.webm hoặc URL http(s)]}",
+      True,
+      (isinstance(_lat_disk, dict)
+       and all(isinstance(v, list) and all(isinstance(x, str) and x.strip()
+                                           and (x.startswith("http://") or x.startswith("https://")
+                                                or x.lower().endswith((".mp4", ".webm", ".mov")))
+                                           for x in v)
+               for v in _lat_disk.values())))
+check("Lưu Ảnh Thạch: chỉ 4 món đặc biệt có nút, 20 LT lần đầu / 0 LT xem lại",
+      True,
+      all(x in _pg_klo for x in (
+          "taqLatBtn", "taqBamLat", "taqLatModal", "taqLatVideo", "taqPhimLat",
+          "🎬 Xem Lưu Ảnh Thạch (-", "🎬 Lưu Ảnh Thạch (chưa có)", "Đã mở · 0 LT",
+          "const TAQ_LAT_GIA = 20;", "!mon.dacBiet", "taq-luu-anh-thach.json",
+          "taq_lat_mo", "taqLatDaMo", "Không đủ linh thạch để mở Lưu Ảnh Thạch",
+          "object-fit: contain", "playsinline")))
+check("Lưu Ảnh Thạch: nhạc nền quán tắt khi xem video, bật lại khi đóng",
+      ("kloAmNenFadeOut(600)" in _pg_klo
+       and 'document.getElementById("taqLatModal")' in _pg_klo
+       and "taqAmNenFadeInNeuRanh();" in _pg_klo), True)
+check("Lưu Ảnh Thạch: Xưởng có nút 🎬 N, khung quản lý theo tiểu nhị, úp video + URL",
+      True,
+      all(x in _x_video and x in _gen_video for x in (
+          "taq-luu-anh-thach.json", "luu-anh-thach/", "taqLatUp", "taqLatThemUrl",
+          "taqLatXoaHangLoat", "data-taq-lat-co", "taq-album-lat",
+          "data-taq-lat-input", "data-taq-lat-url", "TAQ_LAT_MB_NANG")))
+check("Lưu Ảnh Thạch: khối JS Xưởng giống hệt giữa trang dựng sẵn và generator",
+      True,
+      (_x_video[_x_video.index("/* ===== Lưu Ảnh Thạch"):_x_video.index("function khoiTaoXtdUp")]
+       == _gen_video[_gen_video.index("/* ===== Lưu Ảnh Thạch"):_gen_video.index("function khoiTaoXtdUp")]))
+check("Lưu Ảnh Thạch: cảnh báo khi xoá tiểu nhị đang có album clip, không tự xoá clip",
+      ("Lưu Ảnh Thạch (thư mục luu-anh-thach/)" in _x_video
+       and "Xoá PNG tiểu nhị KHÔNG xoá clip" in _x_video), True)
+
+# --- Vá lỗi xoá 404: file đã mất vẫn gỡ khỏi manifest, không báo lỗi token -----------
+check("Xoá 404: GET/DELETE 404 coi là 'đã không còn trên GitHub', vẫn gỡ khỏi manifest",
+      True,
+      all(x in _x_video and x in _gen_video for x in (
+          "async function xgXoaFileGitHub", "if(e && e.status===404) return false;",
+          "Đã đồng bộ / gỡ ", "không còn trên GitHub", "taqXtdDonManifest")))
+check("Xoá 404: không còn câu báo nhầm 'Không thấy repo hoặc token…'",
+      ("Không thấy repo" not in _x_shared and "Không thấy repo" not in _x_video), True)
+check("Xoá 404: CSS XGProg cho tên file + trạng thái xuống dòng gọn (không bóp dọc)",
+      all(x in _x_shared for x in ("flex-wrap:wrap", "min-width:9ch",
+                                   ".xg-progress-file .trang{flex:1 1 auto;min-width:0;max-width:100%;"
+                                   "text-align:right;white-space:normal;")), True)
+_xtd_missing = [f for v in _xtd_json_disk.values() for f in v
+                if not os.path.exists(os.path.join(_GOC_GAME, "docs/assets/klo/xuan-thu-do", f))]
+check("Xuân Thu Đồ: manifest đã dọn sạch mục trỏ tới file không tồn tại",
+      _xtd_missing, [])
+
 _taq_manifest = json.load(open(os.path.join(_GOC_GAME, "docs/assets/klo/taq-mon-anh.json"), encoding="utf-8"))
 _taq_arrays = {k: v for k, v in _taq_manifest.items() if k in _taq_album_mod.TAQ_KEYS}
 check("Album ảnh tiểu nhị đúng 8 key + khớp file thật trên đĩa",

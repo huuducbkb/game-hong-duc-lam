@@ -264,7 +264,7 @@ window.XG = (function () {
     if (!e) return "Lỗi không rõ.";
     if (e.status === 401) return "Token sai hoặc đã hết hạn. Tạo token mới rồi dán lại.";
     if (e.status === 403) return "Token không có quyền ghi (cần Contents: Read and write).";
-    if (e.status === 404) return "Không thấy repo hoặc token không được cấp quyền vào repo này.";
+    if (e.status === 404) return "GitHub trả 404 — không thấy tệp/đường dẫn này (tệp có thể đã bị xoá trước đó). Nếu chắc chắn tệp còn, kiểm tra token và quyền vào repo.";
     if (e.status === 422) return "File quá lớn hoặc dữ liệu không hợp lệ.";
     return e.message || String(e);
   }
@@ -319,9 +319,10 @@ window.XGProg = (function () {
       ".xg-progress-bar.err{background:linear-gradient(90deg,#ef4444,#fb7185)}" +
       ".xg-progress-meta{display:flex;justify-content:space-between;gap:8px;padding:0 10px;color:#cdbbaa;font-size:11px}" +
       ".xg-progress-list{max-height:150px;overflow:auto;margin:6px 10px 0;border-top:1px solid rgba(255,255,255,.06)}" +
-      ".xg-progress-file{display:flex;gap:7px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05);align-items:flex-start}" +
-      ".xg-progress-file:last-child{border-bottom:0}.xg-progress-file .ten{flex:1;min-width:0;overflow-wrap:anywhere;color:#e9ddcf}" +
-      ".xg-progress-file .trang{white-space:nowrap;font-size:10.5px;color:#c9b8a5}" +
+      ".xg-progress-file{display:flex;flex-wrap:wrap;gap:2px 7px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05);align-items:flex-start}" +
+      ".xg-progress-file:last-child{border-bottom:0}.xg-progress-file .ten{flex:1 1 9ch;min-width:9ch;overflow-wrap:anywhere;color:#e9ddcf}" +
+      ".xg-progress-file .trang{flex:1 1 auto;min-width:0;max-width:100%;text-align:right;white-space:normal;" +
+      "overflow-wrap:anywhere;font-size:10.5px;color:#c9b8a5}" +
       ".xg-progress-file.dang .trang{color:#fbbf24}.xg-progress-file.xong .trang{color:#86efac}.xg-progress-file.loi .trang{color:#fca5a5}" +
       ".xg-progress-bot{display:none;margin:7px 10px 0;padding:7px 8px;border-radius:8px;background:rgba(56,38,25,.8);" +
       "border:1px solid rgba(235,189,112,.28);color:#fde68a;font-size:11px;line-height:1.4;overflow-wrap:anywhere}" +

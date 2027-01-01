@@ -4,7 +4,39 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2026-12-29` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH fd72949]`).
+> Cập nhật lần cuối: `2027-01-01` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH <hash>]`).
+
+## BÁO CÁO — Xoá 404 hết "hồi sinh" mục cũ + thêm **Lưu Ảnh Thạch** (album video riêng từng Tiểu nhị, 20 LT) (2027-01-01)
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH <hash>]` — CI **Kiểm thử <run> success (Engine 360/0, API 773/0)**, Pages **<run> success**, Tách nền **không chạy** (mọi commit có `[skip tach-nen]`).
+
+**Sếp báo (video 13:12):** xoá 22 mục `xtd_05_03_01..22.jpeg` → GitHub trả **404 cả 22** → hiện *"Không thấy repo hoặc token không được cấp quyền"*; tải lại trang **vẫn còn 22 mục**. Thanh tiến trình còn bóp tên file thành **1 chữ/dòng** (`x / t / d / _ / 0 / 5…`).
+
+**Gốc lỗi:** hàm xoá cũ `GET /contents/<file>` để lấy `sha`; file đã mất ⇒ **404 ném ra ngoài** ⇒ nhánh `catch` báo lỗi token và **bỏ luôn bước gỡ manifest**.
+
+**Việc 1 — vá 404 (đã đo):**
+- `xgXoaFileGitHub()` dùng chung: `GET`/`DELETE` **404 ⇒ "file đã không còn"**, vẫn **gỡ khỏi manifest**, tổng kết `Đã đồng bộ / gỡ N mục không còn trên GitHub.` — áp cho **Xuân Thu Đồ**, **album Tiểu nhị**, **Lưu Ảnh Thạch** (cả xoá lẻ lẫn hàng loạt).
+- Nút **🧹 Dọn mục thiếu** trong khung Xuân Thu Đồ: rà thư mục thật trên GitHub → ghi manifest **1 lần**; danh sách trả về không phải mảng thì **dừng** (thà không dọn còn hơn xoá nhầm).
+
+- `taq-xuan-thu-do.json`: gỡ **22 entry** trỏ tới file không tồn tại.
+- **Cứu 24 tranh sếp vừa úp:** `xtd_05_03_24..47.png` đã có trên GitHub nhưng manifest còn `[]` (tranh có trên đĩa mà game không thấy) → thêm lại **24 tên**; nay `mon_05_03` = **24 tranh**, tổng **112**, manifest ↔ đĩa **khớp 100 %**.
+- `docs/assets/xuong-gui.js`: `.xg-progress-file{flex-wrap:wrap}` · `.ten{min-width:9ch}` · `.trang{white-space:normal;overflow-wrap:anywhere;text-align:right}` ⇒ **tên file ≥ 9ch**, không bao giờ 1 chữ/dòng; câu 404 đổi thành *"GitHub trả 404 — không thấy tệp/đường dẫn này (tệp có thể đã bị xoá trước đó)…"*.
+
+**Việc 2 — Lưu Ảnh Thạch (mới, chỉ 4 món đặc biệt):**
+- Dữ liệu: `docs/assets/klo/taq-luu-anh-thach.json` (`{}`) + `docs/assets/klo/luu-anh-thach/` (nhận cả tên file nội bộ lẫn URL `.mp4/.webm`).
+- Game: nút **🎬 Xem Lưu Ảnh Thạch** dưới nút Xuân Thu Đồ — `0` clip → `(chưa có)` disabled · chưa mở → `-20 LT` · đã mở → `(Đã mở · 0 LT)` · thiếu tiền → `Không đủ linh thạch để mở Lưu Ảnh Thạch: cần 20 LT, đang có N LT.` (không mở, không trừ). Modal `#taqLatModal` (`z-index 9999`): `<video controls playsinline preload="metadata">` `object-fit: contain`, `‹ ›` + `1 / N` + `×`, dừng & gỡ `src` khi chuyển/đóng, đóng thì về đúng hộp xác nhận + đúng Tiểu nhị; **tắt nhạc nền quán** khi xem, bật lại khi đóng (`GainNode` sẵn có). Có lời mời riêng của từng cô.
+- Xưởng video: nút **🎬 N** trên từng ảnh Tiểu nhị (4 món đặc biệt, xếp **trên** 📜 N để không đè nhau trên thumbnail 44 px) → khung riêng từng cô: **úp nhiều video một lượt** (`lat_<base>_<NN>.<ext>`, gửi **nguyên byte**, cảnh báo `> 25 MB`, chặn `> 100 MB`), **ô dán URL trực tiếp**, lưới clip + tick + `✕` + **xoá hàng loạt** (manifest ghi **1 lần**, 404 êm như Việc 1), `confirm()` cảnh báo khi xoá Tiểu nhị đang có album (không tự xoá clip).
+
+**Test (chạy thật):**
+- Engine **360 đạt / 0 hỏng**; API **773 đạt / 0 hỏng** (thêm 8 bài: schema manifest, 20 LT/0 LT, nhạc nền, Xưởng có 🎬/URL/100 MB, JS Xưởng khớp generator, 404 → gỡ manifest, CSS XGProg, manifest Xuân Thu Đồ sạch).
+- Playwright mới `tools/kiem_taq_lat_playwright.py` — **390×844 + 1280×800**, **0 pageerror**: 4 món thường **không có nút** · lần đầu trừ **đúng 20 LT** · `#taqLatModal` `1/2` → `2/2` → đóng giữ đúng Tiểu nhị · mở lại **0 LT** · `0` clip không trừ · thiếu tiền (`5 LT`) bị chặn · Xưởng úp 2 video → `lat_05_03.mp4` + `lat_05_04.webm`, manifest **1 lần** · dán URL vào manifest · xoá hàng loạt có **1 clip 404** → gỡ manifest, **0 dòng đỏ**, tên file trong `XGProg` rộng **≥ 55 px** (không bóp dọc) · 🧹 dọn manifest báo *"Manifest đã khớp"*.
+- 5 bộ cũ vẫn xanh: `kiem_taq_goimon`, `kiem_taq_xtd`, `kiem_taq_giao_dien`, `kiem_xuong_tien_trinh`, `kiem_xuong_xu_ly_anh`.
+
+**Ảnh kiểm chứng:** `tai-lieu/kiem-chung-lat/` (10 ảnh, mỗi thứ 2 cỡ màn) — `game-hop-xac-nhan-*` (nút 🎬 20 LT trong hộp xác nhận), `game-lat-modal-*` (`1/3`), `game-lat-clip2-*`, `xuong-lat-khung-*` (khung quản lý clip), `xuong-lat-xoa-404-*` (thẻ tiến trình xanh, tên file 1 dòng).
+
+**Giữ nguyên:** 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `0da9863`, `50bc805` (lời mời chèo Xuân Thu Đồ), `fd72949` (`taqCfmCao`), `e10461a` (`taqXoaInboxCungTen`), `6cb4cbf` (`XGProg` 2 thanh `%`). Không xoá file nào, **không chạy `rembg`**, không sửa pixel ảnh.
+
+**Việc của sếp:** vào Xưởng video → món đặc biệt → bấm **🎬 N** trên Tiểu nhị → úp clip (hoặc dán URL) → game sẽ bán Lưu Ảnh Thạch **20 LT** cho cô đó.
+
 
 ## BÁO CÁO — Thanh Âm quán: 3 điểm giao diện sếp gửi lại — đo lại từng điểm + vá nốt chỗ cắt ngang cô bè (2026-12-29)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH fd72949]` — CI **[Kiểm thử 52998522296](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52998522296) success (Engine 360/0, API 763/0)**, Pages **[52998522339](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/52998522339) success**, Tách nền **không chạy** (message có `[skip tach-nen]`).
