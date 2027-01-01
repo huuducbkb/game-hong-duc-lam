@@ -4,7 +4,30 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2027-01-01` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 647439b]`).
+> Cập nhật lần cuối: `2027-01-01` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH <hash>]`).
+
+## BÁO CÁO — Ghi chú tỷ lệ trong Xưởng + **Xuân Thu Đồ & Lưu Ảnh Thạch chuyển sang CUỘN DỌC** (2027-01-01)
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH <hash>]` — CI **Kiểm thử <run> success (Engine 360/0, API 777/0)**, Pages **<run> success**, Tách nền **không chạy** (commit có `[skip tach-nen]`).
+
+**Việc 1 — dòng tỷ lệ khuyên dùng (đã có ảnh chụp):** thêm `.taq-ty-le` **ngay trên nút úp** trong cả 2 khung của Xưởng video:
+- 📜 Xuân Thu Đồ: `📐 Tỷ lệ đẹp: 2:3 (1024×1536) hoặc 3:4 (900×1200 / 1080×1440) · giữ nguyên ảnh gốc`
+- 🎬 Lưu Ảnh Thạch: `📐 Tỷ lệ đẹp: 9:16 (720×1280 / 1080×1920) hoặc 2:3 · .mp4 H.264 < 25 MB/clip (nặng hơn dán URL)`
+- Sửa ở **generator** `tools/xuong/build_xuong_video.py` rồi **sinh lại** `docs/xuong-video/index.html` ⇒ bot rebuild không làm mất. `display:block` (không `flex`) để chữ chảy 1 dòng, không chia cột.
+
+**Việc 2 — Xuân Thu Đồ cuộn DỌC:** `.taq-xtd-feed` → `flex-direction:column; overflow-y:auto; overflow-x:hidden; scroll-snap-type:y mandatory`; khung `flex:0 0 100%; height:100%; scroll-snap-align:center; scroll-snap-stop:always`; bỏ `‹ ›` hai bên, thay bằng **`▲` / `▼`** cạnh phải (`right:10px`, `bottom: safe+104px / safe+56px` — dưới hàng HUD, trên đáy, **không che mặt nhân vật**); `feed.scrollTo({top: i*clientHeight, behavior:'smooth'})`; bộ đếm `1 / N` = `Math.round(scrollTop / clientHeight)` cập nhật cả khi **lướt dọc bằng tay** (rAF, không giật); phím `↑ ↓` (giữ `← →`). Đóng modal vẫn về đúng `#taqCfmBox` + đúng Tiểu nhị.
+
+**Việc 3 — Lưu Ảnh Thạch cuộn DỌC:** thay `<video>` đơn bằng `#taqLatFeed` gồm **N khung** `.taq-lat-slide`, mỗi khung 1 `<video controls playsinline preload="metadata">` `object-fit:contain`; sang khung khác ⇒ `taqLatDungClipKhac(i)` **pause mọi clip còn lại** (không bao giờ chồng tiếng); bộ đếm `1/N` theo khung giữa màn hình; nút **`▲`/`▼`** (`bottom: safe+128px / safe+78px`) nằm **trên** thanh điều khiển `<video>`; đóng `×` ⇒ pause hết + `removeAttribute('src')` + `load()` + `innerHTML=''`, bật lại nhạc nền quán qua `GainNode`, về đúng `#taqCfmBox` + đúng Tiểu nhị.
+
+**Test (chạy thật):**
+- Engine **360 đạt / 0 hỏng**; API **777 đạt / 0 hỏng** (thêm 3 bài: cuộn dọc Xuân Thu Đồ + nút ▲▼; cuộn dọc Lưu Ảnh Thạch + tự pause; 2 dòng tỷ lệ khớp **cả** generator **và** trang dựng sẵn). Đã sửa assert cũ còn kiểm `scroll-snap-type: x` / `‹ ›`.
+- Playwright **390×844 + 1280×800, 0 pageerror**:
+  - `kiem_taq_xtd_playwright.py`: 3 khung xếp **dọc** (`top` tăng dần), `flexDirection=column`, `overflowY=auto`, `overflowX=hidden`, **không tràn ngang** (`scrollWidth-clientWidth ≤ 1`), nút đúng `▲ ▼` **cạnh phải** và **không đè nhau**, `1/3 → 2/3 → 3/3` bằng nút **và** bằng lướt tay, đóng giữ đúng Tiểu nhị, xem lại **0 LT**.
+  - `kiem_taq_lat_playwright.py`: 2 khung clip dọc, mỗi khung có `controls`+`playsinline`, `1/2 ↔ 2/2`, **`paused[0]=true`** sau khi sang clip 2 (clip cũ tự dừng), đóng gỡ **hết** video, 20 LT lần đầu / **0 LT** lần sau.
+  - 5 bộ cũ vẫn xanh (`kiem_taq_goimon`, `kiem_taq_giao_dien`, `kiem_xuong_tien_trinh`, `kiem_xuong_xu_ly_anh`, + `chup_lat_playwright`).
+
+**Ảnh kiểm chứng** (`tai-lieu/kiem-chung-lat/`, mỗi thứ 2 cỡ màn): `game-xtd-cuon-doc-1-*` (khung 1/3, `▲` mờ), `game-xtd-cuon-doc-3-*` (khung 3/3, `▼` mờ), `game-lat-modal-*` (khung clip dọc `1/3`, `▲▼` trên thanh điều khiển), `xuong-ty-le-anh-*`, `xuong-ty-le-video-*` (2 dòng tỷ lệ).
+
+**Giữ nguyên:** 6 đường dẫn bảo vệ, `KLO_TEST_WALLET = true`, `647439b` (`xgXoaFileGitHub` 404 êm · Lưu Ảnh Thạch `20 LT`/`0 LT` · Xuân Thu Đồ `10 LT`/`0 LT`), `50bc805`, `fd72949` (`taqCfmCao`), `0da9863` (A→A), `6cb4cbf` (`XGProg` 2 thanh `%`). Không xoá file nào, **không chạy `rembg`**, không sửa pixel ảnh.
 
 ## BÁO CÁO — Xoá 404 hết "hồi sinh" mục cũ + thêm **Lưu Ảnh Thạch** (album video riêng từng Tiểu nhị, 20 LT) (2027-01-01)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 647439b]` — CI **[Kiểm thử 53103467897](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53103467897) success (Engine 360/0, API 774/0)**, Pages **[53103467924](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53103467924) success**, Tách nền **không chạy** (mọi commit có `[skip tach-nen]`).

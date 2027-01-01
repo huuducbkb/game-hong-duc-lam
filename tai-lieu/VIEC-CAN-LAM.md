@@ -2,7 +2,15 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2027-01-01** (xoá 404 hết hồi sinh mục cũ + Lưu Ảnh Thạch — album video riêng từng Tiểu nhị, 20 LT)
+> Cập nhật lần cuối: **2027-01-01** (ghi chú tỷ lệ trong Xưởng + Xuân Thu Đồ & Lưu Ảnh Thạch chuyển sang CUỘN DỌC)
+
+## ✅ XONG 2027-01-01 — Ghi chú tỷ lệ trong Xưởng + Xuân Thu Đồ & Lưu Ảnh Thạch cuộn DỌC
+- [x] **Ghi chú tỷ lệ (Xưởng video, cả `docs/xuong-video/index.html` lẫn `tools/xuong/build_xuong_video.py`):** khung 📜 Xuân Thu Đồ có `📐 Tỷ lệ đẹp: 2:3 (1024×1536) hoặc 3:4 (900×1200 / 1080×1440) · giữ nguyên ảnh gốc`; khung 🎬 Lưu Ảnh Thạch có `📐 Tỷ lệ đẹp: 9:16 (720×1280 / 1080×1920) hoặc 2:3 · .mp4 H.264 < 25 MB/clip (nặng hơn dán URL)` — **ngay trên nút úp**, CSS `.taq-ty-le` `display:block` nên chữ chảy 1 dòng.
+- [x] **Xuân Thu Đồ cuộn dọc:** `.taq-xtd-feed` `flex-direction:column; overflow-y:auto; overflow-x:hidden; scroll-snap-type:y mandatory`; mỗi khung `flex:0 0 100%; height:100%; scroll-snap-align:center; scroll-snap-stop:always`; nút **`▲`/`▼`** cạnh phải (`bottom: safe+104 / safe+56`), bộ đếm `1/N` theo `Math.round(scrollTop / clientHeight)` (cả khi lướt tay), phím `↑ ↓`.
+- [x] **Lưu Ảnh Thạch cuộn dọc:** `#taqLatFeed` gồm N khung `.taq-lat-slide`, mỗi khung 1 `<video controls playsinline preload="metadata">`; sang clip khác **tự pause** clip cũ (`taqLatDungClipKhac`); nút `▲ ▼` nằm **trên** thanh điều khiển video; đóng `×` → pause + gỡ `src` + `innerHTML=''`, bật lại nhạc nền quán, về đúng `#taqCfmBox` + đúng Tiểu nhị.
+- [x] **Test:** Engine **360/0**, API **777/0**, Playwright `kiem_taq_xtd_playwright.py` + `kiem_taq_lat_playwright.py` (390×844 + 1280×800) xanh, 5 bộ cũ vẫn xanh, **0 pageerror**. Lệnh kiểm: `python3 tools/kiem_taq_xtd_playwright.py && python3 tools/kiem_taq_lat_playwright.py`.
+- [x] Ảnh kiểm chứng: `tai-lieu/kiem-chung-lat/` → `game-xtd-cuon-doc-{1,3}-*`, `game-lat-modal-*`, `xuong-ty-le-{anh,video}-*`.
+- [ ] Sếp úp tranh theo tỷ lệ **2:3 / 3:4** và clip **9:16 / 2:3** cho đẹp (Xưởng đã ghi sẵn tỷ lệ ngay trên nút úp).
 
 ## ✅ XONG 2027-01-01 — Xoá 404 hết "hồi sinh" mục cũ + thêm Lưu Ảnh Thạch (album video, 20 LT)
 - [x] **404 êm:** `xgXoaFileGitHub()` — `GET`/`DELETE` 404 ⇒ coi là *file đã không còn*, **vẫn gỡ khỏi manifest**, tổng kết `Đã đồng bộ / gỡ N mục không còn trên GitHub.`; áp cho Xuân Thu Đồ, album Tiểu nhị, Lưu Ảnh Thạch (lẻ + hàng loạt).

@@ -3324,7 +3324,16 @@ check("Xuân Thu Đồ: chỉ 4 món đặc biệt có nút, 10 LT lần đầu 
           "📜 Xem Xuân Thu Đồ (-", "📜 Xuân Thu Đồ (chưa có)", "Đã mở · 0 LT",
           "const TAQ_XTD_GIA = 10;", "!mon.dacBiet", "taq-xuan-thu-do.json",
           "taq_xtd_mo", "taqXtdDaMo", "Không đủ linh thạch để mở Xuân Thu Đồ",
-          "scroll-snap-type: x mandatory")))
+          "overflow-y: auto; overflow-x: hidden; scroll-snap-type: y mandatory",
+          "flex-direction: column")))
+check("Xuân Thu Đồ: trình xem cuộn DỌC (không còn cuộn ngang), nút ▲ ▼ cạnh phải",
+      ("scroll-snap-type: x mandatory" not in _pg_klo
+       and "scrollLeft" not in _pg_klo
+       and 'aria-label="Tranh trước">▲</button>' in _pg_klo
+       and 'aria-label="Tranh sau">▼</button>' in _pg_klo
+       and ".taq-xtd-truoc { bottom: calc(env(safe-area-inset-bottom, 0px) + 104px); }" in _pg_klo
+       and "feed.scrollTo({ top: i * feed.clientHeight, behavior: \"smooth\" })" in _pg_klo
+       and "Math.round(feed.scrollTop / Math.max(1, feed.clientHeight))" in _pg_klo), True)
 check("Xuân Thu Đồ: Xưởng úp/xoá tranh gốc theo từng tiểu nhị, không qua rembg",
       (True, True, True, True),
       (all(x in _x_video for x in (
@@ -3357,11 +3366,31 @@ check("Lưu Ảnh Thạch: schema {tên tiểu nhị: [tên file .mp4/.webm ho�
 check("Lưu Ảnh Thạch: chỉ 4 món đặc biệt có nút, 20 LT lần đầu / 0 LT xem lại",
       True,
       all(x in _pg_klo for x in (
-          "taqLatBtn", "taqBamLat", "taqLatModal", "taqLatVideo", "taqPhimLat",
+          "taqLatBtn", "taqBamLat", "taqLatModal", "taqLatFeed", "taqPhimLat",
+          "taq-lat-slide", "taqCapNhatDemLat", "taqLatDungClipKhac",
           "🎬 Xem Lưu Ảnh Thạch (-", "🎬 Lưu Ảnh Thạch (chưa có)", "Đã mở · 0 LT",
           "const TAQ_LAT_GIA = 20;", "!mon.dacBiet", "taq-luu-anh-thach.json",
           "taq_lat_mo", "taqLatDaMo", "Không đủ linh thạch để mở Lưu Ảnh Thạch",
           "object-fit: contain", "playsinline")))
+check("Lưu Ảnh Thạch: trình phát cuộn DỌC, clip cũ tự pause, nút ▲ ▼ cạnh phải",
+      True,
+      all(x in _pg_klo for x in (
+          ".taq-lat-feed", "taq-lat-slide", "scroll-snap-align: center; scroll-snap-stop: always",
+          'aria-label="Clip trước">▲</button>', 'aria-label="Clip sau">▼</button>',
+          "function taqLatDungClipKhac", "function taqCapNhatDemLat",
+          "feed.scrollTo({ top: i * feed.clientHeight, behavior: \"smooth\" })",
+          ".taq-lat-truoc { bottom: calc(env(safe-area-inset-bottom, 0px) + 128px); }",
+          "controls' +\n    ' playsinline preload=\"metadata\"")))
+check("Lưu Ảnh Thạch: đóng modal dừng + gỡ hết video, bật lại nhạc nền quán",
+      ("if (feed) feed.innerHTML = \"\";" in _pg_klo
+       and "v.removeAttribute(\"src\");" in _pg_klo
+       and "taqAmNenFadeInNeuRanh();\n  taqCapNhatNutLat();" in _pg_klo), True)
+check("Xưởng: 2 dòng ghi chú tỷ lệ ngay trên nút úp (ảnh 2:3/3:4 · video 9:16/2:3)",
+      True,
+      all(x in _x_video and x in _gen_video for x in (
+          "📐 Tỷ lệ đẹp: <b>2:3</b> (1024×1536) hoặc <b>3:4</b> (900×1200 / 1080×1440) · giữ nguyên ảnh gốc",
+          "📐 Tỷ lệ đẹp: <b>9:16</b> (720×1280 / 1080×1920) hoặc <b>2:3</b> · .mp4 H.264 &lt; 25 MB/clip",
+          "data-taq-xtd-tyle", "data-taq-lat-tyle", "class=\"taq-ty-le\"")))
 check("Lưu Ảnh Thạch: nhạc nền quán tắt khi xem video, bật lại khi đóng",
       ("kloAmNenFadeOut(600)" in _pg_klo
        and 'document.getElementById("taqLatModal")' in _pg_klo

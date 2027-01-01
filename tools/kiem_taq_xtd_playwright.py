@@ -80,11 +80,49 @@ def kiem_nut_va_gallery(page, rong, cao):
     assert page.locator("#taqXtdDem").inner_text().strip() == "1 / 3", page.locator("#taqXtdDem").inner_text()
     src_truoc = page.locator("#taqNpcImgCfm").get_attribute("src")
 
-    # 3. Lướt sang tranh 2 rồi đóng: về đúng hộp xác nhận, đúng tiểu nhị, giá 0 LT.
+    # 2b. CUỘN DỌC: 3 khung tranh xếp dọc, không tràn ngang, nút ▲ ▼ nằm cạnh phải.
+    do = page.evaluate("""() => {
+      const f = document.getElementById('taqXtdFeed');
+      const cs = getComputedStyle(f);
+      const slides = Array.from(f.querySelectorAll('.taq-xtd-slide'));
+      const truoc = document.getElementById('taqXtdTruoc');
+      const sau = document.getElementById('taqXtdSau');
+      const r = f.getBoundingClientRect(), rt = truoc.getBoundingClientRect(), rs = sau.getBoundingClientRect();
+      return {snapY: cs.scrollSnapType, snapX: cs.scrollSnapAxis || '',
+              huong: cs.flexDirection, overflowY: cs.overflowY, overflowX: cs.overflowX,
+              so: slides.length,
+              chongNhau: slides.map(s => s.getBoundingClientRect().top),
+              tranNgang: f.scrollWidth - f.clientWidth,
+              glyph: [truoc.textContent.trim(), sau.textContent.trim()],
+              truocPhai: rt.right > r.right - 60 && rt.left > r.left + r.width / 2,
+              sauPhai: rs.right > r.right - 60 && rs.left > r.left + r.width / 2,
+              khongDeNhau: rt.bottom <= rs.top + 0.5 || rs.bottom <= rt.top + 0.5};
+    }""")
+    assert "y mandatory" in do["snapY"] and "x" not in do["snapY"], ("phải cuộn dọc", do)
+    assert do["huong"] == "column" and do["overflowY"] == "auto" and do["overflowX"] == "hidden", do
+    assert do["so"] == 3, do
+    assert do["chongNhau"] == sorted(do["chongNhau"]), ("khung tranh phải xếp dọc", do["chongNhau"])
+    assert do["tranNgang"] <= 1, ("không được tràn ngang", do)
+    assert do["glyph"] == ["▲", "▼"], ("nút phải là ▲ ▼", do["glyph"])
+    assert do["truocPhai"] and do["sauPhai"] and do["khongDeNhau"], ("nút phải gọn cạnh phải, không đè nhau", do)
+
+    # 3. Lướt xuống tranh 2 rồi đóng: về đúng hộp xác nhận, đúng tiểu nhị, giá 0 LT.
     page.locator("#taqXtdSau").click()
-    page.wait_for_timeout(500)
+    page.wait_for_timeout(700)
     assert page.locator("#taqXtdDem").inner_text().strip() == "2 / 3", page.locator("#taqXtdDem").inner_text()
+    cuon = page.evaluate("() => { const f = document.getElementById('taqXtdFeed');"
+                         " return Math.round(f.scrollTop / f.clientHeight); }")
+    assert cuon == 1, ("phải cuộn xuống đúng khung 2", cuon)
+    # Lướt tay (không bấm nút) cũng phải cập nhật bộ đếm.
+    page.evaluate("() => { const f = document.getElementById('taqXtdFeed');"
+                  " f.scrollTo({top: f.clientHeight * 2}); }")
+    page.wait_for_timeout(600)
+    assert page.locator("#taqXtdDem").inner_text().strip() == "3 / 3", (
+        "lướt dọc bằng tay phải cập nhật bộ đếm", page.locator("#taqXtdDem").inner_text())
     page.locator("#taqXtdTruoc").click()
+    page.wait_for_timeout(700)
+    assert page.locator("#taqXtdDem").inner_text().strip() == "2 / 3"
+    page.evaluate("() => { document.getElementById('taqXtdFeed').scrollTo({top: 0}); }")
     page.wait_for_timeout(500)
     assert page.locator("#taqXtdDem").inner_text().strip() == "1 / 3"
     page.locator("#taqXtdDong").click()
@@ -146,6 +184,7 @@ def chay_viewport(browser, rong, cao):
     kiem_nut_va_gallery(page, rong, cao)
     assert not loi, loi
     print(f"  ✓ game {rong}×{cao}: 4 món thường không có nút · 10 LT lần đầu · 0 LT lần 2 · "
+          "cuộn dọc 1/3→2/3→3/3 + lướt tay · nút ▲▼ cạnh phải, không tràn ngang · "
           "album trống không trừ · thiếu tiền báo lỗi · 0 pageerror")
     page.close()
 

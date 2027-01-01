@@ -296,6 +296,7 @@ def _taq_xtd_html(key: str) -> str:
         <label><input type="checkbox" data-taq-xtd-net checked> ✨ Làm nét</label>
         <label>dải đáy <input type="number" min="0" max="25" step="1" value="0" data-taq-xtd-dai>%</label>
       </div>
+      <div class="taq-ty-le" data-taq-xtd-tyle>📐 Tỷ lệ đẹp: <b>2:3</b> (1024×1536) hoặc <b>3:4</b> (900×1200 / 1080×1440) · giữ nguyên ảnh gốc</div>
       <label class="taq-xtd-up">📜 Úp nhiều tranh
         <input type="file" multiple accept="image/*,.png,.jpg,.jpeg,.webp" data-taq-xtd-input></label>
       <div class="taq-xtd-thumbs" data-taq-xtd-thumbs></div>
@@ -312,6 +313,7 @@ def _taq_lat_html(key: str) -> str:
       <div class="taq-xtd-note"><b>Lưu Ảnh Thạch</b> — album video riêng của tiểu nhị này, bán trong game
         với giá <b>20 LT</b> (mở 1 lần, xem lại 0 LT). Video đưa lên <b>nguyên byte</b>, không nén lại:
         <code>docs/assets/klo/luu-anh-thach/</code>. Clip nặng quá 100 MB thì dán URL trực tiếp.</div>
+      <div class="taq-ty-le" data-taq-lat-tyle>📐 Tỷ lệ đẹp: <b>9:16</b> (720×1280 / 1080×1920) hoặc <b>2:3</b> · .mp4 H.264 &lt; 25 MB/clip (nặng hơn dán URL)</div>
       <label class="taq-xtd-up">🎬 Úp nhiều video (.mp4/.webm/.mov)
         <input type="file" multiple accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" data-taq-lat-input></label>
       <div class="taq-xtd-loc" data-taq-lat-url-hop>
@@ -616,6 +618,10 @@ th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;
 .taq-xtd-note code{color:#ffd98a}
 .taq-xtd-up{display:inline-flex;align-items:center;gap:5px;border:1px dashed #7c4a1a;background:rgba(60,26,8,.5);color:#ffd98a;border-radius:8px;padding:5px 9px;font-size:10.5px;cursor:pointer;margin-bottom:6px}
 .taq-xtd-up input{display:none}
+.taq-ty-le{display:block;font-size:10px;line-height:1.5;
+  color:#ffe6a8;background:rgba(70,52,10,.42);border:1px solid #6b5320;border-left:3px solid #d8a63c;
+  border-radius:7px;padding:5px 7px;margin:0 0 6px}
+.taq-ty-le b{color:#fff2c4}
 .taq-xtd-loc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 7px;font-size:10.5px;color:#b9a8b7}
 .taq-xtd-loc label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
 .taq-xtd-loc input[type=checkbox]{width:13px;height:13px;accent-color:#c2843a;cursor:pointer}

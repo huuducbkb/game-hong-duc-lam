@@ -96,25 +96,60 @@ def kiem_game(page, rong, cao):
     assert so_vi() == 9980, ("phải trừ đúng 20 LT", so_vi())
     assert not page.locator("#taqLatModal").evaluate("e=>e.classList.contains('hidden')")
     assert page.locator("#taqLatDem").inner_text().strip() == "1 / 2", page.locator("#taqLatDem").inner_text()
-    src1 = page.locator("#taqLatVideo").get_attribute("src") or ""
-    assert "luu-anh-thach/lat_05_01.mp4" in src1, src1
+    # 2b. CUỘN DỌC: 2 khung clip xếp dọc, không tràn ngang, nút ▲ ▼ cạnh phải.
+    do = page.evaluate("""() => {
+      const f = document.getElementById('taqLatFeed');
+      const cs = getComputedStyle(f);
+      const slides = Array.from(f.querySelectorAll('.taq-lat-slide'));
+      const vids = slides.map(s => s.querySelector('video'));
+      const truoc = document.getElementById('taqLatTruoc');
+      const sau = document.getElementById('taqLatSau');
+      const r = f.getBoundingClientRect(), rt = truoc.getBoundingClientRect(), rs = sau.getBoundingClientRect();
+      return {snapY: cs.scrollSnapType, huong: cs.flexDirection,
+              overflowY: cs.overflowY, overflowX: cs.overflowX, so: slides.length,
+              top: slides.map(s => s.getBoundingClientRect().top),
+              src: vids.map(v => v ? (v.getAttribute('src') || '') : ''),
+              co_controls: vids.every(v => !!v && v.hasAttribute('controls') && v.hasAttribute('playsinline')),
+              tranNgang: f.scrollWidth - f.clientWidth,
+              glyph: [truoc.textContent.trim(), sau.textContent.trim()],
+              truocPhai: rt.right > r.right - 60 && rt.left > r.left + r.width / 2,
+              sauPhai: rs.right > r.right - 60 && rs.left > r.left + r.width / 2,
+              khongDeNhau: rt.bottom <= rs.top + 0.5 || rs.bottom <= rt.top + 0.5};
+    }""")
+    assert "y mandatory" in do["snapY"] and "x" not in do["snapY"], ("phải cuộn dọc", do)
+    assert do["huong"] == "column" and do["overflowY"] == "auto" and do["overflowX"] == "hidden", do
+    assert do["so"] == 2 and do["co_controls"], do
+    assert do["top"] == sorted(do["top"]), ("khung clip phải xếp dọc", do["top"])
+    assert "luu-anh-thach/lat_05_01.mp4" in do["src"][0], do["src"]
+    assert do["tranNgang"] <= 1, ("không được tràn ngang", do)
+    assert do["glyph"] == ["▲", "▼"], ("nút phải là ▲ ▼", do["glyph"])
+    assert do["truocPhai"] and do["sauPhai"] and do["khongDeNhau"], ("nút phải gọn cạnh phải", do)
     src_truoc = page.locator("#taqNpcImgCfm").get_attribute("src")
 
-    # 3. Chuyển clip 2 → đóng: về đúng hộp xác nhận, đúng tiểu nhị, giá 0 LT.
-    page.locator("#taqLatSau").click()
-    page.wait_for_timeout(400)
-    assert page.locator("#taqLatDem").inner_text().strip() == "2 / 2"
-    assert "lat_05_02.webm" in (page.locator("#taqLatVideo").get_attribute("src") or "")
-    page.locator("#taqLatTruoc").click()
+    # 3. Cuộn xuống clip 2 (clip cũ tự pause) → đóng: về đúng hộp xác nhận, đúng tiểu nhị, 0 LT.
+    page.evaluate("""() => { const v = document.querySelectorAll('#taqLatFeed video')[0];
+                             v.muted = true; v.play().catch(() => {}); }""")
     page.wait_for_timeout(300)
-    assert page.locator("#taqLatDem").inner_text().strip() == "1 / 2"
+    page.locator("#taqLatSau").click()
+    page.wait_for_timeout(800)
+    assert page.locator("#taqLatDem").inner_text().strip() == "2 / 2", page.locator("#taqLatDem").inner_text()
+    cuon = page.evaluate("() => { const f = document.getElementById('taqLatFeed');"
+                         " return Math.round(f.scrollTop / f.clientHeight); }")
+    assert cuon == 1, ("phải cuộn xuống đúng clip 2", cuon)
+    tt = page.evaluate("() => Array.from(document.querySelectorAll('#taqLatFeed video')).map(v => v.paused)")
+    assert tt[0] is True and tt[1] is True, ("clip cũ phải tự pause, clip mới chưa bật", tt)
+    # Lướt tay cũng cập nhật bộ đếm.
+    page.evaluate("() => { const f = document.getElementById('taqLatFeed'); f.scrollTo({top: 0}); }")
+    page.wait_for_timeout(600)
+    assert page.locator("#taqLatDem").inner_text().strip() == "1 / 2", (
+        "lướt dọc bằng tay phải cập nhật bộ đếm", page.locator("#taqLatDem").inner_text())
     page.locator("#taqLatDong").click()
     page.wait_for_timeout(300)
     assert page.locator("#taqLatModal").evaluate("e=>e.classList.contains('hidden')")
     assert page.locator("#taqCfmBox").evaluate("e=>e.classList.contains('show')")
     assert page.locator("#taqNpcImgCfm").get_attribute("src") == src_truoc, "đóng phải giữ đúng tiểu nhị"
     assert "Đã mở · 0 LT" in page.locator("#taqLatBtn").inner_text(), page.locator("#taqLatBtn").inner_text()
-    assert not (page.locator("#taqLatVideo").get_attribute("src") or ""), "đóng phải dừng và gỡ video"
+    assert page.locator("#taqLatFeed video").count() == 0, "đóng phải dừng và gỡ hết video"
 
     # 4. Mở lại: 0 LT.
     page.locator("#taqLatBtn").click()
@@ -172,6 +207,7 @@ def chay_viewport(browser, rong, cao):
     kiem_game(page, rong, cao)
     assert not loi, loi
     print(f"  ✓ game {rong}×{cao}: 4 món thường không nút · 20 LT lần đầu · 0 LT lần 2 · "
+          "cuộn dọc 1/2↔2/2 + clip cũ tự pause + nút ▲▼ cạnh phải · "
           "0 clip không trừ · thiếu tiền chặn · 0 pageerror")
     page.close()
 

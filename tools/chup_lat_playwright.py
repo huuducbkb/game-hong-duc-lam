@@ -5,6 +5,8 @@
   · game-lat-*: hộp xác nhận có nút 🎬 (20 LT) + trình phát video 1/2
   · xuong-lat-*: khung quản lý clip theo tiểu nhị (lưới video + ô dán URL)
   · xgprog-*: dòng tiến trình khi GitHub trả 404 — tên file không bị bóp dọc
+  · game-xtd-cuon-doc-*: Xuân Thu Đồ cuộn DỌC (khung 1 và khung 3) + nút ▲ ▼ cạnh phải
+  · xuong-ty-le-*: 2 dòng ghi chú tỷ lệ trong khung úp ảnh / úp video
 """
 import base64
 import json
@@ -69,6 +71,68 @@ def chup_game(browser, rong, cao):
     page.close()
 
 
+XTD_JSON = {"klo_npc_taq_mon_05.png": ["xtd_05_01.webp", "xtd_05_02.webp", "xtd_05_03.webp"]}
+
+
+def chup_xtd(browser, rong, cao):
+    page = browser.new_context(viewport={"width": rong, "height": cao}).new_page()
+    page.route(f"http://127.0.0.1:{PORT}/docs/assets/klo/taq-xuan-thu-do.json*", lambda r: r.fulfill(
+        status=200, content_type="application/json", body=json.dumps(XTD_JSON)))
+    page.route(f"http://127.0.0.1:{PORT}/docs/assets/klo/taq-luu-anh-thach.json*", lambda r: r.fulfill(
+        status=200, content_type="application/json", body="{}"))
+    mo_trang(page, "docs/game/play.html")
+    page.evaluate("st=Engine.trang_thai_moi('Test','kẻ vô danh','mon_phai'); st.chuong=2; st.linh_thach=99999; ptAnMo();")
+    page.wait_for_timeout(900)
+    page.locator('button:has-text("Gọi món")').first.click()
+    page.wait_for_timeout(250)
+    page.evaluate("taqMoXacNhan(TAQ_MON[4], '../assets/klo/klo_npc_taq_mon_05.png')")
+    page.wait_for_function("() => document.getElementById('taqXtdBtn').textContent.indexOf('10 LT') >= 0",
+                           timeout=5000)
+    page.wait_for_timeout(300)
+    page.locator("#taqXtdBtn").click()
+    page.wait_for_timeout(700)
+    chup(page, f"game-xtd-cuon-doc-1-{rong}x{cao}")
+    page.locator("#taqXtdSau").click()
+    page.wait_for_timeout(700)
+    page.locator("#taqXtdSau").click()
+    page.wait_for_timeout(800)
+    chup(page, f"game-xtd-cuon-doc-3-{rong}x{cao}")
+    page.close()
+
+
+def chup_ty_le(browser, rong, cao):
+    page = browser.new_context(viewport={"width": rong, "height": cao}).new_page()
+    page.add_init_script("localStorage.setItem('hdttl_gh_token','token-gia-de-test')")
+    page.route("https://api.github.com/**", lambda r: r.fulfill(
+        status=200, content_type="application/json", body='{"sha":"fake"}'))
+    page.route(f"http://127.0.0.1:{PORT}/docs/assets/klo/taq-mon-anh.json*", lambda r: r.fulfill(
+        status=200, content_type="application/json",
+        body=json.dumps({"goi_ngo_sen": ["klo_npc_taq_mon_05.png"]})))
+    page.route(f"http://127.0.0.1:{PORT}/docs/assets/klo/klo_npc_taq_mon_*", lambda r: r.fulfill(
+        status=200, content_type="image/png", body=PNG_1PX))
+    page.route(f"http://127.0.0.1:{PORT}/docs/assets/klo/taq-luu-anh-thach.json*", lambda r: r.fulfill(
+        status=200, content_type="application/json", body=json.dumps(LAT_JSON)))
+    page.route(f"http://127.0.0.1:{PORT}/docs/assets/klo/taq-xuan-thu-do.json*", lambda r: r.fulfill(
+        status=200, content_type="application/json", body="{}"))
+    mo_trang(page, "docs/xuong-video/index.html")
+    page.wait_for_timeout(1100)
+    page.locator('#phan-goi-mon [data-taq-album="goi_ngo_sen"] '
+                 '[data-taq-lat-ten="klo_npc_taq_mon_05.png"].taq-album-lat').click()
+    page.wait_for_timeout(500)
+    hop = page.locator('#phan-goi-mon [data-taq-lat="goi_ngo_sen"]')
+    hop.locator("[data-taq-lat-tyle]").scroll_into_view_if_needed()
+    page.wait_for_timeout(400)
+    chup(page, f"xuong-ty-le-video-{rong}x{cao}")
+    page.locator('#phan-goi-mon [data-taq-album="goi_ngo_sen"] '
+                 '[data-taq-xtd-ten="klo_npc_taq_mon_05.png"].taq-album-xtd').click()
+    page.wait_for_timeout(500)
+    hopx = page.locator('#phan-goi-mon [data-taq-xtd="goi_ngo_sen"]')
+    hopx.locator("[data-taq-xtd-tyle]").scroll_into_view_if_needed()
+    page.wait_for_timeout(400)
+    chup(page, f"xuong-ty-le-anh-{rong}x{cao}")
+    page.close()
+
+
 def chup_xuong(browser, rong, cao):
     page = browser.new_context(viewport={"width": rong, "height": cao}).new_page()
     page.add_init_script("localStorage.setItem('hdttl_gh_token','token-gia-de-test')")
@@ -129,6 +193,8 @@ if __name__ == "__main__":
                                         args=["--no-sandbox"])
             for rong, cao in ((390, 844), (1280, 800)):
                 chup_game(browser, rong, cao)
+                chup_xtd(browser, rong, cao)
+                chup_ty_le(browser, rong, cao)
                 chup_xuong(browser, rong, cao)
             browser.close()
         print("OK: ảnh kiểm chứng Lưu Ảnh Thạch + 404 ở", os.path.relpath(RA, ROOT))

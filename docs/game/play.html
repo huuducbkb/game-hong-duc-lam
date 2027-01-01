@@ -722,22 +722,32 @@ body{
   background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
   color: #e0f2fe; font-size: 12px; font-weight: 700;
 }
-.taq-lat-stage {
+.taq-lat-feed {
   position: relative; flex: 1 1 auto; min-height: 0; display: flex;
-  align-items: center; justify-content: center; background: #000;
+  flex-direction: column;
+  overflow-y: auto; overflow-x: hidden; scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
+  scrollbar-width: none; background: #000;
 }
-.taq-lat-video {
+.taq-lat-feed::-webkit-scrollbar { display: none; }
+.taq-lat-slide {
+  flex: 0 0 100%; width: 100%; height: 100%; min-height: 100%;
+  scroll-snap-align: center; scroll-snap-stop: always;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; background: #000;
+}
+.taq-lat-slide video, .taq-lat-video {
   width: 100%; height: 100%; object-fit: contain; background: #000;
 }
 .taq-lat-nav {
-  position: absolute; top: 50%; transform: translateY(-50%);
+  position: absolute; right: 10px; z-index: 3;
   width: 42px; height: 42px; border-radius: 999px; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   background: rgba(8, 20, 30, 0.66); border: 1px solid rgba(125, 211, 252, 0.38);
-  color: #bae6fd; font-size: 20px; line-height: 1;
+  color: #bae6fd; font-size: 18px; line-height: 1;
 }
-.taq-lat-truoc { left: 8px; }
-.taq-lat-sau { right: 8px; }
+.taq-lat-truoc { bottom: calc(env(safe-area-inset-bottom, 0px) + 128px); }
+.taq-lat-sau { bottom: calc(env(safe-area-inset-bottom, 0px) + 78px); }
 .taq-lat-nav[disabled] { opacity: 0.3; cursor: default; }
 .taq-xtd-modal {
   position: fixed; inset: 0; z-index: 9998; width: 100vw; height: 100dvh;
@@ -764,8 +774,9 @@ body{
 }
 .taq-xtd-feed {
   position: relative; flex: 1 1 auto; min-height: 0; display: flex;
-  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+  flex-direction: column;
+  overflow-y: auto; overflow-x: hidden; scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
   scrollbar-width: none; background: #050405;
 }
 .taq-xtd-feed::-webkit-scrollbar { display: none; }
@@ -781,14 +792,14 @@ body{
 }
 .taq-xtd-slide.phong img { transform: scale(1.6); }
 .taq-xtd-nav {
-  position: absolute; top: 50%; transform: translateY(-50%);
+  position: absolute; right: 10px; z-index: 3;
   width: 40px; height: 40px; border-radius: 999px; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   background: rgba(20, 14, 12, 0.62); border: 1px solid rgba(235, 189, 112, 0.35);
-  color: #fde68a; font-size: 20px; line-height: 1;
+  color: #fde68a; font-size: 18px; line-height: 1;
 }
-.taq-xtd-truoc { left: 8px; }
-.taq-xtd-sau { right: 8px; }
+.taq-xtd-truoc { bottom: calc(env(safe-area-inset-bottom, 0px) + 104px); }
+.taq-xtd-sau { bottom: calc(env(safe-area-inset-bottom, 0px) + 56px); }
 .taq-xtd-nav[disabled] { opacity: 0.3; cursor: default; }
 
 /* ===== Gọi món: modal vuốt dọc kiểu TikTok ===== */
@@ -2362,9 +2373,9 @@ body.taq-vid-open { overflow: hidden; }
       </div>
       <div class="taq-xtd-feed" id="taqXtdFeed"></div>
       <button class="taq-xtd-nav taq-xtd-truoc" id="taqXtdTruoc" type="button"
-              aria-label="Tranh trước">‹</button>
+              aria-label="Tranh trước">▲</button>
       <button class="taq-xtd-nav taq-xtd-sau" id="taqXtdSau" type="button"
-              aria-label="Tranh sau">›</button>
+              aria-label="Tranh sau">▼</button>
     </div>
     <div class="taq-lat-modal hidden" id="taqLatModal" role="dialog" aria-modal="true"
          aria-label="Lưu Ảnh Thạch">
@@ -2375,13 +2386,11 @@ body.taq-vid-open { overflow: hidden; }
         </div>
         <button class="taq-lat-close" id="taqLatDong" type="button">Đóng ✕</button>
       </div>
-      <div class="taq-lat-stage" id="taqLatStage">
-        <video class="taq-lat-video" id="taqLatVideo" controls playsinline preload="metadata"></video>
-      </div>
+      <div class="taq-lat-feed" id="taqLatFeed"></div>
       <button class="taq-lat-nav taq-lat-truoc" id="taqLatTruoc" type="button"
-              aria-label="Clip trước">‹</button>
+              aria-label="Clip trước">▲</button>
       <button class="taq-lat-nav taq-lat-sau" id="taqLatSau" type="button"
-              aria-label="Clip sau">›</button>
+              aria-label="Clip sau">▼</button>
     </div>
     <div class="taq-vid-modal hidden" id="taqVidModal" role="dialog" aria-modal="true" aria-label="Video món">
       <div class="taq-vid-hud">
@@ -6623,14 +6632,20 @@ function taqMoXtd(ten, ds) {
     '<div class="taq-xtd-slide" data-i="' + i + '"><img src="' + TAQ_XTD_IMG +
     encodeURIComponent(t) + '" alt="Xuân Thu Đồ ' + (i + 1) + '" loading="lazy"' +
     ' onclick="this.parentNode.classList.toggle(\'phong\')"></div>').join("");
-  feed.scrollLeft = 0;
+  feed.scrollTop = 0;
   modal.classList.remove("hidden");
   document.body.classList.add("taq-xtd-open");
   if (!feed.dataset.ganCuon) {
     feed.dataset.ganCuon = "1";
+    let hen = 0;
     feed.addEventListener("scroll", () => {
       if (!taqXtdDs.length) return;
-      taqCapNhatDemXtd(Math.round(feed.scrollLeft / Math.max(1, feed.clientWidth)));
+      if (hen) return;
+      hen = requestAnimationFrame(() => {
+        hen = 0;
+        const i = Math.round(feed.scrollTop / Math.max(1, feed.clientHeight));
+        if (i !== taqXtdIdx) taqCapNhatDemXtd(i);
+      });
     }, { passive: true });
   }
   taqCapNhatDemXtd(0);
@@ -6651,7 +6666,7 @@ function taqChuyenXtd(delta) {
   const feed = document.getElementById("taqXtdFeed");
   if (!feed || !taqXtdDs.length) return;
   const i = Math.max(0, Math.min(taqXtdDs.length - 1, taqXtdIdx + delta));
-  feed.scrollTo({ left: i * feed.clientWidth, behavior: "smooth" });
+  feed.scrollTo({ top: i * feed.clientHeight, behavior: "smooth" });
   taqCapNhatDemXtd(i);
 }
 
@@ -6670,8 +6685,8 @@ function taqPhimXtd(e) {
   const modal = document.getElementById("taqXtdModal");
   if (!modal || modal.classList.contains("hidden")) return false;
   if (e.key === "Escape") { taqDongXtd(); return true; }
-  if (e.key === "ArrowLeft") { taqChuyenXtd(-1); return true; }
-  if (e.key === "ArrowRight") { taqChuyenXtd(1); return true; }
+  if (e.key === "ArrowUp" || e.key === "ArrowLeft") { taqChuyenXtd(-1); return true; }
+  if (e.key === "ArrowDown" || e.key === "ArrowRight") { taqChuyenXtd(1); return true; }
   return false;
 }
 
@@ -6784,53 +6799,78 @@ function taqBamLat() {
   taqMoLat(ten, ds);
 }
 
+function taqLatVideos() {
+  const feed = document.getElementById("taqLatFeed");
+  return feed ? Array.from(feed.querySelectorAll("video")) : [];
+}
+
+function taqLatDungClipKhac(i) {
+  taqLatVideos().forEach((v, k) => {
+    if (k !== i) { try { v.pause(); } catch (e) {} }
+  });
+}
+
 function taqMoLat(ten, ds) {
   const modal = document.getElementById("taqLatModal");
+  const feed = document.getElementById("taqLatFeed");
   const tenEl = document.getElementById("taqLatTen");
-  if (!modal) return;
+  if (!modal || !feed) return;
   taqLatDs = Array.isArray(ds) ? ds.slice() : [];
   taqLatIdx = 0;
   if (tenEl) tenEl.textContent = "🎬 Lưu Ảnh Thạch · " + (ten || "");
+  feed.innerHTML = taqLatDs.map((muc, i) =>
+    '<div class="taq-lat-slide" data-i="' + i + '"><video class="taq-lat-video" controls' +
+    ' playsinline preload="metadata" data-i="' + i + '" src="' +
+    taqLatNguon(muc) + '"></video></div>').join("");
+  feed.scrollTop = 0;
+  if (!feed.dataset.ganCuon) {
+    feed.dataset.ganCuon = "1";
+    let hen = 0;
+    feed.addEventListener("scroll", () => {
+      if (!taqLatDs.length) return;
+      if (hen) return;
+      hen = requestAnimationFrame(() => {
+        hen = 0;
+        const i = Math.round(feed.scrollTop / Math.max(1, feed.clientHeight));
+        if (i !== taqLatIdx) taqCapNhatDemLat(i);
+      });
+    }, { passive: true });
+  }
   modal.classList.remove("hidden");
   document.body.classList.add("taq-lat-open");
   kloAmNenFadeOut(600);
-  taqLatHienClip(0);
+  taqCapNhatDemLat(0);
 }
 
-function taqLatHienClip(i) {
-  const video = document.getElementById("taqLatVideo");
-  const dem = document.getElementById("taqLatDem");
+function taqCapNhatDemLat(i) {
   const tong = taqLatDs.length;
   taqLatIdx = Math.max(0, Math.min(Math.max(0, tong - 1), Number(i) || 0));
-  if (video) {
-    try { video.pause(); } catch (e) {}
-    if (tong) {
-      video.src = taqLatNguon(taqLatDs[taqLatIdx]);
-      try { video.load(); } catch (e) {}
-    } else {
-      video.removeAttribute("src");
-    }
-  }
+  const dem = document.getElementById("taqLatDem");
   if (dem) dem.textContent = (taqLatIdx + 1) + " / " + Math.max(1, tong);
   const truoc = document.getElementById("taqLatTruoc");
   const sau = document.getElementById("taqLatSau");
   if (truoc) truoc.disabled = taqLatIdx <= 0;
   if (sau) sau.disabled = taqLatIdx >= tong - 1;
+  taqLatDungClipKhac(taqLatIdx);
 }
 
 function taqChuyenLat(delta) {
-  if (!taqLatDs.length) return;
-  taqLatHienClip(taqLatIdx + delta);
+  const feed = document.getElementById("taqLatFeed");
+  if (!feed || !taqLatDs.length) return;
+  const i = Math.max(0, Math.min(taqLatDs.length - 1, taqLatIdx + delta));
+  feed.scrollTo({ top: i * feed.clientHeight, behavior: "smooth" });
+  taqCapNhatDemLat(i);
 }
 
 function taqDongLat() {
   const modal = document.getElementById("taqLatModal");
-  const video = document.getElementById("taqLatVideo");
-  if (video) {
-    try { video.pause(); } catch (e) {}
-    video.removeAttribute("src");
-    try { video.load(); } catch (e) {}
-  }
+  const feed = document.getElementById("taqLatFeed");
+  taqLatVideos().forEach(v => {
+    try { v.pause(); } catch (e) {}
+    v.removeAttribute("src");
+    try { v.load(); } catch (e) {}
+  });
+  if (feed) feed.innerHTML = "";
   if (modal) modal.classList.add("hidden");
   taqLatDs = [];
   taqLatIdx = 0;
@@ -6843,8 +6883,8 @@ function taqPhimLat(e) {
   const modal = document.getElementById("taqLatModal");
   if (!modal || modal.classList.contains("hidden")) return false;
   if (e.key === "Escape") { taqDongLat(); return true; }
-  if (e.key === "ArrowLeft") { taqChuyenLat(-1); return true; }
-  if (e.key === "ArrowRight") { taqChuyenLat(1); return true; }
+  if (e.key === "ArrowUp" || e.key === "ArrowLeft") { taqChuyenLat(-1); return true; }
+  if (e.key === "ArrowDown" || e.key === "ArrowRight") { taqChuyenLat(1); return true; }
   return false;
 }
 
