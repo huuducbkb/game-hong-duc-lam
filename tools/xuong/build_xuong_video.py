@@ -288,15 +288,27 @@ def _taq_xtd_html(key: str) -> str:
                 title="Rà lại manifest theo file thật trên GitHub, gỡ mục đã bị xoá">🧹 Dọn mục thiếu</button>
         <button type="button" class="taq-xtd-dong" data-taq-xtd-ma="{H.escape(key)}"
                 onclick="taqXtdAn(this.dataset.taqXtdMa)">✕ Đóng</button></div>
+      <div class="taq-xtd-tabs">
+        <button type="button" class="taq-xtd-tab dang" data-taq-tab="xtd" data-taq-ma="{H.escape(key)}"
+                onclick="taqTabChuyen(this)">📜 Xuân Thu Đồ <span data-taq-tab-dem-xtd>(0)</span></button>
+        <button type="button" class="taq-xtd-tab" data-taq-tab="lat" data-taq-ma="{H.escape(key)}"
+                onclick="taqTabChuyen(this)">🎬 Lưu Ảnh Thạch <span data-taq-tab-dem-lat>(0)</span></button>
+      </div>
       <div class="taq-xtd-note">Tranh gốc <b>Xuân Thu Đồ</b> riêng của tiểu nhị này — <b>không</b> tách nền,
         giữ nguyên bối cảnh &amp; tỉ lệ gốc. Lưu ở <code>docs/assets/klo/xuan-thu-do/</code>.
         Ảnh giữ nguyên byte gốc — không nén, không đổi kích thước, không sửa điểm ảnh.</div>
       <div class="taq-ty-le" data-taq-xtd-tyle>📐 Tỷ lệ đẹp: <b>2:3</b> (1024×1536) hoặc <b>3:4</b> (1080×1440 / 1350×1800) · giữ nguyên ảnh gốc</div>
-      <label class="taq-xtd-up">📜 Úp nhiều tranh
-        <input type="file" multiple accept="image/*,.png,.jpg,.jpeg,.webp" data-taq-xtd-input></label>
+      <label class="taq-xtd-up" for="taqXtdUp_{_id_taq(key)}">📜 Úp tranh (.png / .jpg / .webp)
+        <input type="file" id="taqXtdUp_{_id_taq(key)}" multiple
+               accept="image/*,.png,.jpg,.jpeg,.webp" data-taq-xtd-input></label>
       <div class="taq-xtd-thumbs" data-taq-xtd-thumbs></div>
       <div class="taq-xtd-tt" data-taq-xtd-tt hidden></div>
     </div>"""
+
+
+def _id_taq(key: str) -> str:
+    """id HTML an toàn từ khoá tiểu nhị (chỉ chữ/số/gạch dưới)."""
+    return "".join(c if c.isalnum() else "_" for c in key)
 
 
 def _taq_lat_html(key: str) -> str:
@@ -305,12 +317,20 @@ def _taq_lat_html(key: str) -> str:
       <div class="taq-xtd-head"><b data-taq-lat-ten>—</b> <span data-taq-lat-dem>0 clip</span>
         <button type="button" class="taq-xtd-dong" data-taq-lat-ma="{H.escape(key)}"
                 onclick="taqLatAn(this.dataset.taqLatMa)">✕ Đóng</button></div>
+      <div class="taq-xtd-tabs">
+        <button type="button" class="taq-xtd-tab dang" data-taq-tab="lat" data-taq-ma="{H.escape(key)}"
+                onclick="taqTabChuyen(this)">🎬 Lưu Ảnh Thạch <span data-taq-tab-dem-lat>(0)</span></button>
+        <button type="button" class="taq-xtd-tab" data-taq-tab="xtd" data-taq-ma="{H.escape(key)}"
+                onclick="taqTabChuyen(this)">📜 Xuân Thu Đồ <span data-taq-tab-dem-xtd>(0)</span></button>
+      </div>
       <div class="taq-xtd-note"><b>Lưu Ảnh Thạch</b> — album video riêng của tiểu nhị này, bán trong game
         với giá <b>20 LT</b> (mở 1 lần, xem lại 0 LT). Video đưa lên <b>nguyên byte</b>, không nén lại:
         <code>docs/assets/klo/luu-anh-thach/</code>. Clip nặng quá 100 MB thì dán URL trực tiếp.</div>
       <div class="taq-ty-le" data-taq-lat-tyle>📐 Tỷ lệ đẹp: <b>9:16</b> (720×1280 / 1080×1920) hoặc <b>2:3</b> · .mp4 H.264 &lt; 25 MB/clip (nặng hơn dán URL)</div>
-      <label class="taq-xtd-up">🎬 Úp nhiều video (.mp4/.webm/.mov)
-        <input type="file" multiple accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" data-taq-lat-input></label>
+      <label class="taq-xtd-up" for="taqLatUp_{_id_taq(key)}">🎬 Úp video (.mp4 / .mov / .webm)
+        <input type="file" id="taqLatUp_{_id_taq(key)}" multiple
+               accept="video/*,video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm"
+               data-taq-lat-input></label>
       <div class="taq-xtd-loc" data-taq-lat-url-hop>
         <textarea data-taq-lat-url rows="2" placeholder="Dán URL video trực tiếp (.mp4/.webm), mỗi dòng 1 link"
                   style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:11px"></textarea>
@@ -612,8 +632,16 @@ th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;
 .taq-xtd-dong{border:1px solid #5d4160;background:#1f1526;color:#f5e6ef;border-radius:7px;padding:3px 7px;font-size:10px;cursor:pointer;font-family:inherit}
 .taq-xtd-note{font-size:10px;line-height:1.45;color:#b9a8b7;margin-bottom:6px}
 .taq-xtd-note code{color:#ffd98a}
-.taq-xtd-up{display:inline-flex;align-items:center;gap:5px;border:1px dashed #7c4a1a;background:rgba(60,26,8,.5);color:#ffd98a;border-radius:8px;padding:5px 9px;font-size:10.5px;cursor:pointer;margin-bottom:6px}
-.taq-xtd-up input{display:none}
+.taq-xtd-up{position:relative;display:inline-flex;align-items:center;gap:5px;border:1px dashed #7c4a1a;background:rgba(60,26,8,.5);color:#ffd98a;border-radius:8px;padding:6px 10px;min-height:36px;font-size:11px;font-weight:600;cursor:pointer;margin-bottom:6px}
+/* KHÔNG dùng display:none: iOS Safari coi input không được hiển thị là không bấm được
+   nên chạm vào <label> sẽ KHÔNG mở Thư viện Ảnh/Video. Ẩn bằng kỹ thuật visually-hidden. */
+.taq-xtd-up input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;overflow:hidden;border:0;padding:0;margin:0}
+.taq-xtd-tabs{display:flex;gap:6px;margin:-1px 0 7px}
+.taq-xtd-tab{flex:1;min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  font-size:11px;font-weight:700;line-height:1.2;color:#f0dcc0;background:rgba(40,22,34,.9);
+  border:1px solid #4a2f43;border-radius:9px;padding:6px 7px;cursor:pointer;text-align:center}
+.taq-xtd-tab:active{background:#2a1826}
+.taq-xtd-tab.dang{color:#1a0d14;background:linear-gradient(180deg,#ffd98a,#e0a94a);border-color:#ffe3a6}
 .taq-ty-le{display:block;font-size:10px;line-height:1.5;
   color:#ffe6a8;background:rgba(70,52,10,.42);border:1px solid #6b5320;border-left:3px solid #d8a63c;
   border-radius:7px;padding:5px 7px;margin:0 0 6px}
@@ -1877,6 +1905,7 @@ function taqXtdHien(ma,ten){
   const s=taqXtdSet(TAQ_XTD_DANG);
   [...s].forEach(t=>{ if(ds.indexOf(t)<0) s.delete(t); });
   hop.hidden=false;
+  taqTabCapNhat(hop, TAQ_XTD_DANG, 'xtd');
   const elTen=hop.querySelector('[data-taq-xtd-ten]');
   if(elTen) elTen.textContent=TAQ_XTD_DANG||'—';
   const elDem=hop.querySelector('[data-taq-xtd-dem]');
@@ -2278,6 +2307,32 @@ function taqLatDuoi(file){
   if(ten.endsWith('.mov') || (file&&file.type==='video/quicktime')) return 'mov';
   return '';
 }
+function taqTabCapNhat(hop, ten, dang){
+  if(!hop) return;
+  const lat=(TAQ_LAT[ten] instanceof Array?TAQ_LAT[ten].length:0);
+  const xtd=(TAQ_XTD[ten] instanceof Array?TAQ_XTD[ten].length:0);
+  hop.querySelectorAll('[data-taq-tab]').forEach(b=>{
+    b.dataset.taqTen=ten||'';
+    b.classList.toggle('dang', b.dataset.taqTab===dang);
+  });
+  const elX=hop.querySelector('[data-taq-tab-dem-lat]');
+  if(elX) elX.textContent='('+lat+')';
+  const elY=hop.querySelector('[data-taq-tab-dem-xtd]');
+  if(elY) elY.textContent='('+xtd+')';
+}
+function taqTabChuyen(btn){
+  const ma=(btn&&btn.dataset.taqMa)||'';
+  const loai=(btn&&btn.dataset.taqTab)||'';
+  const ten=(btn&&btn.dataset.taqTen)||'';
+  if(!ma || !ten) return;
+  if(loai==='xtd'){
+    if(TAQ_LAT_MA) taqLatAn(TAQ_LAT_MA);
+    taqXtdHien(ma,ten);
+  }else{
+    if(TAQ_XTD_MA) taqXtdAn(TAQ_XTD_MA);
+    taqLatHien(ma,ten);
+  }
+}
 function taqLatAn(ma){
   const hop=document.querySelector('[data-taq-lat="'+ma+'"]');
   if(hop) hop.hidden=true;
@@ -2292,6 +2347,7 @@ function taqLatHien(ma,ten){
   const s=taqLatSet(TAQ_LAT_DANG);
   [...s].forEach(t=>{ if(ds.indexOf(t)<0) s.delete(t); });
   hop.hidden=false;
+  taqTabCapNhat(hop, TAQ_LAT_DANG, 'lat');
   const elTen=hop.querySelector('[data-taq-lat-ten]');
   if(elTen) elTen.textContent='🎬 '+TAQ_LAT_DANG+'';
   const elDem=hop.querySelector('[data-taq-lat-dem]');

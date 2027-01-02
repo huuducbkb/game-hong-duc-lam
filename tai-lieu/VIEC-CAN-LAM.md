@@ -2,7 +2,14 @@
 
 > **Sổ việc sống.** Cập nhật mỗi khi có việc mới hoặc xong việc.
 > Quy ước: `[ ]` chưa làm · `[~]` đang làm · `[x]` xong.
-> Cập nhật lần cuối: **2027-01-01** (Tách nền: bỏ ép 900×1200, giữ độ phân giải gốc)
+> Cập nhật lần cuối: **2027-01-02** (Lưu Ảnh Thạch: nút úp video hợp iOS + 2 tab)
+
+## ✅ XONG 2027-01-02 — Lưu Ảnh Thạch: nút úp video mở Thư viện trên iPhone + 2 tab chuyển nhanh
+- [x] **Gốc lỗi:** `.taq-xtd-up input{display:none}` ⇒ iOS Safari không chuyển cú chạm từ `<label>` sang input (Chromium vẫn mở nên chỉ iPhone mới thấy).
+- [x] **Sửa:** input ẩn **visually-hidden** (1×1, opacity 0, vẫn render) + `<label for>`/`id` duy nhất (`_id_taq`) + `accept="video/*,video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm"` + nút `min-height:36px` chữ `🎬 Úp video (.mp4 / .mov / .webm)`; áp cùng chuẩn cho nút `📜 Úp tranh`.
+- [x] **2 tab** `🎬 Lưu Ảnh Thạch (X)` | `📜 Xuân Thu Đồ (Y)` cao 36 px ở đầu **cả hai** khung; `taqTabChuyen()` đổi khung giữ đúng tiểu nhị, `taqTabCapNhat()` cập nhật số đếm.
+- [x] **Test:** Engine 360/0 · API 798/0 (+3 bài) · Playwright `kiem_taq_lat` 390×844 + 1280×800 (filechooser `video/*`, input không disabled/không display:none, 2 tab ≥36 px) + `kiem_taq_xtd`/`kiem_xuong_git_api`/`kiem_xuong_tien_trinh`/`kiem_taq_giao_dien`/`kiem_taq_goimon` xanh, 0 pageerror.
+- [x] **Ảnh kiểm chứng:** `tai-lieu/kiem-chung-lat-up/` (2 cỡ màn, 2 trạng thái tab). Báo cáo: `tai-lieu/HOP-THU-AI.md`; push `main` kèm `[skip tach-nen]`.
 
 ## ✅ XONG 2027-01-01 — Tách nền Tiểu nhị: bỏ ép `900×1200`, giữ độ phân giải gốc
 - [x] **Bỏ thu nhỏ cứng:** `can_ti_le_3_4()` thôi gọi `chuan_bo_cuc(img, 900, 1200)`; thêm `khung_dich(img)` tính khung 3:4 **to bằng đúng nhân vật gốc** (alpha bbox + lề 5 %/1,5 %/3 %), **sàn `900×1200`** (ảnh gốc nhỏ không upscale giả), **trần `1600×2133`**, LANCZOS.

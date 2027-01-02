@@ -2288,3 +2288,25 @@ Luật hiện hành (`tools/xuong/tach_nen_taq.py`):
    API test chốt đúng chuỗi này — sửa lại là đỏ ngay.
 4. `chuan_bo_cuc()` mặc định vẫn `900×1200` vì đường **úp thẳng PNG** trong Xưởng video dùng nó;
    chỉ bot tách nền mới truyền khung riêng.
+
+## iOS Safari: input `type=file` KHÔNG được `display:none`
+
+Đã xảy ra (2027-01-02): sếp mở khung **Lưu Ảnh Thạch** trên iPhone, chạm `🎬 Úp video` **không
+mở Thư viện Ảnh/Video**. Nguyên nhân: CSS `.taq-xtd-up input{display:none}` — `display:none` gỡ
+input khỏi **cây render**, nên iOS Safari **không chuyển cú chạm của `<label>` sang input**.
+Chromium desktop **vẫn mở** hộp chọn tệp dù `display:none`, nên lỗi im lặng: test Playwright
+trên desktop xanh mà iPhone không dùng được. Đừng tin "test xanh" cho việc mở Thư viện.
+
+Luật hiện hành (`tools/xuong/build_xuong_video.py`):
+
+1. Ẩn input bằng **visually-hidden**, không `display:none`:
+   `position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;overflow:hidden;border:0`.
+2. `<label class="taq-xtd-up" for="taqLatUp_<khoá>">` + `id` **duy nhất** trên input
+   (helper `_id_taq(key)`); không dựa vào bọc ngầm một mình.
+3. `accept` phải có **`video/*`** (video) hoặc **`image/*`** (ảnh) đứng đầu — iOS lọc rất chặt
+   theo MIME, chỉ liệt kê `video/mp4,.mov` là hộp chọn hay ra trống. Danh sách hiện tại:
+   `video/*,video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm`.
+4. Nút phải **≥36 px** (`min-height:36px`) mới dễ chạm; nhãn ghi rõ đuôi nhận được.
+5. Bài API chốt 3 điều trên (`_test_api.py`: "nút úp video Lưu Ảnh Thạch", "KHÔNG còn
+   display:none", "2 tab Lưu Ảnh Thạch"); bài Playwright `kiem_taq_lat_playwright.py` mở
+   `expect_file_chooser` thật và đọc `accept` của hộp chọn.

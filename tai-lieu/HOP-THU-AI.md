@@ -4,7 +4,39 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2027-01-01` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH ffb0c2b]`).
+> Cập nhật lần cuối: `2027-01-02` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH <sẽ điền>]`).
+
+## BÁO CÁO — Nút úp video Lưu Ảnh Thạch mở được Thư viện trên iOS Safari + 2 tab chuyển nhanh (2027-01-02)
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH __HASH__]` · CI **__CI__** · Pages **__PAGES__**.
+
+**Nguyên nhân gốc (đo được, không phải đoán):** CSS `.taq-xtd-up input{display:none}` — `display:none` gỡ `<input type=file>` **ra khỏi cây render**, nên **iOS Safari không chuyển cú chạm của `<label>` sang input** ⇒ chạm “🎬 Úp video” không có gì xảy ra. Trên Chromium/desktop thẻ input vẫn mở hộp chọn tệp **dù `display:none`** (đã thử: `expect_file_chooser` mở bình thường với bản CŨ) nên lỗi **chỉ hiện trên iPhone** — đúng như sếp báo. Kèm 3 điểm yếu nữa:
+- `<label>` **không có `id`/`for`** (chỉ dựa vào bọc ngầm) ⇒ Safari dễ “trượt” khi label nằm trong khối cuộn.
+- `accept` **không có `video/*`**: `video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov` — iOS lọc rất chặt theo MIME, thiếu `video/*` là hộp chọn hay ra trống.
+- Nút chỉ cao ~26 px, chữ nhỏ, khó chạm.
+- Đã rà: **không** có `disabled`, **không** có `preventDefault()` (0 lần trong cả trang), `stopPropagation()` chỉ nằm trên nút 🎬/✓/✕ chứ không trên label ⇒ không phải nguyên nhân; `khoiTaoLatUp()` gắn `change` đúng 1 lần/khung, id không trùng.
+
+**Đã sửa (`tools/xuong/build_xuong_video.py` → dựng lại `docs/xuong-video/index.html`):**
+1. **Input ẩn kiểu visually-hidden, KHÔNG `display:none`:**
+   `.taq-xtd-up input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;overflow:hidden;border:0;padding:0;margin:0}`
+   — input vẫn **render** (phần tử 1×1, opacity 0) nên Safari luôn cho mở Thư viện Ảnh/Video.
+2. **`<label for>` + `id` duy nhất:** thêm `_id_taq(key)` (lọc ký tự lạ) ⇒ `for="taqLatUp_<khoá>"` / `id="taqLatUp_<khoá>"` (ảnh: `taqXtdUp_<khoá>`), không trùng id nào trong trang.
+3. **`accept` mới:** video `video/*,video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm` · ảnh `image/*,.png,.jpg,.jpeg,.webp` ⇒ chọn được `.mov` (video/quicktime) quay từ iPhone.
+4. **Nút to rõ:** `min-height:36px`, cỡ chữ 11 px, chữ **`🎬 Úp video (.mp4 / .mov / .webm)`** (ảnh: `📜 Úp tranh (.png / .jpg / .webp)`).
+5. **2 tab chuyển nhanh ngay đầu khung** (cả khung Lưu Ảnh Thạch **và** khung Xuân Thu Đồ):
+   `🎬 Lưu Ảnh Thạch (X)` | `📜 Xuân Thu Đồ (Y)` — `min-height:36px`, chia đôi bề ngang, tab đang mở tô vàng; `taqTabChuyen(btn)` đóng khung kia rồi mở khung này **đúng tiểu nhị đang xem**, số đếm `(X)/(Y)` cập nhật qua `taqTabCapNhat()` sau mỗi lần hiện/úp/xoá.
+6. **Giữ nguyên tiến độ + cảnh báo dung lượng:** `XGProg` hiện `x/y tệp` + % từng clip; chặn `> 100 MB` (báo *“dán URL trực tiếp thay vì úp”*), nhắc `> 25 MB` nên dán URL; chỉ nhận `.mp4/.webm/.mov`; úp **nguyên byte**.
+
+**Test (chạy thật):**
+- Engine **360/0**; API **798/0** (+3 bài: `<label for>` + id duy nhất + input visually-hidden; `display:none` đã biến mất ở **cả** generator lẫn trang dựng; accept `video/*`; 2 tab + `taqTabCapNhat` + `min-height:36px`; bài thử Playwright có `expect_file_chooser`).
+- Playwright **390×844 + 1280×800, 0 pageerror** — `tools/kiem_taq_lat_playwright.py` thêm 2 cảnh:
+  - **2b.** `label[for]` khớp `input#id`, accept chứa `video/*` + `.mov` + `video/quicktime`, input **không** `disabled`, `display ≠ none`/`visibility ≠ hidden`, kích thước **1×1**, không id trùng; **chạm label ⇒ `filechooser` MỞ**, `is_multiple()=True`, accept bắt đầu bằng `video/*`.
+  - **2c.** 2 tab hiện, mỗi tab **cao ≥ 36 px**, chữ `Lưu Ảnh Thạch (2)` / `Xuân Thu Đồ (2)`; bấm tab Xuân Thu Đồ ⇒ khung Xuân Thu Đồ mở, khung Lưu Ảnh Thạch đóng, vẫn đúng `klo_npc_taq_mon_05.png`; bấm lại tab Lưu Ảnh Thạch ⇒ quay về đúng khung cũ.
+- Các bộ khác vẫn xanh: `kiem_taq_xtd` (úp 2 tranh, xoá hàng loạt), `kiem_xuong_git_api`, `kiem_xuong_tien_trinh`, `kiem_taq_giao_dien`, `kiem_taq_goimon` — **0 pageerror**.
+- **Ảnh kiểm chứng:** `tai-lieu/kiem-chung-lat-up/lat-up-{390x844,1280x800}.png` (2 tab + nút `🎬 Úp video` 36 px) và `lat-tab-xtd-{390x844,1280x800}.png` (đã chuyển sang tab Xuân Thu Đồ, vẫn đúng tiểu nhị).
+
+**Lưu ý cho Gemini:** `docs/assets/xuong-gui.js` không đổi; chỉ generator + trang dựng lại. Nếu sau này ai đó thêm CSS `input{display:none}` cho nhãn úp tệp, bài API sẽ **đỏ ngay** (3 bài chốt).
+
+**Giữ nguyên:** độ phân giải gốc `1600×2133` (`ffb0c2b`), `c022858` (manifest API + xoá 1 commit), `9de6cb3`, `bc59388`, `d179471`, `d205c8c`, `0da9863`, `KLO_TEST_WALLET = true`, 6 đường dẫn bảo vệ, `birefnet-general`, `.taq-npc-feather-x/y`, `#taqCfmBox`.
 
 ## BÁO CÁO — Tách nền BỎ ép `900×1200`: giữ độ phân giải gốc để zoom cận mặt không vỡ (2027-01-01)
 **Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH ffb0c2b]` (code, `[skip tach-nen]`) + `8ebcc23` (CI cài numpy) + bot `4f06855` (77 PNG tái tạo).

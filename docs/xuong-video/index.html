@@ -72,8 +72,16 @@ th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;
 .taq-xtd-dong{border:1px solid #5d4160;background:#1f1526;color:#f5e6ef;border-radius:7px;padding:3px 7px;font-size:10px;cursor:pointer;font-family:inherit}
 .taq-xtd-note{font-size:10px;line-height:1.45;color:#b9a8b7;margin-bottom:6px}
 .taq-xtd-note code{color:#ffd98a}
-.taq-xtd-up{display:inline-flex;align-items:center;gap:5px;border:1px dashed #7c4a1a;background:rgba(60,26,8,.5);color:#ffd98a;border-radius:8px;padding:5px 9px;font-size:10.5px;cursor:pointer;margin-bottom:6px}
-.taq-xtd-up input{display:none}
+.taq-xtd-up{position:relative;display:inline-flex;align-items:center;gap:5px;border:1px dashed #7c4a1a;background:rgba(60,26,8,.5);color:#ffd98a;border-radius:8px;padding:6px 10px;min-height:36px;font-size:11px;font-weight:600;cursor:pointer;margin-bottom:6px}
+/* KHÔNG dùng display:none: iOS Safari coi input không được hiển thị là không bấm được
+   nên chạm vào <label> sẽ KHÔNG mở Thư viện Ảnh/Video. Ẩn bằng kỹ thuật visually-hidden. */
+.taq-xtd-up input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;overflow:hidden;border:0;padding:0;margin:0}
+.taq-xtd-tabs{display:flex;gap:6px;margin:-1px 0 7px}
+.taq-xtd-tab{flex:1;min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  font-size:11px;font-weight:700;line-height:1.2;color:#f0dcc0;background:rgba(40,22,34,.9);
+  border:1px solid #4a2f43;border-radius:9px;padding:6px 7px;cursor:pointer;text-align:center}
+.taq-xtd-tab:active{background:#2a1826}
+.taq-xtd-tab.dang{color:#1a0d14;background:linear-gradient(180deg,#ffd98a,#e0a94a);border-color:#ffe3a6}
 .taq-ty-le{display:block;font-size:10px;line-height:1.5;
   color:#ffe6a8;background:rgba(70,52,10,.42);border:1px solid #6b5320;border-left:3px solid #d8a63c;
   border-radius:7px;padding:5px 7px;margin:0 0 6px}
@@ -2329,9 +2337,9 @@ COURTESAN ATTIRE RULE: dress every woman as an elegant high-class courtesan of D
       &amp; căn 3:4; tick PNG đã tách nền để giữ alpha và up thẳng.</div>
   </div>
     <div class="taq-album" data-taq-album="goi_ngo_sen" data-taq-base="klo_npc_taq_mon_05.png" data-taq-xtd-co="1" data-taq-lat-co="1">
-      <div class="taq-album-head"><b data-taq-album-count>2 ảnh</b>
+      <div class="taq-album-head"><b data-taq-album-count>3 ảnh</b>
         <span>Album tiểu nhị · bốc ngẫu nhiên</span></div>
-      <div class="taq-album-thumbs" data-taq-album-thumbs><span class="taq-album-thumb" data-taq-album-thumb="klo_npc_taq_mon_05.png" data-taq-ma="goi_ngo_sen" data-taq-ten="klo_npc_taq_mon_05.png" onclick="taqAlbumToggleChon(this.dataset.taqMa,this.dataset.taqTen)"><img src="../assets/klo/klo_npc_taq_mon_05.png" alt="" loading="lazy"><button type="button" class="taq-album-tick" aria-label="Chọn klo_npc_taq_mon_05.png" onclick="event.stopPropagation();taqAlbumToggleChon(this.parentNode.dataset.taqMa,this.parentNode.dataset.taqTen)"></button><button type="button" class="taq-album-xoa" data-taq-ma="goi_ngo_sen" data-taq-ten="klo_npc_taq_mon_05.png" onclick="event.stopPropagation();taqAlbumXoa(this)" title="Xoá klo_npc_taq_mon_05.png">✕</button></span><span class="taq-album-thumb" data-taq-album-thumb="klo_npc_taq_mon_05_02.png" data-taq-ma="goi_ngo_sen" data-taq-ten="klo_npc_taq_mon_05_02.png" onclick="taqAlbumToggleChon(this.dataset.taqMa,this.dataset.taqTen)"><img src="../assets/klo/klo_npc_taq_mon_05_02.png" alt="" loading="lazy"><button type="button" class="taq-album-tick" aria-label="Chọn klo_npc_taq_mon_05_02.png" onclick="event.stopPropagation();taqAlbumToggleChon(this.parentNode.dataset.taqMa,this.parentNode.dataset.taqTen)"></button><button type="button" class="taq-album-xoa" data-taq-ma="goi_ngo_sen" data-taq-ten="klo_npc_taq_mon_05_02.png" onclick="event.stopPropagation();taqAlbumXoa(this)" title="Xoá klo_npc_taq_mon_05_02.png">✕</button></span></div>
+      <div class="taq-album-thumbs" data-taq-album-thumbs><span class="taq-album-thumb" data-taq-album-thumb="klo_npc_taq_mon_05.png" data-taq-ma="goi_ngo_sen" data-taq-ten="klo_npc_taq_mon_05.png" onclick="taqAlbumToggleChon(this.dataset.taqMa,this.dataset.taqTen)"><img src="../assets/klo/klo_npc_taq_mon_05.png" alt="" loading="lazy"><button type="button" class="taq-album-tick" aria-label="Chọn klo_npc_taq_mon_05.png" onclick="event.stopPropagation();taqAlbumToggleChon(this.parentNode.dataset.taqMa,this.parentNode.dataset.taqTen)"></button><button type="button" class="taq-album-xoa" data-taq-ma="goi_ngo_sen" data-taq-ten="klo_npc_taq_mon_05.png" onclick="event.stopPropagation();taqAlbumXoa(this)" title="Xoá klo_npc_taq_mon_05.png">✕</button></span><span class="taq-album-thumb" data-taq-album-thumb="klo_npc_taq_mon_05_02.png" data-taq-ma="goi_ngo_sen" data-taq-ten="klo_npc_taq_mon_05_02.png" onclick="taqAlbumToggleChon(this.dataset.taqMa,this.dataset.taqTen)"><img src="../assets/klo/klo_npc_taq_mon_05_02.png" alt="" loading="lazy"><button type="button" class="taq-album-tick" aria-label="Chọn klo_npc_taq_mon_05_02.png" onclick="event.stopPropagation();taqAlbumToggleChon(this.parentNode.dataset.taqMa,this.parentNode.dataset.taqTen)"></button><button type="button" class="taq-album-xoa" data-taq-ma="goi_ngo_sen" data-taq-ten="klo_npc_taq_mon_05_02.png" onclick="event.stopPropagation();taqAlbumXoa(this)" title="Xoá klo_npc_taq_mon_05_02.png">✕</button></span><span class="taq-album-thumb" data-taq-album-thumb="klo_npc_taq_mon_05_03.png" data-taq-ma="goi_ngo_sen" data-taq-ten="klo_npc_taq_mon_05_03.png" onclick="taqAlbumToggleChon(this.dataset.taqMa,this.dataset.taqTen)"><img src="../assets/klo/klo_npc_taq_mon_05_03.png" alt="" loading="lazy"><button type="button" class="taq-album-tick" aria-label="Chọn klo_npc_taq_mon_05_03.png" onclick="event.stopPropagation();taqAlbumToggleChon(this.parentNode.dataset.taqMa,this.parentNode.dataset.taqTen)"></button><button type="button" class="taq-album-xoa" data-taq-ma="goi_ngo_sen" data-taq-ten="klo_npc_taq_mon_05_03.png" onclick="event.stopPropagation();taqAlbumXoa(this)" title="Xoá klo_npc_taq_mon_05_03.png">✕</button></span></div>
       <div class="taq-album-tt" data-taq-album-tt hidden></div>
     </div>
     <div class="taq-xtd" data-taq-xtd="goi_ngo_sen" hidden>
@@ -2341,12 +2349,19 @@ COURTESAN ATTIRE RULE: dress every woman as an elegant high-class courtesan of D
                 title="Rà lại manifest theo file thật trên GitHub, gỡ mục đã bị xoá">🧹 Dọn mục thiếu</button>
         <button type="button" class="taq-xtd-dong" data-taq-xtd-ma="goi_ngo_sen"
                 onclick="taqXtdAn(this.dataset.taqXtdMa)">✕ Đóng</button></div>
+      <div class="taq-xtd-tabs">
+        <button type="button" class="taq-xtd-tab dang" data-taq-tab="xtd" data-taq-ma="goi_ngo_sen"
+                onclick="taqTabChuyen(this)">📜 Xuân Thu Đồ <span data-taq-tab-dem-xtd>(0)</span></button>
+        <button type="button" class="taq-xtd-tab" data-taq-tab="lat" data-taq-ma="goi_ngo_sen"
+                onclick="taqTabChuyen(this)">🎬 Lưu Ảnh Thạch <span data-taq-tab-dem-lat>(0)</span></button>
+      </div>
       <div class="taq-xtd-note">Tranh gốc <b>Xuân Thu Đồ</b> riêng của tiểu nhị này — <b>không</b> tách nền,
         giữ nguyên bối cảnh &amp; tỉ lệ gốc. Lưu ở <code>docs/assets/klo/xuan-thu-do/</code>.
         Ảnh giữ nguyên byte gốc — không nén, không đổi kích thước, không sửa điểm ảnh.</div>
       <div class="taq-ty-le" data-taq-xtd-tyle>📐 Tỷ lệ đẹp: <b>2:3</b> (1024×1536) hoặc <b>3:4</b> (1080×1440 / 1350×1800) · giữ nguyên ảnh gốc</div>
-      <label class="taq-xtd-up">📜 Úp nhiều tranh
-        <input type="file" multiple accept="image/*,.png,.jpg,.jpeg,.webp" data-taq-xtd-input></label>
+      <label class="taq-xtd-up" for="taqXtdUp_goi_ngo_sen">📜 Úp tranh (.png / .jpg / .webp)
+        <input type="file" id="taqXtdUp_goi_ngo_sen" multiple
+               accept="image/*,.png,.jpg,.jpeg,.webp" data-taq-xtd-input></label>
       <div class="taq-xtd-thumbs" data-taq-xtd-thumbs></div>
       <div class="taq-xtd-tt" data-taq-xtd-tt hidden></div>
     </div>
@@ -2354,12 +2369,20 @@ COURTESAN ATTIRE RULE: dress every woman as an elegant high-class courtesan of D
       <div class="taq-xtd-head"><b data-taq-lat-ten>—</b> <span data-taq-lat-dem>0 clip</span>
         <button type="button" class="taq-xtd-dong" data-taq-lat-ma="goi_ngo_sen"
                 onclick="taqLatAn(this.dataset.taqLatMa)">✕ Đóng</button></div>
+      <div class="taq-xtd-tabs">
+        <button type="button" class="taq-xtd-tab dang" data-taq-tab="lat" data-taq-ma="goi_ngo_sen"
+                onclick="taqTabChuyen(this)">🎬 Lưu Ảnh Thạch <span data-taq-tab-dem-lat>(0)</span></button>
+        <button type="button" class="taq-xtd-tab" data-taq-tab="xtd" data-taq-ma="goi_ngo_sen"
+                onclick="taqTabChuyen(this)">📜 Xuân Thu Đồ <span data-taq-tab-dem-xtd>(0)</span></button>
+      </div>
       <div class="taq-xtd-note"><b>Lưu Ảnh Thạch</b> — album video riêng của tiểu nhị này, bán trong game
         với giá <b>20 LT</b> (mở 1 lần, xem lại 0 LT). Video đưa lên <b>nguyên byte</b>, không nén lại:
         <code>docs/assets/klo/luu-anh-thach/</code>. Clip nặng quá 100 MB thì dán URL trực tiếp.</div>
       <div class="taq-ty-le" data-taq-lat-tyle>📐 Tỷ lệ đẹp: <b>9:16</b> (720×1280 / 1080×1920) hoặc <b>2:3</b> · .mp4 H.264 &lt; 25 MB/clip (nặng hơn dán URL)</div>
-      <label class="taq-xtd-up">🎬 Úp nhiều video (.mp4/.webm/.mov)
-        <input type="file" multiple accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" data-taq-lat-input></label>
+      <label class="taq-xtd-up" for="taqLatUp_goi_ngo_sen">🎬 Úp video (.mp4 / .mov / .webm)
+        <input type="file" id="taqLatUp_goi_ngo_sen" multiple
+               accept="video/*,video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm"
+               data-taq-lat-input></label>
       <div class="taq-xtd-loc" data-taq-lat-url-hop>
         <textarea data-taq-lat-url rows="2" placeholder="Dán URL video trực tiếp (.mp4/.webm), mỗi dòng 1 link"
                   style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:11px"></textarea>
@@ -2421,12 +2444,19 @@ COURTESAN ATTIRE RULE: dress every woman as an elegant high-class courtesan of D
                 title="Rà lại manifest theo file thật trên GitHub, gỡ mục đã bị xoá">🧹 Dọn mục thiếu</button>
         <button type="button" class="taq-xtd-dong" data-taq-xtd-ma="pho_ga"
                 onclick="taqXtdAn(this.dataset.taqXtdMa)">✕ Đóng</button></div>
+      <div class="taq-xtd-tabs">
+        <button type="button" class="taq-xtd-tab dang" data-taq-tab="xtd" data-taq-ma="pho_ga"
+                onclick="taqTabChuyen(this)">📜 Xuân Thu Đồ <span data-taq-tab-dem-xtd>(0)</span></button>
+        <button type="button" class="taq-xtd-tab" data-taq-tab="lat" data-taq-ma="pho_ga"
+                onclick="taqTabChuyen(this)">🎬 Lưu Ảnh Thạch <span data-taq-tab-dem-lat>(0)</span></button>
+      </div>
       <div class="taq-xtd-note">Tranh gốc <b>Xuân Thu Đồ</b> riêng của tiểu nhị này — <b>không</b> tách nền,
         giữ nguyên bối cảnh &amp; tỉ lệ gốc. Lưu ở <code>docs/assets/klo/xuan-thu-do/</code>.
         Ảnh giữ nguyên byte gốc — không nén, không đổi kích thước, không sửa điểm ảnh.</div>
       <div class="taq-ty-le" data-taq-xtd-tyle>📐 Tỷ lệ đẹp: <b>2:3</b> (1024×1536) hoặc <b>3:4</b> (1080×1440 / 1350×1800) · giữ nguyên ảnh gốc</div>
-      <label class="taq-xtd-up">📜 Úp nhiều tranh
-        <input type="file" multiple accept="image/*,.png,.jpg,.jpeg,.webp" data-taq-xtd-input></label>
+      <label class="taq-xtd-up" for="taqXtdUp_pho_ga">📜 Úp tranh (.png / .jpg / .webp)
+        <input type="file" id="taqXtdUp_pho_ga" multiple
+               accept="image/*,.png,.jpg,.jpeg,.webp" data-taq-xtd-input></label>
       <div class="taq-xtd-thumbs" data-taq-xtd-thumbs></div>
       <div class="taq-xtd-tt" data-taq-xtd-tt hidden></div>
     </div>
@@ -2434,12 +2464,20 @@ COURTESAN ATTIRE RULE: dress every woman as an elegant high-class courtesan of D
       <div class="taq-xtd-head"><b data-taq-lat-ten>—</b> <span data-taq-lat-dem>0 clip</span>
         <button type="button" class="taq-xtd-dong" data-taq-lat-ma="pho_ga"
                 onclick="taqLatAn(this.dataset.taqLatMa)">✕ Đóng</button></div>
+      <div class="taq-xtd-tabs">
+        <button type="button" class="taq-xtd-tab dang" data-taq-tab="lat" data-taq-ma="pho_ga"
+                onclick="taqTabChuyen(this)">🎬 Lưu Ảnh Thạch <span data-taq-tab-dem-lat>(0)</span></button>
+        <button type="button" class="taq-xtd-tab" data-taq-tab="xtd" data-taq-ma="pho_ga"
+                onclick="taqTabChuyen(this)">📜 Xuân Thu Đồ <span data-taq-tab-dem-xtd>(0)</span></button>
+      </div>
       <div class="taq-xtd-note"><b>Lưu Ảnh Thạch</b> — album video riêng của tiểu nhị này, bán trong game
         với giá <b>20 LT</b> (mở 1 lần, xem lại 0 LT). Video đưa lên <b>nguyên byte</b>, không nén lại:
         <code>docs/assets/klo/luu-anh-thach/</code>. Clip nặng quá 100 MB thì dán URL trực tiếp.</div>
       <div class="taq-ty-le" data-taq-lat-tyle>📐 Tỷ lệ đẹp: <b>9:16</b> (720×1280 / 1080×1920) hoặc <b>2:3</b> · .mp4 H.264 &lt; 25 MB/clip (nặng hơn dán URL)</div>
-      <label class="taq-xtd-up">🎬 Úp nhiều video (.mp4/.webm/.mov)
-        <input type="file" multiple accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" data-taq-lat-input></label>
+      <label class="taq-xtd-up" for="taqLatUp_pho_ga">🎬 Úp video (.mp4 / .mov / .webm)
+        <input type="file" id="taqLatUp_pho_ga" multiple
+               accept="video/*,video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm"
+               data-taq-lat-input></label>
       <div class="taq-xtd-loc" data-taq-lat-url-hop>
         <textarea data-taq-lat-url rows="2" placeholder="Dán URL video trực tiếp (.mp4/.webm), mỗi dòng 1 link"
                   style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:11px"></textarea>
@@ -2501,12 +2539,19 @@ COURTESAN ATTIRE RULE: dress every woman as an elegant high-class courtesan of D
                 title="Rà lại manifest theo file thật trên GitHub, gỡ mục đã bị xoá">🧹 Dọn mục thiếu</button>
         <button type="button" class="taq-xtd-dong" data-taq-xtd-ma="ruou_bau_da"
                 onclick="taqXtdAn(this.dataset.taqXtdMa)">✕ Đóng</button></div>
+      <div class="taq-xtd-tabs">
+        <button type="button" class="taq-xtd-tab dang" data-taq-tab="xtd" data-taq-ma="ruou_bau_da"
+                onclick="taqTabChuyen(this)">📜 Xuân Thu Đồ <span data-taq-tab-dem-xtd>(0)</span></button>
+        <button type="button" class="taq-xtd-tab" data-taq-tab="lat" data-taq-ma="ruou_bau_da"
+                onclick="taqTabChuyen(this)">🎬 Lưu Ảnh Thạch <span data-taq-tab-dem-lat>(0)</span></button>
+      </div>
       <div class="taq-xtd-note">Tranh gốc <b>Xuân Thu Đồ</b> riêng của tiểu nhị này — <b>không</b> tách nền,
         giữ nguyên bối cảnh &amp; tỉ lệ gốc. Lưu ở <code>docs/assets/klo/xuan-thu-do/</code>.
         Ảnh giữ nguyên byte gốc — không nén, không đổi kích thước, không sửa điểm ảnh.</div>
       <div class="taq-ty-le" data-taq-xtd-tyle>📐 Tỷ lệ đẹp: <b>2:3</b> (1024×1536) hoặc <b>3:4</b> (1080×1440 / 1350×1800) · giữ nguyên ảnh gốc</div>
-      <label class="taq-xtd-up">📜 Úp nhiều tranh
-        <input type="file" multiple accept="image/*,.png,.jpg,.jpeg,.webp" data-taq-xtd-input></label>
+      <label class="taq-xtd-up" for="taqXtdUp_ruou_bau_da">📜 Úp tranh (.png / .jpg / .webp)
+        <input type="file" id="taqXtdUp_ruou_bau_da" multiple
+               accept="image/*,.png,.jpg,.jpeg,.webp" data-taq-xtd-input></label>
       <div class="taq-xtd-thumbs" data-taq-xtd-thumbs></div>
       <div class="taq-xtd-tt" data-taq-xtd-tt hidden></div>
     </div>
@@ -2514,12 +2559,20 @@ COURTESAN ATTIRE RULE: dress every woman as an elegant high-class courtesan of D
       <div class="taq-xtd-head"><b data-taq-lat-ten>—</b> <span data-taq-lat-dem>0 clip</span>
         <button type="button" class="taq-xtd-dong" data-taq-lat-ma="ruou_bau_da"
                 onclick="taqLatAn(this.dataset.taqLatMa)">✕ Đóng</button></div>
+      <div class="taq-xtd-tabs">
+        <button type="button" class="taq-xtd-tab dang" data-taq-tab="lat" data-taq-ma="ruou_bau_da"
+                onclick="taqTabChuyen(this)">🎬 Lưu Ảnh Thạch <span data-taq-tab-dem-lat>(0)</span></button>
+        <button type="button" class="taq-xtd-tab" data-taq-tab="xtd" data-taq-ma="ruou_bau_da"
+                onclick="taqTabChuyen(this)">📜 Xuân Thu Đồ <span data-taq-tab-dem-xtd>(0)</span></button>
+      </div>
       <div class="taq-xtd-note"><b>Lưu Ảnh Thạch</b> — album video riêng của tiểu nhị này, bán trong game
         với giá <b>20 LT</b> (mở 1 lần, xem lại 0 LT). Video đưa lên <b>nguyên byte</b>, không nén lại:
         <code>docs/assets/klo/luu-anh-thach/</code>. Clip nặng quá 100 MB thì dán URL trực tiếp.</div>
       <div class="taq-ty-le" data-taq-lat-tyle>📐 Tỷ lệ đẹp: <b>9:16</b> (720×1280 / 1080×1920) hoặc <b>2:3</b> · .mp4 H.264 &lt; 25 MB/clip (nặng hơn dán URL)</div>
-      <label class="taq-xtd-up">🎬 Úp nhiều video (.mp4/.webm/.mov)
-        <input type="file" multiple accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" data-taq-lat-input></label>
+      <label class="taq-xtd-up" for="taqLatUp_ruou_bau_da">🎬 Úp video (.mp4 / .mov / .webm)
+        <input type="file" id="taqLatUp_ruou_bau_da" multiple
+               accept="video/*,video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm"
+               data-taq-lat-input></label>
       <div class="taq-xtd-loc" data-taq-lat-url-hop>
         <textarea data-taq-lat-url rows="2" placeholder="Dán URL video trực tiếp (.mp4/.webm), mỗi dòng 1 link"
                   style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:11px"></textarea>
@@ -2581,12 +2634,19 @@ COURTESAN ATTIRE RULE: dress every woman as an elegant high-class courtesan of D
                 title="Rà lại manifest theo file thật trên GitHub, gỡ mục đã bị xoá">🧹 Dọn mục thiếu</button>
         <button type="button" class="taq-xtd-dong" data-taq-xtd-ma="nem_cong"
                 onclick="taqXtdAn(this.dataset.taqXtdMa)">✕ Đóng</button></div>
+      <div class="taq-xtd-tabs">
+        <button type="button" class="taq-xtd-tab dang" data-taq-tab="xtd" data-taq-ma="nem_cong"
+                onclick="taqTabChuyen(this)">📜 Xuân Thu Đồ <span data-taq-tab-dem-xtd>(0)</span></button>
+        <button type="button" class="taq-xtd-tab" data-taq-tab="lat" data-taq-ma="nem_cong"
+                onclick="taqTabChuyen(this)">🎬 Lưu Ảnh Thạch <span data-taq-tab-dem-lat>(0)</span></button>
+      </div>
       <div class="taq-xtd-note">Tranh gốc <b>Xuân Thu Đồ</b> riêng của tiểu nhị này — <b>không</b> tách nền,
         giữ nguyên bối cảnh &amp; tỉ lệ gốc. Lưu ở <code>docs/assets/klo/xuan-thu-do/</code>.
         Ảnh giữ nguyên byte gốc — không nén, không đổi kích thước, không sửa điểm ảnh.</div>
       <div class="taq-ty-le" data-taq-xtd-tyle>📐 Tỷ lệ đẹp: <b>2:3</b> (1024×1536) hoặc <b>3:4</b> (1080×1440 / 1350×1800) · giữ nguyên ảnh gốc</div>
-      <label class="taq-xtd-up">📜 Úp nhiều tranh
-        <input type="file" multiple accept="image/*,.png,.jpg,.jpeg,.webp" data-taq-xtd-input></label>
+      <label class="taq-xtd-up" for="taqXtdUp_nem_cong">📜 Úp tranh (.png / .jpg / .webp)
+        <input type="file" id="taqXtdUp_nem_cong" multiple
+               accept="image/*,.png,.jpg,.jpeg,.webp" data-taq-xtd-input></label>
       <div class="taq-xtd-thumbs" data-taq-xtd-thumbs></div>
       <div class="taq-xtd-tt" data-taq-xtd-tt hidden></div>
     </div>
@@ -2594,12 +2654,20 @@ COURTESAN ATTIRE RULE: dress every woman as an elegant high-class courtesan of D
       <div class="taq-xtd-head"><b data-taq-lat-ten>—</b> <span data-taq-lat-dem>0 clip</span>
         <button type="button" class="taq-xtd-dong" data-taq-lat-ma="nem_cong"
                 onclick="taqLatAn(this.dataset.taqLatMa)">✕ Đóng</button></div>
+      <div class="taq-xtd-tabs">
+        <button type="button" class="taq-xtd-tab dang" data-taq-tab="lat" data-taq-ma="nem_cong"
+                onclick="taqTabChuyen(this)">🎬 Lưu Ảnh Thạch <span data-taq-tab-dem-lat>(0)</span></button>
+        <button type="button" class="taq-xtd-tab" data-taq-tab="xtd" data-taq-ma="nem_cong"
+                onclick="taqTabChuyen(this)">📜 Xuân Thu Đồ <span data-taq-tab-dem-xtd>(0)</span></button>
+      </div>
       <div class="taq-xtd-note"><b>Lưu Ảnh Thạch</b> — album video riêng của tiểu nhị này, bán trong game
         với giá <b>20 LT</b> (mở 1 lần, xem lại 0 LT). Video đưa lên <b>nguyên byte</b>, không nén lại:
         <code>docs/assets/klo/luu-anh-thach/</code>. Clip nặng quá 100 MB thì dán URL trực tiếp.</div>
       <div class="taq-ty-le" data-taq-lat-tyle>📐 Tỷ lệ đẹp: <b>9:16</b> (720×1280 / 1080×1920) hoặc <b>2:3</b> · .mp4 H.264 &lt; 25 MB/clip (nặng hơn dán URL)</div>
-      <label class="taq-xtd-up">🎬 Úp nhiều video (.mp4/.webm/.mov)
-        <input type="file" multiple accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" data-taq-lat-input></label>
+      <label class="taq-xtd-up" for="taqLatUp_nem_cong">🎬 Úp video (.mp4 / .mov / .webm)
+        <input type="file" id="taqLatUp_nem_cong" multiple
+               accept="video/*,video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm"
+               data-taq-lat-input></label>
       <div class="taq-xtd-loc" data-taq-lat-url-hop>
         <textarea data-taq-lat-url rows="2" placeholder="Dán URL video trực tiếp (.mp4/.webm), mỗi dòng 1 link"
                   style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:11px"></textarea>
@@ -2619,7 +2687,7 @@ COURTESAN ATTIRE RULE: dress every woman as an elegant high-class courtesan of D
                   style="width:100%;padding:6px 7px;border-radius:7px;border:1px solid #3d2a3b;background:#0a1220;color:#e8e6df;font-size:10.5px"></textarea>
       </div>
     </div></div>
-  <script type="application/json" id="taq-album-nhap">{"tra_sen": ["klo_npc_taq_mon_01.png", "klo_npc_taq_mon_01_02.png", "klo_npc_taq_mon_01_07.png", "klo_npc_taq_mon_01_09.png", "klo_npc_taq_mon_01_11.png", "klo_npc_taq_mon_01_12.png", "klo_npc_taq_mon_01_13.png", "klo_npc_taq_mon_01_14.png", "klo_npc_taq_mon_01_15.png", "klo_npc_taq_mon_01_17.png"], "banh_dau": ["klo_npc_taq_mon_02.png", "klo_npc_taq_mon_02_02.png", "klo_npc_taq_mon_02_03.png", "klo_npc_taq_mon_02_04.png", "klo_npc_taq_mon_02_05.png", "klo_npc_taq_mon_02_06.png", "klo_npc_taq_mon_02_07.png", "klo_npc_taq_mon_02_08.png", "klo_npc_taq_mon_02_09.png", "klo_npc_taq_mon_02_10.png", "klo_npc_taq_mon_02_11.png", "klo_npc_taq_mon_02_12.png", "klo_npc_taq_mon_02_13.png", "klo_npc_taq_mon_02_14.png", "klo_npc_taq_mon_02_15.png", "klo_npc_taq_mon_02_16.png", "klo_npc_taq_mon_02_17.png", "klo_npc_taq_mon_02_18.png", "klo_npc_taq_mon_02_19.png", "klo_npc_taq_mon_02_20.png"], "che_hat_sen": ["klo_npc_taq_mon_03.png", "klo_npc_taq_mon_03_02.png", "klo_npc_taq_mon_03_03.png", "klo_npc_taq_mon_03_04.png", "klo_npc_taq_mon_03_05.png", "klo_npc_taq_mon_03_06.png", "klo_npc_taq_mon_03_07.png", "klo_npc_taq_mon_03_08.png", "klo_npc_taq_mon_03_09.png", "klo_npc_taq_mon_03_10.png", "klo_npc_taq_mon_03_11.png", "klo_npc_taq_mon_03_15.png", "klo_npc_taq_mon_03_16.png", "klo_npc_taq_mon_03_17.png", "klo_npc_taq_mon_03_18.png"], "ruou_nep_cam": ["klo_npc_taq_mon_04.png", "klo_npc_taq_mon_04_02.png", "klo_npc_taq_mon_04_03.png", "klo_npc_taq_mon_04_04.png", "klo_npc_taq_mon_04_05.png", "klo_npc_taq_mon_04_06.png", "klo_npc_taq_mon_04_07.png", "klo_npc_taq_mon_04_08.png", "klo_npc_taq_mon_04_09.png", "klo_npc_taq_mon_04_10.png", "klo_npc_taq_mon_04_11.png", "klo_npc_taq_mon_04_12.png", "klo_npc_taq_mon_04_13.png", "klo_npc_taq_mon_04_14.png", "klo_npc_taq_mon_04_15.png", "klo_npc_taq_mon_04_16.png", "klo_npc_taq_mon_04_17.png", "klo_npc_taq_mon_04_18.png", "klo_npc_taq_mon_04_19.png", "klo_npc_taq_mon_04_20.png", "klo_npc_taq_mon_04_21.png", "klo_npc_taq_mon_04_22.png", "klo_npc_taq_mon_04_23.png", "klo_npc_taq_mon_04_24.png", "klo_npc_taq_mon_04_25.png"], "goi_ngo_sen": ["klo_npc_taq_mon_05.png", "klo_npc_taq_mon_05_02.png"], "pho_ga": [], "ruou_bau_da": [], "nem_cong": ["klo_npc_taq_mon_08.png"]}</script>
+  <script type="application/json" id="taq-album-nhap">{"tra_sen": ["klo_npc_taq_mon_01.png", "klo_npc_taq_mon_01_02.png", "klo_npc_taq_mon_01_07.png", "klo_npc_taq_mon_01_09.png", "klo_npc_taq_mon_01_11.png", "klo_npc_taq_mon_01_12.png", "klo_npc_taq_mon_01_13.png", "klo_npc_taq_mon_01_14.png", "klo_npc_taq_mon_01_15.png", "klo_npc_taq_mon_01_17.png"], "banh_dau": ["klo_npc_taq_mon_02.png", "klo_npc_taq_mon_02_02.png", "klo_npc_taq_mon_02_03.png", "klo_npc_taq_mon_02_04.png", "klo_npc_taq_mon_02_05.png", "klo_npc_taq_mon_02_06.png", "klo_npc_taq_mon_02_07.png", "klo_npc_taq_mon_02_08.png", "klo_npc_taq_mon_02_09.png", "klo_npc_taq_mon_02_10.png", "klo_npc_taq_mon_02_11.png", "klo_npc_taq_mon_02_12.png", "klo_npc_taq_mon_02_13.png", "klo_npc_taq_mon_02_14.png", "klo_npc_taq_mon_02_15.png", "klo_npc_taq_mon_02_16.png", "klo_npc_taq_mon_02_17.png", "klo_npc_taq_mon_02_18.png", "klo_npc_taq_mon_02_19.png", "klo_npc_taq_mon_02_20.png"], "che_hat_sen": ["klo_npc_taq_mon_03.png", "klo_npc_taq_mon_03_02.png", "klo_npc_taq_mon_03_03.png", "klo_npc_taq_mon_03_04.png", "klo_npc_taq_mon_03_05.png", "klo_npc_taq_mon_03_06.png", "klo_npc_taq_mon_03_07.png", "klo_npc_taq_mon_03_08.png", "klo_npc_taq_mon_03_09.png", "klo_npc_taq_mon_03_10.png", "klo_npc_taq_mon_03_11.png", "klo_npc_taq_mon_03_15.png", "klo_npc_taq_mon_03_16.png", "klo_npc_taq_mon_03_17.png", "klo_npc_taq_mon_03_18.png"], "ruou_nep_cam": ["klo_npc_taq_mon_04.png", "klo_npc_taq_mon_04_02.png", "klo_npc_taq_mon_04_03.png", "klo_npc_taq_mon_04_04.png", "klo_npc_taq_mon_04_05.png", "klo_npc_taq_mon_04_06.png", "klo_npc_taq_mon_04_07.png", "klo_npc_taq_mon_04_08.png", "klo_npc_taq_mon_04_09.png", "klo_npc_taq_mon_04_10.png", "klo_npc_taq_mon_04_11.png", "klo_npc_taq_mon_04_12.png", "klo_npc_taq_mon_04_13.png", "klo_npc_taq_mon_04_14.png", "klo_npc_taq_mon_04_15.png", "klo_npc_taq_mon_04_16.png", "klo_npc_taq_mon_04_17.png", "klo_npc_taq_mon_04_18.png", "klo_npc_taq_mon_04_19.png", "klo_npc_taq_mon_04_20.png", "klo_npc_taq_mon_04_21.png", "klo_npc_taq_mon_04_22.png", "klo_npc_taq_mon_04_23.png", "klo_npc_taq_mon_04_24.png", "klo_npc_taq_mon_04_25.png"], "goi_ngo_sen": ["klo_npc_taq_mon_05.png", "klo_npc_taq_mon_05_02.png", "klo_npc_taq_mon_05_03.png"], "pho_ga": [], "ruou_bau_da": [], "nem_cong": ["klo_npc_taq_mon_08.png"]}</script>
 
   <details class="gop-lo klo-lo">
     <summary>📦 Prompt Boba AI theo lô — 3 lô ảnh PNG tách nền (1–3 · 4–6 · 7–8)</summary>
@@ -3807,6 +3875,7 @@ function taqXtdHien(ma,ten){
   const s=taqXtdSet(TAQ_XTD_DANG);
   [...s].forEach(t=>{ if(ds.indexOf(t)<0) s.delete(t); });
   hop.hidden=false;
+  taqTabCapNhat(hop, TAQ_XTD_DANG, 'xtd');
   const elTen=hop.querySelector('[data-taq-xtd-ten]');
   if(elTen) elTen.textContent=TAQ_XTD_DANG||'—';
   const elDem=hop.querySelector('[data-taq-xtd-dem]');
@@ -4208,6 +4277,32 @@ function taqLatDuoi(file){
   if(ten.endsWith('.mov') || (file&&file.type==='video/quicktime')) return 'mov';
   return '';
 }
+function taqTabCapNhat(hop, ten, dang){
+  if(!hop) return;
+  const lat=(TAQ_LAT[ten] instanceof Array?TAQ_LAT[ten].length:0);
+  const xtd=(TAQ_XTD[ten] instanceof Array?TAQ_XTD[ten].length:0);
+  hop.querySelectorAll('[data-taq-tab]').forEach(b=>{
+    b.dataset.taqTen=ten||'';
+    b.classList.toggle('dang', b.dataset.taqTab===dang);
+  });
+  const elX=hop.querySelector('[data-taq-tab-dem-lat]');
+  if(elX) elX.textContent='('+lat+')';
+  const elY=hop.querySelector('[data-taq-tab-dem-xtd]');
+  if(elY) elY.textContent='('+xtd+')';
+}
+function taqTabChuyen(btn){
+  const ma=(btn&&btn.dataset.taqMa)||'';
+  const loai=(btn&&btn.dataset.taqTab)||'';
+  const ten=(btn&&btn.dataset.taqTen)||'';
+  if(!ma || !ten) return;
+  if(loai==='xtd'){
+    if(TAQ_LAT_MA) taqLatAn(TAQ_LAT_MA);
+    taqXtdHien(ma,ten);
+  }else{
+    if(TAQ_XTD_MA) taqXtdAn(TAQ_XTD_MA);
+    taqLatHien(ma,ten);
+  }
+}
 function taqLatAn(ma){
   const hop=document.querySelector('[data-taq-lat="'+ma+'"]');
   if(hop) hop.hidden=true;
@@ -4222,6 +4317,7 @@ function taqLatHien(ma,ten){
   const s=taqLatSet(TAQ_LAT_DANG);
   [...s].forEach(t=>{ if(ds.indexOf(t)<0) s.delete(t); });
   hop.hidden=false;
+  taqTabCapNhat(hop, TAQ_LAT_DANG, 'lat');
   const elTen=hop.querySelector('[data-taq-lat-ten]');
   if(elTen) elTen.textContent='🎬 '+TAQ_LAT_DANG+'';
   const elDem=hop.querySelector('[data-taq-lat-dem]');

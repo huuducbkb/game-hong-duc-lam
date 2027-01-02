@@ -6057,3 +6057,31 @@ Playwright `kiem_taq_giao_dien` + `kiem_taq_goimon` **390×844 + 1280×800, 0 pa
 Push: `ffb0c2b` (code) · `8ebcc23` (CI) · bot `4f06855`. Pages **53174093621** xanh.
 Ảnh kiểm chứng: `tai-lieu/kiem-chung-tach-nen/` (1 ảnh so nét 900×1200 vs 1600×2133 + 4 ảnh app).
 
+## 2027-01-02 — Lưu Ảnh Thạch: nút úp video mở được Thư viện trên iPhone + 2 tab chuyển nhanh
+
+**Sếp báo:** mở khung **Lưu Ảnh Thạch (🎬)** trên iPhone, bấm nút úp video **không mở được
+Thư viện Ảnh/Video**.
+
+**Nguyên nhân gốc:** `.taq-xtd-up input{display:none}` — `display:none` gỡ input khỏi **cây
+render**, iOS Safari **không chuyển cú chạm của `<label>` sang input** ⇒ im lặng, không có gì xảy
+ra. Chromium vẫn mở hộp chọn tệp dù `display:none` (đã thử với bản cũ) nên lỗi chỉ hiện trên
+iPhone. Kèm: `<label>` thiếu `id`/`for`, `accept` thiếu `video/*` (iOS lọc rất chặt), nút chỉ
+~26 px. Đã rà: **0** `preventDefault()` trong trang, `stopPropagation()` không đặt trên label,
+input không `disabled`, id không trùng ⇒ không phải các nguyên nhân đó.
+
+**Sửa (`build_xuong_video.py` → dựng lại `docs/xuong-video/index.html`):**
+- input ẩn kiểu **visually-hidden** (`position:absolute;width:1px;height:1px;opacity:0`), **vẫn render**;
+- `<label for>` + `id` duy nhất (`_id_taq(key)` → `taqLatUp_<khoá>` / `taqXtdUp_<khoá>`);
+- `accept="video/*,video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm"` (ảnh `image/*,…`);
+- nút `min-height:36px`, chữ **`🎬 Úp video (.mp4 / .mov / .webm)`**;
+- **2 tab** `🎬 Lưu Ảnh Thạch (X)` | `📜 Xuân Thu Đồ (Y)` cao 36 px ở đầu **cả hai** khung,
+  `taqTabChuyen()` đổi khung giữ đúng tiểu nhị, `taqTabCapNhat()` cập nhật số đếm;
+- giữ `XGProg` (tiến độ %), chặn > 100 MB (gợi ý dán URL), nhắc > 25 MB, nhận `.mov`.
+
+**Test:** Engine **360/0** · API **798/0** (+3 bài chốt) · Playwright `kiem_taq_lat` **390×844 +
+1280×800** thêm cảnh *filechooser mở với accept `video/*`, input không `display:none`, 1×1, không
+disabled* + *2 tab cao ≥36 px chuyển qua lại đúng tiểu nhị*; `kiem_taq_xtd`, `kiem_xuong_git_api`,
+`kiem_xuong_tien_trinh`, `kiem_taq_giao_dien`, `kiem_taq_goimon` xanh, **0 pageerror**.
+
+Ảnh kiểm chứng: `tai-lieu/kiem-chung-lat-up/` (4 ảnh, 2 cỡ màn). Báo cáo: `tai-lieu/HOP-THU-AI.md`.
+

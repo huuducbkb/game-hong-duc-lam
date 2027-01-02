@@ -306,6 +306,53 @@ def kiem_xuong(browser, rong, cao):
     assert "2 clip" in hop.locator("[data-taq-lat-dem]").inner_text()
     assert hop.locator("[data-taq-lat-thumbs] .taq-lat-thumb").count() == 2
 
+    # 2b. Nút 🎬 Úp video phải mở được Thư viện Ảnh/Video trên iOS Safari:
+    #     <label for=…> bọc trực tiếp <input type=file>, input KHÔNG display:none,
+    #     KHÔNG disabled, accept có video/* + .mov/quicktime, id không trùng.
+    lab = hop.locator("label.taq-xtd-up")
+    inp = hop.locator("input[data-taq-lat-input]")
+    assert lab.count() == 1 and inp.count() == 1
+    for_id = lab.get_attribute("for")
+    assert for_id and for_id == inp.get_attribute("id"), ("label chưa trỏ đúng input", for_id,
+                                                          inp.get_attribute("id"))
+    acc = inp.get_attribute("accept") or ""
+    assert "video/*" in acc and ".mov" in acc and "video/quicktime" in acc, acc
+    assert not inp.is_disabled(), "input không được disabled"
+    assert inp.evaluate("e=>e.checkVisibility ? e.checkVisibility() : true"), "input bị ẩn khỏi cây render"
+    kieu = inp.evaluate("e=>{const s=getComputedStyle(e);const r=e.getBoundingClientRect();"
+                        "return {d:s.display,v:s.visibility,w:r.width,h:r.height};}")
+    assert kieu["d"] != "none" and kieu["v"] != "hidden", ("input bị display:none — iOS Safari chặn",
+                                                            kieu)
+    assert kieu["w"] <= 3 and kieu["h"] <= 3, ("input phải thu về 1×1", kieu)
+    assert page.evaluate("()=>{const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);"
+                         "return ids.length===new Set(ids).size;}"), "có id trùng trong trang"
+    with page.expect_file_chooser(timeout=5000) as fc:
+        lab.click()
+    chon = fc.value
+    assert chon.is_multiple(), "phải chọn được nhiều clip"
+    assert (chon.element.get_attribute("accept") or "").startswith("video/*"), chon.element.get_attribute("accept")
+
+    # 2c. 2 tab to rõ ở đầu khung: 🎬 Lưu Ảnh Thạch (X) | 📜 Xuân Thu Đồ (Y), chuyển qua lại.
+    tab_lat, tab_xtd = hop.locator('[data-taq-tab="lat"]'), hop.locator('[data-taq-tab="xtd"]')
+    assert tab_lat.is_visible() and tab_xtd.is_visible(), "thiếu tab chuyển nhanh"
+    for ten_tab, t in (("Lưu Ảnh Thạch", tab_lat), ("Xuân Thu Đồ", tab_xtd)):
+        khung = t.bounding_box()
+        assert khung["height"] >= 35.5, (f"tab {ten_tab} phải cao ≥36px", khung)
+        assert khung["width"] >= 60, (f"tab {ten_tab} quá hẹp", khung)
+    chu = lambda t: " ".join(t.inner_text().split())
+    assert "Lưu Ảnh Thạch (2)" in chu(tab_lat), chu(tab_lat)
+    assert "Xuân Thu Đồ (2)" in chu(tab_xtd), chu(tab_xtd)
+    assert "dang" in (tab_lat.get_attribute("class") or ""), "tab đang mở phải được tô sáng"
+    tab_xtd.click()
+    page.wait_for_timeout(400)
+    hop_xtd = page.locator('#phan-goi-mon [data-taq-xtd="goi_ngo_sen"]')
+    assert hop_xtd.is_visible() and not hop.is_visible(), "bấm tab Xuân Thu Đồ phải đổi khung"
+    assert "klo_npc_taq_mon_05.png" in hop_xtd.locator(".taq-xtd-head [data-taq-xtd-ten]").inner_text()
+    hop_xtd.locator('[data-taq-tab="lat"]').click()
+    page.wait_for_timeout(400)
+    assert hop.is_visible() and not hop_xtd.is_visible(), "bấm tab Lưu Ảnh Thạch phải quay lại"
+    assert "klo_npc_taq_mon_05.png" in hop.locator("[data-taq-lat-ten]").first.inner_text()
+
     # 3. Úp 2 video một lượt: đúng quy ước lat_<base>_<NN>, nguyên byte, manifest 1 lần.
     tmp = tempfile.mkdtemp()
     f1 = os.path.join(tmp, "clip-a.mp4")
@@ -388,7 +435,8 @@ def kiem_xuong(browser, rong, cao):
         "xoá PNG tiểu nhị không được xoá clip Lưu Ảnh Thạch", xoa)
 
     assert not loi, loi
-    print(f"  ✓ xưởng {rong}×{cao}: 4 khung Lưu Ảnh Thạch · úp 2 video → lat_05_03/04 · "
+    print(f"  ✓ xưởng {rong}×{cao}: 4 khung Lưu Ảnh Thạch · nút úp video mở filechooser "
+          "(accept video/*, không display:none) · 2 tab Lưu Ảnh Thạch/Xuân Thu Đồ · úp 2 video → lat_05_03/04 · "
           "dán URL · xoá hàng loạt (404 êm) · XGProg không bóp dọc · 0 pageerror")
     page.close()
 

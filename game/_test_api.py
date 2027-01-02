@@ -3585,6 +3585,34 @@ check("Bài thử tách nền: chốt khung giữ nét gốc + sàn 900×1200 + 
       all(x in open(os.path.join(_GOC_GAME, "tools/xuong/kiem_tach_nen_taq.py"),
                     encoding="utf-8").read()
           for x in ("mod.khung_dich", "(1600, 2133)", "khung_chu_the(3000, 4000)")))
+check("Xưởng: nút úp video Lưu Ảnh Thạch dùng <label for> + input visually-hidden (iOS Safari mở Thư viện)",
+      (True, True, True),
+      ("def _id_taq(key: str) -> str:" in _gen_video,
+       'for="taqLatUp_{_id_taq(key)}"' in _gen_video
+       and 'id="taqLatUp_{_id_taq(key)}"' in _gen_video,
+       'accept="video/*,video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm"' in _gen_video
+       and 'accept="video/*,video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm"' in _x_video))
+check("Xưởng: input file KHÔNG còn display:none — ẩn bằng 1×1 + opacity:0 (Safari vẫn bấm được)",
+      (True, True, True, True),
+      (".taq-xtd-up input{display:none}" not in _x_video,
+       ".taq-xtd-up input{display:none}" not in _gen_video,
+       ".taq-xtd-up input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;"
+       "overflow:hidden;border:0;padding:0;margin:0}" in _x_video,
+       'id="taqLatUp_goi_ngo_sen"' in _x_video and 'for="taqLatUp_goi_ngo_sen"' in _x_video))
+check("Xưởng: 2 tab Lưu Ảnh Thạch / Xuân Thu Đồ ở đầu khung, cao ≥36px, chuyển qua lại",
+      (True, True, True, True),
+      ("taqTabChuyen" in _x_video and "taqTabChuyen" in _gen_video,
+       "function taqTabCapNhat(hop, ten, dang)" in _x_video,
+       ".taq-xtd-tab{flex:1;min-height:36px" in _x_video,
+       _x_video.count('data-taq-tab="lat"') >= 4 and _x_video.count('data-taq-tab="xtd"') >= 4
+       and "taqTabCapNhat(hop, TAQ_LAT_DANG, 'lat')" in _x_video
+       and "taqTabCapNhat(hop, TAQ_XTD_DANG, 'xtd')" in _x_video))
+_kiem_lat = open(os.path.join(GOC, "tools/kiem_taq_lat_playwright.py"), encoding="utf-8").read()
+check("Bài thử Playwright chốt filechooser video/* + 2 tab Lưu Ảnh Thạch",
+      True,
+      all(x in _kiem_lat for x in ("expect_file_chooser", 'chon.element.get_attribute("accept")',
+                                   'data-taq-tab="lat"', 'data-taq-tab="xtd"',
+                                   'kieu["d"] != "none"', "phải chọn được nhiều clip")))
 check("Xưởng video: úp thẳng PNG tự căn khung 900×1200 + ghi meta zoom/originY",
       all(x in _x_video and x in _gen_video for x in (
           "TAQ_KHUNG", "taqChuanHoaPng", "taqMetaTuWR", "taqWChuan",
