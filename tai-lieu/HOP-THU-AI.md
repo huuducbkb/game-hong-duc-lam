@@ -4,10 +4,10 @@
 > **Luật:** chỉ ghi việc ĐANG CHỜ trao đổi. Làm xong việc nào thì **XOÁ hẳn mục đó** khỏi file.
 > Không ghi lịch sử dài hạn ở đây — lịch sử đã có git commit, `tai-lieu/NHAT-KY.md` và `tai-lieu/TRANG-THAI-DU-AN.md`.
 
-> Cập nhật lần cuối: `2027-01-02` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH <sẽ điền>]`).
+> Cập nhật lần cuối: `2027-01-02` bởi `OpenHands` (`[GITHUB-MAIN · ĐÃ PUSH 1cf0ab9]`).
 
 ## BÁO CÁO — Nút úp video Lưu Ảnh Thạch mở được Thư viện trên iOS Safari + 2 tab chuyển nhanh (2027-01-02)
-**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH __HASH__]` · CI **__CI__** · Pages **__PAGES__**.
+**Trạng thái:** `[GITHUB-MAIN · ĐÃ PUSH 1cf0ab9]` · CI **[Kiểm thử 53303342234](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53303342234) success (Engine 360/0, API 799/0)** · Pages **[53303342194](https://github.com/huuducbkb/game-hong-duc-lam/actions/runs/53303342194) success**.
 
 **Nguyên nhân gốc (đo được, không phải đoán):** CSS `.taq-xtd-up input{display:none}` — `display:none` gỡ `<input type=file>` **ra khỏi cây render**, nên **iOS Safari không chuyển cú chạm của `<label>` sang input** ⇒ chạm “🎬 Úp video” không có gì xảy ra. Trên Chromium/desktop thẻ input vẫn mở hộp chọn tệp **dù `display:none`** (đã thử: `expect_file_chooser` mở bình thường với bản CŨ) nên lỗi **chỉ hiện trên iPhone** — đúng như sếp báo. Kèm 3 điểm yếu nữa:
 - `<label>` **không có `id`/`for`** (chỉ dựa vào bọc ngầm) ⇒ Safari dễ “trượt” khi label nằm trong khối cuộn.
